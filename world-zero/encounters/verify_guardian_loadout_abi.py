@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 from guardian_loadouts import compile_loadouts, java_table
 from build_guardian_multi_review_library import build as build_candidate_library
+from build_guardian_solo_review_library import build as build_solo_candidate_library
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'fishing/native/settlement'))
@@ -110,7 +111,7 @@ def verify_native_online_abi(remapped,java):
             if token not in view:raise ValueError('Native online ABI changed '+clazz+' '+token)
     print('PASS pinned dedicated online-mode, actual session service and local/auth fallback refusal ABI')
 
-def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,engine_study_out=None):
+def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,engine_study_out=None,solo_candidate_out=None,solo_proof_out=None):
     files={k:artifacts/(k+'.jar') for k in ('mojang','loader','intermediary','cobblemon')}
     for k,p in files.items():
         if sha(p.read_bytes())!=PINS[k]:
@@ -160,7 +161,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(out),
                         str(table),str(native/'GuardianLoadoutObservation.java'),
                         str(native/'GuardianLoadoutObservationTest.java'),
-                        str(native/'GuardianEvidence.java'),str(native/'ReceiptAuthority.java'),
+                        str(native/'GuardianEvidence.java'),str(native/'GuardianEvidenceTest.java'),str(native/'ReceiptAuthority.java'),
                         str(native/'GuardianProposalStartGate.java'),
                         str(native/'GuardianProposalStartGateTest.java'),str(native/'GuardianTactics.java'),
                         str(native/'GuardianTacticsTest.java'),str(native/'GuardianChoiceAI.java'),
@@ -173,6 +174,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiArena.java'),str(native/'GuardianMultiArenaTest.java'),
                         str(native/'GuardianMultiFullMapArenaTest.java'),
                         str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
+                        str(native/'GuardianReedglassSoloRoster.java'),str(native/'GuardianReedglassSoloDispatch.java'),str(native/'GuardianReedglassSoloRosterTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
                         str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
                         str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
@@ -223,6 +225,19 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         print(result.strip())
         subprocess.run([sys.executable,str(reedglass/'test_reedglass_optional_pair.py')],check=True,timeout=20,
             env=dict(os.environ,ORIGINS_CANONICAL_CATALOG=str(catalog),ORIGINS_COBBLEMON_JAR=str(files['cobblemon'])))
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassSoloRosterTest',str(reedglass/'reedglass-canonical-solo-02c.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianEvidenceTest'],text=True,timeout=10)
+        print(result.strip())
+        if optional_map:
+            solo=w/'Reedglass-Solo-Geometry-Check.json'
+            subprocess.run([sys.executable,str(reedglass/'build_reedglass_solo_scope.py'),'--archive',optional_map,
+                '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--out',str(solo)],check=True,timeout=20)
+            if solo.read_bytes()!=(reedglass/'reedglass-canonical-solo-02c.json').read_bytes():
+                raise ValueError('Changed separate canonical Reedglass solo geometry')
+
 
         source=ROOT/'encounters/native_pair'
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
@@ -296,7 +311,13 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             compiler=subprocess.check_output([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-version'],text=True,timeout=10).strip()
             package=build_candidate_library(out,table,catalog,PINS,KOTLIN,compiler,candidate_out,candidate_proof_out)
             print(json.dumps(package,indent=2))
-        print(json.dumps({'candidateLibrary':package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianBundledEngineSimulation':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
+        solo_package=None
+        if solo_candidate_out is not None:
+            compiler=subprocess.check_output([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-version'],text=True,timeout=10).strip()
+            solo_package=build_solo_candidate_library(out,table,catalog,PINS,KOTLIN,compiler,solo_candidate_out,solo_proof_out)
+            print(json.dumps(solo_package,indent=2))
+
+        print(json.dumps({'candidateLibrary':package,'combinedSoloReviewLibrary':solo_package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianBundledEngineSimulation':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 
@@ -309,6 +330,9 @@ if __name__=='__main__':
     p.add_argument('--candidate-jar-out',type=Path)
     p.add_argument('--candidate-proof-out',type=Path)
     p.add_argument('--engine-study-out',type=Path)
+    p.add_argument('--solo-candidate-jar-out',type=Path)
+    p.add_argument('--solo-candidate-proof-out',type=Path)
     a=p.parse_args()
     if a.candidate_proof_out and not a.candidate_jar_out:p.error("--candidate-proof-out requires --candidate-jar-out")
-    verify(a.catalog,a.typed_inputs,a.java,a.candidate_jar_out,a.candidate_proof_out,a.engine_study_out)
+    if a.solo_candidate_proof_out and not a.solo_candidate_jar_out:p.error("--solo-candidate-proof-out requires --solo-candidate-jar-out")
+    verify(a.catalog,a.typed_inputs,a.java,a.candidate_jar_out,a.candidate_proof_out,a.engine_study_out,a.solo_candidate_jar_out,a.solo_candidate_proof_out)

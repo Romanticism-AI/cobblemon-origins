@@ -35,6 +35,16 @@ public final class GuardianEvidenceTest {
     expect(GuardianEvidence.receipt(r,event,now,pair,pair,Set.of(),true,true).isEmpty(),"no engagement");
     var actor=new Object(); var player=new Object(); var listener=new Object();
     var connection=new Object(); var signed=new Object(); var world=new Object();
+    expect(GuardianEvidence.onlineNonlocal(true,true,true,false),"dedicated authenticated nonlocal open channel");
+    for(int mask=0;mask<16;mask++)
+      if(mask!=7)expect(!GuardianEvidence.onlineNonlocal((mask&1)!=0,(mask&2)!=0,(mask&4)!=0,(mask&8)!=0),"refuse invalid channel mask "+mask);
+    expect(!GuardianEvidence.onlineNonlocal(true,true,true,null),"unknown local channel state refused");
+    var stock=new Object();
+    expect(GuardianEvidence.soloFormat(stock,stock,1,1),"stock singles exact one actor and slot");
+    expect(!GuardianEvidence.soloFormat(stock,new Object(),1,1),"wrong format");
+    expect(!GuardianEvidence.soloFormat(stock,stock,2,1),"two actors");
+    expect(!GuardianEvidence.soloFormat(stock,stock,1,2),"two slots");
+    expect(!GuardianEvidence.soloFormat(stock,stock,null,1),"unknown actor count");
     var unchanged=new PlayerSession(actor,player,listener,connection,signed,world);
     expect(unchanged.same(new PlayerSession(actor,player,listener,connection,signed,world)),"same native session");
     expect(!unchanged.same(new PlayerSession(actor,new Object(),listener,connection,signed,world)),"same UUID/new native player");

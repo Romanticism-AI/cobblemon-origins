@@ -23,6 +23,8 @@ final class IceglassAdmissionTest {
         need(!IceglassAdmission.mayRelease(new IceglassAdmission.Lease(lease.token(),nonce,seat,140,IceglassAdmission.ALL,IceglassAdmission.Phase.QUARANTINED),true,true));
         need(IceglassAdmission.level(6,15)&&IceglassAdmission.level(10,45)&&!IceglassAdmission.level(5,15)&&!IceglassAdmission.level(6,21));
         need(IceglassAdmission.explicitReview(false,null).admit(null,null,null,nonce)==null);
+        need(IceglassAdmission.explicitCurrentReview(false,null).admit(null,null,null,nonce)==null);
+        need(!IceglassAdmission.CURRENT_GEOMETRY.equals(IceglassAdmission.GEOMETRY)&&!IceglassAdmission.CURRENT_REGION.equals(IceglassAdmission.REGION)&&!IceglassAdmission.CURRENT_PACK.equals(IceglassAdmission.PACK));
         System.out.println("Iceglass authenticated native admission and full freeze contract passed");
     }
 }

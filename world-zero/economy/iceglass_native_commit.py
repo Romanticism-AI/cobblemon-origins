@@ -17,6 +17,7 @@ class SavedCommit:
     # inventory in the durable player save, not only memory or command result.
     native_same_file_receipt:bool
     durable_readback:bool
+    geometry:str|None=None
 
 class CommitHost(Authority,Protocol):
     def native_slots(self,owner:str)->InventorySlots|None: ...
@@ -68,12 +69,13 @@ def recover(journal:Journal,host:CommitHost,owner:str):
         need(type(proof) is SavedCommit and proof.order==order and
              proof.before_sha256==plan.before_sha256 and proof.after_sha256==plan.after_sha256 and
              hv(proof.player_save_sha256) and proof.native_same_file_receipt is True and proof.durable_readback is True
+             and proof.geometry==(journal.geometry if journal.schema!=__import__('iceglass_commercial_miner').SCHEMA else None)
              and verify_observed(plan,proof.after),'exact same-file native durable receipt and complete slot readback required')
         pick=next(c.commercial_tool for c in plan.after.cells if c is not None and c.commercial_tool is not None)
         receipt=Receipt(order,proof.after.revision,order.after,pick,order.slot,True)
     # This exact immutable proof can be retried if the ledger settlement crashes;
     # no native rewrite is ever performed. Existing ledger confirms pending head.
-    return journal.settle(ReceiptAdapter(receipt),owner)
+    return journal.settle(ReceiptAdapter(receipt),owner,native_proof=proof)
 
 def invoke(journal:Journal,host:CommitHost,owner:str):
     """Persist STARTED before the one possible native invocation; never retry it.

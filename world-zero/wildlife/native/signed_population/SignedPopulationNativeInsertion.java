@@ -59,6 +59,8 @@ final class SignedPopulationNativeInsertion {
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedWeedle(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedCurrentMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedFinalMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
@@ -99,6 +101,7 @@ final class SignedPopulationNativeInsertion {
                     ||j.key.laterMap()&&!i.approvedLaterMap(s,w,j.key,j.identityScope,t)
                     ||j.key.finalMap()&&!i.approvedFinalMap(s,w,j.key,j.identityScope,t)
                     ||j.key.currentMap()&&!i.approvedCurrentMap(s,w,j.key,j.identityScope,t)
+                    ||j.key.commercialMap()&&!i.approvedCommercialMap(s,w,j.key,j.identityScope,t)
                     ?null:i.retained(s,w,j.key,j.identityScope,t);
             if(verified==null||w.method_8510()!=t||!j.attachOnce())return null;
             var instance=new SignedPopulationNativeInsertion(s,w,j,i,verified,f);
@@ -250,6 +253,7 @@ final class SignedPopulationNativeInsertion {
             &&(!queue.key.laterMap()||issuer.approvedLaterMap(server,world,queue.key,queue.identityScope,now))
             &&(!queue.key.finalMap()||issuer.approvedFinalMap(server,world,queue.key,queue.identityScope,now))
             &&(!queue.key.currentMap()||issuer.approvedCurrentMap(server,world,queue.key,queue.identityScope,now))
+            &&(!queue.key.commercialMap()||issuer.approvedCommercialMap(server,world,queue.key,queue.identityScope,now))
             &&issuer.retained(server,world,queue.key,queue.identityScope,now)==review;
     }
     private Object seat(class_3222 a,class_3244 h,class_2535 c,class_7822 signed,SignedPopulationSite site,long tick)

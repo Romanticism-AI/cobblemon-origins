@@ -43,6 +43,7 @@ import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
 import origins.hunt.control.HuntControlReturnWindow;
 import origins.population.signed.RattataBoundSpecimen;
+import origins.population.signed.CommercialBoundSpecimen;
 import net.minecraft.class_1282;
 import net.minecraft.class_8111;
 import static origins.splitweir.rattata.RattataWoundEscape.*;
@@ -50,6 +51,7 @@ import static origins.splitweir.rattata.RattataWoundEscape.*;
 /** Exact combined F006 genuine wound response, no spawn, target, damage or reward authority. */
 final class SplitWeirNativeRattataEscape {
     private static final String ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
+    private static final String COMMERCIAL_ARCHIVE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
     private static final String REGION="dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7";
     private static final AtomicReference<SplitWeirNativeRattataEscape> ACTIVE=new AtomicReference<>();
     private static long generation;
@@ -69,18 +71,19 @@ final class SplitWeirNativeRattataEscape {
         /** Independently approved retained managed F006 native original, exact
          * combined map, issued Moltres player/session and opt-in. No installed host. */
         Lease current(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity rattata,int tick);
+        default boolean approvedCommercialMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity rattata,Lease exact,int tick){return false;}
         default boolean approvedSplitWeir(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity rattata,Lease exact,int tick){return false;}
     }
     private record Flight(class_11 path,int tick,boolean home){}
     private final MinecraftServer server;private final class_3218 world;private final class_3222 player;
     private final PokemonEntity rattata;private final class_3244 handler;private final class_2535 transport;private final Field channel;
     private final PrivateHost host;private final Lease lease;private final UUID account,body,pokemon;
-    private final HuntControlSlots.Ticket slot;private final RattataBoundSpecimen bound;private final RattataWoundEscape wound=new RattataWoundEscape();
+    private final HuntControlSlots.Ticket slot;private final RattataBoundSpecimen bound;private final CommercialBoundSpecimen commercial;private final RattataWoundEscape wound=new RattataWoundEscape();
     private boolean checking,writing,cleaning;private volatile boolean closing;
     private Flight flight;private int lastMovementCheck=-1;
     private SplitWeirNativeRattataEscape(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Field f,
-            class_2535 c,PrivateHost h,Lease l,HuntControlSlots.Ticket control,RattataBoundSpecimen bound){
-        server=s;world=w;player=a;rattata=g;channel=f;transport=c;host=h;lease=l;slot=control;this.bound=bound;handler=a.field_13987;
+            class_2535 c,PrivateHost h,Lease l,HuntControlSlots.Ticket control,RattataBoundSpecimen bound,CommercialBoundSpecimen commercial){
+        server=s;world=w;player=a;rattata=g;channel=f;transport=c;host=h;lease=l;slot=control;this.bound=bound;this.commercial=commercial;handler=a.field_13987;
         account=a.method_5667();body=g.method_5667();pokemon=l.original().getUuid();
     }
     static synchronized SplitWeirNativeRattataEscape arm(boolean requested,MinecraftServer s,class_3218 w,
@@ -90,7 +93,15 @@ final class SplitWeirNativeRattataEscape {
     }
     static synchronized SplitWeirNativeRattataEscape armBound(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateHost h,RattataBoundSpecimen bound){
-        if(!requested||bound==null||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
+        return armExact(requested,s,w,a,g,h,bound,null);
+    }
+    static synchronized SplitWeirNativeRattataEscape armCommercialBound(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateHost h,CommercialBoundSpecimen commercial){
+        return armExact(requested,s,w,a,g,h,null,commercial);
+    }
+    private static SplitWeirNativeRattataEscape armExact(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateHost h,RattataBoundSpecimen bound,CommercialBoundSpecimen commercial){
+        if(!requested||(bound==null)==(commercial==null)||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
             if(!runtime(s,w)||legacyPresent(w)||!versions()||a.field_13987==null||!original(w,g)||!at(g,BED)||!terrain(w))return null;
@@ -99,11 +110,11 @@ final class SplitWeirNativeRattataEscape {
             var c=(class_2535)f.get(a.field_13987);
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();var l=h.current(s,w,a,g,now);
-            if(!valid(l,now)||!bound.matches(l.deployment(),l.retainedWorld(),g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510())||!h.approvedSplitWeir(s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon()||!RECOVERY.available(l.retainedWorld(),g.method_5667(),l.original().getUuid(),w.method_8510()))return null;
+            if(!valid(l,now,commercial!=null)||!custody(bound,commercial,w,g,l)||!mapApproval(commercial!=null,h,s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon()||!RECOVERY.available(l.retainedWorld(),g.method_5667(),l.original().getUuid(),w.method_8510()))return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.SPLITWEIR_RATTATA,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,l.session(),g,l.original(),l.deployment(),a.method_5667(),g.method_5667(),l.original().getUuid()));
             if(control==null)return null;
-            var self=new SplitWeirNativeRattataEscape(s,w,a,g,f,c,h,l,control,bound);boolean committed=false;
+            var self=new SplitWeirNativeRattataEscape(s,w,a,g,f,c,h,l,control,bound,commercial);boolean committed=false;
             try{
                 if(!self.current(now))return null;
                 if(hooks==Hooks.NEW){hooks=Hooks.POISONED;register();hooks=Hooks.BANK;}
@@ -125,23 +136,31 @@ final class SplitWeirNativeRattataEscape {
     }
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
     static boolean mapPins(String archive,String region){return ARCHIVE.equals(archive)&&REGION.equals(region);}
-    private static boolean valid(Lease l,int t){
+    static boolean mapPins(boolean commercial,String archive,String region){return (commercial?COMMERCIAL_ARCHIVE:ARCHIVE).equals(archive)&&REGION.equals(region);}
+    private static boolean custody(RattataBoundSpecimen bound,CommercialBoundSpecimen commercial,class_3218 w,PokemonEntity g,Lease l){
+        return commercial!=null?bound==null&&commercial.matches(l.deployment(),l.retainedWorld(),"F006",g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510())
+            :bound!=null&&bound.matches(l.deployment(),l.retainedWorld(),g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510());
+    }
+    private static boolean mapApproval(boolean commercial,PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
+        return commercial?h.approvedCommercialMap(s,w,a,g,l,t):h.approvedSplitWeir(s,w,a,g,l,t);
+    }
+    private static boolean valid(Lease l,int t,boolean commercial){
         return l!=null&&id(l.deployment())&&id(l.retainedWorld())&&id(l.encounter())&&l.independentlyApprovedOptIn()!=null
-            &&l.session()!=null&&l.original()!=null&&mapPins(l.archive(),l.region())
+            &&l.session()!=null&&l.original()!=null&&mapPins(commercial,l.archive(),l.region())
             &&l.realm()==3&&l.level()>=1&&l.level()<=10&&l.serial()>0&&t>=0&&l.until()>t&&l.until()-(long)t<=240;
     }
     private boolean nativeBinding(int t)throws ReflectiveOperationException{
         return !closing&&server.method_3780()==t&&HuntControlSlots.current(slot)&&runtime(server,world)&&!legacyPresent(world)
             &&channel.get(handler)==transport&&securePlayer(server,world,player,handler,transport,lease.session())
             &&account.equals(player.method_5667())&&original(world,rattata)&&lease.original()==rattata.getPokemon()
-            &&body.equals(rattata.method_5667())&&pokemon.equals(rattata.getPokemon().getUuid())&&valid(lease,t)
-            &&bound.matches(lease.deployment(),lease.retainedWorld(),body,pokemon,lease.archive(),lease.region(),world.method_8510())&&terrain(world);
+            &&body.equals(rattata.method_5667())&&pokemon.equals(rattata.getPokemon().getUuid())&&valid(lease,t,commercial!=null)
+            &&custody(bound,commercial,world,rattata,lease)&&terrain(world);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(checking||closing)return false;
         checking=true;
         try{return nativeBinding(t)&&lease.same(host.current(server,world,player,rattata,t))
-            &&host.approvedSplitWeir(server,world,player,rattata,lease,t)&&nativeBinding(t);}
+            &&mapApproval(commercial!=null,host,server,world,player,rattata,lease,t)&&nativeBinding(t);}
         finally{checking=false;}
     }
     private static boolean legacyPresent(class_3218 w){

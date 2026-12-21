@@ -34,6 +34,12 @@ final class RushwaterContactWindowTest {
         need(!interrupted.consume(Integer.MAX_VALUE,true,0));
         need(RushwaterNativeMelee.arm(false,null,null,null,null,null)==null);
         need(RushwaterNativeMelee.arm(true,null,null,null,null,null)==null);
+        need(RushwaterNativeMelee.armCurrent(true,null,null,null,null,null)==null);
+        var host=(RushwaterNativeMelee.PrivateHost)(a,b,c,d,e)->null;
+        need(!host.approvedCurrentMap(null,null,null,null,null,0));
+        need(RushwaterNativeMelee.mapPins(true,"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7","276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318"));
+        need(!RushwaterNativeMelee.mapPins(false,"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7","276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318"));
+        need(!RushwaterNativeMelee.mapPins(true,"7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95","e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"));
         System.out.println(passed+" contact bounds, interrupted or replayed tick, cooldown, ceiling and typed refusal assertions passed");
     }
 }

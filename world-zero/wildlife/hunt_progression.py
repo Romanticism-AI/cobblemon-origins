@@ -15,6 +15,8 @@ from hunt_cohort_placement import compile_plan,MATRIX
 
 ROOT=Path(__file__).resolve().parents[1]
 GEOMETRY='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+LATE_GEOMETRY='31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9'
+LATE_STAGE='94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260'
 MATRIX_PIN='0cdd82ae235c4d31dfb343078a9763f158a43813ce8cafd3b8c46737ec9a82b1'
 CURVE_PIN='023aef334256f2a3d2e20c6bafd6b90a7b3de948bbcce7b66350f313dfbaa435'
 XP=(0,1,3,6,10,15,21,28,36,45)
@@ -60,7 +62,11 @@ class Projection:
     result:str;xp:int;level:int;points:int;revision:int;advanced:bool
 
 class Book:
-    def __init__(self,raw):
+    def __init__(self,raw,*,late_stage=None):
+        self.geometry=GEOMETRY
+        if late_stage is not None:
+            need(type(late_stage) is bytes and digest(late_stage)==LATE_STAGE,'exact separate late stage required')
+            self.geometry=LATE_GEOMETRY
         curve=(ROOT/'combat/progression_registry.mjs').read_bytes()
         need(digest(curve)==CURVE_PIN and digest(MATRIX.read_bytes())==MATRIX_PIN,'exact prior curve and cohort matrix required')
         need(tuple(map(int,re.search(rb'export const XP=Object.freeze\(\[([\d,]+)\]\);',curve)[1].split(b',')))==XP,'curve drift')
@@ -71,7 +77,7 @@ class Book:
 
     def decide(self,p,h):
         need(type(p) is Profile and p.valid() and type(h) is NativeHunt,'invalid current profile or native hunt proof')
-        need(h.geometry==GEOMETRY and uid(h.session) and uid(h.receipt) and
+        need(h.geometry==self.geometry and uid(h.session) and uid(h.receipt) and
             h.native_profile_revision==p.revision and type(h.native_profile_revision) is int and
             all(v is True for v in (h.native_current_instance,h.native_admitted_specimen,h.native_actor_current,h.independently_verified)),
             'missing independently current native custody')
@@ -118,8 +124,8 @@ class _ProjectionJournal:
         ''')
         self.db.execute('BEGIN IMMEDIATE')
         try:
-            self.db.execute('INSERT OR IGNORE INTO hunt_xp_world VALUES(1,?,?,?)',(str(world),GEOMETRY,book.catalog))
-            need(self.db.execute('SELECT world,geometry,catalog FROM hunt_xp_world WHERE id=1').fetchone()==(str(world),GEOMETRY,book.catalog),'cross-world or catalog ledger')
+            self.db.execute('INSERT OR IGNORE INTO hunt_xp_world VALUES(1,?,?,?)',(str(world),book.geometry,book.catalog))
+            need(self.db.execute('SELECT world,geometry,catalog FROM hunt_xp_world WHERE id=1').fetchone()==(str(world),book.geometry,book.catalog),'cross-world or catalog ledger')
             self.db.commit()
         except BaseException:self.db.rollback();self.db.close();raise
     def close(self):self.db.close()

@@ -13,6 +13,8 @@ STARTERS='c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be'
 LATE={
     'warm-lee-v3':'9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc',
     'bagon-v3':'02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979',
+    'training-terrace-v1':'264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d',
+    'commercial-shelf-v1':'31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9',
     'frozen-seep-v2':'9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc',
 }
 

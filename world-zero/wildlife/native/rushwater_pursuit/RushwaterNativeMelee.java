@@ -21,6 +21,8 @@ import origins.population.signed.RushwaterBoundOriginal;
 /** Private proposed F059 melee, unregistered; this is not a normal native attack AI or public activation. */
 final class RushwaterNativeMelee implements AutoCloseable {
     private static final String ARCHIVE="7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95";
+    private static final String CURRENT_ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
+    private static final String CURRENT_REGION="276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318";
     private static final String REGION="e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd";
     private static final AtomicReference<RushwaterNativeMelee> ACTIVE=new AtomicReference<>();
     private static final WeakHashMap<MinecraftServer,Integer> COOLDOWN=new WeakHashMap<>();
@@ -42,6 +44,7 @@ final class RushwaterNativeMelee implements AutoCloseable {
          * one-time generation, issued current Zapdos profile, and explicit attack (not scouting/pursuit) opt-in.
          * No current host exists. This is never an input packet, JOIN marker, score, tag, or world name alone. */
         Permission current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity bird,int tick);
+        default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity bird,Permission exact,int tick){return false;}
     }
     private final MinecraftServer server;
     private final class_3218 world;
@@ -52,16 +55,24 @@ final class RushwaterNativeMelee implements AutoCloseable {
     private final Field channel;
     private final PrivateHost host;
     private final Permission permission;
+    private final boolean currentMap;
     private final HuntControlSlots.Ticket slot;
     private final RushwaterContactWindow window=new RushwaterContactWindow();
     private volatile boolean closed;
     private boolean reading,ticking;
     private RushwaterNativeMelee(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,Field field,
-            class_2535 c,PrivateHost h,Permission p,HuntControlSlots.Ticket control){
-        server=s;world=w;actor=a;bird=b;handler=a.field_13987;channel=field;transport=c;host=h;permission=p;slot=control;
+            class_2535 c,PrivateHost h,Permission p,HuntControlSlots.Ticket control,boolean currentMap){
+        server=s;world=w;actor=a;bird=b;handler=a.field_13987;channel=field;transport=c;host=h;permission=p;slot=control;this.currentMap=currentMap;
     }
     static synchronized RushwaterNativeMelee arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity b,PrivateHost h){
+        return arm(requested,s,w,a,b,h,false);
+    }
+    static synchronized RushwaterNativeMelee armCurrent(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity b,PrivateHost h){
+        return arm(requested,s,w,a,b,h,true);
+    }
+    private static RushwaterNativeMelee arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,PrivateHost h,boolean currentMap){
         if(!requested||s==null||w==null||a==null||b==null||h==null||!s.method_18854()
             ||ACTIVE.get()!=null||preparing)return null;
         preparing=true;
@@ -74,12 +85,12 @@ final class RushwaterNativeMelee implements AutoCloseable {
             if(!RushwaterNativePursuit.securePlayer(s,w,a,a.field_13987,channel,a.method_45163()))return null;
             int tick=s.method_3780();
             var p=h.current(s,w,a,b,tick);
-            if(!matches(p,w,a,b,tick)||p.generation()<=lastGeneration)return null;
+            if(!matches(p,w,a,b,tick,currentMap)||currentMap&&!h.approvedCurrentMap(s,w,a,b,p,tick)||p.generation()<=lastGeneration)return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.RUSHWATER_MELEE,
                 new HuntControlSlots.Scope(s,w,a,a.field_13987,p.session(),b,p.pokemon(),p.deployment(),
                     p.account(),p.entityId(),p.pokemonId()));
             if(control==null)return null;
-            var candidate=new RushwaterNativeMelee(s,w,a,b,field,channel,h,p,control);
+            var candidate=new RushwaterNativeMelee(s,w,a,b,field,channel,h,p,control,currentMap);
             boolean committed=false;
             try{
                 committed=candidate.current(tick)&&ACTIVE.compareAndSet(null,candidate);
@@ -90,29 +101,30 @@ final class RushwaterNativeMelee implements AutoCloseable {
         finally{preparing=false;}
     }
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
-    private static boolean matches(Permission p,class_3218 w,class_3222 a,PokemonEntity b,int tick){
+    private static boolean matches(Permission p,class_3218 w,class_3222 a,PokemonEntity b,int tick,boolean currentMap){
         return p!=null&&id(p.deployment())&&id(p.retainedWorld())&&id(p.encounter())&&id(p.account())
             &&id(p.entityId())&&id(p.pokemonId())&&p.independentAttackApproval()!=null&&p.generation()>0
             &&p.realm()==2&&p.level()>=2&&p.level()<=10&&p.session()!=null&&p.session()==a.method_45163()
             &&p.pokemon()!=null&&p.pokemon()==b.getPokemon()&&p.account().equals(a.method_5667())
             &&p.entityId().equals(b.method_5667())&&p.pokemonId().equals(p.pokemon().getUuid())
-            &&ARCHIVE.equals(p.archive())&&REGION.equals(p.region())
-            &&p.bound()!=null&&p.bound().matches(p.deployment(),p.retainedWorld(),p.entityId(),p.pokemonId(),
-                p.boundSavedTick(),w.method_8510())
+            &&mapPins(currentMap,p.archive(),p.region())
+            &&p.bound()!=null&&(currentMap?p.bound().matchesCurrent(p.deployment(),p.retainedWorld(),p.entityId(),p.pokemonId(),
+                p.boundSavedTick(),w.method_8510(),p.archive(),p.region()):p.bound().matches(p.deployment(),p.retainedWorld(),p.entityId(),p.pokemonId(),p.boundSavedTick(),w.method_8510()))
             &&tick>=0&&p.until()>tick&&p.until()-(long)tick<=180;
     }
+    static boolean mapPins(boolean currentMap,String archive,String region){return currentMap?CURRENT_ARCHIVE.equals(archive)&&CURRENT_REGION.equals(region):ARCHIVE.equals(archive)&&REGION.equals(region);}
     private boolean nativeBinding(int now)throws ReflectiveOperationException{
         return !closed&&server.method_3780()==now&&HuntControlSlots.current(slot)
             &&RushwaterNativePursuit.runtime(server,world)&&RushwaterNativePursuit.original(world,bird)
             &&channel.get(handler)==transport&&RushwaterNativePursuit.securePlayer(server,world,actor,handler,transport,permission.session())
-            &&matches(permission,world,actor,bird,now);
+            &&matches(permission,world,actor,bird,now,currentMap)&&(!currentMap||RushwaterNativePursuit.exactBankLoaded(world));
     }
     private boolean current(int now)throws ReflectiveOperationException{
         if(closed||reading||!HuntControlSlots.current(slot))return false;
         reading=true;
         try{
             if(!nativeBinding(now))return false;
-            return permission.same(host.current(server,world,actor,bird,now))&&nativeBinding(now);
+            return permission.same(host.current(server,world,actor,bird,now))&&(!currentMap||host.approvedCurrentMap(server,world,actor,bird,permission,now))&&nativeBinding(now);
         }finally{reading=false;}
     }
     private static boolean feet(net.minecraft.class_1297 entity){

@@ -31,6 +31,7 @@ AIR='minecraft:air'
 WETLAND_PLANTS={'minecraft:short_grass','minecraft:fern'}
 COOK_PLANTS={'minecraft:brown_mushroom'}
 COOK_SOILS={'minecraft:podzol'}
+COMMERCIAL_SHELF={'minecraft:smithing_table','minecraft:copper_ore','minecraft:iron_ore'}
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
 NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
 NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
@@ -87,12 +88,14 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False):
     sections=defaultdict(dict)
     height=[0]*256
     solid_height=[0]*256
     blocking_height=[0]*256
     for (x,y,z),material in cells.items():
+        if material in COMMERCIAL_SHELF and not commercial_shelf:
+            raise ValueError('Commercial shelf requires explicit candidate codec')
         if material in COOK_PLANTS|COOK_SOILS and not cook_plants:
             raise ValueError('Cook flora/soil requires explicit candidate codec')
         if not 0<=x<16 or not 0<=z<16 or not MIN_Y<=y<=318:
@@ -147,7 +150,7 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False):
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)
@@ -158,6 +161,8 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         allowed=allowed|{v.removeprefix('minecraft:') for v in WETLAND_PLANTS}
     if cook_plants:
         allowed=allowed|{v.removeprefix('minecraft:') for v in COOK_PLANTS|COOK_SOILS}
+    if commercial_shelf:
+        allowed=allowed|{v.removeprefix('minecraft:') for v in COMMERCIAL_SHELF}
     stream=NBT(raw);c=stream.root()
     if stream.s.read(1) or (c.get('DataVersion'),c.get('xPos'),c.get('zPos'),c.get('yPos'),c.get('Status'))!=(VERSION,cx,cz,-4,'minecraft:full'):
         raise ValueError('Chunk identity/version mismatch')
@@ -172,6 +177,8 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
         for entry in p['palette']:
+            if entry['Name'] in COMMERCIAL_SHELF and (not commercial_shelf or entry.get('Properties',{})!={}):
+                raise ValueError('Commercial shelf blocks must be exact propertyless dry full cubes')
             if entry['Name']=='minecraft:podzol' and (not cook_plants or entry.get('Properties')!={'snowy':'false'}):
                 raise ValueError('Cook podzol must be explicit dry unsnowed support')
             if entry['Name']=='minecraft:brown_mushroom' and (not cook_plants or entry.get('Properties',{})!={}):

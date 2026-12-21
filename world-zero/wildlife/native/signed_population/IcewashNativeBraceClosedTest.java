@@ -9,6 +9,15 @@ final class IcewashNativeBraceClosedTest {
     public static void main(String[] args){
         need(IcewashNativeBrace.arm(false,null,null,null,null,null)==null);
         need(IcewashNativeBrace.arm(true,null,null,null,null,null)==null);
+        need(IcewashNativeBrace.armReviewedCurrentMap(true,null,null,null,null,null)==null);
+        need(IcewashNativeBrace.armReviewedLaterMap(true,null,null,null,null,null)==null);
+        var host=(IcewashNativeBrace.PrivateHost)(a,b,c,d,e)->null;
+        need(!host.approvedCurrentMap(null,null,null,null,null,null,null,0));
+        need(!host.approvedLaterMap(null,null,null,null,null,null,null,0));
+        for(var scope:IcewashNativeBrace.Scope.values())for(boolean later:new boolean[]{false,true})for(boolean current:new boolean[]{false,true})
+            need(IcewashNativeBrace.scopeMatches(scope,later,current)==(scope==IcewashNativeBrace.Scope.HISTORICAL&&!later&&!current
+                ||scope==IcewashNativeBrace.Scope.LATER&&later&&!current||scope==IcewashNativeBrace.Scope.CURRENT&&current&&!later));
+
         need(body(-1869.974,116,-1825.974,-1869.026,116.8,-1825.026));
         need(!body(-1870.11,116,-1826,-1868.98,116.8,-1825.05));
         need(!body(-1869.974,116,-1825.974,-1869.026,116.81,-1825.026));

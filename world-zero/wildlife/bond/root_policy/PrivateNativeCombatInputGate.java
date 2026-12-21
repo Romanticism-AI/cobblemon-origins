@@ -116,6 +116,52 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler gastlyFog(MinecraftServer s,class_3218 w,class_3222 a,NativeGastlyFogLens c,NativeGastlyFogLens.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F043 actual Fog Lens path");
+        var skill=switch(ability){case LENS->Skill.FOG_LENS;case SHADE->Skill.GASTLY_NIGHT_SHADE;case FOLD->Skill.FOGFOLD;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeGastlyFogLens.Step.AIM:NativeGastlyFogLens.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeGastlyFogLens.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeGastlyFogLens.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&(r.state()==NativeGastlyFogLens.State.MISS||r.state()==NativeGastlyFogLens.State.ARMED||r.state()==NativeGastlyFogLens.State.CONSUMED))return Effect.CONSUMED;
+            return r.state()==NativeGastlyFogLens.State.OFF||r.state()==NativeGastlyFogLens.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler fletchlingDirect(MinecraftServer s,class_3218 w,class_3222 a,NativeFletchlingDirect c,NativeFletchlingDirect.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F042 actual direct technique");
+        var skill=ability==NativeFletchlingDirect.Skill.PECK?Skill.GALE_PECK:Skill.CLOSING_PASS;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeFletchlingDirect.Step.AIM:NativeFletchlingDirect.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeFletchlingDirect.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeFletchlingDirect.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeFletchlingDirect.State.MISS)return Effect.CONSUMED;
+            return r.state()==NativeFletchlingDirect.State.OFF||r.state()==NativeFletchlingDirect.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler fletchlingRally(MinecraftServer s,class_3218 w,class_3222 a,NativeFletchlingRallyChirp c){
+        if(c==null)throw new IllegalArgumentException("missing F042 Rally Chirp");
+        return bind(Skill.RALLY_CHIRP,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeFletchlingRallyChirp.Step.AIM:NativeFletchlingRallyChirp.Step.FINISH);
+            if(p==Phase.START&&r==NativeFletchlingRallyChirp.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeFletchlingRallyChirp.State.APPLIED)return Effect.APPLIED;
+            return r==NativeFletchlingRallyChirp.State.OFF||r==NativeFletchlingRallyChirp.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler dreepyLane(MinecraftServer s,class_3218 w,class_3222 a,NativeDreepyDriftline c,NativeDreepyDriftline.Technique ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F040 actual lane");
+        var skill=ability==NativeDreepyDriftline.Technique.DRIFTLINE?Skill.DRIFTLINE:Skill.RETURN_LANE;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeDreepyDriftline.Step.AIM:NativeDreepyDriftline.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeDreepyDriftline.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&(r.state()==NativeDreepyDriftline.State.MARKED||r.state()==NativeDreepyDriftline.State.RETURNED||r.state()==NativeDreepyDriftline.State.FALLBACK))
+                return r.hits()>0?Effect.APPLIED:Effect.CONSUMED;
+            return r.state()==NativeDreepyDriftline.State.OFF||r.state()==NativeDreepyDriftline.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler croagunkDirect(MinecraftServer s,class_3218 w,class_3222 a,NativeCroagunkDirectTechniques c,NativeCroagunkDirectTechniques.Technique ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F039 direct technique");
         var skill=ability==NativeCroagunkDirectTechniques.Technique.DRAIN?Skill.DRAIN_PUNCH:Skill.LOW_SWEEP;

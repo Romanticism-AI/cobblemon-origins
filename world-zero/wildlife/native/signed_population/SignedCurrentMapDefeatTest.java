@@ -59,10 +59,13 @@ public final class SignedCurrentMapDefeatTest {
             try(var nope=SignedPopulationBoundDefeat.consumeReviewedCurrentMap(p,claim,true,true,true,false)){
                 throw new AssertionError("site approval missing "+nope);
             }catch(IOException expected){n++;}
+            try(var nope=SignedPopulationBoundDefeat.consumeReviewedCurrentMapFromStart(p,null,true,true,true,true)){
+                throw new AssertionError("missing opaque actual native start "+nope);
+            }catch(IOException expected){n++;}
             var fixed=root.resolve("origins-split-ice-wash-f008-defeat-consumed.v1");
             require(!Files.exists(fixed));
             try(var t=SignedPopulationBoundDefeat.consumeReviewedCurrentMap(p,claim,true,true,true,true)){
-                require(t.currentMap()&&!t.laterMap()&&t.composedArchive().equals(SignedPopulationCurrentMap.ARCHIVE));
+                require(t.currentMap()&&!t.laterMap()&&!t.nativeStartBound()&&t.composedArchive().equals(SignedPopulationCurrentMap.ARCHIVE));
                 var bytes=Files.readAllBytes(fixed);
                 require(new String(bytes,java.nio.charset.StandardCharsets.US_ASCII).startsWith("ORIGINS-SIGNED-DEFEAT-CONSUMED-V4 "));
                 require(new String(bytes,java.nio.charset.StandardCharsets.US_ASCII).contains(t.composedArchive()+" "+t.composedLocalPin()));
@@ -84,6 +87,21 @@ public final class SignedCurrentMapDefeatTest {
                     }catch(IllegalStateException expected){n++;}
                     try(var nope=WildDropEndObserver.openSignedCurrentMapPrivate(h,loader,t)){
                         throw new AssertionError("unapproved current native map "+nope);
+                    }catch(IllegalStateException expected){n++;}
+                }
+                // Even a host claiming current map approval cannot make a
+                // raw scratch Claim become a real accepted native start.
+                var claimingHost=new WildDropEndObserver.Host(){
+                    public boolean privateSandbox(){return true;}
+                    public boolean serverThread(){return true;}
+                    public Scope approvedDefeatScope(){return new Scope(deploy,world,fleet.canonicalFile());}
+                    public boolean approvedCurrentMap(SignedPopulationBoundDefeat.Claim c,String a,String p){return true;}
+                    public Optional<WildDropEndObserver.ManagedBinding> current(Object p,Object e,UUID mon,UUID account,UUID battle){throw new AssertionError("native unavailable");}
+                    public void observed(WildDropEndObserver.Observation event){throw new AssertionError("not native");}
+                };
+                try(var loader=new java.net.URLClassLoader(new java.net.URL[0],ClassLoader.getPlatformClassLoader())){
+                    try(var nope=WildDropEndObserver.openSignedCurrentMapPrivate(claimingHost,loader,t)){
+                        throw new AssertionError("scratch Claim became native admission "+nope);
                     }catch(IllegalStateException expected){n++;}
                 }
                 require(t.armOnce()); // negative native checks never spent arm

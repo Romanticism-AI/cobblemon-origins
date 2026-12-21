@@ -1,0 +1,11 @@
+{
+  "old": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "current": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "family": "F059",
+  "treads": 48,
+  "rawCells": 192,
+  "nativePacketsUnchanged": 1,
+  "witness": "f8367c2008adfc5f2f82272a5eafa113f4337521ee04e246134ec55663ec9f70",
+  "nativeEffect": false,
+  "runtimeApproved": false
+}

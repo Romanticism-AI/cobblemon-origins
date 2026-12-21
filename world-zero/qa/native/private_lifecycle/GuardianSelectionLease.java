@@ -32,8 +32,9 @@ final class GuardianSelectionLease {
         void revoke();
     }
     static int queryTime(long worldTick){if(worldTick<0)throw new IllegalArgumentException("negative native world clock");return (int)(worldTick%2147483647L);}
-    static boolean scope(Review r,Request q){
-        return r!=null&&q!=null&&r.request==q&&GEOMETRY.equals(r.geometry)&&CLASS_PACK.equals(r.classPack)
+    static boolean scope(Review r,Request q){return scope(r,q,GEOMETRY);}
+    static boolean scope(Review r,Request q,String geometry){
+        return (GEOMETRY.equals(geometry)||LateCommercialRehearsalAdmission.GEOMETRY.equals(geometry))&&r!=null&&q!=null&&r.request==q&&geometry.equals(r.geometry)&&CLASS_PACK.equals(r.classPack)
             &&r.sessionCode>0&&r.exactEnabledPrivateClassPack&&r.independentSameSessionApproval&&r.actualNativeAuth&&r.noLegacyMigration;
     }
     static Outcome transaction(Port p,int sessionCode,int leave,long worldTime){
@@ -55,10 +56,15 @@ final class GuardianSelectionLease {
     private final MinecraftServer server;
     private final FabricArrivalClassSnapshot.Admission admission;
     private final Authority authority;
-    private GuardianSelectionLease(MinecraftServer s,FabricArrivalClassSnapshot.Admission a,Authority p){server=s;admission=a;authority=p;}
+    private final String geometry;
+    private GuardianSelectionLease(MinecraftServer s,FabricArrivalClassSnapshot.Admission a,Authority p,String g){server=s;admission=a;authority=p;geometry=g;}
     static GuardianSelectionLease candidateOnly(boolean enabled,MinecraftServer s,FabricArrivalClassSnapshot.Admission a,Authority p){
-        return enabled?new GuardianSelectionLease(Objects.requireNonNull(s),Objects.requireNonNull(a),Objects.requireNonNull(p))
-            :new GuardianSelectionLease(null,null,null);
+        return enabled?new GuardianSelectionLease(Objects.requireNonNull(s),Objects.requireNonNull(a),Objects.requireNonNull(p),GEOMETRY)
+            :new GuardianSelectionLease(null,null,null,GEOMETRY);
+    }
+    static GuardianSelectionLease lateCandidateOnly(boolean enabled,MinecraftServer s,FabricArrivalClassSnapshot.Admission a,Authority p){
+        return enabled?new GuardianSelectionLease(Objects.requireNonNull(s),Objects.requireNonNull(a),Objects.requireNonNull(p),LateCommercialRehearsalAdmission.GEOMETRY)
+            :new GuardianSelectionLease(null,null,null,LateCommercialRehearsalAdmission.GEOMETRY);
     }
     private static int score(class_269 b,class_9015 who,String k){
         class_266 o=b.method_1170(k);if(o==null)return MISSING;
@@ -111,13 +117,13 @@ final class GuardianSelectionLease {
             if(leave<0||existing!=MISSING&&existing!=leave)return Outcome.REFUSED;
             var request=new Request(server,w,p,handler,session,tick,saved,realm,role);
             var proof=authority.current(request);
-            if(!scope(proof,request))return Outcome.REFUSED;
+            if(!scope(proof,request,geometry))return Outcome.REFUSED;
             return transaction(new Port(){
                 public boolean valid(){
                     if(!live(w,p,tick)||w.method_8510()!=saved||p.field_13987!=handler
                         ||!session.equals(admission.current(server,w,p,handler,tick))||p.method_14248().method_15025(stat)!=leave)return false;
                     var current=authority.current(request);
-                    return scope(current,request)&&current.sessionCode==proof.sessionCode;
+                    return scope(current,request,geometry)&&current.sessionCode==proof.sessionCode;
                 }
                 public boolean clearSeen(){clear(board,p,"owg6_seen");return score(board,p,"owg6_seen")==MISSING;}
                 public boolean setSession(int n){set(board,p,"owg6_session",n);return score(board,p,"owg6_session")==n;}

@@ -20,14 +20,17 @@ final class SignedPopulationJournal implements AutoCloseable {
     static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
     private static final long MAX_BYTES=2048;
     enum Phase { EMPTY, PENDING, BOUND }
-    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap,boolean currentMap) {
-        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site){this(deployment,retainedWorld,site,false,false,false);}
-        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap){this(deployment,retainedWorld,site,laterMap,false,false);}
-        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap){this(deployment,retainedWorld,site,laterMap,finalMap,false);}
+    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap,boolean currentMap,boolean commercialMap) {
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site){this(deployment,retainedWorld,site,false,false,false,false);}
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap){this(deployment,retainedWorld,site,laterMap,false,false,false);}
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap){this(deployment,retainedWorld,site,laterMap,finalMap,false,false);}
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap,boolean currentMap){this(deployment,retainedWorld,site,laterMap,finalMap,currentMap,false);}
         boolean valid(){return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)&&site!=null
+            &&!(commercialMap&&(laterMap||finalMap||currentMap))&&(!commercialMap||SignedPopulationCommercialMap.localPin(site)!=null)
             &&!(laterMap&&finalMap)&&!(currentMap&&(laterMap||finalMap))&&(!laterMap||SignedPopulationLateMap.localPin(site)!=null)
             &&(!finalMap||SignedPopulationFinalMap.localPin(site)!=null)&&(!currentMap||SignedPopulationCurrentMap.localPin(site)!=null);}
         String header(){
+            if(commercialMap)return "ORIGINS-SIGNED-POP-V5 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "+SignedPopulationCommercialMap.ARCHIVE+" "+SignedPopulationCommercialMap.localPin(site);
             if(currentMap)return "ORIGINS-SIGNED-POP-V4 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "+SignedPopulationCurrentMap.ARCHIVE+" "+SignedPopulationCurrentMap.localPin(site);
             if(finalMap)return "ORIGINS-SIGNED-POP-V3 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "
                 +SignedPopulationFinalMap.ARCHIVE+" "+SignedPopulationFinalMap.localPin(site);

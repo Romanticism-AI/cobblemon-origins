@@ -1,0 +1,243 @@
+{
+  "byteIdenticalCandidateAndCodecRepeat": true,
+  "geometry": {
+    "addedNativeBlocks": 19712,
+    "authoredFamilies": {
+      "broken west rain screen": 14,
+      "continuous ridge tie": 39,
+      "dressed old training court floor": 6006,
+      "long roof tie beam": 16,
+      "low broken rear retaining wall": 10,
+      "mossy terrain shoulder": 11242,
+      "paired training entrance stone pier": 16,
+      "pitched rain shelter roof": 117,
+      "rooted entrance lintel": 10,
+      "rooted natural floodplain berm": 2198,
+      "sheltered storage bench": 8,
+      "stone pier and timber column": 22,
+      "visible stepped rafter": 12,
+      "weathered entrance cap": 2
+    },
+    "bed": [
+      2005,
+      81,
+      966
+    ],
+    "bedToObserver": 8,
+    "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+    "changedPackets": [
+      861,
+      892,
+      893,
+      894,
+      924,
+      925,
+      926,
+      956,
+      957,
+      958
+    ],
+    "codec": "9d727b4a1304d185d101b40af4d778fcf60f89e4a4ff884e0bf774ee45772b67",
+    "eastRetreat": 19,
+    "installed": false,
+    "nativeClient": false,
+    "newNativeColumns": 1389,
+    "newPackets": 7,
+    "newReachableColumns": 1222,
+    "newReachableEdgeChecks": 9776,
+    "observer": [
+      2005,
+      81,
+      958
+    ],
+    "oldDistancesAllThreeOriginsExact": true,
+    "oldEastTie": [
+      2008,
+      78,
+      942
+    ],
+    "oldReachableStances": 32819,
+    "oldWestTie": [
+      2004,
+      80,
+      941
+    ],
+    "outerBermColumns": 157,
+    "outerRimReachable": false,
+    "rayDistance": 8.092,
+    "region": "region/r.3.1.mca",
+    "roadToBed": 108,
+    "roadToObserver": 100,
+    "rootContacts": 78,
+    "source": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+    "species": "F046 Machop L5 review only",
+    "unsupportedDropOverThree": 0,
+    "visualApproval": false,
+    "westRetreat": 18
+  },
+  "nativeAndGlobalAudit": {
+    "actualNativeEdgeChecks": 9776,
+    "actualNativeUnsupportedDropOverThree": 0,
+    "addedNativeBlocks": 19712,
+    "brackenwakeToBed": 522,
+    "brackenwakeToObserver": 514,
+    "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+    "exactOldVoxelsInChangedPackets": 2002,
+    "nativePlayer": false,
+    "newColumns": 1389,
+    "oldDirectReedglassToBrackenwake": 820,
+    "parent": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "reedglassToBed": 426,
+    "reedglassToObserver": 418,
+    "reedglassToRoad": 400,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 22 sections and 21,714 dry blocks.",
+  "visualDisposition": "HOLD: supported purposeful timber pavilion and training area are visible; generic rectangular portal, flat grey court and repetitive low perimeter remain, east tie visually blocked at old lower stance. Not native client.",
+  "visualEvidence": {
+    "01-old-west-training-tie": {
+      "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+      "images": {
+        "01-old-west-training-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            2004.5,
+            81.62,
+            941.5
+          ],
+          "feet": [
+            2004,
+            80,
+            941
+          ],
+          "lookAt": [
+            2005.5,
+            83.0,
+            957.5
+          ],
+          "nativeFaces": 9794,
+          "sha256": "ca281448b80431dd628654cd1cb97281e8e925336fc7ff09c209714a80596b4f"
+        },
+        "01-old-west-training-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            2004.5,
+            81.62,
+            941.5
+          ],
+          "feet": [
+            2004,
+            80,
+            941
+          ],
+          "lookAt": [
+            2005.5,
+            83.0,
+            957.5
+          ],
+          "nativeFaces": 3046,
+          "sha256": "d1745dc3123c68b12294b2cc48a29e5240d34a50c7ebd5c281a08b08ba832010"
+        }
+      }
+    },
+    "02-old-east-training-tie": {
+      "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+      "images": {
+        "02-old-east-training-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            2008.5,
+            79.62,
+            942.5
+          ],
+          "feet": [
+            2008,
+            78,
+            942
+          ],
+          "lookAt": [
+            2005.5,
+            84.0,
+            951.5
+          ],
+          "nativeFaces": 9794,
+          "sha256": "62c5404b3a67bacbc260ca5bd75c604f1d26609015df473519ae5b376e7e290b"
+        },
+        "02-old-east-training-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            2008.5,
+            79.62,
+            942.5
+          ],
+          "feet": [
+            2008,
+            78,
+            942
+          ],
+          "lookAt": [
+            2005.5,
+            84.0,
+            951.5
+          ],
+          "nativeFaces": 3046,
+          "sha256": "98d8b881b47f5eb5c166f54a0d82cda1f7ece46bb28e509ba2d333b956d0b792"
+        }
+      }
+    },
+    "04-candidate-habitat-observer": {
+      "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            2005.5,
+            82.62,
+            958.5
+          ],
+          "feet": [
+            2005,
+            81,
+            958
+          ],
+          "lookAt": [
+            1997.5,
+            83.0,
+            966.5
+          ],
+          "nativeFaces": 9794,
+          "sha256": "a8e7eb31b54a2dec971bb980d19ee348f4c6378afe742b93b8c197c3aca2b5f3"
+        }
+      }
+    },
+    "05-candidate-shelter-approach": {
+      "candidate": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            2005.5,
+            82.62,
+            953.5
+          ],
+          "feet": [
+            2005,
+            81,
+            953
+          ],
+          "lookAt": [
+            1992.5,
+            84.0,
+            965.5
+          ],
+          "nativeFaces": 9794,
+          "sha256": "860d9cddece83b299fcf43ddd855baa05590906463aef8100f90400772a66da7"
+        }
+      }
+    }
+  }
+}

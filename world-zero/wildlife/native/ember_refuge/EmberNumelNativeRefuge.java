@@ -36,6 +36,7 @@ import net.minecraft.class_8111;
 import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
+import origins.population.signed.CurrentBoundSpecimen;
 import static origins.ember.refuge.NumelRefugeDecision.*;
 
 /** One explicitly enrolled Ember Scrape F078: actual defensive retreat, no combat writer. */
@@ -52,11 +53,13 @@ final class EmberNumelNativeRefuge {
                 &&session==x.session&&nativeSpecimen==x.nativeSpecimen&&generation==x.generation&&expires==x.expires;
         }
     }
+    record CurrentBinding(UUID retainedWorld,CurrentBoundSpecimen held,String archive,String region,int realm,int level){}
     @FunctionalInterface interface PrivateEncounter {
         /** Independently reviewed native deployment, explicit current territorial opt-in and exact
          * spawned F078 encounter/instance at the exact independently reviewed Ember bench. No tag, score, packet, proximity or spawn selector is proof.
          * Must refuse other active behavior controller assignments on this specimen; memory-only. */
         Lease current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
+        default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Lease exact,CurrentBinding binding,int tick){return false;}
     }
     private record Flight(class_11 path,Cell start,Cell end,int startTick){}
     private final MinecraftServer server;
@@ -68,6 +71,7 @@ final class EmberNumelNativeRefuge {
     private final Field channel;
     private final PrivateEncounter authority;
     private final Lease lease;
+    private final CurrentBinding currentBinding;
     private final NumelRefugeDecision state=new NumelRefugeDecision();
     private volatile boolean retireRequested;
     private HuntControlSlots.Ticket control;
@@ -76,11 +80,20 @@ final class EmberNumelNativeRefuge {
     private int expectedIndex;
 
     private EmberNumelNativeRefuge(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity b,Field f,
-                    class_2535 c,PrivateEncounter h,Lease l){
-        server=s;world=w;actor=a;handler=a.field_13987;transport=c;numel=b;channel=f;authority=h;lease=l;
+                    class_2535 c,PrivateEncounter h,Lease l,CurrentBinding currentBinding){
+        server=s;world=w;actor=a;handler=a.field_13987;transport=c;numel=b;channel=f;authority=h;lease=l;this.currentBinding=currentBinding;
     }
     static synchronized EmberNumelNativeRefuge arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
                     PokemonEntity b,PrivateEncounter h){
+        return arm(requested,s,w,a,b,h,null);
+    }
+    static synchronized EmberNumelNativeRefuge armCurrent(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
+                    PokemonEntity b,PrivateEncounter h,CurrentBinding binding){
+        if(binding==null)return null;
+        return arm(requested,s,w,a,b,h,binding);
+    }
+    private static EmberNumelNativeRefuge arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,
+                    PokemonEntity b,PrivateEncounter h,CurrentBinding binding){
         if(!requested||s==null||w==null||a==null||b==null||h==null||!s.method_18854()||ACTIVE.get()!=null
             ||installed==Installed.POISONED||preparing)return null;
         preparing=true;
@@ -93,7 +106,7 @@ final class EmberNumelNativeRefuge {
             if(!securePlayer(s,w,a,a.field_13987,socket,a.method_45163()))return null;
             var lease=h.current(s,w,a,b,tick);
             if(!valid(lease,tick)||lease.generation()<=generation)return null;
-            var own=new EmberNumelNativeRefuge(s,w,a,b,field,socket,h,lease);
+            var own=new EmberNumelNativeRefuge(s,w,a,b,field,socket,h,lease,binding);
             if(!own.current(tick))return null;
             own.control=HuntControlSlots.reserve(HuntControlSlots.Kind.EMBER_REFUGE,
                 new HuntControlSlots.Scope(s,w,a,own.handler,lease.session(),b,lease.nativeSpecimen(),lease.deployment(),
@@ -180,6 +193,19 @@ final class EmberNumelNativeRefuge {
             &&l.generation()>0&&tick>=0&&l.expires()>tick&&l.expires()-(long)tick<=240;
     }
     private static boolean id(UUID x){return x!=null&&!x.equals(new UUID(0,0));}
+    static boolean profile(int realm,int level){return realm==3&&level>=1&&level<=10;}
+    private boolean boundCurrent(int tick){
+        if(currentBinding==null)return true;
+        var b=currentBinding;var held=b.held();long saved=world.method_8510();
+        return held!=null&&id(b.retainedWorld())&&profile(b.realm(),b.level())&&"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7".equals(b.archive())
+            &&"dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7".equals(b.region())
+            &&held.matches(lease.deployment(),b.retainedWorld(),"F078",numel.method_5667(),lease.nativeSpecimen().getUuid(),b.archive(),b.region(),saved)
+            &&exactRefugeLoaded(world)&&authority.approvedCurrentMap(server,world,actor,numel,lease,b,tick)
+            &&world.method_8510()==saved&&server.method_3780()==tick
+            &&original(world,numel)&&numel.getPokemon()==lease.nativeSpecimen()
+            &&securePlayer(server,world,actor,handler,transport,lease.session())
+            &&held.matches(lease.deployment(),b.retainedWorld(),"F078",numel.method_5667(),lease.nativeSpecimen().getUuid(),b.archive(),b.region(),saved);
+    }
     private boolean current(int tick){
         if(checking||retireRequested||(control!=null&&!HuntControlSlots.current(control)))return false;
         checking=true;
@@ -187,7 +213,7 @@ final class EmberNumelNativeRefuge {
             if(!runtime(server,world)||channel.get(handler)!=transport||!securePlayer(server,world,actor,handler,transport,lease.session())
                 ||!original(world,numel)||numel.getPokemon()!=lease.nativeSpecimen()||!valid(lease,tick))return false;
             var audit=authority.current(server,world,actor,numel,tick);
-            return lease.same(audit)&&server.method_3780()==tick&&!retireRequested;
+            return lease.same(audit)&&server.method_3780()==tick&&!retireRequested&&boundCurrent(tick);
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return false;}
         finally{checking=false;}
     }

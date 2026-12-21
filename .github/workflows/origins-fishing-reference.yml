@@ -33,6 +33,7 @@ on:
       - 'world-zero/encounters/guardian_loadouts.py'
       - 'world-zero/encounters/verify_guardian_loadout_abi.py'
       - 'world-zero/encounters/build_guardian_multi_review_library.py'
+      - 'world-zero/encounters/build_guardian_solo_review_library.py'
       - 'world-zero/encounters/simulate_guardian_multi.*'
       - 'world-zero/encounters/*guardian_multi_balance.py'
       - 'world-zero/wildlife/native/GuardianLoadoutObservation.java'
@@ -41,6 +42,7 @@ on:
       - 'world-zero/wildlife/native/GuardianChoiceAI*.java'
       - 'world-zero/wildlife/native/GuardianMulti*.java'
       - 'world-zero/wildlife/native/GuardianReedglassOptionalPair*.java'
+      - 'world-zero/wildlife/native/GuardianReedglassSolo*.java'
       - 'world-zero/wildlife/native/symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/test_symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/GuardianEvidence.java'
@@ -91,6 +93,8 @@ jobs:
             --candidate-jar-out "$RUNNER_TEMP/ORIGINS-Guardian-Multi-Review-Library-OFF.jar" \
             --candidate-proof-out "$RUNNER_TEMP/Guardian-Multi-Library-Build.json" \
             --engine-study-out "$RUNNER_TEMP/Guardian-Multi-Engine-Study.json" \
+            --solo-candidate-jar-out "$RUNNER_TEMP/ORIGINS-Guardian-Combined-Solo-Review-Library-OFF.jar" \
+            --solo-candidate-proof-out "$RUNNER_TEMP/Guardian-Combined-Solo-Library-Build.json" \
             | tee "$RUNNER_TEMP/Guardian-Loadout-Typed.txt"
 
       - uses: actions/upload-artifact@v4
@@ -105,6 +109,8 @@ jobs:
             ${{ runner.temp }}/ORIGINS-Guardian-Multi-Review-Library-OFF.jar
             ${{ runner.temp }}/Guardian-Multi-Library-Build.json
             ${{ runner.temp }}/Guardian-Multi-Engine-Study.json
+            ${{ runner.temp }}/ORIGINS-Guardian-Combined-Solo-Review-Library-OFF.jar
+            ${{ runner.temp }}/Guardian-Combined-Solo-Library-Build.json
           retention-days: 14
           if-no-files-found: error
 

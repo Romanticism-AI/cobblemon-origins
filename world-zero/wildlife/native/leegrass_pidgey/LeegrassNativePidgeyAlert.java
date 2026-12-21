@@ -42,6 +42,7 @@ import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
 import origins.population.signed.PidgeyBoundSpecimen;
+import origins.population.signed.CommercialBoundSpecimen;
 import static origins.leegrass.pidgey.PidgeyAlertWindow.*;
 
 /** Optional directional running-approach private alert / bounded ground retreat review, not flight, spawn or attack authority. */
@@ -49,7 +50,8 @@ final class LeegrassNativePidgeyAlert {
     private static final String ARCHIVE="255d9f797b99ac151f10de2326340f41421f990aa870b37198b20741afc16a20";
     private static final String PHYSICAL_ARCHIVE="a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301";
     private static final String COMBINED_ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
-    enum MapScope { BASE,PHYSICAL,COMBINED }
+    private static final String COMMERCIAL_ARCHIVE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
+    enum MapScope { BASE,PHYSICAL,COMBINED,COMMERCIAL }
     private static final String REGION="1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37";
     private static final AtomicReference<LeegrassNativePidgeyAlert> ACTIVE=new AtomicReference<>();
     private static long generation;
@@ -70,6 +72,8 @@ final class LeegrassNativePidgeyAlert {
         Lease current(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,int tick);
         default boolean approvedPhysicalMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
         default boolean approvedCombinedMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
+        default boolean approvedCommercialRecovery(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
         default boolean approvedRefugeRecovery(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity pidgey,Lease exact,int tick){return false;}
     }
     private record Flight(class_11 path,int tick,boolean home){}
@@ -84,6 +88,7 @@ final class LeegrassNativePidgeyAlert {
     private final Lease lease;
     private final MapScope mapScope;
     private final PidgeyBoundSpecimen bound;
+    private final CommercialBoundSpecimen commercial;
     private final boolean recoveryOnly;
     private boolean recoveryStarted;
     private final UUID account,body,pokemon;
@@ -95,17 +100,17 @@ final class LeegrassNativePidgeyAlert {
     private Flight flight;
     private int lastMovementCheck=-1;
     private LeegrassNativePidgeyAlert(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Field f,
-            class_2535 c,PrivateCandidateHost h,Lease l,HuntControlSlots.Ticket control,MapScope mapScope,PidgeyBoundSpecimen bound,boolean recoveryOnly){
-        server=s;world=w;player=a;pidgey=g;channel=f;transport=c;host=h;lease=l;slot=control;this.mapScope=mapScope;this.bound=bound;this.recoveryOnly=recoveryOnly;handler=a.field_13987;
+            class_2535 c,PrivateCandidateHost h,Lease l,HuntControlSlots.Ticket control,MapScope mapScope,PidgeyBoundSpecimen bound,CommercialBoundSpecimen commercial,boolean recoveryOnly){
+        server=s;world=w;player=a;pidgey=g;channel=f;transport=c;host=h;lease=l;slot=control;this.mapScope=mapScope;this.bound=bound;this.commercial=commercial;this.recoveryOnly=recoveryOnly;handler=a.field_13987;
         account=a.method_5667();body=g.method_5667();pokemon=l.original().getUuid();
     }
     static synchronized LeegrassNativePidgeyAlert arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
-        return arm(requested,s,w,a,g,h,MapScope.BASE,null,false);
+        return arm(requested,s,w,a,g,h,MapScope.BASE,null,null,false);
     }
     static synchronized LeegrassNativePidgeyAlert armPhysical(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
-        return arm(requested,s,w,a,g,h,MapScope.PHYSICAL,null,false);
+        return arm(requested,s,w,a,g,h,MapScope.PHYSICAL,null,null,false);
     }
     static synchronized LeegrassNativePidgeyAlert armCombined(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h){
@@ -114,15 +119,25 @@ final class LeegrassNativePidgeyAlert {
     }
     static synchronized LeegrassNativePidgeyAlert armCombinedBound(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h,PidgeyBoundSpecimen bound){
-        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,false);
+        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,null,false);
     }
     /** Separate recovery-only admission after independently verified interruption.
      * It cannot issue an alert, outbound path or new specimen. */
     static synchronized LeegrassNativePidgeyAlert armCombinedRecovery(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity g,PrivateCandidateHost h,PidgeyBoundSpecimen bound){
-        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,true);
+        return arm(requested,s,w,a,g,h,MapScope.COMBINED,bound,null,true);
     }
-    private static boolean custody(MapScope scope,PidgeyBoundSpecimen bound,class_3218 w,PokemonEntity g,Lease l){
+    static synchronized LeegrassNativePidgeyAlert armCommercialBound(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,CommercialBoundSpecimen commercial){
+        return arm(requested,s,w,a,g,h,MapScope.COMMERCIAL,null,commercial,false);
+    }
+    static synchronized LeegrassNativePidgeyAlert armCommercialRecovery(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,CommercialBoundSpecimen commercial){
+        return arm(requested,s,w,a,g,h,MapScope.COMMERCIAL,null,commercial,true);
+    }
+    private static boolean custody(MapScope scope,PidgeyBoundSpecimen bound,CommercialBoundSpecimen commercial,class_3218 w,PokemonEntity g,Lease l){
+        if(scope==MapScope.COMMERCIAL)return bound==null&&commercial!=null&&commercial.matches(l.deployment(),l.retainedWorld(),"F004",g.method_5667(),l.original().getUuid(),l.archive(),l.region(),w.method_8510());
+        if(commercial!=null)return false;
         if(scope!=MapScope.COMBINED)return bound==null;
         return bound!=null&&bound.matches(l.deployment(),l.retainedWorld(),g.method_5667(),l.original().getUuid(),
             l.archive(),l.region(),w.method_8510());
@@ -132,11 +147,15 @@ final class LeegrassNativePidgeyAlert {
             case BASE -> true;
             case PHYSICAL -> h.approvedPhysicalMap(s,w,a,g,l,t);
             case COMBINED -> h.approvedCombinedMap(s,w,a,g,l,t);
+            case COMMERCIAL -> h.approvedCommercialMap(s,w,a,g,l,t);
         };
     }
+    private static boolean recoveryApproval(MapScope scope,PrivateCandidateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity g,Lease l,int t){
+        return scope==MapScope.COMMERCIAL?h.approvedCommercialRecovery(s,w,a,g,l,t):h.approvedRefugeRecovery(s,w,a,g,l,t);
+    }
     private static LeegrassNativePidgeyAlert arm(boolean requested,MinecraftServer s,class_3218 w,
-            class_3222 a,PokemonEntity g,PrivateCandidateHost h,MapScope mapScope,PidgeyBoundSpecimen bound,boolean recoveryOnly){
-        if(!requested||mapScope==MapScope.COMBINED&&bound==null||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
+            class_3222 a,PokemonEntity g,PrivateCandidateHost h,MapScope mapScope,PidgeyBoundSpecimen bound,CommercialBoundSpecimen commercial,boolean recoveryOnly){
+        if(!requested||mapScope==MapScope.COMBINED&&bound==null||mapScope==MapScope.COMMERCIAL&&commercial==null||s==null||w==null||a==null||g==null||h==null||!s.method_18854()||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
         try{
             if(!runtime(s,w)||!versions()||a.field_13987==null||!original(w,g)||!at(g,recoveryOnly?REFUGE:BED)||!terrain(w))return null;
@@ -146,11 +165,11 @@ final class LeegrassNativePidgeyAlert {
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();
             var l=h.current(s,w,a,g,now);
-            if(!valid(l,now,mapScope)||!custody(mapScope,bound,w,g,l)||!mapApproval(mapScope,h,s,w,a,g,l,now)||recoveryOnly&&!h.approvedRefugeRecovery(s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon())return null;
+            if(!valid(l,now,mapScope)||!custody(mapScope,bound,commercial,w,g,l)||!mapApproval(mapScope,h,s,w,a,g,l,now)||recoveryOnly&&!recoveryApproval(mapScope,h,s,w,a,g,l,now)||l.serial()<=generation||l.session()!=a.method_45163()||l.original()!=g.getPokemon())return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.LEEGRASS_PIDGEY,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,l.session(),g,l.original(),l.deployment(),a.method_5667(),g.method_5667(),l.original().getUuid()));
             if(control==null)return null;
-            var self=new LeegrassNativePidgeyAlert(s,w,a,g,f,c,h,l,control,mapScope,bound,recoveryOnly);
+            var self=new LeegrassNativePidgeyAlert(s,w,a,g,f,c,h,l,control,mapScope,bound,commercial,recoveryOnly);
             boolean committed=false;
             try{
                 if(!self.current(now)||recoveryOnly&&(!self.safe()||!self.farForReturn()||!self.idleAtRefuge()))return null;
@@ -177,19 +196,19 @@ final class LeegrassNativePidgeyAlert {
             &&l.session()!=null&&l.original()!=null&&mapPins(mapScope,l.archive(),l.region())
             &&l.realm()==2&&l.level()>=2&&l.level()<=10&&l.serial()>0&&t>=0&&l.until()>t&&l.until()-(long)t<=240;
     }
-    static boolean mapPins(MapScope mapScope,String archive,String local){return mapScope!=null&&switch(mapScope){case BASE -> ARCHIVE.equals(archive);case PHYSICAL -> PHYSICAL_ARCHIVE.equals(archive);case COMBINED -> COMBINED_ARCHIVE.equals(archive);}&&REGION.equals(local);}
+    static boolean mapPins(MapScope mapScope,String archive,String local){return mapScope!=null&&switch(mapScope){case BASE -> ARCHIVE.equals(archive);case PHYSICAL -> PHYSICAL_ARCHIVE.equals(archive);case COMBINED -> COMBINED_ARCHIVE.equals(archive);case COMMERCIAL -> COMMERCIAL_ARCHIVE.equals(archive);}&&REGION.equals(local);}
     private boolean nativeBinding(int t)throws ReflectiveOperationException{
         return !closing&&server.method_3780()==t&&HuntControlSlots.current(slot)&&runtime(server,world)
             &&channel.get(handler)==transport&&securePlayer(server,world,player,handler,transport,lease.session())
             &&account.equals(player.method_5667())&&original(world,pidgey)&&lease.original()==pidgey.getPokemon()
-            &&body.equals(pidgey.method_5667())&&pokemon.equals(pidgey.getPokemon().getUuid())&&valid(lease,t,mapScope)&&custody(mapScope,bound,world,pidgey,lease)&&terrain(world);
+            &&body.equals(pidgey.method_5667())&&pokemon.equals(pidgey.getPokemon().getUuid())&&valid(lease,t,mapScope)&&custody(mapScope,bound,commercial,world,pidgey,lease)&&terrain(world);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(checking||closing)return false;
         checking=true;
         try{return nativeBinding(t)&&lease.same(host.current(server,world,player,pidgey,t))
             &&mapApproval(mapScope,host,server,world,player,pidgey,lease,t)
-            &&(!recoveryOnly||host.approvedRefugeRecovery(server,world,player,pidgey,lease,t))&&nativeBinding(t);}
+            &&(!recoveryOnly||recoveryApproval(mapScope,host,server,world,player,pidgey,lease,t))&&nativeBinding(t);}
         finally{checking=false;}
     }
     private static boolean runtime(MinecraftServer s,class_3218 w){

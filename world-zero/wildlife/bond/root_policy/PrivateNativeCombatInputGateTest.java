@@ -43,6 +43,10 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.FOG_LENS.windup!=8||Skill.GASTLY_NIGHT_SHADE.windup!=6||Skill.FOGFOLD.windup!=11||Skill.FOG_LENS.role!=Role.MAGE||Skill.GASTLY_NIGHT_SHADE.role!=Role.MAGE||Skill.FOGFOLD.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.GALE_PECK.windup!=4||Skill.CLOSING_PASS.windup!=8||Skill.GALE_PECK.role!=Role.HUNTER||Skill.CLOSING_PASS.role!=Role.HUNTER)throw new AssertionError();
+        if(Skill.RALLY_CHIRP.windup!=4||Skill.RALLY_CHIRP.role!=Role.HUNTER)throw new AssertionError();
+        if(Skill.DRIFTLINE.windup!=7||Skill.RETURN_LANE.windup!=7||Skill.DRIFTLINE.role!=Role.HUNTER||Skill.RETURN_LANE.role!=Role.HUNTER)throw new AssertionError();
         if(Skill.PRESSURE_VENT.windup!=9||Skill.PRESSURE_VENT.role!=Role.WARRIOR||Skill.DRAIN_PUNCH.windup!=6||Skill.LOW_SWEEP.windup!=5||Skill.DRAIN_PUNCH.role!=Role.WARRIOR||Skill.LOW_SWEEP.role!=Role.WARRIOR)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }

@@ -178,6 +178,44 @@ final class FabricPrivateLifecycle {
         return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
     }
 
+    /** Separate 31-pack late stage scope; not an installer or load command. */
+    static CombatCallbacks lateCommercialCombatCandidateOnly(boolean armed,MinecraftServer instance,Path exactArchive,
+            LateCommercialRehearsalAdmission.Authority custodyAuthority,Set<UUID> testRoster,UUID run,
+            UUID savedWorld,byte[] pseudonymKey,PrivateLifecycle.Sink sink,CombatLifecycleEvidence.Observer observer)
+            throws IOException,ReflectiveOperationException {
+        if(!armed)return new CombatCallbacks(candidateOnly(false,null,null,false,null,null,null,null),new OffProof());
+        if(observer==null||!runtimePrivate(instance,LateCommercialRehearsalAdmission.LEVEL)||instance.method_3788()!=0
+            ||testRoster==null||testRoster.isEmpty()||testRoster.size()>2||testRoster.contains(new UUID(0,0))
+            ||!lateCommercialArchive(exactArchive)
+            ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
+            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1"))
+            throw new IOException("unverified late commercial private combat deployment");
+        BooleanSupplier custody=()->LateCommercialRehearsalAdmission.verified(custodyAuthority,instance,run,savedWorld,instance.method_3780());
+        if(!custody.getAsBoolean())throw new IOException("late commercial independent deployment custody missing");
+        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,
+            LateCommercialRehearsalAdmission.LEVEL,LateCommercialRehearsalAdmission.GEOMETRY);
+        return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
+    }
+    static GuardianSelectionLease lateGuardianSelectionOnly(boolean armed,MinecraftServer instance,
+            CombatLifecycleEvidence evidence,GuardianSelectionLease.Authority authority) throws IOException {
+        if(!armed)return GuardianSelectionLease.lateCandidateOnly(false,null,null,null);
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!proof.boundTo(instance)
+            ||!LateCommercialRehearsalAdmission.GEOMETRY.equals(proof.owner.geometry)
+            ||!LateCommercialRehearsalAdmission.LEVEL.equals(proof.owner.levelName)
+            ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean()||authority==null)
+            throw new IOException("unverified late commercial Guardian selection deployment");
+        return GuardianSelectionLease.lateCandidateOnly(true,instance,proof.owner::profileAdmission,authority);
+    }
+    static FabricHuntProgressionSnapshot lateHuntProgressionOnly(boolean armed,MinecraftServer instance,
+            CombatLifecycleEvidence evidence) throws IOException {
+        if(!armed)return FabricHuntProgressionSnapshot.candidateOnly(false,null,null);
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!proof.boundTo(instance)
+            ||!LateCommercialRehearsalAdmission.GEOMETRY.equals(proof.owner.geometry)
+            ||!LateCommercialRehearsalAdmission.LEVEL.equals(proof.owner.levelName)
+            ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean())
+            throw new IOException("unverified late hunt progression lifecycle");
+        return FabricHuntProgressionSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission);
+    }
     /** The only regional Guardian lease source from an exact internally
      * created callback proof. No arbitrary caller-supplied admission interface. */
     static GuardianSelectionLease regionalGuardianSelectionOnly(boolean armed,MinecraftServer instance,
@@ -189,6 +227,17 @@ final class FabricPrivateLifecycle {
             ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean()||authority==null)
             throw new IOException("unverified regional Guardian selection deployment");
         return GuardianSelectionLease.candidateOnly(true,instance,proof.owner::profileAdmission,authority);
+    }
+    /** Exact internal regional lifecycle custody, never a caller-provided fake profile admission. */
+    static FabricHuntProgressionSnapshot regionalHuntProgressionOnly(boolean armed,MinecraftServer instance,
+            CombatLifecycleEvidence evidence) throws IOException {
+        if(!armed)return FabricHuntProgressionSnapshot.candidateOnly(false,null,null);
+        if(!(evidence instanceof CurrentProof proof)||instance==null||!proof.boundTo(instance)
+            ||!RegionalStagedRehearsalAdmission.GEOMETRY.equals(proof.owner.geometry)
+            ||!RegionalStagedRehearsalAdmission.LEVEL.equals(proof.owner.levelName)
+            ||!runtimePrivate(instance,proof.owner.levelName)||!proof.owner.currentCustody.getAsBoolean())
+            throw new IOException("unverified regional hunt progression lifecycle");
+        return FabricHuntProgressionSnapshot.candidateOnly(true,instance,proof.owner::profileAdmission);
     }
     private static Callbacks bridge(MinecraftServer instance,Set<UUID> testRoster,UUID run,
                 byte[] pseudonymKey,PrivateLifecycle.Sink sink,BooleanSupplier currentCustody)
@@ -227,6 +276,7 @@ final class FabricPrivateLifecycle {
     static boolean expandedArchive(Path p) throws IOException { return archiveMatches(p,ExpandedRehearsalAdmission.ARCHIVE); }
     static boolean successorArchive(Path p) throws IOException { return archiveMatches(p,SuccessorRehearsalAdmission.ARCHIVE); }
     static boolean regionalArchive(Path p) throws IOException { return archiveMatches(p,RegionalStagedRehearsalAdmission.ARCHIVE); }
+    static boolean lateCommercialArchive(Path p) throws IOException { return archiveMatches(p,LateCommercialRehearsalAdmission.ARCHIVE); }
     private static boolean archiveMatches(Path p,String pin) throws IOException {
         if(p==null || !Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>96_000_000) return false;
         try(var stream=Files.newInputStream(p,LinkOption.NOFOLLOW_LINKS)) {

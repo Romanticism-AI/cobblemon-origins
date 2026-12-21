@@ -15,7 +15,7 @@ def encode_plan(p):
     # by the durable ledger. This serializer does not confer mutation authority.
     r=p.request;b=p.before
     need(type(p) is Plan and p.before_sha==snapsha(b) and p.after_sha==snapsha(p.after),'exact sealed snapshots required')
-    return canonical([line(PLAN,r.nonce,r.owner,r.world,r.session,r.tick,b.revision,b.last_nonce or '-',b.selected,r.recipe,r.grade,p.before_sha,p.after_sha,p.output_slot),
+    return canonical([line(PLAN,r.nonce,r.owner,r.world,r.session,r.tick,b.revision,b.last_nonce or '-',b.selected,r.recipe,r.grade,p.before_sha,p.after_sha,p.output_slot,p.stage),
         progress_line('PB',b.progress),progress_line('PA',p.after.progress),*[cell_line('B',i,c) for i,c in enumerate(b.cells)],*[cell_line('A',i,c) for i,c in enumerate(p.after.cells)],
         *[line('D',*d) for d in p.debits]])
 def decode_proof(raw,p):
@@ -23,6 +23,6 @@ def decode_proof(raw,p):
     try:rows=raw.decode('ascii').split('\n')
     except UnicodeDecodeError as e:raise Refused('non-ASCII native proof') from e
     r=p.request;a=p.after;head=rows[0].split('\t')
-    expected=[PROOF,r.nonce,r.owner,r.world,r.session,str(a.revision),str(a.selected),p.before_sha,p.after_sha,'same-file-forced']
+    expected=[PROOF,r.nonce,r.owner,r.world,r.session,str(a.revision),str(a.selected),p.before_sha,p.after_sha,p.stage,'same-file-forced']
     need(len(head)==len(expected)+1 and head[:-1]==expected and hv(head[-1]) and rows[1:]==[progress_line('PA',a.progress),*[cell_line('A',i,c) for i,c in enumerate(a.cells)],''],'native proof scope, exact progress or inventory mismatch')
     return SavedCommit(r,p.before_sha,p.after_sha,a,head[-1],True,True,True)

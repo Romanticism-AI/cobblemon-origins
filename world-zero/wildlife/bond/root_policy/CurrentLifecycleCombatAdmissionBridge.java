@@ -40,6 +40,11 @@ public final class CurrentLifecycleCombatAdmissionBridge implements CombatLifecy
         if(server==null||!server.method_18854())throw new IllegalArgumentException("exact regional private scope");
         return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7");
     }
+    public static CurrentLifecycleCombatAdmissionBridge lateCommercialCandidateOnly(boolean on,MinecraftServer server,LifeTransitionAuthority transitions){
+        if(!on)return new CurrentLifecycleCombatAdmissionBridge(null,null,"");
+        if(server==null||!server.method_18854())throw new IllegalArgumentException("exact late commercial private scope");
+        return new CurrentLifecycleCombatAdmissionBridge(server,transitions,"31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9");
+    }
     /** Bind once to the exact CurrentCombatCallbacks.evidence returned by the reviewed current factory, before any callback.
      * This is composition of unregistered candidates, not an event-registration API. */
     public boolean bindEvidence(CombatLifecycleEvidence proof){

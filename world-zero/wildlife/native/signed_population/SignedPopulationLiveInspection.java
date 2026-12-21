@@ -54,6 +54,8 @@ final class SignedPopulationLiveInspection {
                                          SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedWeedle(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedCommercialMap(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedFinalMap(MinecraftServer server,class_3218 world,class_3222 actor,
@@ -81,7 +83,8 @@ final class SignedPopulationLiveInspection {
             if(held.site().proposalOnly()&&!proposalApproved(host,server,world,actor,held.site(),now)
                 ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now)
                 ||held.finalMap()&&!host.approvedFinalMap(server,world,actor,held.site(),now)
-                ||held.currentMap()&&!host.approvedCurrentMap(server,world,actor,held.site(),now))return State.REFUSED;
+                ||held.currentMap()&&!host.approvedCurrentMap(server,world,actor,held.site(),now)
+                ||held.commercialMap()&&!host.approvedCommercialMap(server,world,actor,held.site(),now))return State.REFUSED;
             var r=host.current(server,world,actor,held.site(),now);
             if(!valid(r,held,actor,session,now))return State.REFUSED;
             var first=sample(world,actor,held,now);
@@ -91,6 +94,7 @@ final class SignedPopulationLiveInspection {
                 ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now)
                 ||held.finalMap()&&!host.approvedFinalMap(server,world,actor,held.site(),now)
                 ||held.currentMap()&&!host.approvedCurrentMap(server,world,actor,held.site(),now)
+                ||held.commercialMap()&&!host.approvedCommercialMap(server,world,actor,held.site(),now)
                 ||!r.same(host.current(server,world,actor,held.site(),now))
                 ||!valid(r,held,actor,session,now)||!privateRuntime(server,world)||legacyPresent(world,held.site())
                 ||!exactActor(server,world,actor,handler,connection,session,field,held.site())

@@ -39,6 +39,7 @@ final class IcewashNativeBrace {
     private static Registration registration=Registration.NEW;
     private static long lastGeneration;
     private static boolean preparing;
+    enum Scope { HISTORICAL,LATER,CURRENT }
     private static final SignedPopulationSite SITE=SignedPopulationSite.ICEWASH_F008;
     record Seat(UUID deployment,UUID retainedWorld,Object approval,class_7822 signed,Pokemon exactPokemon,
                 IcewashBoundSpecimen bound,long generation,int until,int realm,int playerLevel) {
@@ -52,6 +53,8 @@ final class IcewashNativeBrace {
         /** Real approved Calving region/deployment, licensed native actor with actual Articuno issued
          * level 6–10, explicit opt-in and exact retained B from the proof worker. No I/O on this thread. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
+        default boolean approvedLaterMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
+        default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
     }
     private final MinecraftServer server;
     private final class_3218 world;
@@ -62,20 +65,30 @@ final class IcewashNativeBrace {
     private final Field playChannel;
     private final PrivateHost host;
     private final Seat entered;
+    private final Scope scope;
     private final IcewashBraceContact state=new IcewashBraceContact();
     private boolean checking;
     private HuntControlSlots.Ticket control;
     private final UUID actorId,entityId,pokemonId;
 
     private IcewashNativeBrace(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Field f,
-                    class_2535 c,PrivateHost h,Seat bound){
-        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;
+                    class_2535 c,PrivateHost h,Seat bound,Scope scope){
+        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;this.scope=scope;
         actorId=a.method_5667();entityId=p.method_5667();pokemonId=p.getPokemon().getUuid();
     }
 
     /** Explicit private supervisor boundary, no initializer or auto JOIN. One armed observation. */
     static synchronized IcewashNativeBrace arm(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host){
+        return arm(requested,s,w,actor,p,host,Scope.HISTORICAL);
+    }
+    static synchronized IcewashNativeBrace armReviewedLaterMap(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host){
+        return arm(requested,s,w,actor,p,host,Scope.LATER);
+    }
+    static synchronized IcewashNativeBrace armReviewedCurrentMap(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host){
+        return arm(requested,s,w,actor,p,host,Scope.CURRENT);
+    }
+    private static IcewashNativeBrace arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity p,PrivateHost host,Scope scope){
         if(!requested||s==null||w==null||actor==null||p==null||host==null||!s.method_18854()
             ||ACTIVE.get()!=null||preparing||registration==Registration.POISONED)return null;
         preparing=true;
@@ -88,8 +101,8 @@ final class IcewashNativeBrace {
             var signed=actor.method_45163();
             if(!validTransport(s,w,actor,handler,channel,signed)||!original(w,p))return null;
             var lease=host.current(s,w,actor,p,s.method_3780());
-            if(!validSeat(lease,signed,p,w,s.method_3780())||lease.generation()<=lastGeneration)return null;
-            var a=new IcewashNativeBrace(s,w,actor,p,f,channel,host,lease);
+            if(!validSeat(lease,signed,p,w,s.method_3780(),scope)||lease.generation()<=lastGeneration)return null;
+            var a=new IcewashNativeBrace(s,w,actor,p,f,channel,host,lease,scope);
             if(!a.exact())return null;
             a.control=HuntControlSlots.reserve(HuntControlSlots.Kind.ICEWASH_BRACE,
                 new HuntControlSlots.Scope(s,w,actor,handler,signed,p,lease.exactPokemon(),lease.deployment(),
@@ -133,13 +146,23 @@ final class IcewashNativeBrace {
         HuntControlSlots.markClosing(control);
         if(ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(control);
     }
-    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick){
+    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,Scope scope){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&real(x.retainedWorld())
-            &&x.realm()==1&&x.playerLevel()>=6&&x.playerLevel()<=10&&x.bound()!=null
+            &&x.realm()==1&&x.playerLevel()>=6&&x.playerLevel()<=10&&x.bound()!=null&&scopeMatches(scope,x.bound().laterMap(),x.bound().currentMap())
             &&x.bound().matches(x.deployment(),x.retainedWorld(),p.method_5667(),x.exactPokemon().getUuid(),w.method_8510())
             &&tick>=0&&x.until()>tick
             &&x.until()-(long)tick<=240;
+    }
+    static boolean scopeMatches(Scope scope,boolean later,boolean current){
+        return scope!=null&&switch(scope){case HISTORICAL -> !later&&!current;case LATER -> later&&!current;case CURRENT -> current&&!later;};
+    }
+    private boolean mapApproved(int tick){
+        if(scope==Scope.HISTORICAL)return true;
+        long saved=world.method_8510();
+        boolean approved=scope==Scope.CURRENT?host.approvedCurrentMap(server,world,player,target,entered,SignedPopulationCurrentMap.ARCHIVE,SignedPopulationCurrentMap.localPin(SITE),tick)
+            :host.approvedLaterMap(server,world,player,target,entered,SignedPopulationLateMap.ARCHIVE,SignedPopulationLateMap.localPin(SITE),tick);
+        return approved&&world.method_8510()==saved&&server.method_3780()==tick&&validSeat(entered,entered.signed(),target,world,tick,scope);
     }
     private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
     static boolean privateWorld(MinecraftServer s,class_3218 w){
@@ -182,7 +205,7 @@ final class IcewashNativeBrace {
             if(!privateWorld(server,world)||playChannel.get(handler)!=channel||!exactLoadedBed(world)
                 ||SITE.legacyPresent(n->world.method_8428().method_1170(n)!=null)||!validTransport(server,world,player,handler,channel,entered.signed())||!original(world,target))return false;
             var now=host.current(server,world,player,target,tick);
-            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick)&&server.method_3780()==tick
+            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,scope)&&mapApproved(tick)&&server.method_3780()==tick
                 &&player.field_13987==handler&&playChannel.get(handler)==channel&&actorId.equals(player.method_5667())
                 &&entityId.equals(target.method_5667())&&pokemonId.equals(target.getPokemon().getUuid())
                 &&original(world,target)&&validTransport(server,world,player,handler,channel,entered.signed());

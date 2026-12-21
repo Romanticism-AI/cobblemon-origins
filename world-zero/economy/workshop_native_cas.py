@@ -6,7 +6,7 @@ from typing import Protocol
 import json,re
 from stormfern_usable_repair_reserve import read,projected
 from profession_chains import compile_graph,canonical_pred,result,MASTER
-from iceglass_commercial_miner import (Profile,Receipt,Authority,profile as earned_profile,tool as commercial_tool,BENCH,MAX_USES,uid,integer,need,stable,Refused)
+from iceglass_commercial_miner import (SHELF_GEOMETRY,SHELF_REGION,verify_shelf_geometry,Profile,Receipt,Authority,profile as earned_profile,tool as commercial_tool,BENCH,MAX_USES,uid,integer,need,stable,Refused)
 from iceglass_slot_plan import MATERIAL_DIGESTS
 
 REVIEW='f3337de19f6841df17c07d0374fac279e5f13123aa2f74cc9aaadbbc56daa197'
@@ -15,6 +15,9 @@ WORKSHOP='b9c1df9182f192d02b43df32c75c3016b14e4ece3faea0adceb45bd0da442630'
 P='data/origins_professions/function/';REALMS=('articuno','zapdos','moltres');PROFS=('art','black','alch')
 ACTIVE=('frostiron_brace','stormfern_wrap','reedlock_poultice','blackglass_rivet','cistern_fitting')
 DOMAIN=b'origins/workshop-native-cas/1\n'
+LEGACY_STAGE='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+CURRENT_QUALIFICATION='90dc9e5bc8470a6878ead43d05e8a08739629d8edb2190bf2ddc1d647d1d4605'
+CURRENT_COMMERCIAL='889cf7b41ff257d345987e5b48a8d8da131efeb90becf7ded21e005b0964a968'
 
 def h(raw):return sha256(raw).hexdigest()
 def digest(x):return sha256(DOMAIN+x.encode()).hexdigest()
@@ -31,9 +34,10 @@ class Recipe:
     award:int;first:int;practice_min:int;exact_grade:bool;check_sha:str;court_sha:str
 
 class Book:
-    def __init__(self,graph,workshop):
+    def __init__(self,graph,workshop,*,physical_geometry=None):
         need(h(graph)==GRAPH and h(workshop)==WORKSHOP,'exact reviewed recipe graph and Workshop required');data=json.loads(graph);compile_graph(data);f=read(workshop,WORKSHOP)
         self.recipes={};self.catalog={};self.graph=GRAPH;self.workshop=WORKSHOP
+        self.stage=LEGACY_STAGE if physical_geometry is None else verify_shelf_geometry(physical_geometry)
         for r in data['recipes']:
             if r['id'] not in ACTIVE:continue
             key=r['id'];realm=r['realm'];craftprof={'Artisan':'art','Blacksmith':'black','Alchemist':'alch'}[r['profession']];exact=realm=='articuno'
@@ -77,6 +81,7 @@ class Request:
 @dataclass(frozen=True)
 class CommercialCredit:
     issuer:Receipt;smelt:Receipt;earned:Profile;native_custody_sha:str;native_same_file_verified:bool
+    geometry:str|None=None;region:str|None=None;qualification_pack:str|None=None;commercial_pack:str|None=None
 
 @dataclass(frozen=True)
 class Eligibility:
@@ -88,7 +93,7 @@ class Eligibility:
 
 @dataclass(frozen=True)
 class Plan:
-    request:Request;recipe:Recipe;before:Snapshot;after:Snapshot;before_sha:str;after_sha:str;debits:tuple;output_slot:int;award:int;credit_nonce:str|None
+    request:Request;recipe:Recipe;before:Snapshot;after:Snapshot;before_sha:str;after_sha:str;debits:tuple;output_slot:int;award:int;credit_nonce:str|None;stage:str
 
 
 def check_snapshot(book,s,request):
@@ -106,8 +111,12 @@ def check_snapshot(book,s,request):
         identity=(cell.key,cell.grade,cell.selector_sha);need(identities.get(cell.native_unit_sha,identity)==identity,'ambiguous native fingerprint classification');identities[cell.native_unit_sha]=identity
     p=s.progress;need(type(p) is Progress and type(p.rank) is tuple and len(p.rank)==3 and all(integer(v,0,2**31-2) for v in p.rank) and type(p.practice) is tuple and len(p.practice)==9 and all(integer(v,0,2**31-2) for v in p.practice) and type(p.xp) is tuple and len(p.xp)==3 and all(integer(v,0,576) for v in p.xp) and type(p.first_paid) is tuple and tuple(sorted(set(p.first_paid)))==p.first_paid and all(type(q) is int and q in (10,20,30,40,50) for q in p.first_paid),'invalid native profession progression')
 
-def credit_check(credit,request,grade):
+def credit_check(credit,request,grade,stage):
     need(type(credit) is CommercialCredit and credit.native_same_file_verified is True and hv(credit.native_custody_sha),'commercial Frostiron custody receipt absent')
+    if stage==SHELF_GEOMETRY:
+        need((credit.geometry,credit.region,credit.qualification_pack,credit.commercial_pack)==(SHELF_GEOMETRY,SHELF_REGION,CURRENT_QUALIFICATION,CURRENT_COMMERCIAL),'commercial custody must be issued and smelted by exact current physical shelf authority')
+    else:
+        need(stage==LEGACY_STAGE and all(v is None for v in (credit.geometry,credit.region,credit.qualification_pack,credit.commercial_pack)),'historical closed review must not alias current authority')
     p=credit.earned
     class Historical:
         def profile(self,owner):return p
@@ -133,7 +142,7 @@ def plan(book,request,before,eligibility):
     need(p.practice[practice_index]>=r.practice_min,'existing grade practice threshold not satisfied')
     credit=None
     if r.key=='frostiron_brace':
-        need(eligibility.forge_qualified is True,'existing forge qualification missing');credit=credit_check(eligibility.credit,request,r.grade)
+        need(eligibility.forge_qualified is True,'existing forge qualification missing');credit=credit_check(eligibility.credit,request,r.grade,book.stage)
     else:need(eligibility.credit is None,'unexpected commercial credit')
     if r.key=='reedlock_poultice' and eligibility.issued_herbal_tool:
         need(projected(eligibility.herbal_wear,counts(before,'stormfern_wrap'),counts(before,'stormfern_fiber'),r.grade,eligibility.ordinary_herbal_tool),'native reserve leaves no usable Wrap/recovery Fiber')
@@ -154,4 +163,4 @@ def plan(book,request,before,eligibility):
     progress=Progress(tuple(rank),tuple(practice),tuple(xp),tuple(sorted(set(p.first_paid)|{r.code})))
     after=replace(before,revision=before.revision+1,last_nonce=request.nonce,cells=tuple(cells),progress=progress)
     check_snapshot(book,after,request)
-    return Plan(request,r,before,after,snapsha(before),snapsha(after),tuple(debits),output,xp[pi]-p.xp[pi],credit)
+    return Plan(request,r,before,after,snapsha(before),snapsha(after),tuple(debits),output,xp[pi]-p.xp[pi],credit,book.stage)

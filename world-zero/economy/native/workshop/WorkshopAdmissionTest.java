@@ -24,6 +24,8 @@ final class WorkshopAdmissionTest{
   var settled=new WorkshopAdmission.Lease(token,nonce,seat,140,WorkshopAdmission.ALL,WorkshopAdmission.Phase.SETTLED);
   need(WorkshopAdmission.mayRelease(settled,true,true));need(!WorkshopAdmission.mayRelease(settled,true,false));
   need(WorkshopAdmission.explicitReview(false,null).admit(null,null,nonce,"stormfern_wrap",1)==null);
+  need(WorkshopAdmission.explicitPhysicalShelfReview(false,null).admit(null,null,nonce,"stormfern_wrap",1)==null);
+  var wrong=new WorkshopAdmission.Seat(seat.owner(),seat.world(),seat.session(),seat.tick(),seat.revision(),seat.realm(),seat.leaves(),WorkshopAdmission.PHYSICAL_MAP);need(!WorkshopAdmission.permitsStarted(full,plan,wrong));
   System.out.println("PASS: three courts, fifteen barrier omissions, expiry/session/leave refusal, unresolved release fence");
  }
 }

@@ -22,7 +22,7 @@ def check(ok,msg):
 def sha(path):return sha256(path.read_bytes()).hexdigest()
 
 
-def verify(inputs,java,review=None):
+def verify(inputs,java,review=None,physical_geometry=None):
     mojang,loader,intermediary=[(inputs/(n+'.jar')).resolve() for n in ('mojang','loader','intermediary')]
     fabric=(inputs/'fabric.jar').resolve()
     check(sha(fabric)==PINS['fabric'],'exact Fabric API required')
@@ -70,7 +70,7 @@ def verify(inputs,java,review=None):
         check('progress_zero='+progress_sha(Progress((0,)*3,(0,)*9,(0,)*3,())) in samefile,'native progress digest differs')
         admission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopAdmissionTest'],cwd=root,text=True,timeout=40)
         check('PASS: three courts, fifteen barrier omissions, expiry/session/leave refusal, unresolved release fence' in admission,'native admission contract failed')
-        wireVerified=False;pipeVerified=False;coordinatorVerified=False
+        wireVerified=False;pipeVerified=False;coordinatorVerified=False;currentStageVerified=False
         if review is not None:
             from workshop_native_cas import Book,read,REVIEW,plan
             from workshop_native_wire import encode_plan,decode_proof
@@ -86,6 +86,14 @@ def verify(inputs,java,review=None):
             composite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopCoordinatorTest',str(wire)],cwd=root,text=True,timeout=40)
             check('PASS: exact STARTED lease/tick/wire coordinator policy; closed host' in composite,'closed native coordinator policy failed')
             coordinatorVerified=True
+            if physical_geometry is not None:
+                currentBook=Book(raw,peer['REVIEW_ONLY/ORIGINS-Canonical-Workshops-OFF.zip'],physical_geometry=physical_geometry.read_bytes())
+                currentPlan=plan(currentBook,r,s,eligibility(currentBook,r,s));currentWire=root/'current.tsv';currentProof=root/'current-proof.tsv';currentWire.write_bytes(encode_plan(currentPlan))
+                resultCurrent=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopWireTest',str(currentWire),str(currentProof)],cwd=root,text=True,timeout=40)
+                check('PASS: exact Python Workshop wire' in resultCurrent and decode_proof(currentProof.read_bytes(),currentPlan).after==currentPlan.after,'current stage native wire/proof failed')
+                currentComposite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopCoordinatorTest',str(currentWire)],cwd=root,text=True,timeout=40)
+                check('PASS: exact STARTED lease/tick/wire coordinator policy' in currentComposite,'current stage native composite failed')
+                currentStageVerified=True
             from workshop_local_ipc import PrivateWorkshopPipe
             proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopLocalIpcTest'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
             channel=PrivateWorkshopPipe(proc,proc.pid)
@@ -96,8 +104,8 @@ def verify(inputs,java,review=None):
             finally:
                 if proc.poll() is None:proc.kill();proc.wait()
                 proc.stderr.close();channel.close()
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,currentPhysicalStageWire=currentStageVerified,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);a=p.parse_args()
-    print(json.dumps(verify(a.inputs,a.java,a.review),sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);p.add_argument('--physical-geometry',type=Path);a=p.parse_args()
+    print(json.dumps(verify(a.inputs,a.java,a.review,a.physical_geometry),sort_keys=True))

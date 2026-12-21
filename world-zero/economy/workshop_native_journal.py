@@ -8,6 +8,7 @@ import workshop_native_cas as w
 from iceglass_commercial_miner import Order,Receipt,Tool,Profile
 
 SCHEMA='origins/workshop-whole-player-cas/1'
+CURRENT_SCHEMA='origins/workshop-whole-player-cas/1/physical-shelf-31db'
 
 @dataclass(frozen=True)
 class SavedCommit:
@@ -36,7 +37,7 @@ def receipt_doc(d):
 def credit_doc(d):
     if d is None:return None
     p=d['earned'];profile=Profile(**{**p,'position':tuple(p['position']),'work_receipts':tuple(p['work_receipts'])})
-    return w.CommercialCredit(receipt_doc(d['issuer']),receipt_doc(d['smelt']),profile,d['native_custody_sha'],d['native_same_file_verified'])
+    return w.CommercialCredit(receipt_doc(d['issuer']),receipt_doc(d['smelt']),profile,d['native_custody_sha'],d['native_same_file_verified'],d.get('geometry'),d.get('region'),d.get('qualification_pack'),d.get('commercial_pack'))
 def eligibility_doc(d,request):return w.Eligibility(**{**d,'request':request,'credit':credit_doc(d['credit'])})
 def stable_payload(p,e):return json.dumps({'plan':asdict(p),'eligibility':asdict(e)},sort_keys=True,separators=(',',':'))
 def decode_plan(book,raw):
@@ -56,7 +57,7 @@ def validate_saved(p,proof):
 
 class Journal:
     def __init__(self,path,world,book,*,create=False):
-        w.need(w.uid(world) and type(book) is w.Book,'exact world and Workshop book required');self.world=world;self.book=book;path=Path(path).absolute();w.need(not path.is_symlink(),'no journal symlink')
+        w.need(w.uid(world) and type(book) is w.Book,'exact world and Workshop book required');self.world=world;self.book=book;self.schema=CURRENT_SCHEMA if book.stage==w.SHELF_GEOMETRY else SCHEMA;path=Path(path).absolute();w.need(not path.is_symlink(),'no journal symlink')
         if create:
             fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
         w.need(path.is_file() and path.stat().st_nlink==1,'exact private journal file required')
@@ -65,7 +66,7 @@ class Journal:
             self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
             if create:
                 with self.tx():
-                    self.db.execute('CREATE TABLE meta(schema TEXT,world TEXT,workshop TEXT,graph TEXT)');self.db.execute('INSERT INTO meta VALUES(?,?,?,?)',(SCHEMA,world,book.workshop,book.graph))
+                    self.db.execute('CREATE TABLE meta(schema TEXT,world TEXT,workshop TEXT,graph TEXT)');self.db.execute('INSERT INTO meta VALUES(?,?,?,?)',(self.schema,world,book.workshop,book.graph))
                     self.db.execute('CREATE TABLE accounts(owner TEXT PRIMARY KEY,revision INTEGER,last_nonce TEXT,progress_sha TEXT)')
                     self.db.execute('CREATE TABLE orders(nonce TEXT PRIMARY KEY,owner TEXT NOT NULL,stage TEXT NOT NULL CHECK(stage IN ("PREPARED","STARTED","COMMITTED")),payload TEXT NOT NULL,proof TEXT)')
                     self.db.execute('CREATE UNIQUE INDEX owner_pending ON orders(owner) WHERE stage!="COMMITTED"')
@@ -73,7 +74,7 @@ class Journal:
                 fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
                 try:os.fsync(fd)
                 finally:os.close(fd)
-            w.need(self.db.execute('SELECT schema,world,workshop,graph FROM meta').fetchall()==[(SCHEMA,world,book.workshop,book.graph)],'wrong Workshop journal world or recipe fingerprint')
+            w.need(self.db.execute('SELECT schema,world,workshop,graph FROM meta').fetchall()==[(self.schema,world,book.workshop,book.graph)],'wrong Workshop journal world or recipe fingerprint')
         except BaseException:self.db.close();raise
     @contextmanager
     def tx(self):

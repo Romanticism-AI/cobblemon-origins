@@ -144,6 +144,7 @@ public final class GuardianEvidence {
     private final Class<?> wildType, playerType, startEvent, endEvent, victoryEvent;
     private final Field playerListener, listenerConnection;
     private final Method registeredBattle;
+    private final Object singlesFormat;
     private final Publishers publishers;
     private final List<Runnable> close = new ArrayList<>();
 
@@ -156,6 +157,9 @@ public final class GuardianEvidence {
         victoryEvent=Class.forName("com.cobblemon.mod.common.api.events.battles.BattleVictoryEvent",false,l);
         var registry=Class.forName("com.cobblemon.mod.common.battles.BattleRegistry",false,l);
         registeredBattle=registry.getMethod("getBattle",UUID.class);
+        var format=Class.forName("com.cobblemon.mod.common.battles.BattleFormat",false,l);
+        var companion=format.getField("Companion").get(null);
+        singlesFormat=call(companion,"getGEN_9_SINGLES");
         publishers=new Publishers(
             Class.forName("com.cobblemon.mod.common.api.reactive.Observable",false,l),
             Class.forName("com.cobblemon.mod.common.api.reactive.ObservableSubscription",false,l),
@@ -207,13 +211,20 @@ public final class GuardianEvidence {
         if(listener==null || world==null || call(listener,"method_32311")!=player) return null;
         Object connection=listenerConnection.get(listener), signed=call(player,"method_45163");
         if(connection==null||signed==null||!Boolean.FALSE.equals(call(signed,"method_51466"))
-            ||!valid(id(signed,"comp_1085"))||!Boolean.TRUE.equals(call(connection,"method_10758")))return null;
+            ||!valid(id(signed,"comp_1085")))return null;
         Object server=call(world,"method_8503");
-        if(server==null||!Boolean.TRUE.equals(call(server,"method_3860")))return null;
+        if(server==null||!onlineNonlocal(call(server,"method_3860"),call(server,"method_3828"),
+                call(connection,"method_10758"),call(connection,"method_10756")))return null;
         Object manager=call(server,"method_3760");
         if(manager==null||manager.getClass().getMethod("method_14602",UUID.class).invoke(manager,expected)!=player)
             return null;
         return new PlayerSession(actor,player,listener,connection,signed,world);
+    }
+    static boolean soloFormat(Object expected,Object observed,Object actors,Object slots){
+        return expected!=null&&expected.equals(observed)&&Integer.valueOf(1).equals(actors)&&Integer.valueOf(1).equals(slots);
+    }
+    static boolean onlineNonlocal(Object dedicated,Object online,Object open,Object local){
+        return Boolean.TRUE.equals(dedicated)&&Boolean.TRUE.equals(online)&&Boolean.TRUE.equals(open)&&Boolean.FALSE.equals(local);
     }
     private static boolean valid(UUID id){return id!=null&&(id.getLeastSignificantBits()!=0||id.getMostSignificantBits()!=0);}
     private static boolean yes(Object o,String name) throws ReflectiveOperationException {
@@ -223,7 +234,9 @@ public final class GuardianEvidence {
         if(closed || event==null || event.getClass()!=startEvent || !publishers.current(Phase.START) || !host.serverThread())return;
         try {
             Object b=call(event,"getBattle");
-            if(!yes(b,"isPvW") || !Boolean.FALSE.equals(call(b,"getEnded")))return;
+            var nativeFormat=call(b,"getFormat");var nativeType=call(nativeFormat,"getBattleType");
+            if(!yes(b,"isPvW") || !Boolean.FALSE.equals(call(b,"getEnded"))
+                ||!soloFormat(singlesFormat,nativeFormat,call(nativeType,"getActorsPerSide"),call(nativeType,"getSlotsPerActor")))return;
             UUID id = id(b, "getBattleId"), guardian = null, pokemon = null;
             // The exact pinned start callback is dispatched after insertion.
             // A repeated or foreign start object cannot preempt this specimen.
@@ -234,7 +247,7 @@ public final class GuardianEvidence {
                 if (a.getClass() == playerType) {
                     UUID playerId=id(a,"getUuid");
                     PlayerSession session=nativeSession(a,playerId);
-                    if(session==null || players.putIfAbsent(playerId,session)!=null) return;
+                    if(session==null || ((Collection<?>)call(a,"getPokemonList")).size()!=1 || players.putIfAbsent(playerId,session)!=null) return;
                 } else if (a.getClass() == wildType && wild == null) {
                     Object bp = call(a, "getPokemon"), e = call(a, "getEntity");
                     if (e == null || !Boolean.TRUE.equals(call(e, "isUncatchable"))
@@ -255,7 +268,7 @@ public final class GuardianEvidence {
                     wild=a;
                 } else return;
             }
-            if(wild==null || wildWorld==null || !valid(guardian) || !valid(pokemon) || players.isEmpty()) return;
+            if(wild==null || wildWorld==null || !valid(guardian) || !valid(pokemon) || players.size()!=1) return;
             for(var session:players.values()) if(session.world()!=wildWorld) return;
             Instant now = host.now();
             battle.values().removeIf(x -> !x.run.expires.isAfter(now));

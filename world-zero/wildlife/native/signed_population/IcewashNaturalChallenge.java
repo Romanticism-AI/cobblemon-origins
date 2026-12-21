@@ -57,17 +57,18 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
     }
     static final class Started {
         private final PokemonBattle battle;
-        private final UUID deployment,retainedWorld,encounter,account,entity,specimen,selected;
+        private final UUID deployment,retainedWorld,encounter,account,entity,specimen,selected,battleIdentity;
         private final int tick;
         private final boolean laterMap,currentMap;
         private final long boundSavedTick;
+        private volatile boolean delivered;
         private Started(PokemonBattle b,IcewashNaturalChallenge a,UUID party,int t){
-            battle=b;deployment=a.lease.deployment();retainedWorld=a.lease.retainedWorld();
+            battle=b;battleIdentity=b.getBattleId();deployment=a.lease.deployment();retainedWorld=a.lease.retainedWorld();
             encounter=a.lease.encounter();account=a.actor.method_5667();entity=a.target.method_5667();
             specimen=a.lease.original().getUuid();selected=party;tick=t;laterMap=a.lease.binding().laterMap();
             currentMap=a.lease.binding().currentMap();boundSavedTick=a.lease.binding().boundSavedTick();
         }
-        UUID battleId(){return battle.getBattleId();}
+        UUID battleId(){return battleIdentity;}
         UUID deployment(){return deployment;}
         UUID retainedWorld(){return retainedWorld;}
         UUID encounter(){return encounter;}
@@ -80,7 +81,7 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
         boolean currentMap(){return currentMap;}
         /** Exact real accepted native start identity only; never terminal victory or reward. */
         SignedPopulationBoundDefeat.Claim currentDefeatClaim(){
-            if(!currentMap)return null;
+            if(!currentMap||!delivered)return null;
             var claim=new SignedPopulationBoundDefeat.Claim(deployment,retainedWorld,entity,specimen,encounter,account,battleId(),boundSavedTick);
             return claim.valid()?claim:null;
         }
@@ -304,9 +305,11 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
         observedRoster=null;
         try{
             int now=server.method_3780();
-            return result!=null&&packet!=null&&roster!=null
-                &&IcewashChallengeLifetime.mayWait(now,lease.expires(),true,result.tick(),true)
-                &&current(now)&&roster.same(validate(packet,result.battle))?result:null;
+            if(result==null||packet==null||roster==null
+                ||!IcewashChallengeLifetime.mayWait(now,lease.expires(),true,result.tick(),true)
+                ||!current(now)||!roster.same(validate(packet,result.battle)))return null;
+            result.delivered=true; // only exact real one-time native handoff
+            return result;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError unavailable){return null;}
         finally{close();} // one-time read retires its shared hunt control, even if validation failed.
     }

@@ -78,6 +78,12 @@ public final class SignedPopulationCurrentMapTest {
                     need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,107));
                 }
                 need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                if(site==SignedPopulationSite.RUSHWATER_F059)try(var h=RushwaterBoundOriginal.openReviewedCurrentMap(p,deployment,world,true,true,true,true)){
+                    need(h.currentMap()&&h.matchesCurrent(deployment,world,t.original.entity(),t.original.pokemon(),108,108,SignedPopulationCurrentMap.ARCHIVE,region));
+                    need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),108,108));
+                    need(!h.matchesCurrent(deployment,world,t.original.entity(),t.original.pokemon(),108,107,SignedPopulationCurrentMap.ARCHIVE,region));
+                    need(!h.matchesCurrent(deployment,world,t.original.entity(),t.original.pokemon(),108,108,SignedPopulationFinalMap.ARCHIVE,region));
+                }
                 if(site.weedleProposal())try(var h=WeedleFinalBoundSpecimen.openReviewedCurrent(p,deployment,world,true,true,true,true)){
                     need(h.currentMap()&&!h.finalMap()&&h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
                     need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationFinalMap.ARCHIVE,region,108));

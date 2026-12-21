@@ -1,0 +1,17 @@
+# Fulgar approach — mid-L5 Training Terrace, OFF
+
+Direct additive review on exact Articuno V2 geometric working predecessor 9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc. The existing middle Zapdos route between Reedglass Fracture Lee and Brackenwake Hollow has an 820 exact dry edges. The old midpoint road (2002,79,861) reaches the unoccupied southern river margin, so the site adds a distinct human training ruin rather than replacing the signed Fulgar survey ruin or paving the old central floodplain. No old voxel is replaced.
+
+F046 Machop L5 proposal only. The old open riverbank gains a rooted, irregular raised moss/tuff terrace, broad open cross-traffic training court with an andesite 3×3 clear bed, two route contacts, stone entrance framing, supported timber rain shelter, stone footings, roof ridge/tie beams, weathered screen/storage benches and low rear retaining course. The observer at (2005,81,958) has an 8.092-block exact dry sightline to bed (2005,81,966); midpoint road→bed108, observer100, bed→observer8. Separate exits: west18 and east19 steps. Full Cook-aware native route audit: Reedglass→bed426, Brackenwake→bed522, observer418/514; exact prior direct 820 unchanged. All 42 signed route distances, 14 physical Cook cells, 54 unrelated native regions and 2,002 old changed-packet voxels unchanged. These are offline terrain measurements, not live combat approval.
+
+19,712 additive blocks in 1,389 columns, 1,222 reachable; 78 direct native old roots, whole new structure connected. 32,819 old local foothold addresses and distances retained at three actual origins, no previously disconnected old terrain is joined. Closed irregular outer berm has 157 columns and is unreachable on the normal dry walking graph. Independently decoded native edge safety uses 9,776 cardinal/diagonal edge probes, zero unsupported drops >3; early drafts failed on isolated roof ridge and three unsafe edge probes, resolved with continuous tie beam, a mask-checked rooted corner and graded east approach. Does not prove sprint/jump/native abilities or native battle.
+
+Exact candidate 264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d; changed packet codec 9d727b4a1304d185d101b40af4d778fcf60f89e4a4ff884e0bf774ee45772b67. Mojang RegionFile, NBT and block state codec 10 chunks / 22 sections / 21,714 dry blocks. Independent repeat candidate and codec byte-identical. Root independent fixed 1,735 occurrences, relative Rift Ring/drill samples and 1,983 regional guards unchanged.
+
+**Visual HOLD:** matched stock-textured old west/east standing eyes and two candidate-only standing eyes. The new pavilion is visible and genuinely rooted with deliberate roof/piers/storage, but the portal is still a generic rectangle, the court has a flat broad grey floor, and low perimeter vegetation/stone is repetitive. East approach appears obscured at its original lower stance even though its distinct grade/retreat tests pass. Not native graphical evidence or a visual approval. No runtime, spawn, wildlife authority, drops, loot, resource or installation approval.
+
+```
+python -B world-zero/continental/fulgar_final_training_terrace.py PARENT.zip MASK.json.gz CATALOG.json CANDIDATE.zip CODEC.zip
+python -B world-zero/qa/verify_fulgar_final_training_terrace.py PARENT.zip CANDIDATE.zip SIGNED-ROUTES.json
+python -B world-zero/qa/verify_anvil_with_minecraft.py CODEC.zip --server-jar SERVER.jar
+```

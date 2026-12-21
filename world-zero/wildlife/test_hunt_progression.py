@@ -67,6 +67,20 @@ class Campaign(TestCase):
             with self.assertRaises(Refused):_ProjectionJournal(path,self.book,U(17))
         with self.assertRaises(PermissionError):open_live()
 
+    def test_separate_exact_late_stage(self):
+        raw=Path(os.environ['ORIGINS_CANONICAL_CATALOG']).read_bytes()
+        with self.assertRaises(Refused):Book(raw,late_stage=b'old or unreviewed')
+        stage=os.environ.get('ORIGINS_LATE_STAGE')
+        if not stage:self.skipTest('exact late staged artifact not supplied')
+        latest=Book(raw,late_stage=Path(stage).read_bytes());self.assertEqual(latest.geometry,LATE_GEOMETRY)
+        p=self.player();h=self.evidence(p)
+        with self.assertRaises(Refused):latest.decide(p,h)
+        current=replace(h,geometry=LATE_GEOMETRY)
+        with self.assertRaises(Refused):self.book.decide(p,current)
+        self.assertEqual(latest.decide(p,current).xp,4)
+        with TemporaryDirectory() as td:
+            path=Path(td)/'xp.sqlite';j=_ProjectionJournal(path,self.book,p.world);j.close()
+            with self.assertRaises(Refused):_ProjectionJournal(path,latest,p.world)
     def test_all_planned_level_bands_have_choices(self):
         for realm in REALMS:
             for lv in range(3,10):

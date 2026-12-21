@@ -5,6 +5,9 @@ does not create a host, mutate an inventory, or register a server callback.
 Legacy or supervised tool/material identity never qualifies.
 """
 from contextlib import contextmanager
+from hashlib import sha256
+from io import BytesIO
+from zipfile import ZipFile
 from dataclasses import asdict, dataclass, replace
 import json
 import os
@@ -15,6 +18,10 @@ from uuid import UUID, uuid4
 
 SCHEMA = 'origins/iceglass-commercial-miner/2'
 GEOMETRY = 'b24e016d37e6d3836f200a092e0f5d2453464c45a4ba98ed507d6542d9acdeb8'
+CURRENT_GEOMETRY = '02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+SHELF_GEOMETRY = '31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9'
+SHELF_REGION = '5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c'
+CURRENT_SCHEMA = 'origins/iceglass-commercial-miner/2/physical-shelf-31db'
 REGION = '70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9'
 BENCH = (-1677, 117, -1654)
 FACE = (-1694, 86, -1967)
@@ -167,10 +174,24 @@ def profile(host, owner, where):
          and p.dimension == 'minecraft:overworld', 'earned Level 6 Articuno shelf work and exact living stance required')
     return p
 
-def site(host,p,where):
+def verify_current_geometry(raw):
+    need(type(raw) is bytes and sha256(raw).hexdigest()==CURRENT_GEOMETRY,"exact independently reviewed 02c stage required")
+    with ZipFile(BytesIO(raw)) as z:
+        need(sha256(z.read("region/r.-4.-4.mca")).hexdigest()==REGION,"signed commercial region changed")
+    return CURRENT_GEOMETRY
+
+def verify_shelf_geometry(raw):
+    need(type(raw) is bytes and sha256(raw).hexdigest()==SHELF_GEOMETRY,"exact physical qualification shelf required; 02c incomplete")
+    with ZipFile(BytesIO(raw)) as z:
+        need(sha256(z.read("region/r.-4.-4.mca")).hexdigest()==SHELF_REGION,"signed physical shelf region changed")
+    return SHELF_GEOMETRY
+
+def site(host,p,where,geometry=GEOMETRY):
+    need(geometry in (GEOMETRY,SHELF_GEOMETRY),"unreviewed or incomplete commercial geometry")
+    region=REGION if geometry==GEOMETRY else SHELF_REGION
     s = stable(host.site,p.world)
     need(type(s) is Site and (s.world,s.tick)==(p.world,p.tick)
-         and (s.geometry,s.region,s.face,s.stance,s.face_block)==(GEOMETRY,REGION,FACE,STANCE,'minecraft:terracotta')
+         and (s.geometry,s.region,s.face,s.stance,s.face_block)==(geometry,region,FACE,STANCE,'minecraft:terracotta')
          and s.loaded is True and s.clear_footing is True
          and ((where == BENCH and s.bench_verified is True)
               or (where == STANCE and uid(s.marker) and integer(s.marker_count,1,1))),
@@ -201,9 +222,11 @@ def decode(raw):
 
 class Journal:
     """A write-ahead reservation: unknown native outcome blocks replay/reissue."""
-    def __init__(self,path,world,*,create=False):
+    def __init__(self,path,world,*,create=False,current_geometry=None):
         need(uid(world),'exact world required')
         self.world=world
+        self.geometry=GEOMETRY if current_geometry is None else verify_shelf_geometry(current_geometry)
+        self.schema=SCHEMA if current_geometry is None else CURRENT_SCHEMA
         path=Path(path).absolute()
         need(not path.is_symlink(),'no journal symlink')
         if create:
@@ -217,19 +240,20 @@ class Journal:
             if create:
                 with self.tx():
                     self.db.execute('CREATE TABLE meta (schema TEXT,world TEXT,last_tick INTEGER)')
-                    self.db.execute('INSERT INTO meta VALUES (?,?,0)',(SCHEMA,world))
+                    self.db.execute('INSERT INTO meta VALUES (?,?,0)',(self.schema,world))
                     self.db.execute('CREATE TABLE tools (owner TEXT PRIMARY KEY, serial TEXT NOT NULL UNIQUE, uses INTEGER NOT NULL, profile_id INTEGER NOT NULL)')
                     self.db.execute('CREATE TABLE orders (nonce TEXT PRIMARY KEY,owner TEXT,action TEXT,payload TEXT,settled INTEGER NOT NULL DEFAULT 0)')
                     self.db.execute('CREATE UNIQUE INDEX one_pending ON orders(owner) WHERE settled=0')
                     self.db.execute('CREATE UNIQUE INDEX one_harvest ON orders(action) WHERE settled=0 AND action="harvest"')
                     self.db.execute('CREATE TABLE hits (nonce TEXT PRIMARY KEY)')
                     self.db.execute('CREATE TABLE native_plans (nonce TEXT PRIMARY KEY, payload TEXT NOT NULL, started INTEGER NOT NULL DEFAULT 0 CHECK(started IN (0,1)))')
+                    if self.schema==CURRENT_SCHEMA:self.db.execute('CREATE TABLE current_native_receipts (nonce TEXT PRIMARY KEY, payload TEXT NOT NULL)')
                     self.db.execute('CREATE TABLE node (id INTEGER PRIMARY KEY CHECK(id=1), due INTEGER NOT NULL, owner TEXT,session TEXT,serial TEXT,marker TEXT,hits INTEGER,last INTEGER,grade INTEGER)')
                     self.db.execute('INSERT INTO node VALUES (1,0,NULL,NULL,NULL,NULL,0,0,1)')
                 fd=os.open(path.parent,os.O_RDONLY|os.O_DIRECTORY)
                 try:os.fsync(fd)
                 finally:os.close(fd)
-            need(self.db.execute('SELECT schema,world FROM meta').fetchall()==[(SCHEMA,world)],'wrong journal schema/world')
+            need(self.db.execute('SELECT schema,world FROM meta').fetchall()==[(self.schema,world)],'wrong journal schema/world')
         except BaseException:
             self.db.close()
             raise
@@ -269,7 +293,7 @@ class Journal:
             need(self.db.execute('SELECT 1 FROM tools WHERE owner=?',(owner,)).fetchone() is None,'already earned tool; no replacement mint')
             p=profile(host,owner,BENCH)
             need(expected_profile is None or p==expected_profile,"native callback profile changed before reservation")
-            self.monotonic(p);site(host,p,BENCH)
+            self.monotonic(p);site(host,p,BENCH,self.geometry)
             i=inventory(host,p)
             need(slot in i.free_slots and i.tool is None,'empty delivery slot and no existing commercial item required')
             # Reward for exact witnessed field assessment; no training Ore/Ingot debit.
@@ -282,7 +306,7 @@ class Journal:
             p=profile(host,hit.player,STANCE)
             need(expected_profile is None or p==expected_profile,"native callback profile changed before reservation")
             self.monotonic(p)
-            s=site(host,p,STANCE);i=inventory(host,p);serial,uses=self.owned(p.player,p.profile_id)
+            s=site(host,p,STANCE,self.geometry);i=inventory(host,p);serial,uses=self.owned(p.player,p.profile_id)
             need((hit.player,hit.session,hit.world,hit.marker,hit.serial,hit.position)==
                  (p.player,p.session,p.world,s.marker,serial,STANCE) and
                  integer(hit.tick,max(0,p.tick-1),p.tick),'native strike scope mismatch')
@@ -319,7 +343,7 @@ class Journal:
         with self.tx():
             self.ensure_free(owner);p=profile(host,owner,BENCH)
             need(expected_profile is None or p==expected_profile,"native callback profile changed before reservation")
-            self.monotonic(p);site(host,p,BENCH)
+            self.monotonic(p);site(host,p,BENCH,self.geometry)
             i=inventory(host,p);serial,uses=self.owned(owner,p.profile_id)
             need(tool(i.tool,owner,serial,uses,'mainhand'),'authentic worn commercial pick required')
             stock=list(i.stock);new_uses=uses;slot=None
@@ -337,7 +361,7 @@ class Journal:
                 stock[3]+=1;slot=min(i.free_slots)
             return self.insert(Order(nonce,owner,p.session,p.world,p.tick,p.profile_id,action,serial,i.revision,i.stock,tuple(stock),uses,new_uses,slot,None))
 
-    def settle(self,host,owner):
+    def settle(self,host,owner,*,native_proof=None):
         # No re-issuing on reconnect. Only a separately recorded exact atomic
         # receipt may settle a previously reserved operation across restart.
         with self.tx():
@@ -348,6 +372,17 @@ class Journal:
                  and r.stock==o.after and r.slot==o.slot and (tool(r.tool,owner,o.serial,o.new_uses,expected_hand)
                      or o.action=='issue' and tool(r.tool,owner,o.serial,o.new_uses,'mainhand')),
                  'native receipt is not the exact conservation/condition commit')
+            if self.schema==CURRENT_SCHEMA:
+                # Current stage never settles direct legacy Receipt-only calls.
+                # Revalidate the exact durable pre-started native plan and
+                # stage-qualified saved readback within the settlement tx.
+                from iceglass_native_commit import SavedCommit,decode as decode_plan
+                from iceglass_slot_plan import verify_observed,hv
+                row=self.db.execute('SELECT payload,started FROM native_plans WHERE nonce=?',(o.nonce,)).fetchone()
+                need(row is not None and row[1]==1,'current commercial order lacks durable STARTED')
+                p=decode_plan(row[0],o);proof=native_proof
+                need(type(proof) is SavedCommit and proof.order==o and proof.geometry==self.geometry and proof.native_same_file_receipt is True and proof.durable_readback is True and hv(proof.player_save_sha256) and proof.before_sha256==p.before_sha256 and proof.after_sha256==p.after_sha256 and verify_observed(p,proof.after),'exact current physical native same-file proof required')
+                self.db.execute('INSERT INTO current_native_receipts VALUES (?,?)',(o.nonce,json.dumps(asdict(proof),sort_keys=True,separators=(',',':'))))
             if o.action=='issue':
                 self.db.execute('INSERT INTO tools VALUES (?,?,?,?)',(owner,o.serial,o.new_uses,o.profile_id))
             else:
@@ -357,3 +392,10 @@ class Journal:
                 self.db.execute('UPDATE node SET due=?,owner=NULL,session=NULL,serial=NULL,marker=NULL,hits=0,last=0,grade=1 WHERE id=1',(o.tick+RENEW,))
             self.db.execute('UPDATE orders SET settled=1 WHERE nonce=?',(o.nonce,))
             return o
+
+    def current_receipt(self,nonce):
+        need(self.schema==CURRENT_SCHEMA and uid(nonce),'exact current receipt store required')
+        with self.tx():
+            row=self.db.execute('SELECT r.payload FROM current_native_receipts r JOIN orders o ON r.nonce=o.nonce WHERE r.nonce=? AND o.settled=1',(nonce,)).fetchone()
+            need(row is not None,'current commercial durable receipt absent')
+            return row[0]

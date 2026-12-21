@@ -1,0 +1,233 @@
+{
+  "archive": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "staged": "94816d5e2e9d7577751f8fe54913da03439970f6a3ef5b19db2eecfa89630260",
+  "stagedExactRegionFiles": 55,
+  "previous": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "sites": [
+    {
+      "family": "F059",
+      "bed": [
+        933,
+        70,
+        569
+      ],
+      "observer": [
+        925,
+        70,
+        571
+      ],
+      "nativeRegion": "region/r.1.1.mca",
+      "oldRegionSha256": "276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318",
+      "regionSha256": "276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318",
+      "uniqueCells": 40,
+      "cellWitness": "4b97c74b7465d0909c605818e0bee207c81ec9dec6a2d33a4183f00649e476ff",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F028",
+      "bed": [
+        -1295,
+        105,
+        -447
+      ],
+      "observer": [
+        -1294,
+        105,
+        -455
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "oldRegionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "uniqueCells": 40,
+      "cellWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F078",
+      "bed": [
+        -1009,
+        87,
+        630
+      ],
+      "observer": [
+        -1012,
+        86,
+        623
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "oldRegionSha256": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "regionSha256": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "uniqueCells": 48,
+      "cellWitness": "a8fa9f51ba50103885cbc1a45d5bddfa793791b3d9a47e5f2e316ed75da927f9",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F008",
+      "bed": [
+        -1870,
+        116,
+        -1826
+      ],
+      "observer": [
+        -1864,
+        116,
+        -1828
+      ],
+      "nativeRegion": "region/r.-4.-4.mca",
+      "oldRegionSha256": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+      "regionSha256": "5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c",
+      "uniqueCells": 82,
+      "cellWitness": "2ce51ec736956fd445eb70b25d3e802ec47b2974c699eb812c9c5bf639258463",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F062",
+      "bed": [
+        1247,
+        63,
+        478
+      ],
+      "observer": [
+        1241,
+        64,
+        474
+      ],
+      "nativeRegion": "region/r.2.0.mca",
+      "oldRegionSha256": "082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf",
+      "regionSha256": "082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf",
+      "uniqueCells": 484,
+      "cellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+      "protectedChunks": 10,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F011",
+      "bed": [
+        -1237,
+        106,
+        -448
+      ],
+      "observer": [
+        -1243,
+        105,
+        -448
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "oldRegionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "uniqueCells": 5821,
+      "cellWitness": "3f23bb8e9fde21a1272e15862c14d19d6e860dec9c17c04eb62b49eb193d8571",
+      "protectedChunks": 5,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F010",
+      "bed": [
+        -1357,
+        111,
+        -384
+      ],
+      "observer": [
+        -1352,
+        110,
+        -384
+      ],
+      "nativeRegion": "region/r.-3.-1.mca",
+      "oldRegionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "regionSha256": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+      "uniqueCells": 60,
+      "cellWitness": "b438b0a3db22038618a1d201e8f2cde0b22e9c784bdfcf0e0e22e4712fecdfb1",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F013",
+      "bed": [
+        -1675,
+        102,
+        -1635
+      ],
+      "observer": [
+        -1669,
+        100,
+        -1624
+      ],
+      "nativeRegion": "region/r.-4.-4.mca",
+      "oldRegionSha256": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+      "regionSha256": "5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c",
+      "uniqueCells": 37,
+      "cellWitness": "a6941931bd7c652e5e7a98af535f0b36dc07a0ff47970beed442a08808a74850",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F004",
+      "bed": [
+        755,
+        72,
+        405
+      ],
+      "observer": [
+        749,
+        72,
+        403
+      ],
+      "nativeRegion": "region/r.1.0.mca",
+      "oldRegionSha256": "1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37",
+      "regionSha256": "1ceb4123cdc3f199a30c55bcfb20c1f1124e36e42bdef57f86631d9e595ced37",
+      "uniqueCells": 73,
+      "cellWitness": "b4c874da92cc19f425796c30496c31dafc937dc31ea56e2be613480e3afb37c1",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    },
+    {
+      "family": "F006",
+      "bed": [
+        -837,
+        91,
+        687
+      ],
+      "observer": [
+        -843,
+        93,
+        685
+      ],
+      "nativeRegion": "region/r.-2.1.mca",
+      "oldRegionSha256": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "regionSha256": "dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7",
+      "uniqueCells": 54,
+      "cellWitness": "a452753f3b0314a001d0e747b1681a59ef2ee1b3e30f6029821845ffdffe3269",
+      "protectedChunks": 4,
+      "changedLocalPackets": [],
+      "mismatches": [],
+      "compatible": true
+    }
+  ],
+  "excluded": [
+    "F027 separate sibling"
+  ],
+  "nativeApproved": false,
+  "migration": false
+}

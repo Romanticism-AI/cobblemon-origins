@@ -83,3 +83,74 @@ Neither comparison is an approved roster, a real native client, nor
 an actual battle start. Keep solo admission and avoid promoting either
 draft before meaningful balance work. The Lotad comparison specifically
 does not change the exact Poliwag geometry manifest.
+
+### Canonical Reedglass solo exact native review path (OFF)
+
+Unlike the separate and rejected optional pair comparison, the
+`reedglass-canonical-solo-02c.json` scope has 176 exact native witnesses
+for one original Guardian, one player, canonical combine/return and
+dry solo paths. The separately signed solo operator permit names exact
+02c map, this solo manifest, run, deployment, original player, original
+owner-bound linked lead, exact Guardian entity/Pokémon UUIDs and
+expiration. It must be distinct from the installation signature. A real
+dedicated online-mode session and existing exact installed-world trust
+are required independently; canonical room admission remains independently
+provided. No approval/key/source is created by the implementation.
+
+`GuardianReedglassSoloRoster` assembles actual native stock GEN_9_SINGLES
+with one PlayerBattleActor and one uncatchable native proposed Poliwag,
+rechecking exact lead ownership, native moves, standard form and health,
+all loaded cell states and exact original room/session. The dispatched
+plan must be the exact object minted by the roster.
+
+`GuardianReedglassSoloDispatch` is dormant and observer-only. A private
+0600 CREATE_NEW run claim is written and fsynced before the single actual
+BattleRegistry.startBattle call. Exact native registered battle sides and
+format are checked. The genuine native terminal callbacks must retain the
+same battle, one original player/channel and run, then persist a distinct
+signed `ORIGINS-REEDGLASS-SOLO-REVIEW-1` file; no canonical guardian
+receipt, no reward, no progression or player clear is emitted. Review and
+dispatch files cannot overwrite or replay. A failure after calling native
+registry produces an ambiguous HOLD rather than another start.
+
+The shared older GuardianEvidence reflective native observer now accepts
+only the exact native stock GEN_9_SINGLES and one player/one wild binding;
+the impossible legacy two-human vs one-wild native lane is refused. It
+also explicitly rejects offline-mode and local channels. Pure legacy
+model fixtures remain diagnostics, not actual battle receipts. The
+symmetric genuine 2+2 source is separate and unchanged.
+
+199 strict typed fixture/negative/durable filesystem assertions, including
+all 176 missing-witness refusals and signed permit field/alias/expiry
+refusals, plus existing lifecycle model tests pass. No actual native
+server, world installation, operator approval, authenticated player,
+battle, reward or progression was created.
+
+A separate actual bundled singles engine experiment checks the
+canonical native-Level-5 Poliwag and two **unapproved hypothetical**
+Level-3/Level-4 Poliwag comparisons (Water Gun is natural from level 1).
+13 unique same-realm roots spanning all six Stage II roles, native
+player levels 3 and 5, 32 fixed seeds each = 2,496 actual engine battles.
+The simple policy chooses maximum legal type/power/STAB, including
+known Water Absorb immunity; no MMO class skills, equipment, party,
+player healing or server effects.
+
+Selected native player level-3 results, wins/32 vs Guardian Lv3/Lv4/Lv5:
+Shinx 0/0/0; Machop 30/30/0; Riolu 32/1/0; Psyduck 32/32/0;
+Aron 0/0/0; Mareep 0/0/0; Duskull 1/0/0. Bulbasaur, Rowlet,
+Oddish, Lotad and Budew were 32/32/32. At native player level 5,
+Aron still wins 23/0/0; Duskull 32/32/4; other examples mostly win
+32/32, often in one to three turns. A blanket native guardian level
+nerf does not resolve type/role accessibility. Do not automatically
+impose a higher native Pokémon level requirement or force players to
+change root; the independent character-level admission remains.
+Further explicit counterplay, class skill integration and actual
+native-client balance testing is necessary before approval.
+
+The deterministic combined dormant review library build is separate
+from the original eight-lane JAR. It includes the exact core classes,
+three new Reedglass review/solo classes plus nested records, and both
+exact Reedglass manifests. It contains no entrypoint, Fabric metadata,
+runtime Mixin configuration, production key, test class or real
+deployment. The canonical solo and optional pair scopes are distinct;
+nothing in the combined JAR grants either permission.

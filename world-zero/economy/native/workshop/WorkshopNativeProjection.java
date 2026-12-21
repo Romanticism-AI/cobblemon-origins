@@ -13,11 +13,14 @@ import net.minecraft.class_3222;
 
 /** Exact whole-inventory native CAS projection and closed commit boundary; no host registration. */
 final class WorkshopNativeProjection {
+    static final String LEGACY_STAGE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
+    static final String PHYSICAL_STAGE="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
     record Cell(String digest,int count,String key,Integer grade){}
     record Recipe(String key,List<String> ingredients,List<Integer> counts,boolean exact){}
     record Debit(int slot,String key,int grade,int count){}
     record Plan(UUID nonce,UUID owner,UUID world,UUID session,long revision,int selected,String recipe,int grade,
-                String beforeSha,String afterSha,String beforeProgressSha,String afterProgressSha,List<Cell> before,List<Cell> after,List<Debit> debits,int outputSlot){
+                String beforeSha,String afterSha,String beforeProgressSha,String afterProgressSha,List<Cell> before,List<Cell> after,List<Debit> debits,int outputSlot,String stage){
+        Plan(UUID nonce,UUID owner,UUID world,UUID session,long revision,int selected,String recipe,int grade,String beforeSha,String afterSha,String beforeProgressSha,String afterProgressSha,List<Cell> before,List<Cell> after,List<Debit> debits,int outputSlot){this(nonce,owner,world,session,revision,selected,recipe,grade,beforeSha,afterSha,beforeProgressSha,afterProgressSha,before,after,debits,outputSlot,LEGACY_STAGE);}
         Plan { before=Collections.unmodifiableList(new ArrayList<>(before));after=Collections.unmodifiableList(new ArrayList<>(after));debits=List.copyOf(debits); }
     }
     record SaveTicket(Plan plan,Thread serverThread){}
@@ -84,7 +87,7 @@ final class WorkshopNativeProjection {
             if(remaining!=0)return null;
         }return out;
     }
-    static boolean valid(Plan p){return p!=null&&uuid(p.nonce)&&uuid(p.owner)&&uuid(p.world)&&uuid(p.session)&&p.revision>=0&&p.revision<Long.MAX_VALUE&&p.selected>=0&&p.selected<9&&p.grade>=1&&p.grade<=3&&RECIPES.containsKey(p.recipe)&&hash(p.beforeSha)&&hash(p.afterSha)&&hash(p.beforeProgressSha)&&hash(p.afterProgressSha)&&p.before.size()==41&&p.after.size()==41&&p.outputSlot>=0&&p.outputSlot<36;}
+    static boolean valid(Plan p){return p!=null&&(LEGACY_STAGE.equals(p.stage)||PHYSICAL_STAGE.equals(p.stage))&&uuid(p.nonce)&&uuid(p.owner)&&uuid(p.world)&&uuid(p.session)&&p.revision>=0&&p.revision<Long.MAX_VALUE&&p.selected>=0&&p.selected<9&&p.grade>=1&&p.grade<=3&&RECIPES.containsKey(p.recipe)&&hash(p.beforeSha)&&hash(p.afterSha)&&hash(p.beforeProgressSha)&&hash(p.afterProgressSha)&&p.before.size()==41&&p.after.size()==41&&p.outputSlot>=0&&p.outputSlot<36;}
     static class_1799[] prepare(Plan p,class_1799[] original,class_7225.class_7874 reg){
         if(!valid(p)||reg==null||!p.before.equals(read(original,reg)))return null;
         try{

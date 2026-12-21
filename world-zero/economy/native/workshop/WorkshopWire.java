@@ -77,7 +77,7 @@ final class WorkshopWire{
  static String line(String... f){return String.join("\t",f);}
  static byte[] encodeProof(Envelope e,WorkshopFabricReceipt.DurableProof nativeProof){
   if(e==null||nativeProof==null||!WorkshopNativeProjection.hash(nativeProof.fileSha())||!Objects.equals(WorkshopFabricReceipt.mark(e.plan(),e.afterProgress()),nativeProof.mark()))return null;
-  var p=e.plan();var progress=e.afterProgress();var rows=new ArrayList<String>();rows.add(line(PROOF,p.nonce().toString(),p.owner().toString(),p.world().toString(),p.session().toString(),Long.toString(p.revision()+1),Integer.toString(p.selected()),p.beforeSha(),p.afterSha(),"same-file-forced",nativeProof.fileSha()));rows.add(line("PA",csv(progress.rank()),csv(progress.practice()),csv(progress.xp()),csv(progress.firstPaid())));
+  var p=e.plan();var progress=e.afterProgress();var rows=new ArrayList<String>();rows.add(line(PROOF,p.nonce().toString(),p.owner().toString(),p.world().toString(),p.session().toString(),Long.toString(p.revision()+1),Integer.toString(p.selected()),p.beforeSha(),p.afterSha(),p.stage(),"same-file-forced",nativeProof.fileSha()));rows.add(line("PA",csv(progress.rank()),csv(progress.practice()),csv(progress.xp()),csv(progress.firstPaid())));
   for(int i=0;i<41;i++){var c=p.after().get(i);if(c==null)rows.add(line("A",Integer.toString(i),"-"));else rows.add(line("A",Integer.toString(i),c.digest(),Integer.toString(c.count()),c.key()==null?"-":c.key(),c.grade()==null?"-":c.grade().toString(),c.key()==null?"-":SELECTORS.get(c.key()+":"+c.grade())));}
   byte[] raw=(String.join("\n",rows)+"\n").getBytes(StandardCharsets.US_ASCII);return raw.length<=MAX_BYTES?raw:null;
  }
@@ -85,8 +85,8 @@ final class WorkshopWire{
   try{
    if(raw==null||raw.length<1||raw.length>MAX_BYTES)return null;for(byte b:raw)if(b<0||b==13||b<32&&b!=9&&b!=10)return null;
    String[] rows=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);if(rows.length<87||rows.length>90||!rows[rows.length-1].isEmpty())return null;
-   String[] h=fields(rows[0]);if(h.length!=14||!h[0].equals(PLAN))return null;UUID nonce=uuid(h[1]),owner=uuid(h[2]),world=uuid(h[3]),session=uuid(h[4]);long tick=number(h[5],0,Long.MAX_VALUE-40),revision=number(h[6],0,Long.MAX_VALUE-1);UUID previous=h[7].equals("-")?null:uuid(h[7]);if((revision==0)!=(previous==null)||nonce.equals(previous))return null;
-   int selected=(int)number(h[8],0,8),q=(int)number(h[10],1,3),output=(int)number(h[13],0,35);String recipe=h[9];
+   String[] h=fields(rows[0]);if(h.length!=15||!h[0].equals(PLAN))return null;UUID nonce=uuid(h[1]),owner=uuid(h[2]),world=uuid(h[3]),session=uuid(h[4]);long tick=number(h[5],0,Long.MAX_VALUE-40),revision=number(h[6],0,Long.MAX_VALUE-1);UUID previous=h[7].equals("-")?null:uuid(h[7]);if((revision==0)!=(previous==null)||nonce.equals(previous))return null;
+   int selected=(int)number(h[8],0,8),q=(int)number(h[10],1,3),output=(int)number(h[13],0,35);String recipe=h[9],stage=h[14];if(!Set.of(WorkshopNativeProjection.LEGACY_STAGE,WorkshopNativeProjection.PHYSICAL_STAGE).contains(stage))return null;
    if(!WorkshopNativeProjection.RECIPES.containsKey(recipe)||!WorkshopNativeProjection.hash(h[11])||!WorkshopNativeProjection.hash(h[12]))return null;
    var pb=progress(rows[1],"PB");var pa=progress(rows[2],"PA");var before=new ArrayList<WorkshopNativeProjection.Cell>();var after=new ArrayList<WorkshopNativeProjection.Cell>();
    for(int i=0;i<41;i++){before.add(cell(rows[3+i],"B",i));after.add(cell(rows[44+i],"A",i));}
@@ -94,7 +94,7 @@ final class WorkshopWire{
    var debits=new ArrayList<WorkshopNativeProjection.Debit>();
    for(int i=85;i<rows.length-1;i++){String[] f=fields(rows[i]);if(f.length!=5||!f[0].equals("D"))return null;debits.add(new WorkshopNativeProjection.Debit((int)number(f[1],0,40),f[2],(int)number(f[3],1,3),(int)number(f[4],1,64)));}
    if(!debits.equals(WorkshopNativeProjection.orderedDebits(WorkshopNativeProjection.RECIPES.get(recipe),before,q)))return null;
-   var p=new WorkshopNativeProjection.Plan(nonce,owner,world,session,revision,selected,recipe,q,h[11],h[12],pb.digest(),pa.digest(),before,after,debits,output);
+   var p=new WorkshopNativeProjection.Plan(nonce,owner,world,session,revision,selected,recipe,q,h[11],h[12],pb.digest(),pa.digest(),before,after,debits,output,stage);
    return transition(p,pb,pa)?new Envelope(tick,previous,pb,pa,p):null;
   }catch(RuntimeException|LinkageError refused){return null;}
  }

@@ -31,7 +31,7 @@ import net.minecraft.class_7225;
 final class WorkshopFabricReceipt {
     static final String ID="origins:workshop_atomic_progress";
     static final int LIMIT=8*1024*1024;
-    record Mark(int schema,UUID nonce,UUID owner,UUID session,UUID world,long revision,String before,String after,WorkshopProgress progress){}
+    record Mark(int schema,UUID nonce,UUID owner,UUID session,UUID world,long revision,String before,String after,WorkshopProgress progress,String stage){}
     private static final Codec<UUID> UUID_CODEC=Codec.STRING.comapFlatMap(raw->{
         try{var u=UUID.fromString(raw);return WorkshopNativeProjection.uuid(u)&&u.toString().equals(raw)?DataResult.success(u):DataResult.error(()->"invalid UUID");}
         catch(IllegalArgumentException e){return DataResult.error(()->"invalid UUID");}
@@ -40,7 +40,7 @@ final class WorkshopFabricReceipt {
         Codec.INT.fieldOf("schema").forGetter(Mark::schema),UUID_CODEC.fieldOf("nonce").forGetter(Mark::nonce),
         UUID_CODEC.fieldOf("owner").forGetter(Mark::owner),UUID_CODEC.fieldOf("session").forGetter(Mark::session),
         UUID_CODEC.fieldOf("world").forGetter(Mark::world),Codec.LONG.fieldOf("revision").forGetter(Mark::revision),
-        Codec.STRING.fieldOf("before").forGetter(Mark::before),Codec.STRING.fieldOf("after").forGetter(Mark::after),WorkshopProgress.CODEC.fieldOf("progress").forGetter(Mark::progress)
+        Codec.STRING.fieldOf("before").forGetter(Mark::before),Codec.STRING.fieldOf("after").forGetter(Mark::after),WorkshopProgress.CODEC.fieldOf("progress").forGetter(Mark::progress),Codec.STRING.fieldOf("stage").forGetter(Mark::stage)
     ).apply(x,Mark::new)).validate(m->valid(m)?DataResult.success(m):DataResult.error(()->"invalid Workshop receipt"));
     record SaveTicket(WorkshopNativeProjection.Plan plan,WorkshopProgress progress,Path directory,class_7225.class_7874 registry,Thread serverThread){}
     interface Host {
@@ -65,14 +65,14 @@ final class WorkshopFabricReceipt {
     static boolean valid(Mark m){
         return m!=null&&m.schema()==1&&WorkshopNativeProjection.uuid(m.owner())&&WorkshopNativeProjection.uuid(m.nonce())
             &&WorkshopNativeProjection.uuid(m.world())&&WorkshopNativeProjection.uuid(m.session())&&m.revision()>0
-            &&WorkshopNativeProjection.hash(m.before())&&WorkshopNativeProjection.hash(m.after())&&m.progress()!=null&&m.progress().valid();
+            &&WorkshopNativeProjection.hash(m.before())&&WorkshopNativeProjection.hash(m.after())&&m.progress()!=null&&m.progress().valid()&&(WorkshopNativeProjection.LEGACY_STAGE.equals(m.stage())||WorkshopNativeProjection.PHYSICAL_STAGE.equals(m.stage()));
     }
     static boolean descriptor(AttachmentType<Mark> t){
         return t!=null&&t.identifier().toString().equals(ID)&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==CODEC;
     }
     static Mark mark(WorkshopNativeProjection.Plan p,WorkshopProgress progress){
         if(!WorkshopNativeProjection.valid(p)||progress==null||!progress.digest().equals(p.afterProgressSha()))return null;
-        return new Mark(1,p.nonce(),p.owner(),p.session(),p.world(),p.revision()+1,p.beforeSha(),p.afterSha(),progress);
+        return new Mark(1,p.nonce(),p.owner(),p.session(),p.world(),p.revision()+1,p.beforeSha(),p.afterSha(),progress,p.stage());
     }
     static Mark extract(class_2487 root,AttachmentType<Mark> type,class_7225.class_7874 reg){
         if(root==null||!descriptor(type)||reg==null||!root.method_10573("fabric:attachments",10))return null;
@@ -144,7 +144,7 @@ final class WorkshopFabricReceipt {
             var inv=player.method_31548();
             var slots=new net.minecraft.class_1799[41];for(int i=0;i<41;i++)slots[i]=inv.method_5438(i);if(inv.field_7545!=plan.selected()||!plan.after().equals(WorkshopNativeProjection.read(slots,world.method_30349())))return null;
             var next=mark(plan,progress);if(next==null)return null;var prior=target.getAttached(type);
-            if(prior==null){if(plan.revision()!=0||!new WorkshopProgress(java.util.List.of(0,0,0),java.util.Collections.nCopies(9,0),java.util.List.of(0,0,0),java.util.List.of()).digest().equals(plan.beforeProgressSha()))return null;}else if(!valid(prior)||!prior.owner().equals(next.owner())||!prior.world().equals(next.world())||prior.revision()!=plan.revision()||prior.nonce().equals(next.nonce())||!prior.progress().digest().equals(plan.beforeProgressSha()))return null;
+            if(prior==null){if(plan.revision()!=0||!new WorkshopProgress(java.util.List.of(0,0,0),java.util.Collections.nCopies(9,0),java.util.List.of(0,0,0),java.util.List.of()).digest().equals(plan.beforeProgressSha()))return null;}else if(!valid(prior)||!prior.owner().equals(next.owner())||!prior.world().equals(next.world())||!prior.stage().equals(next.stage())||prior.revision()!=plan.revision()||prior.nonce().equals(next.nonce())||!prior.progress().digest().equals(plan.beforeProgressSha()))return null;
             Path directory=host.playerDataDirectory(world);
             if(directory==null||!directory.isAbsolute()||!directory.equals(directory.normalize())||directory.getFileName()==null
                     ||!directory.getFileName().toString().equals("playerdata")||!host.authorizedFrozen(world,player,plan))return null;

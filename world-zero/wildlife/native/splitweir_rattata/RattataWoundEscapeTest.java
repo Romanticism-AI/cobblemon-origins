@@ -46,6 +46,15 @@ public final class RattataWoundEscapeTest{
         need(!host.approvedSplitWeir(null,null,null,null,null,0));
         need(SplitWeirNativeRattataEscape.mapPins("02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7","dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7"));
         need(!SplitWeirNativeRattataEscape.mapPins("eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c","dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7"));
+        String commercial="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
+        String combined="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
+        String region="dc897bef0973da669a406ec7e4f9c13581b2d98881e7a4d09fde6345d62053f7";
+        need(SplitWeirNativeRattataEscape.mapPins(true,commercial,region));
+        need(!SplitWeirNativeRattataEscape.mapPins(true,combined,region));
+        need(!SplitWeirNativeRattataEscape.mapPins(false,commercial,region));
+        need(!SplitWeirNativeRattataEscape.mapPins(true,commercial,"wrong"));
+        need(!host.approvedCommercialMap(null,null,null,null,null,0));
+        need(SplitWeirNativeRattataEscape.armCommercialBound(true,null,null,null,null,null,null)==null);
         System.out.println(n+" actual wound pairing, western contact, native OFF, quiet return and replay cases passed");
     }
 }

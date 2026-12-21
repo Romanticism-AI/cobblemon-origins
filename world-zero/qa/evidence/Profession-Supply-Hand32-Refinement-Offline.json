@@ -1,0 +1,56 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "priorPackReplaced": false,
+  "items": [
+    {
+      "key": "frostiron_ingot",
+      "name": "Frostiron Ingot",
+      "carrier": "iron_ingot",
+      "cmd": 423214,
+      "sourceSHA256": "1ce23dca9fbf2c44815db99aaa1c7256036d720cc0ec8db4ca0b836027859145",
+      "originalNativeRGBA": "94f77f89c084f66b0b98f4c19f48af7e0a6cae42fc5b7b22aa92d81858d0a28c",
+      "firstHand32RGBA": "9554457fed0cd88a152d3872ac8601a115c2591e573620ffef8fd52a45d8c1d3",
+      "refinedHand32RGBA": "b6a02bce9725bfd7d985367a3d0568fb64b381cd9fceaca6b233e041d2becf1a",
+      "refinedNearest16RGBA": "3a1617fbff4ea2c7e0df22956615a0b41d152c81ea0c702ebd8bed01ca6e3e3f",
+      "reason": "Solid elongated steel bar with three visibly separate planes, rectangular top bevel, shadowed face and end. Frost is a small cool fissure, not the mass of the material.",
+      "visualHold": true,
+      "runtimeChanged": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "meltwater_cake",
+      "name": "Meltwater Trail Cake",
+      "carrier": "bread",
+      "cmd": 423245,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "originalNativeRGBA": "425e1ad06e14f8f792486ae04c266ca0779f6891bfb6d74110465d92df9ada4c",
+      "firstHand32RGBA": "fe8543dd76f26f4be7f1409d5e3c025d0c43b52f59fa203ebc681e9a8807b79f",
+      "refinedHand32RGBA": "1b6a7adb007bbe47b6d97b985305137c4f905c9f7056f5ecb75f0813a8774536",
+      "refinedNearest16RGBA": "b58b6b567bf7cc6d7d963aff3df08819cff7d94dd953eb2c60348d7876106a8d",
+      "reason": "Thick cut grain-cake slice with browned top and bottom crust, exposed porous golden crumb and narrow berry-toned baked seam purely as visual detail; exact River Pith recipe unchanged.",
+      "visualHold": true,
+      "runtimeChanged": false,
+      "mountAuthorized": false
+    },
+    {
+      "key": "reedlock_poultice",
+      "name": "Reedlock Poultice",
+      "carrier": "paper",
+      "cmd": 423242,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "originalNativeRGBA": "fa01a756e1e25e57ab06346458e3a17c5328b94b33f6eb0b55b0d507e8ed9ecb",
+      "firstHand32RGBA": "b9a541b3bca6e85d6770c15920c81cb32e6ae03702a7dc6a3e795dbdba3bb7fd",
+      "refinedHand32RGBA": "0b0ab619c1550dce8b6c9cb34e434f200e32d08ce89c15c451633e9199bed0d6",
+      "refinedNearest16RGBA": "7973c489de2470e4e8b7d9a71e8623c24890f777c9967f602d963796c99981ff",
+      "reason": "Soft irregular folded dressing with exposed cluster of pointed green herb sprigs and wrapped fiber tie, cloth folds offset at sides, no flat square paste icon.",
+      "visualHold": true,
+      "runtimeChanged": false,
+      "mountAuthorized": false
+    }
+  ],
+  "stockFreeReviewSHA256": "8e22ebe53d9e86e1a21db3817e23dd9021993eb9788de66bb13097431d1b528f",
+  "privateStockComparisonSHA256": "71bf71e11e09191e5985bd081bd362cd924793c2275d99fc40eebcf843a54c1b"
+}

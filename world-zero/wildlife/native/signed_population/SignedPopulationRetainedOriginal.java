@@ -82,6 +82,12 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
             throw new IOException("exact current map and independent site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,siteType.proposalOnly(),false,false,true);
     }
+    static SignedPopulationRetainedOriginal openReviewedCommercialMap(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        if(!independentMapApproval||!independentSiteApproval||SignedPopulationCommercialMap.localPin(siteType)==null)
+            throw new IOException("exact commercial successor and independent site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,siteType.proposalOnly(),false,false,false,true);
+    }
     private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap)throws IOException{
         return open(path,deployment,world,siteType,requested,independentlyAttested,allowProposal,laterMap,false);
@@ -92,7 +98,11 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     }
     private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap,boolean finalMap,boolean currentMap)throws IOException{
-        var key=new SignedPopulationJournal.Key(deployment,world,siteType,laterMap,finalMap,currentMap);
+        return open(path,deployment,world,siteType,requested,independentlyAttested,allowProposal,laterMap,finalMap,currentMap,false);
+    }
+    private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap,boolean finalMap,boolean currentMap,boolean commercialMap)throws IOException{
+        var key=new SignedPopulationJournal.Key(deployment,world,siteType,laterMap,finalMap,currentMap,commercialMap);
         if(!requested||!independentlyAttested||!key.valid()||key.site().proposalOnly()!=allowProposal)throw new IOException("exact retained site review required");
         SignedPopulationJournal j=null;
         SignedPopulationIdentityFence f=null;
@@ -119,6 +129,7 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     boolean matchesOriginal(UUID entity,UUID pokemon,long savedTick){
         return !closed&&exact.entity().equals(entity)&&exact.pokemon().equals(pokemon)&&savedTick>=exact.savedTick();
     }
+    boolean commercialMap(){return key.commercialMap();}
     boolean currentMap(){return key.currentMap();}
     boolean finalMap(){return key.finalMap();}
     boolean laterMap(){return key.laterMap();}

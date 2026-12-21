@@ -1,0 +1,98 @@
+{
+  "addedBlocks": 7,
+  "archive": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9",
+  "base": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d",
+  "blocks": [
+    [
+      [
+        -1682,
+        117,
+        -1656
+      ],
+      "minecraft:copper_ore"
+    ],
+    [
+      [
+        -1680,
+        117,
+        -1656
+      ],
+      "minecraft:iron_ore"
+    ],
+    [
+      [
+        -1679,
+        117,
+        -1657
+      ],
+      "minecraft:copper_ore"
+    ],
+    [
+      [
+        -1677,
+        117,
+        -1657
+      ],
+      "minecraft:iron_ore"
+    ],
+    [
+      [
+        -1677,
+        117,
+        -1655
+      ],
+      "minecraft:smithing_table"
+    ],
+    [
+      [
+        -1671,
+        118,
+        -1655
+      ],
+      "minecraft:iron_ore"
+    ],
+    [
+      [
+        -1671,
+        118,
+        -1653
+      ],
+      "minecraft:copper_ore"
+    ]
+  ],
+  "chunks": [
+    {
+      "added": 1,
+      "after": "0a57383c2a7f9423ee2686127aa8eac2a0e7463517c1b569ab5908e6593075c7",
+      "before": "62e166ce9d817fc095cf69368b6c9fb97020028265fecfd51e1eb55c293f9ab3",
+      "chunk": [
+        -106,
+        -104
+      ],
+      "oldExact": 1280
+    },
+    {
+      "added": 6,
+      "after": "8e6b91919ab6b68d9208180af686289ba69492c643419886694cc7e08c8c92ab",
+      "before": "d2a9557ad0ac97415a12bc18df900803d28e725d145884a3bede5d2ac884900b",
+      "chunk": [
+        -105,
+        -104
+      ],
+      "oldExact": 1280
+    }
+  ],
+  "dryBlocks": 48612539,
+  "nativePlayed": false,
+  "newRegion": "5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c",
+  "occupiedChanged": 0,
+  "oldRegion": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+  "regionsChanged": [
+    "region/r.-4.-4.mca"
+  ],
+  "runtimeActivated": false,
+  "schema": "origins/current-commercial-qualification-shelf/1",
+  "terrainChunks": 16752,
+  "unchangedRegions": 54,
+  "visualApproval": false
+}

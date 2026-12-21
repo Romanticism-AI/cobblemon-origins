@@ -10,7 +10,7 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9), DRAIN_PUNCH("F039",Role.WARRIOR,6), LOW_SWEEP("F039",Role.WARRIOR,5);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9), DRAIN_PUNCH("F039",Role.WARRIOR,6), LOW_SWEEP("F039",Role.WARRIOR,5), DRIFTLINE("F040",Role.HUNTER,7), RETURN_LANE("F040",Role.HUNTER,7), RALLY_CHIRP("F042",Role.HUNTER,4), GALE_PECK("F042",Role.HUNTER,4), CLOSING_PASS("F042",Role.HUNTER,8), FOG_LENS("F043",Role.MAGE,8), GASTLY_NIGHT_SHADE("F043",Role.MAGE,6), FOGFOLD("F043",Role.MAGE,11);
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
@@ -122,7 +122,7 @@ final class PrivateCombatInputScheduler {
             if(effect==Effect.CLOSED_POLICY&&cue.request.skill==Skill.HARVEST&&phase==Phase.FINISH){
                 release(false);return State.CLOSED_POLICY; // no native write, own Seed state unchanged
             }
-            if(effect==Effect.CONSUMED&&(cue.request.skill==Skill.PRESSURE_VENT||cue.request.skill==Skill.DRAIN_PUNCH||cue.request.skill==Skill.LOW_SWEEP)&&phase==Phase.FINISH){
+            if(effect==Effect.CONSUMED&&(cue.request.skill==Skill.PRESSURE_VENT||cue.request.skill==Skill.DRAIN_PUNCH||cue.request.skill==Skill.LOW_SWEEP||cue.request.skill==Skill.DRIFTLINE||cue.request.skill==Skill.RETURN_LANE||cue.request.skill==Skill.GALE_PECK||cue.request.skill==Skill.CLOSING_PASS||cue.request.skill==Skill.FOG_LENS||cue.request.skill==Skill.GASTLY_NIGHT_SHADE||cue.request.skill==Skill.FOGFOLD)&&phase==Phase.FINISH){
                 release(false);return State.CONSUMED; // exact cast/cooldown/Pressure release, no proven native HP hit
             }
             if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase!=Phase.START||cue.request.skill.windup==0)){

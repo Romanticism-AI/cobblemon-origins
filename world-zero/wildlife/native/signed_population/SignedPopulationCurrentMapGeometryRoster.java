@@ -28,7 +28,7 @@ final class SignedPopulationCurrentMapGeometryRoster {
             if(s==SignedPopulationSite.EMBER_F078)for(var q:new SignedPopulationSite.Feet[]{
                 new SignedPopulationSite.Feet(-1009,87,630),new SignedPopulationSite.Feet(-1009,87,631),
                 new SignedPopulationSite.Feet(-1008,87,631),new SignedPopulationSite.Feet(-1008,87,632),new SignedPopulationSite.Feet(-1008,87,633)})
-                addTread(cells,q,"*exact_previous*");
+                addTread(cells,q,"minecraft:blackstone");
             System.out.printf("SITE %s %d %d %d %d %d %d%n",s.family,s.bed.x(),s.bed.y(),s.bed.z(),s.stand.x(),s.stand.y(),s.stand.z());
             for(var e:cells.entrySet())System.out.printf("CELL %d %d %d %s%n",e.getKey().x(),e.getKey().y(),e.getKey().z(),e.getValue());
         }

@@ -1,0 +1,114 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "manualSourceSha256": "4c0cfef9d8a919af57eee0090527dc41418ab041c1198a0586109b86a9a0c086",
+  "items": [
+    {
+      "family": "F005",
+      "label": "Mindcrest Staff",
+      "sourceNameStatus": "archival_early_label_no_binding",
+      "reason": "Open asymmetric crest wings frame a faceted blue suspended focus, long practical ash haft; remove enclosed blunt octagon.",
+      "parts": 18,
+      "physicalComponents": [
+        18
+      ],
+      "pairClearance": null,
+      "inventoryRgbaSha256": "544574024ce07841753229485eb555966047405d66ededc749f319d5c0dd1b52",
+      "variants": [
+        {
+          "variant": "held",
+          "minGuiMargin": 0.79233,
+          "guiScale": 0.97,
+          "javaModel": "assets/origins_early_mindcrest_staff_held/models/item/form.json",
+          "javaModelSHA256": "07e6c6cfaf83ce8b9bcd60a10a4f27a123ebeea39daa2dd19dc60eca71e6fe3f",
+          "atlasSHA256": "128ca2a236f6d7be300f8e4663bb752e7d2d7f0a87fb0653127b5a0c07b1c783",
+          "cuboids": 18,
+          "faces": 108
+        }
+      ]
+    },
+    {
+      "family": "F006",
+      "label": "Twin Incisors",
+      "sourceNameStatus": "archival_early_label_no_binding",
+      "reason": "Separate long and short bone knives with broad flattened blades, curved sharpened edge, finger guard, true thin points rather than blunt cylindrical twigs.",
+      "parts": 24,
+      "physicalComponents": [
+        12,
+        12
+      ],
+      "pairClearance": 2.598197191274595,
+      "inventoryRgbaSha256": "035e02d08aea7de83f1b714aa88c8fbe0f63b18e27c87c7cdf635f0ce65b3798",
+      "variants": [
+        {
+          "variant": "pair",
+          "minGuiMargin": 0.78897,
+          "guiScale": 1.1,
+          "javaModel": "assets/origins_early_twin_incisors_pair/models/item/form.json",
+          "javaModelSHA256": "bbb6583bdd2dcd0b6346875acf3be5a2c361cc8b2ec102d54a81842678fccbce",
+          "atlasSHA256": "8aa479c113c03a10ed0e8fb16c3efa85ae1934459ca4a74dbdbaab4a4196f392",
+          "cuboids": 24,
+          "faces": 144
+        },
+        {
+          "variant": "left",
+          "minGuiMargin": 2.25567,
+          "guiScale": 1.21,
+          "javaModel": "assets/origins_early_twin_incisors_left/models/item/form.json",
+          "javaModelSHA256": "b0371463bf2f9b4f20f6fb2d4d9ec9b906933a3773239fa4078a018cb482c675",
+          "atlasSHA256": "8aa479c113c03a10ed0e8fb16c3efa85ae1934459ca4a74dbdbaab4a4196f392",
+          "cuboids": 12,
+          "faces": 72
+        },
+        {
+          "variant": "right",
+          "minGuiMargin": 1.10834,
+          "guiScale": 1.21,
+          "javaModel": "assets/origins_early_twin_incisors_right/models/item/form.json",
+          "javaModelSHA256": "0f3de84c473849a8a798c63ff1dd0452a49032f529554d37e4d17bb0a1b3debb",
+          "atlasSHA256": "8aa479c113c03a10ed0e8fb16c3efa85ae1934459ca4a74dbdbaab4a4196f392",
+          "cuboids": 12,
+          "faces": 72
+        }
+      ]
+    },
+    {
+      "family": "F012",
+      "label": "Abyssal Lash",
+      "sourceNameStatus": "archival_slot",
+      "reason": "Offset grip leads into a wide two-layer woven portable whip coil with visible inward free tail; replaces question-mark silhouette. Archival unresolved slot stays unresolved.",
+      "parts": 22,
+      "physicalComponents": [
+        22
+      ],
+      "pairClearance": null,
+      "inventoryRgbaSha256": "2b3b3f3846ecd7eb37cc1ac2812891174e5201281ead9fc533a3a71c9347a998",
+      "variants": [
+        {
+          "variant": "held",
+          "minGuiMargin": 1.2362,
+          "guiScale": 1.08,
+          "javaModel": "assets/origins_early_abyssal_lash_held/models/item/form.json",
+          "javaModelSHA256": "58e947d42adc9e31f6b102d05c92d79742f50aa786c699d77f6e6979839f1871",
+          "atlasSHA256": "eda73b61563e9264d7152f5f690d9cb0c4d102ec594b0431e52e073b67eac893",
+          "cuboids": 22,
+          "faces": 132
+        }
+      ]
+    }
+  ],
+  "actualOfflineRender": {
+    "engine": "Blender Cycles CPU, 8 samples, closest atlas interpolation",
+    "views": "front/rear, isolated declared GUI and held transform (not client)",
+    "reviewBoardSHA256": "ace62c20e9e63e4153743280107d2966f431ec119f76bbaeb8a3841180495486",
+    "nativeClientObserved": false,
+    "humanQualityApproved": false,
+    "reviewNotes": [
+      "Mindcrest open asymmetric crest and cut blue focus more legible than enclosed ring.",
+      "Twin Incisors pair now broad thin toothed bone knives rather than slender twigs; earlier candidate sawtooth joints rejected, retained smooth broad joint variant and narrow diamond terminal tip.",
+      "Abyssal Lash now double-layered coil and wrapped angled grip, not a question mark; archival slot unresolved."
+    ]
+  }
+}

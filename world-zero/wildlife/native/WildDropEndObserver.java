@@ -117,7 +117,7 @@ public final class WildDropEndObserver {
 
     public static AutoCloseable openSignedCurrentMapPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
-        if(consumed==null||!consumed.currentMap()||consumed.laterMap())throw new IllegalStateException("exact current map proof required");
+        if(consumed==null||!consumed.currentMap()||consumed.laterMap()||!consumed.nativeStartBound())throw new IllegalStateException("exact current map proof required");
         return open(host,loader,null,consumed,true);
     }
 
@@ -218,7 +218,7 @@ public final class WildDropEndObserver {
     }
     private static boolean mapApproved(Host host,SignedPopulationBoundDefeat bound){
         return (!bound.laterMap()||host.approvedComposedMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()))
-            &&(!bound.currentMap()||host.approvedCurrentMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()));
+            &&(!bound.currentMap()||bound.nativeStartBound()&&host.approvedCurrentMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()));
     }
     private boolean signedMatch(UUID entity,UUID pokemon,UUID participant,UUID battleId,String species,
             Object player,Object wild,Object battle,Object original){

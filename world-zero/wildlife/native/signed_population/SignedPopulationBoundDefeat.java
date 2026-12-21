@@ -38,32 +38,43 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     private final Claim exact;
     private final Path canonicalFence;
     private final String consumptionSerial;
-    private final boolean laterMap,currentMap;
+    private final boolean laterMap,currentMap,nativeStartBound;
     private final SignedPopulationJournal site;
     private final SignedPopulationIdentityFence fleet;
     private final Thread worker=Thread.currentThread();
 
     private SignedPopulationBoundDefeat(Claim exact,Path fence,String consumptionSerial,
-            SignedPopulationJournal site,SignedPopulationIdentityFence fleet,boolean laterMap,boolean currentMap){
-        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;this.laterMap=laterMap;this.currentMap=currentMap;
+            SignedPopulationJournal site,SignedPopulationIdentityFence fleet,boolean laterMap,boolean currentMap,boolean nativeStartBound){
+        this.exact=exact;canonicalFence=fence;this.consumptionSerial=consumptionSerial;this.site=site;this.fleet=fleet;this.laterMap=laterMap;this.currentMap=currentMap;this.nativeStartBound=nativeStartBound;
     }
     /** Call on the retained proof worker after separate approval. Failure never falls back to ordinary drop. */
     public static SignedPopulationBoundDefeat consumePrivate(Path siteFile,Claim exact,
             boolean privateProofRequested,boolean independentlyAttested)throws IOException{
-        return consume(siteFile,exact,privateProofRequested,independentlyAttested,false,false);
+        return consume(siteFile,exact,privateProofRequested,independentlyAttested,false,false,false);
     }
     public static SignedPopulationBoundDefeat consumeReviewedLaterMap(Path siteFile,Claim exact,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval)throws IOException{
         require(independentMapApproval,"independent composed map review required");
-        return consume(siteFile,exact,requested,independentlyAttested,true,false);
+        return consume(siteFile,exact,requested,independentlyAttested,true,false,false);
     }
     public static SignedPopulationBoundDefeat consumeReviewedCurrentMap(Path siteFile,Claim exact,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
         require(independentMapApproval&&independentSiteApproval,"independent current map and site review required");
-        return consume(siteFile,exact,requested,independentlyAttested,false,true);
+        return consume(siteFile,exact,requested,independentlyAttested,false,true,false);
+    }
+    /** Real accepted stock native challenge handoff, never a caller-supplied Claim.
+     * Call on the retained worker after the challenge's B/fleet holder releases.
+     * No terminal victory or entitlement inferred from a start. */
+    static SignedPopulationBoundDefeat consumeReviewedCurrentMapFromStart(Path siteFile,IcewashNaturalChallenge.Started start,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        require(independentMapApproval&&independentSiteApproval&&start!=null&&start.currentMap(),
+            "exact current map and real native start review required");
+        Claim claim=start.currentDefeatClaim();
+        require(claim!=null,"current native start was not actually delivered");
+        return consume(siteFile,claim,requested,independentlyAttested,false,true,true);
     }
     private static SignedPopulationBoundDefeat consume(Path siteFile,Claim exact,boolean privateProofRequested,
-            boolean independentlyAttested,boolean laterMap,boolean currentMap)throws IOException{
+            boolean independentlyAttested,boolean laterMap,boolean currentMap,boolean nativeStartBound)throws IOException{
         require(privateProofRequested&&independentlyAttested&&exact!=null&&exact.valid(),"exact signed defeat review required");
         var path=location(siteFile);
         var key=new Key(exact.deployment(),exact.retainedWorld(),ICEWASH_F008,laterMap,false,currentMap);
@@ -93,7 +104,7 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
                 parent.force(true);
             }
             j.validateRetained();f.stable();
-            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f,laterMap,currentMap);
+            var out=new SignedPopulationBoundDefeat(exact,scope.canonicalFile(),consumptionSerial(body),j,f,laterMap,currentMap,nativeStartBound);
             keep=true;
             return out;
         }finally{
@@ -107,6 +118,7 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
     public String consumptionSerial(){return consumptionSerial;}
     public boolean laterMap(){return laterMap;}
     public boolean currentMap(){return currentMap;}
+    public boolean nativeStartBound(){return nativeStartBound;}
     public String composedArchive(){return currentMap?SignedPopulationCurrentMap.ARCHIVE:laterMap?SignedPopulationLateMap.ARCHIVE:null;}
     public String composedLocalPin(){return currentMap?SignedPopulationCurrentMap.localPin(ICEWASH_F008):laterMap?SignedPopulationLateMap.localPin(ICEWASH_F008):null;}
     public Claim claim(){return exact;}

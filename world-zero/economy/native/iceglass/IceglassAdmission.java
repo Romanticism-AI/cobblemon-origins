@@ -17,6 +17,10 @@ import net.minecraft.class_9015;
 /** Closed native login/profile admission and independently enforced exclusive freeze contract. */
 final class IceglassAdmission {
     static final String GEOMETRY="b24e016d37e6d3836f200a092e0f5d2453464c45a4ba98ed507d6542d9acdeb8";
+    static final String CURRENT_GEOMETRY="31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9";
+    static final String CURRENT_PACK="889cf7b41ff257d345987e5b48a8d8da131efeb90becf7ded21e005b0964a968";
+    static final String CURRENT_REGION="5d2fa29c0a167d52b5617491651d0a53cb4dd46735222b2d695fbd4c95192e2c";
+    static final String CURRENT_QUALIFICATION="90dc9e5bc8470a6878ead43d05e8a08739629d8edb2190bf2ddc1d647d1d4605";
     static final String REGION="70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9";
     static final String PACK="f60e028563dfdac637116ddae1a17e1bfd5ebcf81375f29ca8ebb6c903968555";
     enum Site {FACE,BENCH}
@@ -30,6 +34,8 @@ final class IceglassAdmission {
     interface Host {
         /** Independent actual authenticated session/world + durable revision and installed signed stage. */
         IceglassNativeRead.Seat authenticatedSeat(class_3218 w,class_3222 p,String geometry,String region,String pack,Site site);
+        /** Current scope must independently prove all three earned real native sample work receipts and exact mounted qualification pack; old scoreboard values alone are insufficient. */
+        default boolean qualificationVerified(class_3218 w,class_3222 p,IceglassNativeRead.Seat seat,String qualification){return false;}
         /** Independently prove the exact active site/marker or native shelf shape. */
         boolean siteVerified(class_3218 w,class_3222 p,IceglassNativeRead.Seat seat,Site site);
         /** Installed barrier authority must atomically freeze every listed path.
@@ -40,13 +46,20 @@ final class IceglassAdmission {
     }
     private final Host host;
     private final Field connection;
-    private IceglassAdmission(Host host,Field connection){this.host=host;this.connection=connection;}
+    private final String geometry,region,pack;
+    private IceglassAdmission(Host host,Field connection,String geometry,String region,String pack){this.host=host;this.connection=connection;this.geometry=geometry;this.region=region;this.pack=pack;}
     static IceglassAdmission explicitReview(boolean enabled,Host host)throws ReflectiveOperationException{
-        if(!enabled)return new IceglassAdmission(null,null);
+        return selected(enabled,host,GEOMETRY,REGION,PACK);
+    }
+    static IceglassAdmission explicitCurrentReview(boolean enabled,Host host)throws ReflectiveOperationException{
+        return selected(enabled,host,CURRENT_GEOMETRY,CURRENT_REGION,CURRENT_PACK);
+    }
+    private static IceglassAdmission selected(boolean enabled,Host host,String geometry,String region,String pack)throws ReflectiveOperationException{
+        if(!enabled)return new IceglassAdmission(null,null,geometry,region,pack);
         if(host==null)throw new IllegalArgumentException("independent admission authority absent");
         var f=class_8609.class.getDeclaredField("field_45013");
         if(f.getType()!=class_2535.class||!f.trySetAccessible())throw new IllegalStateException("native peer ABI absent");
-        return new IceglassAdmission(host,f);
+        return new IceglassAdmission(host,f,geometry,region,pack);
     }
     private static int score(class_3218 w,class_9015 p,String k){
         var board=w.method_8503().method_3845();var objective=board.method_1170(k);
@@ -61,6 +74,14 @@ final class IceglassAdmission {
         double dx=p.method_23317()-x,dy=p.method_23318()-y,dz=p.method_23321()-z;
         double q=dx*dx+dy*dy+dz*dz;
         return Double.isFinite(q)&&q<=.72*.72;
+    }
+    static boolean currentShelf(class_3218 w){
+        int[][] floor={{-1682,116,-1656},{-1681,116,-1656},{-1680,116,-1656},{-1679,116,-1657},{-1678,116,-1657},{-1677,116,-1657},{-1677,116,-1655},{-1677,116,-1654},{-1671,117,-1655},{-1671,117,-1654},{-1671,117,-1653}};
+        for(int i=0;i<floor.length;i++){int[] p=floor[i];String b=i>=3&&i<=5?"tuff":"andesite";if(!block(w,p[0],p[1],p[2],b)||!block(w,p[0],p[1]+2,p[2],"air")||!block(w,p[0],p[1]+3,p[2],"air"))return false;}
+        return block(w,-1677,117,-1655,"smithing_table")&&block(w,-1677,117,-1654,"air")
+            &&block(w,-1682,117,-1656,"copper_ore")&&block(w,-1681,117,-1656,"air")&&block(w,-1680,117,-1656,"iron_ore")
+            &&block(w,-1679,117,-1657,"copper_ore")&&block(w,-1678,117,-1657,"air")&&block(w,-1677,117,-1657,"iron_ore")
+            &&block(w,-1671,118,-1653,"copper_ore")&&block(w,-1671,118,-1654,"air")&&block(w,-1671,118,-1655,"iron_ore");
     }
     static boolean level(int lv,int xp){
         int[] curve={0,1,3,6,10,15,21,28,36,45};
@@ -90,10 +111,11 @@ final class IceglassAdmission {
         if(site==Site.FACE){
             if(!near(p,-1692.5,84,-1966.5)||!block(w,-1694,86,-1967,"terracotta")||!block(w,-1693,83,-1967,"andesite")
                     ||!block(w,-1693,84,-1967,"air")||!block(w,-1693,85,-1967,"air"))return null;
-        }else if(!near(p,-1676.5,117,-1653.5)||!block(w,-1677,117,-1655,"blast_furnace"))return null;
-        var seat=host.authenticatedSeat(w,p,GEOMETRY,REGION,PACK,site);
+        }else if(!near(p,-1676.5,117,-1653.5)||!(geometry.equals(CURRENT_GEOMETRY)?currentShelf(w):block(w,-1677,117,-1655,"blast_furnace")))return null;
+        var seat=host.authenticatedSeat(w,p,geometry,region,pack,site);
         if(seat==null||!p.method_5667().equals(seat.owner())||!IceglassNativeRead.uuid(seat.session())||!IceglassNativeRead.uuid(seat.world())
                 ||seat.tick()!=w.method_8510()||seat.tick()<0||seat.tick()>Long.MAX_VALUE-40||seat.revision()<0||!host.siteVerified(w,p,seat,site))return null;
+        if(geometry.equals(CURRENT_GEOMETRY)&&!host.qualificationVerified(w,p,seat,CURRENT_QUALIFICATION))return null;
         return seat;
     }
     private static class ListNames{

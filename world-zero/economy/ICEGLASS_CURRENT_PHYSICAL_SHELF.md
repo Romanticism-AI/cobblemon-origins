@@ -1,0 +1,13 @@
+# OFF current physical qualification shelf and commercial issuer
+The exact 02c map uses the original signed Iceglass region 70e8… but does **not** contain the actual seven intended qualification sample/seam/bench blocks. Its verified metadata-only commercial input dba0… does not imply a reachable native issuer and the durable current journal refuses 02c. No training material conversion.
+
+The direct exact late terrace V1 264547… successor 31db… adds exactly 3 copper samples, 3 inert iron seams and a propertyless smithing-table custom bench in r.-4.-4 only; no old occupied block changes or block entity. The physical Forge Desk is a signed interaction location for the existing grade-specific custom two-Ore→one-Ingot smelt, not a vanilla furnace. Adventure mode, independent authenticated native host and exact owner-bound commercial receipt remain necessary. The existing native workface remains separate; supervised training identities are never saleable.
+
+Current propertyless dry codec opt-in permits only these three block names, retains original default strict palette and forbids block entities, ticks, fluids. Qualification source derived from byte-exact original Cirque sources: corrected 11 loaded/floor predicates into separate independent conjunctive refusals, all 44 shape states measured on native physical chunks, removed operator materialization, preserves sample hit/receipt work without resource output. Current commercial input differs from historical pack metadata only. Both packs default OFF and no item/payment mutation. Native current admission pins exact physical shelf/map/qualification/bridge, independently checks all native shelf states and requires explicit genuine qualification receipt authority; no installed host. Current durable issuer journal accepts only the exact physical shelf archive, uses a new schema isolated from historical journal, and synthetic fixtures verify earned level6, historical stage rejection, no training receipt, no repeated issue. It does not grant actual equipment or start a server.
+
+Replay:
+```sh
+PYTHONPATH=world-zero:world-zero/economy:world-zero/continental:world-zero/platform:world-zero/qa:world-zero/zapdos python world-zero/economy/author_current_commercial_shelf.py /path/to/terrace-v1.zip /path/to/physical.zip /path/to/physical.json
+python world-zero/continental/forge_shelf_trial.py /path/to/exact/hanging-cirque-fields /path/to/SourceQualification-OFF.zip
+PYTHONPATH=world-zero:world-zero/economy:world-zero/continental:world-zero/platform:world-zero/qa:world-zero/zapdos python world-zero/economy/iceglass_physical_shelf_stage.py /path/to/physical.zip /path/to/SourceQualification-OFF.zip /path/to/Qualification-OFF.zip /path/to/Commercial-OFF.zip /path/to/packproof.json
+```
