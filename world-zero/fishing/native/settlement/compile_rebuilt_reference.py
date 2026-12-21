@@ -420,13 +420,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'capture_throw').glob('*.java'))
             sources+=sorted((wildlife/'native'/'slatejaw_gible').glob('*.java'))
             sources+=sorted((wildlife/'native'/'cindervein_larvitar').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'reedglass_aron').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'whiteout_snorunt').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
-                        'SignedBergmiteEntitlementReceiptTest.java')]
+                        'SignedBergmiteEntitlementReceiptTest.java','SignedBergmiteReceiptSpool.java','SignedBergmiteReceiptSpoolTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
@@ -615,6 +617,50 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'cinderveinLarvitarMounted':False,'cinderveinLarvitarNativeStatusObserved':False,
                 'cinderveinLarvitarTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.cindervein.larvitar.LarvitarDustWindowTest'],cwd=root,text=True,timeout=20).strip()})
+            shell='origins.reedglass.aron.ReedglassNativeAronShell'
+            shell_abi=rushwater_disassemble(out,shell,'-s')
+            for token in ('ALLOW_DAMAGE','AFTER_DAMAGE','END_WORLD_TICK','method_5526','method_5529','method_6032',
+                          'AronShellWindow.before','AronShellWindow.after','PlayerLookup.tracking',
+                          'method_14364','class_2767','pokemon.aron.cry','method_37222','method_6059','class_1294.field_5907',
+                          'method_6112','method_5578','method_5584','ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','method_51466'):
+                if token not in shell_abi:raise ValueError('Missing Reedglass exact native shell boundary '+token)
+            if shell_abi.count('Event.register:')!=7 or shell_abi.count('method_37222:')!=1 or any(token in shell_abi for token in (
+                'onInitialize','ServerPlayConnectionEvents.JOIN','method_5643','method_5980','method_6334','setVelocity',
+                'teleport','executeCommand','giveItem','createEntity','startBattle','method_6016','method_6060')):
+                raise ValueError('Reedglass shell introduced an extra gameplay or startup writer')
+            resistance=next(i for i,line in enumerate(effects) if 'putstatic' in line and 'Field field_5907:' in line)
+            previous=max(i for i,line in enumerate(effects[:resistance]) if 'putstatic' in line)
+            if not any(line.strip().endswith('// String resistance') for line in effects[previous+1:resistance]):
+                raise ValueError('Reedglass exact native Resistance registry identity changed')
+            rushwater.update({'reedglassAronClassSha256':sha((out/'origins/reedglass/aron/ReedglassNativeAronShell.class').read_bytes()),
+                'reedglassAronMounted':False,'reedglassAronNativeStatusObserved':False,
+                'reedglassAronTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.reedglass.aron.AronShellWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'reedglassAronClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.reedglass.aron.ReedglassNativeAronShellClosedTest'],cwd=root,text=True,timeout=20).strip()})
+
+            frost='origins.whiteout.snorunt.WhiteoutNativeSnoruntFrost'
+            frost_abi=rushwater_disassemble(out,frost,'-s')
+            for token in ('ALLOW_DAMAGE','AFTER_DEATH','END_WORLD_TICK','SnoruntFrostWindow.worldTick',
+                          'PlayerLookup.tracking','method_18456','method_14364','class_2767','pokemon.snorunt.cry',
+                          'method_37222','method_6059','class_1294.field_5911','method_6112','method_5578','method_5584',
+                          'ENTITY_UNLOAD','DISCONNECT','SERVER_STOPPING','method_51466'):
+                if token not in frost_abi:raise ValueError('Missing Whiteout exact native frost boundary '+token)
+            if frost_abi.count('Event.register:')!=6 or frost_abi.count('method_37222:')!=1 or any(token in frost_abi for token in (
+                'onInitialize','ServerPlayConnectionEvents.JOIN','method_5643','method_5980','method_6334','setVelocity',
+                'teleport','executeCommand','giveItem','createEntity','startBattle','method_6016','method_6060')):
+                raise ValueError('Whiteout frost introduced an extra gameplay or startup writer')
+            weakness=next(i for i,line in enumerate(effects) if 'putstatic' in line and 'Field field_5911:' in line)
+            previous=max(i for i,line in enumerate(effects[:weakness]) if 'putstatic' in line)
+            if not any(line.strip().endswith('// String weakness') for line in effects[previous+1:weakness]):
+                raise ValueError('Whiteout exact native Weakness registry identity changed')
+            rushwater.update({'whiteoutSnoruntClassSha256':sha((out/'origins/whiteout/snorunt/WhiteoutNativeSnoruntFrost.class').read_bytes()),
+                'whiteoutSnoruntMounted':False,'whiteoutSnoruntNativeStatusObserved':False,
+                'whiteoutSnoruntTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.whiteout.snorunt.SnoruntFrostWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'whiteoutSnoruntClosedTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.whiteout.snorunt.WhiteoutNativeSnoruntFrostClosedTest'],cwd=root,text=True,timeout=20).strip()})
+
         ember={}
         if include_root_bond:
             name='origins.ember.refuge.EmberNumelNativeRefuge'
@@ -958,6 +1004,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'origins.population.signed.IcewashNativeBraceClosedTest'],cwd=root,text=True,timeout=20).strip(),
                 'closedBergmiteReceiptSignerTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.SignedBergmiteEntitlementReceiptTest'],cwd=root,text=True,timeout=20).strip(),
+                'bergmiteReceiptSpoolTest':subprocess.check_output([java,'-ea','-cp',str(out),
+                'origins.nativeproof.SignedBergmiteReceiptSpoolTest'],cwd=root,text=True,timeout=20).strip(),
+                'bergmiteReceiptSpoolSha256':sha((out/'origins/nativeproof/SignedBergmiteReceiptSpool.class').read_bytes()),
+                'bergmiteReceiptSpoolMounted':False,
                 'bergmiteReceiptSignerSha256':sha((out/'origins/nativeproof/SignedBergmiteEntitlementReceipt.class').read_bytes()),
                 'privateBergmiteBoundProofOnly':True,'signedBergmiteVictoryObserved':False,
                 'typedSignedPopulationBoundDefeatSha256':sha((out/'origins/population/signed/SignedPopulationBoundDefeat.class').read_bytes()),
@@ -988,7 +1038,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1148,6 +1198,34 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
             warrior_transform['litwickWicklightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickWicklightTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['litwickNativeDisplayObserved']=False
+            warrior_transform['raltsWardBankOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.RaltsWardBankTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['raltsWardNativeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRaltsWardTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['raltsNativeWardObserved']=False
+            warrior_transform['piplupNativeWriterClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativePiplupTideSlideWriterTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['piplupNativeMoveObserved']=False
+            warrior_transform['piplupPolicyOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TideSlidePolicyTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['piplupExpiryOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.TideSlideExpiryTest'],cwd=root,text=True,timeout=15).strip()
+            writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativePiplupTideSlideWriter$1'],text=True,timeout=15)
+            if writer.count('method_5859:')!=1 or 'method_19538:' not in writer or 'NativePiplupTideSlideWriter.arrived:' not in writer:
+                raise ValueError('F017 native writer missing exact stock position write/readback')
+            warrior_transform['piplupNativeWriterSinglePositionCall']=True
+            warrior_transform['oshawottNativeShellGuardClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeOshawottShellDuelTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['oshawottNativeDamageObserved']=False
+            warrior_transform['rattataNativeSuckerPunchClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeRattataSuckerPunchTest'],cwd=root,text=True,timeout=15).strip()
+            writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeRattataSuckerPunch$1'],text=True,timeout=15)
+            if writer.count('method_5643:')!=1 or 'method_6032:' not in writer or 'method_6067:' not in writer:
+                raise ValueError('F006 native single damage/readback mismatch')
+            warrior_transform['rattataNativeSingleHitCall']=True
+            warrior_transform['rattataNativeDamageObserved']=False
+            warrior_transform['hoothootNativeHealClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeHoothootDreamEaterTest'],cwd=root,text=True,timeout=15).strip()
+            writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeHoothootDreamEater$1'],text=True,timeout=15)
+            if writer.count('method_6025:')!=1 or 'method_6032:' not in writer or 'method_6063:' not in writer or 'method_5643:' in writer:
+                raise ValueError('F013 native single heal/readback or no-damage boundary mismatch')
+            warrior_transform['hoothootNativeSingleHealCall']=True
+            warrior_transform['hoothootNativeHealObserved']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

@@ -385,6 +385,638 @@
       "rgbaSha256": "4073d6a9cef82f01768984fe7be3da2c21a371abdbefb096ef4031e6ded8833e",
       "nativeClientObserved": false,
       "mountAuthorized": false
+    },
+    {
+      "family": "F027",
+      "name": "Flockline Quill",
+      "category": "rare_signature",
+      "rgbaSha256": "15e8a41c75489b86fa7a046f384e21f92a5565173ea1ca8b4fc623d7e85d1617",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F029",
+      "name": "Cheerstone Tessera",
+      "category": "rare_signature",
+      "rgbaSha256": "56d3d7e66b1424033bb27e6b159bc593a49289c42315a85f78c49fc5f85c1dfe",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F030",
+      "name": "Cloudglass Needle",
+      "category": "rare_signature",
+      "rgbaSha256": "b565091d54c22e7585245275118a9954888d98ab7ab8ba4043c5185f4ecbf4db",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F031",
+      "name": "Falsegrain Knot",
+      "category": "rare_signature",
+      "rgbaSha256": "2a9495bce20e2bc2528f4514949a4a1711a2b39f6b88721e7eaaaf41a0cdf25b",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F046",
+      "name": "Dense Sinew",
+      "category": "rare_signature",
+      "rgbaSha256": "7e15445269a6dc579041f31991786bb7e7535c53785375f4258038b5c3cc5046",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F047",
+      "name": "Polar Core",
+      "category": "rare_signature",
+      "rgbaSha256": "9b0a68f46c7e775380bb3427af4900ab591c3083db4a8731c9c3ca72a73f05f9",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F048",
+      "name": "Electret Staple",
+      "category": "rare_signature",
+      "rgbaSha256": "e5fbc95c13f6ad675045dd6f1da0ce1608cc34b0633f22d73370db340b86ec75",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F049",
+      "name": "Silken Anther",
+      "category": "rare_signature",
+      "rgbaSha256": "4bd8f20bd21d0f72d5a90f5f56c3734d9b48001482cfa4014128eb1c1d7cba6a",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F074",
+      "name": "Worry Pebble",
+      "category": "rare_signature",
+      "rgbaSha256": "b3596b75b9e87bfc1720df78dab044cb98d4c32d2ac5514c2b635c29f2491a76",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F076",
+      "name": "Dense Strata",
+      "category": "rare_signature",
+      "rgbaSha256": "bcb980247ec9f42b1cbf9e610974060e78213ee49861378e8a3839a9830298df",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F078",
+      "name": "Magma Nodule",
+      "category": "rare_signature",
+      "rgbaSha256": "8c6f04af4fbe1d14a1a913b6492259720a4b67f39ec610ce1db8af6b80712b49",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F079",
+      "name": "Golden Midrib",
+      "category": "rare_signature",
+      "rgbaSha256": "36fea118e18c16dab0a7618d4d1b7d886790a3ef1f115911492797ee3d352c1f",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F032",
+      "name": "Resonant Membrane",
+      "category": "rare_signature",
+      "rgbaSha256": "80fecd7678c560984a0500d8bf4c036efd4bb1496edff53f53b3ce66fcb776f2",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F034",
+      "name": "Split Lodestone",
+      "category": "rare_signature",
+      "rgbaSha256": "5f1c31765bbbfed10de390729d27e5d602b159d6054db5801d54bd098979b488",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F035",
+      "name": "Closed Dew Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "52ca59405ad5ef68f1e51bf41631a32f3b2b46f6a946da83239f49786eacf45d",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F038",
+      "name": "Sunleaf Vein",
+      "category": "rare_signature",
+      "rgbaSha256": "c4db778980fca95b17c05f6541bde7757a9f8c7229415a42dfe8726c9fdb8b79",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F050",
+      "name": "Crackling Bead",
+      "category": "rare_signature",
+      "rgbaSha256": "32d88e6789749ebf634e31bb7cec7a6fc5d2b00c048d5b1ef39e32ca9d7364d5",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F051",
+      "name": "Aura Resonator",
+      "category": "rare_signature",
+      "rgbaSha256": "9313330aa590ce233ae807b1a2b0cf51bf1c6ded798ea0434f0c8a24282379d1",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F052",
+      "name": "Lacquered Quill",
+      "category": "rare_signature",
+      "rgbaSha256": "3887877cde03731664dc0bada9a9067254117f63e0c947ae3f418c826d52feef",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F053",
+      "name": "Quiet Flight Rudder",
+      "category": "rare_signature",
+      "rgbaSha256": "24e695f3859d785fc8f812b74a9d3fcae32935b72365ffad07d08e2946a42913",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F080",
+      "name": "Ember Hoofplate",
+      "category": "rare_signature",
+      "rgbaSha256": "18c0c09230efb5fd0eec2dddcb04acb800ef6c9ff2a4fb5e6362c4e7a6ddfe64",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F081",
+      "name": "Loadbearing Wedge",
+      "category": "rare_signature",
+      "rgbaSha256": "55bff0acd433d45eb03f5473cca9a8fe0b56f9c8cf71fbf3bffd40eb01a2475a",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F082",
+      "name": "Duneglass Lens",
+      "category": "rare_signature",
+      "rgbaSha256": "d27f5c162f6be76308607e78376bd84caf88d18bcf17c16f7cf6ee1f7a39a78b",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F083",
+      "name": "Flexing Lamella",
+      "category": "rare_signature",
+      "rgbaSha256": "c24c34c25c09fbad394b4635b8d33116da69149221ce3a80d3cf8e38b89534bc",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F054",
+      "name": "Shear Serration",
+      "category": "rare_signature",
+      "rgbaSha256": "5dfa627b72877d923e9314a5db09e77ce875e4d95efde27260c697b5c70dbfaf",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F055",
+      "name": "Dewspun Cord",
+      "category": "rare_signature",
+      "rgbaSha256": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F056",
+      "name": "Static Prism",
+      "category": "rare_signature",
+      "rgbaSha256": "3156aaf3eb7a365a6be20888e0339cde95f41375091be72b95d6b51d4d9bf086",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F057",
+      "name": "Spore Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "33e41aa0dfdfbc187158991deba35ce2a859f6576e5b6237df58f63991d75c47",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F058",
+      "name": "Bifid Lens",
+      "category": "rare_signature",
+      "rgbaSha256": "f9647b70420f8976ec1310ac8b297a466df83b6f07eab94da6802eea1a2d8eaf",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F059",
+      "name": "Serrate Barb",
+      "category": "rare_signature",
+      "rgbaSha256": "b2a8c87f437edf3e2976a317dce5cac8d6fdc5f50e94a12afe7efe8e49e797a0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F060",
+      "name": "Crimson Barb",
+      "category": "rare_signature",
+      "rgbaSha256": "4a6bc3359e5ba07be531f9eb892df82c92510af703e58b9e291c0b79726f728c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F061",
+      "name": "Sprout Amber",
+      "category": "rare_signature",
+      "rgbaSha256": "528ef6f96b3647d88f30ccc0c4a73d966febc2946204bbbe3e64986848510e26",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F062",
+      "name": "Amber Stinger",
+      "category": "rare_signature",
+      "rgbaSha256": "8582d3dee860dbd4119f492c59e4536751a3227cf2a78fd57ad58b6adb2877d8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F064",
+      "name": "Ridge Plate",
+      "category": "rare_signature",
+      "rgbaSha256": "791a9e789a97cae754d0553b0e2e1ac44e740dfea8c86678ca3b4caf13a60542",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F070",
+      "name": "Venom Amber",
+      "category": "rare_signature",
+      "rgbaSha256": "2570e8b621caa25bd2e1ce23296a6bc3f081af9e464cf9128ea326a0ab714e6e",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F084",
+      "name": "Hearth Spur",
+      "category": "rare_signature",
+      "rgbaSha256": "6a5bb242a5a1ad8711e299bc1b404b469973cca950957e3424ed1fa512f185e6",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F085",
+      "name": "Trapjaw Hinge",
+      "category": "rare_signature",
+      "rgbaSha256": "956057bdbe5a35e4f26a503a7e13054e4415abaf381ba6e96bb1ada881736e43",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F086",
+      "name": "Counterglow Wick",
+      "category": "rare_signature",
+      "rgbaSha256": "f36df867f3acb90172546d287dcd43cfa0fef8d48f7c1db3f0f5bcd730fdcd25",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F087",
+      "name": "Sealed Spore Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "e709edd6aadcad3aa8ece798db579bc3e249bbb47819045bf5fb766e9c2003fb",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F088",
+      "name": "Whorl Pearl",
+      "category": "rare_signature",
+      "rgbaSha256": "c7e192cce6d06427754d4a05655b544ed67ef6c70670d65e00a2b2d0f22735bd",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F089",
+      "name": "Fault Eyelet",
+      "category": "rare_signature",
+      "rgbaSha256": "eaec196c9431b79d2b8953b3fcb93de60e3b26a5d1d08e038434f6468121751d",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F090",
+      "name": "Boreweight",
+      "category": "rare_signature",
+      "rgbaSha256": "28f72712bd9136fb707749bdabeb6d822a53ef12ce8eeef4825ac108e3d52c82",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F023",
+      "name": "Frost Silk",
+      "category": "common_specific",
+      "rgbaSha256": "e26334eec75af14f60be68ac8603d7b5139be8e632e7248fc791329e5c7071fc",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F032",
+      "name": "Silent Plumage",
+      "category": "common_shared",
+      "rgbaSha256": "8017e037900b5a5667b8da1efafb87b196abfbdb1c945861ef9a37348c3c624c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F043",
+      "name": "Volatile Soot",
+      "category": "common_specific",
+      "rgbaSha256": "52d096317093977a42c3c9fee5574e4af91dd8a3c9550f60fd427c697ed65ff6",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F044",
+      "name": "Tacking Silk",
+      "category": "common_specific",
+      "rgbaSha256": "78b0b26d9b2db57cbdb26830db6a5e93b7669b062874f7aa627359db04940d1e",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F046",
+      "name": "Tension Fiber",
+      "category": "common_specific",
+      "rgbaSha256": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F047",
+      "name": "Flux Filament",
+      "category": "common_specific",
+      "rgbaSha256": "8184058de04ab41403fbca0598ce5a1780570b8044930ba33e4ec9acbaab5800",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F048",
+      "name": "Coiled Fleece",
+      "category": "common_specific",
+      "rgbaSha256": "9f4614d703f726b79f819c096a29399a40075de9e89bc5a90629de22fc975a50",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F049",
+      "name": "Night Pollen",
+      "category": "common_specific",
+      "rgbaSha256": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F050",
+      "name": "Dry Spark Dust",
+      "category": "common_specific",
+      "rgbaSha256": "a68e32d2b8bac917375718f1720dc1c6c8277b238e1298bdba0e08bebf3d8431",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F051",
+      "name": "Pulse Fiber",
+      "category": "common_specific",
+      "rgbaSha256": "d72f217052783e2a53a5854f6fe9a182538bfda423e9d3095bacd7a201c2c037",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F052",
+      "name": "Briar Down",
+      "category": "common_specific",
+      "rgbaSha256": "7a65a75a00ece30351e09f7b77676a0eb68cf52dbc0838dd7328dc7cfac660b8",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F053",
+      "name": "Canopy Barb",
+      "category": "common_specific",
+      "rgbaSha256": "8216b697623beb5984c7941a468be012bdad774988a80fe0d64757ab26423074",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F054",
+      "name": "Chitin Shaving",
+      "category": "common_specific",
+      "rgbaSha256": "ccf1f3dc5875c9a54eb13e27e367f9a065e0231cec3c1d7611874588f59ba6fb",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F055",
+      "name": "Leaf Stitch",
+      "category": "common_specific",
+      "rgbaSha256": "83dbad602f58f69713a265cb739fd5c7f46c69c1d99ab3fb472fa2670f289195",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F056",
+      "name": "Conductive Tuft",
+      "category": "common_specific",
+      "rgbaSha256": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F057",
+      "name": "Gill Pulp",
+      "category": "common_specific",
+      "rgbaSha256": "9dcdf6345dbbbd51ca5df2baf2e39a6245624d9e0a748647419545d4030f1df4",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F058",
+      "name": "Cell Gel",
+      "category": "common_specific",
+      "rgbaSha256": "8965ce7aedce8883a0c1319f5f9022ac0a722b53f07f45a754c1c51c1eb345ab",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F059",
+      "name": "Scree Quill",
+      "category": "common_specific",
+      "rgbaSha256": "74ffb6058b51a55d24a558ce91b60ba013b28666b2f87f5af01cd1f30e42f722",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F060",
+      "name": "Fork Quill",
+      "category": "common_specific",
+      "rgbaSha256": "829a05c1f5d531a512dc8261235ea52f03e453c46d8abf0199a9aebcc1d3967c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F061",
+      "name": "Loam Plate",
+      "category": "common_specific",
+      "rgbaSha256": "2b1ca0802b77e0096eee30f63a9a2bab9838b08f40a77afd21b3e0d7bb05f6b0",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F062",
+      "name": "Fine Silk",
+      "category": "common_specific",
+      "rgbaSha256": "2bc6628423b5d9ddac42992036ca88164d15ebd7a69bff3c5efb962cbc7c9c86",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F064",
+      "name": "Crag Flake",
+      "category": "common_specific",
+      "rgbaSha256": "317a35b400bc7e60d9da37e8dbf5c6d2279d85b3d3cd532a6855d0bf3a424ad5",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F068",
+      "name": "Jaw Scale",
+      "category": "common_specific",
+      "rgbaSha256": "6b4a99105a3b86e4c395b3432dcf1af9188744e2939c0232072782738353b16e",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F069",
+      "name": "Scree Chip",
+      "category": "common_specific",
+      "rgbaSha256": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F070",
+      "name": "Shed Strip",
+      "category": "common_specific",
+      "rgbaSha256": "e5740717bd5f506763857f60ed752cb8c0da125135007e1565d229e62fda769c",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F072",
+      "name": "Cave Grit",
+      "category": "common_specific",
+      "rgbaSha256": "6722346872ba75cccd622cd08d942b5cab43558dc15f57676867e296650e6c20",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F073",
+      "name": "Warm Fur",
+      "category": "common_specific",
+      "rgbaSha256": "9ac03890347d3970cbf58c8bf22db0611d6ef22d0012d209851f3e21ade57888",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F074",
+      "name": "Softfelt Tuft",
+      "category": "common_specific",
+      "rgbaSha256": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F076",
+      "name": "Scree Meal",
+      "category": "common_specific",
+      "rgbaSha256": "bebf67cb06c80c9579ee568aefbb26a47aa7a1aed03d40aff4a0cc79b478ec56",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F078",
+      "name": "Basalt Fleck",
+      "category": "common_specific",
+      "rgbaSha256": "4fc3352a416c9fff00a1f70fcf8db38776689fe2494cd7dc54649642e3e5bd89",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F079",
+      "name": "Medicinal Leaf",
+      "category": "common_specific",
+      "rgbaSha256": "2f9fd4c8d96d10bab9e28e433357dbfaeb34b7db24c7e2fa5be7f82836d78c0d",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F080",
+      "name": "Heat-Treated Fiber",
+      "category": "common_shared",
+      "rgbaSha256": "961a0338dac097f80856ab4801da44cfb5e6b5e3448bd85b77835f616e43c6ea",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F081",
+      "name": "Rock Fragment",
+      "category": "common_shared",
+      "rgbaSha256": "28b9c086e011d48dc5054d2cf528f00a3259594692060196ad848e48f69d8cc2",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F082",
+      "name": "Dune Fiber",
+      "category": "common_shared",
+      "rgbaSha256": "bc81220ce802ed1cafbcb7037ff1dcd61fcc1dd4cf73e20012482b5df19c39ea",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F085",
+      "name": "Grainstone",
+      "category": "common_shared",
+      "rgbaSha256": "d3ce069eee627992395b9b84a34d42d69d86fed3b93ae33d85a1fe947df2d399",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F087",
+      "name": "Spore Fiber",
+      "category": "common_specific",
+      "rgbaSha256": "f866c1e6d166ccf57431457461ce6700dd09f0bf3c7424e8f08cdd2b44d6fccd",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F088",
+      "name": "Water Essence",
+      "category": "common_shared",
+      "rgbaSha256": "988da5de4717ba36a7d461cde4f3831dbd5bc0b6980b9df6ba7d232208b6c041",
+      "nativeClientObserved": false,
+      "mountAuthorized": false
     }
   ]
 }

@@ -1,0 +1,1215 @@
+{
+  "schema": "origins/signed-drop-held-variants/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "study": "fault_eyelet_alt",
+      "manual": {
+        "family": "F089",
+        "name": "Fault Eyelet",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddddd....",
+          "...dd555432dd...",
+          "..d554443322d...",
+          "..d543dddd32d...",
+          "..d43d...d32d...",
+          "..d43d...d32d...",
+          "..d43d...d32d...",
+          "..d43ddddd32d...",
+          "..d436663332d...",
+          "...d33663321d...",
+          "....d661221d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "343a40",
+          "1": "535b61",
+          "2": "78818a",
+          "3": "9da5a8",
+          "4": "c3c8bf",
+          "5": "f1e5c6",
+          "6": "765e50"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 110,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "a03b34e4a287458463c319bc1cd8a0291d9b9e037a591725d4bf6d5d0177754e"
+        }
+      },
+      "readability": "Squared rock link for the Faultline Chain: heavy stepped shoulder, visible central square aperture, broken white geological vein and iron-gray faces."
+    },
+    {
+      "study": "boreweight_alt",
+      "manual": {
+        "family": "F090",
+        "name": "Boreweight",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".......ddd......",
+          "......d6.6d.....",
+          "......d666d.....",
+          "......d555d.....",
+          ".....dd555dd....",
+          "....d444332d....",
+          "...d44333221d...",
+          "...d43332211d...",
+          "...d43332211d...",
+          "....d333211d....",
+          ".....d33211d....",
+          "......d321d.....",
+          ".......d2d......",
+          "........d.......",
+          "................"
+        ],
+        "palette": {
+          "d": "343039",
+          "1": "57555e",
+          "2": "827d83",
+          "3": "b0a5a6",
+          "4": "e0cfb2",
+          "5": "9c7152",
+          "6": "d1a071"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 86,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "sha256": "ddada602863e4e5a5b1de54281c609a2a4e6a06bb88910570c6a9418e42d1873"
+        }
+      },
+      "readability": "Dense metal plumb-bob for Plumbhook: narrow projecting drilled ferrule, visible brass neck, broad shoulders and abrupt taper down to the centered tip."
+    },
+    {
+      "study": "keystone_nodule_alt",
+      "manual": {
+        "family": "F069",
+        "name": "Keystone Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...dddddddddd...",
+          "..d5555444332d..",
+          "..d5544443332d..",
+          "..d4433333222d..",
+          "...d44333221d...",
+          "...d44333221d...",
+          "....d433322d....",
+          "....d436622d....",
+          ".....d36621d....",
+          ".....d33221d....",
+          "......d211d.....",
+          "......ddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3b3834",
+          "1": "615952",
+          "2": "8b8072",
+          "3": "b5ab91",
+          "4": "d5c9ac",
+          "5": "ece1c5",
+          "6": "7f6750"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 106,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            13
+          ],
+          "sha256": "e6bf07ea1574a7b47f6f8cd0957826df9b98c50754e9aea5e6b14125291f2672"
+        }
+      },
+      "readability": "Dwebble shellwright wedge-stone, with a clearly squared top, recessed lower tongue and broad tuff grain. Raw stone, not complete shield."
+    },
+    {
+      "study": "scentglass_lens_alt",
+      "manual": {
+        "family": "F073",
+        "name": "Scentglass Lens",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddddd....",
+          "...dd55443dd....",
+          "..d554444332d...",
+          ".d55444333321dd.",
+          ".d544333332211d.",
+          "..d4333332211d..",
+          "...d43332211d...",
+          "....dd66661dd...",
+          ".....d66d66d....",
+          ".....ddd.ddd....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "553e34",
+          "1": "85533c",
+          "2": "b77d47",
+          "3": "dca65c",
+          "4": "f1d292",
+          "5": "fff4cc",
+          "6": "8d6950"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 99,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            11
+          ],
+          "sha256": "39561326f3043c63faadb1ad5e00a1adbe7fdcdc510724a9485b0895c66ee223"
+        }
+      },
+      "readability": "Scentglass Visor component: thin horizontally mounted amber lens with biconvex outline and long clear teal-free reflection, split chamfered seat rather than a medal."
+    },
+    {
+      "study": "magnetite_scale_alt",
+      "manual": {
+        "family": "F033",
+        "name": "Magnetite Scale",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........ddd...",
+          "........dd544d..",
+          "......dd54432d..",
+          "....dd5443321d..",
+          "...d54433211d...",
+          "..d54433211d....",
+          ".d54433211d.....",
+          "..d4332211dd....",
+          "...d5443321d....",
+          "....d433221d....",
+          ".....d54432d....",
+          "......d4321d....",
+          ".......d21dd....",
+          "........ddd.....",
+          "................"
+        ],
+        "palette": {
+          "d": "2b303b",
+          "1": "464c56",
+          "2": "686f79",
+          "3": "959ba0",
+          "4": "c5c9c3",
+          "5": "e0e3d7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 105,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            15
+          ],
+          "sha256": "c6baae28da6e23d6c0c53ac8ac32ed09cefd887b4f8e94fb5db52647e7e1b575"
+        }
+      },
+      "readability": "Aron oreplate feedstock: three overlapping ferro-metal lamellae on a broad asymmetric flake. Pale highlights only at the layered broken edges."
+    },
+    {
+      "study": "hollow_hornstone_alt",
+      "manual": {
+        "family": "F075",
+        "name": "Hollow Hornstone",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d54d...",
+          "........d543d...",
+          ".......d5432d...",
+          "......d54321d...",
+          ".....d54321d....",
+          "....d54321d.....",
+          "...d543221d.....",
+          "..d5433221dd....",
+          "..d432ddd211d...",
+          "..d32d...d11d...",
+          "...d2d...d1d....",
+          "...d2ddddd1d....",
+          "....ddddddd.....",
+          "................"
+        ],
+        "palette": {
+          "d": "3c3335",
+          "1": "615054",
+          "2": "86736b",
+          "3": "b49e88",
+          "4": "d7c8a9",
+          "5": "e8dbbc"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "f4d17400798890ceba4924c2461b6bc9795fd014b9b2ed487179e7b89376b404"
+        }
+      },
+      "readability": "Houndour mineral horn feedstock for Pursuit Horn: fossilized curved tip, wide cut base with a dark hollow visible, not an assembled hunting horn."
+    },
+    {
+      "study": "scentstone_nodule_alt",
+      "manual": {
+        "family": "F028",
+        "name": "Scentstone Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddddd....",
+          "...dd54443dd....",
+          "..d554443322d...",
+          "..d543d433d2d...",
+          ".d543d.332d12d..",
+          ".d543dd332d12d..",
+          "..d433333221d...",
+          "..d432dd3211d...",
+          "...d32d.d211d...",
+          "...d32ddd11d....",
+          "....d321111d....",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4e4a48",
+          "1": "75665d",
+          "2": "998476",
+          "3": "b8a998",
+          "4": "d6d0bd",
+          "5": "e8e5d7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 117,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            13
+          ],
+          "sha256": "f3fc0f054d90207dade0219f0ad2bdbd16581cf1eae5cbd472828ce6ce11d3fe"
+        }
+      },
+      "readability": "Swinub tracking material: ground-level matte porous pebble with multiple worn pockets, deliberately no polished circular ring."
+    },
+    {
+      "study": "counterglow_wick_alt",
+      "manual": {
+        "family": "F086",
+        "name": "Counterglow Wick",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....dd..dd.....",
+          "....d54dd65d....",
+          "....d543d54d....",
+          ".....d43d43d....",
+          ".....d43332d....",
+          "......d3432d....",
+          "......d4321d....",
+          "......d3432d....",
+          ".....d43432d....",
+          ".....d34321d....",
+          "....dd2221dd....",
+          "....d111111d....",
+          ".....dddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "52343a",
+          "1": "8e493e",
+          "2": "c27642",
+          "3": "e5a752",
+          "4": "f7d68a",
+          "5": "fff2bb",
+          "6": "785053"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 88,
+          "components": 1,
+          "bbox": [
+            4,
+            1,
+            12,
+            14
+          ],
+          "sha256": "d6e0984f77b378f7e5c54991bd3ea42f61ac8b6f8b6e3e47b75f856154921984"
+        }
+      },
+      "readability": "Vulpix shutter material: upright short braided textile folded with a square scorched heel and two separated orange tips. Not a cinder or burning branch."
+    },
+    {
+      "study": "shear_serration_alt",
+      "manual": {
+        "family": "F054",
+        "name": "Shear Serration",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d54d...",
+          "........d543d...",
+          ".......d5432d...",
+          "......d54321d...",
+          ".......d4321d...",
+          ".....ddd321d....",
+          ".....d4321d.....",
+          "......d321d.....",
+          "....ddd21d......",
+          "....d321d.......",
+          "...d321d........",
+          "...d111d........",
+          "....ddd.........",
+          "................"
+        ],
+        "palette": {
+          "d": "334139",
+          "1": "526c50",
+          "2": "7a965f",
+          "3": "a4b97f",
+          "4": "d1dcb1",
+          "5": "f1eac7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 73,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "sha256": "33f2b987c41205fe1ffeb627ac2390cef0f169cf7d49b30f14f3fa8ab92e7aa0"
+        }
+      },
+      "readability": "A saw-toothed chitin blade segment, saw notches all on one edge and clipped broad root. Avoid feather/leaf symmetry."
+    },
+    {
+      "study": "serrate_barb_alt",
+      "manual": {
+        "family": "F059",
+        "name": "Serrate Barb",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...........dd...",
+          "..........d5d...",
+          ".........d54d...",
+          "........d54d....",
+          ".......d543d....",
+          ".......d43d.....",
+          ".....ddd3d......",
+          ".....d433d......",
+          "......d32d......",
+          "....ddd2d.......",
+          "....d432d.......",
+          "...d432d........",
+          "..d321d.........",
+          "..dddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "493b36",
+          "1": "765646",
+          "2": "a27b59",
+          "3": "d3ab7e",
+          "4": "f0d5ab",
+          "5": "f7e9d0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 60,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "13bf4f53db2cb2f15b22f0540bf9e056bd7734644648a3d68ebd934337a01c0f"
+        }
+      },
+      "readability": "Rigid tan-bone fletching spur with three short asymmetric barbs and an open thin point, not complete feather."
+    },
+    {
+      "study": "crimson_barb_alt",
+      "manual": {
+        "family": "F060",
+        "name": "Crimson Barb",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........dddd..",
+          ".........d544d..",
+          "........d543d...",
+          "........d43d....",
+          "........d43d....",
+          ".......d43dd....",
+          "......d43d3d....",
+          ".....d43d.3d....",
+          "....d432dd3d....",
+          "...d4321dd......",
+          "..d4321d........",
+          "..d321dd........",
+          "...dddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "50323e",
+          "1": "824050",
+          "2": "b5545e",
+          "3": "db8b77",
+          "4": "f3b69a",
+          "5": "fbd1b0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 70,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "e8a915a4a6ab07c8e29b164e04cff62b57152c37800e22117f6032b5fbf977ce"
+        }
+      },
+      "readability": "Single red hardened spur branching to a hooked backward talon; angular shape contrasts the full paired vane."
+    },
+    {
+      "study": "scree_quill_alt",
+      "manual": {
+        "family": "F059",
+        "name": "Scree Quill",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........dddd...",
+          "........d5544d..",
+          ".......d54443d..",
+          "......d544332d..",
+          ".....d543322d...",
+          ".....d44332d....",
+          "....d44332dd....",
+          "....d4321d......",
+          "....d4321d......",
+          "...d332d........",
+          "...d32d.........",
+          "..d4d...........",
+          ".ddd............",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "493c38",
+          "1": "735849",
+          "2": "a17e59",
+          "3": "c3a284",
+          "4": "e2c8a3",
+          "5": "f4e5cf"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 75,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "sha256": "e8d4253304a54195f85f2f97506a32773025f4fa75afdb9d3596d3262831a8bd"
+        }
+      },
+      "readability": "Broad layered gray-brown feather with clipped tip and alternating left/right vane cuts; long exposed shaft unlike the rigid serrate barb."
+    },
+    {
+      "study": "fork_quill_alt",
+      "manual": {
+        "family": "F060",
+        "name": "Fork Quill",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "...ddd.....ddd..",
+          "...d54d...d45d..",
+          "....d54d.d45d...",
+          "....d54d.d45d...",
+          ".....d43d.d43d..",
+          ".....d432d234d..",
+          "......d432234d..",
+          "......d43334d...",
+          ".......d433d....",
+          "........d3d.....",
+          "........d3d.....",
+          ".......d4d......",
+          "......ddd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "483642",
+          "1": "80505f",
+          "2": "a97178",
+          "3": "d39891",
+          "4": "e8beb0",
+          "5": "f3dbcb"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 79,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            14
+          ],
+          "sha256": "e0f025462466b3bfeb0e683dd2e122fd25acc3343126cbeceedf240cbca9f59a"
+        }
+      },
+      "readability": "Two thin red split feather vanes visibly separated by an airy V down to their shared shaft; not a single thorn."
+    },
+    {
+      "study": "canopy_barb_alt",
+      "manual": {
+        "family": "F053",
+        "name": "Canopy Barb",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........dddd...",
+          "........d554d...",
+          ".......d5432d...",
+          "......d5432d....",
+          ".....d5431d.....",
+          ".....d43d.......",
+          "....d43ddd......",
+          "...d4321dd......",
+          "...d321d1d......",
+          "....d21d.dd.....",
+          "....d21d........",
+          ".....d4d........",
+          "......ddd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "374436",
+          "1": "546447",
+          "2": "849864",
+          "3": "a6b77d",
+          "4": "d3d5a3",
+          "5": "f2e3bf"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 67,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            14
+          ],
+          "sha256": "9fda46dc502fcf5d8a303300c980d01a17df42ec43fe498804a40773f18f21b3"
+        }
+      },
+      "readability": "Rowlet foliage-inspired arrow barb: split compact curved green spur and bare pale brittle stem, distinct from wide leaf."
+    },
+    {
+      "study": "spore_fiber_alt",
+      "manual": {
+        "family": "F087",
+        "name": "Spore Fiber",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "...ddd...ddd....",
+          "..d65d.d56d.....",
+          "..d55ddd55d.....",
+          "...d4d543d4d....",
+          "...d4d543d4d....",
+          "...d3d433d3d....",
+          "....d333233d....",
+          ".....d32223d....",
+          ".....d32223d....",
+          "......d322d.....",
+          "......d222d.....",
+          ".......ddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "493b3c",
+          "1": "775a49",
+          "2": "b18d69",
+          "3": "7e9458",
+          "4": "a0b67a",
+          "5": "dce3b2",
+          "6": "f2edc2"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 85,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            13
+          ],
+          "sha256": "86315b9a7d9ffa6d29bd6297be06507fbd1ae7284fc19cbf2b6bc9aa21b869e4"
+        }
+      },
+      "readability": "Parasitic brown substrate with three green-capped fibers and narrow bundled bottom. Green tips are clustered rather than tiny accents."
+    },
+    {
+      "study": "dune_fiber_alt",
+      "manual": {
+        "family": "F082",
+        "name": "Dune Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "...dd......dd...",
+          "...d4d....d5d...",
+          "....d4d.dd.d4d..",
+          "....d3dd4dd3d...",
+          ".....d3d4d3d....",
+          ".....d3d4d3d....",
+          "......d3443d....",
+          "......d3432d....",
+          ".....d3432d.....",
+          ".....d3432d.....",
+          "....d3432dd.....",
+          "....d3d2d2d.....",
+          "...dd...dd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "5b4638",
+          "1": "8d6944",
+          "2": "b18c58",
+          "3": "d5b87a",
+          "4": "ebd19d",
+          "5": "f4e4b6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 83,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            14
+          ],
+          "sha256": "b45876235945de8f37f7cf80a8d857cd21242a7682acd4bd549c0d9113d997f3"
+        }
+      },
+      "readability": "Dry forked coarse dune strands: horizontal kinked seed-head, wide split ends and bound-looking cluster at center; no green spore cap."
+    },
+    {
+      "study": "dewspun_cord_alt",
+      "manual": {
+        "family": "F055",
+        "name": "Dewspun Cord",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".......dddd.....",
+          ".....dd554dd....",
+          "....d54dd54d....",
+          "....d43d..d43d..",
+          "....d43d..d43d..",
+          "....d32d..d32d..",
+          ".....d32ddd32d..",
+          "......d32232d...",
+          ".......d43d.....",
+          "......d456d.....",
+          ".....d45665d....",
+          ".....d56665d....",
+          "......dddd2d....",
+          ".......ddd......",
+          "................"
+        ],
+        "palette": {
+          "d": "3b4a40",
+          "1": "62774e",
+          "2": "8eab66",
+          "3": "bdd394",
+          "4": "daedc3",
+          "5": "9ed4cf",
+          "6": "e1f5e4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            4,
+            1,
+            14,
+            15
+          ],
+          "sha256": "5d0edd1cd114174d8a33f6c9cd5be9073d9471672e40d677cb0c23562eb3746b"
+        }
+      },
+      "readability": "Foldleaf cord: one intact open knotted loop with an attached large turquoise dew-drop, extended pale stem; dew bead distinct from other silk."
+    },
+    {
+      "study": "cloudglass_needle_alt",
+      "manual": {
+        "family": "F030",
+        "name": "Cloudglass Needle",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "............d...",
+          "...........d5d..",
+          "..........d54d..",
+          ".........d54d...",
+          "........d54d....",
+          ".......d543d....",
+          "......d543d.....",
+          ".....d543d......",
+          "....d543d.......",
+          "...d5432d.......",
+          "..d54321d.......",
+          "..d4321d........",
+          "...d21dd........",
+          "....ddd.........",
+          "................"
+        ],
+        "palette": {
+          "d": "405965",
+          "1": "648693",
+          "2": "89b3bd",
+          "3": "b1d2d3",
+          "4": "d7eeed",
+          "5": "f4fbf5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 63,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "sha256": "e61f9e367ad3c00d9c2d680cc94afb5cac64accbb53a3acab9340f0ce261cd0b"
+        }
+      },
+      "readability": "Clear glass needle with thick rectangular faceted heel and long narrow bright tapered tip. Not broad Glacial Shard."
+    },
+    {
+      "study": "magma_nodule_alt",
+      "manual": {
+        "family": "F078",
+        "name": "Magma Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "...dd22221dd....",
+          "..d2222d551d....",
+          "..d222d55654d...",
+          ".d222d566554d...",
+          ".d22d5655442d...",
+          "..d22d655442d...",
+          "..d21d554422d...",
+          "...d21dd4432d...",
+          "....d211d332d...",
+          ".....d11122d....",
+          "......ddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3b3637",
+          "1": "5a5350",
+          "2": "87746b",
+          "3": "ab5b35",
+          "4": "e28c42",
+          "5": "f2c05f",
+          "6": "f9df85"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "e7125063f730f396455ecf92eb8f81e69b02dd9e5a650c5697b31ef6281fbc0c"
+        }
+      },
+      "readability": "Numel bellows mineral: dark basalt shell split by irregular thick interior orange flow channels, dark rock silhouette but visible opening as molten core."
+    },
+    {
+      "study": "tension_fiber_alt",
+      "manual": {
+        "family": "F046",
+        "name": "Tension Fiber",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........ddd.dd.",
+          "........d54dd4d.",
+          "........d54dd4d.",
+          ".......d54dd4d..",
+          ".......d43dd3d..",
+          "......d43dd3d...",
+          "......d43dd3d...",
+          ".....d43dd3d....",
+          "....d43dd3d.....",
+          "....d43dd3d.....",
+          "...d43dd3d......",
+          "..d43dd3d.......",
+          ".ddd.ddd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "574940",
+          "1": "93694f",
+          "2": "bd9a70",
+          "3": "e2c49d",
+          "4": "f2e0b8",
+          "5": "fbf1d4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 88,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            15,
+            14
+          ],
+          "sha256": "5fb3ef53cafc29339d1c957ffedae2b095aa430cdb9edd61280b83b099418fcc"
+        }
+      },
+      "readability": "Machop thick stretched sinew strip: two parallel taut strands with cloven ends and one crosswise crossing at midpoint."
+    },
+    {
+      "study": "frost_silk_alt",
+      "manual": {
+        "family": "F023",
+        "name": "Frost Silk",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......ddddd.....",
+          "....dd555dd.....",
+          "...d54ddd54d....",
+          "...d43d.d43d....",
+          "..d54d.d43d.....",
+          "..d43ddd32d.....",
+          "..d4355d32d.....",
+          "...d54d.d32d....",
+          "...d43ddd2d.....",
+          "....d43332d.....",
+          ".....d4332d.....",
+          "......dddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "465b69",
+          "1": "7f9aa8",
+          "2": "abc7d0",
+          "3": "cce4e7",
+          "4": "e8f4f1",
+          "5": "f9fffb"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 88,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            13
+          ],
+          "sha256": "97d455ef4f9978f60d92674e826ee12a62be02870a4709db3424d4f4678192f1"
+        }
+      },
+      "readability": "Snom loom material: folded translucent skein, three overlapping narrow oval turns and crisp snow-white loop bands, not stretched sinew."
+    },
+    {
+      "study": "tacking_silk_alt",
+      "manual": {
+        "family": "F044",
+        "name": "Tacking Silk",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d55d...",
+          "........d43dd...",
+          ".......d43d.....",
+          "......d43d......",
+          "....dd43d.......",
+          "...d54dd........",
+          "...d54d.........",
+          "....d443d.......",
+          ".....d43d.......",
+          "......d43d......",
+          ".......d43d.....",
+          ".......d55d.....",
+          "........ddd.....",
+          "................"
+        ],
+        "palette": {
+          "d": "604557",
+          "1": "98687e",
+          "2": "c995ac",
+          "3": "e3bdc8",
+          "4": "f1d9d9",
+          "5": "f5e5c9"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 58,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "sha256": "a73ccb685602d94ca00c43a923ada7a2503f39e6041623d2284df924ba1bebb9"
+        }
+      },
+      "readability": "Joltik spool material: short flattened sticky filament stretched between three connected tack pads, distinguish from folded pale Frost Silk."
+    },
+    {
+      "study": "chitin_shaving_alt",
+      "manual": {
+        "family": "F054",
+        "name": "Chitin Shaving",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......dddddd....",
+          "....dd5554dd....",
+          "...d55444332d...",
+          "..d543dddd2d....",
+          "..d43d..........",
+          "..d43d..........",
+          "..d43d..........",
+          "...d432d........",
+          "...d4333dd......",
+          "....d33321dd....",
+          ".....d221143d...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "42473b",
+          "1": "728151",
+          "2": "95a46b",
+          "3": "b6c78d",
+          "4": "d8e0ad",
+          "5": "f0e7c1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "c5922ad8d893a0c0246d7f04a18988b689f1a7b17e27ebe3b294688e8e2b25d2"
+        }
+      },
+      "readability": "Crescent shaving but now cut into translucent broad curled ribbon with visible open scooped center and clipped curl lip; no leaf stem."
+    },
+    {
+      "study": "gill_pulp_alt",
+      "manual": {
+        "family": "F057",
+        "name": "Gill Pulp",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "...dd5444dd.....",
+          "..d54433322d....",
+          ".d543d332d22d...",
+          ".d543d332d22d...",
+          "..d43d332d21d...",
+          "...d43d3d21d....",
+          "...d43d3d21d....",
+          "....d433321d....",
+          ".....d33321d....",
+          "......dd21dd....",
+          "........dd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "56463d",
+          "1": "93745a",
+          "2": "b29272",
+          "3": "d7bc94",
+          "4": "e9d7b4",
+          "5": "f4e8c6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 99,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "e948f45f3972c0f489186ad2a2fa4f5f30ac6ec800d54506b2a3d504aba02fbe"
+        }
+      },
+      "readability": "Shroomish censers: a broken fan of fleshy thin stacked gill folds, flat truncated fibrous base and visible natural radial ribs; not seed or tissue ball."
+    },
+    {
+      "study": "night_pollen_alt",
+      "manual": {
+        "family": "F049",
+        "name": "Night Pollen",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddd....dd..",
+          "....d54dd.d54d..",
+          "...d544ddd44d...",
+          "...d443454332d..",
+          "..d5443335432d..",
+          ".dd433545432dd..",
+          ".d43343333221d..",
+          "..d433232221d...",
+          "..d332dd221d....",
+          "...dddd.dddd....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "50465b",
+          "1": "89758d",
+          "2": "a79ab2",
+          "3": "c4b8ce",
+          "4": "dcd4df",
+          "5": "f7e5d7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 102,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            11
+          ],
+          "sha256": "b087fa4ad03b82f21b6d887333fb71f0215921b22b069925a627b5635a33a568"
+        }
+      },
+      "readability": "Oddish night powder: loose clustered grains with three lobes and a stepped scattered lower rim, not a gemstone or single glob; lavender shadows."
+    }
+  ]
+}

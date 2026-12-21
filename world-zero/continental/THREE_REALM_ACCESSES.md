@@ -40,3 +40,37 @@ See [four-access receipt](../qa/evidence/Four-Realm-Accesses-Offline.json).
 SHA256 bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a.
 The atlas HTML previously delivered remains deliberately tied to the
 three-access comparison, not silently substituted. No installation.
+
+## Preserve the minimal exact inputs between review stages
+
+The broad landscape Actions workflow now publishes separately after each
+native-verification milestone, instead of waiting until all atlas and later
+optional review work finishes. A cancellation after a completed milestone
+no longer discards that milestone's required replay inputs. No generated
+world binaries are tracked in Git, and the final broad review artifact no
+longer duplicates the separately retained late three-realm archive.
+
+Each lineage artifact has the existing review retention of seven days. The
+archives are already compressed; upload compression is disabled. These are
+distinct native inputs to later builds, not interchangeable snapshots:
+
+| Actions artifact | Contents | SHA-256 |
+|---|---|---|
+| `ORIGINS-native-lineage-baseline-7d97418d` | `ORIGINS-Continental-Geometry.zip` | `7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95` |
+| Same baseline artifact | `continent/Continental-Masks.json.gz` | `6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658` |
+| `ORIGINS-native-lineage-late-3fbdcd38` | `ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip` | `3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92` |
+| `ORIGINS-native-lineage-four-accesses-bed78e7a` | `four-accesses.zip` | `bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a` |
+| Same four-accesses artifact | `zapdos-substrate.zip` | `0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845` |
+
+The exact route witness is already durable in source:
+`world-zero/qa/evidence/Late-Three-Realm-Routes.json`, SHA-256
+`bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93`.
+The workflow compares the newly computed witness byte-for-byte against it.
+The Mojang reader JAR is externally available and independently hash-pinned,
+so there is no copy in these lineage artifacts.
+
+Artifacts are uploaded only after the existing offline native decoder has
+accepted the relevant archive and its fixed hash passes. If a hash drifts,
+the stage fails rather than promoting similar-looking terrain. Recovery of
+the exact prerequisite does not approve or install any later world or
+verify any of the final player-dependent alpha gates.

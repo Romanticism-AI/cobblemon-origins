@@ -1,0 +1,191 @@
+{
+  "archive": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "historicalLocalRegion": "b35bd481838f26dc498847315592d835d0ab541e1a0a8488278bfdd1eac1eae4",
+  "historicalFullArchiveRequiredForAdmission": "83bac63c1ef83307fc5d6268bb92b8e5b118d04ddede1c541717db3fc8cbe856",
+  "fullHistoricRouteRechecked": false,
+  "course": [
+    [
+      -1061,
+      158,
+      -2464
+    ],
+    [
+      -1060,
+      158,
+      -2464
+    ],
+    [
+      -1059,
+      158,
+      -2464
+    ],
+    [
+      -1059,
+      158,
+      -2463
+    ],
+    [
+      -1059,
+      157,
+      -2462
+    ],
+    [
+      -1059,
+      156,
+      -2461
+    ],
+    [
+      -1058,
+      155,
+      -2461
+    ],
+    [
+      -1057,
+      154,
+      -2461
+    ],
+    [
+      -1056,
+      153,
+      -2461
+    ],
+    [
+      -1055,
+      153,
+      -2461
+    ],
+    [
+      -1054,
+      152,
+      -2461
+    ],
+    [
+      -1053,
+      151,
+      -2461
+    ],
+    [
+      -1052,
+      150,
+      -2461
+    ],
+    [
+      -1051,
+      149,
+      -2461
+    ],
+    [
+      -1050,
+      149,
+      -2461
+    ],
+    [
+      -1049,
+      148,
+      -2461
+    ],
+    [
+      -1048,
+      147,
+      -2461
+    ],
+    [
+      -1047,
+      147,
+      -2461
+    ],
+    [
+      -1047,
+      147,
+      -2460
+    ]
+  ],
+  "supports": [
+    "andesite",
+    "andesite",
+    "andesite",
+    "andesite",
+    "andesite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite",
+    "calcite"
+  ],
+  "pad": [
+    [
+      -1048,
+      147,
+      -2461
+    ],
+    [
+      -1048,
+      147,
+      -2460
+    ],
+    [
+      -1048,
+      147,
+      -2459
+    ],
+    [
+      -1047,
+      147,
+      -2461
+    ],
+    [
+      -1047,
+      147,
+      -2460
+    ],
+    [
+      -1047,
+      147,
+      -2459
+    ],
+    [
+      -1046,
+      147,
+      -2461
+    ],
+    [
+      -1046,
+      147,
+      -2460
+    ],
+    [
+      -1046,
+      147,
+      -2459
+    ]
+  ],
+  "uniqueFooting": 25,
+  "dryEdges": 18,
+  "eyeRays": [
+    6.619,
+    1.868,
+    1.577
+  ],
+  "nativeSpeciesSha256": "ed44a0b3d3073d349a730e76f9eaa553c9f458b6ad4584e8424923816fbed464",
+  "nativeCrySha256": "916aef521e65b5bddd51e5e519d79415773d2550e135921d9ef28ed29c018106",
+  "runtimeObserved": false,
+  "visualApproval": false,
+  "installed": false,
+  "nativeClassSha256": "3e2863b5f0c9859680e506bef8061bd348e4274a026212f6417b677e28bf0e71",
+  "freshOfficialRemap": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "pureAssertions": 457,
+  "sharedExclusionAssertions": 74,
+  "closedFactoryTest": true,
+  "strictPinnedCompile": true,
+  "nativeAllCourseSupportMaterialsExact": true,
+  "stageIIAgentProposalOnly": true
+}

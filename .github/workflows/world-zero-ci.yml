@@ -61,6 +61,10 @@ jobs:
       - name: Compiler, runtime contract, and authored geometry checks
         run: |
           python3 -m unittest discover -s world-zero/tests -v
+          python3 -B world-zero/qa/test_world_zero_ci_order.py
+          python3 -B world-zero/qa/test_current_registry_compatibility.py
+          python3 -B world-zero/encounters/starter/test_earned_level.py
+          python3 -B world-zero/economy/test_iceglass_commercial_miner.py
           python3 -B world-zero/encounters/test_encounters.py world-zero
           python3 -B world-zero/encounters/test_guardian_window.py
           python3 -B world-zero/encounters/test_guardian_departure.py
@@ -69,6 +73,8 @@ jobs:
           python3 -B world-zero/encounters/test_faction_blessing.py
           python3 -B world-zero/encounters/test_ownership_gate.py
           python3 -B world-zero/encounters/test_duo_enrollment.py
+          python3 -B -m unittest discover -s world-zero/encounters -p 'test_milestone_recovery.py' -q
+          python3 -B -m unittest discover -s world-zero/encounters -p 'test_duo_ticket_lineage.py' -q
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
           node --test world-zero/qa/gameplay/test_priest_native_scope.mjs
           python3 world-zero/test_stillwing_economy.py
@@ -200,6 +206,8 @@ jobs:
           python3 world-zero/encounters/test_encounters.py world-zero
           python3 world-zero/encounters/test_ownership_gate.py world-zero
           python3 world-zero/encounters/test_duo_enrollment.py
+          python3 -B -m unittest discover -s world-zero/encounters -p 'test_milestone_recovery.py' -q
+          python3 -B -m unittest discover -s world-zero/encounters -p 'test_duo_ticket_lineage.py' -q
           python3 world-zero/encounters/compile_encounters.py world-zero "$RUNNER_TEMP/dungeon-plans.json"
           python3 world-zero/wildlife/test_wildlife_bridge.py
           python3 -m unittest discover -s world-zero/wildlife/native -p test_guardian_inbox.py -q
@@ -280,6 +288,7 @@ jobs:
           python3 world-zero/build_dungeon_terrain.py --continent world-zero/build/continent \
             --macro world-zero/build/macro --landmarks world-zero/build/landmarks --out world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_starter.py world-zero/build/dungeons/Starter-Placement-Manifest.json
+          python3 -B world-zero/encounters/starter/test_earned_level.py world-zero/build/dungeons/Starter-Placement-Manifest.json
           python3 -B world-zero/encounters/test_blackglass_balance.py world-zero/build/dungeons
           python3 world-zero/encounters/starter/test_solo_admission.py world-zero/build/dungeons/Starter-Placement-Manifest.json
           python3 world-zero/build_wilderness_fields.py --continent world-zero/build/continent --macro world-zero/build/macro \
@@ -367,6 +376,24 @@ jobs:
             "$D/Reedglass-Sluice-L3-Proof.json" "$D/Reedglass-Sluice-L3-Sparse-Job.json"
           ORIGINS_REEDGLASS_REVIEW="$D" ORIGINS_REEDGLASS_REGION_ZIP=world-zero/build/regions/ORIGINS-Continental-Geometry.zip \
             python3 world-zero/wildlife/native/test_guardian_native_room.py
+      - name: Assemble the current private canonical runtime before dependent tests
+        run: |
+          python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
+            --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
+            --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
+            --server-jar "$RUNNER_TEMP/origins-current-parser.jar" \
+            --evidence-root world-zero/build \
+            --region-proof world-zero/build/regions/Region-Preview-Verification.json
+          test -s world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
+          test -s world-zero/build/canonical-runtime/ORIGINS-Canonical-Frostpine-OFF.zip
+          test -s world-zero/build/canonical-runtime/ORIGINS-Canonical-Stormfern-OFF.zip
+          test -s world-zero/build/canonical-runtime/ORIGINS-Canonical-Blackglass-Copper-OFF.zip
+      - name: Rebuild the exact archived registry input independently of current room rules
+        run: |
+          git fetch --no-tags --depth=1 origin 7d15f876c3ca7def170b2006c03aad190f8af456
+          bash world-zero/qa/history/rebuild_registry_runtime_c398.sh "$PWD" \
+            world-zero/build "$RUNNER_TEMP/stage-ii.json" "$RUNNER_TEMP/origins-current-parser.jar" \
+            "$(command -v java)" "$RUNNER_TEMP/c398-registry-input"
       - name: Verify the assembled private canonical runtime
         run: |
           ORIGINS_EVIDENCE_ROOT=world-zero/build ORIGINS_CANONICAL_ROOT=world-zero/build \
@@ -419,12 +446,18 @@ jobs:
           ORIGINS_EVIDENCE_ROOT=world-zero/build python3 world-zero/moltres/test_canonical_blackglass.py
           ORIGINS_EXPEDITION_MANIFEST=world-zero/build/dungeons/Starter-Placement-Manifest.json \
             python3 world-zero/test_canonical_exploration_xp.py
-          python3 world-zero/build_private_runtime_trial.py --landmarks world-zero/build/landmarks \
-            --neutral world-zero/build/neutral --dungeons world-zero/build/dungeons --catalog "$RUNNER_TEMP/stage-ii.json" \
-            --out world-zero/build/canonical-runtime --core world-zero/build/articuno/ORIGINS-World-Zero-1.21.1.zip --java java \
-            --evidence-root world-zero/build \
-            --region-proof world-zero/build/regions/Region-Preview-Verification.json
-          runtime=world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
+          runtime="$RUNNER_TEMP/c398-registry-input/runtime/ORIGINS-Private-Canonical-Runtime.zip"
+          python3 -B world-zero/qa/verify_current_registry_compatibility.py "$RUNNER_TEMP/stage-ii.json" "$runtime" \
+            world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip "$RUNNER_TEMP/Current-Registry-Compatibility.json"
+          client="$RUNNER_TEMP/origins-official-client-reference.jar"
+          curl --fail --silent --show-error --location --retry 2 \
+            https://piston-data.mojang.com/v1/objects/30c73b1c5da787909b2f73340419fdf13b9def88/client.jar --output "$client"
+          echo "30c73b1c5da787909b2f73340419fdf13b9def88  $client" | sha1sum -c -
+          python3 -B world-zero/art/signed_drop_native16_candidates/build_full_drop_review.py "$RUNNER_TEMP/stage-ii.json" \
+            "$runtime" world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip "$client" "$RUNNER_TEMP/ORIGINS-Full-Signed-Drop-Art-Review.zip"
+          python3 -B world-zero/qa/verify_full_drop_art_review.py "$RUNNER_TEMP/stage-ii.json" "$runtime" \
+            world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip "$RUNNER_TEMP/ORIGINS-Full-Signed-Drop-Art-Review.zip" \
+            "$client" "$RUNNER_TEMP/origins-current-parser.jar"
           ORIGINS_STAGE_II_CATALOG="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/wildlife/test_drop_item_registry.py
           ORIGINS_STAGE_II="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/economy/test_signature_recipes.py -v
           ORIGINS_STAGE_II="$RUNNER_TEMP/stage-ii.json" ORIGINS_CURRENT_RUNTIME_ZIP="$runtime" python3 -B world-zero/economy/test_regional_signature_review.py -v
@@ -1092,6 +1125,8 @@ jobs:
             world-zero/build/canonical-playtest/ORIGINS-Canonical-Arrival-OFF.zip
             world-zero/build/canonical-runtime/ORIGINS-Private-Canonical-Runtime.zip
             world-zero/build/canonical-runtime/Trial-Verification.json
+            ${{ runner.temp }}/Current-Registry-Compatibility.json
+            ${{ runner.temp }}/ORIGINS-Full-Signed-Drop-Art-Review.zip
             world-zero/build/hunts/*Proof.json
             world-zero/build/hunts/Continental-Habitats.json
             world-zero/build/hunts/ORIGINS-Frostpine-Warning-OFF.zip

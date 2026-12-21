@@ -2450,6 +2450,4152 @@
       "baseline": "No overlap with earlier 12-item art packages or inspected exact art roots; Venom Amber omitted because original authored candidate exists in pixel_studio_drops.py.",
       "readability": "Tall taper and broader raw sediment base, warmer and taller than curved biological fang.",
       "scope": "Draft art only for twelve remaining exact Stage II rare_signature drops, four per core realm. Exact names, IDs and categories assert against pinned v0.22. No odds, functional loot catalogue, selector, or activation. Authored at 16\u00d716 then shown 16 and 32 for light/dark comparisons; no runtime claims."
+    },
+    {
+      "study": "flockline_quill",
+      "manual": {
+        "family": "F027",
+        "name": "Flockline Quill",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........dddd..",
+          "........dd554d..",
+          ".......d55443d..",
+          ".......d54332d..",
+          "......d54422d...",
+          ".....d54322d....",
+          "....d54332d.....",
+          "....d54322d.....",
+          "....d4332dd.....",
+          "...d433dd.......",
+          "...d32dd........",
+          "..d3dd..........",
+          ".ddd............",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "514f58",
+          "2": "69686d",
+          "3": "8d8780",
+          "4": "b7ac93",
+          "5": "dbcca5",
+          "d": "333442"
+        },
+        "id": "F027"
+      },
+      "proof": {
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "sha256": "15e8a41c75489b86fa7a046f384e21f92a5565173ea1ca8b4fc623d7e85d1617"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Thin cool shaft with pale widest nib, differentiates current red Cinnabar Quill. Shape intentionally generic quill.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "cheerstone_tessera",
+      "manual": {
+        "family": "F029",
+        "name": "Cheerstone Tessera",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddddd..",
+          ".....d5554433dd.",
+          "....d554344322d.",
+          "...d554344322dd.",
+          "...d543343322dd.",
+          "..d544343322dd..",
+          "..d544343322d...",
+          "..d44433322d....",
+          "...ddddddddd....",
+          "................",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "69566d",
+          "2": "866982",
+          "3": "a888a2",
+          "4": "c6aeb7",
+          "5": "dfc6bb",
+          "d": "3a3546"
+        },
+        "id": "F029"
+      },
+      "proof": {
+        "after": {
+          "opaque": 95,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            11
+          ],
+          "sha256": "56d3d7e66b1424033bb27e6b159bc593a49289c42315a85f78c49fc5f85c1dfe"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Trapezoid cut tile rather than pebble, can still read a pale mineral block at 16. Name and artwork do not imply additional properties.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "cloudglass_needle",
+      "manual": {
+        "family": "F030",
+        "name": "Cloudglass Needle",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".............dd.",
+          "............d5d.",
+          "...........d54d.",
+          "..........d543d.",
+          ".........d543d..",
+          ".........d432d..",
+          "........d432d...",
+          ".......d432d....",
+          "......d432d.....",
+          ".....d432d......",
+          "....d432d.......",
+          "...d432d........",
+          "...d322d........",
+          "....ddd.........",
+          "................"
+        ],
+        "palette": {
+          "1": "516480",
+          "2": "6d91a5",
+          "3": "89b0bd",
+          "4": "b5c8c9",
+          "5": "d9dad0",
+          "d": "2e384e"
+        },
+        "id": "F030"
+      },
+      "proof": {
+        "after": {
+          "opaque": 62,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            15,
+            15
+          ],
+          "sha256": "b565091d54c22e7585245275118a9954888d98ab7ab8ba4043c5185f4ecbf4db"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Narrow cold glass line and one continued point, clear at 16 and distinct from broad icy spur.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "falsegrain_knot",
+      "manual": {
+        "family": "F031",
+        "name": "Falsegrain Knot",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......ddddd.....",
+          "....dd45443dd...",
+          "...d54433332dd..",
+          "..d543d.33322d..",
+          "..d543...3322d..",
+          "..d543d.d3322d..",
+          "..d444333322dd..",
+          "...d44333322d...",
+          "....d433322dd...",
+          "......ddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "694b54",
+          "2": "8c6b68",
+          "3": "b08d81",
+          "4": "c3ab9f",
+          "5": "dac8b7",
+          "d": "392e3f"
+        },
+        "id": "F031"
+      },
+      "proof": {
+        "after": {
+          "opaque": 94,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            13
+          ],
+          "sha256": "2a9495bce20e2bc2528f4514949a4a1711a2b39f6b88721e7eaaaf41a0cdf25b"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Wood curl with irregular eye and muted earthy bark, differentiate clean open ring in silhouette but can still read as button.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "dense_sinew",
+      "manual": {
+        "family": "F046",
+        "name": "Dense Sinew",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "........ddd.dd..",
+          "........d5ddd4d.",
+          ".......d54d34d..",
+          ".......d43d34d..",
+          "......d54d34d...",
+          "......d43d34d...",
+          ".....d54d34d....",
+          ".....d43d34d....",
+          "....d54d34d.....",
+          "....d43334d.....",
+          "....d4332d......",
+          "...dddddd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "644650",
+          "2": "8e6464",
+          "3": "ad8580",
+          "4": "c3a39b",
+          "5": "e1bfb0",
+          "d": "3f303b"
+        },
+        "id": "F046"
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            15,
+            14
+          ],
+          "sha256": "7e15445269a6dc579041f31991786bb7e7535c53785375f4258038b5c3cc5046"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Narrow pink paired strands with common bind and streaks, no other implication.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "polar_core",
+      "manual": {
+        "family": "F047",
+        "name": "Polar Core",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......ddddd.....",
+          ".....d443333dd..",
+          "....d44333332d..",
+          "...d443333322d..",
+          "..d443333322dd..",
+          "..d4333355522d..",
+          "..d3335555522d..",
+          "...d335555222d..",
+          "....d35555222d..",
+          ".....d555222dd..",
+          "......ddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "55475e",
+          "2": "6c647f",
+          "3": "71939d",
+          "4": "9eb4b8",
+          "5": "d39882",
+          "d": "302f44"
+        },
+        "id": "F047"
+      },
+      "proof": {
+        "after": {
+          "opaque": 108,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            13
+          ],
+          "sha256": "9b0a68f46c7e775380bb3427af4900ab591c3083db4a8731c9c3ca72a73f05f9"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Two distinct halves (blue/peach), solid irregular jewel, separate from open steel staple.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "electret_staple",
+      "manual": {
+        "family": "F048",
+        "name": "Electret Staple",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "...ddd.....ddd..",
+          "...d55d...d55d..",
+          "...d54d...d54d..",
+          "...d54d...d54d..",
+          "...d54d...d54d..",
+          "...d443...d44d..",
+          "....d443ddd443d.",
+          ".....d44344432d.",
+          "......d433332d..",
+          ".......dddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "60617c",
+          "2": "8b8299",
+          "3": "a79ba9",
+          "4": "ccb7bf",
+          "5": "e0d0c7",
+          "d": "343544"
+        },
+        "id": "F048"
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            15,
+            13
+          ],
+          "sha256": "e5fbc95c13f6ad675045dd6f1da0ce1608cc34b0633f22d73370db340b86ec75"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Thin open U and flat squared tips strong at both backgrounds; prior silhouette collision avoided.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "silken_anther",
+      "manual": {
+        "family": "F049",
+        "name": "Silken Anther",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".......ddddddd..",
+          "......d454544d..",
+          ".....d4543454d..",
+          ".....d4543454d..",
+          ".....d4443443d..",
+          "......d443443d..",
+          ".......d3333d...",
+          ".......d33dd....",
+          "......d32d......",
+          ".....d32d.......",
+          "....d32d........",
+          "...dddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "595272",
+          "2": "786682",
+          "3": "9d8097",
+          "4": "bf9aaa",
+          "5": "d8b8c3",
+          "d": "343345"
+        },
+        "id": "F049"
+      },
+      "proof": {
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            14,
+            14
+          ],
+          "sha256": "4bd8f20bd21d0f72d5a90f5f56c3734d9b48001482cfa4014128eb1c1d7cba6a"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Small tapered silk lobe on curved stem, may look scoop or pod rather than specifically anther.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "worry_pebble",
+      "manual": {
+        "family": "F074",
+        "name": "Worry Pebble",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".....ddddddd....",
+          "....d54433ddd...",
+          "...d54433232d...",
+          "..d544dd44322d..",
+          "..d544d343432d..",
+          "..d444d343432d..",
+          "...d44333332d...",
+          "....d4333332d...",
+          ".....dddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "5b5568",
+          "2": "7f7589",
+          "3": "9b91a1",
+          "4": "b9aeb7",
+          "5": "d6c8c7",
+          "d": "383544"
+        },
+        "id": "F074"
+      },
+      "proof": {
+        "after": {
+          "opaque": 89,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "sha256": "b3596b75b9e87bfc1720df78dab044cb98d4c32d2ac5514c2b635c29f2491a76"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Low polished lavender pebble with subtle recessed thumb spot; lower drama intentional.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "dense_strata",
+      "manual": {
+        "family": "F076",
+        "name": "Dense Strata",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".......ddddddd..",
+          ".....dd55444dd..",
+          "...dd55444332dd.",
+          "...d2222222222d.",
+          "..d544443332d...",
+          "..d222222222d...",
+          "..d443333322d...",
+          "...d33333322d...",
+          "....dddddddddd..",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "684d4f",
+          "2": "8b6761",
+          "3": "a98372",
+          "4": "c5a18c",
+          "5": "e1bba0",
+          "d": "3f3339"
+        },
+        "id": "F076"
+      },
+      "proof": {
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            15,
+            12
+          ],
+          "sha256": "bcb980247ec9f42b1cbf9e610974060e78213ee49861378e8a3839a9830298df"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Jagged broad sediment shard with three horizontal layers, distinct from pink coal core.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "magma_nodule",
+      "manual": {
+        "family": "F078",
+        "name": "Magma Nodule",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d222433dd..",
+          "....d222443322d.",
+          "...d223454322d..",
+          "..d223454322dd..",
+          "..d2234554332d..",
+          "..d2223443322d..",
+          "...d222334322d..",
+          "....d22343322d..",
+          ".....d223322d...",
+          "......ddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "563442",
+          "2": "864654",
+          "3": "b2595d",
+          "4": "d87158",
+          "5": "f39e65",
+          "d": "332735"
+        },
+        "id": "F078"
+      },
+      "proof": {
+        "after": {
+          "opaque": 109,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            13
+          ],
+          "sha256": "8c6f04af4fbe1d14a1a913b6492259720a4b67f39ec610ce1db8af6b80712b49"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Dark solid nodule framing saturated magma center. Still resembles Heartspark Coal unless beside warmer black division; retain optional and avoid substituting.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "golden_midrib",
+      "manual": {
+        "family": "F079",
+        "name": "Golden Midrib",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "...........ddd..",
+          "..........d55d..",
+          ".........d454d..",
+          "........d4543d..",
+          ".......d454322d.",
+          "......d454322d..",
+          "......d443322d..",
+          ".....d454322d...",
+          "....d45322d.....",
+          "...d4522d.......",
+          "...d322d........",
+          "..dddd..........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "52634e",
+          "2": "79865a",
+          "3": "a19b62",
+          "4": "c4a861",
+          "5": "e1cb7b",
+          "d": "373b37"
+        },
+        "id": "F079"
+      },
+      "proof": {
+        "after": {
+          "opaque": 72,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "36fea118e18c16dab0a7618d4d1b7d886790a3ef1f115911492797ee3d352c1f"
+        }
+      },
+      "baseline": "Exact label checks across inspected item-art source files found no same-signature artwork. Flockline Quill and Magma Nodule occur in provenance warnings explicitly negating archival aliases; archive Wind Crest and Coal Ember remain different items.",
+      "readability": "Long stem-rib bright gold against olive upper/lower clusters; can look plant blade at 16, appropriate association.",
+      "scope": "12 exact signed v0.22 rare_signature candidate visuals, 4 per realm; author-keyed true 16px, single positive connected alpha, transparent rim. No rarity/drop rates/selector/issue/mount changes. Existing archive identities and unrelated dropped items preserved."
+    },
+    {
+      "study": "resonant_membrane",
+      "manual": {
+        "family": "F032",
+        "name": "Resonant Membrane",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "....ddddddddd...",
+          "...d55444443dd..",
+          "...d543333443d..",
+          "...d542.23343d..",
+          "...d544233443d..",
+          "...d543233443d..",
+          "....d543233432d.",
+          "....d44333332d..",
+          ".....d443332d...",
+          "......d43332d...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "5b5866",
+          "2": "777681",
+          "3": "96929a",
+          "4": "b7acaa",
+          "5": "d9ccbd",
+          "d": "373643"
+        },
+        "id": "F032"
+      },
+      "proof": {
+        "after": {
+          "opaque": 105,
+          "components": 1,
+          "bbox": [
+            3,
+            2,
+            15,
+            13
+          ],
+          "sha256": "80fecd7678c560984a0500d8bf4c036efd4bb1496edff53f53b3ce66fcb776f2"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Pale sheet with small thin fold, can read shell scrap on dark; optional.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "split_lodestone",
+      "manual": {
+        "family": "F034",
+        "name": "Split Lodestone",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".....ddddd..dd..",
+          "....d5543dd43d..",
+          "...d5443d5342d..",
+          "..d5443d54332d..",
+          "..d5433d54332d..",
+          "..d54333d4332d..",
+          "..d54333d4332d..",
+          "...d443333322d..",
+          "...d44333322d...",
+          "....d433322d....",
+          ".....ddddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4f5a68",
+          "2": "6c7784",
+          "3": "8f9a9e",
+          "4": "b0b6ac",
+          "5": "d6c5ae",
+          "d": "2e3441"
+        },
+        "id": "F034"
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            13
+          ],
+          "sha256": "5f1c31765bbbfed10de390729d27e5d602b159d6054db5801d54bd098979b488"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Visible jagged opening down from twin top shoulders; retain crack for identity.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "closed_dew_pearl",
+      "manual": {
+        "family": "F035",
+        "name": "Closed Dew Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddd....",
+          "........d554d...",
+          ".......d5443d...",
+          "......d54432d...",
+          ".....d544432d...",
+          ".....d544432d...",
+          "....d5443432d...",
+          "....d4434432d...",
+          "....d443332d....",
+          ".....d43332d....",
+          "......dd332d....",
+          ".......dddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "597365",
+          "2": "7a917c",
+          "3": "9cad91",
+          "4": "c2c9a6",
+          "5": "e3daba",
+          "d": "34413f"
+        },
+        "id": "F035"
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            4,
+            2,
+            13,
+            14
+          ],
+          "sha256": "52ca59405ad5ef68f1e51bf41631a32f3b2b46f6a946da83239f49786eacf45d"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Pale green elongated closed drop and pointed hood rather than simple glowing orb; actual seed-like read.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "sunleaf_vein",
+      "manual": {
+        "family": "F038",
+        "name": "Sunleaf Vein",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".........ddddd..",
+          "........d44543d.",
+          "......dd444532d.",
+          ".....d4445432d..",
+          "....d4454432d...",
+          "...d4454332d....",
+          "...d445432d.....",
+          "...d444432d.....",
+          "...d444332d.....",
+          "...d43332dd.....",
+          "..d332dd........",
+          "..ddd...........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "546550",
+          "2": "7a865d",
+          "3": "a39763",
+          "4": "c3ac6a",
+          "5": "dec383",
+          "d": "333a38"
+        },
+        "id": "F038"
+      },
+      "proof": {
+        "after": {
+          "opaque": 89,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            14
+          ],
+          "sha256": "c4db778980fca95b17c05f6541bde7757a9f8c7229415a42dfe8726c9fdb8b79"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Broad warm center stroke in green-gold edge; tiny can read as generic leaf.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "crackling_bead",
+      "manual": {
+        "family": "F050",
+        "name": "Crackling Bead",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "......dddddd....",
+          ".....d54443dd...",
+          "....d5453332dd..",
+          "...d54453332d...",
+          "...d44335332d...",
+          "...d44553332d...",
+          "....d4433332d...",
+          ".....d433332d...",
+          "......dddddd....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "705053",
+          "2": "9a6d5a",
+          "3": "be8f5f",
+          "4": "e2b469",
+          "5": "f5d38d",
+          "d": "3d343b"
+        },
+        "id": "F050"
+      },
+      "proof": {
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            14,
+            12
+          ],
+          "sha256": "32d88e6789749ebf634e31bb7cec7a6fc5d2b00c048d5b1ef39e32ca9d7364d5"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Small rounded honey nodule with uneven interior zig, may overlap orange Emberglass Bead visually. Hold optional.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "aura_resonator",
+      "manual": {
+        "family": "F051",
+        "name": "Aura Resonator",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          "...ddd.....ddd..",
+          "...d44d...d45d..",
+          "...d44d...d54d..",
+          "...d43d.d.d43d..",
+          "...d443d4dd43d..",
+          "....d44345443d..",
+          "....d44334432d..",
+          ".....d443332d...",
+          "......d4322d....",
+          "......d4322d....",
+          ".......dddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4e687d",
+          "2": "6b8d9d",
+          "3": "8fb0b5",
+          "4": "a9c3bd",
+          "5": "ded1b2",
+          "d": "303849"
+        },
+        "id": "F051"
+      },
+      "proof": {
+        "after": {
+          "opaque": 86,
+          "components": 1,
+          "bbox": [
+            3,
+            3,
+            14,
+            14
+          ],
+          "sha256": "9313330aa590ce233ae807b1a2b0cf51bf1c6ded798ea0434f0c8a24282379d1"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Blue bifurcated cuff form holds central pale small accent; clear vs bead.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "lacquered_quill",
+      "manual": {
+        "family": "F052",
+        "name": "Lacquered Quill",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "............ddd.",
+          "...........d55d.",
+          "..........d545d.",
+          ".........d5453d.",
+          ".........d5432d.",
+          "........d5452d..",
+          ".......d5442d...",
+          "......d5442d....",
+          "......d4432d....",
+          ".....d4432d.....",
+          "....d4332d......",
+          "...d432d........",
+          "...ddd..........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "60434e",
+          "2": "8b5f6c",
+          "3": "aa7b87",
+          "4": "c499a1",
+          "5": "dfbcc0",
+          "d": "3c2f3b"
+        },
+        "id": "F052"
+      },
+      "proof": {
+        "after": {
+          "opaque": 68,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            15,
+            14
+          ],
+          "sha256": "3887877cde03731664dc0bada9a9067254117f63e0c947ae3f418c826d52feef"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Gloss-treated plum/rose cap thin spear profile; belongs with feathers, distinct color.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "quiet_flight_rudder",
+      "manual": {
+        "family": "F053",
+        "name": "Quiet Flight Rudder",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "....dd.dd.dd....",
+          "...d54dd54dd54d.",
+          "..d544d544d544d.",
+          ".d544454445443d.",
+          ".d544454445432d.",
+          "..d4434434322d..",
+          "...d443434322d..",
+          "....d44334322d..",
+          ".....d443332d...",
+          "......d4322d....",
+          "......dddddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "4e5d61",
+          "2": "6c7d76",
+          "3": "8f9a89",
+          "4": "aeb4a0",
+          "5": "d5cbb2",
+          "d": "363843"
+        },
+        "id": "F053"
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            1,
+            2,
+            15,
+            13
+          ],
+          "sha256": "24e695f3859d785fc8f812b74a9d3fcae32935b72365ffad07d08e2946a42913"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Bifurcated feather vane; can read little tail fan rather than literal rudder which is still material useful.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "ember_hoofplate",
+      "manual": {
+        "family": "F080",
+        "name": "Ember Hoofplate",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".....ddddddd....",
+          "....d55444ddd...",
+          "...d55444332d...",
+          "...d54443332d...",
+          "...d54343332d...",
+          "..d554433332dd..",
+          "..d4433333222d..",
+          "..d4433dd3222d..",
+          "...d443d..d22d..",
+          "...ddd....dddd..",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "645053",
+          "2": "866162",
+          "3": "a67868",
+          "4": "c89a72",
+          "5": "e5b984",
+          "d": "3c2b36"
+        },
+        "id": "F080"
+      },
+      "proof": {
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            14,
+            12
+          ],
+          "sha256": "18c0c09230efb5fd0eec2dddcb04acb800ef6c9ff2a4fb5e6362c4e7a6ddfe64"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Blunt dark copper plate with small cleft, small dark read could be horseshoe patch.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "loadbearing_wedge",
+      "manual": {
+        "family": "F081",
+        "name": "Loadbearing Wedge",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "..........ddd...",
+          ".........d55dd..",
+          "........d5443d..",
+          ".......d544332d.",
+          "......d5443332d.",
+          ".....d5443332d..",
+          "....d5443332d...",
+          "...d54433332d...",
+          "..d544333322d...",
+          "..d333333222d...",
+          "...dddddddddd...",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "686067",
+          "2": "8a7e7c",
+          "3": "a1998d",
+          "4": "bdb09c",
+          "5": "d9c7ad",
+          "d": "373436"
+        },
+        "id": "F081"
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            13
+          ],
+          "sha256": "55bff0acd433d45eb03f5473cca9a8fe0b56f9c8cf71fbf3bffd40eb01a2475a"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Clear angled slope and broad flat load face. At 16 may suggest flint-like building wedge.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "duneglass_lens",
+      "manual": {
+        "family": "F082",
+        "name": "Duneglass Lens",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          "................",
+          ".....dddddddd...",
+          "....d5554323dd..",
+          "...d54d33d432d..",
+          "..d5433454432d..",
+          "..d5434444432d..",
+          "..d5434443332d..",
+          "...d443333322d..",
+          "....d4333222d...",
+          ".....dddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "645461",
+          "2": "867475",
+          "3": "aa9882",
+          "4": "cab49a",
+          "5": "e3d2b0",
+          "d": "3c3442"
+        },
+        "id": "F082"
+      },
+      "proof": {
+        "after": {
+          "opaque": 93,
+          "components": 1,
+          "bbox": [
+            2,
+            3,
+            14,
+            12
+          ],
+          "sha256": "d27f5c162f6be76308607e78376bd84caf88d18bcf17c16f7cf6ee1f7a39a78b"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Buff rim ring and smudged center; coin-like at native, optional no activation.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "flexing_lamella",
+      "manual": {
+        "family": "F083",
+        "name": "Flexing Lamella",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "................",
+          ".......ddddddd..",
+          "......d554443dd.",
+          ".....d54433333d.",
+          ".....d22222222d.",
+          "....d544433322d.",
+          "...d544433322d..",
+          "...d222222222d..",
+          "..d544333322d...",
+          "..d44333322d....",
+          "...dddddddddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "1": "665363",
+          "2": "8e6d77",
+          "3": "b48e86",
+          "4": "cdaa96",
+          "5": "e5c5a7",
+          "d": "3c303d"
+        },
+        "id": "F083"
+      },
+      "proof": {
+        "after": {
+          "opaque": 100,
+          "components": 1,
+          "bbox": [
+            2,
+            2,
+            15,
+            12
+          ],
+          "sha256": "c24c34c25c09fbad394b4635b8d33116da69149221ce3a80d3cf8e38b89534bc"
+        }
+      },
+      "baseline": "Exact names from signed Stage II. Draft authored candidates, no active replacement.",
+      "readability": "Tapered layered segmentation makes reader see slat stack. No movement is claimed.",
+      "scope": "Twelve exact signed rare_signature archive-independent native icon studies. Four per core realm; manually placed 16px, connected opaque pixels and transparent borders. Optional candidate art only."
+    },
+    {
+      "study": "shear_serration",
+      "manual": {
+        "family": "F054",
+        "id": "F054",
+        "name": "Shear Serration",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...........dd...",
+          "..........d5d...",
+          ".........d54d...",
+          "........d543d...",
+          ".......d5432d...",
+          "......d54321dd..",
+          ".....d54321d....",
+          "....d54321dd....",
+          "...d54321d......",
+          "..d543211dd.....",
+          "..d432111d......",
+          "...d21ddd.......",
+          "....ddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "302f36",
+          "1": "53613e",
+          "2": "74894d",
+          "3": "98b96e",
+          "4": "b7cf9c",
+          "5": "e6e5c1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 76,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "5dfa627b72877d923e9314a5db09e77ce875e4d95efde27260c697b5c70dbfaf"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Stepped green chitin blade, deliberately notched sharpened pale edge and visible tang. Still could be read as leaf at 16px; candidate only.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 80,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          13,
+          14
+        ],
+        "sha256": "c69158c268b09a32c93b3e2749ccfd92e54de75ac00e7d5db56bf0ec4fa24bdb"
+      }
+    },
+    {
+      "study": "dewspun_cord",
+      "manual": {
+        "family": "F055",
+        "id": "F055",
+        "name": "Dewspun Cord",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".........ddd....",
+          ".......dd65dd...",
+          "......d65d54d...",
+          ".....d54d.43d...",
+          ".....d43d.32d...",
+          ".....d32d.3dd...",
+          ".....d33ddd.....",
+          "....d542d.......",
+          "...d543d........",
+          "..d543d.........",
+          "..d43d..........",
+          "..d32dd.........",
+          "...d43d.........",
+          "....ddd.........",
+          "................"
+        ],
+        "palette": {
+          "d": "3a3d3b",
+          "1": "52774c",
+          "2": "806f45",
+          "3": "9db471",
+          "4": "c8d49d",
+          "5": "e4f2cf",
+          "6": "99d4d8"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 74,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Twisted leaf-green cord loops around one pale dew bead; long free end distinguishes it from woven textiles.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "static_prism",
+      "manual": {
+        "family": "F056",
+        "id": "F056",
+        "name": "Static Prism",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "........d.......",
+          ".......d5d......",
+          "......d543d.....",
+          ".....d54332d....",
+          "....d543332d....",
+          "...d5421332d....",
+          "...d5612332d....",
+          "....d661232d....",
+          "....d661232d....",
+          ".....d6132d.....",
+          ".....d6342d.....",
+          "......d342d.....",
+          ".......d2d......",
+          "........d.......",
+          "................"
+        ],
+        "palette": {
+          "d": "333644",
+          "1": "50565a",
+          "2": "8d7939",
+          "3": "dcb447",
+          "4": "f0de82",
+          "5": "f8f2cb",
+          "6": "77b9c0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 79,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            12,
+            15
+          ],
+          "sha256": "3156aaf3eb7a365a6be20888e0339cde95f41375091be72b95d6b51d4d9bf086"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Angular conductive mineral with a gold fork running down blue-gray faces; thin lattice rather than a generic gem.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "spore_pearl",
+      "manual": {
+        "family": "F057",
+        "id": "F057",
+        "name": "Spore Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "......dddd......",
+          "....dd5554dd....",
+          "...d5555443d....",
+          "...d5544433d....",
+          "...d5444432d....",
+          "...d4443332d....",
+          "..d66d332d66d...",
+          "..d666ddd666d...",
+          "...d66566665d...",
+          "...d36666665d...",
+          "....d333333d....",
+          ".....d2222d.....",
+          "......dddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3d4433",
+          "1": "755e4a",
+          "2": "9b7858",
+          "3": "a7a567",
+          "4": "d1c992",
+          "5": "f4eac5",
+          "6": "7c995d"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 108,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "33e41aa0dfdfbc187158991deba35ce2a859f6576e5b6237df58f63991d75c47"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Small warm cream pearl inside a broken green gill cup, a visible bead above the moss lip.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "bifid_lens",
+      "manual": {
+        "family": "F058",
+        "id": "F058",
+        "name": "Bifid Lens",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...ddd...ddd....",
+          "..d554ddd455d...",
+          "..d5443d3445d...",
+          "..d4433d3444d...",
+          ".d54433d33445d..",
+          ".d44332d23344d..",
+          ".d43332d23334d..",
+          "..d3332d2333d...",
+          "..d3322d2233d...",
+          "...d322ddd223d..",
+          "....ddd...ddd...",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "31483f",
+          "1": "4b6862",
+          "2": "719892",
+          "3": "a2c8a1",
+          "4": "d1ebc8",
+          "5": "eaf7d0",
+          "6": "5b8a7e"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 117,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            12
+          ],
+          "sha256": "f9647b70420f8976ec1310ac8b297a466df83b6f07eab94da6802eea1a2d8eaf"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Two linked refraction chambers with divided highlight and dark central seam; lowered contour, visibly bifid.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "serrate_barb",
+      "manual": {
+        "family": "F059",
+        "id": "F059",
+        "name": "Serrate Barb",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...........dd...",
+          "..........d5d...",
+          ".........d54d...",
+          "........d543d...",
+          ".......d5432dd..",
+          "......d5432d....",
+          ".....d54321dd...",
+          "....d543221d....",
+          "...d54321d......",
+          "..d543211dd.....",
+          "..d43211d.......",
+          "...d21dd........",
+          "....ddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "463638",
+          "1": "66514a",
+          "2": "93725a",
+          "3": "b69776",
+          "4": "d4ba91",
+          "5": "f0d8ac"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 74,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "b2a8c87f437edf3e2976a317dce5cac8d6fdc5f50e94a12afe7efe8e49e797a0"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Rigid brown bone spur with three serrations and clipped base; darker and chunkier than an ordinary quill.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "crimson_barb",
+      "manual": {
+        "family": "F060",
+        "id": "F060",
+        "name": "Crimson Barb",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "..........dddd..",
+          ".........d54d...",
+          "........d543d...",
+          "........d432ddd.",
+          ".......d4321d...",
+          "......d4321d....",
+          ".....d4321d.....",
+          "....d4321d......",
+          "...d4321dd......",
+          "..d43211d.......",
+          "..d3211d........",
+          "...d11dd........",
+          "....ddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "40303b",
+          "1": "703844",
+          "2": "9c4954",
+          "3": "c16d72",
+          "4": "e39a87",
+          "5": "f5cfab"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 72,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            14
+          ],
+          "sha256": "4a6bc3359e5ba07be531f9eb892df82c92510af703e58b9e291c0b79726f728c"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Forked red thorn from a flight barb: red hooked profile and flesh-colored cap distinguish it from the tan serrated spur.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "sprout_amber",
+      "manual": {
+        "family": "F061",
+        "id": "F061",
+        "name": "Sprout Amber",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".......ddd......",
+          ".....dd544dd....",
+          "....d54443d.....",
+          "...d544663d.....",
+          "..d54466533d....",
+          "..d54366533d....",
+          "..d54365322d....",
+          "..d54365322d....",
+          "...d4336332d....",
+          "...d433322d.....",
+          "....d33221d.....",
+          ".....d221dd.....",
+          "......dddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "46382e",
+          "1": "986438",
+          "2": "ca8a43",
+          "3": "e5b662",
+          "4": "f7d48a",
+          "5": "87ad63",
+          "6": "466e45"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 99,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            14
+          ],
+          "sha256": "528ef6f96b3647d88f30ccc0c4a73d966febc2946204bbbe3e64986848510e26"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Honey-yellow preserved sap, angular but leaf silhouette inside with stem reaching amber top; not an amber ore icon.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "amber_stinger",
+      "manual": {
+        "family": "F062",
+        "id": "F062",
+        "name": "Amber Stinger",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...ddddd........",
+          "..d44432dd......",
+          "..d443321d......",
+          "...d22211d......",
+          "....d4332d......",
+          "....d4443d......",
+          ".....d321d......",
+          ".....d432d......",
+          "......d43d......",
+          ".......d4d......",
+          ".......d5d......",
+          "........d.......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "443438",
+          "1": "735653",
+          "2": "a77a51",
+          "3": "d29d56",
+          "4": "edc87f",
+          "5": "f6e3b0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 61,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            10,
+            13
+          ],
+          "sha256": "8582d3dee860dbd4119f492c59e4536751a3227cf2a78fd57ad58b6adb2877d8"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Amber-striped cone with dark socket and sharp pale end; compact insect stinger, distinct from rounded resin.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "ridge_plate",
+      "manual": {
+        "family": "F064",
+        "id": "F064",
+        "name": "Ridge Plate",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...ddd.ddd......",
+          "..d44ddd44d.....",
+          "..d432d234d.....",
+          "..d432d234d.....",
+          ".d5432d2345d....",
+          ".d4321d1234d....",
+          ".d432333234d....",
+          "..d33333333d....",
+          "..d33112133d....",
+          "...d2222222d....",
+          "....d11111d.....",
+          ".....ddddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "393741",
+          "1": "5f5d69",
+          "2": "75829b",
+          "3": "98aec1",
+          "4": "c0ccd0",
+          "5": "e5e2c4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 107,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            12,
+            13
+          ],
+          "sha256": "791a9e789a97cae754d0553b0e2e1ac44e740dfea8c86678ca3b4caf13a60542"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "The Bagon crest as a segmented slate-blue helmet plate, with three pale raised ribs and square base.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "venom_amber",
+      "manual": {
+        "family": "F070",
+        "id": "F070",
+        "name": "Venom Amber",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "...dd5444dd.....",
+          "..d54444323d....",
+          "..d54366223d....",
+          "..d54365533d....",
+          "..d54366533d....",
+          "...d5444633d....",
+          "...d5436632d....",
+          "....d543322d....",
+          ".....d43321d....",
+          "......d3221d....",
+          ".......dddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3b303c",
+          "1": "71454d",
+          "2": "a96549",
+          "3": "d29a51",
+          "4": "facf83",
+          "5": "82649a",
+          "6": "5b416f"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 96,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            13
+          ],
+          "sha256": "2570e8b621caa25bd2e1ce23296a6bc3f081af9e464cf9128ea326a0ab714e6e"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Amber fragment surrounds a violet curled venom inclusion. Broad asymmetrical amber differs from Sprout Amber\u2019s leaf.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "hearth_spur",
+      "manual": {
+        "family": "F084",
+        "id": "F084",
+        "name": "Hearth Spur",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".........ddddd..",
+          "........d43321d.",
+          ".......d43321d..",
+          "......d43321d...",
+          ".....d4332d.....",
+          "....d4332d......",
+          "...d4332d.......",
+          "..d4432d........",
+          "..d43221d.......",
+          "...d43211d......",
+          "....d44321d.....",
+          ".....dd432d.....",
+          ".......ddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "42312e",
+          "1": "75523d",
+          "2": "a77142",
+          "3": "daa25b",
+          "4": "f2c97a",
+          "5": "f6dba5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            14
+          ],
+          "sha256": "6a5bb242a5a1ad8711e299bc1b404b469973cca950957e3424ed1fa512f185e6"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Charcoal-tipped ochre talon with hooked side and short root. Has a wide blunt socket, unlike Amber Stinger.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "trapjaw_hinge",
+      "manual": {
+        "family": "F085",
+        "id": "F085",
+        "name": "Trapjaw Hinge",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "...ddd...ddd....",
+          "..d43d.d34d.....",
+          "..d432dd234d....",
+          "..d4325534d.....",
+          "..d4335534d.....",
+          "..d432d234d.....",
+          "..d432d234d.....",
+          "...d32d23d......",
+          "...d32d23d......",
+          "...d22d22d......",
+          "....ddddd.......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "413b34",
+          "1": "6f5f43",
+          "2": "92764e",
+          "3": "b89962",
+          "4": "d9bf88",
+          "5": "d7d6c0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 86,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            12
+          ],
+          "sha256": "956057bdbe5a35e4f26a503a7e13054e4415abaf381ba6e96bb1ada881736e43"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Two mechanically hinged trapezoid plates with central steel pivot, rusted tan edges and separated tips.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "counterglow_wick",
+      "manual": {
+        "family": "F086",
+        "id": "F086",
+        "name": "Counterglow Wick",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".......ddd......",
+          "......d55dd.....",
+          ".....d54454d....",
+          ".....d54444d....",
+          "......d433d.....",
+          "......d323d.....",
+          ".....d323d......",
+          ".....d232d......",
+          "....d323d.......",
+          "....d232d.......",
+          "....d323d.......",
+          "....d232dd......",
+          ".....ddd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "443040",
+          "1": "85566a",
+          "2": "ba7882",
+          "3": "e8aa84",
+          "4": "f5d6a6",
+          "5": "f7e6bf"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 66,
+          "components": 1,
+          "bbox": [
+            4,
+            1,
+            12,
+            14
+          ],
+          "sha256": "f36df867f3acb90172546d287dcd43cfa0fef8d48f7c1db3f0f5bcd730fdcd25"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Braided short wick with warm ember cap and one short fork rather than a horn silhouette. No actual light emission; still ambiguous at one pixel scale.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 66,
+        "components": 1,
+        "bbox": [
+          4,
+          1,
+          13,
+          13
+        ],
+        "sha256": "fb22d92b869a525e6f55236bdbcdfa51dcc661ef2cbbefb9a0402e249c6ca242"
+      }
+    },
+    {
+      "study": "sealed_spore_pearl",
+      "manual": {
+        "family": "F087",
+        "id": "F087",
+        "name": "Sealed Spore Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddd......",
+          "....d44333d.....",
+          "...d4443332d....",
+          "...d4444332d....",
+          "..d55544433d....",
+          "..d55554433d....",
+          "..d44443332d....",
+          "..d11111111d....",
+          "...d32222232d...",
+          "...d3332222d....",
+          "....d33222d.....",
+          ".....dd22dd.....",
+          "......ddd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4b3c34",
+          "1": "8c6047",
+          "2": "c28a68",
+          "3": "d7b07d",
+          "4": "ede2b7",
+          "5": "f5efcd",
+          "6": "8d8173"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 105,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "e709edd6aadcad3aa8ece798db579bc3e249bbb47819045bf5fb766e9c2003fb"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Oval sealed spore pod with capped wax band; rust shell and cream inset rather than Shroomish open green gill cup.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "whorl_pearl",
+      "manual": {
+        "family": "F088",
+        "id": "F088",
+        "name": "Whorl Pearl",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          "......dddd......",
+          "....dd5544dd....",
+          "...d5554443d....",
+          "..d554444333d...",
+          "..d544222433d...",
+          "..d543211433d...",
+          "..d543213433d...",
+          "..d543333433d...",
+          "...d5444443d....",
+          "...d4333333d....",
+          "....d332222d....",
+          ".....dd22dd.....",
+          "......dddd......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "344451",
+          "1": "4d6a7b",
+          "2": "7994a2",
+          "3": "9cbfc1",
+          "4": "c9e0d9",
+          "5": "f1efe3"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "c7e192cce6d06427754d4a05655b544ed67ef6c70670d65e00a2b2d0f22735bd"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Ivory-blue pearl with dark spiral rather than plain spherical glow, scalloped edge visible at native size.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "fault_eyelet",
+      "manual": {
+        "family": "F089",
+        "id": "F089",
+        "name": "Fault Eyelet",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".....ddddddd....",
+          "...dd54332dd....",
+          "..d54333322d....",
+          "..d543...d12d...",
+          ".d543....d12d...",
+          ".d543....d12d...",
+          "..d43....d12d...",
+          "..d432...d12d...",
+          "..d432dd112d....",
+          "...d4321112d....",
+          "....d21111dd....",
+          ".....dd.ddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "37353e",
+          "1": "615c60",
+          "2": "827979",
+          "3": "9c9693",
+          "4": "bcb6a1",
+          "5": "d7d0bd"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 97,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "eaec196c9431b79d2b8953b3fcb93de60e3b26a5d1d08e038434f6468121751d"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Jagged flattened stone eyelet with a square hole, dark offset fracture, and asymmetric corner protrusions. Still hold: at 16px could read as a generic ring or component.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 89,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          13,
+          13
+        ],
+        "sha256": "214a555ae2a3f7ba2c0a1c3001b0e68e88d80c3b3a3d98705dac684536cf11dd"
+      }
+    },
+    {
+      "study": "boreweight",
+      "manual": {
+        "family": "F090",
+        "id": "F090",
+        "name": "Boreweight",
+        "category": "rare_signature",
+        "rows": [
+          "................",
+          ".......dd.......",
+          "......d5dd......",
+          ".....dd443dd....",
+          "...dd44332dd....",
+          "..d44333222d....",
+          "..d44333222d....",
+          "..d44323222d....",
+          "..d43323222d....",
+          "...d433322d.....",
+          "....d43322d.....",
+          ".....d432d......",
+          "......d2d.......",
+          ".......dd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3e3535",
+          "1": "6b5550",
+          "2": "917461",
+          "3": "b49877",
+          "4": "d6bc89",
+          "5": "f0d4a6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 87,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            14
+          ],
+          "sha256": "28f72712bd9136fb707749bdabeb6d822a53ef12ce8eeef4825ac108e3d52c82"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Short broad plumb-bob: upper doubled collar, broad central body and abruptly pointed weighted base. The mining weight could still read as a hanging pendant; hold before any selection.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 79,
+        "components": 1,
+        "bbox": [
+          3,
+          1,
+          12,
+          15
+        ],
+        "sha256": "4e861a1ba209cb2d3b3257526ebcd9cf2f073f39535719bb97a518484c736a8a"
+      }
+    },
+    {
+      "study": "frost_silk",
+      "manual": {
+        "family": "F023",
+        "id": "F023",
+        "name": "Frost Silk",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........dddd....",
+          "......dd554dd...",
+          ".....d54dd43d...",
+          "....d54d..d3d...",
+          "...d54d...d3d...",
+          "...d54d..d3d....",
+          "...d43d.d43d....",
+          "...d43ddd43d....",
+          "...d43d443d.....",
+          "..d54d43d.......",
+          "..d43d32d.......",
+          "..d32ddd........",
+          "...ddddd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "364550",
+          "1": "63899d",
+          "2": "91b3be",
+          "3": "b4d5d4",
+          "4": "e1f3ec",
+          "5": "f9f8dc"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 90,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "e26334eec75af14f60be68ac8603d7b5139be8e632e7248fc791329e5c7071fc"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "An open pale ice-blue hank with three narrow strands, not the rigid Frozen Spinneret.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "silent_plumage",
+      "manual": {
+        "family": "F032",
+        "id": "F032",
+        "name": "Silent Plumage",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          ".......dd.......",
+          "......d43dd.....",
+          ".....d4432dd....",
+          "....d443322d....",
+          "...d5443322d....",
+          "..d5544322d.....",
+          "..d5434322d.....",
+          "...d443322d.....",
+          "...d4322d.......",
+          "....d432d.......",
+          "....d32dd.......",
+          ".....d3d........",
+          "......dd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "353746",
+          "1": "494955",
+          "2": "686774",
+          "3": "9093a0",
+          "4": "bfc4c7",
+          "5": "deebe9"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 78,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            14
+          ],
+          "sha256": "8017e037900b5a5667b8da1efafb87b196abfbdb1c945861ef9a37348c3c624c"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Dark muted owl down, short wide feather stack, central pale rachis and soft terminal splits.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "volatile_soot",
+      "manual": {
+        "family": "F043",
+        "id": "F043",
+        "name": "Volatile Soot",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddd..dd....",
+          "....d13dddd3d...",
+          "...d1212322dd...",
+          "...d23222312d...",
+          "..d212312132d...",
+          ".d12123232213d..",
+          ".d22231322212d..",
+          "..d2122212222d..",
+          "..d111121111d...",
+          "...dd111111dd...",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "39333f",
+          "1": "5a4e60",
+          "2": "75627b",
+          "3": "9e829c",
+          "4": "d2b8b5",
+          "5": "b1a4b9"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 110,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            12
+          ],
+          "sha256": "52d096317093977a42c3c9fee5574e4af91dd8a3c9550f60fd427c697ed65ff6"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Irregular purple-black powder in a small mound, sharp bright mineral-like sparks caught in fine ash.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "tacking_silk",
+      "manual": {
+        "family": "F044",
+        "id": "F044",
+        "name": "Tacking Silk",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........dddd....",
+          "......dd554dd...",
+          ".....d54dd43d...",
+          "....d54d.d43d...",
+          "....d43d..d3d...",
+          "....d32d..d3d...",
+          "....d32dddd3d...",
+          ".....d333333d...",
+          "......d43333d...",
+          "......d43dd.....",
+          ".....d43d.......",
+          "....d43d........",
+          "...d43d.........",
+          "....dd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "433d49",
+          "1": "82687e",
+          "2": "b492a4",
+          "3": "d5bec9",
+          "4": "eedede",
+          "5": "e3b993"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 84,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "sha256": "78b0b26d9b2db57cbdb26830db6a5e93b7669b062874f7aa627359db04940d1e"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Stiff pinkish silk with an uneven bent hook and hanging strand.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "tension_fiber",
+      "manual": {
+        "family": "F046",
+        "id": "F046",
+        "name": "Tension Fiber",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........dd.dd..",
+          "........d5dd4d..",
+          ".......d54d4d...",
+          "......d54d4d....",
+          ".....d54d4d.....",
+          "....d54d4d......",
+          "...d54d4d.......",
+          "..d54d4d........",
+          "..d54354d.......",
+          "..d4343d........",
+          "...d323d........",
+          "....ddd.........",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "42383a",
+          "1": "835d53",
+          "2": "b58d79",
+          "3": "d0ac8e",
+          "4": "f0d6a5",
+          "5": "e9e1c5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 67,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            13
+          ],
+          "sha256": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Three taut coarse strands with clearly separated forked tips and longer twisted sections; still generic cord without inventory text.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 83,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "sha256": "de5214c9bdba2b9b7c452def0c9082b734826b6a4cfbaf02dc231da3ed3e0c4f"
+      }
+    },
+    {
+      "study": "flux_filament",
+      "manual": {
+        "family": "F047",
+        "id": "F047",
+        "name": "Flux Filament",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d54d...",
+          "........d54d....",
+          ".......d54d.....",
+          "......d543dd....",
+          ".....d54d32d....",
+          ".....d43d32d....",
+          ".....d43d32d....",
+          "....d43d32d.....",
+          "...d54d32d......",
+          "...d43d32d......",
+          "..d43ddd........",
+          "..d32d..........",
+          "...dd...........",
+          "................"
+        ],
+        "palette": {
+          "d": "303943",
+          "1": "4c6778",
+          "2": "72a0ad",
+          "3": "98c2ca",
+          "4": "d4e4dd",
+          "5": "d3b975"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 75,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "8184058de04ab41403fbca0598ce5a1780570b8044930ba33e4ec9acbaab5800"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Blue conductive filament broken into hooked metallic braid and exposed warm tip, lower mass than Static Prism.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "coiled_fleece",
+      "manual": {
+        "family": "F048",
+        "id": "F048",
+        "name": "Coiled Fleece",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddd.ddd....",
+          "...dd54ddd54d...",
+          "..d545333454d...",
+          "..d543222343d...",
+          ".d5443323434d...",
+          ".d5432223434d...",
+          ".d5433322233d...",
+          "..d54333433d....",
+          "..d4333333d.....",
+          "...d323333d.....",
+          "....d2232d......",
+          ".....dddd.......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "504740",
+          "1": "77695a",
+          "2": "a98c65",
+          "3": "d7b573",
+          "4": "f0d695",
+          "5": "f9e9b6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 111,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "9f4614d703f726b79f819c096a29399a40075de9e89bc5a90629de22fc975a50"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Round crimped yellow fleece with bent curl-like ridges, distinct from straight tuft shapes.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "night_pollen",
+      "manual": {
+        "family": "F049",
+        "id": "F049",
+        "name": "Night Pollen",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddd.....",
+          ".......d44d.....",
+          "....dddd43d.....",
+          "...d323d43dd....",
+          "...d3433324d....",
+          "..d233432343d...",
+          "..d343324343d...",
+          ".d23343234323d..",
+          ".d23234323213d..",
+          "..d232322232d...",
+          "..d22223222d....",
+          "...dd22222dd....",
+          ".....dddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "353640",
+          "1": "5e6871",
+          "2": "83949a",
+          "3": "a7c4bf",
+          "4": "cee3d1",
+          "5": "dfc2e0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 116,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "sha256": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "A gathered pale blue-violet pollen cluster with coarse small particles; much paler than Volatile Soot.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "dry_spark_dust",
+      "manual": {
+        "family": "F050",
+        "id": "F050",
+        "name": "Dry Spark Dust",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........d......",
+          "........d5d.....",
+          "......dd43d.....",
+          "....ddddd43dd...",
+          "...d3234342d....",
+          "..d34324343d....",
+          "..d232434234d...",
+          ".d23432432343d..",
+          ".d32342343232d..",
+          "..d232323232d...",
+          "..d22222222d....",
+          "...dd22222dd....",
+          ".....dddddd.....",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "504435",
+          "1": "8a6b40",
+          "2": "b8914e",
+          "3": "d6b75e",
+          "4": "efda79",
+          "5": "fce9ae"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 110,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            14
+          ],
+          "sha256": "a68e32d2b8bac917375718f1720dc1c6c8277b238e1298bdba0e08bebf3d8431"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Warm ochre loose powder with concentrated light flecks, avoiding a solid amber gem.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "pulse_fiber",
+      "manual": {
+        "family": "F051",
+        "id": "F051",
+        "name": "Pulse Fiber",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........ddd....",
+          "........d544d...",
+          "......dd543d....",
+          ".....d5432d.....",
+          "....d5432d......",
+          "....d43dd.......",
+          "....d43d........",
+          "....d43ddd......",
+          ".....d5432d.....",
+          "......d5432d....",
+          ".....d5432d.....",
+          "....d5432d......",
+          "...d432d........",
+          "...ddd..........",
+          "................"
+        ],
+        "palette": {
+          "d": "41343f",
+          "1": "6d526b",
+          "2": "99798e",
+          "3": "b9a0ac",
+          "4": "e0c9cf",
+          "5": "f7eedb"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 73,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            15
+          ],
+          "sha256": "d72f217052783e2a53a5854f6fe9a182538bfda423e9d3095bacd7a201c2c037"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Ribbon with two tight pulse bends and subtle pale center; violet-rose distinguishes it from straw and grass fibers.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "briar_down",
+      "manual": {
+        "family": "F052",
+        "id": "F052",
+        "name": "Briar Down",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".......dd..dd...",
+          "......d43dd4d...",
+          ".....d443434d...",
+          "....d443434d....",
+          "....d44332d.....",
+          "...d544332d.....",
+          "...d543432d.....",
+          "...d543322d.....",
+          "....d43322d.....",
+          ".....d332d......",
+          ".....d322d......",
+          "......d21d......",
+          ".......dd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "413a3a",
+          "1": "795d52",
+          "2": "9f826a",
+          "3": "c1ab87",
+          "4": "e0caa4",
+          "5": "f1dfba"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            13,
+            14
+          ],
+          "sha256": "7a65a75a00ece30351e09f7b77676a0eb68cf52dbc0838dd7328dc7cfac660b8"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Stiff down with two exposed bristled tips and broad tan base; not the darker Silent Plumage.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "canopy_barb",
+      "manual": {
+        "family": "F053",
+        "id": "F053",
+        "name": "Canopy Barb",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d54d...",
+          "........d543d...",
+          ".......d5432d...",
+          ".......d4321d...",
+          ".......d432dd...",
+          "......d432d.....",
+          ".....d432d......",
+          "....d432d.......",
+          "...d432d........",
+          "..d321d.........",
+          "...d11d.........",
+          "....ddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3c3a34",
+          "1": "58694b",
+          "2": "85915d",
+          "3": "aeb37a",
+          "4": "d7d6a4",
+          "5": "e9e4ba"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 62,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "8216b697623beb5984c7941a468be012bdad774988a80fe0d64757ab26423074"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Hooklike olive canopy thorn with a clear backward hooked end, narrower than chip. Generic botanical barb remains held.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 73,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          13,
+          14
+        ],
+        "sha256": "c1c6b7676361e72793b7b8f751b7fb5d4a2921cdacb8816f5d60056eba9653b5"
+      }
+    },
+    {
+      "study": "chitin_shaving",
+      "manual": {
+        "family": "F054",
+        "id": "F054",
+        "name": "Chitin Shaving",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddddd...",
+          "......dd5443d...",
+          ".....d54333d....",
+          "....d54332d.....",
+          "...d54332d......",
+          "...d4321d.......",
+          "..d4321d........",
+          "..d3211d........",
+          "...d3211dd......",
+          "....d33221d.....",
+          ".....dd221d.....",
+          ".......ddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "404030",
+          "1": "69754a",
+          "2": "89985e",
+          "3": "b0c080",
+          "4": "d3d7aa",
+          "5": "ecdec0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 74,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "ccf1f3dc5875c9a54eb13e27e367f9a065e0231cec3c1d7611874588f59ba6fb"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Thin hooked crescent shaving with inward fold and split pale edge, intentionally not a green blade. Could read as leaf; hold.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 73,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          14,
+          12
+        ],
+        "sha256": "542bf73f90a113867fe2cdf72b47efaf1efe39fba4a062822b4b489c7ecd9f12"
+      }
+    },
+    {
+      "study": "leaf_stitch",
+      "manual": {
+        "family": "F055",
+        "id": "F055",
+        "name": "Leaf Stitch",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".......dddd.....",
+          ".....dd544dd....",
+          "....d544433d....",
+          "...d5444332d....",
+          "..d54343322d....",
+          "..d54343322d....",
+          "..d54343322d....",
+          "...d433432d.....",
+          "...d333432d.....",
+          "....d3342d......",
+          ".....d432d......",
+          "......d2d.......",
+          ".......d........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "354135",
+          "1": "567b45",
+          "2": "8a9e5c",
+          "3": "a9ba75",
+          "4": "d2d9a4",
+          "5": "eadab0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 89,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            14
+          ],
+          "sha256": "83dbad602f58f69713a265cb739fd5c7f46c69c1d99ab3fb472fa2670f289195"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Leaf fragment with a pale thread lattice and visible stem; lateral flared leaf unlike cord or turf.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "conductive_tuft",
+      "manual": {
+        "family": "F056",
+        "id": "F056",
+        "name": "Conductive Tuft",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........dd.....",
+          ".......dd44dd...",
+          "......d54432d...",
+          ".....d54432d....",
+          "....d544332d....",
+          "...d534333d.....",
+          "..d5434332d.....",
+          "..d5433332d.....",
+          "...d543322d.....",
+          "....d43222d.....",
+          ".....d321d......",
+          "......ddd.......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "343b48",
+          "1": "57616c",
+          "2": "8c8157",
+          "3": "c7ab63",
+          "4": "e2cd8a",
+          "5": "f2e2ac"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 79,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Small gray-yellow hair bundle with a grounded diagonal fork and blue shadow; no crystal or effect aura.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "gill_pulp",
+      "manual": {
+        "family": "F057",
+        "id": "F057",
+        "name": "Gill Pulp",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddd.ddd....",
+          "...dd544dd54d...",
+          "..d544443434d...",
+          "..d543433434d...",
+          "..d543433334d...",
+          "..d432333232d...",
+          "...d43233232d...",
+          "...d4322323d....",
+          "....d322232d....",
+          ".....d2222d.....",
+          "......dddd......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "494034",
+          "1": "73654b",
+          "2": "a18f6b",
+          "3": "c3ac80",
+          "4": "e5ce9b",
+          "5": "e7d9ba"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 97,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            12
+          ],
+          "sha256": "9dcdf6345dbbbd51ca5df2baf2e39a6245624d9e0a748647419545d4030f1df4"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Flattened fungus gill folds, alternating brown and cream striations in short soft wedge.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "cell_gel",
+      "manual": {
+        "family": "F058",
+        "id": "F058",
+        "name": "Cell Gel",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".......ddddd....",
+          ".....dd554dd....",
+          "....d5554432d...",
+          "...d55444322d...",
+          "..d54443432d....",
+          "..d54443432dd...",
+          ".d5443343432d...",
+          ".d4333343332d...",
+          ".d3333333222d...",
+          "..d332222222d...",
+          "...dd222222dd...",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "384b48",
+          "1": "587a68",
+          "2": "8aaf84",
+          "3": "b6caab",
+          "4": "d5e2c1",
+          "5": "eef4d5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 115,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "8965ce7aedce8883a0c1319f5f9022ac0a722b53f07f45a754c1c51c1eb345ab"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Viscous green gel compressed into irregular puddle and paired transparent highlights, unlike the structured Bifid Lens.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "scree_quill",
+      "manual": {
+        "family": "F059",
+        "id": "F059",
+        "name": "Scree Quill",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d54d...",
+          ".......ddd54d...",
+          ".......d5433d...",
+          ".....ddd543d....",
+          ".....d54332d....",
+          "...ddd543d......",
+          "...d54332d......",
+          "...d432d........",
+          "...d32d.........",
+          "..d32d..........",
+          "..d2d...........",
+          "...dd...........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "423b37",
+          "1": "756357",
+          "2": "9e876f",
+          "3": "c0a589",
+          "4": "e3c9a0",
+          "5": "f1dbb6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 65,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "74ffb6058b51a55d24a558ce91b60ba013b28666b2f87f5af01cd1f30e42f722"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Thin brown quill with visible alternating blade/barb cuts and one central pale spine, unlike rigid Serrate Barb; native-size read still held.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 63,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          13,
+          14
+        ],
+        "sha256": "9983ccdbdec84f7c2f2108f828a21cb1dac67bcf29df83894d427329339a9c23"
+      }
+    },
+    {
+      "study": "fork_quill",
+      "manual": {
+        "family": "F060",
+        "id": "F060",
+        "name": "Fork Quill",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........dd...dd.",
+          ".......d54d.d4d.",
+          "......d544dd4d..",
+          ".....d544334d...",
+          "....d54433d.....",
+          "....d54433d.....",
+          "...dd54332d.....",
+          "...d5432d.......",
+          "...d432d........",
+          "..d432d.........",
+          "..d32d..........",
+          "...d2d..........",
+          "....dd..........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "403743",
+          "1": "78555d",
+          "2": "ad7276",
+          "3": "c08f89",
+          "4": "e3b5a7",
+          "5": "f4dac2"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 74,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            15,
+            14
+          ],
+          "sha256": "829a05c1f5d531a512dc8261235ea52f03e453c46d8abf0199a9aebcc1d3967c"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "True forked pale rose feather with two separated points and shorter barbs. Readability remains held if compared against Crimson Barb.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 73,
+        "components": 1,
+        "bbox": [
+          2,
+          1,
+          15,
+          14
+        ],
+        "sha256": "f625783de73cfc4749a73a767b237f862f98ae8f8d05956be54f4ad59aaf7cb9"
+      }
+    },
+    {
+      "study": "loam_plate",
+      "manual": {
+        "family": "F061",
+        "id": "F061",
+        "name": "Loam Plate",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".....ddddddd....",
+          "...dd55544dd....",
+          "..d555544433d...",
+          "..d544444333d...",
+          "..d443333332d...",
+          "..d444433332d...",
+          "..d333333332d...",
+          "..d443333322d...",
+          "...d2222222d....",
+          "...d2111112d....",
+          "....d11111d.....",
+          ".....ddddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3d3730",
+          "1": "6c5941",
+          "2": "967751",
+          "3": "b99d70",
+          "4": "d8c68d",
+          "5": "8eaa70"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 112,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "2b1ca0802b77e0096eee30f63a9a2bab9838b08f40a77afd21b3e0d7bb05f6b0"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Broad dry earth tile with short green edge and layered soil lines, mechanically distinct from Ridge Plate metal.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "fine_silk",
+      "manual": {
+        "family": "F062",
+        "id": "F062",
+        "name": "Fine Silk",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......dddddd....",
+          "....dd4444dd....",
+          "...d44dddd44d...",
+          "...d4d....d4d...",
+          "...d4d....d3d...",
+          "....d4dddd43d...",
+          ".....dd4444dd...",
+          "....d44dddd.....",
+          "...d44d.........",
+          "..d44d..........",
+          "..d33dd.........",
+          "...d333d........",
+          "....ddd.........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "493d36",
+          "1": "8f7d68",
+          "2": "b8a38b",
+          "3": "dbc9aa",
+          "4": "efdcc5",
+          "5": "f7ebd3"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            14
+          ],
+          "sha256": "2bc6628423b5d9ddac42992036ca88164d15ebd7a69bff3c5efb962cbc7c9c86"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Thin light spun silk folded into three close loops, distinctly beige rather than glacial blue or tack pink.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "crag_flake",
+      "manual": {
+        "family": "F064",
+        "id": "F064",
+        "name": "Crag Flake",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddd.....",
+          "......dd544dd...",
+          ".....d543443d...",
+          "....d543433d....",
+          "...d543432d.....",
+          "..d543432d......",
+          "..d543322d......",
+          "..d432221d......",
+          "...d3211d.......",
+          "....d11dd.......",
+          ".....ddd........",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "353841",
+          "1": "5a6173",
+          "2": "7888a1",
+          "3": "9fb1bf",
+          "4": "c2cdd0",
+          "5": "e5e2d1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 72,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            12
+          ],
+          "sha256": "317a35b400bc7e60d9da37e8dbf5c6d2279d85b3d3cd532a6855d0bf3a424ad5"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Chipped Bagon slate-blue fragment, fractured flat side and one blunt point; no shiny mineral core.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "jaw_scale",
+      "manual": {
+        "family": "F068",
+        "id": "F068",
+        "name": "Jaw Scale",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........d.......",
+          "......dd54d.....",
+          ".....d54343d....",
+          "....d54334d.....",
+          "...d543344d.....",
+          "..d54334432d....",
+          "..d54343332d....",
+          "..d4323332d.....",
+          "...d432332d.....",
+          "....d4332d......",
+          ".....d322d......",
+          "......ddd.......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "38363c",
+          "1": "505b67",
+          "2": "6d8295",
+          "3": "8eacb3",
+          "4": "bacacc",
+          "5": "d9e2d4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 79,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            13
+          ],
+          "sha256": "6b4a99105a3b86e4c395b3432dcf1af9188744e2939c0232072782738353b16e"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "An overlapped diamond-shaped blue-gray scale with an indented central jaw ridge, distinct from slate Crag Flake.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "scree_chip",
+      "manual": {
+        "family": "F069",
+        "id": "F069",
+        "name": "Scree Chip",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......dddddd....",
+          "....dd5434dd....",
+          "...d5444332d....",
+          "..d54343322d....",
+          "..d54343322d....",
+          "..d44333322d....",
+          "..d34332222d....",
+          "..d33222111d....",
+          "...d221111d.....",
+          "....d1111d......",
+          ".....dddd.......",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3d3a33",
+          "1": "716855",
+          "2": "9b8a67",
+          "3": "b1a07b",
+          "4": "d0bd8d",
+          "5": "e8ddb5"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 91,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            12
+          ],
+          "sha256": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Blocky sandstone flake with a rectangular lower flat and flaked upper edge; warm but not orange metal.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "shed_strip",
+      "manual": {
+        "family": "F070",
+        "id": "F070",
+        "name": "Shed Strip",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".........ddddd..",
+          ".......dd4434d..",
+          "......d443332d..",
+          ".....d443332d...",
+          "....d433232d....",
+          "...d433232d.....",
+          "...d432322d.....",
+          "...d432322d.....",
+          "....d43322d.....",
+          ".....d4321d.....",
+          "......d321d.....",
+          ".......ddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4b3a3d",
+          "1": "815b73",
+          "2": "ad8b9b",
+          "3": "c6a6b1",
+          "4": "e5cfd1",
+          "5": "ead5c1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 81,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            14,
+            13
+          ],
+          "sha256": "e5740717bd5f506763857f60ed752cb8c0da125135007e1565d229e62fda769c"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Bent magenta shed skin around two light scale bands; non-precious translucent strip, unlike compact Venom Amber.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "cave_grit",
+      "manual": {
+        "family": "F072",
+        "id": "F072",
+        "name": "Cave Grit",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddd.....",
+          ".....dd..d43d...",
+          "....d33dd43d....",
+          "...d433433d.....",
+          "..d3432323dd....",
+          "..d2334322d3d...",
+          ".d3432323243d...",
+          ".d2323423232d...",
+          "..d232323232d...",
+          "..d22223222d....",
+          "...dd22222dd....",
+          ".....dddddd.....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3c3c40",
+          "1": "686972",
+          "2": "858991",
+          "3": "a2a5ad",
+          "4": "c4c7c7",
+          "5": "d9ddda"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 106,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "6722346872ba75cccd622cd08d942b5cab43558dc15f57676867e296650e6c20"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Three coarse gray-blue rubble peaks, small gritty flecks and dark valley; distinct from individual rock shards.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "warm_fur",
+      "manual": {
+        "family": "F073",
+        "id": "F073",
+        "name": "Warm Fur",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "....ddd....dd...",
+          "...d55dd.dd4d...",
+          "..d5544ddd44d...",
+          "..d554443434d...",
+          ".dd554443333d...",
+          ".d5554443332d...",
+          "..d544433332d...",
+          "..d443333332d...",
+          "..d433d332d.....",
+          "...d433d322d....",
+          "...d43d.d22d....",
+          "....ddd..ddd....",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4a3835",
+          "1": "8d5f43",
+          "2": "bf8254",
+          "3": "d5a76a",
+          "4": "e9c585",
+          "5": "f7e3b1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 114,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "9ac03890347d3970cbf58c8bf22db0611d6ef22d0012d209851f3e21ade57888"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Ragged cinnamon fur swatch has two separated cream spikes and two lower loose tufts, avoiding the round felt silhouette.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change.",
+      "priorVisualComparison": {
+        "opaque": 113,
+        "components": 1,
+        "bbox": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "sha256": "465155721a72f69a4dd1e18f0d40dd1d6bccfdd1cf2deb63efba76caf9a6d4ea"
+      }
+    },
+    {
+      "study": "softfelt_tuft",
+      "manual": {
+        "family": "F074",
+        "id": "F074",
+        "name": "Softfelt Tuft",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "......ddd.dd....",
+          "....dd555dd5d...",
+          "...d55555445d...",
+          "..d555544444d...",
+          "..d555444444d...",
+          ".d5554444443d...",
+          ".d5544444433d...",
+          "..d444444333d...",
+          "...d4433333d....",
+          "....d43333d.....",
+          ".....d3332d.....",
+          "......dddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "544248",
+          "1": "997782",
+          "2": "c2a1a8",
+          "3": "dfc0c6",
+          "4": "efdee0",
+          "5": "f5eddc"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 107,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            13,
+            13
+          ],
+          "sha256": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Round fluffy cream-pink felt with irregular scalloped rim and tiny short stem. Clear contrast to jagged Warm Fur but still generic felt.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "scree_meal",
+      "manual": {
+        "family": "F076",
+        "id": "F076",
+        "name": "Scree Meal",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          ".......ddd......",
+          ".....dd444dd....",
+          "....d443243d....",
+          "...d4343243d....",
+          "..d34342343d....",
+          ".d34332432343d..",
+          ".d32343234332d..",
+          "..d232323232d...",
+          "..d222322222d...",
+          "...d2222222d....",
+          "....dd2222dd....",
+          "......dddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "463d32",
+          "1": "716145",
+          "2": "97825c",
+          "3": "bda66b",
+          "4": "d6c08a",
+          "5": "e9d2a7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 106,
+          "components": 1,
+          "bbox": [
+            1,
+            1,
+            14,
+            13
+          ],
+          "sha256": "bebf67cb06c80c9579ee568aefbb26a47aa7a1aed03d40aff4a0cc79b478ec56"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Warm ochre crushed meal mound with fine grains and squat curved edges, no individual large chunks.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "basalt_fleck",
+      "manual": {
+        "family": "F078",
+        "id": "F078",
+        "name": "Basalt Fleck",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddd.....",
+          "......dd444dd...",
+          ".....d443332d...",
+          "....d443332d....",
+          "...d433232d.....",
+          "..d433232d......",
+          "..d432232d......",
+          "..d432221d......",
+          "...d32111d......",
+          "....d11dd.......",
+          ".....ddd........",
+          "................",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "35313b",
+          "1": "4d4851",
+          "2": "6d656c",
+          "3": "94868b",
+          "4": "b3a8aa",
+          "5": "d0c1b7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 73,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            12
+          ],
+          "sha256": "4fc3352a416c9fff00a1f70fcf8db38776689fe2494cd7dc54649642e3e5bd89"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Black-purple compact fleck with angular flat chipped base and dark warm vein, not shiny molten Magma Nodule.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "medicinal_leaf",
+      "manual": {
+        "family": "F079",
+        "id": "F079",
+        "name": "Medicinal Leaf",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........dddddd..",
+          ".......d55543d..",
+          "......d554433d..",
+          ".....d554433d...",
+          "....d554433d....",
+          "...d554433d.....",
+          "..d554433d......",
+          "..d543332d......",
+          "..d433322d......",
+          "...d43332d......",
+          "...d432d........",
+          "...d32d.........",
+          "..d2d...........",
+          "..dd............",
+          "................"
+        ],
+        "palette": {
+          "d": "353f2c",
+          "1": "506b38",
+          "2": "7a984f",
+          "3": "a7b765",
+          "4": "c7d391",
+          "5": "e5e5b0"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 90,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            15
+          ],
+          "sha256": "2f9fd4c8d96d10bab9e28e433357dbfaeb34b7db24c7e2fa5be7f82836d78c0d"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Bright broad Petilil leaf with pale midrib, visible curled left outer edge and longer stem; different from folded Leaf Stitch.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "heat_treated_fiber",
+      "manual": {
+        "family": "F080",
+        "id": "F080",
+        "name": "Heat-Treated Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "..........ddd...",
+          ".........d44d...",
+          "........d43d....",
+          ".......d43d.....",
+          "......d32d......",
+          ".....d32d.......",
+          "....d43dd.......",
+          "...d43d43d......",
+          "..d43d43d.......",
+          "..d32d32d.......",
+          "...dddd32d......",
+          "....d432d.......",
+          ".....d21d.......",
+          "......dd........",
+          "................"
+        ],
+        "palette": {
+          "d": "483431",
+          "1": "8c5244",
+          "2": "b67859",
+          "3": "dca272",
+          "4": "e6c89a",
+          "5": "f1d7ac"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 67,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            15
+          ],
+          "sha256": "961a0338dac097f80856ab4801da44cfb5e6b5e3448bd85b77835f616e43c6ea"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Rust-colored heat-cured braided cord with sharper bends and dark scorch patch, not a literal flaming fiber.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "rock_fragment",
+      "manual": {
+        "family": "F081",
+        "id": "F081",
+        "name": "Rock Fragment",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "........ddd.....",
+          "......dd443dd...",
+          "....dd443332d...",
+          "...d44343332d...",
+          "..d44343332d....",
+          "..d43343332d....",
+          "..d43233322d....",
+          "..d43233222d....",
+          "...d322222d.....",
+          "....d21111d.....",
+          ".....d111d......",
+          "......ddd.......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "3b3a37",
+          "1": "6a6962",
+          "2": "8f8b7e",
+          "3": "aea999",
+          "4": "c5bfb1",
+          "5": "e0d9c6"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 92,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            13,
+            13
+          ],
+          "sha256": "28b9c086e011d48dc5054d2cf528f00a3259594692060196ad848e48f69d8cc2"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Broad angular rough gray fragment with coarse triangular planes; no precious sheen or plate-like regularity.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "dune_fiber",
+      "manual": {
+        "family": "F082",
+        "id": "F082",
+        "name": "Dune Fiber",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "........dd.dd...",
+          ".......d43dd4d..",
+          "......d43d43d...",
+          ".....d43d43d....",
+          "....d43d43d.....",
+          "...d43d43d......",
+          "..d43d43d.......",
+          "..d43343d.......",
+          "..d43332d.......",
+          "...d3332d.......",
+          "....d332d.......",
+          ".....d22d.......",
+          "......dd........",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4e4235",
+          "1": "927653",
+          "2": "b09869",
+          "3": "cbb17f",
+          "4": "dfc99d",
+          "5": "ece0b7"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 77,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            14,
+            14
+          ],
+          "sha256": "bc81220ce802ed1cafbcb7037ff1dcd61fcc1dd4cf73e20012482b5df19c39ea"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Pale sand-colored loose fan of dry fibers with two fork tips, unlike heat-treated twisted cord.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "grainstone",
+      "manual": {
+        "family": "F085",
+        "id": "F085",
+        "name": "Grainstone",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "......dddddd....",
+          "....dd5443dd....",
+          "...d5444342d....",
+          "..d54443432d....",
+          "..d54443432d....",
+          "..d44433432d....",
+          "..d22222222d....",
+          "..d33332332d....",
+          "...d333233d.....",
+          "....d32222d.....",
+          ".....d1111d.....",
+          "......dddd......",
+          "................",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "483e32",
+          "1": "796c52",
+          "2": "9f8c67",
+          "3": "c1ac7e",
+          "4": "dbca9b",
+          "5": "e8dbb1"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 98,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            12,
+            13
+          ],
+          "sha256": "d3ce069eee627992395b9b84a34d42d69d86fed3b93ae33d85a1fe947df2d399"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Layered sandy pebble with coarse white grit over a horizontal dark band and asymmetric chipped lower edge.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "spore_fiber",
+      "manual": {
+        "family": "F087",
+        "id": "F087",
+        "name": "Spore Fiber",
+        "category": "common_specific",
+        "rows": [
+          "................",
+          "........ddd..dd.",
+          ".......d55dd54d.",
+          "......d54d44d...",
+          ".....d43d43d....",
+          "....d43d43d.....",
+          "...d43d43d......",
+          "...d43d43d......",
+          "...d43d43d......",
+          "....d4343d......",
+          "....d4332d......",
+          ".....d332d......",
+          "......d21d......",
+          ".......dd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "4a3934",
+          "1": "8b6350",
+          "2": "bd8c72",
+          "3": "d7ad8c",
+          "4": "eac5a6",
+          "5": "8eaa70"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 78,
+          "components": 1,
+          "bbox": [
+            3,
+            1,
+            15,
+            14
+          ],
+          "sha256": "f866c1e6d166ccf57431457461ce6700dd09f0bf3c7424e8f08cdd2b44d6fccd"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "Rust-pink spun fungal filaments with green seedlike tips, deliberately thin and irregular rather than a sealed pearl.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
+    },
+    {
+      "study": "water_essence",
+      "manual": {
+        "family": "F088",
+        "id": "F088",
+        "name": "Water Essence",
+        "category": "common_shared",
+        "rows": [
+          "................",
+          "........dd......",
+          ".......d54d.....",
+          "......d543d.....",
+          "......d543d.....",
+          ".....d5432d.....",
+          "....d54332d.....",
+          "...d543332d.....",
+          "..d5443332d.....",
+          "..d5443332d.....",
+          "...d443332d.....",
+          "...d44332d......",
+          "....d3322d......",
+          ".....dddd.......",
+          "................",
+          "................"
+        ],
+        "palette": {
+          "d": "314a5b",
+          "1": "426f8b",
+          "2": "609bbb",
+          "3": "92c5d3",
+          "4": "c8e3dc",
+          "5": "e7f5e4"
+        }
+      },
+      "proof": {
+        "after": {
+          "opaque": 80,
+          "components": 1,
+          "bbox": [
+            2,
+            1,
+            11,
+            14
+          ],
+          "sha256": "988da5de4717ba36a7d461cde4f3831dbd5bc0b6980b9df6ba7d232208b6c041"
+        }
+      },
+      "baseline": "Independent exact signed candidate, not a replacement or runtime asset. Previous-source gap recorded after exact candidate audit.",
+      "readability": "A single suspended pale blue drop with one thick white glint and distinct pointed top, not a reflective pearl.",
+      "scope": "Manually keyed true 16px RGBA. Stock comparison private QA; no loot, rarity, selector, binding or mount change."
     }
   ]
 }

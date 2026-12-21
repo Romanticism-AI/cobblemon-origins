@@ -67,7 +67,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - name: Build exact baseline, review-only regional candidates, and combined native codec
+      - name: Build exact baseline and decode native geometry
         run: |
           set -euo pipefail
           B="$RUNNER_TEMP/landscape"
@@ -86,6 +86,24 @@ jobs:
           G="$B/ORIGINS-Continental-Geometry.zip"
           M="$B/continent/Continental-Masks.json.gz"
           python3 world-zero/build_region_preview.py --continent "$B/continent" --macro "$B/macro" --neutral "$B/neutral" --landmarks "$B/landmarks" --hunts "$B/hunts" --dungeons "$B/dungeons" --fields "$B/fields" --output "$G" --java java --server-jar "$B/pinned.jar"
+          echo "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95  $G" | sha256sum -c -
+          echo "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658  $M" | sha256sum -c -
+      # Already-compressed exact source inputs, not a second copy of release output.
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-baseline-7d97418d
+          path: |
+            ${{ runner.temp }}/landscape/ORIGINS-Continental-Geometry.zip
+            ${{ runner.temp }}/landscape/continent/Continental-Masks.json.gz
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - name: Build and decode the three-realm late review
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          G="$B/ORIGINS-Continental-Geometry.zip"
+          M="$B/continent/Continental-Masks.json.gz"
           python3 -B world-zero/continental/rimecross_valley.py "$G" "$M" "$B/rimecross.zip" --codec-zip "$B/rimecross-codec.zip"
           python3 -B world-zero/continental/test_rimecross_valley.py --fixture "$G" "$M" "$B/rimecross.zip"
           python3 -B world-zero/qa/terrain_relief_scaffold.py "$G" "$M" world-zero/continental/continental_layout.json "$B/relief.json.gz"
@@ -128,6 +146,23 @@ jobs:
           python3 -B world-zero/qa/compare_three_realm_fronts.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$B/release/Extended-Scoria-Material-V2-Routes.json" "$B/release/Late-Three-Realm-Routes.json"
           python3 -B world-zero/qa/realm_footprint.py "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" "$M" --exact-late-fronts > "$B/release/Late-Three-Realm-Footprint.json"
           python3 -B world-zero/qa/reconcile_landscape_history.py --base "$G" --candidate "$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" --receipt world-zero/qa/gameplay/evidence/Twelve-Fields-Fabric-Zero-Client.json > "$B/release/Late-Three-Realm-History.json"
+          echo "3fbdcd3894eeaaf4f5dcee9786e428b1aa25195d92bae12dd5a3edfc8d23ee92  $B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip" | sha256sum -c -
+          echo "bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93  $B/release/Late-Three-Realm-Routes.json" | sha256sum -c -
+          cmp "$B/release/Late-Three-Realm-Routes.json" world-zero/qa/evidence/Late-Three-Realm-Routes.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-late-3fbdcd38
+          path: ${{ runner.temp }}/landscape/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - name: Build and decode detached terrain and four access ties
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          G="$B/ORIGINS-Continental-Geometry.zip"
+          M="$B/continent/Continental-Masks.json.gz"
+          LATE="$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip"
           python3 -B world-zero/zapdos/thunderhead_lee_material_v2.py --base "$LATE" --v1path "$B/thunderhead-lee.zip" --mask-path "$M" --out "$B/thunderhead-lee-v2.zip" --proof "$B/release/Thunderhead-Lee-Erosion-V2.json"
           python3 -B world-zero/zapdos/test_thunderhead_lee_material_v2.py --base "$LATE" --v1path "$B/thunderhead-lee.zip" --mask "$M" --prior "$B/release/Extended-Scoria-Material-V2-Routes.json" --receipt world-zero/qa/evidence/Thunderhead-Lee-Erosion-V2-Offline.json
           python3 -B world-zero/qa/compose_three_realm_fronts.py --parent "$LATE" --calving "$B/calving-basin.zip" --thunderhead "$B/thunderhead-lee-v2.zip" --gauge "$B/release/Ashfall-Gauge-Ruin-DO-NOT-INSTALL.zip" --out "$B/release/ORIGINS-Late-Three-Realm-Terrace-V2-DO-NOT-INSTALL.zip" --thunderhead-v2 > "$B/release/Late-Three-Realm-Terrace-V2-Composition.json"
@@ -162,6 +197,23 @@ jobs:
           python3 -B world-zero/continental/compose_realm_accesses.py "$PARENT" "$B/three-substrates-codec.zip" "$B/articuno-two-ties.zip" "$B/three-substrates-tie.zip" "$B/rhyolite-full.zip" "$B/release/Late-Three-Realm-Routes.json" "$B/four-accesses.zip" "$B/release/Four-Realm-Accesses-Proof.json" --articuno-two-ties
           echo "bed78e7a9ccd2d4cafb18865d7a23aebcf5e8800fffd898477a6069b4099da8a  $B/four-accesses.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/four-accesses.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Four-Accesses-Decode.txt"
+          echo "0c5146dee99e1a9d86c56e4e3b9126a3c5c75b82fe5ebc924be456cee3487845  $B/zapdos-substrate.zip" | sha256sum -c -
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-four-accesses-bed78e7a
+          path: |
+            ${{ runner.temp }}/landscape/four-accesses.zip
+            ${{ runner.temp }}/landscape/zapdos-substrate.zip
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+      - name: Build optional local review and native atlases
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          G="$B/ORIGINS-Continental-Geometry.zip"
+          M="$B/continent/Continental-Masks.json.gz"
+          PARENT="$B/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip"
           python3 -B world-zero/continental/embercrust_lee.py "$B/rhyolite-local.zip" "$M" "$B/catalog.json" "$B/cobblemon.jar" "$B/embercrust.zip" --codec "$B/embercrust-codec.zip"
           python3 -B world-zero/continental/test_embercrust_lee.py "$B/rhyolite-local.zip" "$B/embercrust.zip"
           python3 -B world-zero/qa/verify_anvil_with_minecraft.py "$B/embercrust-codec.zip" --server-jar "$B/pinned.jar" | tee "$B/release/Embercrust-Decode.txt"
@@ -176,6 +228,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-broad-landscape-geometry-only
-          path: ${{ runner.temp }}/landscape/release
+          path: |
+            ${{ runner.temp }}/landscape/release
+            !${{ runner.temp }}/landscape/release/ORIGINS-Late-Three-Realm-Review-DO-NOT-INSTALL.zip
           retention-days: 7
           if-no-files-found: error

@@ -1,0 +1,338 @@
+{
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "changedOuterMembers": [
+    "READ-DROP-TABLES.md",
+    "READ-ROOM-AUTHORITY.md",
+    "Trial-Verification.json",
+    "datapacks/ORIGINS-Canonical-Room-Authority-OFF.zip"
+  ],
+  "checkedActualMembers": {
+    "client-assets/ORIGINS-Canonical-Starter-Art.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423211,
+          423230,
+          423231,
+          423232,
+          423233
+        ],
+        "sha256": "4b511d2cfb3b808104f0fd23b638665f4af196f791ac6d20dd00f9f2153aab66",
+        "textMembersChecked": 10
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423211,
+          423230,
+          423231,
+          423232,
+          423233
+        ],
+        "sha256": "4b511d2cfb3b808104f0fd23b638665f4af196f791ac6d20dd00f9f2153aab66"
+      }
+    },
+    "client-assets/ORIGINS-Rift-Ring-Resource-Pack.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          427007,
+          427008
+        ],
+        "sha256": "1492ef1abaf49a09da073b90190770c68157ebee74a215a664ba011429978ef0",
+        "textMembersChecked": 4
+      },
+      "equipment": {
+        "existingSelectors": [
+          427007,
+          427008
+        ],
+        "sha256": "1492ef1abaf49a09da073b90190770c68157ebee74a215a664ba011429978ef0"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Arrival-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "4510bf2a5d101543931c0b05f16ae4d53d44eac7c14db9771cf0401657de8c09",
+        "textMembersChecked": 39
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "4510bf2a5d101543931c0b05f16ae4d53d44eac7c14db9771cf0401657de8c09"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Blackglass-Copper-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423232,
+          423233
+        ],
+        "sha256": "7ffdf71aa3db2bd0f6f849b23a0ee3ac8a9921b43a79f62a360b5330752ffe83",
+        "textMembersChecked": 40
+      },
+      "equipment": {
+        "existingSelectors": [
+          423232,
+          423233
+        ],
+        "sha256": "7ffdf71aa3db2bd0f6f849b23a0ee3ac8a9921b43a79f62a360b5330752ffe83"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Class-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "3f07d0774414b281cdfc61cced1f497a231584621e550c6f581ea1928c3e98e5",
+        "textMembersChecked": 23
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "3f07d0774414b281cdfc61cced1f497a231584621e550c6f581ea1928c3e98e5"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Discovery-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "8df946d6661eb2c6c8c7a36e37a530488cc6bfbc80cc1cdb34d85589fac24404",
+        "textMembersChecked": 104
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "8df946d6661eb2c6c8c7a36e37a530488cc6bfbc80cc1cdb34d85589fac24404"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Drills-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291",
+        "textMembersChecked": 26
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "4338897d5f2ec4f6f3a62ad1dd09e492812f7c28ba9943d193a990b26be33291"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Expedition-XP-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "cacb8b8685f56f5ededf7d76360d2c260f256aa5163c65eb1366344fff395f0b",
+        "textMembersChecked": 37
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "cacb8b8685f56f5ededf7d76360d2c260f256aa5163c65eb1366344fff395f0b"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Frostpine-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423211
+        ],
+        "sha256": "0073250a10e432b9685d7ec146feeab5cfedab50c936fe87cf0bc01e6293b828",
+        "textMembersChecked": 36
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423211
+        ],
+        "sha256": "0073250a10e432b9685d7ec146feeab5cfedab50c936fe87cf0bc01e6293b828"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Repair-Kit-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423211,
+          423212
+        ],
+        "sha256": "59187fbabb8af8c7012d6f02ea6f8520b913428d2acc8daf83b46b595c3ff458",
+        "textMembersChecked": 94
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423211,
+          423212
+        ],
+        "sha256": "59187fbabb8af8c7012d6f02ea6f8520b913428d2acc8daf83b46b595c3ff458"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Rift-Ring-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          427007
+        ],
+        "sha256": "7c2e0c999ac147bf39033d5a4bbaab4db4a0e8c45793fc3a29b8bdc871ad440b",
+        "textMembersChecked": 18
+      },
+      "equipment": {
+        "existingSelectors": [
+          427007
+        ],
+        "sha256": "7c2e0c999ac147bf39033d5a4bbaab4db4a0e8c45793fc3a29b8bdc871ad440b"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Room-Authority-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "6cf40329b99f921d0281f193812ab430c2332bddd990df5f898c8757a0c450ac",
+        "textMembersChecked": 163
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "6cf40329b99f921d0281f193812ab430c2332bddd990df5f898c8757a0c450ac"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Solo-Admission-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "a43b08a441916f0a86a597d89ecad9d35167a73d8f1c15f01aac009aa15c4079",
+        "textMembersChecked": 21
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "a43b08a441916f0a86a597d89ecad9d35167a73d8f1c15f01aac009aa15c4079"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Starter-Service-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423212,
+          423230,
+          423232,
+          423241,
+          423244
+        ],
+        "sha256": "2ad20a63f9260dd0392a03e91e9aae5b30f42a73c4d7f4bc279c6dfd540c1b0d",
+        "textMembersChecked": 66
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423212,
+          423230,
+          423232,
+          423241,
+          423244
+        ],
+        "sha256": "2ad20a63f9260dd0392a03e91e9aae5b30f42a73c4d7f4bc279c6dfd540c1b0d"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Stormfern-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423230,
+          423231,
+          423241
+        ],
+        "sha256": "544e058ca4ddcbe87607955d4eeb533695bd57440cb7912f5f1eaa45f681232b",
+        "textMembersChecked": 44
+      },
+      "equipment": {
+        "existingSelectors": [
+          423230,
+          423231,
+          423241
+        ],
+        "sha256": "544e058ca4ddcbe87607955d4eeb533695bd57440cb7912f5f1eaa45f681232b"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Talents-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "5628e6cc1bfcb7762f89e199a3c47067d1c02b8fef25da9750c1f1a59ba18859",
+        "textMembersChecked": 23
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "5628e6cc1bfcb7762f89e199a3c47067d1c02b8fef25da9750c1f1a59ba18859"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Tools-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423230,
+          423232
+        ],
+        "sha256": "795be15eb27267a04643477bc9e2ec7cc8a58947a6b1ab7de711dad9311d25d3",
+        "textMembersChecked": 26
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423230,
+          423232
+        ],
+        "sha256": "795be15eb27267a04643477bc9e2ec7cc8a58947a6b1ab7de711dad9311d25d3"
+      }
+    },
+    "datapacks/ORIGINS-Canonical-Workshops-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [
+          423210,
+          423211,
+          423214,
+          423231,
+          423232,
+          423233,
+          423240,
+          423241,
+          423242,
+          423243,
+          423244
+        ],
+        "sha256": "308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356",
+        "textMembersChecked": 65
+      },
+      "equipment": {
+        "existingSelectors": [
+          423210,
+          423211,
+          423214,
+          423231,
+          423232,
+          423233,
+          423240,
+          423241,
+          423242,
+          423243,
+          423244
+        ],
+        "sha256": "308a9fe4f9e24b17dd22e3429d6ce1e0b06fbf5c605bfcb7eae78337b234e356"
+      }
+    },
+    "datapacks/ORIGINS-Field-Signs-OFF.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "96f9e2c407d6f2f16304f0325079f60a2a12f98e568cc5836694b35e5be87c6f",
+        "textMembersChecked": 56
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "96f9e2c407d6f2f16304f0325079f60a2a12f98e568cc5836694b35e5be87c6f"
+      }
+    },
+    "datapacks/ORIGINS-Iceglass-Observation-Private.zip": {
+      "drop": {
+        "existingModelSelectors": [],
+        "sha256": "b07f62da3cf09fbaa5982db24a681472a9e6f89df0e8dad6250d2a80dfcb7072",
+        "textMembersChecked": 31
+      },
+      "equipment": {
+        "existingSelectors": [],
+        "sha256": "b07f62da3cf09fbaa5982db24a681472a9e6f89df0e8dad6250d2a80dfcb7072"
+      }
+    }
+  },
+  "currentRuntimeSha256": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "dropCandidateCount": 153,
+  "equipmentReservedModelCount": 204,
+  "historicalRuntimeSha256": "c3980ea5c25865dd9b3d270bcc2e180c6618a7a5ce9629038165f88af582d275",
+  "itemIssuanceVerified": false,
+  "liveClient": false,
+  "liveServer": false,
+  "newRegistryAuthority": false,
+  "schema": "origins/current-registry-compatibility/1"
+}

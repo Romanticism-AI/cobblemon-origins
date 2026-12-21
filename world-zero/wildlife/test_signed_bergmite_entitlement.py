@@ -15,7 +15,8 @@ from canonical_drop_outbox import Conflict, Plan
 from canonical_drop_spawn_ledger import _SpawnLedger
 from canonical_drop_tables import claim_identity, compile_tables
 from signed_bergmite_entitlement import (_CONSUMED_NAME, _Scope, _VerifiedReceipt, _record_held_recipient,
-                                         _sealed_row, _verified, HOLD, open_signed_bergmite_entitlement)
+                                         _sealed_row, _verified, HOLD, open_signed_bergmite_entitlement,
+                                         _RECEIPT_NAME, _record_spooled_recipient)
 
 KEY = bytes(range(32))
 WORLD = 'private-proof:articuno/native'
@@ -98,6 +99,37 @@ ledger.close()
             SELECT entity,recipient,realm,state FROM signed_bergmite_held_entitlements
         """).fetchone(), (ENTITY.hex,PLAYER.hex,'Articuno',HOLD))
 
+    def test_spool_only_exact_final_after_restart(self):
+        raw = _sign(self.fields)
+        final = self.root/_RECEIPT_NAME
+        partial = self.root/'.origins-receipt-work-before-link.tmp'
+        partial.touch(mode=0o600)
+        partial.write_bytes(raw)
+        with self.assertRaises(FileNotFoundError):
+            _record_spooled_recipient(self.ledger, self.scope, KEY, self.catalog)
+        self.assertEqual(self.counts(), (0,0,0))
+        final.symlink_to(partial)
+        with self.assertRaises(OSError):
+            _record_spooled_recipient(self.ledger, self.scope, KEY, self.catalog)
+        final.unlink()
+        java_cp = os.environ.get('ORIGINS_SIGNED_SPOOL_TEST_CP')
+        if java_cp:
+            subprocess.run(['java','-cp',java_cp,'origins.nativeproof.SignedBergmiteReceiptSpoolTest',
+                            'fixture-only',str(self.root),str(partial)],check=True,timeout=15)
+        else:
+            # Synthetic test-only transport fixture; still validates the production reader.
+            os.link(partial, final)
+        self.assertEqual(_record_spooled_recipient(self.ledger,self.scope,KEY,self.catalog),HOLD)
+        self.ledger.close()
+        self.ledger = _SpawnLedger(self.path)
+        self.assertEqual(_record_spooled_recipient(self.ledger,self.scope,KEY,self.catalog),HOLD)
+        self.assertEqual(self.counts(), (1,0,0))
+        self.assertIsNone(self.ledger.lease(100))
+        self.consumed.unlink()
+        with self.assertRaises(FileNotFoundError):
+            _record_spooled_recipient(self.ledger,self.scope,KEY,self.catalog)
+        self.assertEqual(self.counts(), (1,0,0))
+
     def test_wrong_envelope_and_signed_field_mutations(self):
         permitted = _sign(self.fields)
         for raw in (b'{}\n', permitted.replace(b'Articuno', b'Moltres'), permitted + b'\n'):
@@ -115,6 +147,20 @@ ledger.close()
         with self.assertRaises(ValueError):
             self.stage(scope=replace(self.scope, retained_world=UUID(int=90)))
         self.assertEqual(self.counts(), (0,0,0))
+
+    def test_independent_ledger_identities_cannot_alias(self):
+        # Mirror the Java pre-consumption guard for every pair of independent IDs.
+        # Native entity UUID vs Pokémon UUID is deliberately not covered by this rule.
+        indices = (10, 12, 13, 14)
+        for offset, left in enumerate(indices):
+            for right in indices[offset + 1:]:
+                fields = list(self.fields)
+                fields[right] = fields[left]
+                with self.subTest(left=left, right=right), self.assertRaises(ValueError):
+                    _verified(_sign(fields), KEY, self.scope)
+        self.assertEqual(self.counts(), (0, 0, 0))
+        self.assertEqual(self.stage(), HOLD)
+        self.assertEqual(self.counts(), (1, 0, 0))
 
     def test_missing_replaced_tampered_or_insecure_consumption_fails_closed(self):
         data = self.consumed.read_bytes()

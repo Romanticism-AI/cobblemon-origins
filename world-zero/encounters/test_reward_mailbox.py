@@ -90,6 +90,40 @@ class RewardMailbox(unittest.TestCase):
         self.assertEqual([m.owner for m in inbox.dispatch(20)],['A'])
         self.assertEqual(inbox.dispatch(20),())
 
+    def test_exact_legacy_mail_repairs_pending_outbox_without_duplicate(self):
+        run=self.begin()
+        self.assertEqual(self.exit(run,'A',15),'return-witnessed')
+        self.assertEqual(self.exit(run,'B',16),'complete')
+        inbox=Mailbox(self.s,STARTER,fixture=True)
+        original=inbox.dispatch(16,batch=1)[0]
+        # Legacy imports may have preserved a committed mailbox envelope
+        # but lost the outbox acknowledgement. Do not reinsert or repost.
+        with self.s.db:self.s.db.execute(
+            'UPDATE outbox SET delivery=NULL,dispatch_order=1 WHERE id=?',(original.receipt,))
+        self.assertEqual([m.owner for m in inbox.dispatch(17,batch=1)],['B'])
+        self.assertEqual(inbox.dispatch(17,batch=1),())  # repair is not another grant
+        self.assertEqual(inbox.mail('A',W),(original,))
+        self.assertEqual(self.s.db.execute('SELECT delivery FROM outbox WHERE id=?',
+                                          (original.receipt,)).fetchone(),(original.delivery,))
+        self.assertEqual(inbox.dispatch(18),())
+
+    def test_conflicting_legacy_mail_never_starves_another_owner(self):
+        run=self.begin()
+        self.assertEqual(self.exit(run,'A',15),'return-witnessed')
+        self.assertEqual(self.exit(run,'B',16),'complete')
+        inbox=Mailbox(self.s,STARTER,fixture=True)
+        original=inbox.dispatch(16,batch=1)[0]
+        # A mismatched proof cannot be adopted simply because receipt and
+        # owner agree; B should not wait for support to recover A's row.
+        with self.s.db:
+            self.s.db.execute('UPDATE outbox SET delivery=NULL,dispatch_order=1 WHERE id=?',(original.receipt,))
+            self.s.db.execute('UPDATE fixture_dungeon_mail SET return_event=? WHERE receipt=?',
+                              ('wrong-return',original.receipt))
+        self.assertEqual([m.owner for m in inbox.dispatch(17,batch=1)],['B'])
+        self.assertEqual(inbox.dispatch(17,batch=1),())
+        self.assertEqual(self.s.db.execute('SELECT delivery FROM outbox WHERE id=?',
+                                          (original.receipt,)).fetchone(),(None,))
+
     def test_parallel_dispatch_and_unauthorized_policy_cannot_redirect(self):
         run=self.begin()
         self.assertEqual(self.exit(run,'A',15),'return-witnessed')

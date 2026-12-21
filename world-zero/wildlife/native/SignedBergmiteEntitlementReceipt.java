@@ -21,6 +21,8 @@ public final class SignedBergmiteEntitlementReceipt {
             SecretKey dedicatedKey)throws GeneralSecurityException{
         if(event==null||independent==null||dedicatedKey==null||!"HmacSHA256".equals(dedicatedKey.getAlgorithm()))
             throw new IllegalStateException("Missing real native entitlement proof or private key");
+        byte[] rawKey=dedicatedKey.getEncoded();
+        if(rawKey==null||rawKey.length!=32)throw new IllegalStateException("Missing exact 32-byte receipt key");
         var c=event.consumedClaim();var recipient=independent.current(event);
         if(recipient==null||!c.participant().equals(recipient.authenticatedProfile())
             ||!"Articuno".equals(recipient.issuedRealm())||!c.deployment().equals(recipient.deployment())

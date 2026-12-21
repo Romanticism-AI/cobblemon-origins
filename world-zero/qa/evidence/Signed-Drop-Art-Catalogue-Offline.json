@@ -1,0 +1,27 @@
+{
+  "schema": "origins/signed-drop-art-catalogue-offline/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "htmlSha256": "3fd69a067c072fffc4af22436891259b02261c688cc70b6c328d30a16be65c21",
+  "signedUniqueLabels": 136,
+  "exactFamilies": 77,
+  "familyDropCards": 154,
+  "native16EmbeddedRenderInstances": 616,
+  "explicitHeldSilhouetteLabels": 34,
+  "groups": [
+    "Articuno",
+    "Cross-realm",
+    "Moltres",
+    "Zapdos"
+  ],
+  "nativePixelHashesValidated": true,
+  "scaleDimensionsValidated": [
+    16,
+    64
+  ],
+  "actualNativeClientObserved": false,
+  "mountAuthorized": false,
+  "stockTexturesRedistributed": false,
+  "htmlParserRegressionTests": 2,
+  "headlessChromiumScreenshot": "not run: executable wrapper exists, binary unavailable",
+  "candidateGovernance": "source only; no visual approval or loot/recipe/item issuing changes"
+}

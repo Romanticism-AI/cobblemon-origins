@@ -84,31 +84,50 @@ class Mailbox:
         if not self.policies:return ()
         # Match approved scopes before limiting the batch, so other realms and
         # unapproved pending receipts cannot starve meaningful fixture mail.
-        tuples=','.join('(?,?,?,?)' for _ in self.policies)
-        allowed=[value for key in self.policies for value in (*key,int(self.scheduler.entries[key[1]]['egg']))]
+        tuples=','.join('(?,?,?,?,?)' for _ in self.policies)
+        allowed=[value for key,lines in self.policies.items()
+                 for value in (*key,int(self.scheduler.entries[key[1]]['egg']),lines)]
         with self.db:
             self.scheduler._begin()
             rows=self.db.execute(
-                f'WITH allowed(world,dungeon,policy,egg) AS (VALUES {tuples}) '
-                'SELECT o.id,r.world,r.dungeon,o.player,r.id,o.policy,r.victory_event,w.event '
+                f'WITH allowed(world,dungeon,policy,egg,lines) AS (VALUES {tuples}) '
+                'SELECT o.id,r.world,r.dungeon,o.player,r.id,o.policy,r.victory_event,w.event,m.sequence '
                 f'{REWARD_JOINS} JOIN allowed a ON a.world=r.world AND a.dungeon=r.dungeon AND a.policy=o.policy '
+                'LEFT JOIN fixture_dungeon_mail m ON m.receipt=o.id '
                 f'WHERE {REWARD_CHAIN} AND r.observed<=? '
+                # Any collision on a receipt, its delivery ID, or its
+                # personal run seat must be the same already-owned proof.
+                # Filter conflicts BEFORE the dispatch limit.
+                'AND NOT EXISTS(SELECT 1 FROM fixture_dungeon_mail x '
+                "WHERE (x.receipt=o.id OR x.delivery='fixture:dungeon-mailbox:'||o.id "
+                'OR (x.run=r.id AND x.owner=o.player)) AND NOT ('
+                'x.receipt=o.id AND x.world=r.world AND x.dungeon=r.dungeon '
+                'AND x.owner=o.player AND x.run=r.id AND x.policy=o.policy AND x.lines=a.lines '
+                "AND x.delivery='fixture:dungeon-mailbox:'||o.id "
+                'AND x.victory_event=r.victory_event AND x.return_event=w.event '
+                'AND x.posted_at BETWEEN r.observed AND ?)) '
                 'AND o.delivery IS NULL AND o.dispatch_order IS NOT NULL AND coalesce(o.lease_until,0)<=? '
-                'ORDER BY o.dispatch_order,o.id LIMIT ?',(*allowed,now,now,batch)
+                # New envelopes get priority; a repair-only empty result
+                # therefore cannot hide a newly payable owner behind it.
+                'ORDER BY (m.sequence IS NOT NULL),o.dispatch_order,o.id LIMIT ?',(*allowed,now,now,now,batch)
             ).fetchall()
             posted=[]
-            for receipt,world,dungeon,owner,run,policy,victory,witness in rows:
+            for receipt,world,dungeon,owner,run,policy,victory,witness,existing in rows:
                 lines=self.policies[(world,dungeon,policy)]
                 delivery='fixture:dungeon-mailbox:'+receipt
-                cur=self.db.execute('INSERT INTO fixture_dungeon_mail '
-                                    '(receipt,world,dungeon,owner,run,policy,lines,delivery,posted_at,victory_event,return_event) '
-                                    'VALUES(?,?,?,?,?,?,?,?,?,?,?)',
-                                    (receipt,world,dungeon,owner,run,policy,lines,delivery,now,victory,witness))
+                if existing is None:
+                    cur=self.db.execute('INSERT INTO fixture_dungeon_mail '
+                                        '(receipt,world,dungeon,owner,run,policy,lines,delivery,posted_at,victory_event,return_event) '
+                                        'VALUES(?,?,?,?,?,?,?,?,?,?,?)',
+                                        (receipt,world,dungeon,owner,run,policy,lines,delivery,now,victory,witness))
                 update=self.db.execute('UPDATE outbox SET delivery=?,dispatch_order=NULL,lease_until=NULL,claimed_at=NULL,lease_token=NULL '
                                        'WHERE id=? AND delivery IS NULL',(delivery,receipt))
                 if update.rowcount!=1:raise RuntimeError('fixture mailbox/outbox commit must be atomic')
-                posted.append(_mail((cur.lastrowid,receipt,world,dungeon,owner,run,policy,lines,
-                                     delivery,now,victory,witness)))
+                # Exact pre-existing envelopes keep original sequence and
+                # timestamp; repairing their outbox isn't a fresh reward.
+                if existing is None:
+                    posted.append(_mail((cur.lastrowid,receipt,world,dungeon,owner,run,policy,lines,
+                                         delivery,now,victory,witness)))
             return tuple(posted)
 
     def mail(self,owner,world,*,after=0,limit=64):

@@ -37,3 +37,25 @@ account. The held row is not visible to normal dispatch; ordinary
 consume and unpaid release refuse it. The runtime factory always denies
 because the independent production host and key are not provisioned.
 Synthetic file, signature and SQLite regressions are not native battles.
+
+### Fixed durable signed receipt transport (OFF)
+
+The signer can now publish actual opaque signed evidence through a dedicated
+fixed-name spool after separate scope approval. A private temporary file is
+forced, then linked under its final name without replacement; exact existing
+bytes permit replay, conflicting bytes or links refuse. The parent directory
+is forced and the exact final file is re-read. No temporary file, newest-name
+search, generic player proof string, changed recipient, or alternate file can
+substitute for that one receipt. The coordinator reads the fixed name from the
+owner-only independently reviewed directory, fsyncs the file and directory,
+and revalidates identity, size, timestamps and permissions. The same HMAC,
+consumed original, catalog and durable reservation checks still apply.
+
+This only closes the transport/recovery gap after actual native evidence has
+been durably published. It does not reconstruct a battle lost before
+publication, nor provision the independent native host or key. There is
+still no approved Bergmite drop table, inventory writer, real save-generation
+acknowledgement, or activation. Exact transport replay yields only the same
+held row, never an item. The cross-language fixture uses synthetic protocol
+bytes through the real Java no-clobber filesystem transport and Python
+SQLite proof sink; it is not actual game evidence.

@@ -1,0 +1,35 @@
+name: ORIGINS Iceglass exterior source contracts (offline)
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/continental/iceglass_relay_exterior_v4.py'
+      - 'world-zero/qa/compose_iceglass_exterior_review.py'
+      - 'world-zero/qa/verify_iceglass_exterior_routes.py'
+      - 'world-zero/qa/replay_iceglass_exterior_review.py'
+      - 'world-zero/qa/test_iceglass_exterior_composition.py'
+      - 'world-zero/qa/verify_broad_emberwell_routes.py'
+      - 'world-zero/platform/offline_anvil.py'
+      - '.github/workflows/origins-iceglass-exterior-source.yml'
+permissions:
+  contents: read
+jobs:
+  source-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0
+      - name: Compile exact source and exercise actual Anvil chunk fixtures
+        run: |
+          python3 -m py_compile world-zero/continental/iceglass_relay_exterior_v4.py world-zero/qa/compose_iceglass_exterior_review.py world-zero/qa/verify_iceglass_exterior_routes.py world-zero/qa/replay_iceglass_exterior_review.py
+          python3 world-zero/qa/test_iceglass_exterior_composition.py
+          python3 world-zero/qa/test_pooled_native_route_graph.py
+      - name: Replay entrypoint and fixed input pins
+        run: python3 world-zero/qa/replay_iceglass_exterior_review.py --help

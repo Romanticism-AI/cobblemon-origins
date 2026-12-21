@@ -1,0 +1,159 @@
+{
+  "byteIdenticalRebuild": true,
+  "global": {
+    "baselineSha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "candidateSha256": "f234d0490689c5bdc198ed854e8eecebb4f09074aeb9934b8f6b3caa07334b21",
+    "firstVisibleFeatherWitnesses": [
+      [
+        667,
+        84,
+        275
+      ],
+      [
+        678,
+        84,
+        275
+      ],
+      [
+        681,
+        85,
+        275
+      ]
+    ],
+    "nativeDryGraph": true,
+    "nativePlayer": false,
+    "newStances": 0,
+    "oldStances": 11158,
+    "preservedSignedDistances": 42,
+    "services": {
+      "(666, 79, 290)": 6,
+      "(672, 76, 320)": 30,
+      "(672, 78, 336)": 46,
+      "(677, 79, 289)": 6,
+      "(678, 79, 301)": 17
+    },
+    "unchangedRegions": 41,
+    "visualApproval": false
+  },
+  "installed": false,
+  "local": {
+    "candidateSha256": "f234d0490689c5bdc198ed854e8eecebb4f09074aeb9934b8f6b3caa07334b21",
+    "changedPackets": [
+      521,
+      522,
+      523,
+      553,
+      554
+    ],
+    "codecSha256": "9ecfc9e110e3d5c1ea2eceb198cd884d00e06b3b389fc5ef36723b1d125d5d5a",
+    "families": {
+      "central bird shoulder and beak": 16,
+      "hand-laid bird feather inlay": 39,
+      "north catchbank": 4439,
+      "rear buttress": 42,
+      "weathered altar backing": 94
+    },
+    "firstVisibleFeatherWitnesses": [
+      [
+        667,
+        84,
+        275
+      ],
+      [
+        678,
+        84,
+        275
+      ],
+      [
+        681,
+        85,
+        275
+      ]
+    ],
+    "installed": false,
+    "nativePlayer": false,
+    "newNativeColumns": 405,
+    "newNativeVoxels": 4630,
+    "newPackets": 3,
+    "newStances": 0,
+    "oldStances": 11158,
+    "parent": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "rootContacts": 176,
+    "services": {
+      "(666, 79, 290)": 6,
+      "(672, 76, 320)": 30,
+      "(672, 78, 336)": 46,
+      "(677, 79, 289)": 6,
+      "(678, 79, 301)": 17
+    },
+    "sourceRegionSha256": "bc8a1b4439dc84ca9daab6dcf3a13f16051bb0f229bb8252a8b7dfeb9c5cfb68",
+    "visualApproval": false
+  },
+  "matchedStockEyes": {
+    "Rain Gauge": {
+      "after": "8314c10c44b1093442d7f69e3d96913881a6f5b9b4401fe559a99c68ecec65f6",
+      "before": "4efe2aa57dc68267456b3998434c1f71975688847834dfe3f06868b88faf139b",
+      "eye": [
+        666.5,
+        80.62,
+        290.5
+      ],
+      "feet": [
+        666,
+        79,
+        290
+      ],
+      "lookAt": [
+        672.5,
+        84.3,
+        270.5
+      ],
+      "sameNativeCamera": true
+    },
+    "departure": {
+      "after": "549f358803227c5cea90a2d9e845d14c62f47fc2cbf00ffafbf97f6c11bce6a6",
+      "before": "65715c8ea7040ecfa3e0cc0be3d37b8d2f8038e6e1779d2f5758c55e806ed415",
+      "eye": [
+        672.5,
+        80.62,
+        290.5
+      ],
+      "feet": [
+        672,
+        79,
+        290
+      ],
+      "lookAt": [
+        672.5,
+        79.8,
+        324.5
+      ],
+      "sameNativeCamera": true
+    },
+    "spawn": {
+      "after": "5e0b91063656c2fa11fd905cd77f7c31234d95145b983cd7881690d6a1836f52",
+      "before": "ee019e99c51e120c19fea8574067b0e701e1af6017f8d600b4eef0eca487253a",
+      "eye": [
+        672.5,
+        80.62,
+        290.5
+      ],
+      "feet": [
+        672,
+        79,
+        290
+      ],
+      "lookAt": [
+        672.5,
+        80.62,
+        256.5
+      ],
+      "sameNativeCamera": true
+    }
+  },
+  "nativeChangedPacketReadback": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 5 chunks, 10 sections and 7,090 dry blocks.",
+  "nativePlayer": false,
+  "schema": "origins/stormlee-rainweir-offline-review/2",
+  "visualApproval": false,
+  "visualHold": "Feather wings are joined and visible from the original pad and Rain Gauge; dark original foreground altar, low roof overlap and broad flat crown remain below final sanctuary quality. The true south departure view is unchanged."
+}

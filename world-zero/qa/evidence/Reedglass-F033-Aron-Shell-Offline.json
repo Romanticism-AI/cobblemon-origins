@@ -1,0 +1,212 @@
+{
+  "schema": "origins-reedglass-f033-defensive-shell-offline-v1",
+  "stageIIAgentProposalOnly": true,
+  "location": "Reedglass Fracture Lee",
+  "exactPreviouslySignedArchive": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "exactPreviouslySignedRegion": "188f4098da64e4dc6a454bcba74eafb11843b7b2124c96d6ea1fa84f88c2287a",
+  "geometrySource": "wildlife/zapdos_mid_habitats.py",
+  "newBehaviorGeometryRedecoded": true,
+  "bed": [
+    1749,
+    70,
+    806
+  ],
+  "innerContactTreads": [
+    [
+      1748,
+      70,
+      806
+    ],
+    [
+      1747,
+      70,
+      806
+    ],
+    [
+      1746,
+      70,
+      806
+    ]
+  ],
+  "adjacentDryExit": [
+    1745,
+    70,
+    806
+  ],
+  "geometryCheckEntrypoint": "wildlife/native/reedglass_aron/verify_geometry.py",
+  "strictPinnedCompile": true,
+  "freshOfficialRemap": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "nativeClassSha256": "21041db34633d14634e299b7fd8af8caa58f24cec8bd4627e5e9bee554cf0b98",
+  "nativeSpeciesSha256": "01f55559e84fcbacfbd289d1f04ad40535d5d8c1ea4e287b693f3019a315d5a6",
+  "nativeCryOggSha256": "06831a0a211a5dd85361f9904ae65eb9adebb81c32ee4fc80445cf4d3db3615e",
+  "pureAssertions": 255,
+  "sharedExclusionAssertions": 74,
+  "closedFactoryTest": true,
+  "accessOnlyReleaseClassCount": 45,
+  "nativeCallbackBytecodeInspection": true,
+  "resistanceRegistryBytecodeExact": true,
+  "statusRecipient": "exact original Aron itself",
+  "nativeEffectProposal": "minecraft:resistance",
+  "nativeEffectTicks": 40,
+  "nativeEffectAmplifier": 0,
+  "warningTicks": 25,
+  "preexistingResistancePreserved": true,
+  "privateCry": true,
+  "actualStatusObserved": false,
+  "actualWoundObserved": false,
+  "scopeHostInstalled": false,
+  "nativeServerLaunched": false,
+  "terrainChanged": false,
+  "rewardOrDropInstalled": false,
+  "geometryRecheck": {
+    "archive": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "region": "188f4098da64e4dc6a454bcba74eafb11843b7b2124c96d6ea1fa84f88c2287a",
+    "bed": [
+      1749,
+      70,
+      806
+    ],
+    "inner": [
+      [
+        1748,
+        70,
+        806
+      ],
+      [
+        1747,
+        70,
+        806
+      ],
+      [
+        1746,
+        70,
+        806
+      ]
+    ],
+    "exit": [
+      1745,
+      70,
+      806
+    ],
+    "route": [
+      [
+        1749,
+        70,
+        806
+      ],
+      [
+        1748,
+        70,
+        806
+      ],
+      [
+        1747,
+        70,
+        806
+      ],
+      [
+        1746,
+        70,
+        806
+      ],
+      [
+        1745,
+        70,
+        806
+      ],
+      [
+        1744,
+        71,
+        806
+      ],
+      [
+        1743,
+        71,
+        806
+      ],
+      [
+        1742,
+        72,
+        806
+      ],
+      [
+        1741,
+        73,
+        806
+      ],
+      [
+        1740,
+        73,
+        806
+      ],
+      [
+        1740,
+        74,
+        807
+      ],
+      [
+        1739,
+        75,
+        807
+      ],
+      [
+        1739,
+        76,
+        808
+      ],
+      [
+        1739,
+        77,
+        809
+      ],
+      [
+        1739,
+        77,
+        810
+      ],
+      [
+        1739,
+        77,
+        811
+      ],
+      [
+        1739,
+        77,
+        812
+      ]
+    ],
+    "floors": [
+      "andesite",
+      "andesite",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "basalt",
+      "polished_tuff",
+      "polished_tuff"
+    ],
+    "innerCenterEyeRays": [
+      1.577,
+      2.343,
+      3.239
+    ],
+    "clearCells": 51,
+    "dryEdges": 16,
+    "nativeSpeciesSha256": "01f55559e84fcbacfbd289d1f04ad40535d5d8c1ea4e287b693f3019a315d5a6",
+    "nativeCrySha256": "06831a0a211a5dd85361f9904ae65eb9adebb81c32ee4fc80445cf4d3db3615e",
+    "runtimeObserved": false,
+    "visualApproval": false,
+    "installed": false
+  },
+  "geometryRecheckSha256": "896dde1f1aba4ff64a4368c5743566988e17daf5794fa762a9a588b1e5c759ac",
+  "runtimeAllRouteSupportMaterialsExact": true
+}

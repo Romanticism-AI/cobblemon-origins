@@ -82,6 +82,27 @@ final class HuntControlSlotsTest {
         var melee=reserve(Kind.RUSHWATER_MELEE,meleeScope);
         need(melee!=null&&current(melee));
         need(reserve(Kind.RUSHWATER_MELEE,scope(780))==null);
+        var shellScope=scope(800);
+        need(reserve(Kind.REEDGLASS_ARON,rewrite(shellScope,8,meleeScope.accountId()))==null);
+        need(reserve(Kind.REEDGLASS_ARON,rewrite(shellScope,10,icewash.specimenId()))==null);
+        var shell=reserve(Kind.REEDGLASS_ARON,shellScope);
+        need(shell!=null&&current(shell));
+        need(reserve(Kind.REEDGLASS_ARON,scope(820))==null);
+        need(beginEffect(shell));
+        markClosing(shell);
+        finishRelease(shell);
+        need(reserve(Kind.ICEWASH_BRACE,shellScope)==null);
+        endEffect(shell);
+        var shellRetry=reserve(Kind.REEDGLASS_ARON,shellScope);
+        need(shellRetry!=null);
+        var frostScope=scope(840);
+        need(reserve(Kind.WHITEOUT_SNORUNT,rewrite(frostScope,8,shellScope.accountId()))==null);
+        need(reserve(Kind.WHITEOUT_SNORUNT,rewrite(frostScope,9,meleeScope.entityId()))==null);
+        var frost=reserve(Kind.WHITEOUT_SNORUNT,frostScope);
+        need(frost!=null&&current(frost));
+        need(reserve(Kind.WHITEOUT_SNORUNT,scope(860))==null);
+        finishRelease(frost);
+        finishRelease(shellRetry);
         finishRelease(melee);
         finishRelease(hoot);finishRelease(withdraw);finishRelease(glint);finishRelease(bell);finishRelease(quiet);finishRelease(ice);finishRelease(tb);finishRelease(tc);finishRelease(td);
 

@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from build_starter import SITES,build,fixture_rooms,load_manifest
+from test_earned_level import check as check_earned_level
 
 @dataclass
 class Seat:
@@ -335,4 +336,5 @@ def test_archive_presentation():
 
 if __name__=='__main__':
     test_roles();test_paired_returns();test_lethal_tick();test_physical_presence();test_archive_presentation();test_pack(Path(sys.argv[1]) if len(sys.argv)>1 else None)
+    check_earned_level(load_manifest(Path(sys.argv[1])) if len(sys.argv)>1 else None)
     print('Starter solo and dual-realm roster, stale cancellation, no grief, dormant hooks, and reviewed geometry PASS')

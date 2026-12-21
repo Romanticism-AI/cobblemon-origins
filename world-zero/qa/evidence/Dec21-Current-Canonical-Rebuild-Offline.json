@@ -1,0 +1,29 @@
+{
+  "actualHarvestRegressionPassed": true,
+  "actualWorkshopRegressionPassed": true,
+  "authenticatedRuntimeVerified": false,
+  "canonicalUnitTests": {
+    "failures": 0,
+    "skipped": 5,
+    "total": 82
+  },
+  "freshRuntimeSha256": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "geometrySha256": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "historicalProducerCommit": "7d15f876c3ca7def170b2006c03aad190f8af456",
+  "historicalRuntimeSha256": "c3980ea5c25865dd9b3d270bcc2e180c6618a7a5ce9629038165f88af582d275",
+  "liveClient": false,
+  "liveServer": false,
+  "nativeCodec": {
+    "chunks": 4178,
+    "dryBlocks": 4585033,
+    "sections": 8212
+  },
+  "noEulaAccepted": true,
+  "parser": {
+    "functions": 4970,
+    "lines": 307774,
+    "refs": 23453,
+    "rejects": 0
+  },
+  "signedRuntimeCollisionScan": true
+}

@@ -1,0 +1,2756 @@
+{
+  "schema": "origins/signed-drop-art-source-coverage/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "signedUniqueLabels": 136,
+  "candidateSourceLabels": 136,
+  "signedFamilyCount": 77,
+  "categoryCounts": {
+    "common_shared": 18,
+    "common_specific": 41,
+    "rare_signature": 77
+  },
+  "newCandidateSourceCount": 127,
+  "retainedPriorSourceCount": 9,
+  "scope": "Source coverage only. Human visual approval, real graphical native client, item IDs, loot odds, recipes and runtime issuing are not verified or changed.",
+  "missing": [],
+  "items": [
+    {
+      "name": "Amber Plumage",
+      "category": "common_shared",
+      "families": [
+        "F042"
+      ],
+      "source": "pixel_studio_drops.py",
+      "study": "amber_plumage",
+      "rgbaSha256": "55b052a6138f1d77c4c27d2b4cdc18768ad72ccfd16c314a04b01cac3b5be854",
+      "opaquePixels": 91,
+      "bbox": [
+        2,
+        3,
+        15,
+        14
+      ],
+      "status": "retained candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Amber Stinger",
+      "category": "rare_signature",
+      "families": [
+        "F062"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "amber_stinger",
+      "rgbaSha256": "8582d3dee860dbd4119f492c59e4536751a3227cf2a78fd57ad58b6adb2877d8",
+      "opaquePixels": 61,
+      "bbox": [
+        2,
+        1,
+        10,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Aura Resonator",
+      "category": "rare_signature",
+      "families": [
+        "F051"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "aura_resonator",
+      "rgbaSha256": "9313330aa590ce233ae807b1a2b0cf51bf1c6ded798ea0434f0c8a24282379d1",
+      "opaquePixels": 86,
+      "bbox": [
+        3,
+        3,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Basalt Fleck",
+      "category": "common_specific",
+      "families": [
+        "F078"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "basalt_fleck",
+      "rgbaSha256": "4fc3352a416c9fff00a1f70fcf8db38776689fe2494cd7dc54649642e3e5bd89",
+      "opaquePixels": 73,
+      "bbox": [
+        2,
+        1,
+        13,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Bifid Lens",
+      "category": "rare_signature",
+      "families": [
+        "F058"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "bifid_lens",
+      "rgbaSha256": "f9647b70420f8976ec1310ac8b297a466df83b6f07eab94da6802eea1a2d8eaf",
+      "opaquePixels": 117,
+      "bbox": [
+        1,
+        1,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Boreweight",
+      "category": "rare_signature",
+      "families": [
+        "F090"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "boreweight",
+      "rgbaSha256": "28f72712bd9136fb707749bdabeb6d822a53ef12ce8eeef4825ac108e3d52c82",
+      "opaquePixels": 87,
+      "bbox": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Briar Down",
+      "category": "common_specific",
+      "families": [
+        "F052"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "briar_down",
+      "rgbaSha256": "7a65a75a00ece30351e09f7b77676a0eb68cf52dbc0838dd7328dc7cfac660b8",
+      "opaquePixels": 81,
+      "bbox": [
+        3,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Canopy Barb",
+      "category": "common_specific",
+      "families": [
+        "F053"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "canopy_barb",
+      "rgbaSha256": "8216b697623beb5984c7941a468be012bdad774988a80fe0d64757ab26423074",
+      "opaquePixels": 62,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cave Grit",
+      "category": "common_specific",
+      "families": [
+        "F072"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cave_grit",
+      "rgbaSha256": "6722346872ba75cccd622cd08d942b5cab43558dc15f57676867e296650e6c20",
+      "opaquePixels": 106,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cell Gel",
+      "category": "common_specific",
+      "families": [
+        "F058"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cell_gel",
+      "rgbaSha256": "8965ce7aedce8883a0c1319f5f9022ac0a722b53f07f45a754c1c51c1eb345ab",
+      "opaquePixels": 115,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cheerstone Tessera",
+      "category": "rare_signature",
+      "families": [
+        "F029"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cheerstone_tessera",
+      "rgbaSha256": "56d3d7e66b1424033bb27e6b159bc593a49289c42315a85f78c49fc5f85c1dfe",
+      "opaquePixels": 95,
+      "bbox": [
+        2,
+        2,
+        15,
+        11
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Chitin Shaving",
+      "category": "common_specific",
+      "families": [
+        "F054"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "chitin_shaving",
+      "rgbaSha256": "ccf1f3dc5875c9a54eb13e27e367f9a065e0231cec3c1d7611874588f59ba6fb",
+      "opaquePixels": 74,
+      "bbox": [
+        2,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cinder Scale",
+      "category": "common_specific",
+      "families": [
+        "F065"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cinder_scale",
+      "rgbaSha256": "9c060fe6270d8782f8fe00d54f619ff2490f15aefb748d7530eef29c07162fe0",
+      "opaquePixels": 84,
+      "bbox": [
+        2,
+        3,
+        15,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cinnabar Quill",
+      "category": "rare_signature",
+      "families": [
+        "F042"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cinnabar_quill",
+      "rgbaSha256": "202c286d8abfd03e681f488f3e19f88746168f7cc699581d650b95e40b8c4dd1",
+      "opaquePixels": 70,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Clear Halite",
+      "category": "rare_signature",
+      "families": [
+        "F077"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "clear_halite",
+      "rgbaSha256": "adc2034a283c65c730c5f248d94ba03226d53279e669ae24bc73c93c96ab8ae1",
+      "opaquePixels": 105,
+      "bbox": [
+        3,
+        2,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Closed Dew Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F035"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "closed_dew_pearl",
+      "rgbaSha256": "52ca59405ad5ef68f1e51bf41631a32f3b2b46f6a946da83239f49786eacf45d",
+      "opaquePixels": 80,
+      "bbox": [
+        4,
+        2,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Cloudglass Needle",
+      "category": "rare_signature",
+      "families": [
+        "F030"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "cloudglass_needle",
+      "rgbaSha256": "b565091d54c22e7585245275118a9954888d98ab7ab8ba4043c5185f4ecbf4db",
+      "opaquePixels": 62,
+      "bbox": [
+        3,
+        1,
+        15,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Coarse Flight Feather",
+      "category": "common_shared",
+      "families": [
+        "F019",
+        "F027"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "coarse_flight_feather",
+      "rgbaSha256": "57f2eedc38fe329428882c1275f7969f98f0a60590f089febca0192468417600",
+      "opaquePixels": 85,
+      "bbox": [
+        2,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Coiled Fleece",
+      "category": "common_specific",
+      "families": [
+        "F048"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "coiled_fleece",
+      "rgbaSha256": "9f4614d703f726b79f819c096a29399a40075de9e89bc5a90629de22fc975a50",
+      "opaquePixels": 111,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Coldwater Down",
+      "category": "common_shared",
+      "families": [
+        "F020",
+        "F025"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "coldwater_down",
+      "rgbaSha256": "1944b8be65e1cc952d357cd3af4fa2f8246c5d450834750bb096af7c8f74e04b",
+      "opaquePixels": 98,
+      "bbox": [
+        2,
+        3,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Conductive Tuft",
+      "category": "common_specific",
+      "families": [
+        "F056"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "conductive_tuft",
+      "rgbaSha256": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b",
+      "opaquePixels": 79,
+      "bbox": [
+        2,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Counterglow Wick",
+      "category": "rare_signature",
+      "families": [
+        "F086"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "counterglow_wick",
+      "rgbaSha256": "f36df867f3acb90172546d287dcd43cfa0fef8d48f7c1db3f0f5bcd730fdcd25",
+      "opaquePixels": 66,
+      "bbox": [
+        4,
+        1,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Crackling Bead",
+      "category": "rare_signature",
+      "families": [
+        "F050"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "crackling_bead",
+      "rgbaSha256": "32d88e6789749ebf634e31bb7cec7a6fc5d2b00c048d5b1ef39e32ca9d7364d5",
+      "opaquePixels": 77,
+      "bbox": [
+        3,
+        3,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Crag Flake",
+      "category": "common_specific",
+      "families": [
+        "F064"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "crag_flake",
+      "rgbaSha256": "317a35b400bc7e60d9da37e8dbf5c6d2279d85b3d3cd532a6855d0bf3a424ad5",
+      "opaquePixels": 72,
+      "bbox": [
+        2,
+        1,
+        13,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Crimson Barb",
+      "category": "rare_signature",
+      "families": [
+        "F060"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "crimson_barb",
+      "rgbaSha256": "4a6bc3359e5ba07be531f9eb892df82c92510af703e58b9e291c0b79726f728c",
+      "opaquePixels": 72,
+      "bbox": [
+        2,
+        1,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dense Sinew",
+      "category": "rare_signature",
+      "families": [
+        "F046"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dense_sinew",
+      "rgbaSha256": "7e15445269a6dc579041f31991786bb7e7535c53785375f4258038b5c3cc5046",
+      "opaquePixels": 80,
+      "bbox": [
+        3,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dense Strata",
+      "category": "rare_signature",
+      "families": [
+        "F076"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dense_strata",
+      "rgbaSha256": "bcb980247ec9f42b1cbf9e610974060e78213ee49861378e8a3839a9830298df",
+      "opaquePixels": 93,
+      "bbox": [
+        2,
+        3,
+        15,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dewspun Cord",
+      "category": "rare_signature",
+      "families": [
+        "F055"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dewspun_cord",
+      "rgbaSha256": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a",
+      "opaquePixels": 74,
+      "bbox": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dream Dust",
+      "category": "common_shared",
+      "families": [
+        "F015",
+        "F018",
+        "F029",
+        "F031",
+        "F041"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dream_dust",
+      "rgbaSha256": "f83d60cc510ae88d1f64929b640dd20907cbfe8bbf42182bc682567659246991",
+      "opaquePixels": 85,
+      "bbox": [
+        2,
+        4,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Driftglass Spur",
+      "category": "rare_signature",
+      "families": [
+        "F040"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "driftglass_spur",
+      "rgbaSha256": "8b8ac8ec677a944157b7e8185fa31ead4c0c216cc8471b01970f000ae795aa0a",
+      "opaquePixels": 80,
+      "bbox": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dry Spark Dust",
+      "category": "common_specific",
+      "families": [
+        "F050"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dry_spark_dust",
+      "rgbaSha256": "a68e32d2b8bac917375718f1720dc1c6c8277b238e1298bdba0e08bebf3d8431",
+      "opaquePixels": 110,
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dune Fiber",
+      "category": "common_shared",
+      "families": [
+        "F082",
+        "F083"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "dune_fiber",
+      "rgbaSha256": "bc81220ce802ed1cafbcb7037ff1dcd61fcc1dd4cf73e20012482b5df19c39ea",
+      "opaquePixels": 77,
+      "bbox": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Duneglass Lens",
+      "category": "rare_signature",
+      "families": [
+        "F082"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "duneglass_lens",
+      "rgbaSha256": "d27f5c162f6be76308607e78376bd84caf88d18bcf17c16f7cf6ee1f7a39a78b",
+      "opaquePixels": 93,
+      "bbox": [
+        2,
+        3,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Dusk Soot",
+      "category": "common_specific",
+      "families": [
+        "F075"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "dusk_soot",
+      "rgbaSha256": "fdcee970e359fe09dae3c9a06c02ac8b201d5f5a90d2473c19346aaca8fc2709",
+      "opaquePixels": 89,
+      "bbox": [
+        2,
+        4,
+        15,
+        14
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Echo Fang",
+      "category": "rare_signature",
+      "families": [
+        "F068"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "echo_fang",
+      "rgbaSha256": "d9ccf40116a9dbdbf23c2e11b9ed2fa3d7f19f940350967ab7c750eadc526640",
+      "opaquePixels": 91,
+      "bbox": [
+        3,
+        2,
+        15,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Electret Staple",
+      "category": "rare_signature",
+      "families": [
+        "F048"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "electret_staple",
+      "rgbaSha256": "e5fbc95c13f6ad675045dd6f1da0ce1608cc34b0633f22d73370db340b86ec75",
+      "opaquePixels": 81,
+      "bbox": [
+        3,
+        3,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Ember Hoofplate",
+      "category": "rare_signature",
+      "families": [
+        "F080"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "ember_hoofplate",
+      "rgbaSha256": "18c0c09230efb5fd0eec2dddcb04acb800ef6c9ff2a4fb5e6362c4e7a6ddfe64",
+      "opaquePixels": 98,
+      "bbox": [
+        2,
+        2,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Emberglass Bead",
+      "category": "rare_signature",
+      "families": [
+        "F014"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "emberglass_bead",
+      "rgbaSha256": "d0cc3bb85964a1b47af9bfc19641033135dcbfcd58536b3a7c81c8f5f4b6d1e8",
+      "opaquePixels": 87,
+      "bbox": [
+        3,
+        3,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Falsegrain Knot",
+      "category": "rare_signature",
+      "families": [
+        "F031"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "falsegrain_knot",
+      "rgbaSha256": "2a9495bce20e2bc2528f4514949a4a1711a2b39f6b88721e7eaaaf41a0cdf25b",
+      "opaquePixels": 94,
+      "bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Fault Eyelet",
+      "category": "rare_signature",
+      "families": [
+        "F089"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "fault_eyelet",
+      "rgbaSha256": "eaec196c9431b79d2b8953b3fcb93de60e3b26a5d1d08e038434f6468121751d",
+      "opaquePixels": 97,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Fault Tooth",
+      "category": "rare_signature",
+      "families": [
+        "F072"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "fault_tooth",
+      "rgbaSha256": "4073d6a9cef82f01768984fe7be3da2c21a371abdbefb096ef4031e6ded8833e",
+      "opaquePixels": 81,
+      "bbox": [
+        3,
+        1,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Fine Silk",
+      "category": "common_specific",
+      "families": [
+        "F062"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "fine_silk",
+      "rgbaSha256": "2bc6628423b5d9ddac42992036ca88164d15ebd7a69bff3c5efb962cbc7c9c86",
+      "opaquePixels": 81,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Flexing Lamella",
+      "category": "rare_signature",
+      "families": [
+        "F083"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "flexing_lamella",
+      "rgbaSha256": "c24c34c25c09fbad394b4635b8d33116da69149221ce3a80d3cf8e38b89534bc",
+      "opaquePixels": 100,
+      "bbox": [
+        2,
+        2,
+        15,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Flockline Quill",
+      "category": "rare_signature",
+      "families": [
+        "F027"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "flockline_quill",
+      "rgbaSha256": "15e8a41c75489b86fa7a046f384e21f92a5565173ea1ca8b4fc623d7e85d1617",
+      "opaquePixels": 77,
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Floebraid Filament",
+      "category": "rare_signature",
+      "families": [
+        "F020"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "floebraid_filament",
+      "rgbaSha256": "2f0c59050728b3fa37fae7d60a926480c0140ef394e896cd458bc866dd0fc369",
+      "opaquePixels": 101,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Flux Filament",
+      "category": "common_specific",
+      "families": [
+        "F047"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "flux_filament",
+      "rgbaSha256": "8184058de04ab41403fbca0598ce5a1780570b8044930ba33e4ec9acbaab5800",
+      "opaquePixels": 75,
+      "bbox": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Forest Fiber",
+      "category": "common_shared",
+      "families": [
+        "F037"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "forest_fiber",
+      "rgbaSha256": "7bd5a308d1490f234cb026b93078c462ec62cdcb67f87e9958a3c1470519b7c9",
+      "opaquePixels": 71,
+      "bbox": [
+        4,
+        3,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Fork Quill",
+      "category": "common_specific",
+      "families": [
+        "F060"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "fork_quill",
+      "rgbaSha256": "829a05c1f5d531a512dc8261235ea52f03e453c46d8abf0199a9aebcc1d3967c",
+      "opaquePixels": 74,
+      "bbox": [
+        2,
+        1,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Frost Silk",
+      "category": "common_specific",
+      "families": [
+        "F023"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "frost_silk",
+      "rgbaSha256": "e26334eec75af14f60be68ac8603d7b5139be8e632e7248fc791329e5c7071fc",
+      "opaquePixels": 90,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Frozen Spinneret",
+      "category": "rare_signature",
+      "families": [
+        "F023"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "frozen_spinneret",
+      "rgbaSha256": "496fb7f378954f022ac721e885dcd9badddade49adf1305d7f7cb9adb55b6492",
+      "opaquePixels": 91,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Gill Pulp",
+      "category": "common_specific",
+      "families": [
+        "F057"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "gill_pulp",
+      "rgbaSha256": "9dcdf6345dbbbd51ca5df2baf2e39a6245624d9e0a748647419545d4030f1df4",
+      "opaquePixels": 97,
+      "bbox": [
+        2,
+        1,
+        13,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Glacial Shard",
+      "category": "common_shared",
+      "families": [
+        "F022",
+        "F024",
+        "F028",
+        "F030"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "glacial_shard",
+      "rgbaSha256": "3cd24f20bc46135926157c7f47af514867b0808e63200970a44a71fb415a544e",
+      "opaquePixels": 81,
+      "bbox": [
+        3,
+        1,
+        14,
+        15
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Golden Midrib",
+      "category": "rare_signature",
+      "families": [
+        "F079"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "golden_midrib",
+      "rgbaSha256": "36fea118e18c16dab0a7618d4d1b7d886790a3ef1f115911492797ee3d352c1f",
+      "opaquePixels": 72,
+      "bbox": [
+        2,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Grainstone",
+      "category": "common_shared",
+      "families": [
+        "F085",
+        "F090"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "grainstone",
+      "rgbaSha256": "d3ce069eee627992395b9b84a34d42d69d86fed3b93ae33d85a1fe947df2d399",
+      "opaquePixels": 98,
+      "bbox": [
+        2,
+        1,
+        12,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Graveglow Cabochon",
+      "category": "rare_signature",
+      "families": [
+        "F041"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "graveglow_cabochon",
+      "rgbaSha256": "5bb1bf1eaf76f3f30d4395b01b5e19a1b5cd706d45f836b9965185b2fd46b56f",
+      "opaquePixels": 90,
+      "bbox": [
+        3,
+        2,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hearth Spur",
+      "category": "rare_signature",
+      "families": [
+        "F084"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hearth_spur",
+      "rgbaSha256": "6a5bb242a5a1ad8711e299bc1b404b469973cca950957e3424ed1fa512f185e6",
+      "opaquePixels": 80,
+      "bbox": [
+        2,
+        1,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hearthreed Core",
+      "category": "rare_signature",
+      "families": [
+        "F071"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hearthreed_core",
+      "rgbaSha256": "9bff3c15703aa5f34bb08322868b8ae9f1d5a73be8a11511d5707b0dde9c0358",
+      "opaquePixels": 85,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Heartspark Coal",
+      "category": "rare_signature",
+      "families": [
+        "F065"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "heartspark_coal",
+      "rgbaSha256": "f25fee01e48e30f24fe3a6bd96bfcf4d61869d3267eaf0e52f8ab8be39a34dc0",
+      "opaquePixels": 112,
+      "bbox": [
+        2,
+        2,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Heat-Treated Fiber",
+      "category": "common_shared",
+      "families": [
+        "F080",
+        "F084",
+        "F086"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "heat_treated_fiber",
+      "rgbaSha256": "961a0338dac097f80856ab4801da44cfb5e6b5e3448bd85b77835f616e43c6ea",
+      "opaquePixels": 67,
+      "bbox": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hinged Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F021"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hinged_pearl",
+      "rgbaSha256": "8b24dd9684fc24857499f0bb2260d214302630f7d8db252620fd011a327dc06e",
+      "opaquePixels": 96,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hollow Bead",
+      "category": "rare_signature",
+      "families": [
+        "F015"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hollow_bead",
+      "rgbaSha256": "c22ba94903f60ab0221d91b22f698373edd4aea90f037e0b990dfffc15de92c8",
+      "opaquePixels": 96,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hollow Hornstone",
+      "category": "rare_signature",
+      "families": [
+        "F075"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "hollow_hornstone",
+      "rgbaSha256": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34",
+      "opaquePixels": 97,
+      "bbox": [
+        2,
+        2,
+        13,
+        14
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hollow Silk Spool",
+      "category": "rare_signature",
+      "families": [
+        "F037"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hollow_silk_spool",
+      "rgbaSha256": "c8756e84c9d24e15e0d03a40d067b3a8348c07cc41b69fc4b6d47e5424a8e3b4",
+      "opaquePixels": 103,
+      "bbox": [
+        3,
+        3,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Hollowice Knot",
+      "category": "rare_signature",
+      "families": [
+        "F024"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "hollowice_knot",
+      "rgbaSha256": "d9a977b0d17da18520ee353f8ee797c87d8bf5180ef7d10375c3ed96fda80b5c",
+      "opaquePixels": 106,
+      "bbox": [
+        2,
+        2,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Honed Tusk Tip",
+      "category": "rare_signature",
+      "families": [
+        "F063"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "honed_tusk_tip",
+      "rgbaSha256": "62a8961191f6fdf0a3adbcc63537098b012fd66b3c49552c8650333c39bd2c95",
+      "opaquePixels": 79,
+      "bbox": [
+        3,
+        1,
+        15,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Ironstone Chip",
+      "category": "common_shared",
+      "families": [
+        "F033",
+        "F034"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "ironstone_chip",
+      "rgbaSha256": "1d257c47a057d8f6c84eb91b1a0d84dd5f94b57e8356ecf3ab50697ae00011ff",
+      "opaquePixels": 85,
+      "bbox": [
+        2,
+        3,
+        14,
+        12
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Jaw Scale",
+      "category": "common_specific",
+      "families": [
+        "F068"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "jaw_scale",
+      "rgbaSha256": "6b4a99105a3b86e4c395b3432dcf1af9188744e2939c0232072782738353b16e",
+      "opaquePixels": 79,
+      "bbox": [
+        2,
+        1,
+        12,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Keelplate",
+      "category": "rare_signature",
+      "families": [
+        "F017"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "keelplate",
+      "rgbaSha256": "c2a8f0215d5228a95d4238200762dde458babf371879d283e1cf2815d52bcddd",
+      "opaquePixels": 101,
+      "bbox": [
+        2,
+        2,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Keystone Nodule",
+      "category": "rare_signature",
+      "families": [
+        "F069"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "keystone_nodule",
+      "rgbaSha256": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6",
+      "opaquePixels": 78,
+      "bbox": [
+        3,
+        3,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Lacquered Quill",
+      "category": "rare_signature",
+      "families": [
+        "F052"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "lacquered_quill",
+      "rgbaSha256": "3887877cde03731664dc0bada9a9067254117f63e0c947ae3f418c826d52feef",
+      "opaquePixels": 68,
+      "bbox": [
+        3,
+        1,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Laminar Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F045"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "laminar_pearl",
+      "rgbaSha256": "e5f287e8d10f8013df327c10cbadf104a41356443230f75ad41e9aab6d160aed",
+      "opaquePixels": 93,
+      "bbox": [
+        3,
+        2,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Leaf Stitch",
+      "category": "common_specific",
+      "families": [
+        "F055"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "leaf_stitch",
+      "rgbaSha256": "83dbad602f58f69713a265cb739fd5c7f46c69c1d99ab3fb472fa2670f289195",
+      "opaquePixels": 89,
+      "bbox": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Loadbearing Wedge",
+      "category": "rare_signature",
+      "families": [
+        "F081"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "loadbearing_wedge",
+      "rgbaSha256": "55bff0acd433d45eb03f5473cca9a8fe0b56f9c8cf71fbf3bffd40eb01a2475a",
+      "opaquePixels": 91,
+      "bbox": [
+        2,
+        2,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Loam Plate",
+      "category": "common_specific",
+      "families": [
+        "F061"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "loam_plate",
+      "rgbaSha256": "2b1ca0802b77e0096eee30f63a9a2bab9838b08f40a77afd21b3e0d7bb05f6b0",
+      "opaquePixels": 112,
+      "bbox": [
+        2,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Magma Nodule",
+      "category": "rare_signature",
+      "families": [
+        "F078"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "magma_nodule",
+      "rgbaSha256": "8c6f04af4fbe1d14a1a913b6492259720a4b67f39ec610ce1db8af6b80712b49",
+      "opaquePixels": 109,
+      "bbox": [
+        2,
+        2,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Magnetite Scale",
+      "category": "rare_signature",
+      "families": [
+        "F033"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "magnetite_scale",
+      "rgbaSha256": "02c1866a5ad1d5570df6124733cdbf34541b9e9e4f6cfd2ea5cea723076ce929",
+      "opaquePixels": 96,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Marsh Hide",
+      "category": "common_shared",
+      "families": [
+        "F039"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "marsh_hide",
+      "rgbaSha256": "62589856c580ad087ea1649d9fc6d511542952b37906e81e897cbe75376a8342",
+      "opaquePixels": 92,
+      "bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Meadow Fiber",
+      "category": "common_shared",
+      "families": [
+        "F035",
+        "F036",
+        "F038"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "meadow_fiber",
+      "rgbaSha256": "d269dbf8e46d64e3959c9ac1181cbee1642c593e4f632a3cda1684f8460e6749",
+      "opaquePixels": 77,
+      "bbox": [
+        2,
+        2,
+        15,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Medicinal Leaf",
+      "category": "common_specific",
+      "families": [
+        "F079"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "medicinal_leaf",
+      "rgbaSha256": "2f9fd4c8d96d10bab9e28e433357dbfaeb34b7db24c7e2fa5be7f82836d78c0d",
+      "opaquePixels": 90,
+      "bbox": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Night Pollen",
+      "category": "common_specific",
+      "families": [
+        "F049"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "night_pollen",
+      "rgbaSha256": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281",
+      "opaquePixels": 116,
+      "bbox": [
+        1,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Orchard Pulp",
+      "category": "common_specific",
+      "families": [
+        "F066"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "orchard_pulp",
+      "rgbaSha256": "455db5f7bc2504784b35b749b6c2e2e53b9c4301f2f24b37cf28bb71ea8f40d9",
+      "opaquePixels": 82,
+      "bbox": [
+        2,
+        4,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Polar Core",
+      "category": "rare_signature",
+      "families": [
+        "F047"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "polar_core",
+      "rgbaSha256": "9b0a68f46c7e775380bb3427af4900ab591c3083db4a8731c9c3ca72a73f05f9",
+      "opaquePixels": 108,
+      "bbox": [
+        2,
+        2,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Pondleaf Pith",
+      "category": "common_specific",
+      "families": [
+        "F045"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "pondleaf_pith",
+      "rgbaSha256": "b306b4ff1609fcfd77e6ba36130f71e0c0043138f5551a70f9a52c13e41943c6",
+      "opaquePixels": 93,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Pulse Fiber",
+      "category": "common_specific",
+      "families": [
+        "F051"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "pulse_fiber",
+      "rgbaSha256": "d72f217052783e2a53a5854f6fe9a182538bfda423e9d3095bacd7a201c2c037",
+      "opaquePixels": 73,
+      "bbox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Quiet Flight Rudder",
+      "category": "rare_signature",
+      "families": [
+        "F053"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "quiet_flight_rudder",
+      "rgbaSha256": "24e695f3859d785fc8f812b74a9d3fcae32935b72365ffad07d08e2946a42913",
+      "opaquePixels": 112,
+      "bbox": [
+        1,
+        2,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Resonant Membrane",
+      "category": "rare_signature",
+      "families": [
+        "F032"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "resonant_membrane",
+      "rgbaSha256": "80fecd7678c560984a0500d8bf4c036efd4bb1496edff53f53b3ce66fcb776f2",
+      "opaquePixels": 105,
+      "bbox": [
+        3,
+        2,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Resonant Prism Shard",
+      "category": "rare_signature",
+      "families": [
+        "F018"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "resonant_prism_shard",
+      "rgbaSha256": "54b6d82b3c7f519125fceaa3a28a24672d4c1ff13d92081be53cde108356e605",
+      "opaquePixels": 91,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Ribbed Scute",
+      "category": "rare_signature",
+      "families": [
+        "F016"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "ribbed_scute",
+      "rgbaSha256": "e60937c85f3f3253cced2b1cbb88c4d8ac17d8311be78997462b689ee20fc9a0",
+      "opaquePixels": 105,
+      "bbox": [
+        2,
+        2,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Ridge Plate",
+      "category": "rare_signature",
+      "families": [
+        "F064"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "ridge_plate",
+      "rgbaSha256": "791a9e789a97cae754d0553b0e2e1ac44e740dfea8c86678ca3b4caf13a60542",
+      "opaquePixels": 107,
+      "bbox": [
+        1,
+        1,
+        12,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Ridge Quill",
+      "category": "rare_signature",
+      "families": [
+        "F019"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "ridge_quill",
+      "rgbaSha256": "b64127d319b70ee081ae6d545bb818525c127f8d3a12e37bb1e9ac84a46abcab",
+      "opaquePixels": 65,
+      "bbox": [
+        2,
+        1,
+        15,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Rimeclaw Plate",
+      "category": "rare_signature",
+      "families": [
+        "F022"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "rimeclaw_plate",
+      "rgbaSha256": "1bf9fb7f69de4201cbb5c30770e8f73200253147bafe9fdede5470ef4c88b795",
+      "opaquePixels": 92,
+      "bbox": [
+        3,
+        2,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Riverhull Plate",
+      "category": "rare_signature",
+      "families": [
+        "F026"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "riverhull_plate",
+      "rgbaSha256": "ef75302ee575c8548d05765d00564f74963255ae617cc46bf8db652c926110eb",
+      "opaquePixels": 100,
+      "bbox": [
+        2,
+        3,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Rock Fragment",
+      "category": "common_shared",
+      "families": [
+        "F081",
+        "F089"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "rock_fragment",
+      "rgbaSha256": "28b9c086e011d48dc5054d2cf528f00a3259594692060196ad848e48f69d8cc2",
+      "opaquePixels": 92,
+      "bbox": [
+        2,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Rounded Floe Core",
+      "category": "rare_signature",
+      "families": [
+        "F025"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "rounded_floe_core",
+      "rgbaSha256": "6def35762a8151772c0557545ff69521abecd55eb2cf439bbd13f40cba3af7a0",
+      "opaquePixels": 101,
+      "bbox": [
+        2,
+        2,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Salt Grain",
+      "category": "common_specific",
+      "families": [
+        "F077"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "salt_grain",
+      "rgbaSha256": "cf3e7b9f831b65b1d4999bac34c3f2f7e64a4dad2de49b89aebfe6d4b975f162",
+      "opaquePixels": 84,
+      "bbox": [
+        2,
+        5,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Scentglass Lens",
+      "category": "rare_signature",
+      "families": [
+        "F073"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "scentglass_lens",
+      "rgbaSha256": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48",
+      "opaquePixels": 92,
+      "bbox": [
+        3,
+        2,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Scentstone Nodule",
+      "category": "rare_signature",
+      "families": [
+        "F028"
+      ],
+      "source": "material_native_alternatives/manual.json",
+      "study": "scentstone_nodule",
+      "rgbaSha256": "89a5e03f414fa5831a11cc69dd16becd533edd849838a7c40d45405ce4916f0d",
+      "opaquePixels": 119,
+      "bbox": [
+        2,
+        2,
+        14,
+        14
+      ],
+      "status": "retained alternative",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Scree Chip",
+      "category": "common_specific",
+      "families": [
+        "F069"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "scree_chip",
+      "rgbaSha256": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4",
+      "opaquePixels": 91,
+      "bbox": [
+        2,
+        1,
+        12,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Scree Meal",
+      "category": "common_specific",
+      "families": [
+        "F076"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "scree_meal",
+      "rgbaSha256": "bebf67cb06c80c9579ee568aefbb26a47aa7a1aed03d40aff4a0cc79b478ec56",
+      "opaquePixels": 106,
+      "bbox": [
+        1,
+        1,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Scree Quill",
+      "category": "common_specific",
+      "families": [
+        "F059"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "scree_quill",
+      "rgbaSha256": "74ffb6058b51a55d24a558ce91b60ba013b28666b2f87f5af01cd1f30e42f722",
+      "opaquePixels": 65,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Sealed Spore Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F087"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "sealed_spore_pearl",
+      "rgbaSha256": "e709edd6aadcad3aa8ece798db579bc3e249bbb47819045bf5fb766e9c2003fb",
+      "opaquePixels": 105,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Serrate Barb",
+      "category": "rare_signature",
+      "families": [
+        "F059"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "serrate_barb",
+      "rgbaSha256": "b2a8c87f437edf3e2976a317dce5cac8d6fdc5f50e94a12afe7efe8e49e797a0",
+      "opaquePixels": 74,
+      "bbox": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Shear Serration",
+      "category": "rare_signature",
+      "families": [
+        "F054"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "shear_serration",
+      "rgbaSha256": "5dfa627b72877d923e9314a5db09e77ce875e4d95efde27260c697b5c70dbfaf",
+      "opaquePixels": 76,
+      "bbox": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Shed Strip",
+      "category": "common_specific",
+      "families": [
+        "F070"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "shed_strip",
+      "rgbaSha256": "e5740717bd5f506763857f60ed752cb8c0da125135007e1565d229e62fda769c",
+      "opaquePixels": 81,
+      "bbox": [
+        3,
+        1,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Shell Flake",
+      "category": "common_shared",
+      "families": [
+        "F021",
+        "F026"
+      ],
+      "source": "pixel_studio_drops.py",
+      "study": "shell_flake",
+      "rgbaSha256": "a9ada613e120cb0f832f442729178d4135d8ed90aae53f323748c99e76b16259",
+      "opaquePixels": 92,
+      "bbox": [
+        2,
+        3,
+        14,
+        14
+      ],
+      "status": "retained candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Shell Sliver",
+      "category": "common_specific",
+      "families": [
+        "F016"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "shell_sliver",
+      "rgbaSha256": "29cc788c39330b08f88fac4f8eb29d41a0b8490160b9a110a6d91f989e045ba8",
+      "opaquePixels": 76,
+      "bbox": [
+        2,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Silent Plumage",
+      "category": "common_shared",
+      "families": [
+        "F032"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "silent_plumage",
+      "rgbaSha256": "8017e037900b5a5667b8da1efafb87b196abfbdb1c945861ef9a37348c3c624c",
+      "opaquePixels": 78,
+      "bbox": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Silken Anther",
+      "category": "rare_signature",
+      "families": [
+        "F049"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "silken_anther",
+      "rgbaSha256": "4bd8f20bd21d0f72d5a90f5f56c3734d9b48001482cfa4014128eb1c1d7cba6a",
+      "opaquePixels": 77,
+      "bbox": [
+        3,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Smolder Yarn",
+      "category": "rare_signature",
+      "families": [
+        "F067"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "smolder_yarn",
+      "rgbaSha256": "c06abdd19444fbfd86eae33d10b76b193ab5df034d27635f128229b46f62a421",
+      "opaquePixels": 93,
+      "bbox": [
+        3,
+        3,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Softfelt Tuft",
+      "category": "common_specific",
+      "families": [
+        "F074"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "softfelt_tuft",
+      "rgbaSha256": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279",
+      "opaquePixels": 107,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Soot Thread",
+      "category": "common_specific",
+      "families": [
+        "F067"
+      ],
+      "source": "pixel_studio_drops.py",
+      "study": "soot_thread",
+      "rgbaSha256": "9b70d9a35d7ea9d741d0a7f419863b1bac1ae5f6ea46f8d66b1094d779f69229",
+      "opaquePixels": 80,
+      "bbox": [
+        2,
+        3,
+        14,
+        15
+      ],
+      "status": "retained candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Split Lodestone",
+      "category": "rare_signature",
+      "families": [
+        "F034"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "split_lodestone",
+      "rgbaSha256": "5f1c31765bbbfed10de390729d27e5d602b159d6054db5801d54bd098979b488",
+      "opaquePixels": 112,
+      "bbox": [
+        2,
+        2,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Spore Fiber",
+      "category": "common_specific",
+      "families": [
+        "F087"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "spore_fiber",
+      "rgbaSha256": "f866c1e6d166ccf57431457461ce6700dd09f0bf3c7424e8f08cdd2b44d6fccd",
+      "opaquePixels": 78,
+      "bbox": [
+        3,
+        1,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Spore Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F057"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "spore_pearl",
+      "rgbaSha256": "33e41aa0dfdfbc187158991deba35ce2a859f6576e5b6237df58f63991d75c47",
+      "opaquePixels": 108,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Sprout Amber",
+      "category": "rare_signature",
+      "families": [
+        "F061"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "sprout_amber",
+      "rgbaSha256": "528ef6f96b3647d88f30ccc0c4a73d966febc2946204bbbe3e64986848510e26",
+      "opaquePixels": 99,
+      "bbox": [
+        2,
+        1,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Static Nodule",
+      "category": "rare_signature",
+      "families": [
+        "F044"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "static_nodule",
+      "rgbaSha256": "7f926a141301f27fd700ac66cfd20c5fa1eaf9730603699267e713779d477d4a",
+      "opaquePixels": 98,
+      "bbox": [
+        2,
+        2,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Static Prism",
+      "category": "rare_signature",
+      "families": [
+        "F056"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "static_prism",
+      "rgbaSha256": "3156aaf3eb7a365a6be20888e0339cde95f41375091be72b95d6b51d4d9bf086",
+      "opaquePixels": 79,
+      "bbox": [
+        3,
+        1,
+        12,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Sunfed Kernel",
+      "category": "rare_signature",
+      "families": [
+        "F036"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "sunfed_kernel",
+      "rgbaSha256": "22bb6a9d5d68665f902d7fa98ea14fbe8a952dc790090630f5e19d1cf4e2c1a0",
+      "opaquePixels": 87,
+      "bbox": [
+        3,
+        2,
+        12,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Sunleaf Vein",
+      "category": "rare_signature",
+      "families": [
+        "F038"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "sunleaf_vein",
+      "rgbaSha256": "c4db778980fca95b17c05f6541bde7757a9f8c7229415a42dfe8726c9fdb8b79",
+      "opaquePixels": 89,
+      "bbox": [
+        2,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Sunpit Seed",
+      "category": "rare_signature",
+      "families": [
+        "F066"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "sunpit_seed",
+      "rgbaSha256": "82faae2d914865511ca87a88faa6d3e95eb58df552325d503b6d5794facf6ef0",
+      "opaquePixels": 84,
+      "bbox": [
+        4,
+        2,
+        14,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Tacking Silk",
+      "category": "common_specific",
+      "families": [
+        "F044"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "tacking_silk",
+      "rgbaSha256": "78b0b26d9b2db57cbdb26830db6a5e93b7669b062874f7aa627359db04940d1e",
+      "opaquePixels": 84,
+      "bbox": [
+        3,
+        1,
+        13,
+        15
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Tension Fiber",
+      "category": "common_specific",
+      "families": [
+        "F046"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "tension_fiber",
+      "rgbaSha256": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629",
+      "opaquePixels": 67,
+      "bbox": [
+        2,
+        1,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Tide Resin",
+      "category": "common_shared",
+      "families": [
+        "F040"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "tide_resin",
+      "rgbaSha256": "f13ff143a5b7f5a0a60e4f3cd77fdff0c4b8cd48154320b5899f65f85300d4ae",
+      "opaquePixels": 85,
+      "bbox": [
+        2,
+        3,
+        15,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Trapjaw Hinge",
+      "category": "rare_signature",
+      "families": [
+        "F085"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "trapjaw_hinge",
+      "rgbaSha256": "956057bdbe5a35e4f26a503a7e13054e4415abaf381ba6e96bb1ada881736e43",
+      "opaquePixels": 86,
+      "bbox": [
+        2,
+        1,
+        12,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Tusk Shaving",
+      "category": "common_specific",
+      "families": [
+        "F063"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "tusk_shaving",
+      "rgbaSha256": "244bec55a54bf23af7aae2d0f034f74b80a1b9ddf4ffcf9b466758cbbb018fb8",
+      "opaquePixels": 57,
+      "bbox": [
+        2,
+        3,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Venom Amber",
+      "category": "rare_signature",
+      "families": [
+        "F070"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "venom_amber",
+      "rgbaSha256": "2570e8b621caa25bd2e1ce23296a6bc3f081af9e464cf9128ea326a0ab714e6e",
+      "opaquePixels": 96,
+      "bbox": [
+        2,
+        1,
+        12,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Venom Seal",
+      "category": "rare_signature",
+      "families": [
+        "F039"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "venom_seal",
+      "rgbaSha256": "0b7574736e5bb0c573f8272b86f900fe4607c7562b07e4af62bf864408fb95c5",
+      "opaquePixels": 84,
+      "bbox": [
+        3,
+        3,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Vesper Glass",
+      "category": "rare_signature",
+      "families": [
+        "F043"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "vesper_glass",
+      "rgbaSha256": "ded493adeafb5e63d7c780fb3a7a46cce076a03b5222a2c74027492a3129083c",
+      "opaquePixels": 81,
+      "bbox": [
+        2,
+        2,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Volatile Soot",
+      "category": "common_specific",
+      "families": [
+        "F043"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "volatile_soot",
+      "rgbaSha256": "52d096317093977a42c3c9fee5574e4af91dd8a3c9550f60fd427c697ed65ff6",
+      "opaquePixels": 110,
+      "bbox": [
+        1,
+        1,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Warm Clay",
+      "category": "common_specific",
+      "families": [
+        "F071"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "warm_clay",
+      "rgbaSha256": "8571a66fa36d7330acc0edd990c4c26e82668ab02f512de7a219d124f70ecd0f",
+      "opaquePixels": 97,
+      "bbox": [
+        2,
+        4,
+        14,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Warm Fur",
+      "category": "common_specific",
+      "families": [
+        "F073"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "warm_fur",
+      "rgbaSha256": "9ac03890347d3970cbf58c8bf22db0611d6ef22d0012d209851f3e21ade57888",
+      "opaquePixels": 114,
+      "bbox": [
+        1,
+        1,
+        13,
+        13
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Water Essence",
+      "category": "common_shared",
+      "families": [
+        "F088"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "water_essence",
+      "rgbaSha256": "988da5de4717ba36a7d461cde4f3831dbd5bc0b6980b9df6ba7d232208b6c041",
+      "opaquePixels": 80,
+      "bbox": [
+        2,
+        1,
+        11,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Waterproof Plumage",
+      "category": "common_shared",
+      "families": [
+        "F017"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "waterproof_plumage",
+      "rgbaSha256": "f8ca930e0c7e4a368bae9af9f307a26af142e5ad18f6f3e65d443769f9307804",
+      "opaquePixels": 96,
+      "bbox": [
+        2,
+        2,
+        15,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Whorl Pearl",
+      "category": "rare_signature",
+      "families": [
+        "F088"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "whorl_pearl",
+      "rgbaSha256": "c7e192cce6d06427754d4a05655b544ed67ef6c70670d65e00a2b2d0f22735bd",
+      "opaquePixels": 112,
+      "bbox": [
+        2,
+        1,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Wick Wax",
+      "category": "common_specific",
+      "families": [
+        "F014"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "wick_wax",
+      "rgbaSha256": "7e78eb343a94884a4220744b86064236e089e5778fb8a9ae1159b04cf7e41408",
+      "opaquePixels": 84,
+      "bbox": [
+        3,
+        2,
+        13,
+        14
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    },
+    {
+      "name": "Worry Pebble",
+      "category": "rare_signature",
+      "families": [
+        "F074"
+      ],
+      "source": "signed_drop_native16_candidates/manual.json",
+      "study": "worry_pebble",
+      "rgbaSha256": "b3596b75b9e87bfc1720df78dab044cb98d4c32d2ac5514c2b635c29f2491a76",
+      "opaquePixels": 89,
+      "bbox": [
+        2,
+        3,
+        14,
+        12
+      ],
+      "status": "candidate",
+      "mountAuthorized": false,
+      "nativeClientObserved": false
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "reviewOnly": true,
+  "proposalOnly": true,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "signedDropCoverageChanges": 0,
+  "newProposalArtCount": 11,
+  "heldAmbiguityCount": 7,
+  "items": [
+    {
+      "family": "F002",
+      "name": "Soft Down",
+      "category": "common_specific",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "7b3157ffd7d272dc54a7fadafbf1fc32b2c2de84008b836051a1e752277d3c1f",
+      "heldAmbiguity": "down vs pink feather"
+    },
+    {
+      "family": "F002",
+      "name": "Harmonic Filament",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "ac8fab47929ef6c7c504a72e43ec046db47fbc44bc9dfb30d16faffdfd085fda",
+      "heldAmbiguity": "filament vs curled cord"
+    },
+    {
+      "family": "F003",
+      "name": "Currentbright Scale",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "eb62369b1c04797cf65e8987d4632ca24ffcdd83190b158893d6c5147c40912d",
+      "heldAmbiguity": "scale vs reflective chip"
+    },
+    {
+      "family": "F006",
+      "name": "Escape Fang",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "f4a28a96073c858579fd0b71a45748e9e0d727ac8b14f1a13d0519bac0224a7d",
+      "heldAmbiguity": null
+    },
+    {
+      "family": "F007",
+      "name": "Rift Splinter",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "8846a6fadff5d38b0e8fb5e2485e12546f3f2cdc3cbb20d6cf9654b73289d3db",
+      "heldAmbiguity": null
+    },
+    {
+      "family": "F008",
+      "name": "Permafrost Core",
+      "category": "rare_signature",
+      "nameBasis": "archived design reference",
+      "rgbaSha256": "ac995e672f073f6da5634bc22a4b97cc1e4c408cb94010427b907032661734a6",
+      "heldAmbiguity": "ice vs blue gemstone"
+    },
+    {
+      "family": "F009",
+      "name": "Float Sac",
+      "category": "rare_signature",
+      "nameBasis": "archived design reference",
+      "rgbaSha256": "92e5833b8bb6779368c0f67bc09726df4205e294e60cda6344358c5b7d1ac347",
+      "heldAmbiguity": "membrane vs amber flask"
+    },
+    {
+      "family": "F010",
+      "name": "Resonant Orb",
+      "category": "rare_signature",
+      "nameBasis": "historical drop note",
+      "rgbaSha256": "3a3caa79e2efa56e6c57282fdd1b513f3f4da174aff9af9d83d0ece0087852fc",
+      "heldAmbiguity": "bell alloy vs generic bead"
+    },
+    {
+      "family": "F011",
+      "name": "Fallen Star",
+      "category": "rare_signature",
+      "nameBasis": "historical drop note",
+      "rgbaSha256": "fdde664218a3e5cc5a0ee2ea28abaf5352eeb47432517e8c45a949c6ba310bae",
+      "heldAmbiguity": null
+    },
+    {
+      "family": "F012",
+      "name": "Abyssal Spool",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "fb3a859f8513f61e9a904b7202f472d6dc3df13f29f185c0bfc7239d5f79e656",
+      "heldAmbiguity": null
+    },
+    {
+      "family": "F013",
+      "name": "Nocturne Lens",
+      "category": "rare_signature",
+      "nameBasis": "new proposal",
+      "rgbaSha256": "176140e911a3b7eb88414aa3b631c9be0e7297215bf87e0b41699dc14c08fc2a",
+      "heldAmbiguity": "lens vs ring or bead"
+    }
+  ]
+}

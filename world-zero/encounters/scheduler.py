@@ -177,6 +177,20 @@ MILESTONE_LINKS=(
 )
 
 
+def milestone_links(egg):
+    # Upsert and later use must agree on terminal stage. An otherwise
+    # attributable but incomplete or damaged old stage cannot remain a
+    # forever-blocking index after the player genuinely clears again.
+    if not egg:return MILESTONE_LINKS+'AND r.stage=4 '
+    return MILESTONE_LINKS+(
+        'AND r.stage=5 AND EXISTS(SELECT 1 FROM egg_seals e '
+        'JOIN egg_witness h ON h.run=e.run AND h.player=c.player '
+        'JOIN proofs q ON q.id=e.event AND q.run=e.run '
+        'WHERE e.run=r.id AND e.sealed=1 AND e.native_victory=r.victory_event '
+        'AND e.event NOT IN (r.victory_event,w.event)) '
+    )
+
+
 class Scheduler:
     def __init__(self, path, catalog, *, fixture=False):
         self.entries=validated_milestones(catalog)
@@ -274,7 +288,9 @@ class Scheduler:
         d=self.entries[dungeon];m=d['admission']
         if not world or expires<=now or not party or len({p.player for p in party})!=len(party):
             raise ValueError('bad attempt')
-        if len(party)<m['partyMinimum'] or any(p.realm!=d['realm'] or p.level<m['minimumLevel'] for p in party):
+        if len(party)<m['partyMinimum'] or any(
+                p.realm!=d['realm'] or type(p.level) is not int or not m['minimumLevel']<=p.level<=10
+                for p in party):
             raise PermissionError('not eligible')
         previous=m['previousMilestone']
         if previous is not None:
@@ -287,7 +303,7 @@ class Scheduler:
                 if not self.db.execute(
                     'SELECT 1 FROM milestone_clears c '
                     'WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? '
-                    'AND EXISTS(SELECT 1 '+MILESTONE_LINKS+'AND r.stage=4 AND r.observed<=?)',
+                    'AND EXISTS(SELECT 1 '+milestone_links(prerequisite['egg'])+'AND r.observed<=?)',
                     (world,previous,participant.player,now,now),
                 ).fetchone():
                     raise PermissionError('all enrolled players require the previous milestone clear')
@@ -434,7 +450,7 @@ class Scheduler:
             'ON CONFLICT(world,dungeon,player) DO UPDATE SET '
             'run=excluded.run,native_victory=excluded.native_victory,'
             'return_event=excluded.return_event,completed_at=excluded.completed_at '
-            'WHERE NOT EXISTS(SELECT 1 '+MILESTONE_LINKS+')',
+            'WHERE NOT EXISTS(SELECT 1 '+milestone_links(self.entries[dungeon]['egg'])+')',
             ((world,dungeon,player,run,victory,*returned[player]) for player in sorted(qualified)),
         )
         if policy:

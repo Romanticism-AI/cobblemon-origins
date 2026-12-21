@@ -333,6 +333,17 @@ final class SignedPopulationJournalTest {
         refusesDefeat(dir,wrongPokemon,true,true);
         var wrongTick=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,POKEMON,id(200),id(201),id(202),T+17);
         refusesDefeat(dir,wrongTick,true,true);
+        // The actual Python entitlement sink refuses these six aliases. Rejection
+        // must precede the one-shot on-disk marker, or a valid later victory is lost.
+        UUID[] identities={POKEMON,id(200),id(201),id(202)};
+        var spent=dir.resolveSibling("origins-split-ice-wash-f008-defeat-consumed.v1");
+        for(int a=0;a<identities.length;a++)for(int b=a+1;b<identities.length;b++){
+            UUID[] alias=identities.clone();alias[b]=alias[a];
+            var invalid=new SignedPopulationBoundDefeat.Claim(DEPLOYMENT,WORLD,ENTITY,
+                alias[0],alias[1],alias[2],alias[3],T+16);
+            refusesDefeat(dir,invalid,true,true);
+            need(!Files.exists(spent));
+        }
         var privateProof=SignedPopulationBoundDefeat.consumePrivate(dir,exact,true,true);
         try(privateProof){
             need(!privateProof.scopeIs(DEPLOYMENT,id(300),scope.canonicalFile()));

@@ -16,6 +16,7 @@ from canonical_drop_tables import compile_tables
 _DOMAIN = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V1'
 _SITE = 'split-ice-wash-f008'
 _CONSUMED_NAME = 'origins-split-ice-wash-f008-defeat-consumed.v1'
+_RECEIPT_NAME = 'origins-split-ice-wash-f008-entitlement-receipt.v1'
 _CATALOG = '4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2'
 HOLD = 'HELD_NO_APPROVED_BERGMITE_TABLE'
 
@@ -93,7 +94,9 @@ def _sealed_row(v: _VerifiedReceipt) -> bytes:
     return row + b' ' + format(_crc32c(row), 'x').encode('ascii') + b'\n'
 
 
-def _external_consumption(v: _VerifiedReceipt, scope: _Scope) -> None:
+def _read_private_fixed(scope: _Scope, fixed_name: str) -> bytes:
+    if fixed_name not in (_CONSUMED_NAME, _RECEIPT_NAME):
+        raise ValueError('unknown retained proof name')
     base = scope.reviewed_fence_directory
     if not isinstance(base, Path) or not base.is_absolute() or base.resolve(strict=True) != base:
         raise ValueError('canonical private retained proof directory required')
@@ -105,20 +108,36 @@ def _external_consumption(v: _VerifiedReceipt, scope: _Scope) -> None:
         dactual = os.fstat(parent)
         if (dactual.st_dev,dactual.st_ino) != (dmeta.st_dev,dmeta.st_ino):
             raise ValueError('retained proof directory replaced')
-        fd = os.open(_CONSUMED_NAME, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+        fd = os.open(fixed_name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
         try:
             meta = os.fstat(fd)
             if not stat.S_ISREG(meta.st_mode) or stat.S_IMODE(meta.st_mode) != 0o600 or meta.st_uid != dmeta.st_uid:
-                raise ValueError('unsafe external consumed proof')
+                raise ValueError('unsafe external retained proof')
             with os.fdopen(os.dup(fd), 'rb') as handle:
                 data = handle.read(1001)
-            last = os.stat(_CONSUMED_NAME, dir_fd=parent, follow_symlinks=False)
-            if (last.st_dev,last.st_ino) != (meta.st_dev,meta.st_ino):
-                raise ValueError('external consumed proof replaced')
+            # The reader can race the producer just after no-clobber publication.
+            # Force the exact opened file and parent before accepting its durable name.
+            os.fsync(fd)
+            os.fsync(parent)
+            last = os.stat(fixed_name, dir_fd=parent, follow_symlinks=False)
+            if (last.st_dev,last.st_ino,last.st_size,last.st_mtime_ns,last.st_ctime_ns,last.st_mode,last.st_uid) != (
+                    meta.st_dev,meta.st_ino,meta.st_size,meta.st_mtime_ns,meta.st_ctime_ns,meta.st_mode,meta.st_uid):
+                raise ValueError('external retained proof replaced or changed')
+            current_base = base.stat()
+            if base.resolve(strict=True) != base or (current_base.st_dev,current_base.st_ino,current_base.st_mode,current_base.st_uid) != (
+                    dmeta.st_dev,dmeta.st_ino,dmeta.st_mode,dmeta.st_uid):
+                raise ValueError('retained proof directory replaced')
         finally:
             os.close(fd)
     finally:
         os.close(parent)
+    if not 1 <= len(data) <= 1000 or len(data) != meta.st_size:
+        raise ValueError('invalid retained proof byte length')
+    return data
+
+
+def _external_consumption(v: _VerifiedReceipt, scope: _Scope) -> None:
+    data = _read_private_fixed(scope, _CONSUMED_NAME)
     if data != _sealed_row(v) or not hmac.compare_digest(sha256(data).hexdigest(), v.consumed_serial):
         raise ValueError('external consumed proof does not bind exact signed original/account/battle')
 
@@ -156,6 +175,19 @@ def _record_held_recipient(ledger: _SpawnLedger, raw: bytes, scope: _Scope,
         except IntegrityError as denied:
             raise Conflict('signed held entitlement serial, actor or battle conflict') from denied
     return HOLD
+
+
+def _record_spooled_recipient(ledger: _SpawnLedger, scope: _Scope,
+                             private_signer_key: bytes, catalog_bytes: bytes) -> str:
+    """Recover the fixed durable receipt; never accept a temporary file or caller-selected path.
+
+    This is only an inactive proof reader. Prior consumed marker, HMAC, exact
+    reservation, pinned catalog and held-only constraints remain mandatory.
+    """
+    if not isinstance(ledger, _SpawnLedger) or type(scope) is not _Scope:
+        raise PermissionError('closed signed entitlement authority')
+    raw = _read_private_fixed(scope, _RECEIPT_NAME)
+    return _record_held_recipient(ledger, raw, scope, private_signer_key, catalog_bytes)
 
 
 def open_signed_bergmite_entitlement(*_args, **_kwargs):

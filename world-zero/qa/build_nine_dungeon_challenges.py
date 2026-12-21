@@ -112,7 +112,7 @@ def rebuild_providers(paths,out):
                 d/'reedglass/Reedglass-Sluice-L3-Proof.json',paths['historical'],out/'packs'/b['file'])
     (out/'Gangboard-Rebuild-Proof.json').write_text(receipt)
     tree=out/'controller-tree'
-    run('encounters/starter/build_starter.py',tree,'--manifest',d/'Starter-Placement-Manifest.json','--private-hooks','--archive-pair-origin','--archive-challenge-feedback',*FLAGS)
+    run('encounters/starter/build_starter.py',tree,'--manifest',d/'Starter-Placement-Manifest.json','--private-hooks','--archive-pair-origin','--archive-challenge-feedback','--archive-earned-level',*FLAGS)
     zip_paths(out/'packs'/PINS['controller']['file'],tree,[p.relative_to(tree).as_posix() for p in tree.rglob('*') if p.is_file()])
 
 

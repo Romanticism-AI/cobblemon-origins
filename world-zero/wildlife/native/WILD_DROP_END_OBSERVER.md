@@ -57,3 +57,13 @@ the event. Any successful emission would be a one-use opaque
 drop observation. No supported private production host, event,
 positive receipt consumer, XP, reward dispatch or entitlement
 paid transition was installed by this change.
+
+A release/ABI preflight now resolves the exact pinned event and both
+subscription methods before the in-memory proof arm is consumed. Two
+missing-release preflights against a real scratch bound ticket preserve
+its single arm for an otherwise legitimate later subscription on that
+same held worker. This is not release or recreation of the durable
+consumed marker. Once subscription itself begins, failure remains spent
+and fail-closed. Reentrant host inspection, closed or revoked scope
+cannot issue a stale computed snapshot. The host still sees actual
+delivery failures, never a synthetic retry or ordinary drop fallthrough.

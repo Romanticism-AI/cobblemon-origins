@@ -59,7 +59,9 @@ def integrate(base,manifest,core):
     canon=load_manifest(manifest)
     with TemporaryDirectory() as d:
         tmp=Path(d);generated=tmp/'room'
-        build(generated,canon,verified=True,hooks=True)
+        # This immutable review changes exactly 36 pair station functions;
+        # later admission/current-level policy belongs to the fresh build.
+        build(generated,canon,verified=True,hooks=True,archive_earned_level=True)
         new={p.relative_to(generated).as_posix():p.read_bytes() for p in generated.rglob('*') if p.is_file()}
         earlier=members(packs[ROOM])
         need(new.keys()==earlier.keys(),'Room pack member set changed')

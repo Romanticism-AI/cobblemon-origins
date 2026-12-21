@@ -24,6 +24,11 @@ public final class SignedPopulationBoundDefeat implements AutoCloseable {
         boolean valid(){
             return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)
                 &&real(entity)&&real(pokemon)&&real(encounter)&&real(participant)&&real(battle)
+                // Match the downstream signed entitlement reader before irreversibly creating
+                // the consumed marker. Native entity and Pokémon IDs may be aliases; these
+                // independent ledger identities, however, must never alias one another.
+                &&!pokemon.equals(encounter)&&!pokemon.equals(participant)&&!pokemon.equals(battle)
+                &&!encounter.equals(participant)&&!encounter.equals(battle)&&!participant.equals(battle)
                 &&boundSavedTick>=0&&boundSavedTick<=Long.MAX_VALUE-64;
         }
         @Override public String toString(){return "[private signed defeat claim]";}

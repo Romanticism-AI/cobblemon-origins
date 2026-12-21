@@ -65,7 +65,7 @@ public final class WildDropEndObserver {
     private final SignedPopulationCaptureExclusion exclusion;
     private final Scope scope;
     private final SignedPopulationBoundDefeat bound;
-    private boolean closed;
+    private boolean closed, inspecting;
 
     private WildDropEndObserver(Host host,ClassLoader loader,Path source,
             SignedPopulationCaptureExclusion exclusion,Scope scope,SignedPopulationBoundDefeat bound)throws Exception {
@@ -105,7 +105,7 @@ public final class WildDropEndObserver {
         Scope scope=proofRequested?host.approvedDefeatScope():null;
         if(proofRequested&&(scope==null||(held==null&&bound==null)))
             throw new IllegalStateException("exact retained defeat proof required");
-        if(bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!bound.armOnce()))
+        if(bound!=null&&!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence()))
             throw new IllegalStateException("wrong or spent signed defeat proof");
         var events = Class.forName(PREFIX+"api.events.CobblemonEvents",false,loader);
         Path jar = source(events);
@@ -122,8 +122,13 @@ public final class WildDropEndObserver {
         Object signal = events.getField("BATTLE_ENDED").get(null);
         Method unsubscribe = signal.getClass().getMethod("unsubscribe",
             sameSource("api.reactive.ObservableSubscription",loader,jar));
-        Object token = signal.getClass().getMethod("subscribe",Consumer.class)
-            .invoke(signal,(Consumer<Object>)observer::finish);
+        Method subscribe=signal.getClass().getMethod("subscribe",Consumer.class);
+        // Resolve and authenticate the entire release before spending the one-shot
+        // in-memory arm. A failed class/release/ABI preflight cannot consume it.
+        if(!host.privateSandbox()||!host.serverThread()||(proofRequested&&!scope.equals(host.approvedDefeatScope()))
+                ||bound!=null&&(!bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())||!bound.armOnce()))
+            throw new IllegalStateException("wrong or spent signed defeat proof");
+        Object token = subscribe.invoke(signal,(Consumer<Object>)observer::finish);
         return () -> {
             if (!host.serverThread()) throw new IllegalStateException("close on server thread");
             if (!observer.closed) {
@@ -159,16 +164,27 @@ public final class WildDropEndObserver {
     }
 
     private void finish(Object event) {
-        if (closed || !host.privateSandbox() || !host.serverThread() || event == null || event.getClass()!=ended) return;
-        Optional<Observation> snapshot;
-        try {
-            snapshot = inspect(event);
-        } catch (ReflectiveOperationException | RuntimeException incompatible) {
-            return; // fail closed for missing native facts; no attempted recovery or payout.
-        }
-        if(bound==null)snapshot.ifPresent(host::observed);
-        else if(snapshot.isPresent()&&bound.issueOnce())
-            host.observedSigned(new SignedObservation(snapshot.get(),bound.claim(),bound.consumptionSerial()));
+        if(closed||inspecting||event==null||event.getClass()!=ended)return;
+        inspecting=true;
+        try{
+            Optional<Observation> snapshot;
+            try{
+                if(!host.privateSandbox()||!host.serverThread())return;
+                snapshot=inspect(event);
+                // An independent host can close/revoke during a synchronous native
+                // callback. Never deliver a snapshot computed before that revocation.
+                if(closed||snapshot.isEmpty()||!host.privateSandbox()||!host.serverThread()
+                        ||scope==null||!scope.equals(host.approvedDefeatScope())||closed)return;
+            }catch(ReflectiveOperationException|RuntimeException incompatible){
+                return;
+            }
+            // Preserve delivery failures to the actual host rather than silently
+            // treating them as absent. No ordinary fallthrough or second issuance.
+            if(bound==null)host.observed(snapshot.get());
+            else if(bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
+                    &&bound.issueOnce())
+                host.observedSigned(new SignedObservation(snapshot.get(),bound.claim(),bound.consumptionSerial()));
+        }finally{inspecting=false;}
     }
 
     private boolean populationNonmatch(UUID entity,UUID pokemon){
@@ -182,6 +198,7 @@ public final class WildDropEndObserver {
         return bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&bound.scopeIs(scope.deployment(),scope.world(),scope.canonicalIdentityFence())
             &&scope.equals(host.approvedDefeatScope())&&host.approvedSignedDefeat(exact,player,wild,battle)
+            &&!closed&&scope.equals(host.approvedDefeatScope())
             &&bound.matches(entity,pokemon,exact.encounter(),participant,battleId,species)
             &&currentOriginal(wild,original,entity,pokemon)&&exactSignedSpecimen(original);
     }

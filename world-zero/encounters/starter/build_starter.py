@@ -151,7 +151,7 @@ def fixture_rooms():
                'siteCode':code,'realmCode':realm,'minimumLevel':level}
             for n,(code,realm,level) in SITES.items()}
 
-def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,archive_pair_origin=False,archive_challenge_feedback=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False,fulgar_loop=False,whiteout_compass=False,reedglass_load=False):
+def build(out,rooms,*,verified=False,hooks=False,archive_presentation=False,archive_pair_origin=False,archive_challenge_feedback=False,archive_earned_level=False,blackglass_balance=False,iceglass_cross_lens=False,cinderline_tram_detour=False,thunderhead_shunt=False,moraine_clarifier=False,ashen_vows=False,fulgar_loop=False,whiteout_compass=False,reedglass_load=False):
     if blackglass_balance and (archive_presentation or not verified or not hooks or 'blackglass' not in rooms):
         raise ValueError('Blackglass balance requires a separate exact private hooked room build')
     if iceglass_cross_lens and (archive_presentation or not verified or not hooks or 'iceglass' not in rooms):
@@ -267,6 +267,16 @@ execute if score @s ocs_request matches 1..2 if score @s ocs_nonce matches 1.. r
             'execute if score @s ocs_exit = @s ocs_nonce run return run '+cue('[End my survey]',3),
             chat('Sigue la salida señalada. Confirma tu salida cuando estés de pie en el punto de retorno.','aqua'),
             cue('[Confirm my exit]',5))))
+    # A ticket certifies the admission level, not future entitlement. The
+    # canonical expedition score remains authoritative for the floor, and a
+    # missing/reset/corrupt score must not authorize a stale room ticket.
+    # Historical independently signed artifacts reproduce their old commands.
+    enforce_level=not (archive_presentation or archive_earned_level)
+    live_level_guard=(' if score @s owzp_lv matches 1..10 if score @s owzp_lv >= @s ocs_min'
+                      if enforce_level else '')
+    live_level_reconcile=(f'\nexecute unless score @s owzp_lv matches 1..10 run return run function {NS}:close'
+                          f'\nexecute unless score @s owzp_lv >= @s ocs_min run return run function {NS}:close'
+                          if enforce_level else '')
     fn('reconcile',f'''execute unless score @s ocs_nonce = @s ocs_seen run return run function {NS}:drop
 function {NS}:authority/read
 execute if score #alive ocs_ctl matches 0 run return run function {NS}:drop
@@ -275,9 +285,9 @@ execute if entity @s[nbt={{Health:0.0f}}] run return run function {NS}:close
 execute unless score #now ocs_clock matches 0.. run return run function {NS}:close
 execute unless score @s ocs_exp > #now ocs_clock run return run function {NS}:close
 execute unless score @s owz_realm = @s ocs_bw run return run function {NS}:close
-execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close
+execute unless score @s ocs_level >= @s ocs_min run return run function {NS}:close{live_level_reconcile}
 execute unless score @s ocs_deaths = @s ocs_dm run return run function {NS}:close''')
-    guards=alive_nbt+' if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'
+    guards=alive_nbt+' if score @s ocs_nonce = @s ocs_seen if score @s ocs_group = @s ocs_bg if score @s ocs_size = @s ocs_bz if score @s ocs_role = @s ocs_br if score @s ocs_site = @s ocs_bs if score @s owz_realm = @s ocs_bw if score @s ocs_level >= @s ocs_min if score @s ocs_exp > #now ocs_clock if score @s ocs_deaths = @s ocs_dm'+live_level_guard
     fn('leave',f'''execute if score @s ocs_stage matches 4 if score @s ocs_size matches 2 if score @s ocs_role matches 1..2 if score @s ocs_exit = @s ocs_nonce {guards} run return run function {NS}:release_pair_seat
 execute if score @s ocs_stage matches 4 if score @s ocs_size matches 2 run return run {tell('En pareja, confirma primero tu propia salida con /trigger ocs_request set 5.','yellow')}
 function {NS}:close''')
@@ -318,7 +328,8 @@ function {NS}:clear_seat
             mat=material if ':' in material else 'minecraft:'+material
             return f'if block {x} {y-1} {z} {mat} if block {x} {y} {z} minecraft:air if block {x} {y+1} {z} minecraft:air'
         realm=f'owz_realm={realm_code},ocs_site={code}'
-        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,{physical},scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
+        earned_admission=f',owzp_lv={min_level}..10' if enforce_level else ''
+        admissions.append(f'execute at @s if dimension minecraft:overworld positioned {pos(anchors["start"])} {siteguard} {footprint("start")} if entity @s[distance=..5,{physical},scores={{{realm},ocs_level={min_level}..,ocs_nonce=1..,ocs_group=1..,ocs_size=1..2,ocs_role=1..2{earned_admission}}}] if score @s ocs_role <= @s ocs_size if score @s ocs_exp > #now ocs_clock run function {NS}:authority/admit_verified/{site}')
         exit_pos=pos(anchors['return'])
         returns.append(f'execute at @s if dimension minecraft:overworld positioned {exit_pos} {siteguard} {footprint("return")} if entity @s[distance=..2,gamemode=adventure,nbt={{OnGround:1b}},scores={{{realm},ocs_stage=4,ocs_nonce=1..}}] {guards} run return run function {NS}:record_return')
         for n,label in enumerate(STAGES):
@@ -483,6 +494,7 @@ if __name__=='__main__':
     p.add_argument('output',type=Path);p.add_argument('--manifest',type=Path)
     p.add_argument('--private-hooks',action='store_true')
     p.add_argument('--archive-challenge-feedback',action='store_true',help='Preserve historical failure prompts')
+    p.add_argument('--archive-earned-level',action='store_true',help='Reproduce historical ticket-only level checks, never current assembly')
     p.add_argument('--archive-pair-origin',action='store_true',help='Reproduce historical station-centered witness commands only')
     p.add_argument('--blackglass-balance',action='store_true')
     p.add_argument('--iceglass-cross-lens',action='store_true')
@@ -496,4 +508,4 @@ if __name__=='__main__':
     a=p.parse_args()
     if a.private_hooks and not a.manifest:p.error('provide verified canonical room artifacts')
     build(a.output,load_manifest(a.manifest) if a.manifest else fixture_rooms(),
-          verified=bool(a.manifest),hooks=a.private_hooks,archive_pair_origin=a.archive_pair_origin,archive_challenge_feedback=a.archive_challenge_feedback,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows,fulgar_loop=a.fulgar_loop,whiteout_compass=a.whiteout_compass,reedglass_load=a.reedglass_load)
+          verified=bool(a.manifest),hooks=a.private_hooks,archive_pair_origin=a.archive_pair_origin,archive_challenge_feedback=a.archive_challenge_feedback,archive_earned_level=a.archive_earned_level,blackglass_balance=a.blackglass_balance,iceglass_cross_lens=a.iceglass_cross_lens,cinderline_tram_detour=a.cinderline_tram_detour,thunderhead_shunt=a.thunderhead_shunt,moraine_clarifier=a.moraine_clarifier,ashen_vows=a.ashen_vows,fulgar_loop=a.fulgar_loop,whiteout_compass=a.whiteout_compass,reedglass_load=a.reedglass_load)

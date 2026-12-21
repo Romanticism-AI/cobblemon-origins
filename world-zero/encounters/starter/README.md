@@ -204,3 +204,23 @@ If a required provider is inactive, the message instead identifies
 unavailable controls and reminds the player that the physical exit is open.
 The existing progression checks still run first. These messages do not
 change player scores, provider state, terrain, guardian or reward logic.
+
+### Live earned-level floor
+
+The issued `ocs_level` is an admission snapshot, not a permanent level grant.
+Current admission also requires the canonical `owzp_lv` counter from the
+expedition progression to be within the room's actual level floor and Alpha
+cap 10. Every active checkpoint, independent paired witness and physical
+return compares the live counter against the ticket's frozen `ocs_min`. If
+it is missing, outside 1–10 or below the room floor, reconciliation closes
+the attempt without changing prior journal entries, blocking exits, or
+awarding XP. A legitimate level increase within the cap remains valid.
+
+The independent historical Nine Dungeon OFF archive explicitly requests
+`--archive-earned-level` to reproduce its older ticket-only commands. The
+presentation archive stays byte-exact as well. Neither legacy mode is the
+current compiler default. Regression `test_earned_level.py` reads the emitted
+commands for all nine admissions, 36 active checkpoint and 36 independent
+peer routes, nine physical returns and reconciliation; it preserves the
+pre-change fixture member fingerprints. The test is offline, not native
+client or reward evidence.

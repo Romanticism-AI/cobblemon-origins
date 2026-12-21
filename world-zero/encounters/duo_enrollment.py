@@ -122,11 +122,31 @@ class DuoEnrollment:
         return Enrollment(run,ticket,tuple(Grant(player,group,ticket,role,SITES[site][1],expiry)
                                             for role,player in players),realm,site,epoch,revision)
 
+    def _bound_ticket(self,ticket):
+        # Never resolve an individually plausible ticket when its durable
+        # room, clock, original seats or membership revision no longer agree.
+        row=self.db.execute(
+            'SELECT e.run,e.site,g.realm,g.membership FROM duo_enrollments e '
+            'JOIN duo_groups g ON g.id=e.group_id JOIN runs r ON r.id=e.run '
+            'JOIN duo_world_clock c ON c.world=g.world AND c.epoch=e.epoch '
+            'JOIN strict_party_attempts a ON a.run=r.id AND a.expected_size=2 '
+            'WHERE e.ticket=? AND g.world=r.world AND e.site=r.dungeon '
+            'AND e.issued=r.started AND e.expiry=r.expires AND e.revision=g.version',
+            (ticket,)).fetchone()
+        if (row is None or row[1] not in SITES or SITES[row[1]][0]!=row[2]
+                or not self._exact_original_roster(row[0],ticket)):
+            return False
+        seats=[player for player, in self.db.execute(
+            'SELECT player FROM duo_seats WHERE ticket=? ORDER BY player',(ticket,))]
+        members=hashlib.sha256(json.dumps(sorted(seats),separators=(',',':')).encode()).hexdigest()
+        return row[3]==members
+
     def _current(self,ticket,now,epoch):
         row=self.db.execute('SELECT e.issued,e.expiry,e.epoch,r.status,e.revision,g.version '
             'FROM duo_enrollments e JOIN runs r ON r.id=e.run JOIN duo_groups g ON g.id=e.group_id '
             'WHERE e.ticket=?',(ticket,)).fetchone()
-        if (not row or not row[0]<=now<row[1] or row[2]!=epoch or row[3]!='running' or row[4]!=row[5]):return False
+        if (not row or not row[0]<=now<row[1] or row[2]!=epoch or row[3]!='running' or row[4]!=row[5]
+                or not self._bound_ticket(ticket)):return False
         # Duo is stricter than a general Lv3 run: once either reserved seat
         # leaves, no single survivor can continue with the old ticket.
         live=self.db.execute('SELECT player FROM roster WHERE run=(SELECT run FROM duo_enrollments '
@@ -156,7 +176,16 @@ class DuoEnrollment:
             if prior:
                 t,h=prior
                 if h!=digest:return 'conflict',None
-                return ('repeat',self._payload(t)) if self._current(t,now,req.clock_epoch) else ('stale',None)
+                if not self._current(t,now,req.clock_epoch):return 'stale',None
+                pair=self.db.execute(
+                    'SELECT g.world,g.upstream,g.realm,e.site,e.revision,e.expiry '
+                    'FROM duo_enrollments e JOIN duo_groups g ON g.id=e.group_id WHERE e.ticket=?',
+                    (t,)).fetchone()
+                payload=self._payload(t)
+                if (pair!=(req.world,req.source_group,req.realm,req.site,req.membership_revision,req.expires)
+                        or tuple(m.player for m in payload.members)!=tuple(p.player for p in req.players)):
+                    return 'conflict',None
+                return 'repeat',payload
             if req.expires<=now:return 'stale',None
             players=tuple(p.player for p in req.players)
             # Ordinary and lab attempts share the same seat lock. Reconcile
@@ -230,7 +259,7 @@ class DuoEnrollment:
                 'AND k.present=1 AND k.qualified=1 '
                 'AND NOT EXISTS(SELECT 1 FROM return_witness w WHERE w.run=r.id AND w.player=k.player)',
                 (player,ticket,world,realm,epoch,revision,now,now,now)).fetchone()
-            if (row is None or not self._exact_original_roster(row[0],ticket)
+            if (row is None or not self._bound_ticket(ticket)
                     or not self.s._strict_viable(row[0])):return None
             payload=self._payload(ticket)
             member=next(seat for seat in payload.members if seat.player==player)

@@ -1,0 +1,212 @@
+{
+  "schema": "origins/signed-drop-held-variants-review/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "baselineCoverageRetained": 136,
+  "baselineHoldsRetained": 34,
+  "alternativeCount": 25,
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "items": [
+    {
+      "name": "Fault Eyelet",
+      "family": "F089",
+      "equipmentAssociation": "Faultline Chain",
+      "priorRGBA": "eaec196c9431b79d2b8953b3fcb93de60e3b26a5d1d08e038434f6468121751d",
+      "alternativeRGBA": "a03b34e4a287458463c319bc1cd8a0291d9b9e037a591725d4bf6d5d0177754e",
+      "heldAmbiguity": "square link vs generic ring; still hardware"
+    },
+    {
+      "name": "Boreweight",
+      "family": "F090",
+      "equipmentAssociation": "Plumbhook",
+      "priorRGBA": "28f72712bd9136fb707749bdabeb6d822a53ef12ce8eeef4825ac108e3d52c82",
+      "alternativeRGBA": "ddada602863e4e5a5b1de54281c609a2a4e6a06bb88910570c6a9418e42d1873",
+      "heldAmbiguity": "short dark plumb weight with brass suspension; may read pendant"
+    },
+    {
+      "name": "Keystone Nodule",
+      "family": "F069",
+      "equipmentAssociation": "Hewn Shelter",
+      "priorRGBA": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6",
+      "alternativeRGBA": "e6bf07ea1574a7b47f6f8cd0957826df9b98c50754e9aea5e6b14125291f2672",
+      "heldAmbiguity": "squared wedge-stone; could be a tooth"
+    },
+    {
+      "name": "Scentglass Lens",
+      "family": "F073",
+      "equipmentAssociation": "Scentglass Visor",
+      "priorRGBA": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48",
+      "alternativeRGBA": "39561326f3043c63faadb1ad5e00a1adbe7fdcdc510724a9485b0895c66ee223",
+      "heldAmbiguity": "horizontal glass face; could be an amber chip"
+    },
+    {
+      "name": "Magnetite Scale",
+      "family": "F033",
+      "equipmentAssociation": "Riveted Oreguard",
+      "priorRGBA": "02c1866a5ad1d5570df6124733cdbf34541b9e9e4f6cfd2ea5cea723076ce929",
+      "alternativeRGBA": "c6baae28da6e23d6c0c53ac8ac32ed09cefd887b4f8e94fb5db52647e7e1b575",
+      "heldAmbiguity": "ferrous stacked lamellae; may be confused with flint"
+    },
+    {
+      "name": "Hollow Hornstone",
+      "family": "F075",
+      "equipmentAssociation": "Pursuit Horn",
+      "priorRGBA": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34",
+      "alternativeRGBA": "f4d17400798890ceba4924c2461b6bc9795fd014b9b2ed487179e7b89376b404",
+      "heldAmbiguity": "curved tip and hollow base; fossil horn silhouette is better but hollow small"
+    },
+    {
+      "name": "Scentstone Nodule",
+      "family": "F028",
+      "equipmentAssociation": "Trackplate Greaves",
+      "priorRGBA": "89a5e03f414fa5831a11cc69dd16becd533edd849838a7c40d45405ce4916f0d",
+      "alternativeRGBA": "f3fc0f054d90207dade0219f0ad2bdbd16581cf1eae5cbd472828ce6ce11d3fe",
+      "heldAmbiguity": "porous matte nodule; still ordinary rock"
+    },
+    {
+      "name": "Counterglow Wick",
+      "family": "F086",
+      "equipmentAssociation": "Saffron Shutter",
+      "priorRGBA": "f36df867f3acb90172546d287dcd43cfa0fef8d48f7c1db3f0f5bcd730fdcd25",
+      "alternativeRGBA": "d6e0984f77b378f7e5c54991bd3ea42f61ac8b6f8b6e3e47b75f856154921984",
+      "heldAmbiguity": "braided cloth with scorched heel; can resemble glowing fork"
+    },
+    {
+      "name": "Shear Serration",
+      "family": "F054",
+      "equipmentAssociation": "Mantid Sickles",
+      "priorRGBA": "5dfa627b72877d923e9314a5db09e77ce875e4d95efde27260c697b5c70dbfaf",
+      "alternativeRGBA": "33f2b987c41205fe1ffeb627ac2390cef0f169cf7d49b30f14f3fa8ab92e7aa0",
+      "heldAmbiguity": "saw-edge chitin segment; pointed leaf ambiguity persists"
+    },
+    {
+      "name": "Serrate Barb",
+      "family": "F059",
+      "equipmentAssociation": "Scree Fletch Bow",
+      "priorRGBA": "b2a8c87f437edf3e2976a317dce5cac8d6fdc5f50e94a12afe7efe8e49e797a0",
+      "alternativeRGBA": "13bf4f53db2cb2f15b22f0540bf9e056bd7734644648a3d68ebd934337a01c0f",
+      "heldAmbiguity": "slim rigid spine; still close to enlarged serration"
+    },
+    {
+      "name": "Crimson Barb",
+      "family": "F060",
+      "equipmentAssociation": "Forktail Knives",
+      "priorRGBA": "4a6bc3359e5ba07be531f9eb892df82c92510af703e58b9e291c0b79726f728c",
+      "alternativeRGBA": "e8a915a4a6ab07c8e29b164e04cff62b57152c37800e22117f6032b5fbf977ce",
+      "heldAmbiguity": "single hooked red spur; may read claw"
+    },
+    {
+      "name": "Scree Quill",
+      "family": "F059",
+      "equipmentAssociation": "Scree Fletch Bow",
+      "priorRGBA": "74ffb6058b51a55d24a558ce91b60ba013b28666b2f87f5af01cd1f30e42f722",
+      "alternativeRGBA": "e8d4253304a54195f85f2f97506a32773025f4fa75afdb9d3596d3262831a8bd",
+      "heldAmbiguity": "broad natural feather vane; avoid confusion with rigid barb"
+    },
+    {
+      "name": "Fork Quill",
+      "family": "F060",
+      "equipmentAssociation": "Forktail Knives",
+      "priorRGBA": "829a05c1f5d531a512dc8261235ea52f03e453c46d8abf0199a9aebcc1d3967c",
+      "alternativeRGBA": "e0f025462466b3bfeb0e683dd2e122fd25acc3343126cbeceedf240cbca9f59a",
+      "heldAmbiguity": "deep split paired vanes; may read a fork"
+    },
+    {
+      "name": "Canopy Barb",
+      "family": "F053",
+      "equipmentAssociation": "Canopy Recurve",
+      "priorRGBA": "8216b697623beb5984c7941a468be012bdad774988a80fe0d64757ab26423074",
+      "alternativeRGBA": "9fda46dc502fcf5d8a303300c980d01a17df42ec43fe498804a40773f18f21b3",
+      "heldAmbiguity": "hooked green spur; may read a curled leaf"
+    },
+    {
+      "name": "Spore Fiber",
+      "family": "F087",
+      "equipmentAssociation": "Pilgrim Spore Tin",
+      "priorRGBA": "f866c1e6d166ccf57431457461ce6700dd09f0bf3c7424e8f08cdd2b44d6fccd",
+      "alternativeRGBA": "86315b9a7d9ffa6d29bd6297be06507fbd1ae7284fc19cbf2b6bc9aa21b869e4",
+      "heldAmbiguity": "capped green clusters; plant-root ambiguity persists"
+    },
+    {
+      "name": "Dune Fiber",
+      "family": "F082",
+      "equipmentAssociation": "Duneglass Goggles",
+      "priorRGBA": "bc81220ce802ed1cafbcb7037ff1dcd61fcc1dd4cf73e20012482b5df19c39ea",
+      "alternativeRGBA": "b45876235945de8f37f7cf80a8d857cd21242a7682acd4bd549c0d9113d997f3",
+      "heldAmbiguity": "dry strands with open forks; may read straw"
+    },
+    {
+      "name": "Dewspun Cord",
+      "family": "F055",
+      "equipmentAssociation": "Foldleaf Buckler",
+      "priorRGBA": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a",
+      "alternativeRGBA": "5d0edd1cd114174d8a33f6c9cd5be9073d9471672e40d677cb0c23562eb3746b",
+      "heldAmbiguity": "loop and dew-drop; may read jewelry"
+    },
+    {
+      "name": "Cloudglass Needle",
+      "family": "F030",
+      "equipmentAssociation": "Rimeglass Nozzle",
+      "priorRGBA": "b565091d54c22e7585245275118a9954888d98ab7ab8ba4043c5185f4ecbf4db",
+      "alternativeRGBA": "e61f9e367ad3c00d9c2d680cc94afb5cac64accbb53a3acab9340f0ce261cd0b",
+      "heldAmbiguity": "long glass taper; may read ice shard"
+    },
+    {
+      "name": "Magma Nodule",
+      "family": "F078",
+      "equipmentAssociation": "Basalt Bellows",
+      "priorRGBA": "8c6f04af4fbe1d14a1a913b6492259720a4b67f39ec610ce1db8af6b80712b49",
+      "alternativeRGBA": "e7125063f730f396455ecf92eb8f81e69b02dd9e5a650c5697b31ef6281fbc0c",
+      "heldAmbiguity": "open molten core; may read coal or ore"
+    },
+    {
+      "name": "Tension Fiber",
+      "family": "F046",
+      "equipmentAssociation": "Quarry Knuckles",
+      "priorRGBA": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629",
+      "alternativeRGBA": "5fb3ef53cafc29339d1c957ffedae2b095aa430cdb9edd61280b83b099418fcc",
+      "heldAmbiguity": "paired taut diagonal strands; may still read thread"
+    },
+    {
+      "name": "Frost Silk",
+      "family": "F023",
+      "equipmentAssociation": "Reed Loom Focus",
+      "priorRGBA": "e26334eec75af14f60be68ac8603d7b5139be8e632e7248fc791329e5c7071fc",
+      "alternativeRGBA": "97d455ef4f9978f60d92674e826ee12a62be02870a4709db3424d4f4678192f1",
+      "heldAmbiguity": "folded oval turns; may read a loop of cord"
+    },
+    {
+      "name": "Tacking Silk",
+      "family": "F044",
+      "equipmentAssociation": "Spool Talons",
+      "priorRGBA": "78b0b26d9b2db57cbdb26830db6a5e93b7669b062874f7aa627359db04940d1e",
+      "alternativeRGBA": "a73ccb685602d94ca00c43a923ada7a2503f39e6041623d2284df924ba1bebb9",
+      "heldAmbiguity": "three sticky tack pads; still curved thread"
+    },
+    {
+      "name": "Chitin Shaving",
+      "family": "F054",
+      "equipmentAssociation": "Mantid Sickles",
+      "priorRGBA": "ccf1f3dc5875c9a54eb13e27e367f9a065e0231cec3c1d7611874588f59ba6fb",
+      "alternativeRGBA": "c5922ad8d893a0c0246d7f04a18988b689f1a7b17e27ebe3b294688e8e2b25d2",
+      "heldAmbiguity": "open curved translucent ribbon; still resembles curved plant"
+    },
+    {
+      "name": "Gill Pulp",
+      "family": "F057",
+      "equipmentAssociation": "Silt Gill Censer",
+      "priorRGBA": "9dcdf6345dbbbd51ca5df2baf2e39a6245624d9e0a748647419545d4030f1df4",
+      "alternativeRGBA": "e948f45f3972c0f489186ad2a2fa4f5f30ac6ec800d54506b2a3d504aba02fbe",
+      "heldAmbiguity": "ribbed soft gill fan; may read scallop"
+    },
+    {
+      "name": "Night Pollen",
+      "family": "F049",
+      "equipmentAssociation": "Spore Mortar",
+      "priorRGBA": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281",
+      "alternativeRGBA": "b087fa4ad03b82f21b6d887333fb71f0215921b22b069925a627b5635a33a568",
+      "heldAmbiguity": "loose multi-lobed granules; dust specificity remains uncertain"
+    }
+  ]
+}
