@@ -79,6 +79,13 @@ public final class PrivateCombatInputSchedulerTest{
         var third=req(Skill.WISH);var tc=delayed.stage(wishScope,third,wh,140).cue();
         ok(delayed.dispatch(tc,wishScope,third,Phase.START,140)==State.STARTED&&delayed.dispatch(tc,wishScope,third,Phase.FINISH,148)==State.DELAYED);
         delayed.close();ok(wh.cancel==2&&delayed.dispatch(tc,wishScope,third,Phase.DELIVERY,188)==State.OFF);
+        var sonar=new PrivateCombatInputScheduler(true);var z=scope(Skill.SUPERSONIC);var sr=req(Skill.SUPERSONIC);var send=new Sink(Skill.SUPERSONIC);send.last=Effect.HIT_WITH_RETURN;
+        var sc=sonar.stage(z,sr,send,100).cue();ok(sonar.dispatch(sc,z,sr,Phase.START,100)==State.STARTED&&sonar.dispatch(sc,z,sr,Phase.FINISH,104)==State.HIT_WITH_RETURN);
+        ok(sonar.expectedTick(sc,Phase.DELIVERY)==117&&sonar.stage(z,req(Skill.SUPERSONIC),send,105).state()==State.BUSY);
+        var er=req(Skill.ECHO_LOCK);var lock=new Sink(Skill.ECHO_LOCK);var ec=sonar.stage(z,er,lock,109).cue();
+        ok(ec.due()==117&&sonar.dispatch(ec,z,er,Phase.START,109)==State.STARTED&&sonar.dispatch(ec,z,er,Phase.FINISH,117)==State.WAIT);
+        send.last=Effect.MARKED;ok(sonar.dispatch(sc,z,sr,Phase.DELIVERY,117)==State.MARKED&&sonar.dispatch(ec,z,er,Phase.FINISH,117)==State.APPLIED);
+        ok(sonar.dispatch(sc,z,sr,Phase.DELIVERY,117)==State.REPLAY&&lock.finish==1&&send.finish==2);
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

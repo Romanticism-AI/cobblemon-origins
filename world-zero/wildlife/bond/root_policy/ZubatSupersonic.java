@@ -112,7 +112,7 @@ final class ZubatSupersonic {
         busy=true;
         try{
             var a=host.current(owner,tick,phase);
-            if(!valid(a,tick)){clear();return no(Status.STALE);}
+            if(!valid(a,tick)){if(phase!=Phase.RETURN)clear();return no(Status.STALE);}
             if(active!=null&&!scope(active.scope,a))active=null;
             if(!aim&&phase!=Phase.RETURN&&(!scope(saved.aim,a)||!sameTarget(saved.aim,a)
                 ||(send&&!sameGear(saved.aim.relic,a.relic))))return no(Status.STALE);
@@ -121,7 +121,7 @@ final class ZubatSupersonic {
             double range=phase==Phase.RETURN?13:send?(narrow(a.relic)?11:13):15;
             if(a.eye.distance2(a.target.at)>range*range)return no(Status.STALE);
             var ra=host.realRay(a,tick);var b=host.current(owner,tick,phase);
-            if(!valid(b,tick)||!exact(a,b)){clear();return no(Status.STALE);}
+            if(!valid(b,tick)||!exact(a,b)){if(phase!=Phase.RETURN)clear();return no(Status.STALE);}
             var rb=host.realRay(b,tick);
             if(stopped)return no(Status.OFF);
             if(!ray(ra,a,tick,phase!=Phase.RETURN)||!ray(rb,b,tick,phase!=Phase.RETURN)||!sameRay(ra,rb))return no(Status.STALE);
@@ -149,7 +149,7 @@ final class ZubatSupersonic {
                 }
             }catch(RuntimeException ambiguous){/* never issue a second spell for uncertain commit */}
             stopped=true;clear();return no(Status.UNKNOWN);
-        }catch(RuntimeException unavailable){clear();return no(Status.STALE);}
+        }catch(RuntimeException unavailable){if(phase!=Phase.RETURN)clear();return no(Status.STALE);}
         finally{busy=false;}
     }
     void revoke(){if(Thread.currentThread()==worker){clear();stopped=true;}}

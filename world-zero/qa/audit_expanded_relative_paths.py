@@ -11,7 +11,7 @@ from pathlib import Path
 from zipfile import ZipFile
 import json,sys
 
-from audit_expanded_runtime_block_contracts import BASE,RUNTIME,CANDIDATES,digest,need,reader,WORLD
+from audit_expanded_runtime_block_contracts import BASE,RUNTIME,CANDIDATES,COOK_REVISIONS,digest,need,reader,WORLD
 sys.path[:0]=[str(WORLD),str(WORLD/'combat')]
 import canonical_rift_ring as ring
 import canonical_drills as drills
@@ -69,7 +69,7 @@ def audit(runtime,base,candidate,revision,catalog):
     statuses={key:0 for key in ('UNLOADED','PATH_BLOCKED','LANDING_BLOCKED','SAMPLED_CLEAR')}
     different=[];sampled_blocks={}
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        original,updated=reader(old),reader(new,cook_plants=revision=='ashford-v3-cinder-nook-physical')
+        original,updated=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS)
         @lru_cache(None)
         def before(p): return original(p)
         @lru_cache(None)

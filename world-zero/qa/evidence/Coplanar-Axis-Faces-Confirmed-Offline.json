@@ -1,0 +1,171 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "items": [
+    {
+      "family": "F057",
+      "name": "Silt Gill Censer",
+      "sourcePins": {
+        "manual_source.json": "ec99b0e81704a7f23f5617f1895c22d3c533bc05935cf162a7acaea8e0ba8fb7",
+        "export_review.py": "74e64b24c29ff80c4e248e0964e609f01961511486c704e6b05de8d3f786d285"
+      },
+      "changedScalarFields": [
+        [
+          18,
+          "from",
+          0,
+          4.55,
+          4.58
+        ],
+        [
+          18,
+          "to",
+          0,
+          11.45,
+          11.42
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Broad charcoal lid seam",
+          "b": "Wide low rounded moss lip",
+          "side": "from",
+          "axis": 0,
+          "oldPlane": 4.55,
+          "oldOverlapArea": 1.0736,
+          "newPlanes": [
+            4.58,
+            4.55
+          ]
+        },
+        {
+          "a": "East vessel contour pane",
+          "b": "Broad charcoal lid seam",
+          "side": "to",
+          "axis": 0,
+          "oldPlane": 11.45,
+          "oldOverlapArea": 0.9432,
+          "newPlanes": [
+            11.45,
+            11.42
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_silt_gill_censer_held_v2_plane_review/models/item/review.json",
+      "javaModelSHA256": "3b111aaec9089afe50df8e673f02bfba0859abb98cb88009a5b38eb516c3544c",
+      "atlasSHA256": "219ebe24835ef1f9db65909ec4b8c79d1d99cb5b4d4fab0beba01708d27f0789",
+      "cuboids": 31,
+      "faces": 186,
+      "offlineBlenderViews": {
+        "silt_gill_censer_held_v2-front.png": "ed8fafd00eae315263f2330573091986ce71614492d7cc21cc8252042bd9df49",
+        "silt_gill_censer_held_v2-rear.png": "36f216e108332a63211b4b2ce04d2cab233950c8dabff01adf9513804cf8b3de",
+        "silt_gill_censer_held_v2-left.png": "3df18d33256c554198535614d2ff75fb90380b9eca551ab4faf57faf2c9ab764",
+        "silt_gill_censer_held_v2-right.png": "42cefba3a0307f0c7ff77eac8fab89e4c9c8e78f37054a1a1109c93ae0bb135d",
+        "silt_gill_censer_held_v2_plane_trial-front.png": "33d9c261f5b421bd6a3b698bd2281ce26aad37c3e570627b695200856ec605ec",
+        "silt_gill_censer_held_v2_plane_trial-rear.png": "363291683795b732f747312bf6e4cb75946336d8e7bfd52f46c66e2589c7b5b7",
+        "silt_gill_censer_held_v2_plane_trial-left.png": "d97cb3c66f88f95fca894f9e19908c14c5e6a737fa32074d938477c57b0dd07a",
+        "silt_gill_censer_held_v2_plane_trial-right.png": "001ded03dfba15a9b674252fd7a23548792e14b5658167d24e551eb7d59352cc"
+      },
+      "offlineComparisonSHA256": "8a0afe019c9230ffb7e55073dc0120999bc2d3e1520aac326699369020f65eda"
+    },
+    {
+      "family": "F063",
+      "name": "Renewal Axe",
+      "sourcePins": {
+        "manual_source.json": "e7e51bd549f7228a09b8d1cefd3c3ac866454ed63e718489e00101dd31758821",
+        "export_review.py": "adb1c910480be51e09436ea44d09c59b81c49f53859704ec61e3e109e9501ee6"
+      },
+      "changedScalarFields": [
+        [
+          2,
+          "from",
+          2,
+          7.28,
+          7.31
+        ],
+        [
+          2,
+          "to",
+          0,
+          8.9,
+          8.87
+        ],
+        [
+          16,
+          "to",
+          2,
+          8.65,
+          8.62
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Handwrap thickest grip",
+          "b": "Cord base retaining ring",
+          "side": "from",
+          "axis": 2,
+          "oldPlane": 7.28,
+          "oldOverlapArea": 1.0384,
+          "newPlanes": [
+            7.31,
+            7.28
+          ]
+        },
+        {
+          "a": "Handwrap thickest grip",
+          "b": "Cord base retaining ring",
+          "side": "to",
+          "axis": 0,
+          "oldPlane": 8.9,
+          "oldOverlapArea": 0.8555,
+          "newPlanes": [
+            8.87,
+            8.9
+          ]
+        },
+        {
+          "a": "Uncut main bone wedge",
+          "b": "Outer bite broad lower web",
+          "side": "to",
+          "axis": 2,
+          "oldPlane": 8.65,
+          "oldOverlapArea": 2.3081,
+          "newPlanes": [
+            8.65,
+            8.62
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_renewal_axe_plane_review/models/item/review.json",
+      "javaModelSHA256": "899cd66d662265b02186b49daecf7d2e3cae3de339d23ecf8af0aab14cacafe6",
+      "atlasSHA256": "b7c201bd43e4d8158630eddf01c5dab829dbb15be5287b4f67020c04a60795ce",
+      "cuboids": 25,
+      "faces": 150,
+      "offlineBlenderViews": {
+        "renewal_axe-front.png": "dea45492f6dbc31a7befc39ae5c7a39754916f04fb890732598569db5be79aa4",
+        "renewal_axe-rear.png": "accea241097b6debd5fe36ef2a4e282a9017acf59e91358b2ecdc6ee43d71e92",
+        "renewal_axe-left.png": "b8dd241149f3757b78e4fbbd60780b8cdec44dc7517275bed59590bebdeb295f",
+        "renewal_axe-right.png": "d4599fd262332ea97aeeea36e927847c17c1b198172843d820280dce4df6d55e",
+        "renewal_axe_plane_trial-front.png": "d97ff0abf97d3deab0b501e7c4216baa64d7a2d77f5bd314a91376e04d742f0c",
+        "renewal_axe_plane_trial-rear.png": "2b5a54ca8649b9ae878502e9e771136db7b5d35710a922e2d2aad280483b5388",
+        "renewal_axe_plane_trial-left.png": "c6c04b9e1cd42e5dfc90fbe52948865d8adb4e7e60afb62760fbe05597a6b647",
+        "renewal_axe_plane_trial-right.png": "25ef3435dfeca7e76402b4cb427c039e4833f1c05b8ee211bdd9cebfb6d821cb"
+      },
+      "offlineComparisonSHA256": "04cd2d50f82c85dd68b8fc74121c14f121ce304d8111ccbc1275614043518c6d"
+    }
+  ],
+  "screening": {
+    "projectsScanned": 81,
+    "candidateProjects": 25,
+    "candidates": 53,
+    "scope": "Candidate only: same-side coincident X/Y planar faces of unrotated cuboids. Sample occlusion uses full inverse Z-rotation ray slabs for all other elements. Arbitrary oblique face coincidences not included.",
+    "notConfirmedAll": true
+  },
+  "nativeFramebufferClaimed": false
+}

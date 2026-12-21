@@ -349,8 +349,8 @@ identities plus exact arena hash and signed original ticket digest.
 Draft payload/MAC and four wild identity burns persist atomically;
 same exact retry is idempotent, changed draft or a reused wild UUID
 cannot replace it. A different fixture key is mandatory. Shared
-faction policy drafts remain separately unapproved (the issuer
-accepts no reward policy). Strict typed Java parser validates the
+faction policy drafts default to refusal; the separate opt-in
+fixture path below requires independent original faction authority. Strict typed Java parser validates the
 exact HMAC and draft IDs/time/arena; its optional native comparisons
 match the same actual reservation and lead objects but it does not
 implement an installed upstream or authorize actual bosses.
@@ -478,7 +478,7 @@ independent signed frozen draft, both specimen burn ledgers,
 original ordered strict present pair and actual scheduler
 native binding. It refuses old single-wild inbox rows, unrelated
 preexisting scheduler proofs, missing original seats, conflicting
-replay, and any faction/reward policy. Only an explicit fixture
+replay, and any unapproved faction/reward policy. Only an explicit fixture
 promotion invokes the existing fixture scheduler's Guardian
 proof transition. Its atomic marker retains the full review
 digest, exact scope, battle/guardian proof digest and run; an
@@ -497,3 +497,160 @@ entries. The existing separate signed faction authority is not
 substituted or granted by this bridge. All observations here
 are fixture inputs, not native player battle, egg, exit, field
 reward or live clear evidence. No production consumer exists.
+
+### Independent shared-faction fixture path
+
+An explicitly supplied existing `SharedRealmAuthority` on the
+same fixture scheduler connection can authorize the already
+defined shared-faction policy only. Draft issuance checks that
+the signed canonical admission really used that policy and has
+the same independently signed original faction/realm/deployment/
+two original owners; default draft issuer refuses it. Promotion
+again checks independent signed original membership at the
+receipt epoch and current promotion time. A corrupted original
+faction MAC rejects promotion even with a correct symmetric
+review. Default promotion refuses shared faction; no arbitrary
+other reward policy is accepted.
+
+The actual existing faction authority remains the **only**
+explicit fixture reader for the first completed capstone group
+entitlement. It is never called automatically by promotion or
+returns. Historical and full-map V1 actual canonical fixture
+flows exercise original faction-required admission, independently
+signed faction binding, controls, native binding, symmetric
+draft/review, explicit promotion, both-person synthetic egg and
+both returns. Neither promotion nor the final returns create a
+faction ownership/boon row. Only the separate explicit faction
+review after both returns creates its one symbolic shared
+entitlement, with exact original faction and members; restart
+and repeat retain just one ownership/boon/achievement and deny
+a different faction. No individual item outbox, actual native
+player reward, production faction authority or approved effect
+mapping is claimed.
+
+### Independently reviewed economy physical V3 scope
+
+The selected full geometry containing the physical Cook Cinder
+Nook successor is a **third** full-map scope, V3-PHYSICAL:
+source archive
+9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b,
+exact arena manifest
+4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e.
+Independent regeneration reads that raw archive, confirms all
+eight arena region bytes equal V1/V3, and reproduces all 1,038
+witness positions, values, four per-site static rays and both
+per-site dry local retreats exactly relative to prior V3. The
+same three Cinderline material differences remain explicit
+relative to the historical room source. V1, V3, and old room
+manifest hashes are unchanged.
+
+The native full reader, session scope gate, signed draft and
+durable review/promotion all require this exact third map and
+manifest selection; it cannot borrow a V1/V3 scope or key merely
+because the relevant regions are equal. The three actual source
+archives were independently read and all crossed source/manifest
+substitutions refused (6,252 full-map exact witness/refusal
+checks, 12 manifest scope substitutions). Distinct physical V3
+Java/Python draft and terminal review HMAC vectors were checked.
+Separate signed canonical fixtures on this actual raw geometry
+exercise strict Ashen Crown pair review→promotion→egg→two
+returns→restart, and a separate independently signed Whiteout
+faction review fixture (one symbolic shared entitlement only
+after the existing explicit authority). All crossed map and key
+paths refuse; zero individual reward outbox, no real gameplay/
+production provider or native clear is claimed. Economic
+resources and profession authority remain independent of this
+arena scope review.
+
+### Dormant guarded native registry dispatch and private durable transport
+
+The source now contains an explicit opt-in native bridge, not a
+registered Fabric entry point. A future independently reviewed host
+must supply the actual world object, exact selected map scope,
+approved original prepared native roster and separate scope-pinned
+review key/private directory. The bridge pins that world/scope,
+requires current server thread and host approval, revalidates
+single same-tick session dispatch permission and burns the original
+run once in process **and** via a no-clobber durable private
+dispatch marker. Original prepared native format and the same two
+BattleSide objects are passed to the single guarded
+`BattleRegistry.startBattle(..., true)` call, retaining actual
+native PRE cancellation. A failed/uncertain attempt remains burned;
+no automatic second registry call or forced combat close is
+performed, including after process restart.
+
+The unregistered source subscribes only when explicitly opened by
+that future host. Its typed POST/END/VICTORY listeners reuse the
+existing pinned producer-stack verification; foreign/nested emits,
+unrelated battles and wrong object sides cannot be adopted. Only
+genuine matching POST attaches the HP observer. END freezes an
+exact result; matching post-registry-close Victory within two
+seconds consumes it once. Observer cleanup unsubscribes and retires
+state without closing gameplay combat. A reported native start
+without the matching observer is explicitly HOLD, not a clear.
+
+A private review-only writer emits fixed run-specific 0600
+`.dispatch` and `.review` files inside an independently supplied
+canonical 0700 directory. It signs map/manifest, original roster,
+lead and wild identities, original expiry, actual dispatch epoch
+and world tick into the durable dispatch claim before any native
+registry call. The review envelope signs the exact terminal
+schema; forced temp-file write, no-clobber link, file/parent
+identity verification and directory fsync prevent overwrite or
+partial publication. Exact review retry is idempotent; dispatch
+retry is never permitted. The explicit fixture-only Python reader
+checks both private files, no symlinks, exact length/HMAC, matching
+run, scope, original draft leads, expiry and dispatch time, then
+stages the existing review without advancing the scheduler.
+Inert byte transport tests and actual signed admission fixture
+spool tests exercise tamper, duplicate, wrong lead/time, insecure
+mode and symlink refusals. Bytecode verifies exactly one registry
+call and no combat-close, HP or reward writes. This source has
+not been registered, opened against a server, supplied with any
+production key/approval, or invoked in real native play.
+
+### Exact signed draft to native source join (unregistered)
+
+The closed `GuardianMultiPrivateHost` joins the immutable signed
+original draft to the identical native reservation, verified arena
+scope, actual native world object, actual two original lead UUIDs
+and four reserved specimen identities. Its draft key SHA pin must
+match the supplied key and differ from the independently supplied
+review key pin; the bridge checks that exact review spool key
+pin. The host re-decodes the original immutable signed draft
+against current native world tick/epoch and exact map and
+reservation before every relevant decision. It implements both
+the same canonical seat Upstream and native dispatch Host; it
+can issue only one owned session and the native bridge refuses
+any unregistered Host/session association.
+
+An independent currently reviewed approval provider must still
+authorize deployment/actual installed-world scope, original
+native access and the exact proposed boss/support/linked roots,
+prepared native dispatch and terminal review. This provider is
+intentionally absent; the draft or host class alone cannot confer
+approval. The native seat authority separately checks the actual
+connected original player channels/scores and the session verifies
+the actual arena and native roster. Neither class is registered at
+startup, no actual native provider/key/client has been supplied,
+and no start has been invoked. Exact independent key-pin refusal
+tests and full typed compile verify the source join.
+
+One bridge subscription set is now shared by many separately
+reviewed original party runs in the same exact deployment/world/
+arena scope and independent provider identity. Each private
+signed run host owns its one original session. A bounded
+identity-indexed directory distinguishes original run, host and
+session; duplicate/mismatched attachment is refused, and a
+retired or expired session is removed independently without
+touching another group's active battle. Native callback routing
+carries the exact original run host alongside its prepared
+objects. The deployment's scope remains independently checked
+even after the first run expires; each later run still checks
+its own draft, approval and original live native seats. The
+single process-wide native event subscription does not imply
+one group at a time. Durable per-run dispatch markers retain
+once-only registry call semantics. Pure tests exercise two
+concurrent distinct groups, crossed owner/session/run refusal
+and independent cleanup; no actual event subscription or native
+battle has been run.

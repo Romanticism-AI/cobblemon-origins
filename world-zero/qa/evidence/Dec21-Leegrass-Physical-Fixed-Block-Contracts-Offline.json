@@ -1,0 +1,185 @@
+{
+  "actualCommandExecution": false,
+  "allFixedTruthPreserved": true,
+  "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "candidate": "096659d42d498de388796b37e9898265e881354776904b40e86140d940bfa652",
+  "differences": [],
+  "fixedOccurrences": 1735,
+  "fixedUnique": 1217,
+  "nativeClientObserved": false,
+  "relativeOccurrences": 18,
+  "revision": "leegrass-v3-physical",
+  "runtime": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "runtimeMountAuthorized": false,
+  "schema": "origins/expanded-runtime-fixed-block-audit/1",
+  "statuses": {
+    "EQUIVALENT_PREDICATE_MATERIAL_CHANGED": 0,
+    "EXACT": 1217,
+    "TRUTH_CHANGED": 0,
+    "UNLOADED_OR_UNAUTHORED": 0
+  },
+  "unresolvedRelativePredicates": [
+    {
+      "block": "minecraft:cyan_terracotta",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:1"
+    },
+    {
+      "block": "minecraft:copper_block",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:2"
+    },
+    {
+      "block": "minecraft:copper_block",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:3"
+    },
+    {
+      "block": "minecraft:copper_block",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:4"
+    },
+    {
+      "block": "#origins_iceglass_optics:passable",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:5"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:6"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:7"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~-1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:8"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+    },
+    {
+      "block": "minecraft:cave_air",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:2"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:3"
+    },
+    {
+      "block": "minecraft:air",
+      "coordinate": [
+        "~",
+        "~1.7",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:4"
+    },
+    {
+      "block": "#origins_canonical_rift_ring:landing",
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:1"
+    },
+    {
+      "block": "#origins_canonical_rift_ring:landing",
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:2"
+    },
+    {
+      "block": "#origins_canonical_rift_ring:landing",
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:3"
+    },
+    {
+      "block": "#origins_canonical_rift_ring:landing",
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:4"
+    },
+    {
+      "block": "#origins_canonical_rift_ring:landing",
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:5"
+    }
+  ]
+}

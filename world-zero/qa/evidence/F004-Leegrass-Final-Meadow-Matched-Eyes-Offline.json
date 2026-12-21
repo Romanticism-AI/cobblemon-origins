@@ -1,0 +1,79 @@
+{
+  "nativeClient": false,
+  "matchedStandingEyes": true,
+  "thinPlantsInPreview": "paired stock-cutout review cross planes, plain green reference tint",
+  "sourceSha256": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+  "candidateSha256": "255d9f797b99ac151f10de2326340f41421f990aa870b37198b20741afc16a20",
+  "images": {
+    "01-north-existing-edge-before.png": {
+      "sha256": "a2c4d694e7701a76975802999cb672f22fa68a106798d3e366669899c47ef933",
+      "feet": [
+        743,
+        71,
+        402
+      ],
+      "eyes": [
+        743.5,
+        72.62,
+        402.5
+      ],
+      "lookAt": [
+        762.5,
+        73.5,
+        405.5
+      ],
+      "crop": [
+        725,
+        385,
+        790,
+        425
+      ],
+      "nativeFaces": 2127,
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      },
+      "beforeSameCameraWasNaturalStandingStance": true
+    },
+    "01-north-existing-edge-after.png": {
+      "sha256": "d7511a4fe6bdac85a6c567c210595c93a9949bf78031effe14160e1f8a5b54b5",
+      "feet": [
+        743,
+        71,
+        402
+      ],
+      "eyes": [
+        743.5,
+        72.62,
+        402.5
+      ],
+      "lookAt": [
+        762.5,
+        73.5,
+        405.5
+      ],
+      "crop": [
+        725,
+        385,
+        790,
+        425
+      ],
+      "nativeFaces": 6093,
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace"
+      },
+      "beforeSameCameraWasNaturalStandingStance": true
+    }
+  }
+}

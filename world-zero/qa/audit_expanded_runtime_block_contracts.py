@@ -27,6 +27,12 @@ CANDIDATES={
  'broad-landforms':'b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc',
  'iceglass-exterior':'bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
  'reedlock-final-v2':'24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9',
+ 'split-weir-final-v1':'3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4',
+ 'physical-starter-combined':'02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7',
+ 'leegrass-namespaced-v3-physical':'a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301',
+ 'leegrass-namespaced-v3':'255d9f797b99ac151f10de2326340f41421f990aa870b37198b20741afc16a20',
+ 'leegrass-v3-physical':'096659d42d498de388796b37e9898265e881354776904b40e86140d940bfa652',
+ 'leegrass-final-meadow-v1':'81d474414f9c1ede4e3db455f885215d7e8e085e30017b58e2e709916d350bcf',
  'ashford-v3-cinder-nook-physical':'9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b',
  'stillwing-perch-v1':'97e30cb05e2407b2fa658300e1dac951315cef37d29e9110fa9e3c0866899bbc',
  'stormlee-landmark-v5':'c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543',
@@ -40,6 +46,7 @@ CANDIDATES={
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }
+COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined'))
 PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
 LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
 INTEGER=re.compile(r'-?\d+\Z')
@@ -104,7 +111,7 @@ def audit(runtime,base,candidate,revision):
     predicates,relative=extract(runtime)
     result=[];changed=[]
     with ZipFile(base) as old,ZipFile(candidate) as new:
-        before,after=reader(old),reader(new,cook_plants=revision=='ashford-v3-cinder-nook-physical')
+        before,after=reader(old),reader(new,cook_plants=revision in COOK_REVISIONS)
         for (kind,p,block),refs in sorted(predicates.items()):
             a,b=before(p),after(p);x,y=truth(kind,block,a),truth(kind,block,b)
             row={'condition':kind,'at':p,'expected':block,'baseline':a,'candidate':b,

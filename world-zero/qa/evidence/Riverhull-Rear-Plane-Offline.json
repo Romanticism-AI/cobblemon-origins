@@ -1,0 +1,42 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "name": "Riverhull Shield",
+  "sourcePins": {
+    "manual_source.json": "4fda66529894984c03ca54a05a24e9c556d5cc8d5b1c2d0e575bc5027476cd72",
+    "export_review.py": "3d04cadb54e3e346ca6bcf10c533e82cc302ceb40b9648b4f68b3f16fe4ae518"
+  },
+  "originalCoincidentRearPlane": 7.13,
+  "correctedTopShoulderRearPlane": 7.16,
+  "overlapXY": [
+    4.18,
+    10.41,
+    11.82,
+    12.02
+  ],
+  "coplanarOverlapArea": 12.300399999999996,
+  "changedGeometryFields": [
+    "elements[3].from[2] 7.13 to 7.16"
+  ],
+  "allOtherGeometryAndUVUnchanged": true,
+  "atlasAndInventoryUnchanged": true,
+  "displayUnchanged": true,
+  "priorGripClearanceAndConnected37Preserved": true,
+  "javaModel": "assets/origins_riverhull_rear_plane_review/models/item/riverhull_shield.json",
+  "javaModelSHA256": "d85e2e0937eec76512ec37ed05482f060f851b610b1c4f63191aaa1fa4298ddc",
+  "atlasSHA256": "d8b1f83cc9f171b8006c73162cf376b4543c58af83691b1ebb64f55b73d0690b",
+  "cuboids": 37,
+  "faces": 222,
+  "offlineBlenderActualViews": {
+    "riverhull_shield-front.png": "9e838c6ba64709c3b87691870ce5b8fdb1425f9ecd05336adb820f614d51ba6a",
+    "riverhull_shield-rear.png": "a3ab4720eb174f3d1bb7de166f82ff5f602047062fd34251fab22987111b92dd",
+    "riverhull_shield-gui.png": "8ff8104d3507b3221554072a883af59ec0b129a0a398d2d8e7b393979e8e4ba8",
+    "riverhull_shield_side_test-front.png": "44725f1f2f81d12832df39aa1b175f2ffb82ba9165bc1b84ec7818dfd8cc688b",
+    "riverhull_shield_side_test-rear.png": "5678541ffaf514b36ef71764c92f615b30b20cd995d9416f8426e4965bcac8ba",
+    "riverhull_shield_side_test-gui.png": "a1f86b7f23edb7a39ba7f411b2d677c11d1d9f178dc58cd010d5808cb8a82955"
+  },
+  "offlineBlenderReviewSHA256": "3dbb0a33044b3bc09dbe264ef275eebd9245f9fda5655fdd880d912925eaab0d",
+  "actualOfflineFinding": "Large black rear stripe disappears with exact 0.03 model-unit recess; shell face and handle remain visually intact. GUI is positive-Z orthographic projection, not native Minecraft framebuffer."
+}

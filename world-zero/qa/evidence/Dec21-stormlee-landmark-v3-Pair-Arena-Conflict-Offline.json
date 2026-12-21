@@ -2,6 +2,7 @@
   "schema": "origins/assembled-world-symmetric-arenas-offline/1",
   "geometry": "bfa167728ebe06670fb273e4af769dabb8c8fd3f33c7cbab49ea51177225b9f5",
   "manifest": "12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a",
+  "manifestScope": "historical",
   "sites": [
     {
       "site": "moraine",

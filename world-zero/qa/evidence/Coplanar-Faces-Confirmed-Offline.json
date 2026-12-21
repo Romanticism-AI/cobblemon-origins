@@ -1,0 +1,218 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "runtimeChanged": false,
+  "items": [
+    {
+      "family": "F038",
+      "name": "Herbal Wind Fan",
+      "sourcePins": {
+        "manual_source.json": "664f0db4bed619fb185f101cded9b3c68032107ee2fd54f2b8b8a0224cdda91f",
+        "export_review.py": "b3631d5b533b604cf4125f5a10dfea58aa478863f7c8c43cc83d1e4ae69d4c20"
+      },
+      "changedScalarFields": [
+        [
+          9,
+          "from",
+          2,
+          7.72,
+          7.75
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Pressed leaf core narrow stem",
+          "b": "Lower leaf chevron base",
+          "side": "from",
+          "axis": 2,
+          "oldPlane": 7.72,
+          "oldOverlapArea": 3.288,
+          "newPlanes": [
+            7.72,
+            7.75
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_herbal_wind_fan_plane_review/models/item/review.json",
+      "javaModelSHA256": "8d1ae79f9c99d4f345a1b2faa11cbc31a5acc519852c5ee7512d71830c0ddb00",
+      "atlasSHA256": "e8418a986295ee64c6ebb18f578bcb3da563e011ef27391886e0aefb2e8a164a",
+      "cuboids": 20,
+      "faces": 120,
+      "offlineBlenderViews": {
+        "herbal_wind_fan-front.png": "0d5e25a93c376f183e40a1c12c326b08e9563b76ad1cc864fd25a101ab3b05ed",
+        "herbal_wind_fan-rear.png": "2f105a4a0e5be5eed84aac931b47cfcd0f19e8a60f6caef8a51c79c7e0c714f4",
+        "herbal_wind_fan_trial-front.png": "24a936c86fa58ccd58d621e00f0a902c099750fc31360cc6d78199797d4f5363",
+        "herbal_wind_fan_trial-rear.png": "b92da5edcea6af1f968e75127800df8ed00764a138ff884511da91a36ff24a7e"
+      },
+      "offlineComparisonSHA256": "63c6d29bfb682e09feb4415cdd85a2a9ba4f0f7cb6d2143a3220d6c8150d6c40"
+    },
+    {
+      "family": "F045",
+      "name": "Floatleaf Ladle",
+      "sourcePins": {
+        "manual_source.json": "40e0e8e4c24760bc16390f5075b6f68d519c927ffb334b2dc7cd4edaf85379a4",
+        "export_review.py": "214a9686d0b6679415a7ef62ad22ab2e55e9915d2d0ab5cabc2d695c11f6efdb"
+      },
+      "changedScalarFields": [
+        [
+          3,
+          "from",
+          0,
+          5.25,
+          5.28
+        ],
+        [
+          3,
+          "to",
+          0,
+          10.65,
+          10.62
+        ],
+        [
+          4,
+          "from",
+          0,
+          5.25,
+          5.28
+        ],
+        [
+          4,
+          "to",
+          0,
+          10.65,
+          10.62
+        ],
+        [
+          4,
+          "from",
+          2,
+          7.41,
+          7.45
+        ],
+        [
+          5,
+          "from",
+          2,
+          7.41,
+          7.47
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Square wooden ladle well floor",
+          "b": "Front of square ladle bowl",
+          "side": "from",
+          "axis": 2,
+          "oldPlane": 7.41,
+          "oldOverlapArea": 2.1912,
+          "newPlanes": [
+            7.41,
+            7.45
+          ]
+        },
+        {
+          "a": "Front of square ladle bowl",
+          "b": "Neck under curved fixture",
+          "side": "from",
+          "axis": 2,
+          "oldPlane": 7.41,
+          "oldOverlapArea": 0.5624,
+          "newPlanes": [
+            7.45,
+            7.47
+          ]
+        },
+        {
+          "a": "Neck under curved fixture",
+          "b": "Lower dark handle flat plank",
+          "side": "from",
+          "axis": 2,
+          "oldPlane": 7.41,
+          "oldOverlapArea": 0.7168,
+          "newPlanes": [
+            7.47,
+            7.41
+          ]
+        },
+        {
+          "a": "Left sawn side wooden wall",
+          "b": "Back of square ladle bowl",
+          "side": "from",
+          "axis": 0,
+          "oldPlane": 5.25,
+          "oldOverlapArea": 1.156,
+          "newPlanes": [
+            5.25,
+            5.28
+          ]
+        },
+        {
+          "a": "Left sawn side wooden wall",
+          "b": "Front of square ladle bowl",
+          "side": "from",
+          "axis": 0,
+          "oldPlane": 5.25,
+          "oldOverlapArea": 1.1022,
+          "newPlanes": [
+            5.25,
+            5.28
+          ]
+        },
+        {
+          "a": "Right sawn side wooden wall",
+          "b": "Back of square ladle bowl",
+          "side": "to",
+          "axis": 0,
+          "oldPlane": 10.65,
+          "oldOverlapArea": 1.1189,
+          "newPlanes": [
+            10.65,
+            10.62
+          ]
+        },
+        {
+          "a": "Right sawn side wooden wall",
+          "b": "Front of square ladle bowl",
+          "side": "to",
+          "axis": 0,
+          "oldPlane": 10.65,
+          "oldOverlapArea": 1.1055,
+          "newPlanes": [
+            10.65,
+            10.62
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_floatleaf_ladle_plane_review/models/item/review.json",
+      "javaModelSHA256": "23e77fe6ce48aef46c87369589b3ace6009ffa515dbc39e986f928e9fdc93ae7",
+      "atlasSHA256": "6589f95668b01d82acfcaf433e593259b8dc5dbf5d1e8746b888dee58df81916",
+      "cuboids": 20,
+      "faces": 120,
+      "offlineBlenderViews": {
+        "floatleaf_ladle-front.png": "1055649f1ed692fd701dd31c5cedf76cf94f9ad2a47def2cb3fc4d689b11417c",
+        "floatleaf_ladle-rear.png": "e4886042168808bea7b2cbbd9b0164250b51df6b2ce39779fa686f59af5e8a38",
+        "floatleaf_ladle_final-front.png": "849b78bfae50cfff681e3fe6e78d62d10397c614548330a0caabd299ab395784",
+        "floatleaf_ladle_final-rear.png": "97f7e60753d3eba525bac23edd9a26297ade5bb98b3027bed007ff06db53b41f"
+      },
+      "offlineComparisonSHA256": "5415a72d7f48fbc8a906d842ed9b7815da9e556192e0eba4d4f09511acc70e97"
+    }
+  ],
+  "screening": {
+    "projectsScanned": 81,
+    "candidateProjects": 37,
+    "candidates": 80,
+    "sampleGridModelUnits": 0.125,
+    "notConfirmedAll": true,
+    "scope": "Only coincident north/south cuboid planes with positive XY overlap and sampled unoccluded exposure; candidate screening, not confirmed z-fighting or native rendering. X/Y coplanar planes not checked."
+  },
+  "rejectedSingleFaceTrials": [
+    "Hewn Shelter",
+    "Saffron Shutter"
+  ],
+  "nativeFramebufferClaimed": false
+}

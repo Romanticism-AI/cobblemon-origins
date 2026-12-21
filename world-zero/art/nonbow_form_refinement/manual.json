@@ -1,0 +1,397 @@
+{
+  "schema": "origins/nonbow-form-refinement/1",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F009",
+      "folder": "twinfin_glaive",
+      "name": "Twinfin Glaive",
+      "retainIndexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10,
+        14,
+        17
+      ],
+      "parts": [
+        [
+          "Left narrowing root into blade socket",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            6.28,
+            10.12,
+            7.48
+          ],
+          [
+            7.52,
+            11.56,
+            8.51
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Left broad flattened dorsal fin belly",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            4.91,
+            11.1,
+            7.77
+          ],
+          [
+            7.48,
+            12.72,
+            8.23
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Left outer wide fin shoulder taper",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            5.24,
+            12.4,
+            7.8
+          ],
+          [
+            7.28,
+            13.68,
+            8.2
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Left long tapered dorsal blade",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            5.93,
+            13.4,
+            7.82
+          ],
+          [
+            7.1,
+            14.57,
+            8.19
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Left thin sharpened outer edge",
+          "Hand-shaped twin fin blades",
+          "edge",
+          [
+            4.92,
+            11.17,
+            7.83
+          ],
+          [
+            5.25,
+            12.62,
+            8.17
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Left terminal fine point",
+          "Hand-shaped twin fin blades",
+          "edge",
+          [
+            6.43,
+            14.31,
+            7.87
+          ],
+          [
+            6.91,
+            15.11,
+            8.13
+          ],
+          22.5,
+          [
+            7,
+            10.2,
+            8
+          ]
+        ],
+        [
+          "Right short root socket within blade",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            8.78,
+            10.08,
+            7.48
+          ],
+          [
+            10.05,
+            11.4,
+            8.5
+          ],
+          -22.5,
+          [
+            9.2,
+            10.3,
+            8
+          ]
+        ],
+        [
+          "Right broad flattened shorter fin belly",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            8.9,
+            11.12,
+            7.77
+          ],
+          [
+            11.5,
+            12.38,
+            8.23
+          ],
+          -22.5,
+          [
+            9.2,
+            10.3,
+            8
+          ]
+        ],
+        [
+          "Right shorter curved upper fin taper",
+          "Hand-shaped twin fin blades",
+          "fin",
+          [
+            9.2,
+            12.16,
+            7.8
+          ],
+          [
+            11.13,
+            13.37,
+            8.2
+          ],
+          -22.5,
+          [
+            9.2,
+            10.3,
+            8
+          ]
+        ],
+        [
+          "Right shorter thin tip",
+          "Hand-shaped twin fin blades",
+          "edge",
+          [
+            9.76,
+            13.12,
+            7.85
+          ],
+          [
+            10.78,
+            13.96,
+            8.17
+          ],
+          -22.5,
+          [
+            9.2,
+            10.3,
+            8
+          ]
+        ],
+        [
+          "Right fine sharpened outer edge",
+          "Hand-shaped twin fin blades",
+          "edge",
+          [
+            11.15,
+            11.2,
+            7.83
+          ],
+          [
+            11.47,
+            12.32,
+            8.17
+          ],
+          -22.5,
+          [
+            9.2,
+            10.3,
+            8
+          ]
+        ]
+      ],
+      "reason": "Replace blunt cylindrical fork ends with broad asymmetrical tapered fin-blades and visibly thin edge/tips; preserve entire haft, collars, shoulders, sockets and old material atlas."
+    },
+    {
+      "family": "F065",
+      "folder": "cinderrail_focus",
+      "name": "Cinderrail Focus",
+      "retainIndexes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24
+      ],
+      "parts": [
+        [
+          "Blackglass extended central crystal spine",
+          "Raised blackglass focal crystal",
+          "core",
+          [
+            7.46,
+            12.04,
+            7.57
+          ],
+          [
+            8.47,
+            13.81,
+            8.63
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Front exposed ember seam",
+          "Raised blackglass focal crystal",
+          "orange",
+          [
+            7.63,
+            12.69,
+            8.5
+          ],
+          [
+            8.34,
+            13.92,
+            8.78
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Rear exposed ember seam",
+          "Raised blackglass focal crystal",
+          "oxide",
+          [
+            7.63,
+            12.71,
+            7.4
+          ],
+          [
+            8.34,
+            13.92,
+            7.71
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Blackglass crystalline tapered top",
+          "Raised blackglass focal crystal",
+          "core",
+          [
+            7.58,
+            13.57,
+            7.73
+          ],
+          [
+            8.37,
+            14.6,
+            8.55
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ],
+        [
+          "Warm narrow crystalline point",
+          "Raised blackglass focal crystal",
+          "orange",
+          [
+            7.76,
+            14.35,
+            7.88
+          ],
+          [
+            8.2,
+            15.08,
+            8.34
+          ],
+          0,
+          [
+            8,
+            8,
+            8
+          ]
+        ]
+      ],
+      "reason": "Raise exposed faceted blackglass ember crystal above paired refractory rails to distinguish arcane focus from tuning fork; keep original grip, rails, vents, all atlas materials."
+    }
+  ]
+}

@@ -69,6 +69,13 @@ public final class ZubatSupersonicTest {
         h.set(f(144,null,FOE,FOE_ID,13,true));status(Status.WINDUP,q.tick(6,144,Phase.SEND_AIM));
         h.set(f(148,null,FOE,FOE_ID,13,true));h.uncertain=true;status(Status.UNKNOWN,q.tick(7,148,Phase.SEND));
         status(Status.OFF,q.tick(8,149,Phase.RETURN));
+        // A dead or disappeared outward target cancels only its return, not an independently aimed Lock on another target.
+        h.uncertain=false;var parallel=ZubatSupersonic.candidateOnly(true,roots,SERVER,OWNER,h,path);
+        h.set(f(0,null,FOE,FOE_ID,10,true));status(Status.WINDUP,parallel.tick(0,0,Phase.SEND_AIM));
+        h.set(f(4,null,FOE,FOE_ID,10,true));status(Status.SENT,parallel.tick(1,4,Phase.SEND));
+        h.set(f(9,null,FOE2,OTHER,10,true));status(Status.WINDUP,parallel.tick(2,9,Phase.LOCK_AIM));
+        h.set(null);status(Status.STALE,parallel.tick(3,17,Phase.RETURN));
+        h.set(f(17,null,FOE2,OTHER,10,true));eq(new Result(Status.LOCKED,-1,null,false),parallel.tick(4,17,Phase.LOCK));
         System.out.println("PASS F032 visible same-target echo timing, Fletch limits, and Echo Lock single consumption");
     }
 }

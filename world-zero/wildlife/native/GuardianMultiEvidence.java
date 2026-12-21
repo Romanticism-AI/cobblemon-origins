@@ -93,6 +93,7 @@ final class GuardianMultiEvidence {
     private int before,turn;
     private boolean incoming;
     private Integer guardianFaint,supportFaint;
+    private Instant endedAt;
     private boolean retired;
     GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
     private boolean current(){
@@ -235,6 +236,10 @@ final class GuardianMultiEvidence {
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
         finally{pendingHeal=null;pendingHealSet=null;target=null;attacker=null;}
     }
+    static boolean terminalFresh(Instant end,Instant now){return end!=null&&now!=null&&!now.isBefore(end)
+        &&java.time.Duration.between(end,now).compareTo(java.time.Duration.ofSeconds(2))<0;}
+    boolean unexpired(){return reserve!=null&&reserve.expires().isAfter(Instant.now())
+        &&(endedAt==null||terminalFresh(endedAt,Instant.now()))&&!retired;}
     boolean activeForChoice(PokemonBattle expected,PokemonBattleActor actor,boolean helper){
         try{return expected==battle&&actor==(helper?support:guardian)&&active();}
         catch(RuntimeException|LinkageError denied){return false;}
@@ -260,7 +265,7 @@ final class GuardianMultiEvidence {
                 ||event.getWasStopped()||event.getForfeitedBy()!=null||!contributions.complete()
                 ||!exactOutcome(battle.getWinners(),battle.getLosers())){retired=true;return false;}
             guardianFaint=faint(guardianMon);supportFaint=faint(supportMon);
-            if(guardianFaint==null||supportFaint==null){retired=true;return false;}return true;
+            if(guardianFaint==null||supportFaint==null){retired=true;return false;}endedAt=Instant.now();return true;
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
     }
     Optional<Review> victory(BattleVictoryEvent event){
@@ -268,7 +273,7 @@ final class GuardianMultiEvidence {
         try{
             if(BattleRegistry.getBattle(battle.getBattleId())!=null)return Optional.empty();
             retired=true;
-            if(!current()||!sides()||!battle.getEnded()||event.getWasWildCapture()
+            if(!terminalFresh(endedAt,Instant.now())||!current()||!sides()||!battle.getEnded()||event.getWasWildCapture()
                 ||!exactOutcome(event.getWinners(),event.getLosers())||!exactOutcome(battle.getWinners(),battle.getLosers())
                 ||!guardianFaint.equals(faint(guardianMon))||!supportFaint.equals(faint(supportMon)))return Optional.empty();
             return Optional.of(new Review(reserve.site(),reserve.run(),battle.getBattleId(),first.getUuid(),second.getUuid(),

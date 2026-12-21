@@ -1,0 +1,99 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "nativeClientObserved": false,
+  "runtimeChanged": false,
+  "items": [
+    {
+      "family": "F085",
+      "name": "Surveyor's Jaw",
+      "sourcePins": {
+        "manual_source.json": "9e455630660d635a040c4bb05ddd30641768ab389f903bacda739a21773cfaf9",
+        "export_review.py": "9884a56ce6892df229c047d504f78d9239ead35d21cb4f6b930afbfc24684444"
+      },
+      "changedScalarFields": [
+        [
+          7,
+          "to",
+          2,
+          9.37,
+          9.34
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Left asymmetric broad palm actuator",
+          "b": "Left raised upper trim",
+          "side": "to",
+          "axis": 2,
+          "oldPlane": 9.37,
+          "oldOverlapArea": 0.929,
+          "newPlanes": [
+            9.37,
+            9.34
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_surveyors_jaw_held_v3_plane_review/models/item/review.json",
+      "javaModelSHA256": "cbd4bfbb1a15a104554aa1974fe670982be12219688a31f4f901f7d3bf17245a",
+      "atlasSHA256": "8f65b4d905a1661912436ee32dff8c0da64a7d4d976268f7c2778cfb76bc20f0",
+      "cuboids": 24,
+      "faces": 144,
+      "actualOfflineBlenderViews": {
+        "surveyors_jaw_held_v3-front.png": "ce541ab6e12c305c168da8c399c708cf1ab9dcd5ed1b356e523bc35c034039ec",
+        "surveyors_jaw_held_v3-rear.png": "0038c36df06b3075d4d9d41966ed40c77905f5614733d0c705d27520e1bc677b",
+        "surveyors_jaw_held_v3_plane_trial-front.png": "f7ecf2e2eea58420d2aa6c76a7bf5e4a08153b6e3ccb5a1ef1af8105d90517dd",
+        "surveyors_jaw_held_v3_plane_trial-rear.png": "7f3f18838257ec827fa2f01586eb1dc28d6651402e35cf22dcb96b298a1d16e7"
+      }
+    },
+    {
+      "family": "F024",
+      "name": "Hollowstone Focus",
+      "sourcePins": {
+        "manual_source.json": "b74712b327dbe4690165b19047e472a3c0e304313529bb68ca51f28477046c76",
+        "export_review.py": "25920fbd228aa2e30fcaeae5664db2b7bed9b9adb44f6b072ee73e43f4e464af"
+      },
+      "changedScalarFields": [
+        [
+          5,
+          "to",
+          2,
+          9.19,
+          9.16
+        ]
+      ],
+      "exactFormerCoincidentFaceWitnesses": [
+        {
+          "a": "Right thicker dark jamb",
+          "b": "Upper mineral crossing ridge",
+          "side": "to",
+          "axis": 2,
+          "oldPlane": 9.19,
+          "oldOverlapArea": 0.5208,
+          "newPlanes": [
+            9.19,
+            9.16
+          ]
+        }
+      ],
+      "allOtherGeometryUVDisplayAtlasIconUnchanged": true,
+      "priorGeometryProofUnchanged": true,
+      "javaModel": "assets/origins_hollowstone_focus_held_v2_plane_review/models/item/review.json",
+      "javaModelSHA256": "be9c381461957cde6715cbf08d2d643ab3e8c46566c8ef1c6b2a6deed087bcc0",
+      "atlasSHA256": "b9490ba8781337ddfd05a99bf7a27aff709394b1500e4c29cab146ac3fe6e382",
+      "cuboids": 18,
+      "faces": 108,
+      "actualOfflineBlenderViews": {
+        "hollowstone_focus_held_v2-front.png": "885da0be2f2bb2d7c197e1a037321b04bed3a05cf89d7ab2f19ebcf34eeda839",
+        "hollowstone_focus_held_v2-rear.png": "9d99aee2bd9f2573ae2615c0f99220f6df4785c1cb82ebe367b2702f8e7cd292",
+        "hollowstone_focus_held_v2_plane_trial-front.png": "7cf9b06539ca06517368890fb8bf41c50b58fe610b721a1f0e5654b58a71f078",
+        "hollowstone_focus_held_v2_plane_trial-rear.png": "966580bd3eba4367e1352e73d7bc3f351109c4dbca2d4885979fc41459b80831"
+      }
+    }
+  ],
+  "comparisonSHA256": "3926634881d77e0d2bba292d9d23d2bfed2e229a582234b6ad19444b7ca8fd39",
+  "noChangeToSmokeglassGlobeTrial": "No clearly superior visible change; current source retained.",
+  "nativeFramebufferClaimed": false
+}

@@ -1,0 +1,53 @@
+{
+  "archive": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "chunks": 16739,
+  "dryBlocks": 48571526,
+  "physicalParent": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "independentSources": {
+    "leegrass": {
+      "archive": "a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301",
+      "region": "region/r.1.0.mca",
+      "changedPackets": [
+        782,
+        783,
+        784,
+        814,
+        815,
+        816,
+        817,
+        846,
+        847,
+        848
+      ],
+      "newPackets": 8,
+      "addedNativeBlocks": 5805
+    },
+    "split-weir": {
+      "archive": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+      "region": "region/r.-2.1.mca",
+      "changedPackets": [
+        297,
+        298,
+        299,
+        329,
+        330,
+        331,
+        332,
+        361,
+        362,
+        363,
+        364
+      ],
+      "newPackets": 8,
+      "addedNativeBlocks": 14667
+    }
+  },
+  "unchangedRegions": 53,
+  "exactDisjointRegionComposition": true,
+  "oldOccupiedVoxelsOverwritten": 0,
+  "historicalCookCellsPreserved": true,
+  "nativeRuntimeVerified": false,
+  "visualApproval": false,
+  "byteIdenticalIndependentRepeat": true,
+  "allPreviouslyOccupiedNativeBlockNamesPreserved": true
+}

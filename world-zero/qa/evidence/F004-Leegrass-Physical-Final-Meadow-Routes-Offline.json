@@ -1,0 +1,12 @@
+{
+  "candidate": "a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301",
+  "parent": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "preservedSignedDistances": 42,
+  "unchangedRegions": 54,
+  "addedNativeBlocks": 5805,
+  "addedNativeColumns": 929,
+  "oldStancesPreserved": true,
+  "nativePlayer": false,
+  "visualApproval": false,
+  "retainedExactNamespacedBlockStates": 1435
+}

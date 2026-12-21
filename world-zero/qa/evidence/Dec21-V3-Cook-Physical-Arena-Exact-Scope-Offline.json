@@ -1,0 +1,94 @@
+{
+  "schema": "origins/assembled-world-symmetric-arenas-offline/1",
+  "geometry": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "manifest": "4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e",
+  "manifestScope": "full",
+  "sites": [
+    {
+      "site": "moraine",
+      "witnesses": 139,
+      "exactWitnesses": 139,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3",
+      "priorRegionSha256": "fd8e057b7fd263388bf6aaa2219399c16a00963518d0616178e14cd7e916e0e3"
+    },
+    {
+      "site": "cinderline",
+      "witnesses": 124,
+      "exactWitnesses": 124,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644",
+      "priorRegionSha256": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644"
+    },
+    {
+      "site": "iceglass",
+      "witnesses": 114,
+      "exactWitnesses": 114,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "81bd588e0e73ece89676d51583045db8c8a8e06ebd961ab6c4e9234f8b0f2327",
+      "priorRegionSha256": "81bd588e0e73ece89676d51583045db8c8a8e06ebd961ab6c4e9234f8b0f2327"
+    },
+    {
+      "site": "fulgar",
+      "witnesses": 135,
+      "exactWitnesses": 135,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "f770800543b19641c8e2794917d7c65ee5b615d78e592daba32e65161a3d751c",
+      "priorRegionSha256": "f770800543b19641c8e2794917d7c65ee5b615d78e592daba32e65161a3d751c"
+    },
+    {
+      "site": "blackglass",
+      "witnesses": 140,
+      "exactWitnesses": 140,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "c66d1b8c55e55fff2ec2eeeb23c320c799ec8178cfebf1e6989114dc6977e5e1",
+      "priorRegionSha256": "c66d1b8c55e55fff2ec2eeeb23c320c799ec8178cfebf1e6989114dc6977e5e1"
+    },
+    {
+      "site": "whiteout",
+      "witnesses": 118,
+      "exactWitnesses": 118,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "835727c587ec3aa3c11d60c06b94e48c7219d3cb5e74e2f7e673a0e7ac74b457",
+      "priorRegionSha256": "835727c587ec3aa3c11d60c06b94e48c7219d3cb5e74e2f7e673a0e7ac74b457"
+    },
+    {
+      "site": "thunderhead",
+      "witnesses": 141,
+      "exactWitnesses": 141,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "cd40dff1a6e5ec62fcc113590fc6c85cfe0f89a5d13a3a4a27b9150c4a18a2ed",
+      "priorRegionSha256": "cd40dff1a6e5ec62fcc113590fc6c85cfe0f89a5d13a3a4a27b9150c4a18a2ed"
+    },
+    {
+      "site": "ashencrown",
+      "witnesses": 127,
+      "exactWitnesses": 127,
+      "changedWitnesses": [],
+      "unloaded": 0,
+      "roomRegionBytesUnchanged": true,
+      "assembledRegionSha256": "234e521a1434ecf7e11a0e1da168f5684ad7e55edc591b72081035849c87e1fc",
+      "priorRegionSha256": "234e521a1434ecf7e11a0e1da168f5684ad7e55edc591b72081035849c87e1fc"
+    }
+  ],
+  "allWitnessesExact": true,
+  "totalWitnesses": 1038,
+  "newMapAuthority": false,
+  "actualNativeBattle": false,
+  "visualApproval": false,
+  "loadedChunkObserved": false
+}

@@ -1,0 +1,553 @@
+{
+  "combinedCodec": "0e51d64e680be3ffaaba27e13736238d036eb7a30a6ec1a1361c9c7cf6628724",
+  "combinedOfficialReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 18 chunks, 37 sections and 25,975 dry blocks.",
+  "geometry": {
+    "addedNativeBlocks": 14667,
+    "authoredFamilies": {
+      "ash runoff slope and clay fan": 14572,
+      "clustered fallen weir stone": 6,
+      "grounded wingwall shoulder": 16,
+      "old channel lip": 4,
+      "open dry sluice trace": 26,
+      "rooted old sluice crossbeam": 10,
+      "split weir dressed cheeks": 23,
+      "stone channel rim": 10
+    },
+    "bed": [
+      -837,
+      91,
+      687
+    ],
+    "bedToObserver": 8,
+    "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+    "changedPackets": [
+      297,
+      298,
+      299,
+      329,
+      330,
+      331,
+      332,
+      361,
+      362,
+      363,
+      364
+    ],
+    "codec": "f011ee84af45799424f5a426d4ce25dc7293258ff8197c05cbb57657b61f44e6",
+    "homeToBed": 73,
+    "homeToObserver": 65,
+    "installed": false,
+    "nativeClient": false,
+    "newNativeColumns": 1124,
+    "newPackets": 8,
+    "newReachableColumns": 1103,
+    "northRetreat": 51,
+    "observer": [
+      -843,
+      93,
+      685
+    ],
+    "oldHomePathDistancesExact": true,
+    "oldNorthTie": [
+      -879,
+      104,
+      670
+    ],
+    "oldReachableStances": 29765,
+    "oldSouthTie": [
+      -880,
+      104,
+      676
+    ],
+    "rayDistance": 7.097,
+    "region": "region/r.-2.1.mca",
+    "rootContacts": 49,
+    "source": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+    "southRetreat": 60,
+    "species": "F006 Rattata L1 review only",
+    "visualApproval": false
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 11 chunks, 24 sections and 15,602 dry blocks.",
+  "physicalCookAncestorDeltaComparison": {
+    "addedSiltNativeBlocks": 14638,
+    "authoredSilt": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+    "candidate": "61f83059c3e495eff12faee4ccb41c5208323b7e3b37a4056201a20ca153037d",
+    "codec": "5e111aaef15fee91bc4dc74ac6b6e0295b164785e736090d906eff72f804bb73",
+    "common": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+    "nativeClient": false,
+    "nativePacketConflictCount": 0,
+    "nativeVoxelConflictCount": 0,
+    "newPackets": 8,
+    "physicalCookParent": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+    "preservedCookCells": [
+      {
+        "material": "minecraft:podzol",
+        "xyz": [
+          -1029,
+          89,
+          624
+        ]
+      },
+      {
+        "material": "minecraft:brown_mushroom",
+        "xyz": [
+          -1029,
+          90,
+          624
+        ]
+      },
+      {
+        "material": "minecraft:podzol",
+        "xyz": [
+          -1027,
+          92,
+          590
+        ]
+      },
+      {
+        "material": "minecraft:brown_mushroom",
+        "xyz": [
+          -1027,
+          93,
+          590
+        ]
+      },
+      {
+        "material": "minecraft:podzol",
+        "xyz": [
+          -1015,
+          86,
+          631
+        ]
+      },
+      {
+        "material": "minecraft:brown_mushroom",
+        "xyz": [
+          -1015,
+          87,
+          631
+        ]
+      },
+      {
+        "material": "minecraft:podzol",
+        "xyz": [
+          -963,
+          98,
+          592
+        ]
+      },
+      {
+        "material": "minecraft:brown_mushroom",
+        "xyz": [
+          -963,
+          99,
+          592
+        ]
+      },
+      {
+        "material": "minecraft:moss_block",
+        "xyz": [
+          928,
+          69,
+          607
+        ]
+      },
+      {
+        "material": "minecraft:fern",
+        "xyz": [
+          928,
+          70,
+          607
+        ]
+      },
+      {
+        "material": "minecraft:moss_block",
+        "xyz": [
+          941,
+          66,
+          613
+        ]
+      },
+      {
+        "material": "minecraft:fern",
+        "xyz": [
+          941,
+          67,
+          613
+        ]
+      },
+      {
+        "material": "minecraft:moss_block",
+        "xyz": [
+          945,
+          68,
+          596
+        ]
+      },
+      {
+        "material": "minecraft:fern",
+        "xyz": [
+          945,
+          69,
+          596
+        ]
+      }
+    ],
+    "runtimeActivated": false,
+    "sharedRegionCookPackets": [
+      163,
+      224
+    ],
+    "sharedRegionSiltPackets": [
+      297,
+      298,
+      299,
+      329,
+      330,
+      331,
+      332,
+      361,
+      362,
+      363,
+      364
+    ],
+    "unchangedCookRegions": 54,
+    "visualApproval": false
+  },
+  "rebuildByteIdentical": true,
+  "rejectedV1": {
+    "geometry": {
+      "addedNativeBlocks": 14638,
+      "authoredFamilies": {
+        "ash runoff slope and clay fan": 14608,
+        "cistern weather index": 1,
+        "old channel lip": 4,
+        "split weir dressed cheeks": 25
+      },
+      "bed": [
+        -837,
+        91,
+        687
+      ],
+      "bedToObserver": 8,
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "changedPackets": [
+        297,
+        298,
+        299,
+        329,
+        330,
+        331,
+        332,
+        361,
+        362,
+        363,
+        364
+      ],
+      "codec": "7af6e7cfa6b8d378bfa3a9aa5f6237408734f35609c979cbb3d5eee8db996e9f",
+      "homeToBed": 73,
+      "homeToObserver": 65,
+      "installed": false,
+      "nativeClient": false,
+      "newNativeColumns": 1124,
+      "newPackets": 8,
+      "newReachableColumns": 1116,
+      "northRetreat": 51,
+      "observer": [
+        -843,
+        93,
+        685
+      ],
+      "oldHomePathDistancesExact": true,
+      "oldNorthTie": [
+        -879,
+        104,
+        670
+      ],
+      "oldReachableStances": 29765,
+      "oldSouthTie": [
+        -880,
+        104,
+        676
+      ],
+      "rayDistance": 7.097,
+      "region": "region/r.-2.1.mca",
+      "rootContacts": 49,
+      "source": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "southRetreat": 60,
+      "species": "F006 Rattata L1 review only",
+      "visualApproval": false
+    },
+    "reason": "large flat orange apron, generic twin pillars, featureless pure clay trench.",
+    "signedRoutes": {
+      "addedNativeBlocks": 14638,
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "exactOldVoxelsInChangedPackets": 935,
+      "nativePlayer": false,
+      "newColumns": 1124,
+      "parent": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "signedCookAwareRoutes": {
+    "addedNativeBlocks": 14667,
+    "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+    "exactOldVoxelsInChangedPackets": 935,
+    "globalCookAwareHomeToBed": 73,
+    "globalCookAwareHomeToObserver": 65,
+    "nativePlayer": false,
+    "newColumns": 1124,
+    "parent": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v1-eyes-01": {
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "images": {
+        "01-old-north-court-edge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -878.5,
+            105.62,
+            670.5
+          ],
+          "feet": [
+            -879,
+            104,
+            670
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 9538,
+          "sha256": "3f1abe5ab0e121003961a7e659c76e6cffdf619417948b6c79b810190d999e18"
+        },
+        "01-old-north-court-edge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -878.5,
+            105.62,
+            670.5
+          ],
+          "feet": [
+            -879,
+            104,
+            670
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 3982,
+          "sha256": "ab5b1284e96dcb02561da9caee5706110b63f424e33f9086fd86a21cc8858964"
+        }
+      }
+    },
+    "v1-eyes-02": {
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "images": {
+        "02-old-south-court-edge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -879.5,
+            105.62,
+            676.5
+          ],
+          "feet": [
+            -880,
+            104,
+            676
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 9538,
+          "sha256": "ab98d7ba28ff7336b47847cc5e56d410dd9a9a8f9e8f00923004dcaf6f0d580e"
+        },
+        "02-old-south-court-edge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -879.5,
+            105.62,
+            676.5
+          ],
+          "feet": [
+            -880,
+            104,
+            676
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 3982,
+          "sha256": "0c204e4546c7b1d2bedaceb4def80424b2312a2c13b5e1ac165e26fad593db11"
+        }
+      }
+    },
+    "v1-eyes-04": {
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -842.5,
+            94.62,
+            685.5
+          ],
+          "feet": [
+            -843,
+            93,
+            685
+          ],
+          "lookAt": [
+            -836.5,
+            91.4,
+            687.5
+          ],
+          "nativeFaces": 9538,
+          "sha256": "ea7cf9c9fdb5951d5548d46af7116c2dbbdfc7d460a30434a6d2687b1e99e725"
+        }
+      }
+    },
+    "v1-eyes-05": {
+      "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -854.5,
+            98.62,
+            681.5
+          ],
+          "feet": [
+            -855,
+            97,
+            681
+          ],
+          "lookAt": [
+            -848.5,
+            97,
+            683.5
+          ],
+          "nativeFaces": 9538,
+          "sha256": "4e4a5c21159afffeded068d4ca8c058d6c60c9a721c98437671990ad132d7047"
+        }
+      }
+    },
+    "v2-eyes-01": {
+      "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+      "images": {
+        "01-old-north-court-edge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -878.5,
+            105.62,
+            670.5
+          ],
+          "feet": [
+            -879,
+            104,
+            670
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 9588,
+          "sha256": "c7fa3e590791b9025b2ce234dbdd1989e5745c898a4dc0a05a8cea2a912abe66"
+        }
+      }
+    },
+    "v2-eyes-02": {
+      "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+      "images": {
+        "02-old-south-court-edge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -879.5,
+            105.62,
+            676.5
+          ],
+          "feet": [
+            -880,
+            104,
+            676
+          ],
+          "lookAt": [
+            -850.5,
+            97,
+            682.5
+          ],
+          "nativeFaces": 9588,
+          "sha256": "fb79376b2c1d480085839d6621344a6e30d9e9ceb95e22cd86e1a9f8058d2cf4"
+        }
+      }
+    },
+    "v2-eyes-04": {
+      "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -842.5,
+            94.62,
+            685.5
+          ],
+          "feet": [
+            -843,
+            93,
+            685
+          ],
+          "lookAt": [
+            -836.5,
+            91.4,
+            687.5
+          ],
+          "nativeFaces": 9588,
+          "sha256": "8cb7b04219538cac743cf02b082ffd7d48c8727d30cf4f1dc590d93ae45f0e95"
+        }
+      }
+    },
+    "v2-eyes-05": {
+      "candidate": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -854.5,
+            98.62,
+            681.5
+          ],
+          "feet": [
+            -855,
+            97,
+            681
+          ],
+          "lookAt": [
+            -848.5,
+            97,
+            683.5
+          ],
+          "nativeFaces": 9588,
+          "sha256": "b4ecb40511d88d770bd84850f623fe928693c3039c1381cacbf316f974688e88"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: direct V2 dark ash/material runnel and actual rooted timber crossbeam/sluice trace improve ruin, but observer still boxed in generic exposed bank, unfinished skyline, no native client or approved habitat."
+}

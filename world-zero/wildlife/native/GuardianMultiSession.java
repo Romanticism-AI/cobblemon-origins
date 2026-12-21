@@ -51,6 +51,9 @@ final class GuardianMultiSession {
         this.reservation=Objects.requireNonNull(reservation);this.arena=Objects.requireNonNull(arena);
         this.upstream=Objects.requireNonNull(upstream);
     }
+    boolean expired(){return !reservation.expires().isAfter(java.time.Instant.now())||evidence!=null&&!evidence.unexpired();}
+    GuardianMultiEvidence.Reservation reservation(){return reservation;}
+    GuardianMultiArena.Scope scope(){return arena.scope();}
     private long tick(){return reservation.world().method_8510();}
     static boolean scopeMatches(GuardianMultiArena.Scope exact,Optional<GuardianMultiArena.Scope> independent){
         return exact!=null&&independent!=null&&independent.filter(exact::equals).isPresent();

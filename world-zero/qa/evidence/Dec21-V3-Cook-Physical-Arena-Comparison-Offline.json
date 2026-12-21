@@ -1,7 +1,7 @@
 {
   "schema": "origins/assembled-world-symmetric-arenas-offline/1",
   "geometry": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
-  "manifest": "minecraft:air",
+  "manifest": "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416",
   "manifestScope": "v3-physical-comparison",
   "sites": [
     {

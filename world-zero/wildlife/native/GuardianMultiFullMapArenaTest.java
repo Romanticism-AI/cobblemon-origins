@@ -10,20 +10,26 @@ final class GuardianMultiFullMapArenaTest {
         catch(IOException correct){}
     }
     public static void main(String[] args)throws Exception{
-        Path old=Path.of(args[0]),v1=Path.of(args[1]),v3=Path.of(args[2]);
-        var a=GuardianMultiArena.FullMap.V1;var b=GuardianMultiArena.FullMap.V3;
-        denied(()->GuardianMultiArena.read(v1));denied(()->GuardianMultiArena.read(v3));
-        denied(()->GuardianMultiArena.reviewRows(old,a.scope));denied(()->GuardianMultiArena.reviewRows(old,b.scope));
-        denied(()->GuardianMultiArena.reviewRows(v1,b.scope));denied(()->GuardianMultiArena.reviewRows(v3,a.scope));
-        if(a.scope.equals(b.scope))throw new AssertionError("full maps must stay distinct");
-        if(GuardianMultiSession.scopeMatches(a.scope,java.util.Optional.empty())
-            ||GuardianMultiSession.scopeMatches(a.scope,java.util.Optional.of(b.scope))
-            ||GuardianMultiSession.scopeMatches(a.scope,java.util.Optional.of(GuardianMultiArena.ROOM_ONLY))
-            ||!GuardianMultiSession.scopeMatches(a.scope,java.util.Optional.of(a.scope)))
-            throw new AssertionError("independent installed world scope must be exact");
+        Path old=Path.of(args[0]);
+        var a=GuardianMultiArena.FullMap.V1;var b=GuardianMultiArena.FullMap.V3;var c=GuardianMultiArena.FullMap.V3_PHYSICAL;
+        var manifests=java.util.Map.of(a,Path.of(args[1]),b,Path.of(args[2]),c,Path.of(args[3]));
+        int substitutions=0;
+        for(var selected:manifests.keySet()){
+            denied(()->GuardianMultiArena.read(manifests.get(selected)));substitutions++;
+            denied(()->GuardianMultiArena.reviewRows(old,selected.scope));substitutions++;
+            for(var other:manifests.keySet())if(other!=selected){
+                denied(()->GuardianMultiArena.reviewRows(manifests.get(other),selected.scope));substitutions++;
+                if(GuardianMultiSession.scopeMatches(selected.scope,java.util.Optional.of(other.scope)))
+                    throw new AssertionError("crossed independent scope");
+            }
+            if(GuardianMultiSession.scopeMatches(selected.scope,java.util.Optional.empty())
+                ||GuardianMultiSession.scopeMatches(selected.scope,java.util.Optional.of(GuardianMultiArena.ROOM_ONLY))
+                ||!GuardianMultiSession.scopeMatches(selected.scope,java.util.Optional.of(selected.scope)))
+                throw new AssertionError("independent installed world scope must be exact");
+        }
         int cases=0;
-        for(var pair:java.util.Map.of(a.scope,v1,b.scope,v3).entrySet()){
-            var rows=GuardianMultiArena.reviewRows(pair.getValue(),pair.getKey());
+        for(var pair:manifests.entrySet()){
+            var rows=GuardianMultiArena.reviewRows(pair.getValue(),pair.getKey().scope);
             if(rows.size()!=8)throw new AssertionError("full map rows");
             for(var row:rows.values()){
                 if(!GuardianMultiArena.witnesses(row,row.witnesses()::get))throw new AssertionError("exact full witness");
@@ -36,19 +42,23 @@ final class GuardianMultiFullMapArenaTest {
                 }
             }
         }
-        var cinder=GuardianMultiArena.reviewRows(v1,a.scope).get("cinderline");
+        var cinder=GuardianMultiArena.reviewRows(manifests.get(a),a.scope).get("cinderline");
         if(!cinder.witnesses().get(new GuardianMultiArena.Cell(-1694,94,1242)).equals("minecraft:tuff_bricks")
             ||!cinder.witnesses().get(new GuardianMultiArena.Cell(-1694,94,1243)).equals("minecraft:polished_tuff")
             ||!cinder.witnesses().get(new GuardianMultiArena.Cell(-1694,94,1244)).equals("minecraft:tuff_bricks"))
             throw new AssertionError("new exact material mismatch");
-        if(args.length==5){
-            Path map1=Path.of(args[3]),map3=Path.of(args[4]);
-            if(!GuardianMultiArena.readFull(v1,map1,a).scope().equals(a.scope)
-                ||!GuardianMultiArena.readFull(v3,map3,b).scope().equals(b.scope))throw new AssertionError("wrong full scope");
-            denied(()->GuardianMultiArena.readFull(v1,map3,a));denied(()->GuardianMultiArena.readFull(v3,map1,b));
-            denied(()->GuardianMultiArena.readFull(v3,map1,a));denied(()->GuardianMultiArena.readFull(v1,map3,b));
-            System.out.println("PASS exact full source archives, crossed archive and manifest rejected");
+        if(args.length==7){
+            var archives=java.util.Map.of(a,Path.of(args[4]),b,Path.of(args[5]),c,Path.of(args[6]));
+            for(var selected:archives.keySet()){
+                if(!GuardianMultiArena.readFull(manifests.get(selected),archives.get(selected),selected).scope().equals(selected.scope))
+                    throw new AssertionError("wrong explicit full scope");
+                for(var other:archives.keySet())if(other!=selected){
+                    denied(()->GuardianMultiArena.readFull(manifests.get(selected),archives.get(other),selected));
+                    denied(()->GuardianMultiArena.readFull(manifests.get(other),archives.get(selected),selected));
+                }
+            }
+            System.out.println("PASS exact three full source archives, crossed archives/manifests rejected");
         }
-        System.out.println("PASS "+cases+" full-map native witness/refusal cases, six map-scope substitutions denied");
+        System.out.println("PASS "+cases+" full-map native witness/refusal cases, "+substitutions+" map-scope substitutions denied");
     }
 }

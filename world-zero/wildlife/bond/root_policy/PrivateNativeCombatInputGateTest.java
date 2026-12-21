@@ -28,6 +28,12 @@ public final class PrivateNativeCombatInputGateTest{
             ||c.dispatchWitness(new Object(),Skill.WISH,Phase.DELIVERY,0))throw new AssertionError();
         try{PrivateNativeCombatInputGate.iceBeam(null,null,null,null,VanilliteIceBeam.Variant.BASE);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.ICE_BEAM.windup!=9||Skill.ICE_BEAM_NOZZLE.windup!=6||Skill.ICE_BEAM.role!=Role.MAGE||Skill.ICE_BEAM_NOZZLE.role!=Role.MAGE)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.supersonic(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeCombatInputGate.echoLock(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.SUPERSONIC.windup!=4||Skill.ECHO_LOCK.windup!=8||Skill.SUPERSONIC.role!=Role.HUNTER||Skill.ECHO_LOCK.role!=Role.HUNTER)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.polarity(null,null,null,null,BeldumPolarity.Skill.POSITIVE);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.POSITIVE_CHARGE.windup!=5||Skill.NEGATIVE_CHARGE.windup!=5||Skill.FIELD_BREAK.windup!=11
+            ||Skill.POSITIVE_CHARGE.role!=Role.MAGE||Skill.NEGATIVE_CHARGE.role!=Role.MAGE||Skill.FIELD_BREAK.role!=Role.MAGE)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }
 }

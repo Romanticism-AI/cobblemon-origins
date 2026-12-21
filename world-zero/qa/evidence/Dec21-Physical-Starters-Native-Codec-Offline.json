@@ -1,0 +1,11 @@
+{
+  "archive": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+  "officialServerSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "decodedChunks": 16739,
+  "decodedSections": 35584,
+  "decodedDryBlocks": 48571526,
+  "officialRegionFileNBTBlockStateCodec": true,
+  "nativeClientObserved": false,
+  "serverStarted": false,
+  "mountAuthorized": false
+}

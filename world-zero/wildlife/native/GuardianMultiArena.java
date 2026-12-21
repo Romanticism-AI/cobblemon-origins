@@ -21,7 +21,9 @@ final class GuardianMultiArena {
         V1("860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
            "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003"),
         V3("f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
-           "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416");
+           "e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416"),
+        V3_PHYSICAL("9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+                    "4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e");
         final Scope scope;
         FullMap(String map,String manifest){scope=new Scope(map,manifest);}
     }

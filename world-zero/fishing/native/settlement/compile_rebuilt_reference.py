@@ -425,6 +425,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'ashford_ekans').glob('*.java'))
             sources+=sorted((wildlife/'native'/'moraine_starly').glob('*.java'))
             sources+=sorted((wildlife/'native'/'reedlock_weedle').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'leegrass_pidgey').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -787,6 +788,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     if token not in binding:raise ValueError('Missing shared native hunt occupancy '+controller+': '+token)
             hunt_control={'typedSharedHuntControlSha256':sha((out/'origins/hunt/control/HuntControlSlots.class').read_bytes()),
                 'sharedHuntControlLiveCallbacksDispatched':False,
+                'leegrassPidgeyAlertOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.leegrass.pidgey.PidgeyAlertWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'leegrassPidgeyMounted':False,
                 'sharedHuntControlTests':subprocess.check_output([java,'-ea','-cp',str(out),
                     'origins.hunt.control.HuntControlSlotsTest'],cwd=root,text=True,timeout=15).strip(),
                 'sharedHuntReturnTests':subprocess.check_output([java,'-ea','-cp',str(out),
@@ -1500,6 +1504,21 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('F030 one native field hit + receipt boundary drift')
             warrior_transform['iceBeamNativeSingleHitCall']=True
             warrior_transform['iceBeamNativeMounted']=False
+            warrior_transform['zubatNativeSupersonicClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeZubatSupersonicTest'],cwd=root,text=True,timeout=15).strip()
+            sonar_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeZubatSupersonic$HostImpl'],text=True,timeout=15)
+            if sonar_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in sonar_writer or 'NativeZubatSupersonic.receipt:' not in sonar_writer:
+                raise ValueError('F032 exact single native outward/lock field hit ABI drift')
+            warrior_transform['zubatNativeSingleDamageCall']=True
+            warrior_transform['zubatNativeEchoReturnMounted']=False
+            warrior_transform['zubatNativeFletchActivated']=False
+            warrior_transform['beldumNativePolarityClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeBeldumPolarityTest'],cwd=root,text=True,timeout=15).strip()
+            polarity_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeBeldumPolarity$HostImpl'],text=True,timeout=15)
+            if polarity_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in polarity_writer or 'NativeBeldumPolarity.receipt:' not in polarity_writer:
+                raise ValueError('F034 once-per-prepared-target native field receipt boundary drift')
+            warrior_transform['beldumNativeSingleCallPerTarget']=True
+            warrior_transform['beldumNativePolarityMounted']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

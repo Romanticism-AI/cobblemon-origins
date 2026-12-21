@@ -24,9 +24,19 @@ final class GuardianMultiReviewReceiptTest {
             throw new AssertionError("full review HMAC cross-language vector");
         try{GuardianMultiReviewReceipt.canonicalFull(full,v3);throw new AssertionError("crossed full review");}
         catch(IllegalArgumentException correctlyDenied){}
+        try{GuardianMultiReviewReceipt.canonicalFull(full,GuardianMultiArena.FullMap.V3_PHYSICAL.scope);throw new AssertionError("crossed physical review");}
+        catch(IllegalArgumentException correctlyDenied){}
         try{GuardianMultiReviewReceipt.canonical(full);throw new AssertionError("full review as legacy");}
         catch(IllegalArgumentException correctlyDenied){}
         try{GuardianMultiReviewReceipt.canonicalFull(r,v1);throw new AssertionError("legacy as full review");}
+        catch(IllegalArgumentException correctlyDenied){}
+        var physical=GuardianMultiArena.FullMap.V3_PHYSICAL.scope;
+        var physicalReview=new GuardianMultiEvidence.Review("whiteout","a".repeat(32),u(7),u(1),u(2),u(3),u(4),u(5),u(6),
+            4,5,Instant.ofEpochSecond(130),"attack","heal",physical);
+        if(!GuardianMultiReviewReceipt.mac(key,GuardianMultiReviewReceipt.canonicalFull(physicalReview,physical)).equals(
+            "5d30d5d5d7357f815ca3cb69f246a8028ee1a9b532365d7b8427a1c782c96389"))
+            throw new AssertionError("physical review HMAC cross-language vector");
+        try{GuardianMultiReviewReceipt.canonicalFull(physicalReview,v3);throw new AssertionError("physical scope as V3");}
         catch(IllegalArgumentException correctlyDenied){}
         System.out.println("PASS: separate symmetric review canonical HMAC vector and contribution modes");
     }

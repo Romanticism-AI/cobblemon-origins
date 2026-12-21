@@ -116,6 +116,41 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler polarity(MinecraftServer s,class_3218 w,class_3222 a,NativeBeldumPolarity c,BeldumPolarity.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing Beldum polarity controller");
+        var skill=switch(ability){case POSITIVE->Skill.POSITIVE_CHARGE;case NEGATIVE->Skill.NEGATIVE_CHARGE;case BREAK->Skill.FIELD_BREAK;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?BeldumPolarity.Step.AIM:BeldumPolarity.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==BeldumPolarity.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==BeldumPolarity.State.SETTLED)return r.targets()>0?Effect.APPLIED:Effect.NO_CHANGE;
+            if(p==Phase.FINISH&&r.state()==BeldumPolarity.State.EMPTY)return Effect.NO_CHANGE;
+            return r.state()==BeldumPolarity.State.UNKNOWN||r.state()==BeldumPolarity.State.OFF?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler supersonic(MinecraftServer s,class_3218 w,class_3222 a,NativeZubatSupersonic c){
+        if(c==null)throw new IllegalArgumentException("missing Supersonic controller");
+        return bind(Skill.SUPERSONIC,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH&&p!=Phase.DELIVERY)return Effect.REFUSED;
+            var r=c.action(cue,t,p==Phase.START?ZubatSupersonic.Phase.SEND_AIM:p==Phase.FINISH?ZubatSupersonic.Phase.SEND:ZubatSupersonic.Phase.RETURN);
+            if(p==Phase.START&&r.status()==ZubatSupersonic.Status.WINDUP&&c.pendingDue(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.status()==ZubatSupersonic.Status.SENT&&r.due()==cue.due()+13&&c.returnDue(cue)==r.due())return Effect.HIT_WITH_RETURN;
+            if(p==Phase.DELIVERY&&r.status()==ZubatSupersonic.Status.ECHO)return Effect.MARKED;
+            if(r.status()==ZubatSupersonic.Status.MISS||p==Phase.DELIVERY&&r.status()==ZubatSupersonic.Status.EMPTY)return Effect.NO_CHANGE;
+            return r.status()==ZubatSupersonic.Status.OFF||r.status()==ZubatSupersonic.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler echoLock(MinecraftServer s,class_3218 w,class_3222 a,NativeZubatSupersonic c){
+        if(c==null)throw new IllegalArgumentException("missing Echo Lock controller");
+        return bind(Skill.ECHO_LOCK,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.action(cue,t,p==Phase.START?ZubatSupersonic.Phase.LOCK_AIM:ZubatSupersonic.Phase.LOCK);
+            if(p==Phase.START&&r.status()==ZubatSupersonic.Status.WINDUP&&c.pendingDue(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.status()==ZubatSupersonic.Status.LOCKED)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.status()==ZubatSupersonic.Status.MISS)return Effect.NO_CHANGE;
+            return r.status()==ZubatSupersonic.Status.OFF||r.status()==ZubatSupersonic.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler iceBeam(MinecraftServer s,class_3218 w,class_3222 a,NativeVanilliteIceBeam c,VanilliteIceBeam.Variant variant){
         if(c==null||variant==null)throw new IllegalArgumentException("missing Ice Beam controller/variant");
         var skill=variant==VanilliteIceBeam.Variant.BASE?Skill.ICE_BEAM:Skill.ICE_BEAM_NOZZLE;

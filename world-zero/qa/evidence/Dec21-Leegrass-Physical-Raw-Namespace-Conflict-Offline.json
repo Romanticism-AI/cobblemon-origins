@@ -1,0 +1,263 @@
+{
+  "schema": "origins/leegrass-raw-material-namespace-conflict/1",
+  "parent": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "candidate": "096659d42d498de388796b37e9898265e881354776904b40e86140d940bfa652",
+  "region": "region/r.1.0.mca",
+  "changedOriginalMaterialStrings": 1435,
+  "allDefaultNamespaceSpellingsOnly": true,
+  "samples": [
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        391
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        742,
+        64,
+        392
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        392
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        740,
+        64,
+        393
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        741,
+        64,
+        393
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        742,
+        64,
+        393
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        393
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        739,
+        64,
+        394
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        740,
+        64,
+        394
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        741,
+        64,
+        394
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        742,
+        64,
+        394
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        394
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        738,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        739,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        740,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        741,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        742,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        395
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        737,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        738,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        739,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        740,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        741,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        742,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    },
+    {
+      "packet": 782,
+      "at": [
+        743,
+        64,
+        396
+      ],
+      "original": "minecraft:stone",
+      "candidate": "stone"
+    }
+  ],
+  "nativeRegistrySemanticEquivalenceNotAssumed": true,
+  "combinedCandidateRejected": true,
+  "runtimeMountAuthorized": false
+}

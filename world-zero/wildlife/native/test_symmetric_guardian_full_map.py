@@ -15,19 +15,23 @@ from symmetric_guardian_fixture_promotion import FixturePromotion
 ROOT=Path(__file__).resolve().parents[2]/'encounters/native_pair'
 V1=os.environ.get('ORIGINS_SYMMETRIC_FULL_V1')
 V3=os.environ.get('ORIGINS_SYMMETRIC_FULL_V3')
+PHYSICAL=os.environ.get('ORIGINS_SYMMETRIC_FULL_V3_PHYSICAL')
 class FullScopeTests(unittest.TestCase):
     def test_exact_manifest_pins_distinct(self):
         for version,(m,pin) in FULL_MAPS.items():
             self.assertEqual(hashlib.sha256((ROOT/f'guardian_multi_arenas-full-{version.lower()}.json').read_bytes()).hexdigest(),pin)
-        self.assertNotEqual(FULL_MAPS['V1'],FULL_MAPS['V3'])
+        self.assertEqual(len(set(FULL_MAPS.values())),3)
     @unittest.skipUnless(V1 and V3,'actual full map source archives unavailable')
     def test_actual_full_archives_signed_draft_review_key_and_map_isolation(self):
         archives={'V1':Path(V1),'V3':Path(V3)}
+        if PHYSICAL:archives['V3-PHYSICAL']=Path(PHYSICAL)
         paths={version:ROOT/f'guardian_multi_arenas-full-{version.lower()}.json' for version in FULL_MAPS}
-        for version,other in (('V1','V3'),('V3','V1')):
+        pairs=[('V1','V3'),('V3','V1')]
+        if PHYSICAL:pairs.extend([('V3-PHYSICAL','V1'),('V3-PHYSICAL','V3')])
+        for version,other in pairs:
             with self.subTest(version=version),tempfile.TemporaryDirectory() as tmp:
                 path=Path(tmp)/'actual.sqlite';s=Scheduler(path,catalog(),fixture=True)
-                site='moraine' if version=='V1' else 'whiteout'
+                site={'V1':'moraine','V3':'whiteout','V3-PHYSICAL':'ashencrown'}[version]
                 try:
                     a=CanonicalPartyAdmission(s,KEY,{WORLD:Scope(DEPLOY,500,502)},fixture=True)
                     self.assertTrue(a.register_scope(WORLD));prereqs(s,site);status,g=a.admit(*packet(site),30,2000)
@@ -35,8 +39,8 @@ class FullScopeTests(unittest.TestCase):
                     for i in range(3):
                         self.assertEqual(s.record(Proof(g.run+str(i),g.run,u(1),PHASES[i],SOURCES[i],30+i),WORLD,30+i),'advanced')
                     self.assertTrue(s.bind_native_entity(g.run,u(103),WORLD,33))
-                    draft_key=(b'1' if version=='V1' else b'3')*32
-                    review_key=(b'A' if version=='V1' else b'B')*32
+                    draft_key={'V1':b'1','V3':b'3','V3-PHYSICAL':b'P'}[version]*32
+                    review_key={'V1':b'A','V3':b'B','V3-PHYSICAL':b'E'}[version]*32
                     with self.assertRaises(ValueError):FullMapDraftIssuer(a,draft_key,version,archives[other],paths[version],fixture=True)
                     with self.assertRaises(ValueError):FullMapDraftIssuer(a,draft_key,version,archives[version],paths[other],fixture=True)
                     d=FullMapDraftIssuer(a,draft_key,version,archives[version],paths[version],fixture=True)
@@ -73,7 +77,7 @@ class FullScopeTests(unittest.TestCase):
                     promotion=FixturePromotion(s,inbox,fixture=True)
                     self.assertEqual(promotion.promote(g.run,WORLD,36),'fixture-promoted')
                     self.assertEqual(promotion.promote(g.run,WORLD,36),'repeat')
-                    if site=='whiteout':
+                    if site!='moraine':
                         self.assertEqual(s.record(Proof('early-return',g.run,u(1),'return','server-spatial',37),WORLD,37),'rejected')
                         self.assertEqual(s.record(Proof('one-egg',g.run,u(1),'egg','server-ritual',37,participants=(u(1),)),WORLD,37),'rejected')
                         self.assertEqual(s.record(Proof('pair-egg',g.run,u(1),'egg','server-ritual',37,participants=(u(1),u(2))),WORLD,37),'advanced')

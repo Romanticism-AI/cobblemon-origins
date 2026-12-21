@@ -1,0 +1,31 @@
+"""Compare all 29 existing physical resource guard states after exact starter composition."""
+from argparse import ArgumentParser
+from pathlib import Path
+from zipfile import ZipFile
+import json,sys
+from audit_expanded_runtime_block_contracts import digest,reader,need,CANDIDATES,WORLD
+sys.path.insert(0,str(WORLD/'economy'))
+import audit_current_regional_cook_geometry as cook
+BASE='9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b'
+TARGET=CANDIDATES['physical-starter-combined']
+def audit(review,base,target):
+    need(digest(base)==BASE and digest(target)==TARGET,'exact physical lineage required')
+    fixed,relative,_=cook.extract(review.read_bytes(),relocated=True)
+    changes=[];counts={'exact':0,'changed':0}
+    with ZipFile(base) as a,ZipFile(target) as b:
+        previous,after=reader(a,cook_plants=True),reader(b,cook_plants=True)
+        for (source,kind,pos,block),refs in sorted(fixed.items()):
+            old,new=previous(pos),after(pos);x,y=cook.truth(kind,block,old),cook.truth(kind,block,new)
+            if old==new and x is not None and x==y:counts['exact']+=1
+            else:
+                counts['changed']+=1
+                changes.append({'source':source,'at':pos,'expected':block,'before':old,'after':new,'beforeTruth':x,'afterTruth':y,'refs':refs})
+    return {'schema':'origins/physical-starters-runtime-guard-compare/1','physicalSource':BASE,'geometry':TARGET,'optionalReview':cook.NOOK_REVIEW,
+        'fixedOccurrences':sum(map(len,fixed.values())),'fixedUnique':len(fixed),'relativeOccurrences':len(relative),
+        'status':counts,'changes':changes,'runtimeMounted':False,'nativeGameplay':False,'visualApproval':False}
+if __name__=='__main__':
+    p=ArgumentParser(description=__doc__)
+    for n in ('review','base','target','out'):p.add_argument(n,type=Path)
+    a=p.parse_args();d=audit(a.review,a.base,a.target)
+    with a.out.open('x') as f:json.dump(d,f,indent=2);f.write('\n')
+    need(d['status']=={'exact':1482,'changed':0} and d['fixedOccurrences']==1983,'starter geometry changed physical resource guards')

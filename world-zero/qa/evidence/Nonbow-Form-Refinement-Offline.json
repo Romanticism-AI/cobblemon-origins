@@ -1,0 +1,79 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "sourceSHA256": "e285840b31f8492341dc788ca12aecf63c7842cf52232c6c6edc713d2bdd34f8",
+  "guiProjectionScope": "all six Euler orders; mathematical bounds, not native rendering",
+  "items": [
+    {
+      "family": "F009",
+      "name": "Twinfin Glaive",
+      "reason": "Replace blunt cylindrical fork ends with broad asymmetrical tapered fin-blades and visibly thin edge/tips; preserve entire haft, collars, shoulders, sockets and old material atlas.",
+      "sourcePins": {
+        "manual_source.json": "21160566dcf4e1fdcaffeaa0733df774f186cee37a18f0191dcc03bf39b401ab",
+        "export_review.py": "8f3c28e28decb521738118bd9adeeb51568b881ba2305ab3832727508675d694"
+      },
+      "retainedOriginalCuboids": 10,
+      "newCuboids": 11,
+      "connectedCuboids": 21,
+      "oldApertureWitnessPoints": 27,
+      "atlasByteIdentical": true,
+      "priorGUIScale": 1.08,
+      "candidateGUIScale": 0.95,
+      "priorMinConservativeMargin": 0.9195,
+      "newMinConservativeMargin": 0.8647,
+      "nativeClientObserved": false,
+      "javaModel": "assets/origins_twinfin_glaive_form_refinement/models/item/form.json",
+      "javaModelSHA256": "e3052ba83cdb3980445bf775ea75a2cc6c1502707d891a385e044da5c9caf4ff",
+      "atlasSHA256": "07184b067f1b09538ae90fc43daf32883cf3765c44070c1ecf40aa621a97e020",
+      "cuboids": 21,
+      "faces": 126,
+      "offlineBlenderActualViews": {
+        "twinfin_glaive-front.png": "cef236bd0bbb15cbc03de96276e11990dc76c76cc936b1433e181257d292d81e",
+        "twinfin_glaive-rear.png": "2d01d454f465d2818f72046cfca90d8547fde789bb81fc151a140b6a0c92330d",
+        "twinfin_glaive-gui.png": "9fa43ea7d28242e4c063d5d9f698bbedc859d70f0f9d3312315a6896161f5901",
+        "twinfin_glaive_v4-front.png": "2e7e0df3bdf029c2264d6f546a30146092df0864c6873bf1288537a4a9077104",
+        "twinfin_glaive_v4-rear.png": "569485ef34d007c0d234304fb49cfc4b14ce6ac59014c7a1c9d40ea705df0765",
+        "twinfin_glaive_v4-gui.png": "fb1db1c396e2aa8989b3607b97647e2b3c1e6f07c0727870faabef25ea7baa83"
+      },
+      "stockFreeOfflineReviewSHA256": "bdcd4d1c1dafc42bf55997f0191596e1f81d7c6f8f2b47a29c644aa74a298442",
+      "rejectedEarlierFormTrials": 2
+    },
+    {
+      "family": "F065",
+      "name": "Cinderrail Focus",
+      "reason": "Raise exposed faceted blackglass ember crystal above paired refractory rails to distinguish arcane focus from tuning fork; keep original grip, rails, vents, all atlas materials.",
+      "sourcePins": {
+        "manual_source.json": "125b93bd8c2b17e7f53a6639a84dc839b2047bf69c25f8ca2553af108b8a5e83",
+        "export_review.py": "a8ca106e8ed1f2248d3828aaa3583c146b7831fa3ce3afe0c46066295d08ac80"
+      },
+      "retainedOriginalCuboids": 25,
+      "newCuboids": 5,
+      "connectedCuboids": 30,
+      "oldApertureWitnessPoints": 54,
+      "atlasByteIdentical": true,
+      "priorGUIScale": 1.03,
+      "candidateGUIScale": 1.03,
+      "priorMinConservativeMargin": 1.6704,
+      "newMinConservativeMargin": 1.5649,
+      "nativeClientObserved": false,
+      "javaModel": "assets/origins_cinderrail_focus_form_refinement/models/item/form.json",
+      "javaModelSHA256": "bf6a01a34908b07a565d7c18166fe365a291e2f8de7e861b507e34c653b2ac6d",
+      "atlasSHA256": "51d5c1002f11d651aa28f2ff6f182bb6b45eaa1bfd72b2659b9c61d3f8bf087a",
+      "cuboids": 30,
+      "faces": 180,
+      "offlineBlenderActualViews": {
+        "cinderrail_focus-front.png": "b73eb8e952415537fd22ea9d629c3ca37069135568ce82eb659cc529ede0912e",
+        "cinderrail_focus-rear.png": "870a4307989d56e2804eaed3963e74490647af357607fcad27f1096cba24f13b",
+        "cinderrail_focus-gui.png": "9c154071ddf6b725f1fb9660f368d85005862a75cf35a65536365c9a99c40e31",
+        "cinderrail_focus_v2-front.png": "ebf654b5100e85fdd393c12a60d284bb716c384280aa8fa3d06e82f7a979faf9",
+        "cinderrail_focus_v2-rear.png": "6c29e89ca875b802b2218f63dd8b71ad4cdf5ef484bae7d494a6ce6ae0a30053",
+        "cinderrail_focus_v2-gui.png": "d5fd2ce447afa472822ab973595b77ed5869ca2bf718074e269a50044b8b0a04"
+      },
+      "stockFreeOfflineReviewSHA256": "47fe2b69265193b5482f0d4e20daea19ab220c4d6654142d445ab74409b75776",
+      "rejectedEarlierFormTrials": 0
+    }
+  ],
+  "nativeFramebufferClaimed": false
+}

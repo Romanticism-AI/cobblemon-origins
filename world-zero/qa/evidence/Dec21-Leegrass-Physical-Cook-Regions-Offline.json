@@ -1,0 +1,15 @@
+{
+  "geometry": "096659d42d498de388796b37e9898265e881354776904b40e86140d940bfa652",
+  "priorPhysicalGeometry": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b",
+  "changedRegions": [
+    "region/r.1.0.mca"
+  ],
+  "allThreeCookRegionsByteExact": true,
+  "cookPhysicalRegionSHA256": {
+    "region/r.-2.1.mca": "ac85e0471171bf8313cf4eec806697b8131b10c877f32661d9f225fac0bbc159",
+    "region/r.-3.1.mca": "9b154eaa2e567436c1764ac8a8e1bb655fea05a95db037baf0848d4a90a8fd83",
+    "region/r.1.1.mca": "276c7e039bb76a6d43912e0b763a7049880fb72bafacb878a3f1236044905318"
+  },
+  "runtimeMounted": false,
+  "nativeGameplay": false
+}

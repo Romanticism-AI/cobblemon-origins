@@ -1,0 +1,16 @@
+{
+  "nativePlayer": false,
+  "visualApproval": false,
+  "installed": false,
+  "codecSha256": "84d9ee05875a0545298524e16fb7310d99b71b2f946acfdba2c6a7426137731a",
+  "officialReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 10 chunks, 12 sections and 7,240 dry blocks.",
+  "strictTypedAssertions": 218,
+  "sharedAssertions": 80,
+  "nativeRemapSha256": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "nativeControllerClassSha256": "451453772b4d440fd6950f4bea4b241bf9914a6adb5b2628e10520a048ea27a1",
+  "visualDecision": "HOLD: sparse green meadow, blocky trees, grey exterior perimeter",
+  "retainedExactRawBlockStateEntries": 1435,
+  "rejectedSupersededWriter": "Initial 81d47441 and 096659d4 normalized native names before chunk authoring; both are rejected, superseded by exact fully namespaced raw states.",
+  "byteExactRepeatBoth": true,
+  "namespaceRegressionTests": 2
+}

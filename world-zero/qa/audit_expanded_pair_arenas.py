@@ -11,12 +11,13 @@ import json
 from audit_expanded_runtime_block_contracts import CANDIDATES,reader,need,digest
 PIN='12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a'
 FULL={'ashford-cave-final-v1':'203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003',
-      'ashford-cave-final-v3':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416'}
+      'ashford-cave-final-v3':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
+      'ashford-v3-cinder-nook-physical':'4950f45981f431d01eb68b07bbb3905b0d9929f20ee1fc8d7bd7f2836cbe3b0e'}
 SITES={'moraine','cinderline','iceglass','fulgar','blackglass','whiteout','thunderhead','ashencrown'}
 def audit(world,manifest,revision,scope='historical'):
     need(scope!='v3-physical-comparison' or revision=='ashford-v3-cinder-nook-physical','comparison requires exact physical successor')
-    expected=PIN if scope=='historical' else FULL.get('ashford-cave-final-v3' if scope=='v3-physical-comparison' and revision=='ashford-v3-cinder-nook-physical' else revision)
-    need(expected is not None and digest(world)==CANDIDATES[revision] and digest(manifest)==expected,'exact reviewed inputs required')
+    manifest_pin=PIN if scope=='historical' else FULL.get('ashford-cave-final-v3' if scope=='v3-physical-comparison' and revision=='ashford-v3-cinder-nook-physical' else revision)
+    need(manifest_pin is not None and digest(world)==CANDIDATES[revision] and digest(manifest)==manifest_pin,'exact reviewed inputs required')
     doc=json.loads(manifest.read_bytes());rows=doc['rows']
     if scope!='historical':
         scope_revision='ashford-cave-final-v3' if scope=='v3-physical-comparison' else revision
@@ -38,7 +39,7 @@ def audit(world,manifest,revision,scope='historical'):
                'roomRegionBytesUnchanged':actual_region==row['regionSha256'],'assembledRegionSha256':actual_region,
                'priorRegionSha256':row['regionSha256']})
     return {'schema':'origins/assembled-world-symmetric-arenas-offline/1','geometry':CANDIDATES[revision],
-            'manifest':expected,'manifestScope':scope,'sites':results,'allWitnessesExact':all(not r['changedWitnesses'] for r in results),
+            'manifest':manifest_pin,'manifestScope':scope,'sites':results,'allWitnessesExact':all(not r['changedWitnesses'] for r in results),
             'totalWitnesses':sum(r['witnesses'] for r in results),'newMapAuthority':False,
             'actualNativeBattle':False,'visualApproval':False,'loadedChunkObserved':False}
 if __name__=='__main__':

@@ -10,14 +10,14 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11);
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
     enum Direction { NONE, LEFT, RIGHT, BACK }
     enum Phase { START, FINISH, PULSE, DELIVERY }
-    enum Effect { STARTED, MORE_PULSES, DELAYED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
-    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum Effect { STARTED, MORE_PULSES, DELAYED, HIT_WITH_RETURN, MARKED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, HIT_WITH_RETURN, MARKED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
     record Scope(Object server,Object world,Object actor,Object connection,Object session,Object life,Object profile,
                  Object room,Object bond,UUID account,UUID specimen,String family,Role role,Object affinity){
         boolean valid(){return server!=null&&world!=null&&actor!=null&&connection!=null&&session!=null&&life!=null&&profile!=null&&room!=null
@@ -52,7 +52,7 @@ final class PrivateCombatInputScheduler {
     private boolean current(int t){return enabled&&!closed&&Thread.currentThread()==worker&&t>=0&&t>=clock;}
     private void release(boolean cancel){var c=pending;pending=null;boolean didBegin=began;began=false;pulseOrdinal=0;nextPulseTick=-1;
         if(cancel&&didBegin&&c!=null)try{c.handler.cancel();}catch(RuntimeException|LinkageError unknown){closed=true;}}
-    private int deliveryDue(){return deferred==null?-1:deferred.due+40;}
+    private int deliveryDue(){return deferred==null?-1:deferred.due+(deferred.request.skill==Skill.SUPERSONIC?13:40);}
     private void retireDeferred(boolean cancel){var c=deferred;deferred=null;
         if(cancel&&c!=null)try{c.handler.cancel();}catch(RuntimeException|LinkageError unknown){closed=true;}}
     private boolean expireDeferred(int t){if(deferred!=null&&t>deliveryDue()){retireDeferred(true);return true;}return false;}
@@ -72,8 +72,8 @@ final class PrivateCombatInputScheduler {
             if(!pending.scope.same(s)){release(true);return no(State.STALE);}
             return no(State.BUSY);
         }
-        if(r==null||!r.valid(s)||h==null||h.skill()!=r.skill||t>Integer.MAX_VALUE-r.skill.windup-(r.skill==Skill.SPIKE_VOLLEY?9:r.skill==Skill.WISH?40:0))return no(State.INVALID);
-        if(deferred!=null&&r.skill==Skill.WISH)return no(State.BUSY);
+        if(r==null||!r.valid(s)||h==null||h.skill()!=r.skill||t>Integer.MAX_VALUE-r.skill.windup-(r.skill==Skill.SPIKE_VOLLEY?9:r.skill==Skill.WISH?40:r.skill==Skill.SUPERSONIC?13:0))return no(State.INVALID);
+        if(deferred!=null&&r.skill==deferred.request.skill)return no(State.BUSY);
         if(ids.contains(r.id)||events.containsKey(r.nativeAcceptedEvent))return no(State.REPLAY);
         if(ids.size()>=65536){close();return no(State.OFF);}
         ids.add(r.id);events.put(r.nativeAcceptedEvent,Boolean.TRUE);
@@ -94,7 +94,9 @@ final class PrivateCombatInputScheduler {
         if(phase==Phase.START){if(began||t!=cue.start)return State.REPLAY;}
         else if(phase==Phase.FINISH){
             if(!began||cue.request.skill.windup==0||pulseOrdinal>0)return State.REPLAY;
-            if(t<cue.due)return State.WAIT;if(t!=cue.due){release(true);return State.EXPIRED;}
+            if(t<cue.due)return State.WAIT;
+            if(cue.request.skill==Skill.ECHO_LOCK&&deferred!=null&&deferred.request.skill==Skill.SUPERSONIC&&deliveryDue()==t)return State.WAIT;
+            if(t!=cue.due){release(true);return State.EXPIRED;}
         }else{
             if(!began||cue.request.skill!=Skill.SPIKE_VOLLEY||pulseOrdinal<1||pulseOrdinal>3)return State.REPLAY;
             if(t<nextPulseTick)return State.WAIT;if(t!=nextPulseTick){release(true);return State.EXPIRED;}
@@ -110,7 +112,10 @@ final class PrivateCombatInputScheduler {
                 pulseOrdinal++;nextPulseTick=t+3;return State.PULSING;
             }
             if(effect==Effect.DELAYED&&cue.request.skill==Skill.WISH&&phase==Phase.FINISH){
-                deferred=cue;release(false);return State.DELAYED; // original due callback still owned, not healed
+                deferred=cue;release(false);return State.DELAYED;
+            }
+            if(effect==Effect.HIT_WITH_RETURN&&cue.request.skill==Skill.SUPERSONIC&&phase==Phase.FINISH){
+                deferred=cue;release(false);return State.HIT_WITH_RETURN; // outward hit real; Echo not yet returned
             }
             if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase!=Phase.START||cue.request.skill.windup==0)){
                 release(false);return effect==Effect.APPLIED?State.APPLIED:State.NO_CHANGE;
@@ -131,6 +136,7 @@ final class PrivateCombatInputScheduler {
             if(closed||dispatching!=cue)return State.UNKNOWN;
             if(effect==Effect.APPLIED)return State.APPLIED;
             if(effect==Effect.NO_CHANGE)return State.NO_CHANGE;
+            if(effect==Effect.MARKED&&cue.request.skill==Skill.SUPERSONIC)return State.MARKED;
             if(effect==Effect.REFUSED)return State.REFUSED;
             cue.handler.cancel();release(true);closed=true;return State.UNKNOWN;
         }catch(RuntimeException|LinkageError uncertain){

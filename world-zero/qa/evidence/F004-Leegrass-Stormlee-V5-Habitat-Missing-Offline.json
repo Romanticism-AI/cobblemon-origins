@@ -1,0 +1,153 @@
+{
+  "archive": "c53ef707f93c69e7185ab0488cc176d77491b340c5d82151f0e8b4d143a62543",
+  "region": "5a98f600642ea85c3fd18ad2444a6d7c8131c23763b1ece7ae5491a68b4a095f",
+  "oldArchive": "1223536f3ff033cbe6f3b4cd509b615680cd8ab7242bc5a68aa87c132e668a38",
+  "oldRegion": "6f06b0b85a416151e74441c602765621a6782168db459ad493959773c0efc9a9",
+  "bed": [
+    755,
+    72,
+    405
+  ],
+  "stand": [
+    761,
+    71,
+    405
+  ],
+  "missingChunkAddresses": [
+    [
+      47,
+      25
+    ],
+    [
+      48,
+      25
+    ]
+  ],
+  "bedPresent": false,
+  "standPresent": false,
+  "oldRetreatUsable": false,
+  "closestReachableOldBed": {
+    "feet": [
+      743,
+      72,
+      404
+    ],
+    "stepsFromHome": 185,
+    "horizontalGap": 12.042
+  },
+  "closestReachableOldStand": {
+    "feet": [
+      743,
+      72,
+      404
+    ],
+    "stepsFromHome": 185,
+    "horizontalGap": 18.028
+  },
+  "northConnectionSurvey": {
+    "feet": [
+      743,
+      71,
+      402
+    ],
+    "stepsFromHome": 183,
+    "horizontalGapToOldBed": 12.369,
+    "support": "clay",
+    "approachLastEight": [
+      [
+        743,
+        71,
+        395
+      ],
+      [
+        743,
+        71,
+        396
+      ],
+      [
+        743,
+        71,
+        397
+      ],
+      [
+        743,
+        71,
+        398
+      ],
+      [
+        743,
+        71,
+        399
+      ],
+      [
+        743,
+        71,
+        400
+      ],
+      [
+        743,
+        71,
+        401
+      ],
+      [
+        743,
+        71,
+        402
+      ]
+    ]
+  },
+  "southConnectionSurvey": {
+    "feet": [
+      741,
+      72,
+      408
+    ],
+    "stepsFromHome": 187,
+    "horizontalGapToOldBed": 14.318,
+    "support": "clay",
+    "approachLastEight": [
+      [
+        741,
+        71,
+        401
+      ],
+      [
+        741,
+        71,
+        402
+      ],
+      [
+        741,
+        71,
+        403
+      ],
+      [
+        741,
+        71,
+        404
+      ],
+      [
+        741,
+        72,
+        405
+      ],
+      [
+        741,
+        72,
+        406
+      ],
+      [
+        741,
+        72,
+        407
+      ],
+      [
+        741,
+        72,
+        408
+      ]
+    ]
+  },
+  "strictReachableStances": 11158,
+  "spawnOrBehaviorApproved": false
+}

@@ -1,0 +1,293 @@
+{
+  "schema": "origins/relative-path-offline/1",
+  "candidate": "3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4",
+  "runtime": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "riftRingGeometry": {
+    "origins": 197,
+    "headings": 24,
+    "outcomes": {
+      "UNLOADED": 0,
+      "PATH_BLOCKED": 0,
+      "LANDING_BLOCKED": 15,
+      "SAMPLED_CLEAR": 4713
+    },
+    "changed": [],
+    "sampledBlocks": {
+      "before": 734,
+      "after": 734
+    },
+    "allSampledOutcomesPreserved": true
+  },
+  "frostpineDrillAim": {
+    "original": {
+      "status": "SAMPLED_CLEAR",
+      "samples": [
+        [
+          [
+            -1294,
+            106,
+            -455
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -454
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -454
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -453
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -453
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -452
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            105,
+            -452
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            105,
+            -451
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -451
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -450
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -450
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -449
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -449
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -448
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -448
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -447
+          ],
+          "minecraft:air"
+        ]
+      ]
+    },
+    "candidate": {
+      "status": "SAMPLED_CLEAR",
+      "samples": [
+        [
+          [
+            -1294,
+            106,
+            -455
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -454
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -454
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -453
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -453
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            106,
+            -452
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            105,
+            -452
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1294,
+            105,
+            -451
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -451
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -450
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -450
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -449
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -449
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -448
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -448
+          ],
+          "minecraft:air"
+        ],
+        [
+          [
+            -1295,
+            105,
+            -447
+          ],
+          "minecraft:air"
+        ]
+      ]
+    },
+    "exactSampledRayPreserved": true
+  },
+  "runtimeMountAuthorized": false,
+  "actualCommandExecution": false,
+  "nativeClientObserved": false
+}
