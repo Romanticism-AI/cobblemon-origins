@@ -76,9 +76,10 @@ public final class FiftyRegionalAdmission {
  }
  static boolean versions(){return release("minecraft","1.21.1")&&release("fabricloader","0.20.1")&&release("fabric-api","0.116.19+1.21.1")&&release("cobblemon","1.8.4+1.21.1");}
  private static boolean release(String id,String v){return FabricLoader.getInstance().getModContainer(id).map(m->v.equals(m.getMetadata().getVersion().getFriendlyString())).orElse(false);}
- static boolean actor(MinecraftServer s,class_3218 w,class_3222 a,class_7822 session,class_2535 connection){
+ static boolean actor(MinecraftServer s,class_3218 w,class_3222 a,class_7822 session,class_2535 connection){return actorIdentity(s,w,a,session,connection)&&a.method_24828();}
+ static boolean actorIdentity(MinecraftServer s,class_3218 w,class_3222 a,class_7822 session,class_2535 connection){
    if(a==null||session==null||connection==null||session.method_51466()||!real(session.comp_1085())||a.field_13987==null||a.field_13987.method_32311()!=a||a.method_45163()!=session
-       ||a.method_37908()!=w||a.method_31481()||!a.method_5805()||!a.method_24828()||a.field_13974.method_14257()!=class_1934.field_9216||!connection.method_10758()||!connection.method_10771()||connection.method_10756())return false;
+       ||a.method_37908()!=w||a.method_31481()||!a.method_5805()||a.field_13974.method_14257()!=class_1934.field_9216||!connection.method_10758()||!connection.method_10771()||connection.method_10756())return false;
    var profile=a.method_7334();var mgr=s.method_3760();var peer=connection.method_10755();
    return profile!=null&&a.method_5667().equals(profile.getId())&&mgr.method_14602(a.method_5667())==a&&mgr.method_14587(profile)&&!mgr.method_14569(profile)&&peer instanceof InetSocketAddress ip&&ip.getAddress()!=null&&ip.getAddress().isLoopbackAddress();
  }

@@ -86,13 +86,13 @@ def design(realm,anchor,R,rows,w,registry):
  new=w|delta;need(w.keys()==new.keys(),'unexpected occupancy change')
  need(stance_graph(collision(new))==g,'native stance field changed')
  return delta,reviews
-def export(parent,catalog,out,codec):
- need(dig(parent.read_bytes())==PARENT and dig(catalog.read_bytes())==CAT,'wrong exact inputs')
+def export(parent,catalog,out,codec,*,groups=GROUPS,designer=design,parent_pin=PARENT,receipt_key="threeRealmLateHuntTerraces",readme=b"OFF late hunt terrace material study.\n"):
+ need(dig(parent.read_bytes())==parent_pin and dig(catalog.read_bytes())==CAT,'wrong exact inputs')
  reg={r['id']:r for r in json.loads(catalog.read_text())['registry']};bins={};results={}
  with ZipFile(parent) as a:
   receipt=json.loads(a.read('geometry-receipt.json'))
-  for name,(realm,anchor,R,rows) in GROUPS.items():
-   w=read_world(a,dict(bounds=bounds(anchor,R)));delta,review=design(realm,anchor,R,rows,w,reg)
+  for name,(realm,anchor,R,rows) in groups.items():
+   w=read_world(a,dict(bounds=bounds(anchor,R)));delta,review=designer(realm,anchor,R,rows,w,reg)
    for (x,y,z),v in delta.items():
     n=region_id(x,z);i=x//16%32+32*(z//16%32);p=(x%16,y,z%16);b=bins.setdefault(n,{}).setdefault(i,{})
     need(p not in b,'overlapping edited cell');b[p]='minecraft:'+v
@@ -115,11 +115,11 @@ def export(parent,catalog,out,codec):
    receipt['regions'][n]['sha256']=dig(native);selected={i:cand[i] for i in patches};part=rebuild(raw,selected);cr[n]=part
    cm[n]={'chunks':len(patches),'dry_blocks':oldcount,'sha256':dig(part)}
    meta[n]={'oldRegion':dig(raw),'changedPackets':sorted(patches),'oldVoxels':oldcount,'recolored':count}
-  review={'groups':results,'regions':meta,'source':PARENT,'newBeds':12,'newColumns':0,'newBlocks':0,'installed':False,'visualApproval':False}
-  receipt['composition']['threeRealmLateHuntTerraces']=review
+  review={'groups':results,'regions':meta,'source':parent_pin,'newBeds':sum(len(v['beds']) for v in results.values()),'newColumns':0,'newBlocks':0,'installed':False,'visualApproval':False}
+  receipt['composition'][receipt_key]=review
   with ZipFile(out,'x') as z:
    for n in sorted(receipt['regions']):zip_item(z,n,regions[n] if n in regions else a.read(n))
-   zip_item(z,'geometry-receipt.json',json.dumps(receipt,sort_keys=True).encode()+b'\n');zip_item(z,'README.txt',b'OFF late hunt terrace material study.\n')
+   zip_item(z,'geometry-receipt.json',json.dumps(receipt,sort_keys=True).encode()+b'\n');zip_item(z,'README.txt',readme)
   rr={'schema':'origins.world-zero.offline-anvil-receipt.v1','terrain_chunks':sum(v['chunks'] for v in cm.values()),'dry_blocks':sum(v['dry_blocks'] for v in cm.values()),'regions':cm}
   with ZipFile(codec,'x') as z:
    for n in sorted(cr):zip_item(z,n,cr[n])

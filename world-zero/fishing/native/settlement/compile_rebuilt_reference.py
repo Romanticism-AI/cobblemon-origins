@@ -466,7 +466,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             (root/'kotlin.jar').write_bytes(stdlib)
         modules=('fabric-api-base','fabric-events-interaction-v0','fabric-lifecycle-events-v1','fabric-networking-api-v1')
         if include_root_bond:
-            modules+=('fabric-entity-events-v1',)
+            modules+=('fabric-entity-events-v1','fabric-data-attachment-api-v1')
         fabric_modules=[]
         with ZipFile(paths['fabric']) as z:
             for name in modules:
@@ -519,7 +519,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'renewable_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'renewable_population'/'mixin').glob('*.java'))
             physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
-            sources += [physical_workshops/n for n in ('FinalPhysicalStageScope.java','FinalPhysicalStageScopeTest.java','FinalPhysicalWitnessBook.java','NativeFinalPhysicalStageScope.java','NativeFinalPhysicalWitness.java')]
+            sources += sorted(physical_workshops.glob('*.java'))
+            sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -1584,7 +1585,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['commercialHabitatCuesClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.commercial.habitats.CommercialHabitatCueTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeBattleBridgeClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeBattleBridgeTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
-            for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest'),('fiftyNativeBattleClosed','origins.nativeproof.FiftyNativeBattleBridgeTest'),('fiftyManagedSpawnClosed','origins.nativeproof.FiftyManagedSpawnHostTest')):
+            for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest'),('fiftyNativeBattleClosed','origins.nativeproof.FiftyNativeBattleBridgeTest'),('fiftyManagedSpawnClosed','origins.nativeproof.FiftyManagedSpawnHostTest'),('fiftyFirstEngagementClosed','origins.nativeproof.FiftyFirstEngagementHostTest'),('fiftySpawnReceiptWorkerClosed','origins.nativeproof.FiftySpawnReceiptWorkerTest'),('fiftyStageDiskWitnessClosed','origins.nativeproof.FiftyStage33FileWitnessTest'),('fiftyOriginProfileClosed','origins.nativeproof.FiftyOriginProfileTest'),('fiftyTemperamentClosed','origins.nativeproof.FiftyTemperamentHostTest'),('stage33CompositionClosed','origins.qa.lifecycle.Stage33RuntimeCompositionTest'),('fiftyNativeXpClosed','origins.huntxp.FiftyHuntXpNativeTest'),('starterServiceClosed','origins.workshop.FinalStarterServiceReceiptTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,klass],cwd=root,text=True,timeout=20).strip()
             warrior_transform['meltwaterNativePaceClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterSpawnPaceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterOutstandingClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterOutstandingFenceTest'],cwd=root,text=True,timeout=15).strip()
@@ -1730,6 +1731,18 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['bagonNativeCliffClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeBagonCliffStrikeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['bagonCliffCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.BagonCliffCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['bagonForwardSweepOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.BagonForwardSweepTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['bagonNativeSweepObservationClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeBagonSweepObservationTest'],cwd=root,text=True,timeout=15).strip()
+            bagon_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeBagonCliffStrike'],text=True,timeout=15)
+            bagon_sweep=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeBagonSweepObservation'],text=True,timeout=15)
+            if bagon_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in bagon_writer or 'method_5859:' in bagon_sweep or 'method_5643:' in bagon_sweep:
+                raise ValueError('F064 exact direct writer versus read-only forward sweep boundary drift')
+            warrior_transform['bagonCliffMounted']=False
+            warrior_transform['bagonRamlineMovementMounted']=False
             warrior_transform['axewNativeNotchClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAxewNotchTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['axewNotchCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.AxewNotchCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['axewNotchWindowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.AxewNotchWindowTest'],cwd=root,text=True,timeout=15).strip()
@@ -1740,6 +1753,74 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('F063 exact native one-hit and Notch preconsume drift')
             warrior_transform['axewNotchMounted']=False
             warrior_transform['axewRectangleVerticalPolicyProven']=False
+            warrior_transform['dwebbleRubbleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeDwebbleRubbleFanTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['dwebbleRubbleCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.DwebbleRubbleCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            dwebble_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeDwebbleRubbleFan'],text=True,timeout=15)
+            if dwebble_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in dwebble_writer or 'verifiedReservedGuardian:' not in dwebble_writer:
+                raise SystemExit('F069 reserved Guardian writer/authority changed')
+            warrior_transform['dwebbleRubbleMounted']=False
+            warrior_transform['dwebbleGuardianSelectable']=False
+            warrior_transform['deinoBiteClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeDeinoBiteTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['deinoBiteCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.DeinoBiteCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            deino_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeDeinoBite'],text=True,timeout=15)
+            if deino_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in deino_writer or 'DeinoReadWindow.arm:' not in deino_writer:
+                raise SystemExit('F068 native first bite/Read receipt changed')
+            warrior_transform['deinoBiteMounted']=False
+            warrior_transform['deinoMovementOrGearMounted']=False
+            warrior_transform['cyndaquilQuillsClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCyndaquilQuillsTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['cyndaquilQuillsCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CyndaquilQuillsCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            cyndaquil_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCyndaquilQuills'],text=True,timeout=15)
+            if cyndaquil_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in cyndaquil_writer or 'CyndaquilQuillsCooldownLedger.releaseMiss:' not in cyndaquil_writer:
+                raise SystemExit('F067 native writer/first-hit fallback receipt changed')
+            warrior_transform['cyndaquilQuillsMounted']=False
+            warrior_transform['cyndaquilEvadePrimeMounted']=False
+            warrior_transform['cherubiFruitMendClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCherubiFruitMendTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['cherubiMendCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CherubiMendCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            cherubi_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCherubiFruitMend'],text=True,timeout=15)
+            if cherubi_writer.count('method_6025:')!=1 or 'method_8311:' not in cherubi_writer or 'method_8530:' not in cherubi_writer or 'NativeSeelDivingRescue.exactHeal:' not in cherubi_writer:
+                raise SystemExit('F066 native writer/sky readback changed')
+            warrior_transform['cherubiMendMounted']=False
+            warrior_transform['fuecocoChorusClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeFuecocoChorusTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['fuecocoChorusCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.FuecocoChorusCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            fuecoco_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeFuecocoChorus'],text=True,timeout=15)
+            if fuecoco_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in fuecoco_writer or 'FuecocoBeatWindow.consume:' not in fuecoco_writer:
+                raise SystemExit('F071 native exact chorus receipt changed')
+            warrior_transform['fuecocoChorusMounted']=False
+            warrior_transform['fuecocoSunSipMounted']=False
+            warrior_transform['ekansNativeDoseClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeEkansDoseTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['ekansDoseCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.EkansDoseCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['ekansDotTypeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeEkansDoseDamageTypeTest'],cwd=root,text=True,timeout=15).strip()
+            ekans_fixture=root/'ekans-dose-private-off.zip'
+            ekans_fixture_receipt=subprocess.check_output([sys.executable,str(bonds/'root_policy'/'build_private_ekans_dose_fixture.py'),str(ekans_fixture)],cwd=root,text=True,timeout=15).strip()
+            if ekans_fixture_receipt!='582c76373e77ad7e3cd9b00f4b4f194327e0e7334bb48ed06a016823c2bc6c0d' or hashlib.sha256(ekans_fixture.read_bytes()).hexdigest()!=ekans_fixture_receipt:
+                raise ValueError('F062 no-bypass private dot fixture drift')
+            warrior_transform['ekansDotFixtureSHA']='582c76373e77ad7e3cd9b00f4b4f194327e0e7334bb48ed06a016823c2bc6c0d'
+            ekans_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeEkansDose'],text=True,timeout=15)
+            if ekans_writer.count('method_5643:')!=2 or ekans_writer.count('NativeWildDamageEvidence.settle:')!=2 or 'NativeEkansDoseDamageType.periodic:' not in ekans_writer:
+                raise ValueError('F062 exact separate direct/periodic field writer drift')
+            warrior_transform['ekansDoseMounted']=False
+            warrior_transform['ekansDotFixtureInstalled']=False
+            warrior_transform['charmanderNativeHeatClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCharmanderHeatTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['charmanderHeatCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CharmanderHeatCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['charmanderHeatWindowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CharmanderHeatWindowTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['charmanderDotTypeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCharmanderEmberDamageTypeTest'],cwd=root,text=True,timeout=15).strip()
+            charmander_fixture=root/'charmander-ember-private-off.zip'
+            charmander_fixture_receipt=subprocess.check_output([sys.executable,str(bonds/'root_policy'/'build_private_charmander_ember_fixture.py'),str(charmander_fixture)],cwd=root,text=True,timeout=15).strip()
+            if charmander_fixture_receipt!='46ec7253683167c78fadf067b0ad795e440ea0248acdf506634a068bc25ffea8' or hashlib.sha256(charmander_fixture.read_bytes()).hexdigest()!=charmander_fixture_receipt:
+                raise ValueError('F062 no-bypass private dot fixture drift')
+            warrior_transform['charmanderDotFixtureSHA']='46ec7253683167c78fadf067b0ad795e440ea0248acdf506634a068bc25ffea8'
+            charmander_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCharmanderHeat'],text=True,timeout=15)
+            if charmander_writer.count('method_5643:')!=2 or charmander_writer.count('NativeWildDamageEvidence.settle:')!=2 or 'NativeCharmanderEmberDamageType.periodic:' not in charmander_writer:
+                raise ValueError('F062 exact separate direct/periodic field writer drift')
+            warrior_transform['charmanderHeatMounted']=False
+            warrior_transform['charmanderDotFixtureInstalled']=False
             warrior_transform['weedleNativeVenomClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeWeedleVenomTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['weedleVenomCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.WeedleVenomCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['weedleVenomBookOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.WeedleVenomBookTest'],cwd=root,text=True,timeout=15).strip()

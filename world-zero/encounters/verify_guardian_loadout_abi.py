@@ -211,6 +211,10 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiNativeBridge.java'),str(native/'GuardianMultiNativeBridgeTest.java'),
                         str(native/'GuardianMultiReviewSpool.java'),str(native/'GuardianMultiReviewSpoolTest.java'),
                         str(native/'Stage33NativeEventSpool.java'),str(native/'Stage33NativeEventSpoolTest.java'),
+                        str(native/'Stage33SoloGuardianEventExporter.java'),str(native/'Stage33SoloGuardianEventExporterTest.java'),
+                        str(native/'GuardianStage33PairGeometryTest.java'),str(native/'Stage33PairGuardianEventExporter.java'),str(native/'Stage33PairGuardianEventExporterTest.java'),
+                        str(native/'GuardianStage33BalanceDraft.java'),str(native/'GuardianStage33BalanceDraftTest.java'),
+                        str(native/'GuardianStage33FixedDamageDraft.java'),str(native/'GuardianStage33FixedDamageDraftTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
                         str(native/'GuardianMultiApprovalProvider.java'),str(native/'GuardianMultiApprovalProviderTest.java'),
                         str(native/'GuardianMultiInstalledWorldTrust.java'),str(native/'GuardianMultiInstalledWorldTrustTest.java'),
@@ -334,8 +338,24 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33NativeEventSpoolTest',str(stage33spool)],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33SoloGuardianEventExporterTest',str(stage33spool)],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33PairGuardianEventExporterTest',str(stage33spool)],text=True,timeout=10)
+        print(result.strip())
+        pair33args=[str(reedglass/'guardian_multi_arenas-full-v3-physical-commercial-stage33.json')]
+        if os.getenv('ORIGINS_STAGE33_GUARDIAN'):pair33args.append(os.environ['ORIGINS_STAGE33_GUARDIAN'])
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianStage33PairGeometryTest',*pair33args],text=True,timeout=20)
+        print(result.strip())
         subprocess.run([sys.executable,str(ROOT/'encounters/test_native_stage33_scheduler.py')],check=True,timeout=30,
             env=dict(os.environ,ORIGINS_NATIVE33_SPOOL_FIXTURE=str(stage33spool)))
+        for check in ('GuardianStage33BalanceDraftTest','GuardianStage33FixedDamageDraftTest'):
+            result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+                'origins.nativeproof.'+check],text=True,timeout=10)
+            print(result.strip())
+        subprocess.run([sys.executable,str(reedglass/'test_stage33_stock_guardian_balance.py')],check=True,timeout=30)
         late_args=[str(source/'31db-stage31-packset-preflight.json'),str(source/'31db-stage32-packset-preflight.json')]
         archives=[os.getenv('ORIGINS_LATE_STAGE31'),os.getenv('ORIGINS_LATE_STAGE32')]
         if all(archives):late_args+=archives

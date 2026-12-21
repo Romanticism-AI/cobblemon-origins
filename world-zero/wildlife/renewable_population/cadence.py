@@ -103,6 +103,7 @@ class RenewablePopulation:
     _policy_digest=POLICY_SHA
     _namespace=NAME
     _schema_version='renewable-v2'
+    _schema_sql=_SCHEMA
     def __init__(self,directory,scope,policy_path,authority,*,fresh=False,review=None):
         require(type(fresh) is bool and type(scope) is self._scope_type and isinstance(authority,NativeAuthority),'bounded trusted scope')
         self.scope=scope;self.scope_fields=scope.fields();self.policy=self._policy_reader(policy_path);self.authority=authority
@@ -124,7 +125,7 @@ class RenewablePopulation:
             require((after.st_dev,after.st_ino)==(st.st_dev,st.st_ino) and (parent.st_dev,parent.st_ino)==(before.st_dev,before.st_ino),'namespace replaced')
             expected={**self.scope_fields,'schema':self._schema_version}
             if fresh:
-                self.db.executescript(_SCHEMA)
+                self.db.executescript(self._schema_sql)
                 with self._tx() as tx:
                     tx.executemany('INSERT INTO namespace VALUES(?,?)',expected.items())
                     tx.execute('INSERT INTO clock VALUES(1,0)')

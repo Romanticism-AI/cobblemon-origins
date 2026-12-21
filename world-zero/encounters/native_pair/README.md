@@ -527,3 +527,48 @@ archive and staged proof. Independent stage-specific geometry
 manifests are emitted without transferring a single authority or
 mounting a host. No native player, visual client or actual boss was
 tested; old 31/32 scopes retain their original bytes and keys.
+
+## Stage33 stock thematic balance and honest solo counterplay
+
+The compact evidence index pins 55,968 synthetic bundled-Showdown outcomes
+across the exact native catalog/engine, actual entry levels, both ordered
+party seats, natural stock species/moves and independent 32-seed blocks.
+These are not real Minecraft/Cobblemon player battles or independent
+clinical/statistical samples; repeated scenarios are controlled comparisons.
+
+Provisional Reedglass stock Poliwag L3 Damp/Bubble with a single naturally
+learned Water Sport opener won 638/736 and 646/736 level-3 root trials on
+two holdouts. Magikarp F003 finite Tackle-only clone won 32/32; Aron still
+requires an honest higher-level fallback (1/32 at level4, 32/32 at level5).
+The old L5/Water Absorb/Water Gun proposal remains unchanged. Other L3/L6
+solo paths have hard counters, and no-damage roots do not become naturally
+combat-capable merely by proving geometry.
+
+Provisional Fulgar Magnemite L7 and Poliwag L4 use naturally learned
+Tackle/Thunder Shock and Water Gun, signature cadence four turns (three
+under pressure) and independently rotating signature target ordinal with
+a run-parity initial target. F003's finite Tackle-only party scenario
+qualified 586/768 and 591/768 across all 12 partner roots/both seat orders
+in independent holdouts; ordinary natural pairs were 253/256 and 249/256.
+The level-8/L4 alternative is a harder optional repeat challenge only,
+not a mandatory gate or a reward offer. Natural Magnitude can hurt an
+ally: the study only considers it after turn one and above half ally HP.
+None of the clone or environmental-action proposals is mounted.
+
+The eight stock thematic draft profiles retain the actual elemental
+signature when naturally learned (e.g. Swinub Powder Snow and Numel Ember
+require native Lv5). Lowering a boss to Lv4 otherwise silently removes
+its identity. The new drafts also explore Sneasel Feint Attack, Luxray
+Charge/Thunder Shock, and Camerupt Solid Rock/Flame Burst, all natural native
+move/ability choices. Native profile shape and typed rotation are separately
+validated but confer no admission, actual choice or species approval.
+
+The exact all-90 native audit exposes a separate move availability problem:
+Dragon Rage fixed40 at Lv1 on Axew/Deino/Gible and Sonic Boom fixed20 at
+Lv1 on Buizel. Expanded stock simulations can trivialize several early
+and capstone encounters. A separate mandatory-Guardian-only review
+proposal filters just those two moves in a signed, isolated battle-only
+copy, retains original saved slots/PP and requires another ready damaging
+move. No wild-battle restriction, global stat edit, actual clone,
+runtime policy, native XP or reward is authorized. This is a visible
+alternative for review, not an approved balancing decision.

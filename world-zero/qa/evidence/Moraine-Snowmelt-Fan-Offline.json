@@ -1,0 +1,866 @@
+{
+  "byteRepeatExact": true,
+  "geometry": {
+    "candidate": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+    "codec": "4d069076ee052680230a62c3c87ed7137fb748e19089b25d68a37ebb8d184f58",
+    "installed": false,
+    "nativeClient": false,
+    "nativeEnvelopeChunkOccurrences": 12,
+    "newBeds": 3,
+    "realms": {
+      "articuno": {
+        "actualFreeEdgeChecks": 26888,
+        "authoredFamilies": {
+          "asymmetric rooted wind crown": 610,
+          "closed natural erosion rim": 5022,
+          "continuous ecological hunt terrace": 58208,
+          "hand-sited bent trunk": 37,
+          "hand-sited bent trunk joint": 8,
+          "low sheltered glade stones": 3,
+          "rooted mineral face for Swinub": 18,
+          "sheltered native plant patch": 94,
+          "wind-exposed perch shoulder": 12,
+          "wind-swept branch": 15
+        },
+        "beds": [
+          {
+            "bed": [
+              -1834,
+              104,
+              -1143
+            ],
+            "bedClearance": 4,
+            "bedSupport": "snow_block",
+            "family": "F028",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -116,
+                -72
+              ],
+              [
+                -116,
+                -71
+              ],
+              [
+                -115,
+                -72
+              ],
+              [
+                -115,
+                -71
+              ]
+            ],
+            "observer": [
+              -1826,
+              104,
+              -1143
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1826,
+                104,
+                -1143
+              ],
+              [
+                -1827,
+                104,
+                -1143
+              ],
+              [
+                -1828,
+                104,
+                -1143
+              ],
+              [
+                -1829,
+                104,
+                -1143
+              ],
+              [
+                -1830,
+                104,
+                -1143
+              ],
+              [
+                -1831,
+                104,
+                -1143
+              ],
+              [
+                -1831,
+                104,
+                -1144
+              ],
+              [
+                -1831,
+                104,
+                -1145
+              ],
+              [
+                -1831,
+                104,
+                -1146
+              ],
+              [
+                -1832,
+                104,
+                -1146
+              ],
+              [
+                -1832,
+                104,
+                -1147
+              ],
+              [
+                -1832,
+                105,
+                -1148
+              ],
+              [
+                -1832,
+                105,
+                -1149
+              ],
+              [
+                -1832,
+                105,
+                -1150
+              ],
+              [
+                -1832,
+                105,
+                -1151
+              ],
+              [
+                -1832,
+                105,
+                -1152
+              ],
+              [
+                -1832,
+                105,
+                -1153
+              ],
+              [
+                -1832,
+                105,
+                -1154
+              ],
+              [
+                -1832,
+                104,
+                -1155
+              ],
+              [
+                -1832,
+                104,
+                -1156
+              ]
+            ],
+            "retreatB": [
+              [
+                -1826,
+                104,
+                -1143
+              ],
+              [
+                -1825,
+                104,
+                -1143
+              ],
+              [
+                -1824,
+                103,
+                -1143
+              ],
+              [
+                -1823,
+                102,
+                -1143
+              ],
+              [
+                -1822,
+                102,
+                -1143
+              ],
+              [
+                -1821,
+                102,
+                -1143
+              ],
+              [
+                -1820,
+                102,
+                -1143
+              ],
+              [
+                -1819,
+                102,
+                -1143
+              ],
+              [
+                -1819,
+                102,
+                -1142
+              ],
+              [
+                -1818,
+                101,
+                -1142
+              ],
+              [
+                -1818,
+                101,
+                -1141
+              ],
+              [
+                -1818,
+                101,
+                -1140
+              ],
+              [
+                -1818,
+                101,
+                -1139
+              ]
+            ],
+            "species": "Swinub",
+            "tieToBed": 39,
+            "tieToObserver": 31
+          },
+          {
+            "bed": [
+              -1836,
+              103,
+              -1113
+            ],
+            "bedClearance": 4,
+            "bedSupport": "tuff",
+            "family": "F087",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -116,
+                -71
+              ],
+              [
+                -116,
+                -70
+              ],
+              [
+                -115,
+                -71
+              ],
+              [
+                -115,
+                -70
+              ]
+            ],
+            "observer": [
+              -1828,
+              103,
+              -1113
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1828,
+                103,
+                -1113
+              ],
+              [
+                -1827,
+                103,
+                -1113
+              ],
+              [
+                -1826,
+                103,
+                -1113
+              ],
+              [
+                -1825,
+                103,
+                -1113
+              ],
+              [
+                -1824,
+                103,
+                -1113
+              ],
+              [
+                -1823,
+                102,
+                -1113
+              ],
+              [
+                -1822,
+                102,
+                -1113
+              ],
+              [
+                -1821,
+                102,
+                -1113
+              ],
+              [
+                -1820,
+                102,
+                -1113
+              ],
+              [
+                -1820,
+                102,
+                -1114
+              ],
+              [
+                -1820,
+                102,
+                -1115
+              ],
+              [
+                -1820,
+                102,
+                -1116
+              ],
+              [
+                -1820,
+                102,
+                -1117
+              ]
+            ],
+            "retreatB": [
+              [
+                -1828,
+                103,
+                -1113
+              ],
+              [
+                -1828,
+                103,
+                -1112
+              ],
+              [
+                -1827,
+                103,
+                -1112
+              ],
+              [
+                -1826,
+                103,
+                -1112
+              ],
+              [
+                -1825,
+                103,
+                -1112
+              ],
+              [
+                -1824,
+                103,
+                -1112
+              ],
+              [
+                -1823,
+                103,
+                -1112
+              ],
+              [
+                -1822,
+                102,
+                -1112
+              ],
+              [
+                -1821,
+                102,
+                -1112
+              ],
+              [
+                -1820,
+                102,
+                -1112
+              ],
+              [
+                -1820,
+                102,
+                -1111
+              ],
+              [
+                -1820,
+                102,
+                -1110
+              ],
+              [
+                -1820,
+                102,
+                -1109
+              ]
+            ],
+            "species": "Paras",
+            "tieToBed": 43,
+            "tieToObserver": 35
+          },
+          {
+            "bed": [
+              -1873,
+              101,
+              -1128
+            ],
+            "bedClearance": 4,
+            "bedSupport": "andesite",
+            "family": "F027",
+            "level": 3,
+            "nativeEnvelopeChunks": [
+              [
+                -118,
+                -71
+              ],
+              [
+                -118,
+                -70
+              ],
+              [
+                -117,
+                -71
+              ],
+              [
+                -117,
+                -70
+              ]
+            ],
+            "observer": [
+              -1865,
+              101,
+              -1128
+            ],
+            "rayDistance": 8.092,
+            "retreatA": [
+              [
+                -1865,
+                101,
+                -1128
+              ],
+              [
+                -1864,
+                101,
+                -1128
+              ],
+              [
+                -1863,
+                100,
+                -1128
+              ],
+              [
+                -1862,
+                100,
+                -1128
+              ],
+              [
+                -1861,
+                100,
+                -1128
+              ],
+              [
+                -1860,
+                100,
+                -1128
+              ],
+              [
+                -1859,
+                100,
+                -1128
+              ],
+              [
+                -1858,
+                100,
+                -1128
+              ],
+              [
+                -1857,
+                100,
+                -1128
+              ],
+              [
+                -1857,
+                100,
+                -1129
+              ],
+              [
+                -1857,
+                100,
+                -1130
+              ],
+              [
+                -1857,
+                101,
+                -1131
+              ],
+              [
+                -1857,
+                101,
+                -1132
+              ]
+            ],
+            "retreatB": [
+              [
+                -1865,
+                101,
+                -1128
+              ],
+              [
+                -1865,
+                101,
+                -1127
+              ],
+              [
+                -1864,
+                101,
+                -1127
+              ],
+              [
+                -1863,
+                100,
+                -1127
+              ],
+              [
+                -1862,
+                100,
+                -1127
+              ],
+              [
+                -1861,
+                100,
+                -1127
+              ],
+              [
+                -1860,
+                100,
+                -1127
+              ],
+              [
+                -1859,
+                100,
+                -1127
+              ],
+              [
+                -1858,
+                100,
+                -1127
+              ],
+              [
+                -1857,
+                100,
+                -1127
+              ],
+              [
+                -1857,
+                100,
+                -1126
+              ],
+              [
+                -1857,
+                100,
+                -1125
+              ],
+              [
+                -1857,
+                100,
+                -1124
+              ]
+            ],
+            "species": "Starly",
+            "tieToBed": 65,
+            "tieToObserver": 57
+          }
+        ],
+        "direction": [
+          -1,
+          0
+        ],
+        "installed": false,
+        "name": "Moraine Snowmelt Fan",
+        "nativeClient": false,
+        "newNativeBlocks": 64027,
+        "newNativeColumns": 3700,
+        "newReachableColumns": 3361,
+        "oldAnchor": [
+          -1791,
+          84,
+          -1092
+        ],
+        "oldDistancesFromFourOriginsExact": true,
+        "oldLocalStances": 10490,
+        "oldOriginToTie": 55,
+        "oldTie": [
+          -1809,
+          101,
+          -1129
+        ],
+        "outerBermColumns": 276,
+        "rootContacts": 447,
+        "source": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310",
+        "unsupportedDropsOverThree": 0,
+        "visualApproval": false,
+        "worldBounds": [
+          -1940,
+          -1680,
+          -1250,
+          -990
+        ]
+      }
+    },
+    "regions": {
+      "region/r.-4.-3.mca": {
+        "added": 64027,
+        "changedPackets": [
+          747,
+          748,
+          749,
+          778,
+          779,
+          780,
+          781,
+          782,
+          810,
+          811,
+          812,
+          813,
+          814,
+          842,
+          843,
+          844,
+          845,
+          846,
+          875,
+          876,
+          877,
+          878
+        ],
+        "newPackets": 11,
+        "oldVoxelsInChangedPackets": 8106,
+        "sourceRegion": "04b6728310de84ceb90a4deacaf4ec47b7affc6270f14849b01e9b9220dca28d"
+      }
+    },
+    "source": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310",
+    "visualApproval": false
+  },
+  "global": {
+    "candidate": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+    "nativePlayer": false,
+    "newBeds": 3,
+    "parent": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310",
+    "preservedCommercialCells": 7,
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionExact": true,
+    "realms": {
+      "articuno": {
+        "actualEdgeProbes": 26888,
+        "bedCount": 3,
+        "homeToBeds": {
+          "F027": 2003,
+          "F028": 1979,
+          "F087": 1981
+        },
+        "homeToObservers": {
+          "F027": 1995,
+          "F028": 1971,
+          "F087": 1973
+        },
+        "homeToTie": 1940,
+        "nativeEnvelopeOccurrences": 12,
+        "newColumns": 3700,
+        "oldLocalRouteExact": true
+      }
+    },
+    "regions": {
+      "region/r.-4.-3.mca": {
+        "added": 64027,
+        "oldVoxels": 8106
+      }
+    },
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 22 chunks, 51 sections and 72,133 dry blocks.",
+  "stockEyeReports": {
+    "moraine-old-tie": {
+      "candidateSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+      "images": {
+        "moraine-old-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1905,
+            -1185,
+            -1800,
+            -1080
+          ],
+          "eyes": [
+            -1808.5,
+            102.62,
+            -1128.5
+          ],
+          "feet": [
+            -1809,
+            101,
+            -1129
+          ],
+          "lookAt": [
+            -1848.0,
+            102.0,
+            -1129.0
+          ],
+          "nativeFaces": 36380,
+          "realm": "articuno",
+          "sha256": "964678d085bfeba6aba1222fef46ac18e4102b16a6ecea00912207178b678a43",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "moraine-old-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1905,
+            -1185,
+            -1800,
+            -1080
+          ],
+          "eyes": [
+            -1808.5,
+            102.62,
+            -1128.5
+          ],
+          "feet": [
+            -1809,
+            101,
+            -1129
+          ],
+          "lookAt": [
+            -1848.0,
+            102.0,
+            -1129.0
+          ],
+          "nativeFaces": 19996,
+          "realm": "articuno",
+          "sha256": "498d5e798acf5dac6f41776ebb037642e76c762ab305ee8667ee389765cd6f09",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310"
+    },
+    "moraine-starly-cross-fan": {
+      "candidateSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+      "images": {
+        "moraine-starly-cross-fan-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1905,
+            -1185,
+            -1800,
+            -1080
+          ],
+          "eyes": [
+            -1864.5,
+            102.62,
+            -1127.5
+          ],
+          "feet": [
+            -1865,
+            101,
+            -1128
+          ],
+          "lookAt": [
+            -1836.5,
+            103.0,
+            -1113.5
+          ],
+          "nativeFaces": 36380,
+          "realm": "articuno",
+          "sha256": "463cd7bc008ed4e151ffd3e6d6f333f921c64624874d866364ece96599c987d1",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310"
+    },
+    "moraine-swinub-observer": {
+      "candidateSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+      "images": {
+        "moraine-swinub-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "crop": [
+            -1905,
+            -1185,
+            -1800,
+            -1080
+          ],
+          "eyes": [
+            -1825.5,
+            105.62,
+            -1142.5
+          ],
+          "feet": [
+            -1826,
+            104,
+            -1143
+          ],
+          "lookAt": [
+            -1833.5,
+            104.0,
+            -1143.5
+          ],
+          "nativeFaces": 36380,
+          "realm": "articuno",
+          "sha256": "091dfd777ae32a43660cd6474eb61150607f260d573616c006b77f7e5b0024cb",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+            "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+            "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310"
+    }
+  },
+  "visualApproval": false
+}

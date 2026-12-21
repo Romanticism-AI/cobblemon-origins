@@ -34,7 +34,7 @@ final class GuardianMultiSignedDraft {
     /** Full scope requires the explicit independently archive-verified arena object;
      * room-only draft intentionally cannot authorize full geometry. */
     static Optional<Draft> verifyFull(byte[] key,byte[] payload,String mac,Instant now,int tick,GuardianMultiArena exact){
-        return exact==null||exact.scope().equals(GuardianMultiArena.ROOM_ONLY)?Optional.empty()
+        return exact==null||exact.scope().equals(GuardianMultiArena.ROOM_ONLY)||exact.scope().equals(GuardianMultiArena.STAGE33_PAIR)?Optional.empty()
             :decode(key,payload,mac,now,tick,exact.scope());
     }
     static Optional<Draft> reviewFullPacket(byte[] key,byte[] payload,String mac,Instant now,int tick,GuardianMultiArena.FullMap exact){

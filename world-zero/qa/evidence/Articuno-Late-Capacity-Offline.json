@@ -1,0 +1,935 @@
+{
+  "byteRepeatExact": true,
+  "dryFullGraphStatus": "OOM killed during concurrent heavy graphs; not claimed pass",
+  "finalWetArchive": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "finalWetIndependentProof": "Renewable-Seventy-Two-Wet-Geometry-Compatibility-OFF.json",
+  "geometry": {
+    "candidate": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756",
+    "codec": "52c28e04ad31da8418f3b9bf88d4047f9721d0ac0db392ead4873065215010e0",
+    "groups": {
+      "Iceglass Outer Meltwater Shelf": {
+        "anchor": [
+          -1450,
+          123,
+          -1902
+        ],
+        "beds": [
+          {
+            "allRetreatAndBedEdgesSafe": true,
+            "anchorToBed": 226,
+            "anchorToObserver": 218,
+            "bed": [
+              -1596,
+              128,
+              -1884
+            ],
+            "bedClearance": 4,
+            "bedRadius": 1,
+            "bedSupport": "packed_ice",
+            "family": "F008",
+            "level": 6,
+            "nativeEnvelopeChunks": [
+              [
+                -101,
+                -119
+              ],
+              [
+                -101,
+                -118
+              ],
+              [
+                -100,
+                -119
+              ],
+              [
+                -100,
+                -118
+              ]
+            ],
+            "observer": [
+              -1588,
+              128,
+              -1884
+            ],
+            "rayDistance": 8.092,
+            "recolored": 131,
+            "retreatA": [
+              [
+                -1588,
+                128,
+                -1884
+              ],
+              [
+                -1589,
+                128,
+                -1884
+              ],
+              [
+                -1590,
+                128,
+                -1884
+              ],
+              [
+                -1591,
+                128,
+                -1884
+              ],
+              [
+                -1592,
+                128,
+                -1884
+              ],
+              [
+                -1593,
+                128,
+                -1884
+              ],
+              [
+                -1594,
+                128,
+                -1884
+              ],
+              [
+                -1594,
+                128,
+                -1883
+              ],
+              [
+                -1594,
+                128,
+                -1882
+              ],
+              [
+                -1595,
+                128,
+                -1882
+              ],
+              [
+                -1596,
+                128,
+                -1882
+              ],
+              [
+                -1597,
+                128,
+                -1882
+              ],
+              [
+                -1598,
+                128,
+                -1882
+              ],
+              [
+                -1599,
+                128,
+                -1882
+              ],
+              [
+                -1600,
+                128,
+                -1882
+              ],
+              [
+                -1601,
+                128,
+                -1882
+              ],
+              [
+                -1602,
+                128,
+                -1882
+              ],
+              [
+                -1603,
+                128,
+                -1882
+              ],
+              [
+                -1604,
+                128,
+                -1882
+              ],
+              [
+                -1605,
+                128,
+                -1882
+              ],
+              [
+                -1606,
+                128,
+                -1882
+              ],
+              [
+                -1607,
+                128,
+                -1882
+              ],
+              [
+                -1608,
+                128,
+                -1882
+              ],
+              [
+                -1609,
+                128,
+                -1882
+              ]
+            ],
+            "retreatB": [
+              [
+                -1588,
+                128,
+                -1884
+              ],
+              [
+                -1587,
+                128,
+                -1884
+              ],
+              [
+                -1586,
+                128,
+                -1884
+              ],
+              [
+                -1585,
+                129,
+                -1884
+              ],
+              [
+                -1585,
+                129,
+                -1885
+              ],
+              [
+                -1585,
+                129,
+                -1886
+              ],
+              [
+                -1585,
+                129,
+                -1887
+              ],
+              [
+                -1585,
+                129,
+                -1888
+              ],
+              [
+                -1585,
+                129,
+                -1889
+              ],
+              [
+                -1585,
+                129,
+                -1890
+              ],
+              [
+                -1585,
+                129,
+                -1891
+              ],
+              [
+                -1585,
+                128,
+                -1892
+              ],
+              [
+                -1585,
+                127,
+                -1893
+              ]
+            ],
+            "slot": "iceglass-bergmite-2",
+            "species": "Bergmite"
+          }
+        ],
+        "bounds": [
+          -1660,
+          -1240,
+          -2112,
+          -1692
+        ],
+        "realm": "Articuno",
+        "recolored": 131
+      },
+      "Needlewind Quiet Snow Shelf": {
+        "anchor": [
+          -1458,
+          136,
+          -1985
+        ],
+        "beds": [
+          {
+            "allRetreatAndBedEdgesSafe": true,
+            "anchorToBed": 39,
+            "anchorToObserver": 3,
+            "bed": [
+              -1466,
+              135,
+              -1982
+            ],
+            "bedClearance": 4,
+            "bedRadius": 1,
+            "bedSupport": "snow_block",
+            "family": "F022",
+            "level": 7,
+            "nativeEnvelopeChunks": [
+              [
+                -93,
+                -125
+              ],
+              [
+                -93,
+                -124
+              ],
+              [
+                -92,
+                -125
+              ],
+              [
+                -92,
+                -124
+              ]
+            ],
+            "observer": [
+              -1458,
+              137,
+              -1982
+            ],
+            "rayDistance": 8.624,
+            "recolored": 57,
+            "retreatA": [
+              [
+                -1458,
+                137,
+                -1982
+              ],
+              [
+                -1457,
+                137,
+                -1982
+              ],
+              [
+                -1456,
+                136,
+                -1982
+              ],
+              [
+                -1455,
+                136,
+                -1982
+              ],
+              [
+                -1455,
+                137,
+                -1981
+              ],
+              [
+                -1454,
+                138,
+                -1981
+              ],
+              [
+                -1454,
+                138,
+                -1980
+              ],
+              [
+                -1454,
+                138,
+                -1979
+              ],
+              [
+                -1454,
+                138,
+                -1978
+              ],
+              [
+                -1454,
+                137,
+                -1977
+              ],
+              [
+                -1454,
+                137,
+                -1976
+              ],
+              [
+                -1454,
+                136,
+                -1975
+              ],
+              [
+                -1454,
+                136,
+                -1974
+              ]
+            ],
+            "retreatB": [
+              [
+                -1458,
+                137,
+                -1982
+              ],
+              [
+                -1458,
+                137,
+                -1983
+              ],
+              [
+                -1459,
+                136,
+                -1983
+              ],
+              [
+                -1459,
+                136,
+                -1984
+              ],
+              [
+                -1459,
+                136,
+                -1985
+              ],
+              [
+                -1459,
+                136,
+                -1986
+              ],
+              [
+                -1459,
+                136,
+                -1987
+              ],
+              [
+                -1459,
+                136,
+                -1988
+              ],
+              [
+                -1459,
+                136,
+                -1989
+              ],
+              [
+                -1459,
+                136,
+                -1990
+              ],
+              [
+                -1459,
+                137,
+                -1991
+              ],
+              [
+                -1459,
+                138,
+                -1992
+              ],
+              [
+                -1459,
+                139,
+                -1993
+              ]
+            ],
+            "slot": "needlewind-sneasel-2",
+            "species": "Sneasel"
+          }
+        ],
+        "bounds": [
+          -1628,
+          -1288,
+          -2155,
+          -1815
+        ],
+        "realm": "Articuno",
+        "recolored": 57
+      },
+      "Whiteout Calcite Fold": {
+        "anchor": [
+          -1480,
+          151,
+          -2299
+        ],
+        "beds": [
+          {
+            "allRetreatAndBedEdgesSafe": true,
+            "anchorToBed": 181,
+            "anchorToObserver": 173,
+            "bed": [
+              -1384,
+              149,
+              -2384
+            ],
+            "bedClearance": 4,
+            "bedRadius": 1,
+            "bedSupport": "snow_block",
+            "family": "F024",
+            "level": 9,
+            "nativeEnvelopeChunks": [
+              [
+                -87,
+                -150
+              ],
+              [
+                -87,
+                -149
+              ],
+              [
+                -86,
+                -150
+              ],
+              [
+                -86,
+                -149
+              ]
+            ],
+            "observer": [
+              -1392,
+              150,
+              -2384
+            ],
+            "rayDistance": 8.302,
+            "recolored": 128,
+            "retreatA": [
+              [
+                -1392,
+                150,
+                -2384
+              ],
+              [
+                -1392,
+                151,
+                -2385
+              ],
+              [
+                -1392,
+                152,
+                -2386
+              ],
+              [
+                -1391,
+                151,
+                -2386
+              ],
+              [
+                -1391,
+                152,
+                -2387
+              ],
+              [
+                -1390,
+                152,
+                -2387
+              ],
+              [
+                -1390,
+                153,
+                -2388
+              ],
+              [
+                -1391,
+                154,
+                -2388
+              ],
+              [
+                -1392,
+                155,
+                -2388
+              ],
+              [
+                -1392,
+                154,
+                -2387
+              ],
+              [
+                -1393,
+                155,
+                -2387
+              ],
+              [
+                -1393,
+                154,
+                -2386
+              ],
+              [
+                -1394,
+                155,
+                -2386
+              ],
+              [
+                -1395,
+                156,
+                -2386
+              ],
+              [
+                -1396,
+                157,
+                -2386
+              ],
+              [
+                -1397,
+                158,
+                -2386
+              ]
+            ],
+            "retreatB": [
+              [
+                -1392,
+                150,
+                -2384
+              ],
+              [
+                -1393,
+                150,
+                -2384
+              ],
+              [
+                -1393,
+                149,
+                -2383
+              ],
+              [
+                -1394,
+                149,
+                -2383
+              ],
+              [
+                -1395,
+                150,
+                -2383
+              ],
+              [
+                -1396,
+                151,
+                -2383
+              ],
+              [
+                -1396,
+                150,
+                -2382
+              ],
+              [
+                -1396,
+                149,
+                -2381
+              ],
+              [
+                -1397,
+                149,
+                -2381
+              ],
+              [
+                -1398,
+                150,
+                -2381
+              ],
+              [
+                -1398,
+                149,
+                -2380
+              ],
+              [
+                -1399,
+                150,
+                -2380
+              ],
+              [
+                -1400,
+                151,
+                -2380
+              ]
+            ],
+            "slot": "whiteout-snorunt-2",
+            "species": "Snorunt"
+          }
+        ],
+        "bounds": [
+          -1665,
+          -1295,
+          -2484,
+          -2114
+        ],
+        "realm": "Articuno",
+        "recolored": 128
+      }
+    },
+    "installed": false,
+    "newBeds": 3,
+    "newBlocks": 0,
+    "newColumns": 0,
+    "regions": {
+      "region/r.-3.-4.mca": {
+        "changedPackets": [
+          100,
+          131,
+          132
+        ],
+        "oldRegion": "f9d6789ef343b12c62f9b08dcd79ac405b5a19cd50d244a420936072ba1ba35d",
+        "oldVoxels": 10019,
+        "recolored": 57
+      },
+      "region/r.-3.-5.mca": {
+        "changedPackets": [
+          329,
+          361
+        ],
+        "oldRegion": "c71395733b7eb09b26cfec77f5db79b6eefa5a7ad75f16bc2eb4f0871b13d482",
+        "oldVoxels": 3971,
+        "recolored": 128
+      },
+      "region/r.-4.-4.mca": {
+        "changedPackets": [
+          316,
+          347,
+          348
+        ],
+        "oldRegion": "68d986b7ad9aaeab53ca68b0c399c2eb049e05d6e762f4def4264a434db93b29",
+        "oldVoxels": 5454,
+        "recolored": 131
+      }
+    },
+    "source": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318",
+    "visualApproval": false
+  },
+  "nativeCodec": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 8 chunks, 24 sections and 19,444 dry blocks.",
+  "originalLateRegressionByteExact": true,
+  "stockEyeReports": {
+    "iceglass-bergmite": {
+      "candidateSha256": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756",
+      "images": {
+        "iceglass-bergmite-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1630,
+            -1918,
+            -1562,
+            -1850
+          ],
+          "eyes": [
+            -1587.5,
+            129.62,
+            -1883.5
+          ],
+          "feet": [
+            -1588,
+            128,
+            -1884
+          ],
+          "lookAt": [
+            -1595.5,
+            128.0,
+            -1883.5
+          ],
+          "nativeFaces": 19441,
+          "realm": "articuno",
+          "sha256": "29e6752c6a716ba6f6ee1618be8369ceb6ae42d733cf63534aee3f2121856432",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "iceglass-bergmite-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1630,
+            -1918,
+            -1562,
+            -1850
+          ],
+          "eyes": [
+            -1587.5,
+            129.62,
+            -1883.5
+          ],
+          "feet": [
+            -1588,
+            128,
+            -1884
+          ],
+          "lookAt": [
+            -1595.5,
+            128.0,
+            -1883.5
+          ],
+          "nativeFaces": 19441,
+          "realm": "articuno",
+          "sha256": "7833cb8af906ea4d5efdf61294e30f97feb33d7f5e6908652d03cca15a14701a",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318"
+    },
+    "needlewind-sneasel": {
+      "candidateSha256": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756",
+      "images": {
+        "needlewind-sneasel-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1500,
+            -2016,
+            -1432,
+            -1948
+          ],
+          "eyes": [
+            -1457.5,
+            138.62,
+            -1981.5
+          ],
+          "feet": [
+            -1458,
+            137,
+            -1982
+          ],
+          "lookAt": [
+            -1465.5,
+            135.0,
+            -1981.5
+          ],
+          "nativeFaces": 22419,
+          "realm": "articuno",
+          "sha256": "57e4ea28ffe555f79e4846a256a739bf10b10ddee3f597b15e2b8237064a1d9e",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "needlewind-sneasel-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1500,
+            -2016,
+            -1432,
+            -1948
+          ],
+          "eyes": [
+            -1457.5,
+            138.62,
+            -1981.5
+          ],
+          "feet": [
+            -1458,
+            137,
+            -1982
+          ],
+          "lookAt": [
+            -1465.5,
+            135.0,
+            -1981.5
+          ],
+          "nativeFaces": 22419,
+          "realm": "articuno",
+          "sha256": "37884a65f3fb38592d71542c6ba5bf4f956a9761038c001b4eed194c0f839539",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318"
+    },
+    "whiteout-snorunt": {
+      "candidateSha256": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756",
+      "images": {
+        "whiteout-snorunt-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1418,
+            -2418,
+            -1350,
+            -2350
+          ],
+          "eyes": [
+            -1391.5,
+            151.62,
+            -2383.5
+          ],
+          "feet": [
+            -1392,
+            150,
+            -2384
+          ],
+          "lookAt": [
+            -1383.5,
+            149.0,
+            -2383.5
+          ],
+          "nativeFaces": 21177,
+          "realm": "articuno",
+          "sha256": "19ad34cb53f58fc246609d1c04b7f671d0d6caa1f43f5443497235d1a2932ed4",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        },
+        "whiteout-snorunt-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "crop": [
+            -1418,
+            -2418,
+            -1350,
+            -2350
+          ],
+          "eyes": [
+            -1391.5,
+            151.62,
+            -2383.5
+          ],
+          "feet": [
+            -1392,
+            150,
+            -2384
+          ],
+          "lookAt": [
+            -1383.5,
+            149.0,
+            -2383.5
+          ],
+          "nativeFaces": 21177,
+          "realm": "articuno",
+          "sha256": "f5fad0525e01b05d57d9faaa2f5e82da7eac66435e6a0a4f7abb469ebcd4c247",
+          "stockTextures": {
+            "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+            "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+            "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+            "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+            "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+            "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+            "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+            "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+          }
+        }
+      },
+      "nativeClient": false,
+      "sourceSha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318"
+    }
+  },
+  "visualApproval": false
+}

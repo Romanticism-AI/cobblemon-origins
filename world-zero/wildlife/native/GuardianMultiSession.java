@@ -143,6 +143,29 @@ final class GuardianMultiSession {
         }catch(RuntimeException|LinkageError denied){return Optional.empty();}
         finally{close();}
     }
+    /** A private capability from the actual verified post-close native
+     * pair callback. Old 31db and generic review receipts cannot acquire it. */
+    static final class Stage33Terminal {
+        private final GuardianMultiEvidence.Review review;
+        private final GuardianMultiEvidence.Reservation reservation;
+        private final UUID firstLead,secondLead;
+        private final long worldTick;
+        private final List<GuardianMultiEvidence.DirectChange> changes;
+        private Stage33Terminal(GuardianMultiEvidence.Review r,GuardianMultiEvidence.Reservation reserve,UUID first,UUID second,long tick,List<GuardianMultiEvidence.DirectChange> changes){
+            review=r;reservation=reserve;firstLead=first;secondLead=second;worldTick=tick;this.changes=List.copyOf(changes);
+        }
+        GuardianMultiEvidence.Review review(){return review;} GuardianMultiEvidence.Reservation reservation(){return reservation;}
+        UUID firstLead(){return firstLead;} UUID secondLead(){return secondLead;} long worldTick(){return worldTick;}
+        List<GuardianMultiEvidence.DirectChange> changes(){return changes;}
+    }
+    Optional<Stage33Terminal> verifiedStage33Victory(BattleVictoryEvent event){
+        if(!GuardianMultiArena.STAGE33_PAIR.equals(scope())||prepared==null)return Optional.empty();
+        try{
+            var review=victory(event).orElse(null);if(review==null)return Optional.empty();
+            var changes=evidence.terminalChanges();if(changes.isEmpty())return Optional.empty();
+            return Optional.of(new Stage33Terminal(review,reservation,prepared.first().mon().getUuid(),prepared.second().mon().getUuid(),tick(),changes));
+        }catch(RuntimeException|LinkageError denied){return Optional.empty();}
+    }
     void close(){
         lifecycle.close();
         if(evidence!=null)evidence.retire();if(battle!=null)GuardianMultiHpBoundary.detach(battle);

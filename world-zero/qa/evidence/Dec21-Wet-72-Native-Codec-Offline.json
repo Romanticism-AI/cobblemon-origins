@@ -1,0 +1,12 @@
+{
+  "archive": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "decodedChunks": 16909,
+  "decodedSections": 36034,
+  "decodedDryBlocks": 49139885,
+  "decodedSourceWater": 5,
+  "exactNativeWaterLevel0": true,
+  "exactWaterCoordinates": true,
+  "officialRegionFileNBTBlockStateCodec": true,
+  "serverStarted": false,
+  "activated": false
+}

@@ -42,20 +42,24 @@ final class GuardianMultiEvidence {
         return first!=null&&second!=null&&first!=second&&actual!=null&&actual.size()==2
             &&((actual.get(0)==first&&actual.get(1)==second)||(actual.get(0)==second&&actual.get(1)==first));
     }
+    record DirectChange(String kind,String actor,String target,String move,int turn,int before,int after) {}
     static final class Contributions {
         private final Object first,second,guardian,support;
         private final Set<Object> seen=Collections.newSetFromMap(new IdentityHashMap<>());
         private boolean a,b,attack,aDamage,bDamage,aHeal,bHeal;
         private final Map<Object,Wound> wounds=new IdentityHashMap<>();
+        private final List<DirectChange> changes=new ArrayList<>();
         record Wound(Object owner,Object set,int hp,int wounded,int turn) {}
         Contributions(Object first,Object second,Object guardian,Object support){
             this.first=first;this.second=second;this.guardian=guardian;this.support=support;
         }
-        boolean hit(Object action,Object attacker,Object target,int before,int after){
+        boolean hit(Object action,Object attacker,Object target,int before,int after){return hit(action,attacker,target,before,after,0,"fixture");}
+        boolean hit(Object action,Object attacker,Object target,int before,int after,int turn,String move){
             if(action==null||first==second||guardian==support||after<0||before<=after
                 ||(target!=guardian&&target!=support)||(attacker!=first&&attacker!=second)
                 ||seen.size()>=2048||!seen.add(action))return false;
-            if(attacker==first){a=true;aDamage=true;}else{b=true;bDamage=true;}attack=true;return true;
+            if(attacker==first){a=true;aDamage=true;}else{b=true;bDamage=true;}attack=true;
+            changes.add(new DirectChange("attack",attacker==first?"first":"second",target==guardian?"guardian":"support",move,turn,before,after));return true;
         }
         boolean complete(){return a&&b&&attack;}
         String firstMode(){return mode(aDamage,aHeal);}
@@ -68,12 +72,14 @@ final class GuardianMultiEvidence {
                 ||wounds.size()>=12)return false;
             wounds.put(target,new Wound(owner,set,after,before-after,turn));return true;
         }
-        boolean heal(Object action,Object healer,Object target,Object set,int before,int after,int turn,int maximum){
+        boolean heal(Object action,Object healer,Object target,Object set,int before,int after,int turn,int maximum){return heal(action,healer,target,set,before,after,turn,maximum,"fixture");}
+        boolean heal(Object action,Object healer,Object target,Object set,int before,int after,int turn,int maximum,String move){
             var wound=wounds.remove(target);
             if(action==null||wound==null||wound.owner()==healer||(healer!=first&&healer!=second)
                 ||wound.set()!=set||wound.turn()!=turn||wound.hp()!=before||before<=0||after<=before||after>maximum
                 ||seen.size()>=2048||!seen.add(action))return false;
-            if(healer==first){a=true;aHeal=true;}else{b=true;bHeal=true;}return true;
+            if(healer==first){a=true;aHeal=true;}else{b=true;bHeal=true;}
+            changes.add(new DirectChange("heal",healer==first?"first":"second",wound.owner()==first?"first":"second",move,turn,before,after));return true;
         }
     }
     private final Authority host;
@@ -233,7 +239,9 @@ final class GuardianMultiEvidence {
         try{
             if(!active()||pending!=damage||battle.getTurn()!=turn){retired=true;return false;}
             if(incoming)return contributions.wound(target,target.getActor(),damage.getInstructionSet(),before,target.getHealth(),turn);
-            return contributions.hit(damage,attacker,target,before,target.getHealth());
+            var cause=damage.getInstructionSet().getMostRecentCauser(damage);
+            String move=cause instanceof MoveInstruction m?m.getMove().getName():"";
+            return contributions.hit(damage,attacker,target,before,target.getHealth(),turn,move);
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
         finally{pending=null;target=null;attacker=null;incoming=false;}
     }
@@ -266,7 +274,8 @@ final class GuardianMultiEvidence {
         if(pendingHeal==null)return false;
         try{
             if(!active()||pendingHeal!=heal||pendingHealSet!=set||battle.getTurn()!=turn){retired=true;return false;}
-            return contributions.heal(heal,attacker,target,set,before,target.getHealth(),turn,target.getMaxHealth());
+            var cause=set.getMostRecentCauser(heal);String move=cause instanceof MoveInstruction m?m.getMove().getName():"";
+            return contributions.heal(heal,attacker,target,set,before,target.getHealth(),turn,target.getMaxHealth(),move);
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
         finally{pendingHeal=null;pendingHealSet=null;target=null;attacker=null;}
     }
@@ -284,6 +293,11 @@ final class GuardianMultiEvidence {
         if(contributions==null||observed==null||first==null||second==null)return;
         for(var actor:List.of(first,second))for(var mon:actor.getPokemonList())
             if(mon.getEffectedPokemon()==observed)otherHpWrite(mon);
+    }
+    List<DirectChange> terminalChanges(){
+        try{return retired&&battle!=null&&battle.getEnded()&&BattleRegistry.getBattle(battle.getBattleId())==null&&guardianFaint!=null&&supportFaint!=null&&contributions!=null&&contributions.complete()
+            ?List.copyOf(contributions.changes):List.of();}
+        catch(RuntimeException|LinkageError denied){return List.of();}
     }
     private boolean exactOutcome(List<?> winners,List<?> losers){
         return exactMembers(winners,first,second)&&exactMembers(losers,guardian,support);

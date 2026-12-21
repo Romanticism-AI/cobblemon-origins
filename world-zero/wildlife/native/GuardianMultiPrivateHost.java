@@ -42,7 +42,7 @@ final class GuardianMultiPrivateHost implements GuardianMultiSeatAuthority.Upstr
     static Optional<GuardianMultiPrivateHost> reviewedCandidateOnly(boolean explicit,GuardianMultiArena arena,
         GuardianMultiEvidence.Reservation reservation,IndependentApproval approval,byte[] key,byte[] payload,String mac,
         String draftKeyPin,String reviewKeyPin){
-        if(!explicit||arena==null||reservation==null||reservation.world()==null||!(approval instanceof GuardianMultiApprovalProvider operator)||payload==null
+        if(!explicit||arena==null||arena.scope().equals(GuardianMultiArena.STAGE33_PAIR)||reservation==null||reservation.world()==null||!(approval instanceof GuardianMultiApprovalProvider operator)||payload==null
             ||!independentPins(key,draftKeyPin,reviewKeyPin)||approval.approvalKeyPin()==null
             ||!approval.approvalKeyPin().matches("[a-f0-9]{64}")||approval.approvalKeyPin().equals(draftKeyPin)
             ||approval.approvalKeyPin().equals(reviewKeyPin)||approval.installationKeyPin()==null

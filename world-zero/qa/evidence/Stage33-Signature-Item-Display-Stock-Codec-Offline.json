@@ -1,0 +1,23 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "clientStarted": false,
+  "serverStarted": false,
+  "equipOrWornProof": false,
+  "mounted": false,
+  "packSHA256": "5e5d49500d44b6abe4a1091b6c5e4b05bde6afd711eae2726b37fa5a893fba87",
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "verifiedReusableLibraries": 30,
+  "parserSourceSHA256": "61706c0e21e11a8a28896949d1524197ad98bc44b4506707599f5aecebf8a16c",
+  "nativeModels": 99,
+  "cuboids": 1075,
+  "nativeThresholds": 194,
+  "images": 143,
+  "negativeCases": {
+    "wrong_code": "exact native threshold uniqueness",
+    "invalid_native_angle": "JsonParseException",
+    "changed_inventory_pixel": "native inventory RGBA"
+  },
+  "receipt": "Official Java 1.21.1 parser: 99 models (42 item-display, 55 flat, carrier/fallback), 1075 cuboids, 194 decoded thresholds/paths, 143 PNGs (97 inventory +42 atlas +4 unbound references), 5 visual holds and 4 unresolved names not selected."
+}

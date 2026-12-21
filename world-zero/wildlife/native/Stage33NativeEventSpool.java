@@ -18,7 +18,7 @@ final class Stage33NativeEventSpool implements AutoCloseable {
     static final String DOMAIN="ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1";
     static final String HEADER="ORIGINS-NATIVE-STAGE33-EVENT-SPOOL-1";
     static final Map<String,String> PURPOSE=Map.of("admit","admission","prepare","survey","test","survey","combine","survey","bind","binding",
-        "guardian","guardian","egg","egg","return","return");
+        "guardian","guardian","egg","egg","return","return","leave","presence");
     private final Path root;
     private final Map<String,String> scope;
     private final String purpose;

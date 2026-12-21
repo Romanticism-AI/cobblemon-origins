@@ -1,0 +1,22 @@
+{
+  "archive": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "commonDryParent": "fb52b37d5b21b121152659f6c3cf43ba709c641b93fd59542c7dbb0523245c61",
+  "dryBlocks": 49139885,
+  "dryParityRegions": [
+    "region/r.-3.-4.mca",
+    "region/r.-3.-5.mca",
+    "region/r.-4.-3.mca",
+    "region/r.-4.-4.mca",
+    "region/r.-4.2.mca",
+    "region/r.4.0.mca"
+  ],
+  "drySeventyTwoSiteParity": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756",
+  "nativeActivated": false,
+  "nativeChunks": 16909,
+  "sourceWater": 5,
+  "stage33AuthorityTransferred": false,
+  "unchangedParentRegions": 48,
+  "visualApproval": false,
+  "wetArchSource": "299b147cc79ccc688ad8a3191629c80b9e25c311483c7774561cff343fccd402",
+  "wetRegion": "region/r.-3.-1.mca"
+}

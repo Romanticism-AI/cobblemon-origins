@@ -1,0 +1,25 @@
+{
+  "reviewOnly": true,
+  "mountAuthorized": false,
+  "clientStarted": false,
+  "serverStarted": false,
+  "nativeDisplayObserved": false,
+  "artApproved": false,
+  "nativeIssuanceObserved": false,
+  "packSHA256": "b4afca28bcf134899ea2d2b514e3281b1e3fbe66b5826b0b3e234a24e140e137",
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "verifiedReusableLibraries": 30,
+  "parserSourceSHA256": "961046a4f1be20974a083a64ac39bba633ede3303465883ca8adc2e1fa8cb906",
+  "modelsParsed": 155,
+  "exactOrderedNativeThresholds": 306,
+  "exactImageIORgbaHashes": 153,
+  "native16": 150,
+  "native32": 3,
+  "negativeCases": {
+    "selector": "native code exact integer unique",
+    "missing_texture": "texture exists",
+    "changed_rgba": "native ImageIO exact RGBA hash"
+  },
+  "receipt": "Official Java 1.21.1 parser: 155 flat models, 306 exact ordered native predicate thresholds and paths, 153 native ImageIO RGBA hashes (150x16,3x32), stock fallback reference only; no graphical client."
+}

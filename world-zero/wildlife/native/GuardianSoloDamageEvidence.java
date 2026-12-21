@@ -17,6 +17,9 @@ final class GuardianSoloDamageEvidence {
     private final BattleSide humans,wilds;
     private final BattlePokemon lead,target;
     private final Set<Object> accepted=Collections.newSetFromMap(new IdentityHashMap<>());
+    record Hit(int turn,String move,int before,int after) {}
+    record Contribution(UUID battle,UUID player,UUID originalLead,UUID guardianPokemon,int total,List<Hit> hits) {}
+    private final List<Hit> hits=new ArrayList<>();
     private int total,receipts;
     private boolean retired;
     private GuardianSoloDamageEvidence(PokemonBattle b,BattleSide h,BattleSide w,BattlePokemon p,BattlePokemon t){battle=b;humans=h;wilds=w;lead=p;target=t;}
@@ -66,11 +69,12 @@ final class GuardianSoloDamageEvidence {
     }
     <T> Function0<T> wrap(DamageInstruction damage,BattlePokemon victim,Function0<T> stock){
         return ()->{
-            GuardianMultiHpBoundary.WriteFence fence=null;int before=0,turn=0,max=0;boolean claimed=false,finished=false;
+            GuardianMultiHpBoundary.WriteFence fence=null;int before=0,turn=0,max=0;String move=null;boolean claimed=false,finished=false;
             try{
                 if(direct(damage,victim)){
                     before=target.getHealth();turn=battle.getTurn();max=target.getMaxHealth();
-                    fence=GuardianMultiHpBoundary.soloBegin(target.getEffectedPokemon());claimed=fence!=null;
+                    if(damage.getInstructionSet().getMostRecentCauser(damage) instanceof MoveInstruction actual)move=actual.getMove().getName();
+                    if(move!=null&&hits.size()<1024){fence=GuardianMultiHpBoundary.soloBegin(target.getEffectedPokemon());claimed=fence!=null;}
                 }
             }catch(RuntimeException|LinkageError denied){retired=true;}
             try{T result=stock.invoke();finished=true;return result;}
@@ -79,12 +83,20 @@ final class GuardianSoloDamageEvidence {
                     GuardianMultiHpBoundary.soloEnd(fence);
                     try{
                         int amount=reduction(before,target.getHealth(),max,finished&&fence.exactlyOne(),battle.getTurn()==turn&&sides(),accepted.add(damage));
-                        if(amount>0){total=Math.addExact(total,amount);receipts=Math.addExact(receipts,1);}
+                        if(amount>0){total=Math.addExact(total,amount);receipts=Math.addExact(receipts,1);hits.add(new Hit(turn,move,before,target.getHealth()));}
                         else if(!finished||!fence.exactlyOne())retired=true;
                     }catch(RuntimeException|LinkageError denied){retired=true;}
                 }
             }
         };
+    }
+    Optional<Contribution> contribution(UUID actualBattle,UUID player,UUID originalLead,UUID guardianPokemon){
+        try{
+            if(total()<=0||actualBattle==null||!battle.getBattleId().equals(actualBattle)||!lead.getActor().getUuid().equals(player)||
+                !lead.getOriginalPokemon().getUuid().equals(originalLead)||!target.getOriginalPokemon().getUuid().equals(guardianPokemon)||
+                hits.size()!=receipts||hits.stream().mapToInt(h->h.before()-h.after()).sum()!=total)return Optional.empty();
+            return Optional.of(new Contribution(actualBattle,player,originalLead,guardianPokemon,total,List.copyOf(hits)));
+        }catch(RuntimeException|LinkageError denied){return Optional.empty();}
     }
     int total(){try{return !retired&&battle.getEnded()&&sides()&&BattleRegistry.getBattle(battle.getBattleId())==null&&total>0&&receipts>0?total:0;}
         catch(RuntimeException|LinkageError denied){return 0;}}

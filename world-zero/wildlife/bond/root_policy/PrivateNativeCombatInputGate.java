@@ -116,6 +116,73 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler cherubiFruit(MinecraftServer s,class_3218 w,class_3222 a,NativeCherubiFruitMend c){
+        if(c==null)throw new IllegalArgumentException("missing F066 exact Fruit Mend");
+        return bind(Skill.CHERUBI_FRUIT_MEND,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCherubiFruitMend.Step.AIM:NativeCherubiFruitMend.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeCherubiFruitMend.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCherubiFruitMend.State.HEALED)return Effect.APPLIED;
+            return r.state()==NativeCherubiFruitMend.State.OFF||r.state()==NativeCherubiFruitMend.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler deinoBite(MinecraftServer s,class_3218 w,class_3222 a,NativeDeinoBite c,NativeDeinoBite.Skill ability,boolean fast){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F068 exact Bite");
+        var skill=switch(ability){case PROBE->fast?Skill.DEINO_PROBE_READ:Skill.DEINO_PROBE_BASE;case CLAMP->fast?Skill.DEINO_CLAMP_READ:Skill.DEINO_CLAMP_BASE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeDeinoBite.Step.AIM:NativeDeinoBite.Step.FINISH,ability,fast);
+            if(p==Phase.START&&r.state()==NativeDeinoBite.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeDeinoBite.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeDeinoBite.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeDeinoBite.State.OFF||r.state()==NativeDeinoBite.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler charmanderHeat(MinecraftServer s,class_3218 w,class_3222 a,NativeCharmanderHeat c,NativeCharmanderHeat.Skill ability,boolean hot){
+        if(c==null||ability==null||hot&&(ability!=NativeCharmanderHeat.Skill.EMBER&&ability!=NativeCharmanderHeat.Skill.FIRELINE))throw new IllegalArgumentException("missing F065 actual Heat");
+        var skill=switch(ability){case EMBER->hot?Skill.CHARMANDER_EMBER_HOT:Skill.CHARMANDER_EMBER_BASE;case FIRELINE->hot?Skill.CHARMANDER_FIRELINE_HOT:Skill.CHARMANDER_FIRELINE_BASE;case VENT->Skill.CHARMANDER_HEAT_VENT;case TAILFLARE->Skill.CHARMANDER_TAILFLARE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCharmanderHeat.Step.AIM:NativeCharmanderHeat.Step.FINISH,ability,hot);
+            if(p==Phase.START&&r.state()==NativeCharmanderHeat.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCharmanderHeat.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeCharmanderHeat.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeCharmanderHeat.State.OFF||r.state()==NativeCharmanderHeat.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler cyndaquilQuills(MinecraftServer s,class_3218 w,class_3222 a,NativeCyndaquilQuills c){
+        if(c==null)throw new IllegalArgumentException("missing F067 actual Ember Quills");
+        return bind(Skill.CYNDAQUIL_EMBER_QUILLS,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCyndaquilQuills.Step.AIM:NativeCyndaquilQuills.Step.FINISH,NativeCyndaquilQuills.Skill.QUILL);
+            if(p==Phase.START&&r.state()==NativeCyndaquilQuills.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCyndaquilQuills.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeCyndaquilQuills.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeCyndaquilQuills.State.OFF||r.state()==NativeCyndaquilQuills.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler dwebbleRubble(MinecraftServer s,class_3218 w,class_3222 a,NativeDwebbleRubbleFan c){
+        if(c==null)throw new IllegalArgumentException("missing F069 reserved Guardian Rubble Fan");
+        return bind(Skill.GUARDIAN_RUBBLE_FAN,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeDwebbleRubbleFan.Step.AIM:NativeDwebbleRubbleFan.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeDwebbleRubbleFan.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeDwebbleRubbleFan.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeDwebbleRubbleFan.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeDwebbleRubbleFan.State.OFF||r.state()==NativeDwebbleRubbleFan.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler bagonCliff(MinecraftServer s,class_3218 w,class_3222 a,NativeBagonCliffStrike c){
+        if(c==null)throw new IllegalArgumentException("missing F064 actual Cliff Ram Strike");
+        return bind(Skill.CLIFF_RAM_STRIKE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeBagonCliffStrike.Step.AIM:NativeBagonCliffStrike.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeBagonCliffStrike.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeBagonCliffStrike.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeBagonCliffStrike.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeBagonCliffStrike.State.OFF||r.state()==NativeBagonCliffStrike.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler axewNotch(MinecraftServer s,class_3218 w,class_3222 a,NativeAxewNotch c,NativeAxewNotch.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing F063 actual Notch");
         var skill=switch(ability){case CLAW->Skill.DRAGON_CLAW;case FURROW->Skill.ROCK_FURROW;case CLEAVE->Skill.NOTCHED_CLEAVE;};
@@ -126,6 +193,30 @@ final class PrivateNativeCombatInputGate {
             if(p==Phase.FINISH&&r.state()==NativeAxewNotch.State.HIT)return Effect.APPLIED;
             if(p==Phase.FINISH&&r.state()==NativeAxewNotch.State.CONSUMED)return Effect.CONSUMED;
             return r.state()==NativeAxewNotch.State.OFF||r.state()==NativeAxewNotch.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler fuecocoChorus(MinecraftServer s,class_3218 w,class_3222 a,NativeFuecocoChorus c,NativeFuecocoChorus.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F071 actual Chorus");
+        var skill=switch(ability){case SYLLABLE->Skill.FUECOCO_SPARK_SYLLABLE;case ARC->Skill.ANSWERING_ARC;case REST->Skill.SCALDING_REST;case CHORUS->Skill.FURNACE_CHORUS;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeFuecocoChorus.Step.AIM:NativeFuecocoChorus.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeFuecocoChorus.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeFuecocoChorus.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeFuecocoChorus.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeFuecocoChorus.State.OFF||r.state()==NativeFuecocoChorus.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler ekansDose(MinecraftServer s,class_3218 w,class_3222 a,NativeEkansDose c,NativeEkansDose.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F070 actual Dose");
+        var skill=switch(ability){case NEEDLE->Skill.EKANS_NEEDLE_FANG;case CONSTRICT->Skill.EKANS_CONSTRICT;case TURN->Skill.EKANS_VENOM_TURN;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeEkansDose.Step.AIM:NativeEkansDose.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeEkansDose.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeEkansDose.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeEkansDose.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeEkansDose.State.OFF||r.state()==NativeEkansDose.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
     static Handler weedleVenom(MinecraftServer s,class_3218 w,class_3222 a,NativeWeedleVenom c,NativeWeedleVenom.Skill ability){

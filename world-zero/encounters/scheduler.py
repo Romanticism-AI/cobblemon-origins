@@ -484,44 +484,49 @@ class Scheduler:
         self._gate()
         with self.db:
             self._begin()
-            # Disconnect has no caller-selected world. Derive it from
-            # the exact currently enrolled seat, never an unrelated row.
-            scope=self.db.execute(
-                "SELECT r.world FROM runs r JOIN roster k ON k.run=r.id AND k.player=? AND k.present=1 "
-                "WHERE r.id=? AND r.status='running'",(player,run)).fetchone()
-            if scope is None:return 'unblocked'
-            self._expire(scope[0],now,run=run)
-            state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)),native_entity,native_bound_size FROM runs "
-                                  "WHERE id=? AND status='running'",(run,)).fetchone()
-            if state:
-                dungeon,world,policy,stage,observed,native,bound_size=state
-                if now<observed:return 'rejected'
-                removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
-                if removed.rowcount==1:
-                    # The reserved duo cannot be downgraded to a regular
-                    # solo Lv3 clear when a member disconnects.
-                    if not self._strict_viable(run):
+            return self._leave_locked(run,player,now)
+
+    def _leave_locked(self,run,player,now):
+        self._gate()
+        if not self.db.in_transaction:raise RuntimeError('require owning transaction')
+        # Disconnect has no caller-selected world. Derive it from
+        # the exact currently enrolled seat, never an unrelated row.
+        scope=self.db.execute(
+            "SELECT r.world FROM runs r JOIN roster k ON k.run=r.id AND k.player=? AND k.present=1 "
+            "WHERE r.id=? AND r.status='running'",(player,run)).fetchone()
+        if scope is None:return 'unblocked'
+        self._expire(scope[0],now,run=run)
+        state=self.db.execute("SELECT dungeon,world,policy,stage,max(observed,coalesce(native_bound_at,observed)),native_entity,native_bound_size FROM runs "
+                              "WHERE id=? AND status='running'",(run,)).fetchone()
+        if state:
+            dungeon,world,policy,stage,observed,native,bound_size=state
+            if now<observed:return 'rejected'
+            removed=self.db.execute('UPDATE roster SET present=0 WHERE run=? AND player=? AND present=1',(run,player))
+            if removed.rowcount==1:
+                # The reserved duo cannot be downgraded to a regular
+                # solo Lv3 clear when a member disconnects.
+                if not self._strict_viable(run):
+                    self._end(run,'abandoned')
+                    return 'unblocked'
+                left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
+                minimum=self.entries[dungeon]['admission']['partyMinimum']
+                needs_egg=self.entries[dungeon]['egg']
+                return_stage=5 if needs_egg else 4
+                if stage==3 and native is not None and left==1 and bound_size!=1:
+                    # The last member must face a fresh singleton
+                    # specimen, not finish one bound to a group.
+                    self._end(run,'abandoned')
+                elif stage==return_stage:
+                    # The final cohort includes previous independent
+                    # return proofs, not all remaining online players.
+                    if self._return_roster(run,dungeon):
+                        self._settle_returns(run,dungeon,world,policy,now)
+                    else:
                         self._end(run,'abandoned')
-                        return 'unblocked'
-                    left=self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()[0]
-                    minimum=self.entries[dungeon]['admission']['partyMinimum']
-                    needs_egg=self.entries[dungeon]['egg']
-                    return_stage=5 if needs_egg else 4
-                    if stage==3 and native is not None and left==1 and bound_size!=1:
-                        # The last member must face a fresh singleton
-                        # specimen, not finish one bound to a group.
-                        self._end(run,'abandoned')
-                    elif stage==return_stage:
-                        # The final cohort includes previous independent
-                        # return proofs, not all remaining online players.
-                        if self._return_roster(run,dungeon):
-                            self._settle_returns(run,dungeon,world,policy,now)
-                        else:
-                            self._end(run,'abandoned')
-                    elif left<minimum:
-                        self._end(run,'abandoned')
-                    elif needs_egg and stage==4 and len(self._present_fighters(run))<max(2,minimum):
-                        self._end(run,'abandoned')
+                elif left<minimum:
+                    self._end(run,'abandoned')
+                elif needs_egg and stage==4 and len(self._present_fighters(run))<max(2,minimum):
+                    self._end(run,'abandoned')
         return 'unblocked'
 
     def _next_dispatch(self):

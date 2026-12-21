@@ -5,7 +5,7 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from build_guardian_multi_review_library import (
     ROOT,CLASSES,GEOMETRY,STAGE_PACKSET,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
 )
-EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch','GuardianReedglassLimitedScenarioDispatch','GuardianReedglassSoloSeatAuthority'}
+EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch','GuardianReedglassLimitedScenarioDispatch','GuardianReedglassSoloSeatAuthority','GuardianStage33FixedDamageDraft'}
 EXTRA_GEOMETRY={
     'reedglass-optional-pair-02c.json':'0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907',
     'reedglass-canonical-solo-02c.json':'9f0776ea64c6d14f9237a7126ff4c5a960b17e99d61cd0837b9c279d758542c8',
@@ -30,6 +30,10 @@ def build(classes,generated,catalog,inputs,kotlin,compiler,path,proof_path=None)
                  'encounters/native_pair/simulate_root_scenario_multi.py','encounters/native_pair/simulate_root_scenario_multi.cjs',
                  'wildlife/native/limited_solo_review_reader.py','wildlife/native/reedglass_solo_fixture_promotion.py'):
         proof['sourceSha256'][file]=sha((ROOT/file).read_bytes())
+    for file in ('study_fulgar_stock_counterplay.py','study_fulgar_stock_counterplay.cjs','study_reedglass_poliwag_stage33.py','study_reedglass_poliwag_stage33.cjs',
+                 'study_stage33_guardian_admission_levels.py','study_stage33_level36_solo_counterplay.py','study_fulgar_f003_environmental_action.py',
+                 'study_stage33_guardian_identity_candidates.py','summarize_stage33_stock_balance.py','stage33-stock-guardian-balance-evidence.json'):
+        relative='encounters/native_pair/'+file;proof['sourceSha256'][relative]=sha((ROOT/relative).read_bytes())
     for name,digest in EXTRA_GEOMETRY.items():
         raw=(ROOT/'encounters/native_pair'/name).read_bytes();need(sha(raw)==digest,'wrong separate Reedglass manifest')
         file='origins-review/geometry/'+name;entries[file]=raw;proof['geometrySha256'][file]=digest

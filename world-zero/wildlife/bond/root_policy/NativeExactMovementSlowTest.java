@@ -11,7 +11,7 @@ final class NativeExactMovementSlowTest {
     private static void ok(boolean v){if(!v)throw new AssertionError();}
     public static void main(String[] args){
         class_155.method_36208();class_2966.method_12851();
-        for(int percent:new int[]{8,10,12,15,18,20,22,24,25,30,35}){
+        for(int percent:new int[]{7,8,10,12,15,18,20,22,24,25,30,35}){
             var a=new class_1324(class_5134.field_23719,x->{});
             a.method_6192(.3);
             var foreign=new class_1322(class_2960.method_60654("origins_private:unrelated"),.5,class_1322.class_1323.field_6331);
@@ -39,6 +39,6 @@ final class NativeExactMovementSlowTest {
         ok(actual.method_6199(NativeExactMovementSlow.id())==null);
         ok(NativeExactMovementSlow.add(null,15).result()==NativeExactMovementSlow.Result.REFUSED);
         ok(NativeExactMovementSlow.remove(null)==NativeExactMovementSlow.Result.REFUSED);
-        System.out.println("PASS native movement attribute 8/10/12/15/18/20/22/24/25/30/35% total multipliers; exact temporary NBT absence, readback, no foreign overwrite/removal");
+        System.out.println("PASS native movement attribute 7/8/10/12/15/18/20/22/24/25/30/35% total multipliers; exact temporary NBT absence, readback, no foreign overwrite/removal");
     }
 }

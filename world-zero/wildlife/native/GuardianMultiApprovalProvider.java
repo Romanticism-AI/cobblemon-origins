@@ -58,7 +58,7 @@ final class GuardianMultiApprovalProvider implements GuardianMultiPrivateHost.In
     }
     static Optional<Deployment> verifyDeployment(byte[] key,byte[] raw,String mac,GuardianMultiArena.Scope scope,Instant now){
         try{
-            if(!auth(key,raw,mac)||scope==null||now==null||scope.equals(GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope))return Optional.empty();
+            if(!auth(key,raw,mac)||scope==null||now==null||scope.equals(GuardianMultiArena.FullMap.V3_PHYSICAL_COMMERCIAL.scope)||scope.equals(GuardianMultiArena.STAGE33_PAIR))return Optional.empty();
             var s=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
             if(s.length!=7||!s[0].equals(DEPLOYMENT)||!s[2].equals("minecraft:overworld")||!s[3].equals(scope.mapGeometry())
                 ||!s[4].equals(scope.manifest())||!s[6].equals("explicit-private-native-review"))return Optional.empty();

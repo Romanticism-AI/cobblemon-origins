@@ -16,7 +16,7 @@ class Native(unittest.TestCase):
         self.auth=dict(scope=self.scope,keys={k:digest(v) for k,v in self.keys.items()},issued=100,expires=10000,review='explicit-native-stage33-canonical-scheduler-no-reward',catalogSha=CATALOG,installationProofSha='3'*64,nativeHostProofSha='4'*64)
         self.k=key(99);self.approval,self.mac=sign(DEPLOYMENT_DOMAIN,self.auth,self.k)
         self.s=self.open();self.counter=1000
-        self.actor=uid(1);self.session=uid(2);self.roster=[dict(actor=self.actor,session=self.session,realm='zapdos',level=6,profileProofSha='5'*64)]
+        self.actor=uid(1);self.session=uid(2);self.roster=[dict(actor=self.actor,session=self.session,realm='zapdos',level=6,profileProofSha='5'*64,lead=uid(3),root='F003',species='cobblemon:magikarp',className='Warrior')]
     def tearDown(self):self.s.close();self.t.cleanup()
     def open(self,now=100,path=None):
         return NativeStage33Scheduler(path or self.path,catalog(),self.approval,self.mac,self.k,digest(self.k),self.keys,now,explicit=True)
@@ -30,7 +30,7 @@ class Native(unittest.TestCase):
         for i,kind in enumerate(('prepare','test','combine'),1):
             self.assertEqual(self.act(kind,run,start+i,dict(participants=[self.actor])),'advanced')
         self.assertEqual(self.act('bind',run,start+4,dict(guardianEntity=guardian,guardianPokemon=mon)),'native-bound')
-        v=self.pkt('guardian',run,start+5,dict(guardianEntity=guardian,guardianPokemon=mon,battle=battle,participants=[self.actor],directContributionProofSha='2'*64))
+        v=self.pkt('guardian',run,start+5,dict(guardianEntity=guardian,guardianPokemon=mon,battle=battle,participants=[self.actor],directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster]))
         self.assertEqual(self.s.ingest(*v,start+5),'advanced')
         self.assertEqual(self.s.ingest(*v,start+6),'repeat')
         self.assertEqual(self.act('return',run,start+6,dict(participant=self.actor)),'complete')
@@ -59,9 +59,11 @@ class Native(unittest.TestCase):
         self.assertEqual(self.s.ingest(p[0],p[1],'guardian',110),'rejected')
         scope=dict(self.scope,packset='0'*64)
         self.assertEqual(self.s.ingest(*self.pkt('admit',run,110,dict(dungeon='reedglass',roster=self.roster,expires=200),scope=scope),110),'rejected')
+        wrong=[dict(self.roster[0],className='Mage')]
+        self.assertEqual(self.act('admit',uid(211),110,dict(dungeon='reedglass',roster=wrong,expires=200)),'rejected')
         self.assertEqual(self.s.ingest(*p,110),'native-admitted')
         self.assertEqual(self.act('prepare',run,111,dict(participants=[self.actor]),session=uid(88)),'rejected')
-        self.assertEqual(self.act('guardian',run,111,dict(guardianEntity=uid(301),guardianPokemon=uid(302),battle=uid(303),participants=[self.actor],directContributionProofSha='2'*64)),'rejected')
+        self.assertEqual(self.act('guardian',run,111,dict(guardianEntity=uid(301),guardianPokemon=uid(302),battle=uid(303),participants=[self.actor],directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster])),'rejected')
         fixture=self.root/'fixture.sqlite';q=Scheduler(fixture,catalog(),fixture=True);q.close()
         with self.assertRaises(ValueError):self.open(110,fixture)
         self.assertEqual(self.s.db.execute('SELECT stage FROM runs').fetchall(),[(0,)])
@@ -92,13 +94,13 @@ class Native(unittest.TestCase):
         self.assertEqual(self.s.db.execute('SELECT status FROM runs WHERE id=?',(run,)).fetchone(),('expired',))
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM native33_proof_burn').fetchone(),(3,))
     def test_pair_requires_both_original_actors_and_returns(self):
-        self.roster.append(dict(actor=uid(7),session=uid(8),realm='zapdos',level=6,profileProofSha='6'*64))
+        self.roster.append(dict(actor=uid(7),session=uid(8),realm='zapdos',level=6,profileProofSha='6'*64,lead=uid(9),root='F036',species='cobblemon:bulbasaur',className='Mage'))
         run=uid(207);members=[self.actor,uid(7)]
         self.assertEqual(self.act('admit',run,110,dict(dungeon='reedglass',roster=self.roster,expires=200)),'native-admitted')
         for i,k in enumerate(('prepare','test','combine'),1):
             self.assertEqual(self.act(k,run,110+i,dict(participants=members)),'advanced')
-        self.assertEqual(self.act('bind',run,114,dict(guardianEntity=uid(301),guardianPokemon=uid(302))),'native-bound')
-        p=dict(guardianEntity=uid(301),guardianPokemon=uid(302),battle=uid(303),participants=[self.actor],directContributionProofSha='2'*64)
+        self.assertEqual(self.act('bind',run,114,dict(guardianEntity=uid(301),guardianPokemon=uid(302),supportEntity=uid(401),supportPokemon=uid(402))),'native-bound')
+        p=dict(guardianEntity=uid(301),guardianPokemon=uid(302),supportEntity=uid(401),supportPokemon=uid(402),battle=uid(303),participants=[self.actor],directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster])
         self.assertEqual(self.act('guardian',run,115,p),'rejected')
         p['participants']=members
         self.assertEqual(self.act('guardian',run,115,p),'advanced')
@@ -110,14 +112,14 @@ class Native(unittest.TestCase):
         self.assertEqual(self.s.milestone(uid(7),'zapdos',117)['regionalMilestoneLevel'],3)
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
     def test_capstone_requires_original_pair_and_native_egg(self):
-        self.roster=[dict(self.roster[0],level=10),dict(actor=uid(7),session=uid(8),realm='zapdos',level=10,profileProofSha='6'*64)]
+        self.roster=[dict(self.roster[0],level=10),dict(actor=uid(7),session=uid(8),realm='zapdos',level=10,profileProofSha='6'*64,lead=uid(9),root='F036',species='cobblemon:bulbasaur',className='Mage')]
         members=[self.actor,uid(7)]
         def complete_pair(run,dungeon,start,base,egg=False):
             self.assertEqual(self.act('admit',run,start,dict(dungeon=dungeon,roster=self.roster,expires=start+100)),'native-admitted')
             for i,k in enumerate(('prepare','test','combine'),1):
                 self.assertEqual(self.act(k,run,start+i,dict(participants=members)),'advanced')
-            self.assertEqual(self.act('bind',run,start+4,dict(guardianEntity=uid(base),guardianPokemon=uid(base+1))),'native-bound')
-            p=dict(guardianEntity=uid(base),guardianPokemon=uid(base+1),battle=uid(base+2),participants=members,directContributionProofSha='2'*64)
+            self.assertEqual(self.act('bind',run,start+4,dict(guardianEntity=uid(base),guardianPokemon=uid(base+1),supportEntity=uid(base+100),supportPokemon=uid(base+101))),'native-bound')
+            p=dict(guardianEntity=uid(base),guardianPokemon=uid(base+1),supportEntity=uid(base+100),supportPokemon=uid(base+101),battle=uid(base+2),participants=members,directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster])
             self.assertEqual(self.act('guardian',run,start+5,p),'advanced')
             if egg:
                 self.assertEqual(self.act('return',run,start+6,dict(participant=self.actor)),'rejected')
@@ -153,4 +155,72 @@ class Native(unittest.TestCase):
         self.assertEqual(ingest_exact(self.s,root,uid(1001),110),'native-admitted')
         self.assertEqual(ingest_exact(self.s,root,uid(1001),110),'repeat')
         self.assertEqual(self.s.db.execute('SELECT stage,native_entity FROM runs WHERE id=?',(uid(210),)).fetchone(),(0,None))
+        # Actual Java synthetic solo terminal event + independent direct evidence.
+        self.counter=2000;run=uid(210)
+        for i,kind in enumerate(('prepare','test','combine'),1):
+            self.assertEqual(self.act(kind,run,110+i,dict(participants=[self.actor])),'advanced')
+        self.assertEqual(self.act('bind',run,114,dict(guardianEntity=uid(301),guardianPokemon=uid(302))),'native-bound')
+        wrong=dict(guardianEntity=uid(301),guardianPokemon=uid(302),battle=uid(303),participants=[self.actor],leads=[uid(99)],directContributionProofSha='2'*64)
+        self.assertEqual(self.act('guardian',run,115,wrong),'rejected')
+        files=[p for p in root.glob('native33-guardian-evidence-*.review') if p.read_bytes().startswith(b'ORIGINS-STAGE33-SOLO-GUARDIAN-EVIDENCE-SPOOL-1')]
+        if not files:self.skipTest('separate exact Java synthetic guardian exporter fixture not supplied')
+        self.assertEqual(len(files),1);evidence=files[0];event=evidence.name.removeprefix('native33-guardian-evidence-').removesuffix('.review')
+        packet=root/f'native33-event-{event}.review';local=self.root/'guardian-spool';local.mkdir(mode=0o700)
+        (local/packet.name).write_bytes(packet.read_bytes());(local/packet.name).chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,115),'rejected')
+        ep=local/evidence.name;ep.write_bytes(evidence.read_bytes()+b'x');ep.chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,115),'rejected')
+        ep.write_bytes(evidence.read_bytes());self.assertEqual(ingest_exact(self.s,local,event,115),'advanced')
+        self.assertEqual(ingest_exact(self.s,local,event,116),'repeat')
+        self.assertEqual(self.act('return',run,116,dict(participant=self.actor)),'complete')
+        self.assertEqual(self.s.milestone(self.actor,'zapdos',116)['regionalMilestoneLevel'],3)
+
+    @unittest.skipUnless(os.getenv('ORIGINS_NATIVE33_SPOOL_FIXTURE'),'exact compiled Java synthetic transport not supplied')
+    def test_compiled_java_pair_terminal_transport(self):
+        root=Path(os.environ['ORIGINS_NATIVE33_SPOOL_FIXTURE']).resolve()
+        files=[p for p in root.glob('native33-guardian-evidence-*.review') if p.read_bytes().startswith(b'ORIGINS-STAGE33-PAIR-GUARDIAN-EVIDENCE-SPOOL-1')]
+        if not files:self.skipTest('separate exact Java synthetic pair exporter fixture not supplied')
+        self.assertEqual(len(files),1);evidence=files[0];event=evidence.name.removeprefix('native33-guardian-evidence-').removesuffix('.review')
+        self.actor=uid(11);self.session=uid(12);self.counter=3000;run=uid(220);members=[self.actor,uid(17)]
+        self.roster=[dict(actor=self.actor,session=self.session,realm='moltres',level=3,profileProofSha='5'*64,lead=uid(13),root='F001',species='cobblemon:geodude',className='Guardian'),dict(actor=uid(17),session=uid(18),realm='moltres',level=3,profileProofSha='6'*64,lead=uid(19),root='F065',species='cobblemon:charmander',className='Mage')]
+        self.assertEqual(self.act('admit',run,110,dict(dungeon='cinderline',roster=self.roster,expires=200)),'native-admitted')
+        for i,k in enumerate(('prepare','test','combine'),1):
+            self.assertEqual(self.act(k,run,110+i,dict(participants=members)),'advanced')
+        self.assertEqual(self.act('bind',run,114,dict(guardianEntity=uid(401),guardianPokemon=uid(402),supportEntity=uid(403),supportPokemon=uid(404))),'native-bound')
+        packet=root/f'native33-event-{event}.review';local=self.root/'guardian-pair-spool';local.mkdir(mode=0o700)
+        (local/packet.name).write_bytes(packet.read_bytes());(local/packet.name).chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,115),'rejected')
+        ep=local/evidence.name;ep.write_bytes(evidence.read_bytes()+b'x');ep.chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,115),'rejected')
+        ep.write_bytes(evidence.read_bytes())
+        self.assertEqual(ingest_exact(self.s,local,event,115),'advanced')
+        self.assertEqual(ingest_exact(self.s,local,event,116),'repeat')
+        self.assertEqual(self.act('return',run,116,dict(participant=self.actor)),'return-witnessed')
+        self.assertEqual(self.act('return',run,117,dict(participant=uid(17)),actor=uid(17),session=uid(18)),'complete')
+        for actor in members:self.assertEqual(self.s.milestone(actor,'moltres',117)['regionalMilestoneLevel'],3)
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
+
+    def test_signed_presence_departure_original_pair(self):
+        self.roster.append(dict(actor=uid(7),session=uid(8),realm='zapdos',level=6,profileProofSha='6'*64,lead=uid(9),root='F036',species='cobblemon:bulbasaur',className='Mage'))
+        members=[self.actor,uid(7)]
+        run=uid(230);self.assertEqual(self.act('admit',run,110,dict(dungeon='reedglass',roster=self.roster,expires=200)),'native-admitted')
+        left=self.pkt('leave',run,111,dict(participant=uid(7),reason='native-disconnect'),actor=uid(7),session=uid(8))
+        self.assertEqual(self.s.ingest(left[0],left[1],'return',111),'rejected')
+        self.assertEqual(self.s.ingest(*left,111),'native-left')
+        self.assertEqual(self.s.ingest(*left,112),'repeat')
+        self.assertEqual(self.s.db.execute('SELECT status FROM runs WHERE id=?',(run,)).fetchone(),('abandoned',))
+        self.assertEqual(self.act('prepare',run,112,dict(participants=members)),'rejected')
+        run=uid(231);self.assertEqual(self.act('admit',run,120,dict(dungeon='reedglass',roster=self.roster,expires=200)),'native-admitted')
+        for i,k in enumerate(('prepare','test','combine'),1):
+            self.assertEqual(self.act(k,run,120+i,dict(participants=members)),'advanced')
+        self.assertEqual(self.act('bind',run,124,dict(guardianEntity=uid(301),guardianPokemon=uid(302),supportEntity=uid(401),supportPokemon=uid(402))),'native-bound')
+        self.assertEqual(self.act('guardian',run,125,dict(guardianEntity=uid(301),guardianPokemon=uid(302),supportEntity=uid(401),supportPokemon=uid(402),battle=uid(303),participants=members,directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster])),'advanced')
+        self.assertEqual(self.act('return',run,126,dict(participant=self.actor)),'return-witnessed')
+        self.assertEqual(self.act('leave',run,127,dict(participant=self.actor,reason='voluntary-leave')),'native-left')
+        self.assertEqual(self.s.db.execute('SELECT present FROM roster WHERE run=? AND player=?',(run,native_id(self.actor))).fetchone(),(0,))
+        self.assertEqual(self.act('return',run,128,dict(participant=uid(7)),actor=uid(7),session=uid(8)),'complete')
+        self.assertEqual(self.s.milestone(self.actor,'zapdos',128)['regionalMilestoneLevel'],3)
+        self.assertEqual(self.s.milestone(uid(7),'zapdos',128)['regionalMilestoneLevel'],3)
+        self.s.db.execute('DELETE FROM native33_binding WHERE run=?',(run,));self.s.db.commit()
+        self.assertIsNone(self.s.milestone(self.actor,'zapdos',129))
 if __name__=='__main__':unittest.main()

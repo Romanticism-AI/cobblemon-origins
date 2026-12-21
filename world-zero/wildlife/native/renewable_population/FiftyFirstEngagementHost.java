@@ -109,6 +109,9 @@ public final class FiftyFirstEngagementHost implements AutoCloseable{
  }
  private static boolean idle(PokemonEntity e){return e.getBattleId()==null&&!e.isBattling();}
  static boolean timely(long start,long now){return start>=0&&now>=start&&now-start<60;}
+ static boolean busyNative(MinecraftServer s,PokemonEntity e){
+   var x=active(s);return x!=null&&e!=null&&s.method_18854()&&(x.pending.values().stream().anyMatch(v->v.claim.seat.entity()==e)||x.releasing.values().stream().anyMatch(v->v.claim.seat.entity()==e));
+ }
  /** True means exact managed packet must be withheld. Unmanaged/disabled transparent. */
  public static boolean withhold(BattleChallengePacket packet,MinecraftServer s,class_3222 a){
    var x=active(s);if(x==null||packet==null||a==null||!FiftyPreChallengeIngress.nativeStack())return false;

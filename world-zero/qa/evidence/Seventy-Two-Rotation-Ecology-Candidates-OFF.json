@@ -1,0 +1,3348 @@
+{
+  "all90NativePlayable": false,
+  "dispositions": {
+    "GROUND_LANDING_ONLY_FLIGHT_REVIEW_OFF": 3,
+    "HELD_DISTINCT_ECOLOGICAL_HABITAT": 9,
+    "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT": 8,
+    "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY": 12,
+    "HELD_STATIC_BODY_RAY_OR_ECOLOGY": 1,
+    "STATIC_GROUND_ROTATION_CANDIDATE_OFF": 14
+  },
+  "geometry": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "missingRootsReviewed": 47,
+  "nativeScaleABI": {
+    "effectiveScaleMethodSha256": "3385e020822343f81d98276af45d9ee6b6c15eddfe44133681c9588940cbf85b",
+    "entityDimensionsMethodSha256": "4f7f9dc03a536a6ff1661c421bdb872b3bb979717ff9988bcfa3bb07953d7a02",
+    "freshScaleModifierDefault": 1.0,
+    "model": "non-alpha standard adult unshrunk, scale modifier 1 and entity scale 1, conservative max(raw hitbox, raw*baseScale) for static fit only; real entity bbox mandatory, not upper bound"
+  },
+  "noSimultaneousExtraEntities": true,
+  "physicalSites": 72,
+  "primaryPlusStaticRotationPotentialRoots": 60,
+  "primaryRoots": 43,
+  "rows": [
+    {
+      "canonicalApproval": "user_approved",
+      "canonicalPlacements": [
+        {
+          "district": "Shelterwood Basin",
+          "family": "F003",
+          "level": "2",
+          "niche": "Slow meltwater fishing pocket",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "passive"
+        },
+        {
+          "district": "Rushwater Flats",
+          "family": "F003",
+          "level": "2",
+          "niche": "Quiet fishing backwater",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        },
+        {
+          "district": "Scoria Foothills",
+          "family": "F003",
+          "level": "2",
+          "niche": "Cool cistern outflow fishing",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 1.0,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.8,
+        "modelWidth": 0.8,
+        "rawHeight": 0.8,
+        "rawWidth": 0.8
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F003",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "canLook": false,
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": 0.1
+        },
+        "walk": {
+          "avoidsLand": true
+        }
+      },
+      "nextHabitat": "Slow meltwater fishing pocket; Quiet fishing backwater; Cool cistern outflow fishing",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Magikarp",
+      "speciesNativePath": "data/cobblemon/species/generation1/magikarp.json",
+      "speciesNativeSha256": "953dee1060b592be7e9b3fc339601a59f7c222a7d152a7faa275ec87dc4f2ffe",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "user_approved",
+      "canonicalPlacements": [
+        {
+          "district": "Shelterwood Basin",
+          "family": "F005",
+          "level": "3",
+          "niche": "Lower Meltwater Pocket fishing",
+          "realm": "Articuno",
+          "source": "fishing_candidate",
+          "temperament": "defensive"
+        },
+        {
+          "district": "Reedlock Fen",
+          "family": "F005",
+          "level": "3",
+          "niche": "Sedge Backswale",
+          "realm": "Zapdos",
+          "source": "survey",
+          "temperament": "defensive"
+        },
+        {
+          "district": "Redwash Quarry",
+          "family": "F005",
+          "level": "4",
+          "niche": "Cooled spring outside hot basin",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.8,
+        "modelWidth": 0.6400000000000001,
+        "rawHeight": 1.0,
+        "rawWidth": 0.8
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F005",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        }
+      },
+      "nextHabitat": "Lower Meltwater Pocket fishing; Sedge Backswale; Cooled spring outside hot basin",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Psyduck",
+      "speciesNativePath": "data/cobblemon/species/generation1/psyduck.json",
+      "speciesNativeSha256": "55fb17c9eb4a42f2c6efba5fb0742cca79c777f2564372177b4c9f2e8de5d9fa",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "user_approved",
+      "canonicalPlacements": [
+        {
+          "district": "Hangingwater Cirque",
+          "family": "F009",
+          "level": "5",
+          "niche": "Fast lower meltwater riffles",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.4,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.9799999999999999,
+        "modelWidth": 0.48999999999999994,
+        "rawHeight": 1.4,
+        "rawWidth": 0.7
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F009",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "canWalkOnWater": true,
+          "swimSpeed": 0.35
+        },
+        "walk": {
+          "walkSpeed": 0.18
+        }
+      },
+      "nextHabitat": "Fast lower meltwater riffles",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Buizel",
+      "speciesNativePath": "data/cobblemon/species/generation4/buizel.json",
+      "speciesNativeSha256": "524e612d0a01065468dbe2cef37fbf1b35abc98008e96cdc62151ac90ab0decb",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "user_approved",
+      "canonicalPlacements": [
+        {
+          "district": "Whiteout Roost",
+          "family": "F012",
+          "level": "8",
+          "niche": "Deep glacial tarn margin",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 1.1,
+        "conservativeHeight": 1.595,
+        "conservativeWidth": 0.7150000000000001,
+        "fixed": false,
+        "modelHeight": 1.595,
+        "modelWidth": 0.7150000000000001,
+        "rawHeight": 1.45,
+        "rawWidth": 0.65
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F012",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "canBreatheUnderwater": true,
+          "canWalkOnWater": true,
+          "swimSpeed": 0.2
+        },
+        "walk": {
+          "avoidsLand": true
+        }
+      },
+      "nextHabitat": "Deep glacial tarn margin",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Frillish",
+      "speciesNativePath": "data/cobblemon/species/generation5/frillish.json",
+      "speciesNativeSha256": "c1aa6dc86c1826cca632051841df49b46300103232ef1847f4b77b125b37f7ea",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Iceglass Relay",
+          "family": "F014",
+          "level": "7",
+          "niche": "Abandoned sheltered lamp niches",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 0.65,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.39,
+        "modelWidth": 0.36,
+        "rawHeight": 0.65,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Need safe actual L7 Iceglass ruin/cavity with lamp-like ecological identity; open snow shelves do not fit.",
+      "family": "F014",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        }
+      },
+      "nextHabitat": "old sheltered lamp niche",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Litwick",
+      "speciesNativePath": "data/cobblemon/species/generation5/litwick.json",
+      "speciesNativeSha256": "01c1b64f3cf3e8107f282448c2c90d1512b9be95fa307380d489d9ed0f0a7a2f",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Whiteout Roost",
+          "family": "F015",
+          "level": "9",
+          "niche": "Secluded glacier-wall cavities",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 1.2,
+        "conservativeWidth": 1.1,
+        "fixed": false,
+        "modelHeight": 0.96,
+        "modelWidth": 0.8800000000000001,
+        "rawHeight": 1.2,
+        "rawWidth": 1.1
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F015",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Secluded glacier-wall cavities",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Misdreavus",
+      "speciesNativePath": "data/cobblemon/species/generation2/misdreavus.json",
+      "speciesNativeSha256": "ce2010dae3608912ef09cb8fed67723707d903c2784cd8b598578edfe3aa2a6c",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Moraine Intake",
+          "family": "F016",
+          "level": "3",
+          "niche": "Stable shallow glacial shore",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.5,
+        "conservativeHeight": 1.25,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.625,
+        "modelWidth": 0.45,
+        "rawHeight": 1.25,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F016",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true
+        }
+      },
+      "nextHabitat": "Stable shallow glacial shore",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Oshawott",
+      "speciesNativePath": "data/cobblemon/species/generation5/oshawott.json",
+      "speciesNativeSha256": "c3f82219799342dc06541b071c70bcc58ab5bc92f9bce37ab3936884e52a3feb",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Hangingwater Cirque",
+          "family": "F017",
+          "level": "4",
+          "niche": "Shallow coldwater pebble bank",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.05,
+        "conservativeWidth": 0.65,
+        "fixed": false,
+        "modelHeight": 0.735,
+        "modelWidth": 0.45499999999999996,
+        "rawHeight": 1.05,
+        "rawWidth": 0.65
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F017",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        },
+        "walk": {
+          "walkSpeed": 0.25
+        }
+      },
+      "nextHabitat": "Shallow coldwater pebble bank",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Piplup",
+      "speciesNativePath": "data/cobblemon/species/generation4/piplup.json",
+      "speciesNativeSha256": "5ae025f07c7fddf5b3cc0c581249e0ab56d6ad48f38dc1959d8b08492e3796b4",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Iceglass Relay",
+          "family": "F020",
+          "level": "7",
+          "niche": "Cold low beach and water entry",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 1.2,
+        "fixed": false,
+        "modelHeight": 0.77,
+        "modelWidth": 0.84,
+        "rawHeight": 1.1,
+        "rawWidth": 1.2
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F020",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        }
+      },
+      "nextHabitat": "Cold low beach and water entry",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Seel",
+      "speciesNativePath": "data/cobblemon/species/generation1/seel.json",
+      "speciesNativeSha256": "65a02f1c79f9dfa93c82df5ad6f3c0e8f4c739199236bc84ae422563f26b7a5f",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Iceglass Relay",
+          "family": "F021",
+          "level": "7",
+          "niche": "Stone submerged at coldwater edge",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.5,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.4,
+        "modelWidth": 0.48,
+        "rawHeight": 0.5,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F021",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": 0.25
+        },
+        "walk": {
+          "avoidsLand": true,
+          "walkSpeed": 0.2
+        }
+      },
+      "nextHabitat": "Stone submerged at coldwater edge",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Shellder",
+      "speciesNativePath": "data/cobblemon/species/generation1/shellder.json",
+      "speciesNativeSha256": "ca8d96cf864caa11e5272b9d4ea2da605e381c1fee507167cb310c23271bac17",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Hangingwater Cirque",
+          "family": "F025",
+          "level": "5",
+          "niche": "Gently sloping snowy lake margin",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.9,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.7200000000000001,
+        "modelWidth": 0.7200000000000001,
+        "rawHeight": 0.9,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F025",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        }
+      },
+      "nextHabitat": "Gently sloping snowy lake margin",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Spheal",
+      "speciesNativePath": "data/cobblemon/species/generation3/spheal.json",
+      "speciesNativeSha256": "c098695e74a566d9374caef5285051540a609bf461627d1c314527b81a989fbc",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Hangingwater Cirque",
+          "family": "F026",
+          "level": "4",
+          "niche": "Dry bank beside slow pool",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.2,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.84,
+        "modelWidth": 0.48999999999999994,
+        "rawHeight": 1.2,
+        "rawWidth": 0.7
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F026",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        },
+        "walk": {
+          "walkSpeed": 0.26
+        }
+      },
+      "nextHabitat": "Dry bank beside slow pool",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Squirtle",
+      "speciesNativePath": "data/cobblemon/species/generation1/squirtle.json",
+      "speciesNativeSha256": "d3bda03a08799533d9c0e25227837e7fd281c6a2366f511b938ba8f4e049cdfd",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Iceglass Relay",
+          "family": "F032",
+          "level": "6",
+          "niche": "High dry cave mouth",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.8800000000000001,
+        "modelWidth": 0.48,
+        "rawHeight": 1.1,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F032",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "High dry cave mouth",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Zubat",
+      "speciesNativePath": "data/cobblemon/species/generation1/zubat.json",
+      "speciesNativeSha256": "7eaf84e23015a77a573a7e5eb1d2a00a48668e45b8420a399d3dd5fdd6686c56",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 91,
+          "clay": 86,
+          "moss_block": 100,
+          "spruce_leaves": 45,
+          "spruce_log": 7,
+          "tuff": 1406,
+          "tuff_bricks": 25
+        },
+        "outsideLoadedSampleCells": 180
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F033",
+        "level": "4",
+        "niche": "Reedglass Fracture Lee",
+        "realm": "Zapdos",
+        "source": "survey",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F033",
+          "level": "4",
+          "niche": "Reedglass Fracture Lee",
+          "realm": "Zapdos",
+          "source": "survey",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2757,
+      "declaredBody": {
+        "baseScale": 0.75,
+        "conservativeHeight": 0.7,
+        "conservativeWidth": 0.5,
+        "fixed": false,
+        "modelHeight": 0.5249999999999999,
+        "modelWidth": 0.375,
+        "rawHeight": 0.7,
+        "rawWidth": 0.5
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "firm mineral shoulder in drained Reedglass/Fulgar progression; current tuff-brick rock footing",
+      "ecologyChecks": {
+        "dry": true,
+        "rock": true
+      },
+      "family": "F033",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        1974,
+        91,
+        985
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        }
+      },
+      "nativeObserver": [
+        1974,
+        91,
+        977
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F051",
+      "physicalSlotPrimaryLevel": 6,
+      "proposedAlternateLevel": 4,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-riolu",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Aron",
+      "speciesNativePath": "data/cobblemon/species/generation3/aron.json",
+      "speciesNativeSha256": "01f55559e84fcbacfbd289d1f04ad40535d5d8c1ea4e287b693f3019a315d5a6",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F034",
+          "level": "10",
+          "niche": "Magnetic rock faults",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.75,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.6000000000000001,
+        "modelWidth": 0.44999999999999996,
+        "rawHeight": 0.8,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F034",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Magnetic rock faults",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Beldum",
+      "speciesNativePath": "data/cobblemon/species/generation3/beldum.json",
+      "speciesNativeSha256": "3e8520365c9802b803905b1710efeecc250a63e882ded56f740c8604fac53ea8",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 6,
+          "clay": 72,
+          "moss_block": 44,
+          "spruce_leaves": 118,
+          "spruce_log": 18,
+          "tuff": 1392
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F036",
+        "level": "4",
+        "niche": "Drained sunny fen edge",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F036",
+          "level": "4",
+          "niche": "Drained sunny fen edge",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2714,
+      "declaredBody": {
+        "baseScale": 0.85,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.68,
+        "modelWidth": 0.595,
+        "rawHeight": 0.8,
+        "rawWidth": 0.7
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual dry moss and clay fan edge with open sky; water is not required by this species",
+      "ecologyChecks": {
+        "clay": true,
+        "dry": true,
+        "moss": true
+      },
+      "family": "F036",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        1947,
+        92,
+        947
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nativeObserver": [
+        1947,
+        92,
+        939
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F035",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 4,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-budew",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Bulbasaur",
+      "speciesNativePath": "data/cobblemon/species/generation1/bulbasaur.json",
+      "speciesNativeSha256": "4873260d28958d6696ad88d6da8f10ff81cabd2661b9266c9341a96d8135484d",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F037",
+          "level": "4",
+          "niche": "Low broadleaf canopy",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.5,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.3,
+        "modelWidth": 0.4,
+        "rawHeight": 0.6,
+        "rawWidth": 0.8
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Actual candidate grove contains spruce only; build a dry broadleaf/leafy understory before Caterpie rotation.",
+      "family": "F037",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.26
+        }
+      },
+      "nextHabitat": "low broadleaf canopy",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Caterpie",
+      "speciesNativePath": "data/cobblemon/species/generation1/caterpie.json",
+      "speciesNativeSha256": "90cf6fa1f6212ae491fd84e72f3e7b87426cfcb4e90bc5dadbb0079d15989ece",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 12,
+          "clay": 36,
+          "fern": 5,
+          "moss_block": 449,
+          "short_grass": 4,
+          "spruce_leaves": 76,
+          "spruce_log": 30,
+          "stone": 189,
+          "tuff": 1039
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 2,
+        "bodyCenterRayCells": 8,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 3,
+        "fitStatic": true,
+        "radius": 1,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Rushwater Flats",
+        "family": "F038",
+        "level": "2",
+        "niche": "Verdant drained meadow",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "passive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Rushwater Flats",
+          "family": "F038",
+          "level": "2",
+          "niche": "Verdant drained meadow",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "currentHomeEdges": 198,
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.66,
+        "modelWidth": 0.42,
+        "rawHeight": 1.1,
+        "rawWidth": 0.7
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual verdant Leegrass drained meadow in Rushwater approach",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "moss": true
+      },
+      "family": "F038",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        755,
+        72,
+        405
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "nativeObserver": [
+        749,
+        72,
+        403
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F004",
+      "physicalSlotPrimaryLevel": 2,
+      "proposedAlternateLevel": 2,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "leegrass-moss-seam",
+      "requiredCharacterLevel": 2,
+      "requiredRegionalMilestoneLevel": 0,
+      "runtimeApproved": false,
+      "species": "Chikorita",
+      "speciesNativePath": "data/cobblemon/species/generation2/chikorita.json",
+      "speciesNativeSha256": "986e5a400a6ff718f06704fffe6985892d984d50db1c34a672dd0d472ff7dd3d",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F040",
+          "level": "10",
+          "niche": "Sheltered storm-worn ruins",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.55,
+        "conservativeHeight": 0.5,
+        "conservativeWidth": 0.75,
+        "fixed": false,
+        "modelHeight": 0.275,
+        "modelWidth": 0.41250000000000003,
+        "rawHeight": 0.5,
+        "rawWidth": 0.75
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F040",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": 0.3
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Sheltered storm-worn ruins",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Dreepy",
+      "speciesNativePath": "data/cobblemon/species/generation8/dreepy.json",
+      "speciesNativeSha256": "64dba494283f3848a6ceea11428fefa7d1002190d7f03ebe3cee8efffb73b30f",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F041",
+          "level": "7",
+          "niche": "Quiet disused shelter",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.6400000000000001,
+        "modelWidth": 0.6400000000000001,
+        "rawHeight": 0.8,
+        "rawWidth": 0.8
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F041",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Quiet disused shelter",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Duskull",
+      "speciesNativePath": "data/cobblemon/species/generation3/duskull.json",
+      "speciesNativeSha256": "4785c949a835b3cd00ccd800bbabeed1d29424c79400492d1364210fd670e30d",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 71,
+          "fern": 21,
+          "moss_block": 405,
+          "short_grass": 17,
+          "spruce_leaves": 103,
+          "spruce_log": 10,
+          "tuff": 770
+        },
+        "outsideLoadedSampleCells": 70
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Fulgar Runworks",
+        "family": "F042",
+        "level": "5",
+        "niche": "Open hedge and reed edge",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "skittish"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Fulgar Runworks",
+          "family": "F042",
+          "level": "5",
+          "niche": "Open hedge and reed edge",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "currentHomeEdges": 2753,
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 0.7,
+        "conservativeWidth": 0.45,
+        "fixed": false,
+        "modelHeight": 0.42,
+        "modelWidth": 0.27,
+        "rawHeight": 0.7,
+        "rawWidth": 0.45
+      },
+      "disposition": "GROUND_LANDING_ONLY_FLIGHT_REVIEW_OFF",
+      "ecologicalReason": "open green fringe on Fulgar progression; vegetation is spruce/fern, not an asserted literal reed patch",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "growth": true,
+        "moss": true
+      },
+      "family": "F042",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof",
+        "native flight containment"
+      ],
+      "nativeBed": [
+        1947,
+        96,
+        986
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.27
+        }
+      },
+      "nativeObserver": [
+        1947,
+        96,
+        978
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F048",
+      "physicalSlotPrimaryLevel": 5,
+      "proposedAlternateLevel": 5,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-mareep",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Fletchling",
+      "speciesNativePath": "data/cobblemon/species/generation6/fletchling.json",
+      "speciesNativeSha256": "f30daeb8aa506749aa43b4bcf0bb7bb43235212e79998f6e211ffffc80ba538f",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F043",
+          "level": "8",
+          "niche": "Unoccupied dark drainage cavity",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 1.0,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 0.75,
+        "fixed": false,
+        "modelHeight": 1.1,
+        "modelWidth": 0.75,
+        "rawHeight": 1.1,
+        "rawWidth": 0.75
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F043",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Unoccupied dark drainage cavity",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Gastly",
+      "speciesNativePath": "data/cobblemon/species/generation1/gastly.json",
+      "speciesNativeSha256": "4229149fcbb621abd28e5ace456eea88cfe43671b51974b38a85b8feaed77965",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 80,
+          "clay": 31,
+          "fern": 13,
+          "moss_block": 486,
+          "short_grass": 10,
+          "spruce_leaves": 51,
+          "spruce_log": 10,
+          "tuff": 1231
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F044",
+        "level": "4",
+        "niche": "Dry roots near wetland bank",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F044",
+          "level": "4",
+          "niche": "Dry roots near wetland bank",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2737,
+      "declaredBody": {
+        "baseScale": 0.4,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.24,
+        "modelWidth": 0.24,
+        "rawHeight": 0.6,
+        "rawWidth": 0.6
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual dry spruce-root and clay bank in a seasonally dry basin; no aquatic spawning claim",
+      "ecologyChecks": {
+        "clay": true,
+        "dry": true,
+        "root": true
+      },
+      "family": "F044",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        1975,
+        92,
+        964
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nativeObserver": [
+        1975,
+        92,
+        956
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F049",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 4,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-oddish",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Joltik",
+      "speciesNativePath": "data/cobblemon/species/generation5/joltik.json",
+      "speciesNativeSha256": "4510c97260e461fcbf461be3c95b68c21dc18f4f39337fb29360cf192bafc6b9",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Rushwater Flats",
+          "family": "F045",
+          "level": "2",
+          "niche": "Still shallow vegetated basin",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.9,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.54,
+        "modelWidth": 0.81,
+        "rawHeight": 0.6,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F045",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canWalkOnWater": true,
+          "swimSpeed": 0.3
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "nextHabitat": "Still shallow vegetated basin",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Lotad",
+      "speciesNativePath": "data/cobblemon/species/generation3/lotad.json",
+      "speciesNativeSha256": "14db0ae03204c7c71eb1cb17628b60592c3ce62c949544a39734c92753e5a183",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Fulgar Runworks",
+          "family": "F047",
+          "level": "6",
+          "niche": "Fulgar High Haul Brow",
+          "realm": "Zapdos",
+          "source": "survey",
+          "temperament": "defensive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.9,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.54,
+        "modelWidth": 0.81,
+        "rawHeight": 0.6,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F047",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Fulgar High Haul Brow",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Magnemite",
+      "speciesNativePath": "data/cobblemon/species/generation1/magnemite.json",
+      "speciesNativeSha256": "eb136c4529d963f25e296236168497e2a74f6d04b5a161e5c6e87701b66bfdb2",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 12,
+          "clay": 36,
+          "fern": 5,
+          "moss_block": 449,
+          "short_grass": 4,
+          "spruce_leaves": 76,
+          "spruce_log": 30,
+          "stone": 189,
+          "tuff": 1039
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 8,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 3,
+        "fitStatic": true,
+        "radius": 1,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Stormlee approaches",
+        "family": "F050",
+        "level": "1",
+        "niche": "Protected tall grass",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "skittish"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Stormlee approaches",
+          "family": "F050",
+          "level": "1",
+          "niche": "Protected tall grass",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "currentHomeEdges": 198,
+      "declaredBody": {
+        "baseScale": 0.4,
+        "conservativeHeight": 0.9,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.36000000000000004,
+        "modelWidth": 0.24,
+        "rawHeight": 0.9,
+        "rawWidth": 0.6
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "early Stormlee lee approach includes actual fern/short-grass and shelter; not a tall-grass block claim",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "growth": true,
+        "moss": true
+      },
+      "family": "F050",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        755,
+        72,
+        405
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canWalkOnWater": true,
+          "swimSpeed": 0.125
+        },
+        "walk": {
+          "walkSpeed": 0.15
+        }
+      },
+      "nativeObserver": [
+        749,
+        72,
+        403
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F004",
+      "physicalSlotPrimaryLevel": 2,
+      "proposedAlternateLevel": 1,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "leegrass-moss-seam",
+      "requiredCharacterLevel": 1,
+      "requiredRegionalMilestoneLevel": 0,
+      "runtimeApproved": false,
+      "species": "Pichu",
+      "speciesNativePath": "data/cobblemon/species/generation2/pichu.json",
+      "speciesNativeSha256": "d00cd8c14e0de33c7c4fe28823b1622f743108499098999079e2cbc225f8358a",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 80,
+          "clay": 31,
+          "fern": 13,
+          "moss_block": 486,
+          "short_grass": 10,
+          "spruce_leaves": 51,
+          "spruce_log": 10,
+          "tuff": 1231
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F053",
+        "level": "5",
+        "niche": "Open lower forest canopy",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "skittish"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F053",
+          "level": "5",
+          "niche": "Open lower forest canopy",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "currentHomeEdges": 2737,
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.95,
+        "fixed": false,
+        "modelHeight": 0.48,
+        "modelWidth": 0.57,
+        "rawHeight": 0.8,
+        "rawWidth": 0.95
+      },
+      "disposition": "GROUND_LANDING_ONLY_FLIGHT_REVIEW_OFF",
+      "ecologicalReason": "actual sheltered lower conifer canopy and moss ground; ground landing only, flight separately held",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "moss": true
+      },
+      "family": "F053",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof",
+        "native flight containment"
+      ],
+      "nativeBed": [
+        1975,
+        92,
+        964
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nativeObserver": [
+        1975,
+        92,
+        956
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F049",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 5,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-oddish",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Rowlet",
+      "speciesNativePath": "data/cobblemon/species/generation7/rowlet.json",
+      "speciesNativeSha256": "47c5a61423092551e3680cc8b381bfafd40e4c7c817c48b12cb3b084ae0c7915",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 80,
+          "clay": 31,
+          "fern": 13,
+          "moss_block": 486,
+          "short_grass": 10,
+          "spruce_leaves": 51,
+          "spruce_log": 10,
+          "tuff": 1231
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F055",
+        "level": "5",
+        "niche": "Dense leaf litter",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "passive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F055",
+          "level": "5",
+          "niche": "Dense leaf litter",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "currentHomeEdges": 2737,
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 0.7,
+        "conservativeWidth": 0.75,
+        "fixed": false,
+        "modelHeight": 0.42,
+        "modelWidth": 0.44999999999999996,
+        "rawHeight": 0.7,
+        "rawWidth": 0.75
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual fern/moss understory under conifer roots, plausible dry litter-floor proxy but no literal leaf-litter block",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "growth": true,
+        "moss": true
+      },
+      "family": "F055",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        1975,
+        92,
+        964
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.17
+        }
+      },
+      "nativeObserver": [
+        1975,
+        92,
+        956
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F049",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 5,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-oddish",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Sewaddle",
+      "speciesNativePath": "data/cobblemon/species/generation5/sewaddle.json",
+      "speciesNativeSha256": "b918f70b3e0589477d3e418d5db3fb26aa191525a7e79d6332ebf3433fec51c4",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Rushwater Flats",
+          "family": "F057",
+          "level": "2",
+          "niche": "Decaying logs at marsh margin",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.48,
+        "modelWidth": 0.5599999999999999,
+        "rawHeight": 0.6,
+        "rawWidth": 0.7
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Actual spruce trunks do not prove decay/downed moist log niche; create rooted fallen logs on true marsh edge.",
+      "family": "F057",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nextHabitat": "decomposing wetland logs",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Shroomish",
+      "speciesNativePath": "data/cobblemon/species/generation3/shroomish.json",
+      "speciesNativeSha256": "93e8a23b1b1e4826b923f68c31ddf9cca6a69c484b7d2d9c0f7e058a0acc1364",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F058",
+          "level": "8",
+          "niche": "Quiet lee stone pockets",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 1.2,
+        "conservativeWidth": 0.95,
+        "fixed": false,
+        "modelHeight": 0.72,
+        "modelWidth": 0.57,
+        "rawHeight": 1.2,
+        "rawWidth": 0.95
+      },
+      "disposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "ecologicalReason": "Stock species cannot ordinarily walk or its niche depends on flight/hover; dry ground bed is not native flight volume, target/retreat or landing authority.",
+      "family": "F058",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": false,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true,
+          "swimSpeed": "0.2"
+        },
+        "walk": {
+          "canWalk": false
+        }
+      },
+      "nextHabitat": "Quiet lee stone pockets",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Solosis",
+      "speciesNativePath": "data/cobblemon/species/generation5/solosis.json",
+      "speciesNativeSha256": "ab99d4f711a462ba7413d9c8157c204b88caa6c9ef6721172dab33cb6e573c41",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 71,
+          "fern": 21,
+          "moss_block": 405,
+          "short_grass": 17,
+          "spruce_leaves": 103,
+          "spruce_log": 10,
+          "tuff": 770
+        },
+        "outsideLoadedSampleCells": 70
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Reedglass Sluice",
+        "family": "F060",
+        "level": "4",
+        "niche": "Ridge-facing flight fringe",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedglass Sluice",
+          "family": "F060",
+          "level": "4",
+          "niche": "Ridge-facing flight fringe",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2753,
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.65,
+        "conservativeWidth": 0.5,
+        "fixed": false,
+        "modelHeight": 0.52,
+        "modelWidth": 0.4,
+        "rawHeight": 0.65,
+        "rawWidth": 0.5
+      },
+      "disposition": "GROUND_LANDING_ONLY_FLIGHT_REVIEW_OFF",
+      "ecologicalReason": "actual open raised grassy/stone fringe at Reedglass-to-Fulgar; ground landing only, wing boundary not proved",
+      "ecologyChecks": {
+        "canopy": true,
+        "dry": true,
+        "growth": true,
+        "rock": true
+      },
+      "family": "F060",
+      "flyCapableDeclared": true,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof",
+        "native flight containment"
+      ],
+      "nativeBed": [
+        1947,
+        96,
+        986
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "fly": {
+          "canFly": true
+        },
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nativeObserver": [
+        1947,
+        96,
+        978
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F048",
+      "physicalSlotPrimaryLevel": 5,
+      "proposedAlternateLevel": 4,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "gale-reed-commons-mareep",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Taillow",
+      "speciesNativePath": "data/cobblemon/species/generation3/taillow.json",
+      "speciesNativeSha256": "55cc603a7292debd76c05b72ea383da1f986025c092c4d27bfb800c2cf43b69d",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 710,
+          "basalt": 13,
+          "moss_block": 106,
+          "spruce_leaves": 161,
+          "spruce_log": 13,
+          "tuff": 273
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Fulgar Runworks",
+        "family": "F061",
+        "level": "6",
+        "niche": "Shallow-rooted firm green bank",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Fulgar Runworks",
+          "family": "F061",
+          "level": "6",
+          "niche": "Shallow-rooted firm green bank",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 4085,
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 0.75,
+        "fixed": false,
+        "modelHeight": 0.7,
+        "modelWidth": 0.5249999999999999,
+        "rawHeight": 1.0,
+        "rawWidth": 0.75
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual firm moss bank sheltered by spruce roots and dry basin",
+      "ecologyChecks": {
+        "dry": true,
+        "moss": true,
+        "root": true
+      },
+      "family": "F061",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        2263,
+        103,
+        268
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.35
+        }
+      },
+      "nativeObserver": [
+        2271,
+        103,
+        268
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F048",
+      "physicalSlotPrimaryLevel": 6,
+      "proposedAlternateLevel": 6,
+      "proposedRealm": "Zapdos",
+      "proposedSite": "fulgar-leeward-basin-mareep",
+      "requiredCharacterLevel": 6,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Turtwig",
+      "speciesNativePath": "data/cobblemon/species/generation4/turtwig.json",
+      "speciesNativeSha256": "4c772f06fb3f6c85bfa0fb5b582220e551b14e8298db8867fd20b25a85a30240",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 301,
+          "basalt": 30,
+          "blackstone": 434,
+          "smooth_basalt": 61,
+          "spruce_leaves": 4,
+          "spruce_log": 8,
+          "terracotta": 59,
+          "tuff": 576
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Blackglass Hoist",
+        "family": "F063",
+        "level": "6",
+        "niche": "Broken volcanic ledge",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Blackglass Hoist",
+          "family": "F063",
+          "level": "6",
+          "niche": "Broken volcanic ledge",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2759,
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.8,
+        "modelWidth": 0.48,
+        "rawHeight": 1.0,
+        "rawWidth": 0.6
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual broken volcanic rock rise on Blackglass progression",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F063",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -1973,
+        75,
+        1633
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.12
+        }
+      },
+      "nativeObserver": [
+        -1981,
+        75,
+        1633
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F073",
+      "physicalSlotPrimaryLevel": 6,
+      "proposedAlternateLevel": 6,
+      "proposedRealm": "Moltres",
+      "proposedSite": "blackglass-cinderwood-growlithe",
+      "requiredCharacterLevel": 6,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Axew",
+      "speciesNativePath": "data/cobblemon/species/generation5/axew.json",
+      "speciesNativeSha256": "ed89b17ce75f59198b4f019933a8b27348acd84fb936eed70f353334c94a6ee7",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Scoria Foothills",
+          "family": "F066",
+          "level": "2",
+          "niche": "Oasis shrub fringe",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.75,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 1.0,
+        "fixed": false,
+        "modelHeight": 0.75,
+        "modelWidth": 0.75,
+        "rawHeight": 1.0,
+        "rawWidth": 1.0
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Dry Emberthorn scrub lacks fruit-shrub/oasis ecology; author native oasis fringe vegetation.",
+      "family": "F066",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nextHabitat": "oasis fruit shrub fringe",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Cherubi",
+      "speciesNativePath": "data/cobblemon/species/generation4/cherubi.json",
+      "speciesNativeSha256": "9dd049ea84ad717f629b7725a35ef38315ca5df272c97773fead651d30b10c94",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Ashen Crown",
+          "family": "F068",
+          "level": "10",
+          "niche": "Deep shaded dry fissure",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.75,
+        "conservativeHeight": 1.4,
+        "conservativeWidth": 0.85,
+        "fixed": false,
+        "modelHeight": 1.0499999999999998,
+        "modelWidth": 0.6375,
+        "rawHeight": 1.4,
+        "rawWidth": 0.85
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Canonical L10 Ashen Crown deep shaded dry fissure; no current L10 bed or actual cave proof.",
+      "family": "F068",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nextHabitat": "late shaded fissure",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Deino",
+      "speciesNativePath": "data/cobblemon/species/generation5/deino.json",
+      "speciesNativeSha256": "a4c18bbb3dc0f8df7ee413568983810a94f7a38b78e4928c9a787ed01bc36c5a",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 69,
+          "basalt": 1213,
+          "blackstone": 108,
+          "smooth_basalt": 1191,
+          "terracotta": 5,
+          "tuff": 926
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 12,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 3,
+        "fitStatic": true,
+        "radius": 1,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Redwash Quarry",
+        "family": "F069",
+        "level": "5",
+        "niche": "Loose stone and dry cave apron",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Redwash Quarry",
+          "family": "F069",
+          "level": "5",
+          "niche": "Loose stone and dry cave apron",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2678,
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 0.7,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.48999999999999994,
+        "modelWidth": 0.63,
+        "rawHeight": 0.7,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_STATIC_BODY_RAY_OR_ECOLOGY",
+      "ecologicalReason": "native existing sheltered warm stone alcove; dry Redwash quarry cave-apron candidate",
+      "ecologyChecks": {
+        "ash": true,
+        "cave": false,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F069",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -2004,
+        77,
+        1609
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInWater": false
+        },
+        "walk": {
+          "walkSpeed": 0.17
+        }
+      },
+      "nativeObserver": [
+        -2009,
+        78,
+        1605
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F065",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 5,
+      "proposedRealm": "Moltres",
+      "proposedSite": "quarry-warm-lee",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Dwebble",
+      "speciesNativePath": "data/cobblemon/species/generation5/dwebble.json",
+      "speciesNativeSha256": "c13f36af88d1d82ac1e21e47c0c4ab944a74c465b0e690d34ae2d47e4889c7d4",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 104,
+          "basalt": 285,
+          "calcite": 137,
+          "smooth_basalt": 73,
+          "terracotta": 134,
+          "tuff": 498,
+          "yellow_terracotta": 148
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 2,
+        "bodyCenterRayCells": 9,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Redwash Quarry",
+        "family": "F071",
+        "level": "4",
+        "niche": "Warm dry basin with clear floor",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Redwash Quarry",
+          "family": "F071",
+          "level": "4",
+          "niche": "Warm dry basin with clear floor",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2612,
+      "declaredBody": {
+        "baseScale": 0.6,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.66,
+        "modelWidth": 0.48,
+        "rawHeight": 1.1,
+        "rawWidth": 0.8
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual dry warm quarry stone basin, not lava spawning",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F071",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -2046,
+        89,
+        1587
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true,
+          "canWalkOnLava": true
+        }
+      },
+      "nativeObserver": [
+        -2046,
+        88,
+        1595
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F065",
+      "physicalSlotPrimaryLevel": 4,
+      "proposedAlternateLevel": 4,
+      "proposedRealm": "Moltres",
+      "proposedSite": "warmlee-charmander-2",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Fuecoco",
+      "speciesNativePath": "data/cobblemon/species/generation9/fuecoco.json",
+      "speciesNativeSha256": "f67a161cb51e01ed6f98b2bc6779d423b3dcbe703099cb91d985c4c99785e116",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Emberwell approaches",
+          "family": "F074",
+          "level": "1",
+          "niche": "Protected cool cistern garden",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 0.9,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.63,
+        "modelWidth": 0.42,
+        "rawHeight": 0.9,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Existing ash meadow is not an irrigated protected garden; author sheltered dry garden outside safe sanctuary.",
+      "family": "F074",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.25
+        }
+      },
+      "nextHabitat": "protected cool cistern garden",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Happiny",
+      "speciesNativePath": "data/cobblemon/species/generation4/happiny.json",
+      "speciesNativeSha256": "6740a0bc9c4d212149604e23e743f90423caa170cb919425e2a4672b9ac3f5ff",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Redwash Quarry",
+          "family": "F079",
+          "level": "4",
+          "niche": "Protected irrigation soil",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "passive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.5,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.5,
+        "modelWidth": 0.35,
+        "rawHeight": 1.0,
+        "rawWidth": 0.7
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Current Cinderline/Redwash dry quarry not actual irrigated soil; dedicated garden/shore context needed.",
+      "family": "F079",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.14
+        }
+      },
+      "nextHabitat": "protected irrigation soil",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Petilil",
+      "speciesNativePath": "data/cobblemon/species/generation5/petilil.json",
+      "speciesNativeSha256": "6ab985ef24a47ae42109cda246af443f96ded426dc3abee8a2d80f83085f2378",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 301,
+          "basalt": 30,
+          "blackstone": 434,
+          "smooth_basalt": 61,
+          "spruce_leaves": 4,
+          "spruce_log": 8,
+          "terracotta": 59,
+          "tuff": 576
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 2,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Blackglass Hoist",
+        "family": "F080",
+        "level": "6",
+        "niche": "Wide connected ash meadow",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Blackglass Hoist",
+          "family": "F080",
+          "level": "6",
+          "niche": "Wide connected ash meadow",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 2759,
+      "declaredBody": {
+        "baseScale": 1.0,
+        "conservativeHeight": 1.4,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 1.4,
+        "modelWidth": 0.8,
+        "rawHeight": 1.4,
+        "rawWidth": 0.8
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "wide rooted dry volcanic meadow/ledge; larger body independently checked",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F080",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -1973,
+        75,
+        1633
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        },
+        "walk": {
+          "walkSpeed": 0.3
+        }
+      },
+      "nativeObserver": [
+        -1981,
+        75,
+        1633
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F073",
+      "physicalSlotPrimaryLevel": 6,
+      "proposedAlternateLevel": 6,
+      "proposedRealm": "Moltres",
+      "proposedSite": "blackglass-cinderwood-growlithe",
+      "requiredCharacterLevel": 6,
+      "requiredRegionalMilestoneLevel": 3,
+      "runtimeApproved": false,
+      "species": "Ponyta",
+      "speciesNativePath": "data/cobblemon/species/generation1/ponyta.json",
+      "speciesNativeSha256": "a4f2285d6db854c0491c4d8c9328e8369aae7343bbd679a094474f84ce0e4a62",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Redwash Quarry",
+          "family": "F082",
+          "level": "5",
+          "niche": "Dry sandy drainage bank",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.48,
+        "modelWidth": 0.7200000000000001,
+        "rawHeight": 0.6,
+        "rawWidth": 0.9
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Current ash/terracotta gully has no actual sand/red_sand substrate; author a dry sandy sediment bank rather than call ash sand.",
+      "family": "F082",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": "q.is_standing_on_blocks(2, 'minecraft:sand', 'minecraft:red_sand') ? 0.30 : 0.15"
+        }
+      },
+      "nextHabitat": "sandy dry drainage bank",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Sandile",
+      "speciesNativePath": "data/cobblemon/species/generation5/sandile.json",
+      "speciesNativeSha256": "a2059f74168c7feed829db290d5dd6df3642225b1dd91a5f05b57bab6a0763df",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 670,
+          "basalt": 247,
+          "blackstone": 620,
+          "smooth_basalt": 33
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Cinderline Quarry",
+        "family": "F083",
+        "level": "3",
+        "niche": "Splitbasalt Run",
+        "realm": "Moltres",
+        "source": "survey",
+        "temperament": "defensive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Cinderline Quarry",
+          "family": "F083",
+          "level": "3",
+          "niche": "Splitbasalt Run",
+          "realm": "Moltres",
+          "source": "survey",
+          "temperament": "defensive"
+        }
+      ],
+      "currentHomeEdges": 1967,
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.0,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.7,
+        "modelWidth": 0.5599999999999999,
+        "rawHeight": 1.0,
+        "rawWidth": 0.8
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "native Cinderline ash fan with actual blackstone basalt ledge",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F083",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -1852,
+        86,
+        1238
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "nativeObserver": [
+        -1844,
+        86,
+        1238
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F070",
+      "physicalSlotPrimaryLevel": 3,
+      "proposedAlternateLevel": 3,
+      "proposedRealm": "Moltres",
+      "proposedSite": "cinderline-west-ash-fan-ekans",
+      "requiredCharacterLevel": 3,
+      "requiredRegionalMilestoneLevel": 0,
+      "runtimeApproved": false,
+      "species": "Sandshrew",
+      "speciesNativePath": "data/cobblemon/species/generation1/sandshrew.json",
+      "speciesNativeSha256": "5a85bcca61ce960faed8ee522d7e93ba02a4673c400d0656142bc2f0a6a9f3ce",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 295,
+          "basalt": 1235,
+          "smooth_basalt": 1,
+          "terracotta": 166,
+          "tuff": 458
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 10,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Kilnward Switchbacks",
+        "family": "F085",
+        "level": "8",
+        "niche": "Stable ash depression",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "aggressive"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Kilnward Switchbacks",
+          "family": "F085",
+          "level": "8",
+          "niche": "Stable ash depression",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "currentHomeEdges": 5201,
+      "declaredBody": {
+        "baseScale": 0.75,
+        "conservativeHeight": 0.9,
+        "conservativeWidth": 0.8,
+        "fixed": false,
+        "modelHeight": 0.675,
+        "modelWidth": 0.6000000000000001,
+        "rawHeight": 0.9,
+        "rawWidth": 0.8
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual eroded ash gully depression in Kilnward progression",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F085",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -633,
+        127,
+        2217
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        },
+        "walk": {
+          "walkSpeed": 0.3
+        }
+      },
+      "nativeObserver": [
+        -625,
+        127,
+        2217
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F072",
+      "physicalSlotPrimaryLevel": 7,
+      "proposedAlternateLevel": 8,
+      "proposedRealm": "Moltres",
+      "proposedSite": "embercrust-ravines-gible",
+      "requiredCharacterLevel": 8,
+      "requiredRegionalMilestoneLevel": 6,
+      "runtimeApproved": false,
+      "species": "Trapinch",
+      "speciesNativePath": "data/cobblemon/species/generation3/trapinch.json",
+      "speciesNativeSha256": "197756174b7c544e9a69d2c3e7ff5eb6dfc04b4c1e7c6fd522d125e5fdcf1ac9",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 123,
+          "basalt": 795,
+          "blackstone": 360,
+          "spruce_leaves": 40,
+          "spruce_log": 6,
+          "terracotta": 20,
+          "tuff": 24
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 2,
+        "bodyCenterRayCells": 11,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 4,
+        "fitStatic": true,
+        "radius": 2,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Kilnward Switchbacks",
+        "family": "F086",
+        "level": "7",
+        "niche": "Embercrust Lee",
+        "realm": "Moltres",
+        "source": "survey",
+        "temperament": "skittish"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Kilnward Switchbacks",
+          "family": "F086",
+          "level": "7",
+          "niche": "Embercrust Lee",
+          "realm": "Moltres",
+          "source": "survey",
+          "temperament": "skittish"
+        }
+      ],
+      "currentHomeEdges": 5276,
+      "declaredBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.1,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.77,
+        "modelWidth": 0.48999999999999994,
+        "rawHeight": 1.1,
+        "rawWidth": 0.7
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "actual Embercrust dry blackstone lee with sparse surviving cover",
+      "ecologyChecks": {
+        "ash": true,
+        "canopy": true,
+        "dry": true,
+        "rock": true
+      },
+      "family": "F086",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -567,
+        130,
+        2208
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "nativeObserver": [
+        -559,
+        131,
+        2208
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F075",
+      "physicalSlotPrimaryLevel": 7,
+      "proposedAlternateLevel": 7,
+      "proposedRealm": "Moltres",
+      "proposedSite": "embercrust-ravines-houndour",
+      "requiredCharacterLevel": 7,
+      "requiredRegionalMilestoneLevel": 6,
+      "runtimeApproved": false,
+      "species": "Vulpix",
+      "speciesNativePath": "data/cobblemon/species/generation1/vulpix.json",
+      "speciesNativeSha256": "bb643b84e4dd78baf0b425892bb04db174e0007151dbd76221183c574830dc7e",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Shelterwood Basin",
+          "family": "F088",
+          "level": "2",
+          "niche": "Shallow vegetated meltwater pool",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "skittish"
+        },
+        {
+          "district": "Reedlock Fen",
+          "family": "F088",
+          "level": "3",
+          "niche": "Slow shallow marsh pool",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.8,
+        "conservativeWidth": 0.6,
+        "fixed": false,
+        "modelHeight": 0.6400000000000001,
+        "modelWidth": 0.48,
+        "rawHeight": 0.8,
+        "rawWidth": 0.6
+      },
+      "disposition": "HELD_NATIVE_WATER_OR_SHORE_ECOLOGY",
+      "ecologicalReason": "Canonical wet/shore/fishing niche: reviewed 72 sites are dry physical beds. Five separate wet source cells are a fishing preview, not body-safe native water habitat or independent ground rotation.",
+      "family": "F088",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        }
+      },
+      "nextHabitat": "Shallow vegetated meltwater pool; Slow shallow marsh pool",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Poliwag",
+      "speciesNativePath": "data/cobblemon/species/generation1/poliwag.json",
+      "speciesNativeSha256": "500f4fb942bb1d1aee96bfcfb04d63892a860cd5ab596c28884ce8c44f43250d",
+      "stage33Repinned": false
+    },
+    {
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacements": [
+        {
+          "district": "Whiteout Roost",
+          "family": "F089",
+          "level": "10",
+          "niche": "Deep channeled moraine floor",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "aggressive"
+        },
+        {
+          "district": "Ashen Crown",
+          "family": "F089",
+          "level": "10",
+          "niche": "Deep rocky heat-cut tunnel",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "declaredBody": {
+        "baseScale": 1.0,
+        "conservativeHeight": 4.0,
+        "conservativeWidth": 2.0,
+        "fixed": false,
+        "modelHeight": 4.0,
+        "modelWidth": 2.0,
+        "rawHeight": 4.0,
+        "rawWidth": 2.0
+      },
+      "disposition": "HELD_DISTINCT_ECOLOGICAL_HABITAT",
+      "ecologicalReason": "Model height 4 blocks before actual variable modifiers; no reviewed L10 deep tunnel or body margin; author oversized dry tunnel/retreat.",
+      "family": "F089",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        },
+        "walk": {
+          "walkSpeed": 0.3
+        }
+      },
+      "nextHabitat": "large late rocky tunnel",
+      "proposedSite": null,
+      "runtimeApproved": false,
+      "species": "Onix",
+      "speciesNativePath": "data/cobblemon/species/generation1/onix.json",
+      "speciesNativeSha256": "a5e68a6a3d52c86831cfedc1b906605966872ee90dc5827b59203af72f2fc742",
+      "stage33Repinned": false
+    },
+    {
+      "actualEnvironment": {
+        "actualRoofColumnsOver5x5": 0,
+        "counts": {
+          "andesite": 237,
+          "basalt": 178,
+          "blackstone": 123,
+          "smooth_basalt": 168,
+          "spruce_log": 5,
+          "terracotta": 645,
+          "tuff": 482
+        },
+        "outsideLoadedSampleCells": 0
+      },
+      "bodyAndRay": {
+        "actualBodyAirAndSupport": true,
+        "bodyCells": 1,
+        "bodyCenterRayCells": 9,
+        "bodyCenterRayClear": true,
+        "bodyEnvelopeWithMargin": true,
+        "clearance": 3,
+        "fitStatic": true,
+        "radius": 1,
+        "rayBlockers": [],
+        "supportCells": 1
+      },
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Scoria Foothills",
+        "family": "F090",
+        "level": "2",
+        "niche": "Soft ash bank and dry burrows",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "skittish"
+      },
+      "canonicalPlacements": [
+        {
+          "district": "Reedlock Fen",
+          "family": "F090",
+          "level": "3",
+          "niche": "Soft clay edge with covered burrows",
+          "realm": "Zapdos",
+          "source": "rejected_prior_site",
+          "temperament": "skittish"
+        },
+        {
+          "district": "Scoria Foothills",
+          "family": "F090",
+          "level": "2",
+          "niche": "Soft ash bank and dry burrows",
+          "realm": "Moltres",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "currentHomeEdges": 134,
+      "declaredBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.7,
+        "conservativeWidth": 0.5,
+        "fixed": false,
+        "modelHeight": 0.5599999999999999,
+        "modelWidth": 0.4,
+        "rawHeight": 0.7,
+        "rawWidth": 0.5
+      },
+      "disposition": "STATIC_GROUND_ROTATION_CANDIDATE_OFF",
+      "ecologicalReason": "Moltres Scoria dry ash-root burrow proxy; rejected Zapdos recess remains rejected; no digging behavior admitted",
+      "ecologyChecks": {
+        "ash": true,
+        "dry": true,
+        "root": true
+      },
+      "family": "F090",
+      "flyCapableDeclared": false,
+      "groundModelAllowed": true,
+      "holds": [
+        "actual standard-form entity bbox/scale at insertion",
+        "separate native movement, aggression and capture authority",
+        "durable old slot absence before rotation",
+        "individual level/realm/milestone proof"
+      ],
+      "nativeBed": [
+        -786,
+        90,
+        697
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInWater": false
+        }
+      },
+      "nativeObserver": [
+        -793,
+        90,
+        697
+      ],
+      "oneSlotOneEntity": true,
+      "physicalSlotPrimaryFamily": "F006",
+      "physicalSlotPrimaryLevel": 2,
+      "proposedAlternateLevel": 2,
+      "proposedRealm": "Moltres",
+      "proposedSite": "emberthorn-wash-rattata",
+      "requiredCharacterLevel": 2,
+      "requiredRegionalMilestoneLevel": 0,
+      "runtimeApproved": false,
+      "species": "Diglett",
+      "speciesNativePath": "data/cobblemon/species/generation1/diglett.json",
+      "speciesNativeSha256": "6c5b503d6d1ea5d0f1f19c4552cec0fd6ee87e209ee4f30ecdb1c1215adc0a10",
+      "stage33Repinned": false
+    }
+  ],
+  "runtimeActivated": false,
+  "schema": "origins/rotation-geometry-proposal/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

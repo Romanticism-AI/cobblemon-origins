@@ -73,7 +73,7 @@ def verify(base,review,proof,mask,catalog,*,sites=SITES,parent_pin=PARENT,candid
                     for cz in range((Z-8)//16,(Z+8)//16+1):
                         n=f'region/r.{cx//32}.{cz//32}.mca';aaa=records(b.read(n));need(cx%32+32*(cz%32) in aaa,'missing actual +/-8 envelope');exp.append([cx,cz]);envelopes+=1
                 need(exp==f['nativeEnvelopeChunks'],'envelope receipt mismatch')
-            local[realm]={'newColumns':len(cols),'actualEdgeProbes':checked,'bedCount':4,'nativeEnvelopeOccurrences':envelopes,'oldLocalRouteExact':True}
+            local[realm]={'newColumns':len(cols),'actualEdgeProbes':checked,'bedCount':len(rr['beds']),'nativeEnvelopeOccurrences':envelopes,'oldLocalRouteExact':True}
         need(all(block(a,p)==block(b,p)=='minecraft:'+v for p,v in (COOK|QUAL).items()),'physical Cook/commercial guard changed')
     rows=json.loads(proof.read_bytes())['candidateWaypoints'];need(len(rows)==21,'wrong signed waypoint inventory')
     g=GatheringSuccessorGraph(review,candidate_pin);central=g.distances(CENTRAL,{tuple(w['feet']) for w in rows})

@@ -10,7 +10,7 @@ An external independently reviewed deployment authority must sign
 canonical JSON [ORIGINS-STAGE33-NATIVE-SCHEDULER-DEPLOYMENT-V1, envelope]
 with the exact six-part deployment/world scope, canonical milestone
 catalog, installed-world and native-host proof hashes, issued/expiry
-saved world ticks and six independent event key pins. The installation
+saved world ticks and seven independent event key pins. The installation
 and host evidence hashes are separate, and the deployment key cannot
 alias any event key. Renewal of the exact scope and keys is monotonic;
 all historical events retain their original signed approval digest.
@@ -19,7 +19,7 @@ A historical or fixture SQLite database is refused before initialization.
 Independent native exporters must sign canonical JSON
 [ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1, envelope] for admission,
 survey phases, original guardian binding, positive native guardian
-victory, capstone egg, and each personal return. The exact run,
+victory, capstone egg, each personal return and independently signed native departure. The exact run,
 authenticated actor/session, original frozen roster, native specimen,
 native battle and source proof hash are retained; each source proof
 and event can be used only once. New callbacks have a 40-saved-tick
@@ -56,3 +56,47 @@ cross-purpose signature, symlink, public mode or mismatched event ID
 cannot advance progression. The cross-language fixture writes Java
 bytes using a synthetic key, then exercises the actual Python reducer;
 it is not a game event or authority approval.
+
+The independent presence-purpose key cannot alias return, guardian or other
+authority keys. A genuine original-session departure releases the same
+canonical seat: strict duos abandon before qualification, and an already
+returned first seat can leave without losing its independently proven
+return. No automatic session substitution or solo conversion occurs.
+
+The frozen original admission profile also includes the exact native lead
+Pokémon UUID, durable root ID, native species and class. The compact pinned
+90-root identity catalog verifies realm/species/class consistency without
+approving any root or creating a real bond. Guardian terminal events must
+name the exact ordered original lead UUIDs. A foreign replacement lead
+cannot clear an original run merely because the player remains the same.
+
+The separate Stage33 solo terminal exporter can only sign a native event
+from the private post-close NativeVictoryObservation and exact original
+GuardianSoloDamageEvidence tied to that native battle, player, linked
+lead and original guardian. A reviewed external world/session authority
+and independent admission/export/event keys remain required. The exporter
+retains complete exact direct HP hit observations and native terminal
+proof in a separate owner-private signed evidence file before the event.
+The Python transport refuses a solo guardian event whose corresponding
+evidence file is missing, changed, foreign or nonpositive. No solo
+capstone is admitted. The cross-language fixture deliberately constructs
+synthetic encoded bytes, not a NativeVictoryObservation.
+
+The Stage33 paired arena factory is distinct from historical map scopes
+and checks the exact disabled installation archive and signed-review
+physical witness manifest. It cannot be opened through historical common
+approval or private host sources. A paired binding now requires two
+distinct original native specimens: guardian and support, each with an
+entity and Pokémon UUID, all independently burned across runs. Both
+original linked leads, sessions and positive direct contribution modes
+must agree with the authenticated post-close native 2+2 observation.
+The immutable pair terminal capability is available only from the native
+closed battle evidence path. The separate exporter verifies positive
+guardian/support attacks or genuine other-player healing receipts, at
+least one attack, both participants, and exact HP transitions; it writes
+a private signed pair evidence file before publishing the event. Missing
+or changed raw evidence, an aliased support or replaced lead cannot clear
+the exact staged run. The Java/Python transport tests use synthetic
+encoded evidence, not a live pair capability. Two independent returns
+are required for the resulting regional milestone. No real stage signer,
+host registration, real battle, faction grant or inventory is provided.

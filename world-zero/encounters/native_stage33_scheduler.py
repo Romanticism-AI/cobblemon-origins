@@ -16,17 +16,19 @@ PACKSET='8b2f669ed24847a8bbca32e5d37cd5e191d4d395d93bd3f30924416450839873'
 WORLD='minecraft:overworld'
 POLICY='1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296'
 CATALOG='6b4f6395a400cf650397dd26dbed25a3bc9ea84b00364ddb4da9d8b54461cf34'
+LINKED_ROOTS='16e482d7599d200d833eb8bb106f7c49d66bfffe6b1ac1546b30923b9f0ef91c'
 DEPLOYMENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-DEPLOYMENT-V1'
 EVENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1'
 MILESTONE_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-MILESTONE-V1'
-PURPOSE={'admit':'admission','prepare':'survey','test':'survey','combine':'survey','bind':'binding','guardian':'guardian','egg':'egg','return':'return'}
-FAMILY={'admission','survey','binding','guardian','egg','return'}
+PURPOSE={'admit':'admission','prepare':'survey','test':'survey','combine':'survey','bind':'binding','guardian':'guardian','egg':'egg','return':'return','leave':'presence'}
+FAMILY={'admission','survey','binding','guardian','egg','return','presence'}
 REALMS={'articuno':'Articuno','zapdos':'Zapdos','moltres':'Moltres'}
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS native33_scope(singleton INTEGER PRIMARY KEY CHECK(singleton=1),scope BLOB NOT NULL,approval BLOB NOT NULL,mac TEXT NOT NULL,key_pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_approvals(digest TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,key_pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_runs(run TEXT PRIMARY KEY,admission_event TEXT NOT NULL UNIQUE,scope_digest TEXT NOT NULL,roster BLOB NOT NULL);
-CREATE TABLE IF NOT EXISTS native33_binding(run TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE,guardian_entity TEXT NOT NULL UNIQUE,guardian_pokemon TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_binding(run TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE,guardian_entity TEXT NOT NULL UNIQUE,guardian_pokemon TEXT NOT NULL UNIQUE,support_entity TEXT UNIQUE,support_pokemon TEXT UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_specimen_burn(id TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_proof_burn(proof_sha TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE);
 CREATE TABLE IF NOT EXISTS native33_events(event TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL,proof_id TEXT UNIQUE,purpose TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,approval_digest TEXT NOT NULL);
 """
@@ -53,9 +55,17 @@ def scope_checked(s):
     hexid(s['deployment']);hexid(s['world']);need(s['deployment']!=s['world'],'deployment/world alias')
     need(s['archive']==GEOMETRY and s['stage']==STAGE and s['packset']==PACKSET,'wrong Stage33 geometry/packset')
     need(s['policy']==POLICY,'wrong exact regional policy');return s
+def linked_roots():
+    raw=Path(__file__).with_name('stage33-linked-root-identity.json').read_bytes()
+    need(digest(raw)==LINKED_ROOTS,'changed exact linked root identity source')
+    doc=json.loads(raw);need(doc['approval'] is False and len(doc['rows'])==90,'wrong root review')
+    return {r['root']:r for r in doc['rows']}
 def profile(v):
-    need(isinstance(v,dict) and set(v)=={'actor','session','realm','level','profileProofSha'} and v['realm'] in REALMS and type(v['level']) is int and 1<=v['level']<=10,'exact native profile required')
-    hexid(v['actor']);hexid(v['session']);hashid(v['profileProofSha']);need(v['actor']!=v['session'],'actor/session alias');return v
+    need(isinstance(v,dict) and set(v)=={'actor','session','realm','level','profileProofSha','lead','root','species','className'} and v['realm'] in REALMS and type(v['level']) is int and 1<=v['level']<=10,'exact native profile required')
+    hexid(v['actor']);hexid(v['session']);hexid(v['lead']);hashid(v['profileProofSha'])
+    need(len({v['actor'],v['session'],v['lead']})==3,'actor/session/lead alias')
+    r=linked_roots().get(v['root']);need(r is not None and r['species']==v['species'] and r['className']==v['className'] and v['realm'] in r['realm'],'wrong independently signed linked root/realm/class')
+    return v
 
 class NativeStage33Scheduler(Scheduler):
     def __init__(self,path,catalog,approval,mac,deployment_key,independent_pin,event_keys,now,*,explicit=False):
@@ -80,7 +90,7 @@ class NativeStage33Scheduler(Scheduler):
             try:
                 tables={r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")}
                 if tables:
-                    need({'native33_scope','native33_approvals','native33_events','native33_runs','native33_binding','native33_proof_burn'}<=tables,'refusing historical or fixture database')
+                    need({'native33_scope','native33_approvals','native33_events','native33_runs','native33_binding','native33_proof_burn','native33_specimen_burn'}<=tables,'refusing historical or fixture database')
                     row=db.execute('SELECT scope,approval,mac,key_pin FROM native33_scope WHERE singleton=1').fetchone()
                     need(row is not None and row[0]==canonical(s) and row[3]==independent_pin,'different native deployment scope')
                     if row[1:3]!=(approval,mac):
@@ -145,11 +155,23 @@ class NativeStage33Scheduler(Scheduler):
         try:
             a=self._parse(retained[0],retained[1],'admission',now,historical=True,approval_digest=retained[3])
             v=json.loads(row[0])
+            need(self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(a['nativeProofSha'],)).fetchone()==(a['event'],),'missing original admission proof burn')
             return v if isinstance(v,list) and canonical(v)==row[0] and a['payload']['roster']==v and a['run']==run and a['event']==row[2] else None
         except (ValueError,KeyError,TypeError):return None
     def _participant(self,v,roster):
         p=next((p for p in roster if p['actor']==v['actor']),None)
         return p is not None and p['session']==v['session']
+    def _bound_ids(self,payload,roster):
+        keys=('guardianEntity','guardianPokemon','supportEntity','supportPokemon') if len(roster)==2 else ('guardianEntity','guardianPokemon')
+        ids=tuple(native_id(payload[k]) for k in keys)
+        need(len(set(ids))==len(ids),'aliased native guardian/support specimen')
+        return ids if len(ids)==4 else (*ids,None,None)
+    def _binding_matches(self,run,payload,roster,expected_event=None):
+        ids=self._bound_ids(payload,roster)
+        row=self.db.execute('SELECT event,guardian_entity,guardian_pokemon,support_entity,support_pokemon FROM native33_binding WHERE run=?',(run,)).fetchone()
+        if not row or row[1:]!=ids or expected_event is not None and row[0]!=expected_event:return False
+        return all(self.db.execute('SELECT run,kind FROM native33_specimen_burn WHERE id=?',(value,)).fetchone()==(run,kind)
+                   for value,kind in zip(ids,('guardian-entity','guardian-pokemon','support-entity','support-pokemon')) if value is not None)
     def _proof_from_event(self,v,roster):
         kind=v['kind'];actor=native_id(v['actor']);run=v['run'];t=v['observed'];p=v['payload'];members=tuple(native_id(x['actor']) for x in roster)
         if kind in ('prepare','test','combine'):
@@ -174,8 +196,11 @@ class NativeStage33Scheduler(Scheduler):
                         roster=self._roster(run,now);need(roster is not None,'lost original native roster')
                         proof=self._proof_from_event(v,roster)
                         need(proof.event_id==existing[7] and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(existing[7],)).fetchone()==(run,digest(repr(proof).encode())),'lost or changed native scheduler proof')
+                        if kind=='guardian':need(self._binding_matches(run,payload,roster),'lost native guardian/support binding')
                     elif kind=='admit':need(self._roster(run,now) is not None,'lost original native admission')
-                    elif kind=='bind':need(self.db.execute('SELECT event,guardian_entity,guardian_pokemon FROM native33_binding WHERE run=?',(run,)).fetchone()==(v['event'],native_id(payload['guardianEntity']),native_id(payload['guardianPokemon'])),'lost original native binding')
+                    elif kind=='bind':
+                        roster=self._roster(run,now);need(roster is not None and self._binding_matches(run,payload,roster,v['event']),'lost original native binding')
+                    elif kind=='leave':need(self.db.execute('SELECT present FROM roster WHERE run=? AND player=?',(run,native_id(v['actor']))).fetchone()==(0,),'lost native departure journal')
                     return 'repeat'
                 need(self.approved['issued']<=t and now-t<=40,'expired new native event')
                 need(not self.db.execute('SELECT 1 FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone(),'native proof already consumed')
@@ -183,7 +208,7 @@ class NativeStage33Scheduler(Scheduler):
                 if kind=='admit':
                     need(set(payload)=={'dungeon','roster','expires'} and isinstance(payload['roster'],list) and len(payload['roster']) in (1,2),'exact original roster/admission required')
                     roster=[profile(x) for x in payload['roster']];members=[x['actor'] for x in roster]
-                    all_seats=members+[x['session'] for x in roster]
+                    all_seats=members+[x['session'] for x in roster]+[x['lead'] for x in roster]
                     need(len({x['profileProofSha'] for x in roster})==len(roster),'aliased native profile provenance')
                     need(len(set(all_seats+[run,v['event'],self.scope['world'],self.scope['deployment']]))==len(all_seats)+4 and self._participant(v,roster),'duplicate original seat or session mismatch')
                     need(t<ticks(payload['expires'])<=min(t+12000,self.approved['expires']),'bad canonical run expiry')
@@ -202,23 +227,31 @@ class NativeStage33Scheduler(Scheduler):
                 need(state is not None and state[2]=='running' and state[3]==WORLD and state[5]<=t<=now<state[7] and self._strict_viable(run),'canonical run not current')
                 need(t>=state[6] or kind=='return','nonmonotonic native phase')
                 original=[x['actor'] for x in roster];actor=native_id(v['actor']);members=tuple(native_id(x) for x in original)
+                if kind=='leave':
+                    need(set(payload)=={'participant','reason'} and payload['participant']==v['actor'] and payload['reason'] in ('native-disconnect','voluntary-leave'),'exact original signed departure required')
+                    need(self.db.execute('SELECT present FROM roster WHERE run=? AND player=?',(run,actor)).fetchone()==(1,),'original seat already departed')
+                    need(self._leave_locked(run,actor,t)=='unblocked','canonical departure rejected')
+                    self._record_event(v,raw,mac,purpose,None,'native-left');return 'native-left'
                 if kind=='bind':
-                    need(set(payload)=={'guardianEntity','guardianPokemon'} and state[1]==3 and state[4] is None,'wrong original guardian binding phase')
-                    ge,gp=(native_id(payload[k]) for k in ('guardianEntity','guardianPokemon'))
-                    need(ge!=gp and not {ge,gp}&{native_id(x) for x in original+[p['session'] for p in roster]+[run,v['event'],self.scope['deployment'],self.scope['world']]},'aliased native guardian specimen')
+                    expected={'guardianEntity','guardianPokemon'}|({'supportEntity','supportPokemon'} if len(roster)==2 else set())
+                    need(set(payload)==expected and state[1]==3 and state[4] is None,'wrong original guardian/support binding phase')
+                    ge,gp,se,sp=self._bound_ids(payload,roster)
+                    need(not {x for x in (ge,gp,se,sp) if x is not None}&{native_id(x) for x in original+[p['session'] for p in roster]+[p['lead'] for p in roster]+[run,v['event'],self.scope['deployment'],self.scope['world']]},'aliased native guardian/support specimen')
                     need(self.db.execute('SELECT count(*) FROM roster WHERE run=? AND present=1',(run,)).fetchone()==(len(members),),'original roster no longer present')
-                    self.db.execute('INSERT INTO native33_binding VALUES(?,?,?,?)',(run,v['event'],ge,gp))
+                    self.db.execute('INSERT INTO native33_binding VALUES(?,?,?,?,?,?)',(run,v['event'],ge,gp,se,sp))
+                    self.db.executemany('INSERT INTO native33_specimen_burn VALUES(?,?,?)',((value,run,kind) for value,kind in zip((ge,gp,se,sp),('guardian-entity','guardian-pokemon','support-entity','support-pokemon')) if value is not None))
                     self.db.execute('UPDATE runs SET native_entity=?,native_bound_at=?,native_bound_size=? WHERE id=?',(ge,t,len(members),run))
                     self._record_event(v,raw,mac,purpose,None,'native-bound');return 'native-bound'
                 if kind in ('prepare','test','combine'):
                     need(set(payload)=={'participants'} and payload['participants']==original,'native survey original witnesses required')
                     event='native33:'+v['event'];proof=Proof(event,run,actor,kind,SOURCES[PHASES.index(kind)],t)
                 elif kind=='guardian':
-                    need(set(payload)=={'guardianEntity','guardianPokemon','battle','participants','directContributionProofSha'} and payload['participants']==original,'exact original native guardian participants required')
+                    expected={'guardianEntity','guardianPokemon','battle','participants','directContributionProofSha','leads'}|({'supportEntity','supportPokemon'} if len(roster)==2 else set())
+                    need(set(payload)==expected and payload['participants']==original and payload['leads']==[x['lead'] for x in roster],'exact original native guardian participants/leads required')
                     hashid(payload['directContributionProofSha'])
-                    ge,gp=(native_id(payload[k]) for k in ('guardianEntity','guardianPokemon'))
-                    need(self.db.execute('SELECT guardian_entity,guardian_pokemon FROM native33_binding WHERE run=?',(run,)).fetchone()==(ge,gp) and state[4]==ge and state[8] is not None and state[8]<=t and state[9]==len(members),'wrong exact native guardian binding')
-                    battle=native_id(payload['battle']);need(battle not in {ge,gp,*members,*[native_id(x['session']) for x in roster],native_id(run),native_id(v['event']),native_id(self.scope['deployment']),native_id(self.scope['world'])},'aliased battle')
+                    ge,gp,se,sp=self._bound_ids(payload,roster)
+                    need(self._binding_matches(run,payload,roster) and state[4]==ge and state[8] is not None and state[8]<=t and state[9]==len(members),'wrong exact native guardian binding')
+                    battle=native_id(payload['battle']);need(battle not in {ge,gp,se,sp,*members,*[native_id(x['session']) for x in roster],*[native_id(x['lead']) for x in roster],native_id(run),native_id(v['event']),native_id(self.scope['deployment']),native_id(self.scope['world'])},'aliased battle')
                     event='cobblemon:'+battle;proof=Proof(event,run,actor,'guardian','native-victory',t,ge,members)
                 elif kind=='egg':
                     need(set(payload)=={'participants'} and payload['participants']==original and len(members)==2 and self.entries[state[0]]['egg'],'capstone original ritual required')
@@ -256,7 +289,12 @@ class NativeStage33Scheduler(Scheduler):
             need(seen['guardian'][0][0]==victory and any(pid==returned and v['actor']==actor and v['observed']==completed for pid,v in seen.get('return',[])),'wrong native victory/return lineage')
             need(seen['admit'][0][1]['payload']['roster']==roster and {v['actor'] for _,v in seen.get('return',[])}=={p['actor'] for p in roster} and len(seen.get('return',[]))==len(roster),'changed signed original roster or incomplete returns')
             b=seen['bind'][0][1];g=seen['guardian'][0][1]
-            need(b['observed']<=g['observed'] and all(b['payload'][k]==g['payload'][k] for k in ('guardianEntity','guardianPokemon')),'changed native binding')
+            need(b['observed']<=g['observed'] and g['payload']['leads']==[x['lead'] for x in roster] and self._bound_ids(b['payload'],roster)==self._bound_ids(g['payload'],roster),'changed native binding or original linked leads')
+            ge,gp=(native_id(b['payload'][k]) for k in ('guardianEntity','guardianPokemon'))
+            need(self._binding_matches(run,b['payload'],roster,b['event']) and
+                 self.db.execute('SELECT native_entity,native_bound_at,native_bound_size FROM runs WHERE id=?',(run,)).fetchone()==(ge,b['observed'],len(roster)),'missing original native binding lineage')
+            leaves=[v['actor'] for _,v in seen.get('leave',[])]
+            need(len(leaves)==len(set(leaves)),'duplicate signed departure')
             return dict(run=run,dungeon=dungeon,completed=completed,events=hashes)
         except (ValueError,KeyError,TypeError):return None
     def milestone(self,actor,realm,now):

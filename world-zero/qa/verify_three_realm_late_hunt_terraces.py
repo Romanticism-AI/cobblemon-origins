@@ -11,12 +11,12 @@ from verify_emberthorn_southeast_envelope import GatheringSuccessorGraph
 from verify_stormlee_stormbird_monument import COOK,QUAL,block,PROOF
 from compare_landscape_routes import CENTRAL
 def dig(p):return sha256(p.read_bytes()).hexdigest()
-def verify(base,review,proof,catalog,candidate):
- need((dig(base),dig(review),dig(proof),dig(catalog))==(PARENT,candidate,PROOF,CAT),'wrong exact input')
+def verify(base,review,proof,catalog,candidate,*,parent_pin=PARENT,groups=GROUPS,designer=design,receipt_key="threeRealmLateHuntTerraces"):
+ need((dig(base),dig(review),dig(proof),dig(catalog))==(parent_pin,candidate,PROOF,CAT),'wrong exact input')
  reg={r['id']:r for r in json.loads(catalog.read_text())['registry']}
  local={};meta={}
  with ZipFile(base) as a,ZipFile(review) as b:
-  old=json.loads(a.read('geometry-receipt.json'));new=json.loads(b.read('geometry-receipt.json'));inherited=dict(new['composition']);e=inherited.pop('threeRealmLateHuntTerraces')
+  old=json.loads(a.read('geometry-receipt.json'));new=json.loads(b.read('geometry-receipt.json'));inherited=dict(new['composition']);e=inherited.pop(receipt_key)
   need(inherited==old['composition'] and old['regions'].keys()==new['regions'].keys(),'prior lineage mismatch')
   need(old['terrain_chunks']==new['terrain_chunks'] and old['dry_blocks']==new['dry_blocks'],'occupancy census drift')
   for n in old['regions']:
@@ -30,8 +30,8 @@ def verify(base,review,proof,catalog,candidate):
     need(stance_graph(collision({k:m.removeprefix('minecraft:') for k,m in u.items()}))==stance_graph(collision({k:m.removeprefix('minecraft:') for k,m in v.items()})),'native local stance change')
     count+=sum(u[k]!=v[k] for k in u);oldcount+=len(u)
    need((count,oldcount)==(s['recolored'],s['oldVoxels']),'recolor census mismatch');meta[n]={'recolored':count,'oldVoxels':oldcount}
-  for name,(realm,anchor,R,rows) in GROUPS.items():
-   cfg={'bounds':bounds(anchor,R)};o,w=read_world(a,cfg),read_world(b,cfg);delta,reconstructed=design(realm,anchor,R,rows,o,reg)
+  for name,(realm,anchor,R,rows) in groups.items():
+   cfg={'bounds':bounds(anchor,R)};o,w=read_world(a,cfg),read_world(b,cfg);delta,reconstructed=designer(realm,anchor,R,rows,o,reg)
    # Multiple groups may share a broad crop; exact delta generated separately.
    need(all(w[p]==v for p,v in delta.items()) and o.keys()==w.keys(),'native group delta mismatch')
    g=stance_graph(collision(w));_,d=walk(collision(w),g,anchor)
@@ -62,7 +62,7 @@ def verify(base,review,proof,catalog,candidate):
    f=tuple(w['feet']);need((central[f],d[f])==(w['steps_from_archive'],w['steps_from_sanctuary']),'signed route changed '+w['name'])
   for r in sites:
    r['homeToBeds']={f['family']:d[tuple(f['bed'])] for f in r['beds']};r['homeToObservers']={f['family']:d[tuple(f['observer'])] for f in r['beds']}
- return {'candidate':candidate,'parent':PARENT,'preservedSignedDistances':42,'unchangedRegions':len(old['regions'])-len(meta),'preservedCook':14,'preservedCommercial':7,'groups':local,'regions':meta,'visualApproval':False,'nativePlayer':False}
+ return {'candidate':candidate,'parent':parent_pin,'preservedSignedDistances':42,'unchangedRegions':len(old['regions'])-len(meta),'preservedCook':14,'preservedCommercial':7,'groups':local,'regions':meta,'visualApproval':False,'nativePlayer':False}
 if __name__=='__main__':
  p=ArgumentParser(description=__doc__)
  for k in ('base','review','proof','catalog'):p.add_argument(k,type=Path)

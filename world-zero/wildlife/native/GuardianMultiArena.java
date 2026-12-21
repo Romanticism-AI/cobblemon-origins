@@ -17,6 +17,7 @@ import net.minecraft.class_7923;
 final class GuardianMultiArena {
     static final String PIN="12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a";
     static final Scope ROOM_ONLY=new Scope("room-only",PIN);
+    static final Scope STAGE33_PAIR=new Scope(Stage33NativeEventSpool.ARCHIVE,"cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d");
     enum FullMap {
         V1("860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
            "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003",
@@ -59,6 +60,30 @@ final class GuardianMultiArena {
         if(!HexFormat.of().formatHex(sha.digest()).equals(exact.scope.mapGeometry()))throw new IOException("wrong explicit full map archive");
         return new GuardianMultiArena(reviewRows(path,exact.scope),exact.scope);
     }
+    /** Independent Stage33 factory: old generic FullMap and approval paths
+     * cannot authorize this stage archive/packset or its separate manifest. */
+    static GuardianMultiArena readStage33(Path path,Path stagedArchive)throws IOException,NoSuchAlgorithmException{
+        if(!Files.isRegularFile(stagedArchive,LinkOption.NOFOLLOW_LINKS)||Files.size(stagedArchive)>64*1024*1024||
+            !Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>65536)throw new IOException("explicit Stage33 files required");
+        var digest=MessageDigest.getInstance("SHA-256");
+        try(var in=Files.newInputStream(stagedArchive,LinkOption.NOFOLLOW_LINKS)){var buffer=new byte[65536];for(int n;(n=in.read(buffer))!=-1;)digest.update(buffer,0,n);}
+        if(!HexFormat.of().formatHex(digest.digest()).equals(Stage33NativeEventSpool.STAGE))throw new IOException("wrong exact Stage33 archive");
+        return new GuardianMultiArena(stage33Rows(Files.readAllBytes(path)),STAGE33_PAIR);
+    }
+    static Map<String,Row> stage33Rows(byte[] raw)throws IOException,NoSuchAlgorithmException{
+        if(raw==null||raw.length>65536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(STAGE33_PAIR.manifest()))
+            throw new IOException("wrong separate Stage33 pair geometry");
+        var root=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();
+        if(!root.get("schema").getAsString().equals("origins/stage33-separate-guardian-geometry-review/1")||
+            !root.get("priorManifestSha256").getAsString().equals(FullMap.V3_PHYSICAL_COMMERCIAL.scope.manifest())||
+            !root.get("mapGeometrySha256").getAsString().equals(STAGE33_PAIR.mapGeometry())||
+            !root.get("stageArchiveSha256").getAsString().equals(Stage33NativeEventSpool.STAGE)||
+            !root.get("stagePacksetSha256").getAsString().equals(Stage33NativeEventSpool.PACKSET)||
+            !root.get("stageRegionInventorySha256").getAsString().equals("62dbbc5d255c1c189db0247253c1babda0eed9568a5aaa3c8cc91222dfc8c0d9")||
+            root.get("approval").getAsBoolean()||root.get("activation").getAsBoolean()||root.get("nativeInstalled").getAsBoolean()||
+            root.get("operatorAuthority").getAsBoolean())throw new IOException("nonexact independent Stage33 geometry scope");
+        return rows(root.getAsJsonArray("physicalRows"));
+    }
     // Offline row review only; never creates the live-facing arena object.
     static Map<String,Row> reviewRows(Path path,Scope selected)throws IOException,NoSuchAlgorithmException{
         if(selected==null||(!selected.equals(ROOM_ONLY)&&Arrays.stream(FullMap.values()).noneMatch(m->m.scope.equals(selected)))
@@ -79,8 +104,11 @@ final class GuardianMultiArena {
             (!root.get("explicitSeparatePacksetApprovalRequired").getAsBoolean()||root.get("operatorPacksetAuthority").getAsBoolean()||
             !root.get("regionInventorySha256").getAsString().equals(FullMap.V3_PHYSICAL_COMMERCIAL.regionInventory)))
             throw new IOException("31db geometry alone cannot confer stage packset authority");
+        return rows(root.getAsJsonArray("rows"));
+    }
+    private static Map<String,Row> rows(JsonArray source)throws IOException{
         Map<String,Row> rows=new HashMap<>();
-        for(var v:root.getAsJsonArray("rows")){
+        for(var v:source){
             var o=v.getAsJsonObject();var site=o.get("site").getAsString();Map<Cell,String> exact=new HashMap<>();
             for(var w:o.getAsJsonArray("witnesses")){
                 var a=w.getAsJsonArray();

@@ -1,0 +1,7 @@
+package origins.workshop;
+import net.minecraft.class_155;
+import net.minecraft.class_2966;
+import net.minecraft.class_7887;
+final class NativeCaptureBallStockTest{
+ public static void main(String[] args)throws Exception{class_155.method_36208();class_2966.method_12851();var r=class_7887.method_46817();var raw=NativeCaptureBallStock.stock(NativeCaptureBallStock.RAW,1);var metal=NativeCaptureBallStock.stock(NativeCaptureBallStock.METAL,1);if(!NativeCaptureBallStock.plain(raw,NativeCaptureBallStock.RAW,r)||!NativeCaptureBallStock.plain(metal,NativeCaptureBallStock.METAL,r))throw new AssertionError("actual vanilla stock missing");var fitting=WorkshopNativeProjectionTest.stack(WorkshopNativeProjection.outputText("cistern_fitting",1),r);var rivet=WorkshopNativeProjectionTest.stack(WorkshopNativeProjection.outputText("blackglass_rivet",1),r);if(NativeCaptureBallStock.plain(fitting,NativeCaptureBallStock.METAL,r)||NativeCaptureBallStock.plain(rivet,NativeCaptureBallStock.METAL,r))throw new AssertionError("repair part accepted as plain stock");if(NativeCaptureBallStock.fingerprints(r)!=null||NativeCaptureBallStock.stock(NativeCaptureBallStock.BALL,4)!=null||NativeCaptureBallStock.stock(NativeCaptureBallStock.APR,1)!=null)throw new AssertionError("offline vanilla falsely claims actual Cobblemon registry");System.out.println("PASS native vanilla plain copper identities, custom repair exclusion, absent Cobblemon stock registry refuses without fake item");}
+}

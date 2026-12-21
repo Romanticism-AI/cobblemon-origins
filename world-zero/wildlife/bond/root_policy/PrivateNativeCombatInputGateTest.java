@@ -43,6 +43,27 @@ public final class PrivateNativeCombatInputGateTest{
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
         try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.FUECOCO_SPARK_SYLLABLE.windup!=5||Skill.FUECOCO_SPARK_SYLLABLE.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.ANSWERING_ARC.windup!=8||Skill.ANSWERING_ARC.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.SCALDING_REST.windup!=6||Skill.SCALDING_REST.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.FURNACE_CHORUS.windup!=13||Skill.FURNACE_CHORUS.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.EKANS_NEEDLE_FANG.windup!=4||Skill.EKANS_NEEDLE_FANG.role!=Role.ROGUE)throw new AssertionError();
+        if(Skill.EKANS_CONSTRICT.windup!=8||Skill.EKANS_CONSTRICT.role!=Role.ROGUE)throw new AssertionError();
+        if(Skill.EKANS_VENOM_TURN.windup!=5||Skill.EKANS_VENOM_TURN.role!=Role.ROGUE)throw new AssertionError();
+        if(Skill.GUARDIAN_RUBBLE_FAN.windup!=8||Skill.GUARDIAN_RUBBLE_FAN.role!=Role.GUARDIAN_RESERVED)throw new AssertionError();
+        if(Skill.DEINO_PROBE_BASE.windup!=7||Skill.DEINO_PROBE_BASE.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.DEINO_PROBE_READ.windup!=4||Skill.DEINO_PROBE_READ.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.DEINO_CLAMP_BASE.windup!=11||Skill.DEINO_CLAMP_BASE.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.DEINO_CLAMP_READ.windup!=8||Skill.DEINO_CLAMP_READ.role!=Role.WARRIOR)throw new AssertionError();
+        if(Skill.CYNDAQUIL_EMBER_QUILLS.windup!=3||Skill.CYNDAQUIL_EMBER_QUILLS.role!=Role.ROGUE)throw new AssertionError();
+        if(Skill.CHERUBI_FRUIT_MEND.windup!=4||Skill.CHERUBI_FRUIT_MEND.role!=Role.PRIEST)throw new AssertionError();
+        if(Skill.CHARMANDER_EMBER_BASE.windup!=5||Skill.CHARMANDER_EMBER_BASE.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CHARMANDER_EMBER_HOT.windup!=8||Skill.CHARMANDER_EMBER_HOT.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CHARMANDER_FIRELINE_BASE.windup!=7||Skill.CHARMANDER_FIRELINE_BASE.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CHARMANDER_FIRELINE_HOT.windup!=10||Skill.CHARMANDER_FIRELINE_HOT.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CHARMANDER_HEAT_VENT.windup!=4||Skill.CHARMANDER_HEAT_VENT.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CHARMANDER_TAILFLARE.windup!=11||Skill.CHARMANDER_TAILFLARE.role!=Role.MAGE)throw new AssertionError();
+        if(Skill.CLIFF_RAM_STRIKE.windup!=6||Skill.CLIFF_RAM_STRIKE.role!=Role.WARRIOR)throw new AssertionError();
         if(Skill.DRAGON_CLAW.windup!=5||Skill.ROCK_FURROW.windup!=7||Skill.NOTCHED_CLEAVE.windup!=11||Skill.DRAGON_CLAW.role!=Role.WARRIOR||Skill.ROCK_FURROW.role!=Role.WARRIOR||Skill.NOTCHED_CLEAVE.role!=Role.WARRIOR)throw new AssertionError();
         if(Skill.WEEDLE_POISON_STING.windup!=3||Skill.VENOM_SILK_SLASH.windup!=4||Skill.SPLIT_DOSE.windup!=5||Skill.PINPOINT_VENOM.windup!=7||Skill.WEEDLE_POISON_STING.role!=Role.ROGUE||Skill.VENOM_SILK_SLASH.role!=Role.ROGUE||Skill.SPLIT_DOSE.role!=Role.ROGUE||Skill.PINPOINT_VENOM.role!=Role.ROGUE)throw new AssertionError();
         if(Skill.GUARDIAN_RAZOR_LEAF.windup!=4||Skill.GUARDIAN_RAZOR_LEAF.role!=Role.GUARDIAN_RESERVED)throw new AssertionError();

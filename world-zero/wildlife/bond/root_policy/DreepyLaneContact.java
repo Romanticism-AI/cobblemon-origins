@@ -34,6 +34,8 @@ final class DreepyLaneContact{
         return Math.abs(dot(subtract(p,a),d)-t*n2)<=Math.max(1,n2)*1e-12?p:null;
     }
     static V contact(Lane lane,V minimum,V maximum){return contact(lane,minimum,maximum,.625);}
+    static V fuecocoChorusContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.25?contact(lane,minimum,maximum,1.25):null;}
+    static V charmanderFirelineContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1?contact(lane,minimum,maximum,1):null;}
     static V weedleSilkContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.75?contact(lane,minimum,maximum,.75):null;}
     static V turtwigRazorLeafContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.7?contact(lane,minimum,maximum,.7):null;}
     static V spearowWakeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1?contact(lane,minimum,maximum,1):null;}

@@ -1,0 +1,1012 @@
+{
+  "schema": "origins/stage33-signature-art-choices/1",
+  "reviewOnly": true,
+  "items": [
+    {
+      "identity": "origins_signature:f001/stonefist_gauntlets",
+      "label": "Stonefist Gauntlets",
+      "mode": "flat",
+      "inventoryCandidate": "margin_stonefist",
+      "inventoryRGBA": "b82ec0363c1c23159964afbaa8b33ef42edc89cdb8e88d9982db938ccda862fd",
+      "reason": "Paired piece cannot honestly select one held pose; retained exact stronger pair icon only. Corrected model remains separate. Native32 border contact fixed separately: exact one-pixel upward translation, no lost opaque pixels."
+    },
+    {
+      "identity": "origins_signature:f001/bedrock_shield",
+      "label": "Bedrock Shield",
+      "mode": "model",
+      "candidate": "bedrock_shield",
+      "model": "model0",
+      "modelSHA256": "605f2c8438d8cd2266110b16e82a12fe291a7615c3ad2739794a7a6d85ad5241",
+      "atlasSHA256": "c5d2cdd94ceeef8091ac43eb52e5b858d84806d317d6f7af972d6c271ee8d6b0",
+      "inventoryCandidate": "bedrock_shield",
+      "inventoryRGBA": "e0151a77eff4fbd7a61409108b2dd53ab568d4c83a55690d0d3d3b13f9c24c1d",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f001/boulder_mace",
+      "label": "Boulder Mace",
+      "mode": "model",
+      "candidate": "archived_fit_boulder_mace",
+      "model": "model0",
+      "modelSHA256": "2e938569e84890a8d100c4109537251a9ef231d810cd101da005d21604711141",
+      "atlasSHA256": "bc5865c97bafdadbf002f7c3c56ae9b16bf13311ed32755f74a3baf5ed7c5072",
+      "inventoryCandidate": "archived_fit_boulder_mace",
+      "inventoryRGBA": "7c4f37a6150d66c7c0ad5075cb5e578162a4426724d5732c582b862fdedc3924",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f001/stonehide_chestplate",
+      "label": "Stonehide Chestplate",
+      "mode": "flat",
+      "inventoryCandidate": "early_resolved_armor_inventory_stonehide_chestplate",
+      "inventoryRGBA": "b9ff72d7f18222fb65b56231f757b6e0d16323cc7b0d4d7fcbc49e70d2b15753",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f002/lullaby_microphone",
+      "label": "Lullaby Microphone",
+      "mode": "model",
+      "candidate": "direct_lullaby_microphone_review_v2",
+      "model": "model0",
+      "modelSHA256": "9385cbfcb52268fd2038511e70b8bfa20b127af14701bb57c4139985c3e17d32",
+      "atlasSHA256": "70b7917edc2fe912650edfc77f94b0a304e7ac14883749f587c61974055e0e1b",
+      "inventoryCandidate": "hero_bow_microphone_review32_lullaby_microphone_2",
+      "inventoryRGBA": "7d2c2fe6ca645cbb6711459de4867c46ddf15cfbf4e613a5448a08ce21393614",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f002/decoy_balloon",
+      "label": "Decoy Balloon",
+      "mode": "unallocated",
+      "reason": "offhand_kind_unresolved"
+    },
+    {
+      "identity": "origins_signature:f002/topknot_pendant",
+      "label": "Topknot Pendant",
+      "mode": "model",
+      "candidate": "exact_gui_fit_followon_topknot_pendant",
+      "model": "model0",
+      "modelSHA256": "a2465966df3708eb3c7880a38932f39f09cfb49929df1389446c17f02e3443a7",
+      "atlasSHA256": "6f26d36441060bb8865430da10e017797d1b94b4de30c2adc238fcff9cfc302e",
+      "inventoryCandidate": "margin_topknot",
+      "inventoryRGBA": "cc4e4b491081e1acfbd0449409d3c0f43d7ef6ab8d1540963a6c833222fc0e76",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment. Native32 border contact fixed separately: remove exact lone bottom outline pixel; original remains."
+    },
+    {
+      "identity": "origins_signature:f003/crownfin_sword",
+      "label": "Crownfin Sword",
+      "mode": "unallocated",
+      "reason": "retrospective_name_unratified"
+    },
+    {
+      "identity": "origins_signature:f003/carpscale_chestplate",
+      "label": "Carpscale Chestplate",
+      "mode": "flat",
+      "inventoryCandidate": "early_resolved_karp_burrow_inventory_carpscale_chestplate",
+      "inventoryRGBA": "c7409e4fb890bd389883b235ba289e80bac9d942c0d2a75fc298ab810e471c3d",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f003/crown_of_the_karp",
+      "label": "Crown of the Karp",
+      "mode": "flat",
+      "inventoryCandidate": "early_resolved_karp_burrow_inventory_crown_of_the_karp",
+      "inventoryRGBA": "db947df573b19b2915eeacf5a631e91a40c0984eb4a79ab6c4a327347b3b52a8",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f004/windfeather_bow",
+      "label": "Windfeather Bow",
+      "mode": "flat",
+      "inventoryCandidate": "hero_bow_microphone_review32_windfeather_bow_0",
+      "inventoryRGBA": "cf2d690adac57e306ba6101bd4ccd7bda68d85073e51d9a00b1a46f5303aa1f6",
+      "reason": "Strong feather-limbed native32 icon; no pull-state or weapon behavior on neutral carrier."
+    },
+    {
+      "identity": "origins_signature:f004/windward_mantle",
+      "label": "Windward Mantle",
+      "mode": "hold",
+      "reason": "Existing tiny triangular native16 reads as a cloth scrap rather than mantle; hold instead of choosing weak art.",
+      "reference": "early_resolved_armor_inventory_windward_mantle",
+      "referenceRGBA": "debec65bd93d2340f8d3b937c63dd99f9488bd21f916644eae9c0f095953aa2b"
+    },
+    {
+      "identity": "origins_signature:f005/mindcrest_staff",
+      "label": "Mindcrest Staff",
+      "mode": "model",
+      "candidate": "early_weapon_shape_review_mindcrest_staff_held",
+      "model": "model0",
+      "modelSHA256": "07e6c6cfaf83ce8b9bcd60a10a4f27a123ebeea39daa2dd19dc60eca71e6fe3f",
+      "atlasSHA256": "128ca2a236f6d7be300f8e4663bb752e7d2d7f0a87fb0653127b5a0c07b1c783",
+      "inventoryCandidate": "early_weapon_shape_review_mindcrest_staff_held",
+      "inventoryRGBA": "544574024ce07841753229485eb555966047405d66ededc749f319d5c0dd1b52",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f005/quietmind_circlet",
+      "label": "Quietmind Circlet",
+      "mode": "flat",
+      "inventoryCandidate": "early_resolved_armor_inventory_quietmind_circlet",
+      "inventoryRGBA": "2a7c3a6e90e967e4b54113d7cd63d384817e1130c7e9839cab71ce251e18d3f2",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f006/twin_incisors",
+      "label": "Twin Incisors",
+      "mode": "flat",
+      "inventoryCandidate": "early_weapon_shape_review_twin_incisors_pair",
+      "inventoryRGBA": "035e02d08aea7de83f1b714aa88c8fbe0f63b18e27c87c7cdf635f0ce65b3798",
+      "reason": "Distinct two broad blades in icon; independent left/right models must not masquerade as one native equipped model."
+    },
+    {
+      "identity": "origins_signature:f006/burrowers_boots",
+      "label": "Burrower\u2019s Boots",
+      "mode": "flat",
+      "inventoryCandidate": "early_resolved_karp_burrow_inventory_burrowers_boots",
+      "inventoryRGBA": "54d8a2a55e7e43ec17789a4cc9ac999f964fe492efe568361b94f646f60ffde8",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f007/rift_scepter",
+      "label": "Rift Scepter",
+      "mode": "model",
+      "candidate": "early_equipment_form_v3_rift_scepter",
+      "model": "model0",
+      "modelSHA256": "925a9b662cb1c71aa81b3e408c39781a6e71d9a59b5ed4f40686ed4c009e368d",
+      "atlasSHA256": "d3c450b936cf5ab40b76c2efc54a7b30d04e62f1e8c78260a7bb062bd77c1de1",
+      "inventoryCandidate": "early_equipment_form_v3_rift_scepter",
+      "inventoryRGBA": "9f4e98cf6fdbba006912b6d676354760973abaf8d9cb884085ebe5dddbfec269",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f007/rift_ring",
+      "label": "Rift Ring",
+      "mode": "hold",
+      "reason": "Old 427007 amethyst shard asset is an incompatible historical alias. No new neutral carrier visual selection."
+    },
+    {
+      "identity": "origins_signature:f008/glacier_bulwark",
+      "label": "Glacier Bulwark",
+      "mode": "model",
+      "candidate": "glacier_bulwark",
+      "model": "model0",
+      "modelSHA256": "f28df6f1fb967e1ce6cb22b16ec2128fdf83c96e259cd29d9e0341383f0d9320",
+      "atlasSHA256": "50060f1d65f0d6bd64537fc36141d776bd2221ef84dd058631921c465cbf76fa",
+      "inventoryCandidate": "glacier_bulwark",
+      "inventoryRGBA": "ed26c4a1ba4a4ab16437277f32b6034fa6e18b837003c3785a9dd173d6656dfd",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f009/twinfin_glaive",
+      "label": "Twinfin Glaive",
+      "mode": "model",
+      "candidate": "nonbow_form_refinement_twinfin_glaive",
+      "model": "model0",
+      "modelSHA256": "e3052ba83cdb3980445bf775ea75a2cc6c1502707d891a385e044da5c9caf4ff",
+      "atlasSHA256": "07184b067f1b09538ae90fc43daf32883cf3765c44070c1ecf40aa621a97e020",
+      "inventoryCandidate": "nonbow_form_refinement_twinfin_glaive",
+      "inventoryRGBA": "c95376f73d5c487bd973c3e37a898fe505919ba932eb89251ac87b9fa1357a7d",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f009/floatguard_vest",
+      "label": "Floatguard Vest",
+      "mode": "flat",
+      "inventoryCandidate": "early_final_inventory_floatguard_vest",
+      "inventoryRGBA": "551d423aab38d4ee95eb3580430e2e4235bedbb723d4aa350054c07e545fd6ca",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f010/resonant_bell",
+      "label": "Resonant Bell",
+      "mode": "unallocated",
+      "reason": "slot_unresolved"
+    },
+    {
+      "identity": "origins_signature:f010/harmony_ribbon",
+      "label": "Harmony Ribbon",
+      "mode": "model",
+      "candidate": "early_equipment_form_v3_harmony_ribbon",
+      "model": "model0",
+      "modelSHA256": "c6752b3f2dc584671b0921b15de5458c39fc607cd245305419ff7c2b4ca9ebd9",
+      "atlasSHA256": "e1e58aa3902a6558898f72448edaa8bf4883f0ea58a1700d44649a071f816884",
+      "inventoryCandidate": "early_equipment_form_v3_harmony_ribbon",
+      "inventoryRGBA": "6f0c063f4380df88ab254a4a4affe5cd1310947b8f4b8dd43912c5ab23f61e16",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f011/starweaver_mace",
+      "label": "Starweaver Mace",
+      "mode": "hold",
+      "reason": "Archived slot predates profile revisions. New star form exists for source review only; no selection until exact current slot/name ratified.",
+      "reference": "early_guardian_forms_review_starweaver_mace",
+      "referenceRGBA": "20d5798832100d35b496ceaf7f90c8b9fb95ecfe25952f21a1af1e086a1c2f74"
+    },
+    {
+      "identity": "origins_signature:f011/lunar_aegis",
+      "label": "Lunar Aegis",
+      "mode": "hold",
+      "reason": "Archived slot predates profile revisions. New crescent shield exists for source review only; no selection until exact current slot/name ratified.",
+      "reference": "early_guardian_forms_review_lunar_aegis",
+      "referenceRGBA": "1d4239e026aac45c05f8ac8a3f7e4553ed64a358e33a1e0a27eec5c4e545c2a2"
+    },
+    {
+      "identity": "origins_signature:f012/abyssal_lash",
+      "label": "Abyssal Lash",
+      "mode": "model",
+      "candidate": "early_weapon_shape_review_abyssal_lash_held",
+      "model": "model0",
+      "modelSHA256": "58e947d42adc9e31f6b102d05c92d79742f50aa786c699d77f6e6979839f1871",
+      "atlasSHA256": "eda73b61563e9264d7152f5f690d9cb0c4d102ec594b0431e52e073b67eac893",
+      "inventoryCandidate": "early_weapon_shape_review_abyssal_lash_held",
+      "inventoryRGBA": "2b3b3f3846ecd7eb37cc1ac2812891174e5201281ead9fc533a3a71c9347a998",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f012/wraithsilk_mantle",
+      "label": "Wraithsilk Mantle",
+      "mode": "unallocated",
+      "reason": "slot_unresolved"
+    },
+    {
+      "identity": "origins_signature:f013/nightwatch_longbow",
+      "label": "Nightwatch Longbow",
+      "mode": "hold",
+      "reason": "Archival named bow; existing native16 generic crescent weak and no strong approved current identity. Keep Nightglass Visor as distinct F013 candidate.",
+      "reference": "nightwatch_longbow",
+      "referenceRGBA": "017fca27dcd6071b6b6813c220250ef58b3ee3610a12fbafa2570d050bfbfdba"
+    },
+    {
+      "identity": "origins_signature:f013/nightglass_visor",
+      "label": "Nightglass Visor",
+      "mode": "model",
+      "candidate": "early_equipment_form_v3_nightglass_visor",
+      "model": "model0",
+      "modelSHA256": "2659abe9d1d2c3269d77ad74d1d34a6315842ed1df6e57525a22c5f810571b80",
+      "atlasSHA256": "ab12e8258bb76651fd3a50c287fafc94104c2a608eeadce147fdfa49969be8aa",
+      "inventoryCandidate": "early_equipment_form_v3_nightglass_visor",
+      "inventoryRGBA": "e11b6f4e15a1a09b72f8518e764272cd39b060711b0f2e133fa1f7eac7dd2290",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f014/wickglass_lantern",
+      "label": "Wickglass Lantern",
+      "mode": "model",
+      "candidate": "stage2_early_relic_form_review_wickglass_lantern",
+      "model": "model0",
+      "modelSHA256": "9d8a36adfec592c5311b0732eb314d458d3aaf8c358e94b9bbc017db74a1cf3f",
+      "atlasSHA256": "ca50ee2bf9841e75a0be868a513f266a32d03bc7660c0378679b6e124154da22",
+      "inventoryCandidate": "stage2_early_relic_form_review_wickglass_lantern",
+      "inventoryRGBA": "65658b658973254c2f3349b8ef4d34daf55c690c38fb433174198aa545c591ff",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f015/hushbead_choker",
+      "label": "Hushbead Choker",
+      "mode": "flat",
+      "inventoryCandidate": "signed_early_realm_icon_review_hushbead_choker_0",
+      "inventoryRGBA": "e617a449be70e18bbc44478a9c67774913b049ae1faa47a5f8d7b9c1eb88bd2b",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f016/ribshell_buckler",
+      "label": "Ribshell Buckler",
+      "mode": "model",
+      "candidate": "stage2_early_relic_form_review_ribshell_buckler",
+      "model": "model0",
+      "modelSHA256": "dc79809ecf61b126ec6d5e0f06f2ced5ec5dcdc3689d0b75ced1b0bd8a11d35b",
+      "atlasSHA256": "176e4d30ff602d4228c80bd62e1b8a9ec3f3209ec05da19afa89336135fdfa75",
+      "inventoryCandidate": "stage2_early_relic_form_review_ribshell_buckler",
+      "inventoryRGBA": "e50a3c157d738ea997751360c1190947e5b3fcb265d3849ff6dea82f47ff0976",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f017/breakwater_treads",
+      "label": "Breakwater Treads",
+      "mode": "flat",
+      "inventoryCandidate": "direct_breakwater_treads",
+      "inventoryRGBA": "e7d36e78b6d098c8d79f52a834a8ab5d754bc96b3b695b95c4563a1855706c5f",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f018/concord_prism",
+      "label": "Concord Prism",
+      "mode": "model",
+      "candidate": "stage2_early_relic_form_review_concord_prism",
+      "model": "model0",
+      "modelSHA256": "bc15abce27994c31db1dc6d3ebf0654177d9bb248e57f7e66bb488d79a9c0814",
+      "atlasSHA256": "b01ccb641a249ad3be2a13392aa11602079159ad31e0178c71df5c7c77025e6b",
+      "inventoryCandidate": "stage2_early_relic_form_review_concord_prism",
+      "inventoryRGBA": "12ba8d87ace0bf657bf2a729a49eca5d3b321dfc9a03035e5fa2971dfbaf35e4",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f019/cliffhook_bracers",
+      "label": "Cliffhook Bracers",
+      "mode": "model",
+      "candidate": "stage2_functional_forms_review_cliffhook_bracers",
+      "model": "model0",
+      "modelSHA256": "35dfd5ce58297b899a43cb6cd0c6398bfe1cd929f959511192960d765ed741e2",
+      "atlasSHA256": "d57f28aea92d3cc923dc03c0f2d4ccfa614e4349188b2198751f3011a4a83279",
+      "inventoryCandidate": "stage2_functional_forms_review_cliffhook_bracers",
+      "inventoryRGBA": "dedf3487d9cd11cf523f28587c9a7c35f455199c146194aa1abb3863a879dd4e",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f020/floebraid_mantle",
+      "label": "Floebraid Mantle",
+      "mode": "model",
+      "candidate": "early_wearable_forms_review_floebraid_mantle",
+      "model": "model0",
+      "modelSHA256": "7df43421091ee9fb458e18f8c47884ff336f061797da050c9d843700d4517407",
+      "atlasSHA256": "bc21fdc88b5b480fbd2d71e6b7ee1ea5ef6f1779ef5e21e7b2a6e3794ca5b2f9",
+      "inventoryCandidate": "early_wearable_forms_review_floebraid_mantle",
+      "inventoryRGBA": "1345da0f2669f7dd852c372c511034a4eb9c8663cea8e01efee5bc81da698809",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f021/hinged_spike_rail",
+      "label": "Hinged Spike Rail",
+      "mode": "flat",
+      "inventoryCandidate": "stage2_functional_forms_review_hinged_spike_rail",
+      "inventoryRGBA": "cae1de6e779adb3c6e7d7a3cd2d6b2eac43b7088fcd0a25ceedd7dd6155708b1",
+      "reason": "New exact three-spike icon superior; actual held back-view geometry remains separate HOLD."
+    },
+    {
+      "identity": "origins_signature:f022/rimeclaw_wraps",
+      "label": "Rimeclaw Wraps",
+      "mode": "flat",
+      "inventoryCandidate": "rimeclaw_wraps",
+      "inventoryRGBA": "7c8a15695f55cf3370806f97ae85f71a2a5e3e9cb5548b64e6db54a4e19254d4",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f023/reed_loom_focus",
+      "label": "Reed Loom Focus",
+      "mode": "model",
+      "candidate": "stage2_functional_forms_review_reed_loom_focus",
+      "model": "model0",
+      "modelSHA256": "d9060f3eede687d00a3974cf6c363fcc386e4f1a709c435e412b2a1f6a9f5deb",
+      "atlasSHA256": "75776a9489f73e9bc74d242f18718a0ce72dc6f9331be4d226a1c937f2e1b5a8",
+      "inventoryCandidate": "stage2_functional_forms_review_reed_loom_focus",
+      "inventoryRGBA": "145a5c44857e0850fcbf6c0852ac3e51ccad6e2c0a0f1bdd3fc442f90c628ed9",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f024/hollowstone_focus",
+      "label": "Hollowstone Focus",
+      "mode": "model",
+      "candidate": "coplanar_face_review_export_relic_confirmed_hollowstone_focus",
+      "model": "model0",
+      "modelSHA256": "be9c381461957cde6715cbf08d2d643ab3e8c46566c8ef1c6b2a6deed087bcc0",
+      "atlasSHA256": "b9490ba8781337ddfd05a99bf7a27aff709394b1500e4c29cab146ac3fe6e382",
+      "inventoryCandidate": "coplanar_face_review_export_relic_confirmed_hollowstone_focus",
+      "inventoryRGBA": "5febb17b695d619f475b346c08f0c0ceb415dcde5186aca1e0bad63c36132f4f",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f025/roundwood_harness",
+      "label": "Roundwood Harness",
+      "mode": "model",
+      "candidate": "early_wearable_forms_review_roundwood_harness",
+      "model": "model0",
+      "modelSHA256": "373dbc8551a9bdfb89025fa6ace93e4ccabefb07af294c46271a55799348633d",
+      "atlasSHA256": "b003b852a7b5154421b6cd91865134cd52c6eaf4759052c0fa4438a28c03c5df",
+      "inventoryCandidate": "early_wearable_forms_review_roundwood_harness",
+      "inventoryRGBA": "5dc8e0c75bae1cedecff0547cc5273e841a78505e8cb685842f719199ca9820c",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f026/riverhull_shield",
+      "label": "Riverhull Shield",
+      "mode": "model",
+      "candidate": "riverhull_shield_rear_plane_review_export_review_riverhull_shield",
+      "model": "model0",
+      "modelSHA256": "d85e2e0937eec76512ec37ed05482f060f851b610b1c4f63191aaa1fa4298ddc",
+      "atlasSHA256": "d8b1f83cc9f171b8006c73162cf376b4543c58af83691b1ebb64f55b73d0690b",
+      "inventoryCandidate": "riverhull_shield_rear_plane_review_export_review_riverhull_shield",
+      "inventoryRGBA": "4d4d34ad22dbd74a5bfdbcb4554c732d758782cb996b72f0a7474f105ec33800",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f027/flockfork_sight",
+      "label": "Flockfork Sight",
+      "mode": "flat",
+      "inventoryCandidate": "flockfork_hand32",
+      "inventoryRGBA": "fee84d5ef33e3b0754ab0512b82b7b7f130c6f36974ad34442276c5eeac9387b",
+      "reason": "New hand32 clearly separates two long gray wooden rails, isolated gold rivets and side feather versus old tiny fork; visual review only."
+    },
+    {
+      "identity": "origins_signature:f028/trackplate_greaves",
+      "label": "Trackplate Greaves",
+      "mode": "flat",
+      "inventoryCandidate": "trackplate_greaves",
+      "inventoryRGBA": "9a9fca3b3ee67ae6cd6237f17fae8f8f77dd25d9c2c38d943e9e5b1c84859eba",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f029/fortune_mosaic",
+      "label": "Fortune Mosaic",
+      "mode": "flat",
+      "inventoryCandidate": "fortune_mosaic",
+      "inventoryRGBA": "cc0e995d97877347bcd93e806c0b007ab769b1e786ff39adcea26130b9d63134",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f030/rimeglass_nozzle",
+      "label": "Rimeglass Nozzle",
+      "mode": "model",
+      "candidate": "late_signature_weapon_forms_review_rimeglass_nozzle_held",
+      "model": "model0",
+      "modelSHA256": "f6921259c53b837da3bd1732ee8cc8b1638e3fb9bfdd7e698f0ad99e77d98634",
+      "atlasSHA256": "536d2c79592f4b1564768e021eae5f6ed8b542647e079951c304e0ede0309fcb",
+      "inventoryCandidate": "late_signature_weapon_forms_review_rimeglass_nozzle_held",
+      "inventoryRGBA": "23c5dcc60e879488edd2ea931da039cd0f53b6e4976875e7c5a8552eb119a934",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f031/falsegrain_clasp",
+      "label": "Falsegrain Clasp",
+      "mode": "flat",
+      "inventoryCandidate": "falsegrain_clasp",
+      "inventoryRGBA": "4e23c1e44bf9e40ff03c89f78bdf327cb571d677c561976c7ceb777c589333a5",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f032/sounding_fletch",
+      "label": "Sounding Fletch",
+      "mode": "flat",
+      "inventoryCandidate": "sounding_fletch",
+      "inventoryRGBA": "485ac6e8d46e72701fdb8d9b772443bf660c1f77c8fcfca5d538ceb4e0914569",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f033/riveted_oreguard",
+      "label": "Riveted Oreguard",
+      "mode": "flat",
+      "inventoryCandidate": "riveted_oreguard",
+      "inventoryRGBA": "812964585839c61ab5466b266122fd2d8602b445f7bb6084d5b50f3d1c3f2ce3",
+      "reason": "Prior more dimensional native32 plate icon preferred over flat rectangle alternative; no worn-armour claim."
+    },
+    {
+      "identity": "origins_signature:f034/lode_slider",
+      "label": "Lode Slider",
+      "mode": "model",
+      "candidate": "lode_slider",
+      "model": "model0",
+      "modelSHA256": "87111001a85166bf549a88ba32d8d3513e06ea2599c12dc5a8ffcc45ffe83b72",
+      "atlasSHA256": "205daa1482da9b1823a30e6dde6195788096c4782a20be22a9647a0247d04018",
+      "inventoryCandidate": "lode_slider",
+      "inventoryRGBA": "dd6bef9e98b2fad9895512c976df178c77aa26d4d5d6899195634c952b005353",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f035/dewcup_brooch",
+      "label": "Dewcup Brooch",
+      "mode": "flat",
+      "inventoryCandidate": "dewcup_brooch_flat",
+      "inventoryRGBA": "66af3fafa0dfe15f53fa7e3d9f4f75e45b712d9621ec6419c9331877dfa24453",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f036/seedline_crook",
+      "label": "Seedline Crook",
+      "mode": "model",
+      "candidate": "late_signature_weapon_forms_review_seedline_crook_held",
+      "model": "model0",
+      "modelSHA256": "a315eb8482e93ffc2d315959e17d1a260198c363d1df944fe21d0e938c61db8f",
+      "atlasSHA256": "b5a2cb58914575538080f1dba59c8efc770bfae431b689f8a6cc993ea6b7aa80",
+      "inventoryCandidate": "late_signature_weapon_forms_review_seedline_crook_held",
+      "inventoryRGBA": "de3a41b56021e2d8419c764d7f1ec92c13e959b967890f425453db3f30d697c7",
+      "reason": "Actual explicit asymmetric fork and two cord windings superior to old thin fork; tiny icon remains ambiguous, 3D geometry selected for visual review only."
+    },
+    {
+      "identity": "origins_signature:f037/spoolgrip_bracer",
+      "label": "Spoolgrip Bracer",
+      "mode": "flat",
+      "inventoryCandidate": "spoolgrip_bracer",
+      "inventoryRGBA": "d044b4935b1bc0e81db2478fbb63a2b165b1e1ed9f122f35e95894ec02ba7839",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f038/herbal_wind_fan",
+      "label": "Herbal Wind Fan",
+      "mode": "model",
+      "candidate": "coplanar_face_review_export_confirmed_herbal_wind_fan",
+      "model": "model0",
+      "modelSHA256": "8d1ae79f9c99d4f345a1b2faa11cbc31a5acc519852c5ee7512d71830c0ddb00",
+      "atlasSHA256": "e8418a986295ee64c6ebb18f578bcb3da563e011ef27391886e0aefb2e8a164a",
+      "inventoryCandidate": "coplanar_face_review_export_confirmed_herbal_wind_fan",
+      "inventoryRGBA": "78926220bdee88f16752f52b0e9b4a849b6474e0b43bd6db916726ec733f5d76",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f039/reedseal_gauntlets",
+      "label": "Reedseal Gauntlets",
+      "mode": "flat",
+      "inventoryCandidate": "reedseal_gauntlets",
+      "inventoryRGBA": "be1ee048453bde2c9e1cb87efbf3c37c27f853e18bb3ccf8bb158899722623f1",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f040/drift_reed_bow",
+      "label": "Drift Reed Bow",
+      "mode": "flat",
+      "inventoryCandidate": "hero_bow_microphone_review32_drift_reed_bow_1",
+      "inventoryRGBA": "89ae6faa1d70a4234a03fe31e1187ca342dbb9026ca1df51054adefbf43cb85f",
+      "reason": "Strong distinct reed-limbed native32; no neutral custom draw state selected."
+    },
+    {
+      "identity": "origins_signature:f041/sentry_eye_torque",
+      "label": "Sentry Eye Torque",
+      "mode": "flat",
+      "inventoryCandidate": "sentry_eye_torque",
+      "inventoryRGBA": "6a673b1ce850b0c8d5d5b7f821d9e80ffab4092bb9a690ae314c18fafa0b073d",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f042/crosswind_anklets",
+      "label": "Crosswind Anklets",
+      "mode": "flat",
+      "inventoryCandidate": "crag_crosswind_inventory_crosswind_anklets",
+      "inventoryRGBA": "72097ce0e055558b8936389c84d60fc2ccfd432a3bc475f34e1a5a1bf9b364fa",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f043/smokeglass_globe",
+      "label": "Smokeglass Globe",
+      "mode": "model",
+      "candidate": "smokeglass_globe_held_v3",
+      "model": "model0",
+      "modelSHA256": "5a3785c6938e2426ee5ff58db72f222aace8f5e26602c2102dadd3a2298a197d",
+      "atlasSHA256": "9881023b1cecd2153b6500a30c16e4c0cb3a18befad5a674eb0aa1eadde49e89",
+      "inventoryCandidate": "smokeglass_globe_held_v3",
+      "inventoryRGBA": "b3eaa3cf8aeadc77697a0ca5670efc77a52d4715ad11c3efe11de096ad468611",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f044/spool_talons",
+      "label": "Spool Talons",
+      "mode": "flat",
+      "inventoryCandidate": "zapdos_signature_icon_review_spool_talons_3",
+      "inventoryRGBA": "84fe72bf6fb48c7220c8d16335c16c10e95e4429f0b2988be4fb6e6b6af3c254",
+      "reason": "Paired form uses a flat readable two-taloned icon; no dual held model dispatch."
+    },
+    {
+      "identity": "origins_signature:f045/floatleaf_ladle",
+      "label": "Floatleaf Ladle",
+      "mode": "model",
+      "candidate": "coplanar_face_review_export_confirmed_floatleaf_ladle",
+      "model": "model0",
+      "modelSHA256": "23e77fe6ce48aef46c87369589b3ace6009ffa515dbc39e986f928e9fdc93ae7",
+      "atlasSHA256": "6589f95668b01d82acfcaf433e593259b8dc5dbf5d1e8746b888dee58df81916",
+      "inventoryCandidate": "coplanar_face_review_export_confirmed_floatleaf_ladle",
+      "inventoryRGBA": "96b94e8903169af4412249d1ad597de992a301ca7567ca356f18535934b308cd",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f046/quarry_knuckles",
+      "label": "Quarry Knuckles",
+      "mode": "flat",
+      "inventoryCandidate": "quarry_knuckles",
+      "inventoryRGBA": "bb170e11b5cb70762c9ec499ce63edd721f7e08a22666862419eb3ce5549222f",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f047/bipolar_fork",
+      "label": "Bipolar Fork",
+      "mode": "model",
+      "candidate": "bipolar_fork",
+      "model": "model0",
+      "modelSHA256": "4fa204130a83957f63885c4213f7f320f3bb2d7878c6d98e1392f6e78dacd0db",
+      "atlasSHA256": "edb0397361e4cb5216172167eeab600b8b6d342ec56d74994fc1b13fd9433504",
+      "inventoryCandidate": "bipolar_fork",
+      "inventoryRGBA": "7ce1aec9a77b533c2c7f1d0449c930396161daf44a53cd1c87657624deaffcb3",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f048/fleece_grounder",
+      "label": "Fleece Grounder",
+      "mode": "model",
+      "candidate": "late_wearable_forms_review_fleece_grounder",
+      "model": "model0",
+      "modelSHA256": "c8b75b6cbd72682f2774288517f14336d1c7efd8bee1e6a1c4de94fa95d5f261",
+      "atlasSHA256": "167d981a002f8284ecab72580894c0caf63681ba83cb0a94088091d8c0a2d94d",
+      "inventoryCandidate": "late_wearable_forms_review_fleece_grounder",
+      "inventoryRGBA": "7bb38e776a07698690d3b755d318e3715723c95622d212ec111a6ee60cad324c",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f049/spore_mortar",
+      "label": "Spore Mortar",
+      "mode": "flat",
+      "inventoryCandidate": "spore_mortar",
+      "inventoryRGBA": "f86d9b905af461f7dc0847e9b6290b879a95fe5301637b0e4b9b0d000ecae911",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f050/sparkwell_cap",
+      "label": "Sparkwell Cap",
+      "mode": "model",
+      "candidate": "early_wearable_forms_review_sparkwell_cap",
+      "model": "model0",
+      "modelSHA256": "cbbb89fb31abadc571f11cde5ef1ba929b56f82f96da0e3e96941638ad354602",
+      "atlasSHA256": "c1d9b5ad0dd29cb5763a27da3734c505ba1b16602b7722b6d1fb88f0d1b1c7a3",
+      "inventoryCandidate": "early_wearable_forms_review_sparkwell_cap",
+      "inventoryRGBA": "69a65e776d278d3af75639b4f20cf61ab84af091070166ead49284b96da87982",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f051/pulsebound_wraps",
+      "label": "Pulsebound Wraps",
+      "mode": "flat",
+      "inventoryCandidate": "pulsebound_wraps",
+      "inventoryRGBA": "be09890ba0557cbdc07d9372b3303148c5adef1c6f533a5bdd0a74fd56e88b1d",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f052/briar_crest",
+      "label": "Briar Crest",
+      "mode": "model",
+      "candidate": "early_wearable_forms_review_briar_crest",
+      "model": "model0",
+      "modelSHA256": "6ed99dc7f0625b4755d11870e648d67c0fb50e5ac8b0b9a3d7ce43d6d7d6a26b",
+      "atlasSHA256": "8bb0e9821a9353988c040105e57ab317ba9774d5dbf21887c8ec65d6b3cfd852",
+      "inventoryCandidate": "early_wearable_forms_review_briar_crest",
+      "inventoryRGBA": "188639ac876a3a438c36aa4a672ae1ad6186554d63add1c8d9781bd02ba441e5",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f053/canopy_recurve",
+      "label": "Canopy Recurve",
+      "mode": "flat",
+      "inventoryCandidate": "hunter_shortbow_draw_review_canopy_recurve_0",
+      "inventoryRGBA": "ef5d9d998e72e5b2ce037336897a87b4c453bcaecef6cc7afb77329046e1f9ed",
+      "reason": "Native32 actual directional asymmetry; no neutral custom draw state selected."
+    },
+    {
+      "identity": "origins_signature:f054/mantid_sickles",
+      "label": "Mantid Sickles",
+      "mode": "flat",
+      "inventoryCandidate": "late_signature_weapon_forms_review_mantid_sickles_pair",
+      "inventoryRGBA": "a33fc01fb2334333a810279ed928bfa95065bc542bf37235e5f10c0330ac2387",
+      "reason": "Distinct two broadened blades in actual models; paired inventory icon chosen without invented dual-hand selection."
+    },
+    {
+      "identity": "origins_signature:f055/foldleaf_buckler",
+      "label": "Foldleaf Buckler",
+      "mode": "model",
+      "candidate": "foldleaf_buckler",
+      "model": "model0",
+      "modelSHA256": "164ae4f841c3733628f1ad3dc2b231203af5beca22e887470754075d97b4ec7d",
+      "atlasSHA256": "3930e93ab28bd07e7653bee7fb2f5a2999f1605fc85672b083813c0c70a7921a",
+      "inventoryCandidate": "foldleaf_buckler",
+      "inventoryRGBA": "94671e1679d6795a1869b6b7f8c043ffe063294237eafd104fca39edb1111950",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f056/forkflash_claws",
+      "label": "Forkflash Claws",
+      "mode": "flat",
+      "inventoryCandidate": "forkflash_claws",
+      "inventoryRGBA": "f1174f239f2eeb538470337291ba427b0961cc5a63c874aecc9fbd34690fca5b",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f057/silt_gill_censer",
+      "label": "Silt Gill Censer",
+      "mode": "model",
+      "candidate": "coplanar_face_review_export_axis_confirmed_silt_gill_censer",
+      "model": "model0",
+      "modelSHA256": "3b111aaec9089afe50df8e673f02bfba0859abb98cb88009a5b38eb516c3544c",
+      "atlasSHA256": "219ebe24835ef1f9db65909ec4b8c79d1d99cb5b4d4fab0beba01708d27f0789",
+      "inventoryCandidate": "coplanar_face_review_export_axis_confirmed_silt_gill_censer",
+      "inventoryRGBA": "be64783df2837c9b5ee02ad5b4d15a4f2dc3a03be5f47a09d12340e31ae280d0",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f058/mitosis_lens",
+      "label": "Mitosis Lens",
+      "mode": "flat",
+      "inventoryCandidate": "mitosis_lens",
+      "inventoryRGBA": "ef14aa544e4d6a9fc15418146f1c9dc8325d807b6e503ebf430ac0d38bfd5506",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f059/scree_fletch_bow",
+      "label": "Scree Fletch Bow",
+      "mode": "flat",
+      "inventoryCandidate": "hunter_shortbow_draw_review_scree_fletch_bow_1",
+      "inventoryRGBA": "293ac79f8f64547653027eb0b49e75ebe4112dd88be3f93b697b29e2eb647283",
+      "reason": "Native32 actual directional bow; no neutral custom draw state selected."
+    },
+    {
+      "identity": "origins_signature:f060/forktail_knives",
+      "label": "Forktail Knives",
+      "mode": "flat",
+      "inventoryCandidate": "forktail_knives_held_v3",
+      "inventoryRGBA": "fa437f44963b7296348c3a0e0c5e8381690190a347bcb87407cbc4889bd70aad",
+      "reason": "Exact latest pair icon; paired held model state requires independent future witness."
+    },
+    {
+      "identity": "origins_signature:f061/riverbed_carapace",
+      "label": "Riverbed Carapace",
+      "mode": "flat",
+      "inventoryCandidate": "riverbed_twinpit_inventory_riverbed_carapace",
+      "inventoryRGBA": "eae78f6871dd4f59dd29f06e281cd07d459f1a5e5aa8e3a969f8784ba5ff34a2",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f062/canopy_lancet",
+      "label": "Canopy Lancet",
+      "mode": "flat",
+      "inventoryCandidate": "canopy_lancet",
+      "inventoryRGBA": "8f568271d8c4813ef5bab189ff0f17321fb957e3e55232afa58348f5b20f1f9b",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f063/renewal_axe",
+      "label": "Renewal Axe",
+      "mode": "flat",
+      "inventoryCandidate": "renewal_axe",
+      "inventoryRGBA": "941c2bcf2c5b5a6ff13c3cc7ea8268530ce444e23681953ca0df5686cb2ae57c",
+      "reason": "Confirmed geometry face repair exists but prior GUI margin .14191; flat icon only until presentation approved."
+    },
+    {
+      "identity": "origins_signature:f064/crag_crest_helm",
+      "label": "Crag Crest Helm",
+      "mode": "model",
+      "candidate": "late_wearable_forms_review_crag_crest_helm",
+      "model": "model0",
+      "modelSHA256": "d83f681cfb9c23ac70dcbfe485498fa27e3d1f4a2a8a527837026d7e1cec5c9f",
+      "atlasSHA256": "038fdbbea0803d2b3717389763a7c200e94474d5da89ca1fa1dc6d506af43487",
+      "inventoryCandidate": "late_wearable_forms_review_crag_crest_helm",
+      "inventoryRGBA": "de5fd58643cdc2dec2cb06bd618424c3983c23a456bc54c766f336fec2b88d11",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f065/cinderrail_focus",
+      "label": "Cinderrail Focus",
+      "mode": "model",
+      "candidate": "nonbow_form_refinement_cinderrail_focus",
+      "model": "model0",
+      "modelSHA256": "bf6a01a34908b07a565d7c18166fe365a291e2f8de7e861b507e34c653b2ac6d",
+      "atlasSHA256": "51d5c1002f11d651aa28f2ff6f182bb6b45eaa1bfd72b2659b9c61d3f8bf087a",
+      "inventoryCandidate": "nonbow_form_refinement_cinderrail_focus",
+      "inventoryRGBA": "c6dc8fe443e2fb0bd56ce5ee3747022feab760f2e434974e2de26e3388dd31f2",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f066/twinpit_brooch",
+      "label": "Twinpit Brooch",
+      "mode": "flat",
+      "inventoryCandidate": "riverbed_twinpit_inventory_twinpit_brooch",
+      "inventoryRGBA": "f9086b90f918948b7188714432d6eb65f2e6c43bd46abd33c1de02c45dcc0826",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f067/smolder_weave",
+      "label": "Smolder Weave",
+      "mode": "flat",
+      "inventoryCandidate": "moltres_signature_icon_review_smolder_weave_1",
+      "inventoryRGBA": "7d9b9064fbcbc7c4aa26ace84239b013f1533f71e20bb92bba3d5d6e7fb0b5fc",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f068/hewjaw_cestus",
+      "label": "Hewjaw Cestus",
+      "mode": "model",
+      "candidate": "hewjaw_cestus",
+      "model": "model0",
+      "modelSHA256": "ed779a0cec210fe06ffe328287963baae5197430c6486e68c92a6d328d1d9315",
+      "atlasSHA256": "660dddc209fca7545caf1c0d7cbc86b8e6f091d1361fcf2fab6aa19c475fc993",
+      "inventoryCandidate": "hewjaw_cestus",
+      "inventoryRGBA": "a152f4cf6ffc412604fb48f4cc912f82d68b0e65d1bfa51921b526f160bd86db",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f069/hewn_shelter",
+      "label": "Hewn Shelter",
+      "mode": "flat",
+      "inventoryCandidate": "moltres_signature_icon_review_hewn_shelter_2",
+      "inventoryRGBA": "8469baadaea1603f4c46610a3d849952342cdb7781f680084a1036c9ff9675a8",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f070/adderline_sash",
+      "label": "Adderline Sash",
+      "mode": "model",
+      "candidate": "late_wearable_forms_review_adderline_sash",
+      "model": "model0",
+      "modelSHA256": "6665d161466f8eebf07d61704ecdbcd8f74b73e847d150c24bde196ad866d026",
+      "atlasSHA256": "4fbb20b7b4bc545514231e0b90a7f9ea4c7fdf5e8e5d91d7865a565f6e8c1de5",
+      "inventoryCandidate": "late_wearable_forms_review_adderline_sash",
+      "inventoryRGBA": "046a66b4b1169f2dfc42f2c50d94b820055a82b89300b6a974dcbb2472f5f224",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f071/hearthreed_mouthpiece",
+      "label": "Hearthreed Mouthpiece",
+      "mode": "model",
+      "candidate": "hearthreed_mouthpiece",
+      "model": "model0",
+      "modelSHA256": "77b17f522f5cd633431dce65fd17e7fe861b59e96c913b9bc708ebbd75901c52",
+      "atlasSHA256": "b1549661dffa05c0e08634d739f34bc1fe794b5b8d7bc1d773daa637a9cebd52",
+      "inventoryCandidate": "hearthreed_mouthpiece",
+      "inventoryRGBA": "d7eed10f7fe4d77868ca6948797f9220c4fdd6afcddbf8afd2b2806570774b49",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f072/faultline_spurs",
+      "label": "Faultline Spurs",
+      "mode": "flat",
+      "inventoryCandidate": "late_signature_inventory_faultline_spurs",
+      "inventoryRGBA": "e4d207391608b0944e771ce606ae6f55c3ae3bdb6441664345fca55eb7674198",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f073/scentglass_visor",
+      "label": "Scentglass Visor",
+      "mode": "flat",
+      "inventoryCandidate": "moltres_signature_icon_review_scentglass_visor_3",
+      "inventoryRGBA": "15ed6bc3714b2ae3c31779645f574554f620b2f2c1389f1c8364c4eda06ffb64",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f074/pebblekeeper_satchel",
+      "label": "Pebblekeeper Satchel",
+      "mode": "flat",
+      "inventoryCandidate": "late_signature_inventory_pebblekeeper_satchel",
+      "inventoryRGBA": "e736f226ab009b43452effcf13151d0e815115a3ca2363c46ed7331e4b095fae",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f075/pursuit_horn",
+      "label": "Pursuit Horn",
+      "mode": "flat",
+      "inventoryCandidate": "pursuit_horn",
+      "inventoryRGBA": "1506a6363c70ffc211d30ae4e7c20108b5c33ab02e40f7338983b43135dee82b",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f076/strata_ram",
+      "label": "Strata Ram",
+      "mode": "model",
+      "candidate": "strata_ram",
+      "model": "model0",
+      "modelSHA256": "6e999553c5f645801f770437e1273c3efc74e1567cad1f3f229e0945e614d698",
+      "atlasSHA256": "ebec90f9374da7a6bd6992cb944eb6c79957e4f373ad1edd1b6a4b55e9731538",
+      "inventoryCandidate": "strata_ram",
+      "inventoryRGBA": "43110fac07581256c69664be87bb85a516cec7a6a9f04d9e3f53d3c4d9bb6edc",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f077/brine_sifter",
+      "label": "Brine Sifter",
+      "mode": "flat",
+      "inventoryCandidate": "brine_sifter",
+      "inventoryRGBA": "7e0db568161d5141acf6190eb3cbd9536bafc718c300aedf7d18692bb1941c61",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f078/basalt_bellows",
+      "label": "Basalt Bellows",
+      "mode": "model",
+      "candidate": "basalt_bellows",
+      "model": "model0",
+      "modelSHA256": "a278155d8fe6872e892ad0df4c342948031f7e0b706227fcf9f029f287eddf0d",
+      "atlasSHA256": "b986335cf9e6f7bf6e8532b5ccc874a216917ceeb5971b61bdeeca1da93d75dc",
+      "inventoryCandidate": "basalt_bellows",
+      "inventoryRGBA": "9301afc62af8c84af3766294cd388342be04447ef201945dade4f00d9fabe273",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f079/sunleaf_cowl",
+      "label": "Sunleaf Cowl",
+      "mode": "model",
+      "candidate": "late_wearable_forms_review_sunleaf_cowl",
+      "model": "model0",
+      "modelSHA256": "50c2c49273d4410212d37950b24207da27fbb528d3e98e390d8e9e34c2d95124",
+      "atlasSHA256": "a553e176ab1bcec00c47c5828079eed35e317dafe95cafd50cdeb19090448d36",
+      "inventoryCandidate": "late_wearable_forms_review_sunleaf_cowl",
+      "inventoryRGBA": "473c0d62ae2cab0d0c8700a3cd6c806f6d1af7e07b25394924c15e621dad4e3f",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f080/cinder_cleats",
+      "label": "Cinder Cleats",
+      "mode": "flat",
+      "inventoryCandidate": "cinder_cleats",
+      "inventoryRGBA": "834eceb544e5dee285e6630aba502e3bb5be366ca6269bbd066b347a019f7ff8",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f081/quarry_gorget",
+      "label": "Quarry Gorget",
+      "mode": "flat",
+      "inventoryCandidate": "late_signature_inventory_quarry_gorget",
+      "inventoryRGBA": "73f9a6a1e3dc494bea0944b1cb4d76e89df05372e3e33dc157e324457fe6035a",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f082/duneglass_goggles",
+      "label": "Duneglass Goggles",
+      "mode": "flat",
+      "inventoryCandidate": "moltres_signature_wearables_duneglass_goggles",
+      "inventoryRGBA": "04bb2102af9472619fbd0a7a63bac57c7b352536e01bc626435bf63ea1684695",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f083/spinefold_cuirass",
+      "label": "Spinefold Cuirass",
+      "mode": "flat",
+      "inventoryCandidate": "moltres_signature_wearables_spinefold_cuirass",
+      "inventoryRGBA": "6e5ddb325204d9aa74218350c204097d733b1900a023979f249cab7da42948bc",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f084/kindle_greaves",
+      "label": "Kindle Greaves",
+      "mode": "flat",
+      "inventoryCandidate": "kindle_greaves",
+      "inventoryRGBA": "f7daafb5a2b35296cf89c202ef9ff5816c5f0c96d30547a96e2cd29710b6be16",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f085/surveyors_jaw",
+      "label": "Surveyor's Jaw",
+      "mode": "flat",
+      "inventoryCandidate": "surveyors_jaw",
+      "inventoryRGBA": "2d65527b5fd65ade3feecc621c5ed8491888905befa0019b585493155fc75ec6",
+      "reason": "Actual face repair exists; near-edge GUI and tiny mechanism unclear at inventory scale. Flat retained prior; no held claim."
+    },
+    {
+      "identity": "origins_signature:f086/saffron_shutter",
+      "label": "Saffron Shutter",
+      "mode": "flat",
+      "inventoryCandidate": "saffron_shutter",
+      "inventoryRGBA": "8d5669614645f455816b4ec5fcebc8fe57a45a9fe3df5f92ad64c4f213c3c0d3",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f087/pilgrim_spore_tin",
+      "label": "Pilgrim Spore Tin",
+      "mode": "model",
+      "candidate": "pilgrim_spore_tin",
+      "model": "model0",
+      "modelSHA256": "508cfbdbf1df7ae54502157a097cc876f0cb66670d963313f1728f30a40c58db",
+      "atlasSHA256": "2b80f40f3e9b3f5a512ee17843fa46ec72eec20c25fb9f915202020c332f72cd",
+      "inventoryCandidate": "pilgrim_spore_tin",
+      "inventoryRGBA": "20a8084d1c5c3fe917661904aee0133aad7a0117c9d5b19a4cbb883f0fd926d4",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    },
+    {
+      "identity": "origins_signature:f088/whorl_knot_sash",
+      "label": "Whorl-Knot Sash",
+      "mode": "flat",
+      "inventoryCandidate": "river_fault_signature_wearables_whorl_knot_sash",
+      "inventoryRGBA": "e8c102730b73f876a891a3bda7330c808074d458c4e192e27862c9dc4e7da853",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f089/faultline_chain",
+      "label": "Faultline Chain",
+      "mode": "flat",
+      "inventoryCandidate": "river_fault_signature_wearables_faultline_chain",
+      "inventoryRGBA": "666a6100255a4cd394e26b01f5cfe2973dea65018ab0fdf15413c2253f1fbeb1",
+      "reason": "Inventory contact sheet: exact existing original silhouette candidate, not sufficient to select a held geometry or worn layer."
+    },
+    {
+      "identity": "origins_signature:f090/plumbhook",
+      "label": "Plumbhook",
+      "mode": "model",
+      "candidate": "late_signature_weapon_forms_review_plumbhook_held",
+      "model": "model0",
+      "modelSHA256": "e1741124aeb3435964ef636402038ccad76556442754e718d86477a8d035fdea",
+      "atlasSHA256": "54a2de93b9e4dd709a6daf043d724083783e22ce7fe60ccc4155e5f742012701",
+      "inventoryCandidate": "late_signature_weapon_forms_review_plumbhook_held",
+      "inventoryRGBA": "449ee019240a2f73d6f24896da53b49330f18e48f59dc19bc23c4962fbf34819",
+      "reason": "Explicit actual source render reviewed; exact geometry and declared pose retained; not player-worn/animated equipment."
+    }
+  ]
+}

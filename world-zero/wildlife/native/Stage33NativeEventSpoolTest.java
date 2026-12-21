@@ -13,8 +13,8 @@ final class Stage33NativeEventSpoolTest {
         String r="[\""+Stage33NativeEventSpool.DOMAIN+"\",{\"actor\":\""+id(1)+"\",\"event\":\""+id(event)+
             "\",\"kind\":\"admit\",\"nativeProofSha\":\""+hex(id(event).getBytes(StandardCharsets.US_ASCII))+
             "\",\"observed\":110,\"payload\":{\"dungeon\":\"reedglass\",\"expires\":200,\"roster\":[{\"actor\":\""+id(1)+
-            "\",\"level\":6,\"profileProofSha\":\""+"5".repeat(64)+"\",\"realm\":\"zapdos\",\"session\":\""+id(2)+
-            "\"}]},\"run\":\""+id(210)+"\",\"scope\":{\"archive\":\""+scope.get("archive")+"\",\"deployment\":\""+scope.get("deployment")+
+            "\",\"className\":\"Warrior\",\"lead\":\""+id(3)+"\",\"level\":6,\"profileProofSha\":\""+"5".repeat(64)+"\",\"realm\":\"zapdos\",\"root\":\"F003\",\"session\":\""+id(2)+
+            "\",\"species\":\"cobblemon:magikarp\"}]},\"run\":\""+id(210)+"\",\"scope\":{\"archive\":\""+scope.get("archive")+"\",\"deployment\":\""+scope.get("deployment")+
             "\",\"packset\":\""+scope.get("packset")+"\",\"policy\":\""+scope.get("policy")+"\",\"stage\":\""+scope.get("stage")+
             "\",\"world\":\""+scope.get("world")+"\"},\"session\":\""+id(2)+"\"}]";
         return r.getBytes(StandardCharsets.US_ASCII);

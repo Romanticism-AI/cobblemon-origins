@@ -1,0 +1,13 @@
+{
+  "classes": {
+    "net.minecraft.class_2991": "b993d5b1d4be701c2f068222075489411ea47ec7cb81aaefc291194440724770",
+    "net.minecraft.class_8862": "c0dc538d8bb785ac2b4779cdd2b4016478a85583f882dfb310aaee981aa39daf",
+    "net.minecraft.server.MinecraftServer": "b5aa6e85cebdfecdfcf658290d45b62491d78a487d4998c96fc183bc2f681815",
+    "net.minecraft.class_3324": "66cab3e2d7ad86e3d64b659087f24770d9da1ff0fb98246340a9de7f4d6218c8"
+  },
+  "nativeTickRootFunction": true,
+  "nestedExactFunctionQueue": true,
+  "nativePlayerSave": true,
+  "registered": false,
+  "live": false
+}

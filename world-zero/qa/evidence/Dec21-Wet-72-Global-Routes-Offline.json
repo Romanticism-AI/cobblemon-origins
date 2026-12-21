@@ -1,0 +1,31 @@
+{
+  "bankRoutes": [
+    [
+      [
+        -1289,
+        105,
+        -441
+      ],
+      1673
+    ],
+    [
+      [
+        -1287,
+        105,
+        -440
+      ],
+      1670
+    ]
+  ],
+  "canonicalSignedRouteSource": "bcb1ada8dee416c7c034ff7547e21036270772438be9a007cbe7bf3035f45d93",
+  "exactPhysicalHostStates": 147,
+  "exactPhysicalSourceFunctions": 20,
+  "geometry": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "nativeChunks": 16909,
+  "nativePlayed": false,
+  "preservedSignedDistances": 42,
+  "runtimeActivated": false,
+  "visualApproval": false,
+  "waterDryFeetForbidden": 5,
+  "waterSources": 5
+}
