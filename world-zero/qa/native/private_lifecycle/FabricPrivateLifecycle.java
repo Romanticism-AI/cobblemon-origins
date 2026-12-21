@@ -139,6 +139,25 @@ final class FabricPrivateLifecycle {
             ExpandedRehearsalAdmission.LEVEL,ExpandedRehearsalAdmission.GEOMETRY);
         return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
     }
+    /** Independent serial habitat successor; prior expanded bytes and V2 are not accepted. */
+    static CombatCallbacks successorCombatCandidateOnly(boolean armed,MinecraftServer instance,Path exactSuccessorArchive,
+            SuccessorRehearsalAdmission.Authority independentLiveCustody,Set<UUID> testRoster,UUID run,
+            UUID savedWorld,byte[] pseudonymKey,PrivateLifecycle.Sink sink,CombatLifecycleEvidence.Observer observer)
+            throws IOException,ReflectiveOperationException {
+        if(!armed)return new CombatCallbacks(candidateOnly(false,null,null,false,null,null,null,null),new OffProof());
+        if(observer==null||!runtimePrivate(instance,SuccessorRehearsalAdmission.LEVEL)||instance.method_3788()!=0
+            ||testRoster==null||testRoster.isEmpty()||testRoster.size()>2||testRoster.contains(new UUID(0,0))
+            ||!successorArchive(exactSuccessorArchive)
+            ||!loaded("minecraft","1.21.1")||!loaded("fabricloader","0.20.1")
+            ||!loaded("fabric-api","0.116.19+1.21.1")||!loaded("cobblemon","1.8.4+1.21.1"))
+            throw new IOException("unverified successor private combat deployment");
+        BooleanSupplier custody=()->SuccessorRehearsalAdmission.verified(
+            independentLiveCustody,instance,run,savedWorld,instance.method_3780());
+        if(!custody.getAsBoolean())throw new IOException("successor independent deployment custody missing");
+        var bridge=createBridge(instance,testRoster,run,pseudonymKey,sink,custody,observer,
+            SuccessorRehearsalAdmission.LEVEL,SuccessorRehearsalAdmission.GEOMETRY);
+        return new CombatCallbacks(bridge.callbacks(),bridge.combatEvidence);
+    }
     private static Callbacks bridge(MinecraftServer instance,Set<UUID> testRoster,UUID run,
                 byte[] pseudonymKey,PrivateLifecycle.Sink sink,BooleanSupplier currentCustody)
                 throws IOException,ReflectiveOperationException {
@@ -174,6 +193,7 @@ final class FabricPrivateLifecycle {
     }
     static boolean hostedArchive(Path p) throws IOException { return archiveMatches(p,HOSTED); }
     static boolean expandedArchive(Path p) throws IOException { return archiveMatches(p,ExpandedRehearsalAdmission.ARCHIVE); }
+    static boolean successorArchive(Path p) throws IOException { return archiveMatches(p,SuccessorRehearsalAdmission.ARCHIVE); }
     private static boolean archiveMatches(Path p,String pin) throws IOException {
         if(p==null || !Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS) || Files.size(p)>96_000_000) return false;
         try(var stream=Files.newInputStream(p,LinkOption.NOFOLLOW_LINKS)) {

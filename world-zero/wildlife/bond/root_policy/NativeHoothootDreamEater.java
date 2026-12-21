@@ -45,7 +45,7 @@ final class NativeHoothootDreamEater {
         boolean settled(Scope scope,int tick,float nativeBefore,float nativeAfter);
     }
     record Ray(V eye,V contact,Body body){}
-    private record Capture(Scope scope,Sleep sleep,Ray ray,class_1282 source,float before,int tick){}
+    private record Capture(Scope scope,Sleep sleep,Ray ray,class_1282 source,float before,int tick,NativeWildDamageEvidence.Snapshot fieldBefore){}
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
     private final NativeRootBondEligibility eligibility;private final Authority authority;private final Rules rules;
     private final HoothootDreamEater policy;
@@ -153,8 +153,9 @@ final class NativeHoothootDreamEater {
             var path=ray(s.victim,t);float hp=s.victim.method_6032();
             if(path==null||milliFloor(hp)<=0||!s.same(authority.current(server,world,actor,action,t,false))
                 ||!sleep.same(authority.sleepBeforeImpact(s,t))||!s.victim.method_6113()||hp!=s.victim.method_6032()||!live(t))return false;
-            if(!pairs.claim(s.action,s.event))return false;
-            pending=new Capture(s,sleep,path,source,hp,t);return true;
+            var fieldBefore=NativeWildDamageEvidence.observe(world,s.victim,t,true);
+            if(fieldBefore==null||fieldBefore.worldHealth()!=hp||!pairs.claim(s.action,s.event))return false;
+            pending=new Capture(s,sleep,path,source,hp,t,fieldBefore);return true;
         }catch(RuntimeException|LinkageError unknown){revoke();return false;}
         finally{busy=false;}
     }
@@ -167,6 +168,8 @@ final class NativeHoothootDreamEater {
         busy=true;
         try{
             var s=cap.scope;float after=s.victim.method_6032();
+            var field=NativeWildDamageEvidence.settle(cap.fieldBefore,NativeWildDamageEvidence.observe(world,s.victim,tick,false));
+            if(field==null){revoke();return Outcome.OFF;}
             if(!nativeAccepted||!s.same(authority.current(server,world,actor,action,tick,true))||!target(s.victim,false)||
                 !authority.settled(s,tick,cap.before,after)||milliCeil(after)<0||after>cap.before)return Outcome.STALE;
             final int loss=effective(cap.before,after);

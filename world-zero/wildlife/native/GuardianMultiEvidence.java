@@ -6,6 +6,7 @@ import com.cobblemon.mod.common.api.events.battles.*;
 import com.cobblemon.mod.common.battles.*;
 import com.cobblemon.mod.common.battles.actor.*;
 import com.cobblemon.mod.common.battles.interpreter.instructions.*;
+import com.cobblemon.mod.common.battles.dispatch.InstructionSet;
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
 import com.cobblemon.mod.common.pokemon.Pokemon;
@@ -34,8 +35,9 @@ final class GuardianMultiEvidence {
          * no authority is supplied by this class. */
         boolean current(Reservation r);
     }
-    record Review(String site,String run,UUID battle,UUID first,UUID second,UUID guardian,
-                  UUID support,int guardianFaint,int supportFaint) {}
+    record Review(String site,String run,UUID battle,UUID first,UUID second,UUID guardianEntity,UUID guardian,
+                  UUID supportEntity,UUID support,int guardianFaint,int supportFaint,Instant observed,
+                  String firstMode,String secondMode) {}
     static boolean exactMembers(List<?> actual,Object first,Object second) {
         return first!=null&&second!=null&&first!=second&&actual!=null&&actual.size()==2
             &&((actual.get(0)==first&&actual.get(1)==second)||(actual.get(0)==second&&actual.get(1)==first));
@@ -43,7 +45,9 @@ final class GuardianMultiEvidence {
     static final class Contributions {
         private final Object first,second,guardian,support;
         private final Set<Object> seen=Collections.newSetFromMap(new IdentityHashMap<>());
-        private boolean a,b;
+        private boolean a,b,attack,aDamage,bDamage,aHeal,bHeal;
+        private final Map<Object,Wound> wounds=new IdentityHashMap<>();
+        record Wound(Object owner,Object set,int hp,int wounded,int turn) {}
         Contributions(Object first,Object second,Object guardian,Object support){
             this.first=first;this.second=second;this.guardian=guardian;this.support=support;
         }
@@ -51,21 +55,42 @@ final class GuardianMultiEvidence {
             if(action==null||first==second||guardian==support||after<0||before<=after
                 ||(target!=guardian&&target!=support)||(attacker!=first&&attacker!=second)
                 ||seen.size()>=2048||!seen.add(action))return false;
-            if(attacker==first)a=true;else b=true;return true;
+            if(attacker==first){a=true;aDamage=true;}else{b=true;bDamage=true;}attack=true;return true;
         }
-        boolean complete(){return a&&b;}
+        boolean complete(){return a&&b&&attack;}
+        String firstMode(){return mode(aDamage,aHeal);}
+        String secondMode(){return mode(bDamage,bHeal);}
+        private static String mode(boolean damage,boolean heal){return damage?(heal?"both":"attack"):(heal?"heal":"none");}
+        void invalidate(Object target){wounds.remove(target);}
+        boolean wound(Object target,Object owner,Object set,int before,int after,int turn){
+            invalidate(target);
+            if(target==null||set==null||(owner!=first&&owner!=second)||after<=0||before<=after
+                ||wounds.size()>=12)return false;
+            wounds.put(target,new Wound(owner,set,after,before-after,turn));return true;
+        }
+        boolean heal(Object action,Object healer,Object target,Object set,int before,int after,int turn,int maximum){
+            var wound=wounds.remove(target);
+            if(action==null||wound==null||wound.owner()==healer||(healer!=first&&healer!=second)
+                ||wound.set()!=set||wound.turn()!=turn||wound.hp()!=before||before<=0||after<=before||after>maximum
+                ||seen.size()>=2048||!seen.add(action))return false;
+            if(healer==first){a=true;aHeal=true;}else{b=true;bHeal=true;}return true;
+        }
     }
     private final Authority host;
     private Reservation reserve;
+    private GuardianMultiRoster.Prepared prepared;
     private PokemonBattle battle;
     private PlayerBattleActor first,second;
     private PokemonBattleActor guardian,support;
     private BattlePokemon guardianMon,supportMon;
     private Contributions contributions;
     private DamageInstruction pending;
+    private HealInstruction pendingHeal;
+    private InstructionSet pendingHealSet;
     private BattlePokemon target;
     private BattleActor attacker;
     private int before,turn;
+    private boolean incoming;
     private Integer guardianFaint,supportFaint;
     private boolean retired;
     GuardianMultiEvidence(Authority host){this.host=Objects.requireNonNull(host);}
@@ -79,7 +104,7 @@ final class GuardianMultiEvidence {
             &&reserve.world().method_8503().method_3760().method_14602(reserve.first().player().method_5667())==reserve.first().player()
             &&reserve.world().method_8503().method_3760().method_14602(reserve.second().player().method_5667())==reserve.second().player();
     }
-    private static boolean wild(Specimen s,class_3218 world,String profile) {
+    static boolean wild(Specimen s,class_3218 world,String profile) {
         var e=s.entity();var p=s.pokemon();
         return e!=null&&p!=null&&e.method_37908()==world&&world.method_14190(e.method_5667())==e
             &&e.method_5805()&&e.getPokemon()==p&&e.isUncatchable()&&!e.isBattleClone()
@@ -99,14 +124,21 @@ final class GuardianMultiEvidence {
     private boolean sides(){
         return exactMembers(Arrays.asList(battle.getSide1().getActors()),first,second)
             &&exactMembers(Arrays.asList(battle.getSide2().getActors()),guardian,support)
+            &&battle.getSide1()==prepared.humans()&&battle.getSide2()==prepared.wilds()
+            &&battle.getFormat()==prepared.format()
             &&first.getEntity()==reserve.first().player()&&second.getEntity()==reserve.second().player()
+            &&first.getPokemonList().size()==1&&second.getPokemonList().size()==1
+            &&first.getPokemonList().getFirst().getOriginalPokemon()==prepared.first().mon()
+            &&second.getPokemonList().getFirst().getOriginalPokemon()==prepared.second().mon()
             &&guardian.getPokemon()==guardianMon&&support.getPokemon()==supportMon
             &&guardianMon.getOriginalPokemon()==reserve.guardian().pokemon()
             &&supportMon.getOriginalPokemon()==reserve.support().pokemon()
             &&unowned(guardianMon.getOriginalPokemon())&&unowned(supportMon.getOriginalPokemon());
     }
-    boolean bind(BattleStartedEvent.Post event,Reservation r){
-        if(retired||reserve!=null||event==null||r==null)return false;
+    boolean bind(BattleStartedEvent.Post event,GuardianMultiRoster.Prepared roster){
+        if(retired||reserve!=null||event==null||roster==null||!(host instanceof GuardianMultiRoster.Authority authority))return false;
+        var r=roster.reservation();
+        if(r==null)return false;
         try{
             String profile=supportProfile(r.site());
             if(profile==null||r.run()==null||!r.run().matches("[a-f0-9]{32}")||r.expires()==null
@@ -119,6 +151,8 @@ final class GuardianMultiEvidence {
                 ||r.guardian().pokemon().getUuid().equals(r.support().pokemon().getUuid()))return false;
             var b=event.getBattle();
             if(b==null||b.getEnded()||BattleRegistry.getBattle(b.getBattleId())!=b||!exactFormat(b)
+                ||b.getFormat()!=roster.format()||b.getSide1()!=roster.humans()||b.getSide2()!=roster.wilds()
+                ||!authority.approvedLead(r,roster.first())||!authority.approvedLead(r,roster.second())
                 ||!wild(r.guardian(),r.world(),r.site())||!wild(r.support(),r.world(),profile))return false;
             var p=b.getSide1().getActors();var w=b.getSide2().getActors();
             if(p.length!=2||w.length!=2||p[0].getClass()!=PlayerBattleActor.class||p[1].getClass()!=PlayerBattleActor.class
@@ -128,7 +162,7 @@ final class GuardianMultiEvidence {
             first=p0.getEntity()==r.first().player()?p0:p1;second=first==p0?p1:p0;
             guardian=w0.getEntity()==r.guardian().entity()?w0:w1;support=guardian==w0?w1:w0;
             if(guardian.getEntity()!=r.guardian().entity()||support.getEntity()!=r.support().entity())return false;
-            reserve=r;battle=b;guardianMon=guardian.getPokemon();supportMon=support.getPokemon();
+            reserve=r;prepared=roster;battle=b;guardianMon=guardian.getPokemon();supportMon=support.getPokemon();
             if(!current()||!sides()){retired=true;return false;}
             contributions=new Contributions(first,second,guardianMon,supportMon);return true;
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
@@ -138,7 +172,7 @@ final class GuardianMultiEvidence {
     /** Future native host must pair the exact scheduled HP-write closure to this
      * exact instruction; no generic event subscription/host is installed here. */
     boolean beforeHpWrite(DamageInstruction damage){
-        if(pending!=null){retired=true;return false;}
+        if(pending!=null||pendingHeal!=null){retired=true;return false;}
         try{
             if(!active()||damage==null||damage.getActor().getBattle()!=battle
                 ||damage.getPrivateMessage().hasOptionalArgument("from")
@@ -148,10 +182,13 @@ final class GuardianMultiEvidence {
                 ||move.getMove()==null||move.getUserPokemon()==null||move.getTargetPokemon()==null
                 ||!set.getInstructions().contains(damage)||!set.getInstructions().contains(move))return false;
             var source=move.getUserPokemon();var victim=damage.getExpectedTarget();var actor=source.getActor();
-            if((actor!=first&&actor!=second)||actor.getPokemonList().stream().noneMatch(mon->mon==source)
-                ||victim!=move.getTargetPokemon()||(victim!=guardianMon&&victim!=supportMon)
-                ||damage.getPublicMessage().battlePokemon(0,battle)!=victim
-                ||victim.getHealth()<=0)return false;
+            if(victim==null||victim!=move.getTargetPokemon()
+                ||actor.getPokemonList().stream().noneMatch(mon->mon==source)
+                ||damage.getPublicMessage().battlePokemon(0,battle)!=victim||victim.getHealth()<=0)return false;
+            var owner=victim.getActor();
+            boolean outgoing=(actor==first||actor==second)&&(victim==guardianMon||victim==supportMon);
+            incoming=(source==guardianMon||source==supportMon)&&(owner==first||owner==second);
+            if(!outgoing&&!incoming)return false;
             pending=damage;target=victim;attacker=actor;before=victim.getHealth();turn=battle.getTurn();return true;
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
     }
@@ -159,9 +196,50 @@ final class GuardianMultiEvidence {
         if(pending==null)return false;
         try{
             if(!active()||pending!=damage||battle.getTurn()!=turn){retired=true;return false;}
+            if(incoming)return contributions.wound(target,target.getActor(),damage.getInstructionSet(),before,target.getHealth(),turn);
             return contributions.hit(damage,attacker,target,before,target.getHealth());
         }catch(RuntimeException|LinkageError denied){retired=true;return false;}
-        finally{pending=null;target=null;attacker=null;}
+        finally{pending=null;target=null;attacker=null;incoming=false;}
+    }
+    /** Every other native HP mutation on an enrolled Pokémon must be
+     * observed by the same future hook and invalidate its pending wound. */
+    void otherHpWrite(BattlePokemon victim){
+        if(contributions!=null&&victim!=null)contributions.invalidate(victim);
+    }
+    /** Direct single-target ally heal, paired to exact scheduled native closure.
+     * HealInstruction has no InstructionSet field: host must retain it from interpreter dispatch. */
+    boolean beforeHealWrite(InstructionSet set,HealInstruction heal){
+        if(pending!=null||pendingHeal!=null){retired=true;return false;}
+        try{
+            if(!active()||set==null||heal==null||heal.getActor().getBattle()!=battle
+                ||set.getInstructions().stream().noneMatch(x->x==heal))return false;
+            var cause=set.getMostRecentCauser(heal);
+            if(!(cause instanceof MoveInstruction move)||move.getInstructionSet()!=set||move.getMove()==null
+                ||!Set.of("healpulse","floralhealing").contains(move.getMove().getName())
+                ||move.getUserPokemon()==null||move.getTargetPokemon()==null
+                ||heal.getPrivateMessage().hasOptionalArgument("from")||heal.getPublicMessage().hasOptionalArgument("from"))return false;
+            var source=move.getUserPokemon();var actor=source.getActor();var victim=heal.getPrivateMessage().battlePokemon(0,battle);
+            if(victim==null||victim!=move.getTargetPokemon()||heal.getPublicMessage().battlePokemon(0,battle)!=victim
+                ||(actor!=first&&actor!=second)||victim.getActor()!=(actor==first?second:first)
+                ||actor.getPokemonList().stream().noneMatch(x->x==source)
+                ||victim.getHealth()<=0||victim.getHealth()>=victim.getMaxHealth())return false;
+            pendingHeal=heal;pendingHealSet=set;target=victim;attacker=actor;before=victim.getHealth();turn=battle.getTurn();return true;
+        }catch(RuntimeException|LinkageError denied){retired=true;return false;}
+    }
+    boolean afterHealWrite(InstructionSet set,HealInstruction heal){
+        if(pendingHeal==null)return false;
+        try{
+            if(!active()||pendingHeal!=heal||pendingHealSet!=set||battle.getTurn()!=turn){retired=true;return false;}
+            return contributions.heal(heal,attacker,target,set,before,target.getHealth(),turn,target.getMaxHealth());
+        }catch(RuntimeException|LinkageError denied){retired=true;return false;}
+        finally{pendingHeal=null;pendingHealSet=null;target=null;attacker=null;}
+    }
+    boolean attachedTo(PokemonBattle expected){return battle!=null&&battle==expected&&!retired&&current();}
+    void retire(){retired=true;}
+    void otherHpWrite(Pokemon observed){
+        if(contributions==null||observed==null||first==null||second==null)return;
+        for(var actor:List.of(first,second))for(var mon:actor.getPokemonList())
+            if(mon.getEffectedPokemon()==observed)otherHpWrite(mon);
     }
     private boolean exactOutcome(List<?> winners,List<?> losers){
         return exactMembers(winners,first,second)&&exactMembers(losers,guardian,support);
@@ -172,7 +250,7 @@ final class GuardianMultiEvidence {
         if(retired||battle==null||guardianFaint!=null||event==null||event.getBattle()!=battle)return false;
         try{
             if(BattleRegistry.getBattle(battle.getBattleId())!=battle)return false;
-            if(pending!=null||!current()||!sides()||!battle.getEnded()||!event.isPvW()
+            if(pending!=null||pendingHeal!=null||!current()||!sides()||!battle.getEnded()||!event.isPvW()
                 ||!event.getWasVictory()||event.getWasCapture()||event.getWasForfeit()||event.getWasFled()
                 ||event.getWasStopped()||event.getForfeitedBy()!=null||!contributions.complete()
                 ||!exactOutcome(battle.getWinners(),battle.getLosers())){retired=true;return false;}
@@ -189,7 +267,9 @@ final class GuardianMultiEvidence {
                 ||!exactOutcome(event.getWinners(),event.getLosers())||!exactOutcome(battle.getWinners(),battle.getLosers())
                 ||!guardianFaint.equals(faint(guardianMon))||!supportFaint.equals(faint(supportMon)))return Optional.empty();
             return Optional.of(new Review(reserve.site(),reserve.run(),battle.getBattleId(),first.getUuid(),second.getUuid(),
-                reserve.guardian().pokemon().getUuid(),reserve.support().pokemon().getUuid(),guardianFaint,supportFaint));
+                reserve.guardian().entity().method_5667(),reserve.guardian().pokemon().getUuid(),
+                reserve.support().entity().method_5667(),reserve.support().pokemon().getUuid(),guardianFaint,supportFaint,
+                Instant.now(),contributions.firstMode(),contributions.secondMode()));
         }catch(RuntimeException|LinkageError denied){retired=true;return Optional.empty();}
     }
 }

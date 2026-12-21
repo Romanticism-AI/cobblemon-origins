@@ -1,0 +1,199 @@
+{
+  "archive": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "region": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+  "priorManagedLocalRegions": {
+    "region/r.1.1.mca": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd",
+    "region/r.-3.-1.mca": "3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f",
+    "region/r.-2.1.mca": "aa06fe18b298504d4aabd978ddf9fe9c0747ad04aa2626afff55b34810c95d85",
+    "region/r.-4.-4.mca": "70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9",
+    "region/r.2.0.mca": "082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf",
+    "region/r.-4.-2.mca": "a4ed2e9180a7cd21890a44b34e94941a5ca8c145135c6ca171634123debd76d7"
+  },
+  "bed": [
+    -1675,
+    102,
+    -1635
+  ],
+  "stand": [
+    -1669,
+    100,
+    -1624
+  ],
+  "treads": [
+    [
+      -1675,
+      102,
+      -1635,
+      "minecraft:andesite"
+    ],
+    [
+      -1669,
+      100,
+      -1624,
+      "minecraft:andesite"
+    ],
+    [
+      -1669,
+      100,
+      -1625,
+      "minecraft:andesite"
+    ],
+    [
+      -1670,
+      100,
+      -1625,
+      "minecraft:andesite"
+    ],
+    [
+      -1670,
+      100,
+      -1626,
+      "minecraft:andesite"
+    ]
+  ],
+  "cap": [
+    -1675,
+    105,
+    -1635,
+    "minecraft:calcite"
+  ],
+  "occluders": [
+    [
+      -1671,
+      101,
+      -1629,
+      "minecraft:andesite"
+    ],
+    [
+      -1672,
+      101,
+      -1628,
+      "minecraft:andesite"
+    ]
+  ],
+  "eyeClearCells": [
+    [
+      -1669,
+      101,
+      -1624
+    ],
+    [
+      -1669,
+      101,
+      -1625
+    ],
+    [
+      -1670,
+      101,
+      -1625
+    ],
+    [
+      -1670,
+      101,
+      -1626
+    ],
+    [
+      -1670,
+      101,
+      -1627
+    ],
+    [
+      -1671,
+      101,
+      -1627
+    ],
+    [
+      -1671,
+      101,
+      -1628
+    ],
+    [
+      -1671,
+      102,
+      -1628
+    ],
+    [
+      -1671,
+      102,
+      -1629
+    ],
+    [
+      -1672,
+      102,
+      -1629
+    ],
+    [
+      -1672,
+      102,
+      -1630
+    ],
+    [
+      -1673,
+      102,
+      -1630
+    ],
+    [
+      -1673,
+      102,
+      -1631
+    ],
+    [
+      -1673,
+      102,
+      -1632
+    ],
+    [
+      -1674,
+      102,
+      -1632
+    ],
+    [
+      -1674,
+      102,
+      -1633
+    ],
+    [
+      -1674,
+      102,
+      -1634
+    ],
+    [
+      -1675,
+      102,
+      -1634
+    ],
+    [
+      -1675,
+      102,
+      -1635
+    ]
+  ],
+  "subsequentOccluders": [
+    [
+      [
+        -1671,
+        101,
+        -1629
+      ]
+    ],
+    [
+      [
+        -1672,
+        101,
+        -1628
+      ]
+    ],
+    [
+      [
+        -1671,
+        101,
+        -1629
+      ]
+    ]
+  ],
+  "routeEdges": 3,
+  "narrowBed": true,
+  "nativeSpeciesSha256": "c8f5eff5e40064f92b2c6e8c5918a467e728ba61e7416eb69a2761e196ea5121",
+  "runtimeObserved": false,
+  "installed": false
+}

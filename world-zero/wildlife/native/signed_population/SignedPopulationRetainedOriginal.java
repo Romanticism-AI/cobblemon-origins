@@ -24,7 +24,7 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     }
     static SignedPopulationRetainedOriginal openReviewedProposal(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean independentSpeciesAndSiteApproval)throws IOException{
-        if(siteType==null||!siteType.proposalOnly()||siteType.weedleProposal()||!independentSpeciesAndSiteApproval)
+        if(siteType==null||!siteType.proposalOnly()||siteType.weedleProposal()||siteType.cleffaProposal()||siteType.chinglingProposal()||siteType.hoothootProposal()||!independentSpeciesAndSiteApproval)
             throw new IOException("exact independent proposed site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
     }
@@ -34,15 +34,43 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
             throw new IOException("exact separate Weedle site review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
     }
+    static SignedPopulationRetainedOriginal openReviewedCleffa(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentCleffaApproval)throws IOException{
+        if(siteType==null||!siteType.cleffaProposal()||!independentCleffaApproval)
+            throw new IOException("exact separate Cleffa site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
+    }
+    static SignedPopulationRetainedOriginal openReviewedChingling(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentChinglingApproval)throws IOException{
+        if(siteType==null||!siteType.chinglingProposal()||!independentChinglingApproval)
+            throw new IOException("exact separate Chingling site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
+    }
+    static SignedPopulationRetainedOriginal openReviewedHoothoot(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentHoothootApproval)throws IOException{
+        if(siteType==null||!siteType.hoothootProposal()||!independentHoothootApproval)
+            throw new IOException("exact separate Hoothoot site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,true,false);
+    }
     static SignedPopulationRetainedOriginal openReviewedLaterMap(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean independentMapApproval)throws IOException{
         if(!independentMapApproval||SignedPopulationLateMap.localPin(siteType)==null)
             throw new IOException("exact independent composed map review required");
         return open(path,deployment,world,siteType,requested,independentlyAttested,false,true);
     }
+    static SignedPopulationRetainedOriginal openReviewedFinalMap(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean independentFinalMapApproval,boolean independentSiteApproval)throws IOException{
+        if(!independentFinalMapApproval||!independentSiteApproval||SignedPopulationFinalMap.localPin(siteType)==null)
+            throw new IOException("exact final map and independent site review required");
+        return open(path,deployment,world,siteType,requested,independentlyAttested,siteType.proposalOnly(),false,true);
+    }
     private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
             boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap)throws IOException{
-        var key=new SignedPopulationJournal.Key(deployment,world,siteType,laterMap);
+        return open(path,deployment,world,siteType,requested,independentlyAttested,allowProposal,laterMap,false);
+    }
+    private static SignedPopulationRetainedOriginal open(Path path,UUID deployment,UUID world,SignedPopulationSite siteType,
+            boolean requested,boolean independentlyAttested,boolean allowProposal,boolean laterMap,boolean finalMap)throws IOException{
+        var key=new SignedPopulationJournal.Key(deployment,world,siteType,laterMap,finalMap);
         if(!requested||!independentlyAttested||!key.valid()||key.site().proposalOnly()!=allowProposal)throw new IOException("exact retained site review required");
         SignedPopulationJournal j=null;
         SignedPopulationIdentityFence f=null;
@@ -69,6 +97,7 @@ final class SignedPopulationRetainedOriginal implements AutoCloseable {
     boolean matchesOriginal(UUID entity,UUID pokemon,long savedTick){
         return !closed&&exact.entity().equals(entity)&&exact.pokemon().equals(pokemon)&&savedTick>=exact.savedTick();
     }
+    boolean finalMap(){return key.finalMap();}
     boolean laterMap(){return key.laterMap();}
     SignedPopulationSite site(){return key.site();}
     UUID entityLookup(){return exact.entity();}

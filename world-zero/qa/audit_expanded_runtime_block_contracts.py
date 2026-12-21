@@ -27,6 +27,9 @@ CANDIDATES={
  'broad-landforms':'b35815b39eed2a41007274a382e69c3d24564593a16a5cc728e91356d5d573cc',
  'iceglass-exterior':'bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
  'reedlock-final-v2':'24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9',
+ 'ashford-cave-final-v3':'f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a',
+ 'ashford-cave-final-v2':'d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38',
+ 'ashford-cave-final-v1':'860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06',
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }

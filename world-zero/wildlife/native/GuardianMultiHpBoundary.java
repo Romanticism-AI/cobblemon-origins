@@ -1,0 +1,87 @@
+package origins.nativeproof;
+
+import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
+import com.cobblemon.mod.common.battles.dispatch.*;
+import com.cobblemon.mod.common.battles.interpreter.instructions.*;
+import com.cobblemon.mod.common.battles.pokemon.BattlePokemon;
+import com.cobblemon.mod.common.pokemon.Pokemon;
+import kotlin.jvm.functions.Function0;
+import java.util.*;
+
+/** Explicitly inert without future reviewed native host attach and candidate
+ * mixin installation. Keeps stock deferred closure exactly once, even upon refusal. */
+public final class GuardianMultiHpBoundary {
+    private static final Map<PokemonBattle,GuardianMultiEvidence> active=new IdentityHashMap<>();
+    private record Context(InstructionSet set,HealInstruction instruction,PokemonBattle battle) {}
+    private static final ThreadLocal<Context> scheduling=new ThreadLocal<>();
+    static final class WriteFence {
+        final Object expected;
+        int count;
+        WriteFence(Object expected){this.expected=expected;}
+        boolean observe(Object observed){if(expected!=observed)return false;count++;return count==1;}
+        boolean exactlyOne(){return count==1;}
+    }
+    private static final ThreadLocal<WriteFence> writing=new ThreadLocal<>();
+    private GuardianMultiHpBoundary(){}
+    static synchronized boolean attach(PokemonBattle b,GuardianMultiEvidence review){
+        if(b==null||review==null||!review.attachedTo(b)||active.containsKey(b)||active.size()>=128)return false;
+        active.put(b,review);return true;
+    }
+    static synchronized void detach(PokemonBattle b){active.remove(b);}
+    private static synchronized GuardianMultiEvidence get(PokemonBattle b){return active.get(b);}
+    private static synchronized List<GuardianMultiEvidence> snapshot(){return List.copyOf(active.values());}
+    public static void invoke(InstructionSet set,InterpreterInstruction instruction,PokemonBattle b){
+        if(instruction instanceof HealInstruction heal&&get(b)!=null){
+            Context old=scheduling.get();
+            scheduling.set(new Context(set,heal,b));
+            try{instruction.invoke(b);}
+            finally{if(old==null)scheduling.remove();else scheduling.set(old);}
+        }else instruction.invoke(b);
+    }
+    public static <T> Function0<T> damage(PokemonBattle b,DamageInstruction instruction,BattlePokemon target,Function0<T> stock){
+        var review=get(b);
+        if(review==null||target==null)return stock;
+        return ()->execute(review,b,target,stock,
+            ()->review.beforeHpWrite(instruction),()->review.afterHpWrite(instruction));
+    }
+    public static <T> Function0<T> heal(PokemonBattle b,HealInstruction instruction,Function0<T> stock){
+        var review=get(b);var c=scheduling.get();
+        if(review==null)return stock;
+        BattlePokemon mon=null;
+        try{mon=instruction.getPrivateMessage().battlePokemon(0,b);}catch(RuntimeException|LinkageError ignored){}
+        if(mon==null||c==null||c.instruction()!=instruction||c.battle()!=b){
+            if(mon!=null)review.otherHpWrite(mon);
+            return stock; // central setter still invalidates any pending wound
+        }
+        BattlePokemon target=mon;
+        return ()->execute(review,b,target,stock,
+            ()->review.beforeHealWrite(c.set(),instruction),()->review.afterHealWrite(c.set(),instruction));
+    }
+    @FunctionalInterface interface Boundary { boolean test(); }
+    private static <T> T execute(GuardianMultiEvidence review,PokemonBattle b,BattlePokemon target,
+                                Function0<T> stock,Boundary before,Boundary after){
+        WriteFence fence=null;boolean accepted=false,finished=false;
+        try{
+            if(get(b)==review&&writing.get()==null&&review.attachedTo(b)&&before.test()){
+                fence=new WriteFence(target.getEffectedPokemon());
+                writing.set(fence);accepted=true;
+            }else review.otherHpWrite(target);
+        }catch(RuntimeException|LinkageError ignored){review.retire();}
+        try{T result=stock.invoke();finished=true;return result;}
+        finally{
+            if(accepted){
+                writing.remove();
+                try{if(finished&&fence.exactlyOne())after.test();else review.retire();}
+                catch(RuntimeException|LinkageError ignored){review.retire();}
+            }
+        }
+    }
+    /** Central setter injection HEAD observes even writes outside the
+     * Damage/Heal closures; no setter call or HP mutation is made here. */
+    public static void setter(Pokemon observed){
+        var fence=writing.get();
+        if(fence!=null&&fence.observe(observed))return;
+        for(var review:snapshot())try{review.otherHpWrite(observed);}
+        catch(RuntimeException|LinkageError ignored){review.retire();}
+    }
+}

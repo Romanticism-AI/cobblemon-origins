@@ -148,8 +148,11 @@ final class NativeRattataSuckerPunch {
                     var src=actor.method_48923().method_48802(actor);
                     if(!src.method_49708(class_8111.field_42320)||src.method_5526()!=actor||src.method_5529()!=actor)return false;
                     // The stock source carries the exact independently approved native amount; this class does not invent Dark damage math.
+                    var fieldBefore=NativeWildDamageEvidence.observe(world,last.scope.target,t,true);
+                    if(fieldBefore==null||fieldBefore.worldHealth()!=last.health||fieldBefore.worldAbsorption()!=last.absorption)return false;
                     boolean did=last.scope.target.method_5643(src,last.scope.amount);
-                    if(!live(t)||last.scope.target.method_37908()!=world||!confirmed(did,last.health,last.absorption,last.scope.target.method_6032(),last.scope.target.method_6067(),last.scope.amount)){
+                    var field=NativeWildDamageEvidence.settle(fieldBefore,NativeWildDamageEvidence.observe(world,last.scope.target,t,false));
+                    if(field==null||!live(t)||last.scope.target.method_37908()!=world||!confirmed(did,last.health,last.absorption,last.scope.target.method_6032(),last.scope.target.method_6067(),last.scope.amount)){
                         // Even a false native return may have side effects; never retry this potentially issued hit.
                         revoke();throw new IllegalStateException("unconfirmed Sucker Punch damage settlement");
                     }

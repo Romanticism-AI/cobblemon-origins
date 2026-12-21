@@ -34,6 +34,14 @@ on:
       - 'world-zero/qa/rebuild_habitat_successor.sh'
       - 'world-zero/qa/rebuild_dungeon_lineage.sh'
       - 'world-zero/qa/rebuild_final_landform_lineage.sh'
+      - 'world-zero/qa/rebuild_direct_three_realm_habitats.sh'
+      - 'world-zero/continental/reedlock_fen_final_bank.py'
+      - 'world-zero/continental/moraine_shelf_final_lee.py'
+      - 'world-zero/moltres/ashford_channel_final_ash_cave.py'
+      - 'world-zero/moltres/ashford_channel_final_ash_cave_v3.py'
+      - 'world-zero/qa/verify_ashford_channel_final_ash_cave_v3.py'
+      - 'world-zero/atlas/three_realm_habitat_atlas.py'
+      - 'world-zero/qa/verify_ashford_channel_final_ash_cave.py'
       - 'world-zero/qa/replay_galespine_survey_current.py'
       - 'world-zero/atlas/final_expanded_review_atlas.py'
       - 'world-zero/qa/compose_authored_habitat_successor.py'
@@ -262,6 +270,23 @@ jobs:
           retention-days: 7
           compression-level: 0
           if-no-files-found: error
+      - name: Reconstruct serial three-realm habitat extensions
+        run: |
+          set -euo pipefail
+          B="$RUNNER_TEMP/landscape"
+          bash world-zero/qa/rebuild_direct_three_realm_habitats.sh "$B" "$RUNNER_TEMP/final-landform-lineage" "$RUNNER_TEMP/direct-habitats" "$B/pinned.jar"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-three-realm-habitat-lineage-offline
+          path: |
+            ${{ runner.temp }}/direct-habitats/ashford.zip
+            ${{ runner.temp }}/direct-habitats/ashford-v3.zip
+            ${{ runner.temp }}/direct-habitats/three-realm-v3-routes.json
+            ${{ runner.temp }}/direct-habitats/three-realm-routes.json
+            ${{ runner.temp }}/direct-habitats/*-local.json
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
       - name: Build optional local review and native atlases
         run: |
           set -euo pipefail
@@ -282,6 +307,11 @@ jobs:
             "$B/release/Late-Three-Realm-Routes.json" "$M" "$B/release/ORIGINS-Final-Expanded-Atlas.html"
           npm install --prefix "$RUNNER_TEMP/atlas-canvas" --no-save --no-package-lock @napi-rs/canvas@0.1.100
           NODE_PATH="$RUNNER_TEMP/atlas-canvas/node_modules" node world-zero/atlas/test_final_expanded_review_canvas.cjs "$B/release/ORIGINS-Final-Expanded-Atlas.html"
+          PYTHONPATH=world-zero/atlas:world-zero/qa:world-zero/platform:world-zero/continental \
+            python3 -B world-zero/atlas/three_realm_habitat_atlas.py "$PARENT" \
+            "$RUNNER_TEMP/direct-habitats/ashford-v3.zip" "$B/client.jar" \
+            "$B/release/Late-Three-Realm-Routes.json" "$M" "$B/release/ORIGINS-Three-Realm-Habitats-V3.html" --revision ashford-v3
+          NODE_PATH="$RUNNER_TEMP/atlas-canvas/node_modules" node world-zero/atlas/test_final_expanded_review_canvas.cjs "$B/release/ORIGINS-Three-Realm-Habitats-V3.html" --three-realm-v3
           python3 -B world-zero/atlas/realm_access_atlas.py --old "$PARENT" --new "$B/three-accesses.zip" --client "$B/client.jar" --routes "$B/release/Late-Three-Realm-Routes.json" --mask "$M" --out "$B/release/ORIGINS-Atlas-Tres-Reinos.html"
           python3 -B world-zero/atlas/combined_native_atlas.py --base "$G" --combined "$B/release/ORIGINS-Combined-Landscape-Review-DO-NOT-INSTALL.zip" --client "$B/client.jar" --routes "$B/release/Combined-Route-Review.json" --out "$B/release/ORIGINS-Combined-Native-Atlas.html"
           python3 -B world-zero/atlas/extended_resource_markers.py "$B" "$B/release/ORIGINS-Combined-Landscape-Scoria-Material-V2-DO-NOT-INSTALL.zip" "$B/release/Extended-Atlas-Resource-Witnesses.json"

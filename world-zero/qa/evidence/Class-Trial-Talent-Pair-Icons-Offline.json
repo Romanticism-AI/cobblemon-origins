@@ -67,7 +67,7 @@
       "branch": "A",
       "name": "Long Focus",
       "scope": "new hand16",
-      "rgbaSHA256": "7776c3977d5e8f1a3b02e1af735bcaa6c212a4104bd88061328dead34d43a5ed",
+      "rgbaSHA256": "4ab42c16623b71a6948661f141990e63ebcdcaf15902b081f6ba015b22939ddb",
       "reservedPrivateRole": false,
       "runtimeBinding": false,
       "approval": false
@@ -139,5 +139,11 @@
       "approval": false
     }
   ],
-  "stockFreeBoardSha256": "1199c068103b4ff140b3be697e0578afc4fca39add04f8aef38cd514753856d2"
+  "stockFreeBoardSha256": "f8feaca16e1aab5bdfce3f36ed730937ab94cc3fc8097cb0b0f95e3061377058",
+  "actualStockMotifStudy": {
+    "clientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "privateComparisonSHA256": "33e76f08fa85a6bd386774105e4edfa974b4f3cf83eed139ed793d6d51dcd49b",
+    "stockRedistributed": false,
+    "judgment": "Long Focus now has explicit source lens; discarded worse alternate Braced Guard, old retained."
+  }
 }

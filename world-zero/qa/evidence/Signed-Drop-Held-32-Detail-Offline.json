@@ -1,0 +1,55 @@
+{
+  "reviewOnly": true,
+  "prior16PreviewReplaced": false,
+  "nativeClientObserved": false,
+  "stockFreeBoardSHA256": "2f0b8af2d66d5760bb35780e18e1e95fa45eb0d695978a05d244085571c69ccd",
+  "rejectedWithoutNewSource": [
+    "Tacking Silk: attempted hand32 zigzag remained too close to existing native16 cord, no new candidate retained.",
+    "Counterglow Wick: hand32 braided shape looked like a generic stick; prior wick silhouette stays optional and held.",
+    "Coiled Fleece: hand32 ridged cluster resembled a cuff; earlier darker coil reads wool more clearly. No weaker candidate retained."
+  ],
+  "items": [
+    {
+      "family": "F055",
+      "name": "Dewspun Cord",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "prior16RGBA": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a",
+      "heldAlt16RGBA": "5d0edd1cd114174d8a33f6c9cd5be9073d9471672e40d677cb0c23562eb3746b",
+      "detail32RGBA": "83e828b79b8550914a6e7254fa4f693fb4a8d934ac1de6ad8d04e95201c4d6f0",
+      "reason": "Leaf-tone cord loop with long trailing strand and turquoise dew bead isolated at end; less jewelry-like than tiny loop-plus-droplet.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F073",
+      "name": "Scentglass Lens",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "prior16RGBA": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48",
+      "heldAlt16RGBA": "39561326f3043c63faadb1ad5e00a1adbe7fdcdc510724a9485b0895c66ee223",
+      "detail32RGBA": "1fab72ad8c4b9a609d822af191be6ea7c2ef68c528ef9dec94e0e3c0e15ab167",
+      "reason": "Oblong flattened warm lens with long pale reflected facet and darker lens edge, not a polished circular bead.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "family": "F056",
+      "name": "Conductive Tuft",
+      "nativeGrid": [
+        32,
+        32
+      ],
+      "prior16RGBA": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b",
+      "heldAlt16RGBA": "54a2a3ea043352ca4a899d84a22e747f5608dd4f2b966b82279e28d45d1ae378",
+      "detail32RGBA": "6a6f7192497ec153f38c94e35a6f8350c169aa589463474fff71cf462e8cda89",
+      "reason": "Stiff elongated gold hairs with open prongs and dark bound roots; sharper and narrower than soft coiled wool, no electric particle claim.",
+      "visualHold": true,
+      "mountAuthorized": false
+    }
+  ]
+}

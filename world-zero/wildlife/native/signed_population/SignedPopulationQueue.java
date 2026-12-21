@@ -30,28 +30,53 @@ final class SignedPopulationQueue {
     }
     static SignedPopulationQueue candidateOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested){
-        if(!requested||retained==null||key==null||!key.valid()||!durableLocalAttested||key.site().proposalOnly()||key.laterMap())return null;
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!durableLocalAttested||key.site().proposalOnly()||key.laterMap())return null;
         return new SignedPopulationQueue(retained,key);
     }
     /** Additional explicit site/species proposal approval; ordinary four-site
      * callers are denied, not implicitly opted in by an enum extension. */
     static SignedPopulationQueue reviewedProposalOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested,boolean independentSpeciesAndSiteApproval){
-        if(!requested||retained==null||key==null||!key.valid()||!key.site().proposalOnly()||key.site().weedleProposal()
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().proposalOnly()||key.site().weedleProposal()||key.site().cleffaProposal()||key.site().chinglingProposal()||key.site().hoothootProposal()
                 ||!durableLocalAttested||!independentSpeciesAndSiteApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
     static SignedPopulationQueue reviewedWeedleOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested,boolean independentWeedleApproval){
-        if(!requested||retained==null||key==null||!key.valid()||!key.site().weedleProposal()
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().weedleProposal()
                 ||!durableLocalAttested||!independentWeedleApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedCleffaOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentCleffaApproval){
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().cleffaProposal()
+                ||!durableLocalAttested||!independentCleffaApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedChinglingOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentChinglingApproval){
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().chinglingProposal()
+                ||!durableLocalAttested||!independentChinglingApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedHoothootOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentHoothootApproval){
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.site().hoothootProposal()
+                ||!durableLocalAttested||!independentHoothootApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
     /** Separate exact later-map approval; the shared fleet still burns each site only once. */
     static SignedPopulationQueue reviewedLaterMapOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
                                                 boolean durableLocalAttested,boolean independentMapApproval){
-        if(!requested||retained==null||key==null||!key.valid()||!key.laterMap()
+        if(!requested||retained==null||key==null||!key.valid()||key.finalMap()||!key.laterMap()
                 ||!durableLocalAttested||!independentMapApproval)return null;
+        return new SignedPopulationQueue(retained,key);
+    }
+    static SignedPopulationQueue reviewedFinalMapOnly(boolean requested,Path retained,SignedPopulationJournal.Key key,
+                                                boolean durableLocalAttested,boolean independentFinalMapApproval,
+                                                boolean independentSiteApproval){
+        if(!requested||retained==null||key==null||!key.valid()||!key.finalMap()
+                ||!durableLocalAttested||!independentFinalMapApproval||!independentSiteApproval)return null;
         return new SignedPopulationQueue(retained,key);
     }
     boolean available(){var s=state.get();return opened&&unused&&!failed&&(s==null||!s.closing);}

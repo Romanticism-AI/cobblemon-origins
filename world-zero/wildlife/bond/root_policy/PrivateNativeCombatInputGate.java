@@ -116,6 +116,34 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler silkLine(MinecraftServer s,class_3218 w,class_3222 a,NativeSnomSilkLine c){
+        if(c==null)throw new IllegalArgumentException("missing Silk Line");
+        return bind(Skill.SILK_LINE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.invoke(cue,t,p==Phase.START?SnomSilkLine.Step.AIM:SnomSilkLine.Step.FINISH).status();
+            if(p==Phase.START&&r==SnomSilkLine.Status.AIMING)return Effect.STARTED;
+            if(p==Phase.FINISH&&r==SnomSilkLine.Status.LAID)return Effect.APPLIED;
+            return r==SnomSilkLine.Status.OFF||r==SnomSilkLine.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler spikeVolley(MinecraftServer s,class_3218 w,class_3222 a,NativeShellderSpikeVolley c){
+        if(c==null)throw new IllegalArgumentException("missing Spike Volley");
+        return bind(Skill.SPIKE_VOLLEY,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p==Phase.START){
+                var r=c.aim(cue,t);
+                return r.status()==ShellderSpikeVolley.Status.AIMING?Effect.STARTED:
+                    r.status()==ShellderSpikeVolley.Status.OFF||r.status()==ShellderSpikeVolley.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+            }
+            int elapsed=t-cue.due();
+            if(elapsed<0||elapsed%ShellderSpikeVolley.INTERVAL!=0)return Effect.REFUSED;
+            int ordinal=elapsed/ShellderSpikeVolley.INTERVAL;
+            if(ordinal>3||p==Phase.FINISH&&ordinal!=0||p==Phase.PULSE&&ordinal==0)return Effect.REFUSED;
+            var r=c.impact(cue,t,ordinal);
+            if(r.status()==ShellderSpikeVolley.Status.HIT&&r.ordinal()==ordinal)
+                return ordinal<2||ordinal==2&&r.fourthArmed()?Effect.MORE_PULSES:Effect.APPLIED;
+            return r.status()==ShellderSpikeVolley.Status.OFF||r.status()==ShellderSpikeVolley.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler shadowOut(MinecraftServer s,class_3218 w,class_3222 a,NativeSneaselShadowOut c){
         if(c==null)throw new IllegalArgumentException("missing Shadow Out");
         return bind(Skill.SHADOW_OUT,s,w,a,c::boundTo,(cue,p,t)->{
@@ -208,7 +236,8 @@ final class PrivateNativeCombatInputGate {
             var s=scope(t);
             if(s==null){scheduler.advance(t,null);return State.STALE;}
             // Early completion never reaches a native handler or independent accepted completion callback.
-            if(phase==Phase.FINISH&&t<cue.due())return scheduler.dispatch(cue,s,cue.request(),phase,t);
+            int expected=scheduler.expectedTick(cue,phase);
+            if(phase!=Phase.START&&expected>=0&&t<expected)return scheduler.dispatch(cue,s,cue.request(),phase,t);
             var r=authority.accepted(s,cue.request().nativeAcceptedEvent(),t);
             if(r==null||!r.valid(s)||!r.same(cue.request())||!s.same(scope(t))||!authority.stillAccepted(s,r,phase,t)){
                 scheduler.invalidate(cue,t);scheduler.advance(t,s);return State.STALE;

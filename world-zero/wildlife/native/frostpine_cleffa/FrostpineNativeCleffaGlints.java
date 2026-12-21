@@ -9,6 +9,7 @@ import java.net.InetSocketAddress;
 import java.util.UUID;
 import java.util.concurrent.atomic.AtomicReference;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
+import origins.population.signed.CleffaBoundSpecimen;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.class_1934;
 import net.minecraft.class_1937;
@@ -29,6 +30,11 @@ import origins.hunt.control.HuntControlSlots;
 final class FrostpineNativeCleffaGlints {
     private static final AtomicReference<FrostpineNativeCleffaGlints> ACTIVE=new AtomicReference<>();
     private static long lastGeneration;
+    private enum Hooks { NEW, INSTALLED, POISONED }
+    private static Hooks managedHooks=Hooks.NEW;
+    static final String FINAL_ARCHIVE="860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06";
+    static final String COMPOSED_ARCHIVE="e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0";
+    static final String COMPOSED_REGION="3eb6d0b893e9ef471bb2fe505443f0c9c82207d1cfe90e433303e8002259fa7f";
     private static boolean preparing;
     static final String ARCHIVE="7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95";
     static final String REGION="38e6fa59c53dbeb7f860bb6b46997c17cf72fc5de69c6b4880d5725f33972b40";
@@ -45,6 +51,10 @@ final class FrostpineNativeCleffaGlints {
         /** Independently reviewed exact current native Frostpine instance, original F011 managed
          * encounter and issued current Articuno participant, explicitly opted in. No I/O; no tag derives authority. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
+        default boolean approvedComposedCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
+                PokemonEntity specimen,Seat exact,CleffaBoundSpecimen retained,int tick){return false;}
+        default boolean approvedFinalCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
+                PokemonEntity specimen,Seat exact,CleffaBoundSpecimen retained,int tick){return false;}
     }
     private final MinecraftServer server;
     private final class_3218 world;
@@ -57,18 +67,34 @@ final class FrostpineNativeCleffaGlints {
     private final Seat entered;
     private final CleffaMoonWatch state=new CleffaMoonWatch();
     private boolean checking;
+    private int lastTick=-1;
+    private final CleffaBoundSpecimen retained;
     private HuntControlSlots.Ticket control;
     private final UUID actorId,entityId,pokemonId;
 
     private FrostpineNativeCleffaGlints(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Field f,
-                    class_2535 c,PrivateHost h,Seat bound){
-        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;
+                    class_2535 c,PrivateHost h,Seat bound,CleffaBoundSpecimen retained){
+        server=s;world=w;player=a;target=p;playChannel=f;channel=c;handler=a.field_13987;host=h;entered=bound;this.retained=retained;
         actorId=a.method_5667();entityId=p.method_5667();pokemonId=p.getPokemon().getUuid();
     }
 
     /** Explicit private supervisor boundary, no initializer or auto JOIN. One armed observation. */
     static synchronized FrostpineNativeCleffaGlints arm(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host){
+        return arm(requested,s,w,actor,p,host,null);
+    }
+    static synchronized FrostpineNativeCleffaGlints armManaged(boolean requested,MinecraftServer s,class_3218 w,
+                    class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
+        if(retained==null||retained.finalMap()||managedHooks==Hooks.POISONED)return null;
+        return arm(requested,s,w,actor,p,host,retained);
+    }
+    static synchronized FrostpineNativeCleffaGlints armManagedFinal(boolean requested,MinecraftServer s,class_3218 w,
+                    class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
+        if(retained==null||!retained.finalMap()||managedHooks==Hooks.POISONED)return null;
+        return arm(requested,s,w,actor,p,host,retained);
+    }
+    private static FrostpineNativeCleffaGlints arm(boolean requested,MinecraftServer s,class_3218 w,
+                    class_3222 actor,PokemonEntity p,PrivateHost host,CleffaBoundSpecimen retained){
         if(!requested||s==null||w==null||actor==null||p==null||host==null||!s.method_18854()
             ||ACTIVE.get()!=null||preparing)return null;
         preparing=true;
@@ -81,8 +107,9 @@ final class FrostpineNativeCleffaGlints {
             var signed=actor.method_45163();
             if(!validTransport(s,w,actor,handler,channel,signed)||!original(w,p))return null;
             var lease=host.current(s,w,actor,p,s.method_3780());
-            if(!validSeat(lease,signed,p,w,s.method_3780())||lease.generation()<=lastGeneration)return null;
-            var a=new FrostpineNativeCleffaGlints(s,w,actor,p,f,channel,host,lease);
+            if(!validSeat(lease,signed,p,w,s.method_3780(),retained!=null,retained!=null&&retained.finalMap())||lease.generation()<=lastGeneration
+                ||retained!=null&&!managedApproved(host,s,w,actor,p,lease,retained,s.method_3780()))return null;
+            var a=new FrostpineNativeCleffaGlints(s,w,actor,p,f,channel,host,lease,retained);
             if(!a.exact())return null;
             a.control=HuntControlSlots.reserve(HuntControlSlots.Kind.CALCITE_GLINT,
                 new HuntControlSlots.Scope(s,w,actor,handler,signed,p,lease.exactPokemon(),lease.deployment(),
@@ -90,6 +117,9 @@ final class FrostpineNativeCleffaGlints {
             if(a.control==null)return null;
             boolean committed=false;
             try{
+                if(retained!=null&&managedHooks==Hooks.NEW){
+                    managedHooks=Hooks.POISONED;CleffaManagedLifecycle.register();managedHooks=Hooks.INSTALLED;
+                }
                 lastGeneration=lease.generation();
                 committed=a.exact()&&HuntControlSlots.current(a.control)&&ACTIVE.compareAndSet(null,a);
                 return committed?a:null;
@@ -99,15 +129,43 @@ final class FrostpineNativeCleffaGlints {
     }
     void close(){
         HuntControlSlots.markClosing(control);
-        if(ACTIVE.compareAndSet(this,null))HuntControlSlots.finishRelease(control);
+        ACTIVE.compareAndSet(this,null);
+        HuntControlSlots.finishRelease(control);
     }
-    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick){
+    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,boolean managed,boolean finalMap){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&real(x.retainedWorld())
-            &&real(x.encounter())&&ARCHIVE.equals(x.archive())&&REGION.equals(x.region())
+            &&real(x.encounter())&&mapPins(managed,finalMap,x.archive(),x.region())
             &&x.realm()==1&&x.playerLevel()>=1&&x.playerLevel()<=10&&w.method_8510()>=0&&tick>=0&&x.until()>tick
             &&x.until()-(long)tick<=240;
     }
+    static boolean mapPins(boolean managed,String archive,String region){
+        return mapPins(managed,false,archive,region);
+    }
+    static boolean mapPins(boolean managed,boolean finalMap,String archive,String region){
+        if(finalMap)return managed&&FINAL_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region);
+        return managed?COMPOSED_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region):ARCHIVE.equals(archive)&&REGION.equals(region);
+    }
+    private static boolean managedApproved(PrivateHost host,MinecraftServer s,class_3218 w,class_3222 a,
+            PokemonEntity e,Seat exact,CleffaBoundSpecimen held,int tick){
+        if(held==null||exact==null||e.getPokemon()!=exact.exactPokemon())return false;
+        long saved=w.method_8510();
+        return held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
+                exact.archive(),exact.region(),saved)
+            &&(held.finalMap()?host.approvedFinalCleffa(s,w,a,e,exact,held,tick):host.approvedComposedCleffa(s,w,a,e,exact,held,tick))&&w.method_8510()==saved&&s.method_3780()==tick
+            &&held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
+                exact.archive(),exact.region(),saved);
+    }
+    static void managedTick(class_3218 w){var a=ACTIVE.get();
+        if(a!=null&&a.retained!=null&&a.world==w&&a.server.method_18854())a.tick();}
+    static void managedDisconnect(class_3244 h,MinecraftServer s){var a=ACTIVE.get();
+        if(a!=null&&a.retained!=null&&a.server==s&&a.handler==h)a.close();}
+    static void managedUnload(net.minecraft.class_1297 e,class_3218 w){var a=ACTIVE.get();
+        if(a!=null&&a.retained!=null&&a.world==w&&(e==a.player||e==a.target))a.close();}
+    static void managedDeath(net.minecraft.class_1309 e){var a=ACTIVE.get();
+        if(a!=null&&a.retained!=null&&(e==a.player||e==a.target))a.close();}
+    static void managedStop(MinecraftServer s){var a=ACTIVE.get();
+        if(a!=null&&a.retained!=null&&a.server==s)a.close();}
     private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
     private static boolean privateWorld(MinecraftServer s,class_3218 w){
         if(!s.method_18854()||!(s instanceof class_3176 d)||!s.method_3860()||!s.method_3828()||s.method_3724()
@@ -149,7 +207,8 @@ final class FrostpineNativeCleffaGlints {
             if(!privateWorld(server,world)||playChannel.get(handler)!=channel||!exactLoadedBed(world)
                 ||!validTransport(server,world,player,handler,channel,entered.signed())||!original(world,target))return false;
             var now=host.current(server,world,player,target,tick);
-            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick)&&server.method_3780()==tick
+            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,retained!=null,retained!=null&&retained.finalMap())
+                &&(retained==null||managedApproved(host,server,world,player,target,now,retained,tick))&&server.method_3780()==tick
                 &&player.field_13987==handler&&playChannel.get(handler)==channel&&actorId.equals(player.method_5667())
                 &&entityId.equals(target.method_5667())&&pokemonId.equals(target.getPokemon().getUuid())
                 &&original(world,target)&&validTransport(server,world,player,handler,channel,entered.signed());
@@ -196,6 +255,9 @@ final class FrostpineNativeCleffaGlints {
         try{
             if(!exact()){if(!checking)close();return;}
             int now=server.method_3780();
+            if(now==lastTick)return; // explicit host callback and registered pump may share a tick
+            if(now<lastTick){close();return;}
+            lastTick=now;
             var observed=frame(now);
             var cue=state.sample(observed);
             if(cue==CleffaMoonWatch.Cue.RETIRE){close();return;}

@@ -1,0 +1,236 @@
+{
+  "airCells": 18,
+  "allExact": true,
+  "baseline": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+  "bodyWorldAxisOffset": 0.37,
+  "boundedAllYawPredicateCells": 27,
+  "envelopeCoversAllReviewedCommandSamples": true,
+  "groundedStartRadius": 0.12,
+  "maxLateralDisplacement": 1.0,
+  "nativeActorAndChunkLoadVerified": false,
+  "nativeMovementVerified": false,
+  "pack": "a7d9e634882b9a5e655f52fa568d1374c95bcff81d0a0b54c97f4e4178df5d2a",
+  "runtimeActivated": false,
+  "schema": "origins/rogue-sidestep-relative-envelope/1",
+  "solidSupportCells": 9,
+  "sourceReview": "def6adb9c6c41e7c9e140634b2f1d3ed16f85b102e5f2d9e5025f3d2812f8967",
+  "target": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+  "witnesses": [
+    {
+      "at": [
+        -1177,
+        115,
+        -503
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1177,
+        115,
+        -502
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1177,
+        115,
+        -501
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1177,
+        116,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1177,
+        116,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1177,
+        116,
+        -501
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1177,
+        117,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1177,
+        117,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1177,
+        117,
+        -501
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        115,
+        -503
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1176,
+        115,
+        -502
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1176,
+        115,
+        -501
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1176,
+        116,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        116,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        116,
+        -501
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        117,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        117,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1176,
+        117,
+        -501
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        115,
+        -503
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1175,
+        115,
+        -502
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1175,
+        115,
+        -501
+      ],
+      "material": "minecraft:polished_andesite"
+    },
+    {
+      "at": [
+        -1175,
+        116,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        116,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        116,
+        -501
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        117,
+        -503
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        117,
+        -502
+      ],
+      "material": "minecraft:air"
+    },
+    {
+      "at": [
+        -1175,
+        117,
+        -501
+      ],
+      "material": "minecraft:air"
+    }
+  ]
+}

@@ -175,7 +175,8 @@ original human seat. The support has a distinct native entity and
 Pokémon UUID; both specimens must independently match the proposed
 prebattle profile and both must faint. Both original human players
 must each cause strictly positive, directly attributed native damage
-to one of the two exact opponents. Facing, being enrolled, self-harm,
+to one of the two exact opponents or directly heal their wounded ally;
+at least one direct attack is still mandatory. Facing, being enrolled, self-harm,
 residual damage, and the other player's damage alone do not count.
 The bounded candidate records one damage instruction identity only
 once and requires the exact ordered human sessions to remain current
@@ -186,12 +187,23 @@ causing instruction from its InstructionSet; its actual HP write is
 deferred through `postActionEffect$lambda$0$1`. A future reviewed
 interpreter hook must pair the specific queued closure with its
 originating DamageInstruction and call before/after at the actual
-HP setter, not at the scheduling method's return. This is a typed
-read-only adapter candidate, not that hook; no hook, multi factory,
-native access authority, boss approval, progression journal or
-reward writer is installed. Direct attack evidence is deliberately
-conservative; healer-only contribution awaits a distinct verified
-native healing mechanism and play balance. All eight canonical pair dungeons have a distinct two-specimen proposal.
+HP setter, not at the scheduling method's return. The typed read-only candidate now has a separate unregistered
+Mixin source for the deferred lethal/nonlethal closures and central
+HP setter, plus original instruction-set forwarding and heal closure.
+A disposable offline transformer verifies the five exact call sites.
+No production Mixin configuration, multi factory, native access
+authority, boss approval, progression journal or reward writer exists. The distinct ally-heal candidate accepts only directly attributed
+Heal Pulse or Floral Healing, exact teammate, same native instruction
+set and turn as a genuine positive direct guardian/support wound,
+and strictly increased HP without exceeding native max HP. Self-heal,
+residual, delayed Wish, overheal-only, substituted instruction, old
+wound or already-restored HP do not qualify. Any other native HP
+write must invalidate that wound via the future exact interpreter
+hook. HealInstruction lacks a stored InstructionSet getter; that hook
+must retain its exact original set from dispatch and pair it to
+`invoke$lambda$2` at the HP write. Neither hook is installed in a running server; this
+is a conservative candidate and not a claim that any class currently
+has either healing move or that balancing is proven. All eight canonical pair dungeons have a distinct two-specimen proposal.
 Reedglass remains a solo dungeon: its existing envelope is merely
 referenced as a wild support in Fulgar, and its actual solo path is
 unchanged. In the two level-3 pair dungeons, a second distinct native
@@ -201,3 +213,56 @@ loadout or ecology; pair balance remains unmeasured.
 Exact nested Showdown and damage ABI are independently pinned by the
 existing offline loadout verifier; synthetic identity/HP delta tests
 exercise only the pure policy, not actual native battle callbacks.
+
+The unregistered bridge attaches only to an explicit accepted
+candidate object. It preserves native dispatch/dispatchToFront and
+the exact Kotlin dispatchWaiting default (1 second), invokes each
+stock closure exactly once, and inspects the central HP setter
+without cancellation. A foreign setter invalidates an exact wound;
+zero or duplicate writes retire the observation. Mixin transforms
+and ASM verification touch only byte arrays in a temporary test
+configuration; no game class initialization or actual dispatch
+execution is claimed.
+
+A separate `GuardianMultiRoster` source candidate constructs typed
+native sides but never calls `BattleRegistry.startBattle`. It
+rechecks the independently supplied reservation and current original
+human sessions; each player's selected linked root must be the
+exact native party object, owned by that human, alive, standard form
+and not already in combat. Both proposed wild entities must be
+distinct, loaded, ownerless, uncatchable, idle and match their exact
+loadouts; four Pokémon UUIDs and four physical actor UUIDs must
+each be distinct. The assembly uses one bonded lead per original
+seat, native playerOwned wrapper (no heal or safe clone), stock
+RandomBattleAI and configured native flee distance, matching the
+native ordinary PvW envelope. It copies the native multi format;
+both original humans stay on one side. No party or live roster was
+constructed in the offline test. The user-approved native admission
+host and final registry dispatch remain separate blockers.
+
+The post-start observer additionally requires the very same prepared
+native format and two BattleSide objects (pinned registry passes
+these three exact constructor arguments into PokemonBattle), and
+both exact initial linked Pokémon must remain in their original
+one-member actor lists through the terminal event. Human UUIDs
+must also differ from wild Pokémon UUIDs, because native
+PokemonBattleActor uses the latter as its actor UUID, not its
+physical entity UUID. A generic four-actor battle cannot be
+adopted as a prepared ORIGINS run.
+
+The symmetric result has its own **review-only** HMAC schema
+`ORIGINS-GUARDIAN-MULTI-REVIEW-1`: exact run, two ordered human
+seats, both native physical and Pokémon UUIDs, both native faint
+markers, per-seat verified contribution modes, battle UUID and
+observed epoch. The old one-wild schema cannot decode it.
+A separate fixture-only SQLite reader checks canonical ordered
+pair ticket + strict scheduler stage 3, both currently present,
+same world and native Guardian binding, and reserves all four
+specimen identities globally across these reviews. Exact repeat
+is idempotent after reopen; missing burn, role reversal, partial
+presence, old/future receipt, mismatched support or dual-heal
+receipt is rejected. There is deliberately no `apply` method:
+staging this review does not advance the dungeon, mark a clear,
+grant a faction benefit or issue any reward. Production key and
+integration remain absent. A cross-language canonical HMAC
+vector and scheduler-workflow fixture SQLite tests are automated.

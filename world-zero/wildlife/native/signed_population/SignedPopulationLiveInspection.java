@@ -42,7 +42,15 @@ final class SignedPopulationLiveInspection {
         Review current(MinecraftServer server,class_3218 world,class_3222 actor,SignedPopulationSite site,long savedTick);
         default boolean approvedProposal(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedHoothoot(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedChingling(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedCleffa(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedWeedle(MinecraftServer server,class_3218 world,class_3222 actor,
+                                         SignedPopulationSite site,long savedTick){return false;}
+        default boolean approvedFinalMap(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
         default boolean approvedLaterMap(MinecraftServer server,class_3218 world,class_3222 actor,
                                          SignedPopulationSite site,long savedTick){return false;}
@@ -65,7 +73,8 @@ final class SignedPopulationLiveInspection {
             long now=world.method_8510();
             if(!exactActor(server,world,actor,handler,connection,session,field,held.site()))return State.REFUSED;
             if(held.site().proposalOnly()&&!proposalApproved(host,server,world,actor,held.site(),now)
-                ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now))return State.REFUSED;
+                ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now)
+                ||held.finalMap()&&!host.approvedFinalMap(server,world,actor,held.site(),now))return State.REFUSED;
             var r=host.current(server,world,actor,held.site(),now);
             if(!valid(r,held,actor,session,now))return State.REFUSED;
             var first=sample(world,actor,held,now);
@@ -73,6 +82,7 @@ final class SignedPopulationLiveInspection {
             // exact session, original object, live world clock and assessment.
             if(held.site().proposalOnly()&&!proposalApproved(host,server,world,actor,held.site(),now)
                 ||held.laterMap()&&!host.approvedLaterMap(server,world,actor,held.site(),now)
+                ||held.finalMap()&&!host.approvedFinalMap(server,world,actor,held.site(),now)
                 ||!r.same(host.current(server,world,actor,held.site(),now))
                 ||!valid(r,held,actor,session,now)||!privateRuntime(server,world)||legacyPresent(world,held.site())
                 ||!exactActor(server,world,actor,handler,connection,session,field,held.site())
@@ -85,7 +95,7 @@ final class SignedPopulationLiveInspection {
     }
 
     private static boolean proposalApproved(PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,SignedPopulationSite site,long t){
-        return site.weedleProposal()?h.approvedWeedle(s,w,a,site,t):h.approvedProposal(s,w,a,site,t);
+        return site.hoothootProposal()?h.approvedHoothoot(s,w,a,site,t):site.chinglingProposal()?h.approvedChingling(s,w,a,site,t):site.cleffaProposal()?h.approvedCleffa(s,w,a,site,t):site.weedleProposal()?h.approvedWeedle(s,w,a,site,t):h.approvedProposal(s,w,a,site,t);
     }
     private static boolean valid(Review r,SignedPopulationRetainedOriginal held,class_3222 a,class_7822 session,long now){
         return r!=null&&r.account()!=null&&r.account().equals(a.method_5667())&&r.signedSession()==session
@@ -111,7 +121,7 @@ final class SignedPopulationLiveInspection {
     }
     private static Sample sample(class_3218 w,class_3222 actor,SignedPopulationRetainedOriginal held,long now){
         var site=held.site();
-        for(int x=site.bed.x()-1;x<=site.bed.x()+1;x++)for(int z=site.bed.z()-1;z<=site.bed.z()+1;z++){
+        for(int x=site.bed.x()-site.bedRadius();x<=site.bed.x()+site.bedRadius();x++)for(int z=site.bed.z()-site.bedRadius();z<=site.bed.z()+site.bedRadius();z++){
             var p=new SignedPopulationSite.Feet(x,site.bed.y(),z);
             if(!tread(w,p,site.footing(p)))return new Sample(State.BED_UNLOADED_OR_CHANGED,null,null);
         }
@@ -119,7 +129,7 @@ final class SignedPopulationLiveInspection {
         for(var p:site.ray())if(!loaded(w,p)||!w.method_8320(new class_2338(p.x(),p.y(),p.z())).method_26215())
             return new Sample(State.BED_UNLOADED_OR_CHANGED,null,null);
         var cover=site.cover();
-        if(cover!=null&&(!loaded(w,cover.cell())||!cover.material().equals(block(w,cover.cell()))))
+        if(!exactCover(w,cover)||!exactCover(w,site.secondaryCover())||!exactCover(w,site.tertiaryCover()))
             return new Sample(State.BED_UNLOADED_OR_CHANGED,null,null);
         var e=w.method_14190(held.entityLookup()); // loaded-only lookup; never load a chunk
         if(e==null)return new Sample(State.ORIGINAL_NOT_LOADED_OR_ABSENT,null,null);
@@ -135,6 +145,9 @@ final class SignedPopulationLiveInspection {
                 ||!site.species.equals(p.getSpecies().getResourceIdentifier().toString())
                 ||p.getForm()!=p.getSpecies().getStandardForm()||p.getLevel()!=site.level)
             return new Sample(State.ORIGINAL_IDENTITY_REJECTED,body,p);
+        var box=body.method_5829();
+        if(site.hoothootProposal()&&!site.bodyContained(box.field_1323,box.field_1322,box.field_1321,box.field_1320,box.field_1325,box.field_1324))
+            return new Sample(State.ORIGINAL_OFF_BED,body,p);
         if(!body.method_24828()||Math.abs(body.method_23317()-site.bed.x()-.5)>.125
                 ||Math.abs(body.method_23318()-site.bed.y())>.125
                 ||Math.abs(body.method_23321()-site.bed.z()-.5)>.125)
@@ -142,6 +155,7 @@ final class SignedPopulationLiveInspection {
         boolean seen=actor.method_6057(body)&&body.method_6057(actor)&&PlayerLookup.tracking(body).stream().anyMatch(a->a==actor);
         return new Sample(seen?State.ORIGINAL_AT_BED_VISIBLE:State.ORIGINAL_AT_BED_NOT_VISIBLE,body,p);
     }
+    private static boolean exactCover(class_3218 w,SignedPopulationSite.Block c){return c==null||loaded(w,c.cell())&&c.material().equals(block(w,c.cell()));}
     private static boolean loaded(class_3218 w,SignedPopulationSite.Feet p){
         return w.method_8398().method_12123(p.x()>>4,p.z()>>4);
     }

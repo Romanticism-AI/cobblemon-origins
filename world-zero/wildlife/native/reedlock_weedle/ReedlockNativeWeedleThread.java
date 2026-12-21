@@ -38,6 +38,7 @@ import net.minecraft.class_8609;
 import net.minecraft.server.MinecraftServer;
 import origins.hunt.control.HuntControlSlots;
 import origins.hunt.control.HuntControlReturnWindow;
+import origins.population.signed.WeedleFinalBoundSpecimen;
 
 /** Optional F062 territorial String Shot response, not an attack, damage, spawn, loot or installed host. */
 final class ReedlockNativeWeedleThread {
@@ -59,6 +60,8 @@ final class ReedlockNativeWeedleThread {
     @FunctionalInterface interface PrivateHost {
         /** Separately reviewed exact Zapdos deployment, managed original, issued current profile and explicit thread opt-in. */
         Lease current(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity l,int tick);
+        default boolean approvedFinalWeedle(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity l,
+                Lease exact,WeedleFinalBoundSpecimen retained,int tick){return false;}
     }
     private final MinecraftServer server;
     private final class_3218 world;
@@ -69,18 +72,28 @@ final class ReedlockNativeWeedleThread {
     private final Field channel;
     private final PrivateHost host;
     private final Lease lease;
+    private final WeedleFinalBoundSpecimen retained;
     private final HuntControlSlots.Ticket slot;
     private final UUID account,body,pokemon;
     private final WeedleThreadWindow state=new WeedleThreadWindow();
     private boolean checking,writing;
     private volatile boolean closed;
     private ReedlockNativeWeedleThread(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity l,Field field,
-            class_2535 c,PrivateHost h,Lease scope,HuntControlSlots.Ticket exclusive){
-        server=s;world=w;actor=a;weedle=l;handler=a.field_13987;transport=c;channel=field;host=h;lease=scope;slot=exclusive;
+            class_2535 c,PrivateHost h,Lease scope,HuntControlSlots.Ticket exclusive,WeedleFinalBoundSpecimen retained){
+        server=s;world=w;actor=a;weedle=l;handler=a.field_13987;transport=c;channel=field;host=h;lease=scope;slot=exclusive;this.retained=retained;
         account=a.method_5667();body=l.method_5667();pokemon=scope.original().getUuid();
     }
     static synchronized ReedlockNativeWeedleThread arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity l,PrivateHost h){
+        return arm(requested,s,w,a,l,h,null);
+    }
+    static synchronized ReedlockNativeWeedleThread armFinal(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity l,PrivateHost h,WeedleFinalBoundSpecimen retained){
+        if(retained==null||!retained.finalMap())return null;
+        return arm(requested,s,w,a,l,h,retained);
+    }
+    private static ReedlockNativeWeedleThread arm(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity l,PrivateHost h,WeedleFinalBoundSpecimen retained){
         if(!requested||s==null||w==null||a==null||l==null||h==null||!s.method_18854()||ACTIVE.get()!=null
             ||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
@@ -92,12 +105,12 @@ final class ReedlockNativeWeedleThread {
             if(!securePlayer(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int tick=s.method_3780();
             var lease=h.current(s,w,a,l,tick);
-            if(!valid(lease,tick)||lease.generation()<=serial||lease.session()!=a.method_45163()||lease.original()!=l.getPokemon())return null;
+            if(!valid(lease,tick,retained!=null)||retained!=null&&!finalApproved(h,s,w,a,l,lease,retained,tick)||lease.generation()<=serial||lease.session()!=a.method_45163()||lease.original()!=l.getPokemon())return null;
             if(!terrain(w)||!bed(l)||!RETURN.available(lease.retainedWorld(),l.method_5667(),lease.original().getUuid(),w.method_8510()))return null;
             var control=HuntControlSlots.reserve(HuntControlSlots.Kind.REEDLOCK_WEEDLE,new HuntControlSlots.Scope(
                 s,w,a,a.field_13987,lease.session(),l,lease.original(),lease.deployment(),a.method_5667(),l.method_5667(),lease.original().getUuid()));
             if(control==null)return null;
-            var self=new ReedlockNativeWeedleThread(s,w,a,l,field,c,h,lease,control);
+            var self=new ReedlockNativeWeedleThread(s,w,a,l,field,c,h,lease,control,retained);
             boolean committed=false;
             try{
                 if(!self.current(tick))return null;
@@ -139,21 +152,31 @@ final class ReedlockNativeWeedleThread {
         HuntControlSlots.finishRelease(slot); // no lingering path to stop and no status removal
     }
     private static boolean id(UUID x){return x!=null&&(x.getMostSignificantBits()!=0||x.getLeastSignificantBits()!=0);}
-    private static boolean valid(Lease l,int t){
+    private static boolean valid(Lease l,int t,boolean finalMap){
         return l!=null&&id(l.deployment())&&id(l.retainedWorld())&&id(l.encounter())&&l.reviewedOptIn()!=null&&l.session()!=null
-            &&l.original()!=null&&WeedleThreadHabitat.pins(l.archive(),l.region())&&l.realm()==2&&l.level()>=3&&l.level()<=10
+            &&l.original()!=null&&(finalMap?WeedleThreadHabitat.finalPins(l.archive(),l.region()):WeedleThreadHabitat.pins(l.archive(),l.region()))&&l.realm()==2&&l.level()>=3&&l.level()<=10
             &&l.generation()>0&&t>=0&&l.until()>t&&l.until()-(long)t<=240;
     }
     private boolean nativeBinding(int t)throws ReflectiveOperationException{
         return !closed&&HuntControlSlots.current(slot)&&server.method_3780()==t&&runtime(server,world)&&channel.get(handler)==transport
             &&securePlayer(server,world,actor,handler,transport,lease.session())&&account.equals(actor.method_5667())
             &&original(world,weedle)&&lease.original()==weedle.getPokemon()&&body.equals(weedle.method_5667())
-            &&pokemon.equals(weedle.getPokemon().getUuid())&&valid(lease,t)&&terrain(world);
+            &&pokemon.equals(weedle.getPokemon().getUuid())&&valid(lease,t,retained!=null)&&(retained==null||retained.matches(lease.deployment(),lease.retainedWorld(),body,pokemon,lease.archive(),lease.region(),world.method_8510()))&&terrain(world);
+    }
+    private static boolean finalApproved(PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity l,
+            Lease exact,WeedleFinalBoundSpecimen held,int tick){
+        if(l.getPokemon()!=exact.original())return false;
+        long saved=w.method_8510();
+        return held.matches(exact.deployment(),exact.retainedWorld(),l.method_5667(),exact.original().getUuid(),
+                exact.archive(),exact.region(),saved)&&h.approvedFinalWeedle(s,w,a,l,exact,held,tick)
+            &&w.method_8510()==saved&&s.method_3780()==tick&&held.matches(exact.deployment(),exact.retainedWorld(),
+                l.method_5667(),exact.original().getUuid(),exact.archive(),exact.region(),saved);
     }
     private boolean current(int t)throws ReflectiveOperationException{
         if(closed||checking)return false;
         checking=true;
-        try{return nativeBinding(t)&&lease.same(host.current(server,world,actor,weedle,t))&&nativeBinding(t);}
+        try{return nativeBinding(t)&&lease.same(host.current(server,world,actor,weedle,t))
+            &&(retained==null||finalApproved(host,server,world,actor,weedle,lease,retained,t))&&nativeBinding(t);}
         finally{checking=false;}
     }
     private static boolean runtime(MinecraftServer s,class_3218 w){

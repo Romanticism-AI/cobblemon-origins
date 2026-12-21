@@ -76,6 +76,11 @@ def verify_native_multi_abi(jar,java):
     for token in ('getMostRecentCauser','postActionEffect$lambda$0$1',
                   'Pokemon.setCurrentHealth:(I)V'):
         if token not in view:raise ValueError('Changed native damage boundary '+token)
+    healing=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+        '-classpath',str(jar),'com.cobblemon.mod.common.battles.interpreter.instructions.HealInstruction'],
+        text=True,timeout=20)
+    for token in ('invoke$lambda$2','722: invokevirtual','Pokemon.setCurrentHealth:(I)V'):
+        if token not in healing:raise ValueError('Changed native heal boundary '+token)
 
 def verify(catalog, artifacts, java):
     files={k:artifacts/(k+'.jar') for k in ('mojang','loader','intermediary','cobblemon')}
@@ -115,7 +120,7 @@ def verify(catalog, artifacts, java):
         subprocess.run([java,'-Dfabric.runtimeMappingNamespace=intermediary','-cp',cp,'RemapOnly.java'],
                        cwd=w,check=True,timeout=90)
         remapped=w/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
-        cp=os.pathsep.join(map(str,(remapped,w/'kotlin.jar',files['cobblemon'],*sorted(libs.glob('*.jar')))))
+        cp=os.pathsep.join(map(str,(remapped,w/'kotlin.jar',files['cobblemon'],files['loader'],*sorted(libs.glob('*.jar')))))
         table=w/'GuardianLoadoutSpec.java';table.write_text(java_table(report))
         native=ROOT/'wildlife/native'
         out=w/'classes';out.mkdir()
@@ -128,7 +133,11 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianProposalStartGateTest.java'),str(native/'GuardianTactics.java'),
                         str(native/'GuardianTacticsTest.java'),str(native/'GuardianChoiceAI.java'),
                         str(native/'GuardianChoiceAITest.java'),str(native/'GuardianMultiEvidence.java'),
-                        str(native/'GuardianMultiEvidenceTest.java')],check=True,timeout=45)
+                        str(native/'GuardianMultiEvidenceTest.java'),str(native/'GuardianMultiHpBoundary.java'),
+                        str(native/'GuardianMultiHpBoundaryTest.java'),str(native/'GuardianMultiHpTransformCheck.java'),
+                        str(native/'GuardianMultiRoster.java'),str(native/'GuardianMultiRosterTest.java'),
+                        str(native/'GuardianMultiReviewReceipt.java'),str(native/'GuardianMultiReviewReceiptTest.java'),
+                        *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
         print(result.strip())
@@ -144,11 +153,34 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiEvidenceTest'],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiHpBoundaryTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiRosterTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiReviewReceiptTest'],text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(native/'test_symmetric_guardian_review.py')],check=True,timeout=10)
+        roster=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(out),'origins.nativeproof.GuardianMultiRoster'],text=True,timeout=20)
+        for token in ('BattleRegistry.startBattle','BattleBuilder.pve','setCurrentHealth','setBattleId'):
+            if token in roster:raise ValueError('Roster proposal may not start or mutate battle: '+token)
+        # Generated only inside this disposable bytecode-check classpath. Never
+        # copied to the Fabric mod metadata or a deployed server.
+        (out/'origins.guardian-multi-hp.offline-test.mixins.json').write_text(json.dumps({
+            'required':True,'minVersion':'0.8.7','package':'origins.nativeproof',
+            'compatibilityLevel':'JAVA_21','mixins':['GuardianMultiDamageMixin','GuardianMultiHealMixin',
+                'GuardianMultiInstructionMixin','GuardianMultiSetterMixin'],'injectors':{'defaultRequire':1}}))
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'GuardianMultiHpTransformCheck'],text=True,timeout=30)
+        print(result.strip())
         view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

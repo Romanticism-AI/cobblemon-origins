@@ -1,0 +1,304 @@
+{
+  "geometry": {
+    "ChinglingToBed": 719,
+    "addedNativeBlocks": 33238,
+    "bedToMoraine": 1467,
+    "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+    "changedPackets": [
+      924,
+      925,
+      955,
+      956,
+      957,
+      958,
+      959,
+      985,
+      986,
+      987,
+      988,
+      989,
+      990,
+      991,
+      1017,
+      1018,
+      1019,
+      1020,
+      1021
+    ],
+    "codec": "3b48f31ef096e7fae7dec2f61b057639a99201832352378c7950fc5bd0fe5653",
+    "installed": false,
+    "lookoutStepsFromObserver": 12,
+    "materials": {
+      "andesite": 2684,
+      "calcite": 256,
+      "dark_oak_planks": 31,
+      "packed_ice": 110,
+      "polished_andesite": 100,
+      "polished_tuff": 5,
+      "snow_block": 826,
+      "spruce_leaves": 761,
+      "spruce_log": 169,
+      "spruce_planks": 125,
+      "stone": 20637,
+      "stone_bricks": 6,
+      "stripped_spruce_log": 10,
+      "tuff": 7514,
+      "tuff_bricks": 4
+    },
+    "nativePlayer": false,
+    "newBed": [
+      -1567,
+      104,
+      -542
+    ],
+    "newLookoutFeet": [
+      -1583,
+      105,
+      -546
+    ],
+    "newNativeColumns": 2292,
+    "newObservationStand": [
+      -1572,
+      105,
+      -547
+    ],
+    "newPackets": 12,
+    "newReachableColumns": 2228,
+    "northRetreat": 40,
+    "oldDirectChinglingToMoraine": 1972,
+    "oldStancesFromChingling": 165689,
+    "oldStancesFromMoraine": 165689,
+    "region": "region/r.-4.-2.mca",
+    "rootContacts": 701,
+    "source": "24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9",
+    "southRetreat": 55,
+    "species": "F027 Starly L3 review only",
+    "treeBlocks": 903,
+    "treeCount": 9,
+    "viaBedExtra": 214,
+    "visualApproval": false
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 19 chunks, 55 sections and 64,214 dry blocks.",
+  "rebuildByteIdentical": true,
+  "rejectedV1": {
+    "candidate": "305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69",
+    "reason": "Snow-filled depression, insufficiently legible glade; retained as distinct review only."
+  },
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedRoutes": {
+    "addedNativeBlocks": 33238,
+    "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+    "exactOldVoxelsInChangedPackets": 30976,
+    "nativePlayer": false,
+    "newColumns": 2292,
+    "parent": "24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9",
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v1-eyes-north-fixed": {
+      "candidate": "305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69",
+      "images": {
+        "01-old-north-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1603.5,
+            108.62,
+            -554.5
+          ],
+          "feet": [
+            -1604,
+            107,
+            -555
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 15932,
+          "sha256": "f8dc66422a630c0fdb260548ac1bb61f72c8096ae33d296c055e9d4230eb520b"
+        },
+        "01-old-north-ridge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1603.5,
+            108.62,
+            -554.5
+          ],
+          "feet": [
+            -1604,
+            107,
+            -555
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 6647,
+          "sha256": "6c59023a4b3eca59c729c983547fa73b793948d1042c7ee8814ff43007d19f1e"
+        }
+      }
+    },
+    "v1-eyes-south": {
+      "candidate": "305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69",
+      "images": {
+        "02-old-south-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1618.5,
+            108.62,
+            -538.5
+          ],
+          "feet": [
+            -1619,
+            107,
+            -539
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 15932,
+          "sha256": "a11e84cbda2631d90f63972919f9a38b591e38923b8d5e0e88c0661362f4803b"
+        },
+        "02-old-south-ridge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1618.5,
+            108.62,
+            -538.5
+          ],
+          "feet": [
+            -1619,
+            107,
+            -539
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 6647,
+          "sha256": "85fbbdc6e80805adf1b4ca19a54687289d5420340c003167e360e280299d6840"
+        }
+      }
+    },
+    "v2-eyes-bed": {
+      "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1571.5,
+            106.62,
+            -546.5
+          ],
+          "feet": [
+            -1572,
+            105,
+            -547
+          ],
+          "lookAt": [
+            -1566.5,
+            104.65,
+            -541.5
+          ],
+          "nativeFaces": 16120,
+          "sha256": "22536ca0de7b799c85a7644ced4b7db7abc9407aabfc37aa677b0bd937ae7a74"
+        }
+      }
+    },
+    "v2-eyes-north": {
+      "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+      "images": {
+        "01-old-north-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1603.5,
+            108.62,
+            -554.5
+          ],
+          "feet": [
+            -1604,
+            107,
+            -555
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 16120,
+          "sha256": "47ec39dabaa8e603edf06b812625744d5d0356bab4a94b0032f086311a92f7ff"
+        }
+      }
+    },
+    "v2-eyes-shelter": {
+      "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1571.5,
+            106.62,
+            -546.5
+          ],
+          "feet": [
+            -1572,
+            105,
+            -547
+          ],
+          "lookAt": [
+            -1583.5,
+            107.5,
+            -546.5
+          ],
+          "nativeFaces": 16120,
+          "sha256": "ff308ce1f699cfc57982cc904767fc6bb20dc76017b5fc16a5db083ba407c128"
+        }
+      }
+    },
+    "v2-eyes-south": {
+      "candidate": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+      "images": {
+        "02-old-south-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1618.5,
+            108.62,
+            -538.5
+          ],
+          "feet": [
+            -1619,
+            107,
+            -539
+          ],
+          "lookAt": [
+            -1583.5,
+            109.5,
+            -546.5
+          ],
+          "nativeFaces": 16120,
+          "sha256": "39f05b02b48d9c47564466ef9b26d6510e4bb780343186e55a03d538653ba950"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: native stock-block offline view shows shelter, glade and rooted trees, but some snow surfaces still read as planar terraces and void skyline; species bed remains weak. No client or play approval."
+}

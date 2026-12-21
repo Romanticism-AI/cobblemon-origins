@@ -1,0 +1,526 @@
+{
+  "geometry": {
+    "NumelToBed": 935,
+    "addedNativeBlocks": 30847,
+    "bedToCinderline": 1128,
+    "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+    "changedPackets": [
+      440,
+      441,
+      442,
+      470,
+      471,
+      472,
+      473,
+      474,
+      502,
+      503,
+      504,
+      505,
+      506,
+      507,
+      536,
+      537,
+      538,
+      539
+    ],
+    "codec": "3e120c18101daaefc382401e83e2f0af4f40797b0b57f6e6b9b097314343f3e3",
+    "eastCaveExitSteps": 7,
+    "eastMouth": [
+      -1657,
+      90,
+      748
+    ],
+    "guardOutsideColumns": 24,
+    "guardRimColumns": 16,
+    "guardRimReachableFromEitherAnchor": false,
+    "guardedSkylightColumns": 6,
+    "installed": false,
+    "materials": {
+      "andesite": 541,
+      "basalt": 21901,
+      "blackstone": 719,
+      "polished_tuff": 29,
+      "smooth_basalt": 3042,
+      "spruce_log": 4,
+      "stripped_spruce_log": 3,
+      "tuff": 4604,
+      "tuff_bricks": 4
+    },
+    "minRimHeightAboveOutside": 3,
+    "nativePlayer": false,
+    "newBed": [
+      -1663,
+      90,
+      747
+    ],
+    "newNativeColumns": 1822,
+    "newObservationStand": [
+      -1654,
+      90,
+      748
+    ],
+    "newPackets": 11,
+    "newReachableColumns": 1816,
+    "northRetreat": 32,
+    "oldDirectNumelToCinderline": 1857,
+    "oldStancesFromCinderline": 178704,
+    "oldStancesFromNumel": 178704,
+    "region": "region/r.-4.1.mca",
+    "rootContacts": 557,
+    "source": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+    "southFissure": [
+      -1665,
+      90,
+      755
+    ],
+    "southIndependentExitSteps": 10,
+    "southRetreat": 34,
+    "species": "F070 Ekans L3 review only",
+    "viaBedExtra": 206,
+    "visualApproval": false
+  },
+  "independentNativeGuard": {
+    "columns": 46,
+    "maxOutsideHeight": 102,
+    "minRimHeight": 105,
+    "rimReachableFromEitherNativeAnchor": false,
+    "skylightFloor": 89,
+    "specialMovementNotProven": true
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 18 chunks, 50 sections and 42,963 dry blocks.",
+  "rebuildByteIdentical": true,
+  "rejectedV2": {
+    "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+    "reason": "Unguarded six-column sky opening, native outer heights y97\u2013101 / floor y89 (8\u201312-block drop); not eligible for early hunt circulation.",
+    "signedRoutes": {
+      "addedNativeBlocks": 30743,
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "exactOldVoxelsInChangedPackets": 12116,
+      "nativePlayer": false,
+      "newColumns": 1822,
+      "parent": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedRoutes": {
+    "addedNativeBlocks": 30847,
+    "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+    "exactOldVoxelsInChangedPackets": 12116,
+    "nativePlayer": false,
+    "newColumns": 1822,
+    "parent": "e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0",
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "fixed-01": {
+      "candidate": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+      "images": {
+        "01-old-north-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1630.5,
+            96.62,
+            739.5
+          ],
+          "feet": [
+            -1631,
+            95,
+            739
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11236,
+          "sha256": "cd58673f5137d62db8320461f8a500ba72c9d93e831d8c18ad2e62c2581045bd"
+        },
+        "01-old-north-ridge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1630.5,
+            96.62,
+            739.5
+          ],
+          "feet": [
+            -1631,
+            95,
+            739
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 2392,
+          "sha256": "674727879b23429c0ffa1d7610a307f7e278780aa8bd43552b3b666eed65f8ba"
+        }
+      }
+    },
+    "fixed-02": {
+      "candidate": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+      "images": {
+        "02-old-south-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1628.5,
+            95.62,
+            757.5
+          ],
+          "feet": [
+            -1629,
+            94,
+            757
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11236,
+          "sha256": "9e929349be042fcc2095a21825dc6613b89184b6971e3786f8193df32f3bf7fb"
+        },
+        "02-old-south-ridge-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1628.5,
+            95.62,
+            757.5
+          ],
+          "feet": [
+            -1629,
+            94,
+            757
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 2392,
+          "sha256": "afcc607f6fc4f01d19bb5f86dd52b275baacc4a837a3cd61cf32d81f06f0b4b2"
+        }
+      }
+    },
+    "fixed-04": {
+      "candidate": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1653.5,
+            91.62,
+            748.5
+          ],
+          "feet": [
+            -1654,
+            90,
+            748
+          ],
+          "lookAt": [
+            -1662.5,
+            91,
+            748.5
+          ],
+          "nativeFaces": 11236,
+          "sha256": "aeb1fc9f470f4b058093b32c0e3a37bc1556e939f6b4abf13ce646d357e8012c"
+        }
+      }
+    },
+    "fixed-05": {
+      "candidate": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1662.5,
+            91.62,
+            747.5
+          ],
+          "feet": [
+            -1663,
+            90,
+            747
+          ],
+          "lookAt": [
+            -1664.5,
+            91.2,
+            754.5
+          ],
+          "nativeFaces": 11236,
+          "sha256": "2bb99da797896fb927ec22b00252c81e0885cf7659a5c475e26e9bf7094e7b07"
+        }
+      }
+    },
+    "v2-eyes-01": {
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "images": {
+        "01-old-north-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1630.5,
+            96.62,
+            739.5
+          ],
+          "feet": [
+            -1631,
+            95,
+            739
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11268,
+          "sha256": "c194f2e913d4eca5a8b3e868893b9b87431452506620a53fece620dc2153e86d"
+        }
+      }
+    },
+    "v2-eyes-02": {
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "images": {
+        "02-old-south-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1628.5,
+            95.62,
+            757.5
+          ],
+          "feet": [
+            -1629,
+            94,
+            757
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11268,
+          "sha256": "18c291222600068ab46d32059f14ce7a0c8c8e20e00d3849ef05ed847f11e350"
+        }
+      }
+    },
+    "v2-eyes-04": {
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1653.5,
+            91.62,
+            748.5
+          ],
+          "feet": [
+            -1654,
+            90,
+            748
+          ],
+          "lookAt": [
+            -1662.5,
+            91,
+            748.5
+          ],
+          "nativeFaces": 11268,
+          "sha256": "3dd2349cdae88bbb0bc0ea02b3422b99abb6fbd15d48292664a2ee7e51347712"
+        }
+      }
+    },
+    "v2-eyes-05": {
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1662.5,
+            91.62,
+            747.5
+          ],
+          "feet": [
+            -1663,
+            90,
+            747
+          ],
+          "lookAt": [
+            -1664.5,
+            91.2,
+            754.5
+          ],
+          "nativeFaces": 11268,
+          "sha256": "a8c05e3003ef72af72c37aff3e26ac5ddf9a53d5fa5d0d952240ec187a8da030"
+        }
+      }
+    },
+    "v2-eyes-06": {
+      "candidate": "d4a19fd8b18b9e2a146d4e1a06c0fa4afa5bd5e41f829e462702ec8da69e5d38",
+      "images": {
+        "06-candidate-skylight-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1662.5,
+            91.62,
+            747.5
+          ],
+          "feet": [
+            -1663,
+            90,
+            747
+          ],
+          "lookAt": [
+            -1667,
+            94.5,
+            747.5
+          ],
+          "nativeFaces": 11268,
+          "sha256": "66502b30fa138e541d1ce149dac7084a3105ac20499287e00b0f002785d628db"
+        }
+      }
+    },
+    "v3-eyes-01": {
+      "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "images": {
+        "01-old-north-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1630.5,
+            96.62,
+            739.5
+          ],
+          "feet": [
+            -1631,
+            95,
+            739
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11468,
+          "sha256": "8c3ce65b091ed8534a0dbe82b1a6e75d9c52b7dc44a8452c0342dcf9b1555dbe"
+        }
+      }
+    },
+    "v3-eyes-02": {
+      "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "images": {
+        "02-old-south-ridge-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1628.5,
+            95.62,
+            757.5
+          ],
+          "feet": [
+            -1629,
+            94,
+            757
+          ],
+          "lookAt": [
+            -1657.5,
+            92.5,
+            748.5
+          ],
+          "nativeFaces": 11468,
+          "sha256": "a35282403b9779e42f0bc4a437a7dcc8574855cfa18b2fabe4e99826f6add71d"
+        }
+      }
+    },
+    "v3-eyes-04": {
+      "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1653.5,
+            91.62,
+            748.5
+          ],
+          "feet": [
+            -1654,
+            90,
+            748
+          ],
+          "lookAt": [
+            -1662.5,
+            91,
+            748.5
+          ],
+          "nativeFaces": 11468,
+          "sha256": "07ee3a10cd25cc3b989bf458882141dcaac8393588a3223f7cb3d0a59ce80fad"
+        }
+      }
+    },
+    "v3-eyes-05": {
+      "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1662.5,
+            91.62,
+            747.5
+          ],
+          "feet": [
+            -1663,
+            90,
+            747
+          ],
+          "lookAt": [
+            -1664.5,
+            91.2,
+            754.5
+          ],
+          "nativeFaces": 11468,
+          "sha256": "380d722b419d5dc74f71bc818f3dbfa9f9630f8b06907bf8c6b7100e2e301b00"
+        }
+      }
+    },
+    "v3-eyes-06": {
+      "candidate": "f410ab4f2ab4b726e3e6a689b60481e3784541ac33e6ff3b9f28fdd5dbad6d8a",
+      "images": {
+        "06-candidate-skylight-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1662.5,
+            91.62,
+            747.5
+          ],
+          "feet": [
+            -1663,
+            90,
+            747
+          ],
+          "lookAt": [
+            -1667,
+            94.5,
+            747.5
+          ],
+          "nativeFaces": 11468,
+          "sha256": "8dde148d58e4c07db1d77a6c18d9427651bc163ee926e363ee469b921dedf93e"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: V3 safer dry-route geometry but exterior guard resembles a crenellated stack, repetitive grey terrace banks remain, and interior at observer remains dark; no native client or approval."
+}

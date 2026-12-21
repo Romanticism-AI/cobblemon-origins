@@ -48,6 +48,21 @@ public final class PrivateCombatInputSchedulerTest{
         var pc=ext.stage(priest,ward,ph,2).cue();ok(pc.due()==8&&ext.dispatch(pc,priest,ward,Phase.START,2)==State.STARTED);
         ok(ext.dispatch(pc,priest,ward,Phase.FINISH,8)==State.NO_CHANGE&&ph.cancel==0);
         ok(ext.stage(priest,new Request(UUID.randomUUID(),new Object(),Skill.WICKLIGHT,Direction.NONE),new Sink(Skill.WICKLIGHT),9).state()==State.INVALID);
+        var multi=new PrivateCombatInputScheduler(true);var sh=scope(Skill.SPIKE_VOLLEY);var vol=req(Skill.SPIKE_VOLLEY);
+        int[] calls={0},cancelled={0};Handler volley=new Handler(){
+            public Skill skill(){return Skill.SPIKE_VOLLEY;}
+            public Effect execute(Cue cue,Phase phase,int t){calls[0]++;
+                return phase==Phase.START?Effect.STARTED:calls[0]<5?Effect.MORE_PULSES:Effect.APPLIED;}
+            public void cancel(){cancelled[0]++;}
+        };
+        var vc=multi.stage(sh,vol,volley,10).cue();ok(vc.due()==17&&multi.dispatch(vc,sh,vol,Phase.START,10)==State.STARTED);
+        ok(multi.dispatch(vc,sh,vol,Phase.FINISH,17)==State.PULSING&&multi.expectedTick(vc,Phase.PULSE)==20);
+        ok(multi.dispatch(vc,sh,vol,Phase.PULSE,19)==State.WAIT&&calls[0]==2);
+        ok(multi.dispatch(vc,sh,vol,Phase.PULSE,20)==State.PULSING&&multi.dispatch(vc,sh,vol,Phase.PULSE,23)==State.PULSING
+            &&multi.dispatch(vc,sh,vol,Phase.PULSE,26)==State.APPLIED&&calls[0]==5&&cancelled[0]==0);
+        ok(multi.dispatch(vc,sh,vol,Phase.PULSE,26)==State.REPLAY);
+        var late=req(Skill.SPIKE_VOLLEY);var lc=multi.stage(sh,late,volley,30).cue();ok(multi.dispatch(lc,sh,late,Phase.START,30)==State.STARTED);
+        ok(multi.dispatch(lc,sh,late,Phase.FINISH,38)==State.EXPIRED&&cancelled[0]==1);
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

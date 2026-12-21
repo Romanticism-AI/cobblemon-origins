@@ -1,0 +1,374 @@
+{
+  "schema": "origins/early-bond-skill-glyphs-batch2/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F005",
+      "name": "Headache",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........d6d...",
+        ".........d66d...",
+        "....ddddd6d.....",
+        "...d444433d.....",
+        "..d4444332d.....",
+        "..d4433332d.....",
+        "..d4433332d.....",
+        "..d4433262d.....",
+        "..d4333262dd....",
+        "...d43322211d...",
+        "...d433222dd....",
+        "....d33221d.....",
+        "....d3221d......",
+        "....dddddd......",
+        "................"
+      ],
+      "palette": {
+        "d": "4c3c48",
+        "1": "896347",
+        "2": "ba9070",
+        "3": "d9b78d",
+        "4": "f1d6aa",
+        "5": "e6a8b4",
+        "6": "c97987"
+      },
+      "proof": {
+        "opaque": 106,
+        "components": [
+          106
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "71e65e9590095b5a099d2fe420c0b428bdd79d1191a39ed042fadbc8eb574269"
+      },
+      "reason": "Neutral side-profile head and contrasting warm ache slash at temple, not a monster face or actual damage number."
+    },
+    {
+      "family": "F005",
+      "name": "Whirlpool",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....ddddddd....",
+        "...dd5554dd.....",
+        "..d55444432d....",
+        ".d543333332d....",
+        ".d543dddd32d....",
+        ".d43d...d32d....",
+        ".d43d.d44d2d....",
+        "..d43d.d44d2d...",
+        "..d43ddd44d2d...",
+        "...d43344432d...",
+        "....d333322d....",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "344c64",
+        "1": "547fa0",
+        "2": "82b7cf",
+        "3": "b6dce4",
+        "4": "e5f4f1",
+        "5": "58769e"
+      },
+      "proof": {
+        "opaque": 110,
+        "components": [
+          110
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "a4a662e7985478948f4f52c1f5ee09d22cc2fbfb63f68367df55afcd0cec193c"
+      },
+      "reason": "Blue circular curling water with crescent inner wave and open center; distinguish from head ache crack."
+    },
+    {
+      "family": "F006",
+      "name": "Focus Energy",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......d6d......",
+        ".......d6d......",
+        "......d666d.....",
+        ".......ddd......",
+        "...ddd.ddddd.dd.",
+        ".d66dd555dd66d..",
+        ".d666d554d666d..",
+        ".d66dd555dd66d..",
+        "...ddd.ddddd.dd.",
+        ".......ddd......",
+        "......d666d.....",
+        ".......d6d......",
+        ".......d6d......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "463341",
+        "1": "825a6a",
+        "2": "b8869e",
+        "3": "e1b2c0",
+        "4": "f3d7d4",
+        "5": "d2a369",
+        "6": "f3ce87"
+      },
+      "proof": {
+        "opaque": 87,
+        "components": [
+          87
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          14
+        ],
+        "rgbaSHA256": "60f21ff2cddb4ebfacb014c559f8cdeca00db382358e5f62dc699050ba5ecc58"
+      },
+      "reason": "Four separate convergence gestures around centered warm diamond core, no stat or damage number."
+    },
+    {
+      "family": "F006",
+      "name": "Sucker Punch",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dd.dd...",
+        ".......d55d55d..",
+        "......d554d54d..",
+        ".....d5544332d..",
+        "....d55443321d..",
+        "...d54333221d...",
+        "...d43333211d...",
+        "....d4333221d...",
+        ".....d433321d...",
+        ".....d221dd.....",
+        "......ddd.......",
+        ".d66ddd.........",
+        "..ddd...........",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "453445",
+        "1": "78514e",
+        "2": "a97659",
+        "3": "d3a078",
+        "4": "f0cfab",
+        "5": "b47e9c",
+        "6": "e1b4cc"
+      },
+      "proof": {
+        "opaque": 93,
+        "components": [
+          93
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "7917a782f5727479577118c347ebcfa216ceddc240b66b8f7a05990953ea62b0"
+      },
+      "reason": "Crouched enclosed fist with short separate violet impact streak; not an equipment item or attack timing."
+    },
+    {
+      "family": "F006",
+      "name": "Super Fang",
+      "size": 16,
+      "rows": [
+        "................",
+        "..dddd...dddd...",
+        "..d555d.d555d...",
+        "..d555d.d555d...",
+        "...d554d.d554d..",
+        "...d543d.d543d..",
+        "....d543d.d543d.",
+        "....d432d.d432d.",
+        ".....d43d.d43d..",
+        ".....d42d.d42d..",
+        "......d4d.d4d...",
+        "......ddd.ddd...",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "4d3741",
+        "1": "80514d",
+        "2": "b17c70",
+        "3": "d4aa95",
+        "4": "ebd3b9",
+        "5": "f9ead1",
+        "6": "8b5b70"
+      },
+      "proof": {
+        "opaque": 96,
+        "components": [
+          48,
+          48
+        ],
+        "bounds": [
+          2,
+          1,
+          15,
+          12
+        ],
+        "rgbaSHA256": "cda82f6c80fde95e30fcf39308f6e9ec4bc3631b18875d99d5186b4c6a148ed5"
+      },
+      "reason": "Two exaggerated ivory fang tips with separate roots and narrowing inward point, visibly bite motif rather than twin blades with handles."
+    },
+    {
+      "family": "F007",
+      "name": "Teleport",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd5443dd....",
+        "...d54444332d...",
+        "..d543dddd32d...",
+        "..d43d...d32d...",
+        ".d43d.....d3d...",
+        ".d43d.....d3d...",
+        ".d43d.....d3d...",
+        "..d43d...d32d...",
+        "..d543dddd32d...",
+        "...d4333321d....",
+        "....dd321dd.....",
+        "......dddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3c3053",
+        "1": "68518e",
+        "2": "9c7bc2",
+        "3": "c4abe5",
+        "4": "f0e0fa",
+        "5": "b392ca"
+      },
+      "proof": {
+        "opaque": 101,
+        "components": [
+          101
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "4b9fdf999aa8c1cb1eb69a1941b3999f08d170e2384778ef041e96645294f594"
+      },
+      "reason": "Large stationary purple portal with broad open center; intentionally different from Blink two small offset endpoints, no travel range assertion."
+    },
+    {
+      "family": "F010",
+      "name": "Heal Bell",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        ".....d444d......",
+        "....d44443d.....",
+        "....d44332d.....",
+        "...d444332d.....",
+        "...d443322d.....",
+        "..d44333221d....",
+        "..d444443321d...",
+        ".ddddddddddddd..",
+        ".....d5d........",
+        "......ddd.......",
+        "...........d6d..",
+        "..........d666d.",
+        "...........d6d..",
+        "................"
+      ],
+      "palette": {
+        "d": "4d424e",
+        "1": "877062",
+        "2": "b69778",
+        "3": "d9c4a2",
+        "4": "f0e0c4",
+        "5": "facbcb",
+        "6": "e3a5b9"
+      },
+      "proof": {
+        "opaque": 90,
+        "components": [
+          11,
+          79
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          15
+        ],
+        "rgbaSHA256": "7fa99d12eed8b7f56797916b9542edab3ee184683745f2cfc4ae4382b80f5811"
+      },
+      "reason": "Clear golden bell body and separate small pink care glint, contrasting musical Sing notes and halo Ward."
+    },
+    {
+      "family": "F011",
+      "name": "Starfall",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........dd....",
+        ".........d44d...",
+        ".........d44d...",
+        "......ddd44ddd..",
+        "......d444444d..",
+        ".......d44444d..",
+        "........d444d...",
+        ".......d4444d...",
+        "......d44dd44d..",
+        "......ddd..ddd..",
+        "...d55d.........",
+        "..d55d..........",
+        ".ddd............",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "5a4765",
+        "1": "9c77a2",
+        "2": "d5add0",
+        "3": "f3d4e3",
+        "4": "fcf0dd",
+        "5": "c2addc"
+      },
+      "proof": {
+        "opaque": 69,
+        "components": [
+          69
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "ec23db4d64dc2dc3956be022e1f8329be1042e49cca9e3003356fd4b68150249"
+      },
+      "reason": "Four-point ivory star and short trailing lavender motion cue, no targeting or trajectory facts."
+    }
+  ]
+}

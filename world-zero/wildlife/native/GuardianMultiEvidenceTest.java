@@ -47,6 +47,28 @@ final class GuardianMultiEvidenceTest {
         check(false,duplicate.hit(hit,a,g,8,1));
         var missingSupport=new GuardianMultiEvidence.Contributions(a,b,g,g);
         check(false,missingSupport.hit(hit,a,g,8,1));
+        Object allyMon=new Object(),set=new Object(),heal=new Object();
+        var healer=new GuardianMultiEvidence.Contributions(a,b,g,s);
+        check(false,healer.heal(heal,b,allyMon,set,8,10,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(false,healer.heal(heal,a,allyMon,set,8,10,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(false,healer.heal(heal,b,allyMon,new Object(),8,10,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(false,healer.heal(heal,b,allyMon,set,8,10,3,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        healer.invalidate(allyMon);
+        check(false,healer.heal(heal,b,allyMon,set,8,10,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(false,healer.heal(heal,b,allyMon,set,8,8,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(false,healer.heal(heal,b,allyMon,set,7,9,2,10));
+        check(true,healer.wound(allyMon,a,set,10,8,2));
+        check(true,healer.heal(heal,b,allyMon,set,8,9,2,10));
+        check(false,healer.complete());
+        check(false,healer.heal(heal,b,allyMon,set,8,9,2,10));
+        check(true,healer.hit(new Object(),a,g,8,3));
+        check(true,healer.complete());
         System.out.println("Guardian symmetric candidate "+cases+" pure shape/contribution cases PASS");
     }
 }

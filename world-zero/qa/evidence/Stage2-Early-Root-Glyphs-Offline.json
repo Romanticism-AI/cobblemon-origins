@@ -1,0 +1,134 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "slotOrEffectClaimed": false,
+  "stockFreeBoardSHA256": "5a88b17f085aa1fcbeb74b46c302cd4e03eb65a04e956bc252565fdbb1928e03",
+  "items": [
+    {
+      "family": "F014",
+      "species": "Litwick",
+      "name": "Wicklight",
+      "kind": "active",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "19da2481b7837fb81687099e41d26cceddff3f23e632d9fa7337f01db0e49e95",
+      "reason": "Compact lantern glow silhouette with lavender glint; no active light placement.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F014",
+      "species": "Litwick",
+      "name": "Flash Fire",
+      "kind": "passive",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "dd56e6ee3fab63623b3a624276b94014d455de7ae12e11317620aa76fcf20f7a",
+      "reason": "Dark angled defense plate with compressed warm flame rising above right edge; indicates defensive Fire motif without magnitude or activation claim.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F015",
+      "species": "Misdreavus",
+      "name": "Shadow Slip",
+      "kind": "active",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "073483df056881c0469669250be9c7f714ebeb612c554e16cfc98b4a04b681e9",
+      "reason": "Low sweeping violet shadow silhouette with separate trailing streak; no invisibility promise.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F015",
+      "species": "Misdreavus",
+      "name": "Slipstream",
+      "kind": "passive",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "ab5c2d90ec21ec3853b1ae94e429941f4931ed6a621bc6fc2715546ed54d9843",
+      "reason": "Curving stream/air arc with pale leading line, unlike dense shadow slip crescent.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F016",
+      "species": "Oshawott",
+      "name": "Shell Guard",
+      "kind": "active",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "8949e032e3686ba114c9a8c859a7b476deb4a94a8ff7249587f9b1812c5c92fb",
+      "reason": "Wide shell-shaped frontal protection and short water-blue glint; no guard value or actual blocking claimed.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F016",
+      "species": "Oshawott",
+      "name": "Scalchop Habit",
+      "kind": "passive",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "a0976d7dd10ba4c94e44f043ea363703617f8d24e09678808b153cadc86fe27f",
+      "reason": "Single scallop-shaped token plus three separate blue rhythm markers, not an attack damage number.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F017",
+      "species": "Piplup",
+      "name": "Tide Slide",
+      "kind": "active",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "0f38a6448706a9fef0d12939bff66d289b6f7fcfeb29c461cf6e0ce433b463fe",
+      "reason": "Blue gliding boot over long wave strip, distinguishes water movement from whirlpool and stepping.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F017",
+      "species": "Piplup",
+      "name": "Sure-footed",
+      "kind": "passive",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "f9a63ccc22f9a108ce21884efdb8b250641b4807b9a87117d4550e55cc5ddd47",
+      "reason": "Boot firmly on flat neutral base; no displacement or speed effect assigned.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F018",
+      "species": "Ralts",
+      "name": "Synchronize Ward",
+      "kind": "active",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "007dd43b8d477b354e1dd5ceb05e2d778dcdfcbd5a7e5f42e4d20a7d4855bea4",
+      "reason": "Two intersecting pale violet protective planes linked by mint center, distinct from a single circular ward.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F018",
+      "species": "Ralts",
+      "name": "Empathic Sense",
+      "kind": "passive",
+      "authority": "agent_reviewed",
+      "rgbaSHA256": "9b1c334f847e8194b281bca7fb3e2f978cb922f0de7e4b34efe6847a414269f0",
+      "reason": "Soft linked-heart cue with mint secondary point; no healing transfer or passive arithmetic encoded.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    }
+  ],
+  "actualStockMotifStudy": {
+    "clientJarSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "privateComparisonSHA256": "33e76f08fa85a6bd386774105e4edfa974b4f3cf83eed139ed793d6d51dcd49b",
+    "stockRedistributed": false,
+    "judgment": "Flash Fire now includes a dark defensive plate around the warm flame, distinguishing passive motif from generic flame."
+  }
+}

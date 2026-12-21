@@ -706,6 +706,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             rushwater.update({'reedlockWeedleClassSha256':sha((out/'origins/reedlock/weedle/ReedlockNativeWeedleThread.class').read_bytes()),
                 'reedlockWeedleTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.reedlock.weedle.WeedleThreadWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'reedlockWeedleFinalMapClosed':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.reedlock.weedle.WeedleFinalMapClosedTest'],cwd=root,text=True,timeout=20).strip(),
                 'reedlockWeedleMounted':False,'reedlockWeedleNativeStatusObserved':False})
             startle='origins.moraine.starly.MoraineNativeStarlyStartle'
             startle_abi=rushwater_disassemble(out,startle,'-s')
@@ -1090,6 +1092,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'hangingwaterHoothootNativeSoundObserved':False,
                 'hangingwaterHoothootReceiverTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.hangingwater.hoothoot.HoothootReceiverWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'hangingwaterHoothootManagedClosedTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.hangingwater.hoothoot.HoothootManagedClosedTest'],cwd=root,text=True,timeout=20).strip(),
                 'typedHushstoneAbraWithdrawalSha256':sha((out/'origins/hushstone/abra/HushstoneNativeAbraWithdrawal.class').read_bytes()),
                 'hushstoneAbraNativeMovementObserved':False,
                 'hushstoneAbraWithdrawalTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
@@ -1098,10 +1102,18 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'frostpineCleffaGlintsNativeEffectObserved':False,
                 'frostpineCleffaNightTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.frostpine.cleffa.CleffaMoonWatchTest'],cwd=root,text=True,timeout=20).strip(),
+                'frostpineCleffaManagedClosedTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.cleffa.CleffaManagedClosedTest'],cwd=root,text=True,timeout=20).strip(),
+                'frostpineCleffaFinalMapClosedTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.cleffa.CleffaFinalMapClosedTest'],cwd=root,text=True,timeout=20).strip(),
                 'typedFrostpineChinglingBellSha256':sha((out/'origins/frostpine/chingling/FrostpineNativeChinglingBell.class').read_bytes()),
                 'frostpineChinglingBellNativeEffectObserved':False,
                 'frostpineChinglingSpacingTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.frostpine.chingling.ChinglingSpacingTest'],cwd=root,text=True,timeout=20).strip(),
+                'frostpineChinglingManagedClosedTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.chingling.ChinglingManagedClosedTest'],cwd=root,text=True,timeout=20).strip(),
+                'frostpineChinglingFinalMapClosedTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.frostpine.chingling.ChinglingFinalMapClosedTest'],cwd=root,text=True,timeout=20).strip(),
                 'typedBackswalePsyduckQuietCrySha256':sha((out/'origins/backswale/psyduck/BackswaleNativePsyduckCry.class').read_bytes()),
                 'backswaleNativeEffectObserved':False,
                 'backswaleQuietWatchTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
@@ -1154,7 +1166,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1222,6 +1234,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if pokemon_damage.count(inherited)!=1 or 'Pokemon.setCurrentHealth' not in pokemon_damage \
                 or pokemon_damage.index(inherited)>pokemon_damage.index('Pokemon.setCurrentHealth'):
                 raise ValueError('Cobblemon outer damage no longer wraps native inherited hit in the expected order')
+            # The pinned Cobblemon method deliberately does not update nonlethal HP for an unowned wild.
+            # Preserve this limitation as machine-readable evidence rather than claiming battle/capture HP parity.
+            for symbol in ('77: aload_0', '78: invokevirtual', '91: ifeq          105',
+                           '99: invokevirtual', '105: aload_0', '106: invokevirtual', 'method_6139:()Ljava/util/UUID;',
+                           '109: ifnull        138','120: invokevirtual','Pokemon.getMaxHealth:()I',
+                           '129: invokevirtual','method_6063:()F','135: invokevirtual','138: iconst_1'):
+                if symbol not in pokemon_damage:raise ValueError('Cobblemon wild vs owned HP boundary drift '+symbol)
+            if pokemon_damage.count('Pokemon.setCurrentHealth:(I)V')!=2:
+                raise ValueError('Cobblemon wild vs owned HP branch count drift')
             damage_bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main',
                 '-p','-c','-classpath',str(out),'origins.partybond.root.NativeHunterDamageIngress'],
                 text=True,timeout=20)
@@ -1309,6 +1330,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'typedHunterPrimaryBridgeSha256':sha((out/'origins/partybond/root/HunterVanillaPrimaryBridge.class').read_bytes()),
                     'vanillaPrimaryDamageInvokeCount':1,'vanillaSeparateSweepInvokeCount':1,
                     'cobblemonInheritedDamageBeforeOuterPostHit':True,'keenEyeRequiresOuterDamageTrue':True,
+                    'cobblemonNonlethalPokemonHealthWriterOwnerGated':True,'unownedWildPersistentPokemonHpSyncProven':False,
                     **staging,
                     'typedHunterGrantCaptureSha256':sha((out/'origins/partybond/root/NativeHunterGrantCapture.class').read_bytes()),
                     'hunterDurableGrantProposalsAreAuditOnly':True,'nativeEncounterProviderProvisioned':False,
@@ -1392,6 +1414,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['expandedRehearsalAdmissionOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.ExpandedRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['expandedCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricExpandedCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['successorRehearsalAdmissionOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.SuccessorRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['successorCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricSuccessorCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1427,6 +1451,20 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 if token not in request:raise ValueError('native teleport issuance ABI drift '+token)
             warrior_transform['sneaselNativeSingleTeleportCall']=True
             warrior_transform['sneaselNativeEscapeObserved']=False
+            warrior_transform['spikeVolleyNativeDamageTypeCodec']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSpikeVolleyDamageTypeTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['shellderNativeSpikeVolleyClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeShellderSpikeVolleyTest'],cwd=root,text=True,timeout=15).strip()
+            writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeShellderSpikeVolley$HostImpl'],text=True,timeout=15)
+            if writer.count('method_5643:')!=1 or 'NativeSpikeVolleyDamageType.followup:' not in writer or 'method_6032:' not in writer or 'method_6067:' not in writer:
+                raise ValueError('F021 native isolated pulse type/single damage/readback mismatch')
+            warrior_transform['shellderNativeSinglePulseCall']=True
+            warrior_transform['shellderNativePulseObserved']=False
+            warrior_transform['f023NativeExactSlowOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeExactMovementSlowTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['f023NativeSlowLeaseOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeF023SlowLeaseBankTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['f023NativeSilkLineClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSnomSilkLineTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['f023NativeSilkLineMounted']=False
+            warrior_transform['wildFieldHpEvidenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeWildDamageEvidenceTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['wildFieldDamageProvesCaptureWeakening']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

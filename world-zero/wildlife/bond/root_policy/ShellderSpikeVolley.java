@@ -146,5 +146,7 @@ final class ShellderSpikeVolley {
         }catch(RuntimeException unavailable){clear();return no(Status.STALE);}
         finally{busy=false;}
     }
+    /** Native host may cancel remaining pulses after a clean failed/foreign target receipt; never reset cooldown. */
+    void cancelPending(){if(Thread.currentThread()==worker&&!busy)clear();}
     void revoke(){if(Thread.currentThread()==worker){clear();stopped=true;}}
 }

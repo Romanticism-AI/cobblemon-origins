@@ -47,7 +47,15 @@ final class SignedPopulationNativeInsertion {
         /** No existing issuer silently promotes a newly proposed wildlife site. */
         default boolean approvedProposal(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedHoothoot(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedChingling(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedCleffa(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedWeedle(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
+                        SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
+        default boolean approvedFinalMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
         default boolean approvedLaterMap(MinecraftServer s,class_3218 w,SignedPopulationJournal.Key exact,
                         SignedPopulationIdentityFence.Scope sameRetainedFence,long savedTick){return false;}
@@ -83,6 +91,7 @@ final class SignedPopulationNativeInsertion {
             long t=w.method_8510();
             var verified=t<0||j.key.site().proposalOnly()&&!proposalApproved(i,s,w,j.key,j.identityScope,t)
                     ||j.key.laterMap()&&!i.approvedLaterMap(s,w,j.key,j.identityScope,t)
+                    ||j.key.finalMap()&&!i.approvedFinalMap(s,w,j.key,j.identityScope,t)
                     ?null:i.retained(s,w,j.key,j.identityScope,t);
             if(verified==null||w.method_8510()!=t||!j.attachOnce())return null;
             var instance=new SignedPopulationNativeInsertion(s,w,j,i,verified,f);
@@ -132,7 +141,7 @@ final class SignedPopulationNativeInsertion {
             var channel=(class_2535)transport.get(handler);
             var site=queue.key.site();
             if(seat(who,handler,channel,who.method_45163(),site,now)==null)return null;
-            for(int x=site.bed.x()-1;x<=site.bed.x()+1;x++)for(int z=site.bed.z()-1;z<=site.bed.z()+1;z++)
+            for(int x=site.bed.x()-site.bedRadius();x<=site.bed.x()+site.bedRadius();x++)for(int z=site.bed.z()-site.bedRadius();z<=site.bed.z()+site.bedRadius();z++)
                 if(!tread(new SignedPopulationSite.Feet(x,site.bed.y(),z)))return null;
             if(revoked||world.method_8510()!=now||ACTIVE.get()!=this)return null;
             managedPreparationSpent=true;
@@ -225,13 +234,14 @@ final class SignedPopulationNativeInsertion {
     }
     private static boolean proposalApproved(PrivateIssuer i,MinecraftServer s,class_3218 w,SignedPopulationJournal.Key key,
             SignedPopulationIdentityFence.Scope fence,long time){
-        return key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
+        return key.site().hoothootProposal()?i.approvedHoothoot(s,w,key,fence,time):key.site().chinglingProposal()?i.approvedChingling(s,w,key,fence,time):key.site().cleffaProposal()?i.approvedCleffa(s,w,key,fence,time):key.site().weedleProposal()?i.approvedWeedle(s,w,key,fence,time):i.approvedProposal(s,w,key,fence,time);
     }
     private boolean current(long now){
         return !revoked&&privateRuntime(server,world)&&queue.available()&&world.method_8510()==now
             &&!legacyPresent(world,queue.key.site())
             &&(!queue.key.site().proposalOnly()||proposalApproved(issuer,server,world,queue.key,queue.identityScope,now))
             &&(!queue.key.laterMap()||issuer.approvedLaterMap(server,world,queue.key,queue.identityScope,now))
+            &&(!queue.key.finalMap()||issuer.approvedFinalMap(server,world,queue.key,queue.identityScope,now))
             &&issuer.retained(server,world,queue.key,queue.identityScope,now)==review;
     }
     private Object seat(class_3222 a,class_3244 h,class_2535 c,class_7822 signed,SignedPopulationSite site,long tick)
@@ -280,6 +290,9 @@ final class SignedPopulationNativeInsertion {
         for(var p:site.retreat())if(!tread(p.cell(),p.material()))return false;
         for(var p:site.ray())if(!loaded(p)||!world.method_8320(new class_2338(p.x(),p.y(),p.z())).method_26215())return false;
         var cover=site.cover();
+        return exactCover(cover)&&exactCover(site.secondaryCover())&&exactCover(site.tertiaryCover());
+    }
+    private boolean exactCover(SignedPopulationSite.Block cover){
         return cover==null||(loaded(cover.cell())&&cover.material().equals(blockAt(cover.cell())));
     }
     private boolean loaded(SignedPopulationSite.Feet f){return world.method_8398().method_12123(f.x()>>4,f.z()>>4);}
@@ -298,11 +311,10 @@ final class SignedPopulationNativeInsertion {
         int x=h.bed.x(),y=h.bed.y(),z=h.bed.z();
         for(int cx=(x-8)>>4;cx<=(x+8)>>4;cx++)for(int cz=(z-8)>>4;cz<=(z+8)>>4;cz++)
             if(!world.method_8398().method_12123(cx,cz))return false;
-        for(int i=x-1;i<=x+1;i++)for(int j=z-1;j<=z+1;j++)
+        for(int i=x-h.bedRadius();i<=x+h.bedRadius();i++)for(int j=z-h.bedRadius();j<=z+h.bedRadius();j++)
             if(!tread(new SignedPopulationSite.Feet(i,y,j)))return false;
         var b=original.method_5829();
-        if(!(b.field_1323>=x-1&&b.field_1320<=x+2&&b.field_1321>=z-1&&b.field_1324<=z+2
-            &&b.field_1322>=y-.125&&b.field_1325<=y+3))return false;
+        if(!h.bodyContained(b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324))return false;
         var pokemon=new class_238(x-8,y-8,z-8,x+9,y+9,z+9);
         var landing=new class_238(x-1.5,y-.1,z-1.5,x+2.5,y+3,z+2.5);
         var players=new class_238(x-4,y-4,z-4,x+5,y+5,z+5);

@@ -4,6 +4,7 @@ import java.util.List;
 /** Exact composed southern floodgate bank. This is geometry, not admission. */
 final class WeedleThreadHabitat {
     static final String ARCHIVE="24c9561a652ecb610b38a2ce44e987c012339c8c3be87c5d65126dc2c80b41f9";
+    static final String FINAL_ARCHIVE="860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06";
     static final String REGION="082ae1fcbe0f454246b30db468a618bb95c9d3bc98c13364553a2e870e59b8cf";
     record Tread(int x,int y,int z,String floor){}
     record Cell(int x,int y,int z){}
@@ -47,6 +48,7 @@ final class WeedleThreadHabitat {
         new Cell(1247,64,478));
     private WeedleThreadHabitat(){}
     static boolean pins(String archive,String region){return ARCHIVE.equals(archive)&&REGION.equals(region);}
+    static boolean finalPins(String archive,String region){return FINAL_ARCHIVE.equals(archive)&&REGION.equals(region);}
     static boolean standing(double x,double y,double z,int a,int b,int c){
         return Math.abs(x-a-.5)<=.46&&Math.abs(y-b)<=.12&&Math.abs(z-c-.5)<=.46;
     }

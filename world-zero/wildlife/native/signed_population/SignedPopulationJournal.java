@@ -20,11 +20,15 @@ final class SignedPopulationJournal implements AutoCloseable {
     static final LinkOption NOFOLLOW=LinkOption.NOFOLLOW_LINKS;
     private static final long MAX_BYTES=2048;
     enum Phase { EMPTY, PENDING, BOUND }
-    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap) {
-        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site){this(deployment,retainedWorld,site,false);}
+    record Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap,boolean finalMap) {
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site){this(deployment,retainedWorld,site,false,false);}
+        Key(UUID deployment,UUID retainedWorld,SignedPopulationSite site,boolean laterMap){this(deployment,retainedWorld,site,laterMap,false);}
         boolean valid(){return real(deployment)&&real(retainedWorld)&&!deployment.equals(retainedWorld)&&site!=null
-            &&(!laterMap||SignedPopulationLateMap.localPin(site)!=null);}
+            &&!(laterMap&&finalMap)&&(!laterMap||SignedPopulationLateMap.localPin(site)!=null)
+            &&(!finalMap||SignedPopulationFinalMap.localPin(site)!=null);}
         String header(){
+            if(finalMap)return "ORIGINS-SIGNED-POP-V3 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "
+                +SignedPopulationFinalMap.ARCHIVE+" "+SignedPopulationFinalMap.localPin(site);
             return laterMap?"ORIGINS-SIGNED-POP-V2 "+deployment+" "+retainedWorld+" "+site.headerPin()+" "
                 +SignedPopulationLateMap.ARCHIVE+" "+SignedPopulationLateMap.localPin(site)
                 :"ORIGINS-SIGNED-POP-V1 "+deployment+" "+retainedWorld+" "+site.headerPin();

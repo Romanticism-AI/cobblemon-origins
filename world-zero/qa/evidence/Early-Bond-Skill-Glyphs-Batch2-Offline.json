@@ -1,0 +1,88 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "slotOrEffectClaimed": false,
+  "stockFreeBoardSHA256": "4a096e7e6601d4dec4cbb24ea8ce6ed4c7de3652bc0ec7d8a8dcd0842037843b",
+  "items": [
+    {
+      "family": "F005",
+      "species": "Psyduck",
+      "name": "Headache",
+      "rgbaSHA256": "71e65e9590095b5a099d2fe420c0b428bdd79d1191a39ed042fadbc8eb574269",
+      "reason": "Neutral side-profile head and contrasting warm ache slash at temple, not a monster face or actual damage number.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F005",
+      "species": "Psyduck",
+      "name": "Whirlpool",
+      "rgbaSHA256": "a4a662e7985478948f4f52c1f5ee09d22cc2fbfb63f68367df55afcd0cec193c",
+      "reason": "Blue circular curling water with crescent inner wave and open center; distinguish from head ache crack.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F006",
+      "species": "Rattata",
+      "name": "Focus Energy",
+      "rgbaSHA256": "60f21ff2cddb4ebfacb014c559f8cdeca00db382358e5f62dc699050ba5ecc58",
+      "reason": "Four separate convergence gestures around centered warm diamond core, no stat or damage number.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F006",
+      "species": "Rattata",
+      "name": "Sucker Punch",
+      "rgbaSHA256": "7917a782f5727479577118c347ebcfa216ceddc240b66b8f7a05990953ea62b0",
+      "reason": "Crouched enclosed fist with short separate violet impact streak; not an equipment item or attack timing.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F006",
+      "species": "Rattata",
+      "name": "Super Fang",
+      "rgbaSHA256": "cda82f6c80fde95e30fcf39308f6e9ec4bc3631b18875d99d5186b4c6a148ed5",
+      "reason": "Two exaggerated ivory fang tips with separate roots and narrowing inward point, visibly bite motif rather than twin blades with handles.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F007",
+      "species": "Abra",
+      "name": "Teleport",
+      "rgbaSHA256": "4b9fdf999aa8c1cb1eb69a1941b3999f08d170e2384778ef041e96645294f594",
+      "reason": "Large stationary purple portal with broad open center; intentionally different from Blink two small offset endpoints, no travel range assertion.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F010",
+      "species": "Chingling",
+      "name": "Heal Bell",
+      "rgbaSHA256": "7fa99d12eed8b7f56797916b9542edab3ee184683745f2cfc4ae4382b80f5811",
+      "reason": "Clear golden bell body and separate small pink care glint, contrasting musical Sing notes and halo Ward.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F011",
+      "species": "Cleffa",
+      "name": "Starfall",
+      "rgbaSHA256": "ec23db4d64dc2dc3956be022e1f8329be1042e49cca9e3003356fd4b68150249",
+      "reason": "Four-point ivory star and short trailing lavender motion cue, no targeting or trajectory facts.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "archive": "def6adb9c6c41e7c9e140634b2f1d3ed16f85b102e5f2d9e5025f3d2812f8967",
+  "currentCanonicalExactRetained": [
+    "ORIGINS-Canonical-Arrival-OFF.zip",
+    "ORIGINS-Canonical-Discovery-OFF.zip",
+    "ORIGINS-Canonical-Expedition-XP-OFF.zip",
+    "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+    "ORIGINS-Canonical-Room-Authority-OFF.zip",
+    "ORIGINS-Canonical-Solo-Admission-OFF.zip",
+    "ORIGINS-Canonical-Starter-Service-OFF.zip",
+    "ORIGINS-Canonical-Tools-OFF.zip",
+    "ORIGINS-Field-Signs-OFF.zip",
+    "ORIGINS-Iceglass-Observation-Private.zip"
+  ],
+  "currentCanonicalReviewedReplacements": [
+    "ORIGINS-Canonical-Blackglass-Copper-OFF.zip",
+    "ORIGINS-Canonical-Class-OFF.zip",
+    "ORIGINS-Canonical-Drills-OFF.zip",
+    "ORIGINS-Canonical-Frostpine-OFF.zip",
+    "ORIGINS-Canonical-Repair-Kit-OFF.zip",
+    "ORIGINS-Canonical-Stormfern-OFF.zip",
+    "ORIGINS-Canonical-Talents-OFF.zip",
+    "ORIGINS-Canonical-Workshops-OFF.zip"
+  ],
+  "currentCanonicalRuntime": "d1be49b99360a0a124b176f58436a1b18efe9abccacf3e48d7531e1a8313fa6d",
+  "defaultOff": true,
+  "exactCompositionTests": {
+    "passed": 2,
+    "skipped": 0
+  },
+  "historicalCanonicalReference": "c3980ea5c25865dd9b3d270bcc2e180c6618a7a5ce9629038165f88af582d275",
+  "linkedReview": "7bffec7b01127f3b697c3f98a70cdabbbad0b71e8afc0cd6e7a6b99dff9fa439",
+  "localFinalGeometry": {
+    "active": false,
+    "final": "bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c",
+    "localScopes": {
+      "2": {
+        "decodedVoxels": 47613,
+        "decodedVoxelsExact": true,
+        "finalRegions": {
+          "region/r.1.1.mca": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"
+        },
+        "localChunkSlots": 36,
+        "localPacketsByteIdentical": true,
+        "nativeNonemptyPackets": 34,
+        "priorRegions": {
+          "region/r.1.1.mca": "e8b9614f9714a8f75a8277af67d76d8c9942c3bff6c72a2141bb69b24bd7c5fd"
+        }
+      },
+      "3": {
+        "decodedVoxels": 93850,
+        "decodedVoxelsExact": true,
+        "finalRegions": {
+          "region/r.-2.1.mca": "aa06fe18b298504d4aabd978ddf9fe9c0747ad04aa2626afff55b34810c95d85",
+          "region/r.-3.1.mca": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96"
+        },
+        "localChunkSlots": 72,
+        "localPacketsByteIdentical": true,
+        "nativeNonemptyPackets": 65,
+        "priorRegions": {
+          "region/r.-2.1.mca": "f1d8d013a0f95612394db40b9cd7c6ca535a02636f01851f8e486c312209da80",
+          "region/r.-3.1.mca": "6eeca455df18b909492d1d83d026d63cbb97ef571c17e0d0fe581467bbbd4b96"
+        }
+      }
+    },
+    "nativeGlobalRouteAudit": false,
+    "schema": "origins/regional-cook-final-local-compatibility/1",
+    "source": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021"
+  },
+  "members": {
+    "ORIGINS-Blackglass-Survey-Chalk-OFF.zip": "0eefe310f741b92ade2cce03e040afcf8e611c032ee0347f36f9e39b3030cea5",
+    "ORIGINS-Canonical-Arrival-OFF.zip": "4510bf2a5d101543931c0b05f16ae4d53d44eac7c14db9771cf0401657de8c09",
+    "ORIGINS-Canonical-Blackglass-Copper-OFF.zip": "c256b86fd82ea31ab627828e24502f9e6e56bc79dda6595536ea5ff332a76de4",
+    "ORIGINS-Canonical-Class-OFF.zip": "561fc42ba3823d90b1029bff2954bd6a7d405e3344a1289e159bbccd8e5e6f14",
+    "ORIGINS-Canonical-Discovery-OFF.zip": "8df946d6661eb2c6c8c7a36e37a530488cc6bfbc80cc1cdb34d85589fac24404",
+    "ORIGINS-Canonical-Drills-OFF.zip": "4f5d7bf86260366d0a5cf799e5478bbba193fb65c46c68a13fc3c782d417674d",
+    "ORIGINS-Canonical-Expedition-XP-OFF.zip": "cacb8b8685f56f5ededf7d76360d2c260f256aa5163c65eb1366344fff395f0b",
+    "ORIGINS-Canonical-Frostpine-OFF.zip": "9922e003d5a847130ab04adfdee10a37fb37e7b8f3b733f7ec709bc24a0efd76",
+    "ORIGINS-Canonical-Repair-Kit-OFF.zip": "f4b00920093cefc3209b8f9cdb5760d4f7199b3b368df13f695a1e6b206600b8",
+    "ORIGINS-Canonical-Rift-Ring-OFF.zip": "7c2e0c999ac147bf39033d5a4bbaab4db4a0e8c45793fc3a29b8bdc871ad440b",
+    "ORIGINS-Canonical-Room-Authority-OFF.zip": "6cf40329b99f921d0281f193812ab430c2332bddd990df5f898c8757a0c450ac",
+    "ORIGINS-Canonical-Solo-Admission-OFF.zip": "a43b08a441916f0a86a597d89ecad9d35167a73d8f1c15f01aac009aa15c4079",
+    "ORIGINS-Canonical-Starter-Service-OFF.zip": "2ad20a63f9260dd0392a03e91e9aae5b30f42a73c4d7f4bc279c6dfd540c1b0d",
+    "ORIGINS-Canonical-Stormfern-OFF.zip": "618fa4f0ad6f0752477deb6c3ce3f633c2123f6a1e69467d781c9779a312d454",
+    "ORIGINS-Canonical-Talents-OFF.zip": "df9e422c5ecd9ed0f5299d80e68bd53645f6d3d42a71e17d6c6cb7f9fc85f52f",
+    "ORIGINS-Canonical-Tools-OFF.zip": "795be15eb27267a04643477bc9e2ec7cc8a58947a6b1ab7de711dad9311d25d3",
+    "ORIGINS-Canonical-Workshops-OFF.zip": "b9c1df9182f192d02b43df32c75c3016b14e4ece3faea0adceb45bd0da442630",
+    "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip": "45974d1f32eae1fa9ed95342a56dfd81e902f3d9467fc85892403c38f58b691e",
+    "ORIGINS-Field-Signs-OFF.zip": "96f9e2c407d6f2f16304f0325079f60a2a12f98e568cc5836694b35e5be87c6f",
+    "ORIGINS-Iceglass-Observation-Private.zip": "b07f62da3cf09fbaa5982db24a681472a9e6f89df0e8dad6250d2a80dfcb7072",
+    "ORIGINS-Lockbank-Clay-Shared-OFF.zip": "8ee0e71a4b02f4715d6872c22844693bea410a211b91a5e3e2da0c46c079603f",
+    "ORIGINS-Meltwater-Lantern-Salve-Q2-OFF.zip": "ba6ae3893496f020c0642331e28235fb9cda8633ce002f234aae40dd4e27ed79",
+    "ORIGINS-Private-Priest-Aid-Talent-OFF.zip": "1cff9d9429a4c2bdc22cbc14c0d329ade17676d88410a5cff2f0138b05df08a8",
+    "ORIGINS-Private-Priest-Cleanse-OFF.zip": "ea6f7140b2cf468d305639a5a1b14f707327e6b75a05472b017e2c16d794f556",
+    "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip": "a7d9e634882b9a5e655f52fa568d1374c95bcff81d0a0b54c97f4e4178df5d2a",
+    "ORIGINS-Regional-Cook-Expansion-OFF.zip": "2345edaa34b9846e6025b906a4cb910d63282e80573c631330729b6583f45874",
+    "ORIGINS-Rushwater-Field-Poultice-OFF.zip": "53fe5a6bdd2e7b255b6d1a94eba6df3e62c5b5103109a6f2b1fd95be556de583",
+    "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip": "99f5ee2d41fedcc883ace9b369f0111527b0e57ac0fd75eb946b63d4ae4ca159",
+    "Shore-Field-Cook-Scoped-XP-OFF.zip": "8d9ba90a84c37cecf14ee49caad0b3be9fb5cda81266bc21a72abef4862f71f6"
+  },
+  "nativePlayed": false,
+  "nativeStockCostQualityXpChanged": false,
+  "notAPlayableRelease": true,
+  "originalGeometry": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+  "packCount": 29,
+  "predecessor": "91ee14bcd736d04a3934deafb4a5e44f4461772f1ebb3139c6eb9501d02a7e01",
+  "priorRegionalPredecessor": "40ef940ff9c0becfef0f3d19781554313cb164f3d85ef547e94becae3d20c459",
+  "q1CookPacing": {
+    "measuredPlayerCadence": false,
+    "modeledOnly": true,
+    "rows": {
+      "Articuno": {
+        "cooldownTicks": 600,
+        "firstBonus": 8,
+        "idealRegrowthFloorMinutes": 35.0,
+        "idealSteadyXpPerHour": 960.0,
+        "paidOrdersTo576": 71,
+        "pools": 2,
+        "successfulRawUnitsTo576": 142,
+        "unitsPerPaidQ1": 2,
+        "xpPerQ1": 8
+      },
+      "Moltres": {
+        "cooldownTicks": 840,
+        "firstBonus": 8,
+        "idealRegrowthFloorMinutes": 37.1,
+        "idealSteadyXpPerHour": 914.2857142857143,
+        "paidOrdersTo576": 71,
+        "pools": 4,
+        "successfulRawUnitsTo576": 213,
+        "unitsPerPaidQ1": 3,
+        "xpPerQ1": 8
+      },
+      "Zapdos": {
+        "cooldownTicks": 700,
+        "firstBonus": 6,
+        "idealRegrowthFloorMinutes": 36.75,
+        "idealSteadyXpPerHour": 925.7142857142857,
+        "paidOrdersTo576": 95,
+        "pools": 3,
+        "successfulRawUnitsTo576": 190,
+        "unitsPerPaidQ1": 2,
+        "xpPerQ1": 6
+      }
+    },
+    "supervisedShoreNotFishing": true
+  },
+  "roomAuthority": {
+    "current": "6cf40329b99f921d0281f193812ab430c2332bddd990df5f898c8757a0c450ac",
+    "currentCanonBytesUnchanged": true,
+    "currentOtherChangedFunctions": [
+      "data/origins_starter/function/authority/admit.mcfunction",
+      "data/origins_starter/function/check.mcfunction",
+      "data/origins_starter/function/leave.mcfunction",
+      "data/origins_starter/function/reconcile.mcfunction",
+      "data/origins_starter/function/verify_return.mcfunction"
+    ],
+    "prior": "f1698ec4fac30afa0b21f04e4ca247c7df3d33a9a0b21456f54bf7d5acc922f5",
+    "samePhysicalPairWitnesses": 36
+  },
+  "runtimeActivated": false,
+  "runtimePeerResolution": {
+    "2": {
+      "historicalOriginal": "c21750f8b1369ff62fb360a49b5982023c6e66e01fd618c6ddd09b3e88808aba",
+      "qualifiedLink": "d9737f095bb47c4ad6754fd2e9d5579b08ceec46cdacdbf42dc7f46c92255262",
+      "runtimePeer": "99f5ee2d41fedcc883ace9b369f0111527b0e57ac0fd75eb946b63d4ae4ca159"
+    },
+    "3": {
+      "historicalOriginal": "32c5fdc6cfa660bdfa5cd84c0b1f81c7e87123f021ad119fdd742a3167531255",
+      "qualifiedLink": "bab665ba33284a2337b6f8cd07488933d40bbf2ff77a79f5eda38e00586e97e6",
+      "runtimePeer": "45974d1f32eae1fa9ed95342a56dfd81e902f3d9467fc85892403c38f58b691e"
+    }
+  },
+  "schema": "origins/current-regional-cook-29-review/1",
+  "unchangedPriorPacks": 25,
+  "unchangedRegional29Members": 28,
+  "verifiedParser": {
+    "functionTags": 3,
+    "functions": 5528,
+    "lines": 316631,
+    "minecraft": "1.21.1",
+    "references": 24340,
+    "rejected": 0,
+    "syntaxOnlyAdapter": "Field-Signs-PARSER-DO-NOT-INSTALL.zip"
+  },
+  "visualApproval": false
+}

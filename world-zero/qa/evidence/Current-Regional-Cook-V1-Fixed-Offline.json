@@ -1,0 +1,372 @@
+{
+  "allFixedTruthPreserved": true,
+  "differences": [],
+  "dryWaterStateWitnesses": [
+    {
+      "at": [
+        -1288,
+        104,
+        -442
+      ],
+      "baseline": "habitats",
+      "condition": "unless",
+      "expected": "minecraft:water[level=0]",
+      "sourceActual": "minecraft:tuff",
+      "sourceTruth": true,
+      "sources": [
+        "Shore-Field-Cook-Scoped-XP-OFF.zip:data/origins_private_shore_pith/function/wet.mcfunction:56"
+      ],
+      "status": "EXACT",
+      "targetActual": "minecraft:tuff",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1288,
+        104,
+        -441
+      ],
+      "baseline": "habitats",
+      "condition": "unless",
+      "expected": "minecraft:water[level=0]",
+      "sourceActual": "minecraft:tuff",
+      "sourceTruth": true,
+      "sources": [
+        "Shore-Field-Cook-Scoped-XP-OFF.zip:data/origins_private_shore_pith/function/wet.mcfunction:57"
+      ],
+      "status": "EXACT",
+      "targetActual": "minecraft:tuff",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1287,
+        104,
+        -442
+      ],
+      "baseline": "habitats",
+      "condition": "unless",
+      "expected": "minecraft:water[level=0]",
+      "sourceActual": "minecraft:tuff",
+      "sourceTruth": true,
+      "sources": [
+        "Shore-Field-Cook-Scoped-XP-OFF.zip:data/origins_private_shore_pith/function/wet.mcfunction:62"
+      ],
+      "status": "EXACT",
+      "targetActual": "minecraft:tuff",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1287,
+        104,
+        -441
+      ],
+      "baseline": "habitats",
+      "condition": "unless",
+      "expected": "minecraft:water[level=0]",
+      "sourceActual": "minecraft:tuff",
+      "sourceTruth": true,
+      "sources": [
+        "Shore-Field-Cook-Scoped-XP-OFF.zip:data/origins_private_shore_pith/function/wet.mcfunction:63"
+      ],
+      "status": "EXACT",
+      "targetActual": "minecraft:tuff",
+      "targetTruth": true
+    },
+    {
+      "at": [
+        -1286,
+        104,
+        -441
+      ],
+      "baseline": "habitats",
+      "condition": "unless",
+      "expected": "minecraft:water[level=0]",
+      "sourceActual": "minecraft:tuff",
+      "sourceTruth": true,
+      "sources": [
+        "Shore-Field-Cook-Scoped-XP-OFF.zip:data/origins_private_shore_pith/function/wet.mcfunction:67"
+      ],
+      "status": "EXACT",
+      "targetActual": "minecraft:tuff",
+      "targetTruth": true
+    }
+  ],
+  "dynamicMaterializedStateVerified": false,
+  "fixedOccurrences": 1983,
+  "fixedUniqueBySource": 1482,
+  "mountAuthorized": false,
+  "nativePlayed": false,
+  "packCount": 29,
+  "packPredicateOccurrences": {
+    "ORIGINS-Canonical-Arrival-OFF.zip": 144,
+    "ORIGINS-Canonical-Blackglass-Copper-OFF.zip": 48,
+    "ORIGINS-Canonical-Discovery-OFF.zip": 87,
+    "ORIGINS-Canonical-Drills-OFF.zip": 84,
+    "ORIGINS-Canonical-Expedition-XP-OFF.zip": 63,
+    "ORIGINS-Canonical-Frostpine-OFF.zip": 24,
+    "ORIGINS-Canonical-Repair-Kit-OFF.zip": 1,
+    "ORIGINS-Canonical-Rift-Ring-OFF.zip": 8,
+    "ORIGINS-Canonical-Room-Authority-OFF.zip": 270,
+    "ORIGINS-Canonical-Solo-Admission-OFF.zip": 162,
+    "ORIGINS-Canonical-Starter-Service-OFF.zip": 99,
+    "ORIGINS-Canonical-Stormfern-OFF.zip": 78,
+    "ORIGINS-Canonical-Tools-OFF.zip": 3,
+    "ORIGINS-Canonical-Workshops-OFF.zip": 81,
+    "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip": 22,
+    "ORIGINS-Field-Signs-OFF.zip": 579,
+    "ORIGINS-Iceglass-Observation-Private.zip": 37,
+    "ORIGINS-Lockbank-Clay-Shared-OFF.zip": 10,
+    "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip": 4,
+    "ORIGINS-Regional-Cook-Expansion-OFF.zip": 100,
+    "ORIGINS-Rushwater-Field-Poultice-OFF.zip": 16,
+    "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip": 18,
+    "Shore-Field-Cook-Scoped-XP-OFF.zip": 67
+  },
+  "relativeOccurrences": 22,
+  "runtimeActivated": false,
+  "schema": "origins/current-regional-cook-exact-geometry-audit/1",
+  "sourceGeometry": {
+    "canonical": "7d97418dc9b03260279063aeb79fc2275567670792404ec4151fa73f9cfeca95",
+    "habitats": "dc8ccb543626136507ac9403d214562c9cf941ead43c07bb33d749327827d818",
+    "progression": "14d84b99ecead92404c1292e614bf1c5a824da6d666ff849c783a5c315cce021"
+  },
+  "sourcePredicateOccurrences": {
+    "canonical": 1439,
+    "habitats": 444,
+    "progression": 100
+  },
+  "sourceReview": "def6adb9c6c41e7c9e140634b2f1d3ed16f85b102e5f2d9e5025f3d2812f8967",
+  "sourceTruthClasses": {
+    "false": 1162,
+    "true": 320
+  },
+  "status": {
+    "EXACT": 1482
+  },
+  "targetGeometry": "860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
+  "unresolvedRelativePredicates": [
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Drills-OFF.zip",
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:6"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~1",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Drills-OFF.zip",
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:7"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-1",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Drills-OFF.zip",
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/cast.mcfunction:8"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Drills-OFF.zip",
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:cave_air",
+      "pack": "ORIGINS-Canonical-Drills-OFF.zip",
+      "source": "ORIGINS-Canonical-Drills-OFF.zip:data/origins_canonical_drills/function/trace.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:2"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~1",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~1.7",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/clear_column.mcfunction:4"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "#origins_canonical_rift_ring:landing",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:1"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "#origins_canonical_rift_ring:landing",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:2"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "#origins_canonical_rift_ring:landing",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "#origins_canonical_rift_ring:landing",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:4"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "#origins_canonical_rift_ring:landing",
+      "pack": "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+      "source": "ORIGINS-Canonical-Rift-Ring-OFF.zip:data/origins_canonical_rift_ring/function/landing.mcfunction:5"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:cyan_terracotta",
+      "pack": "ORIGINS-Iceglass-Observation-Private.zip",
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:1"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:copper_block",
+      "pack": "ORIGINS-Iceglass-Observation-Private.zip",
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:2"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:copper_block",
+      "pack": "ORIGINS-Iceglass-Observation-Private.zip",
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:copper_block",
+      "pack": "ORIGINS-Iceglass-Observation-Private.zip",
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:4"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "#origins_iceglass_optics:passable",
+      "pack": "ORIGINS-Iceglass-Observation-Private.zip",
+      "source": "ORIGINS-Iceglass-Observation-Private.zip:data/origins_iceglass_optics/function/ray.mcfunction:5"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~-0.1",
+        "~"
+      ],
+      "expected": "minecraft:polished_andesite",
+      "pack": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip",
+      "source": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip:data/origins_private_rogue_sidestep/function/column.mcfunction:2"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip",
+      "source": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip:data/origins_private_rogue_sidestep/function/column.mcfunction:3"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~1",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip",
+      "source": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip:data/origins_private_rogue_sidestep/function/column.mcfunction:4"
+    },
+    {
+      "coordinate": [
+        "~",
+        "~1.8",
+        "~"
+      ],
+      "expected": "minecraft:air",
+      "pack": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip",
+      "source": "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip:data/origins_private_rogue_sidestep/function/column.mcfunction:5"
+    }
+  ],
+  "visualApproval": false
+}

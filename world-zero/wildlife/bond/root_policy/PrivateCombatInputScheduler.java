@@ -10,14 +10,14 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SHADOW_OUT("F022",Role.ROGUE,4), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3);
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
     enum Direction { NONE, LEFT, RIGHT, BACK }
-    enum Phase { START, FINISH }
-    enum Effect { STARTED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
-    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum Phase { START, FINISH, PULSE }
+    enum Effect { STARTED, MORE_PULSES, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
     record Scope(Object server,Object world,Object actor,Object connection,Object session,Object life,Object profile,
                  Object room,Object bond,UUID account,UUID specimen,String family,Role role,Object affinity){
         boolean valid(){return server!=null&&world!=null&&actor!=null&&connection!=null&&session!=null&&life!=null&&profile!=null&&room!=null
@@ -46,16 +46,16 @@ final class PrivateCombatInputScheduler {
     private final Thread worker=Thread.currentThread();private final boolean enabled;
     private final HashSet<UUID> ids=new HashSet<>();private final IdentityHashMap<Object,Boolean> events=new IdentityHashMap<>();
     private Cue pending,dispatching;private Phase dispatchPhase;private int dispatchTick=-1,clock=-1;
-    private boolean began,busy,closed;
+    private boolean began,busy,closed;private int pulseOrdinal,nextPulseTick=-1;
     PrivateCombatInputScheduler(boolean enabled){this.enabled=enabled;}
     private static boolean real(UUID id){return id!=null&&!id.equals(new UUID(0,0));}
     private boolean current(int t){return enabled&&!closed&&Thread.currentThread()==worker&&t>=0&&t>=clock;}
-    private void release(boolean cancel){var c=pending;pending=null;boolean didBegin=began;began=false;
+    private void release(boolean cancel){var c=pending;pending=null;boolean didBegin=began;began=false;pulseOrdinal=0;nextPulseTick=-1;
         if(cancel&&didBegin&&c!=null)try{c.handler.cancel();}catch(RuntimeException|LinkageError unknown){closed=true;}}
     private static Stage no(State s){return new Stage(s,null);}
     private boolean expire(int t){
         if(pending==null)return false;
-        if(t>(began?pending.due:pending.start)){release(true);return true;}
+        if(t>(began?(pulseOrdinal>0?nextPulseTick:pending.due):pending.start)){release(true);return true;}
         return false;
     }
     Stage stage(Scope s,Request r,Handler h,int t){
@@ -67,7 +67,7 @@ final class PrivateCombatInputScheduler {
             if(!pending.scope.same(s)){release(true);return no(State.STALE);}
             return no(State.BUSY);
         }
-        if(r==null||!r.valid(s)||h==null||h.skill()!=r.skill||t>Integer.MAX_VALUE-r.skill.windup)return no(State.INVALID);
+        if(r==null||!r.valid(s)||h==null||h.skill()!=r.skill||t>Integer.MAX_VALUE-r.skill.windup-(r.skill==Skill.SPIKE_VOLLEY?9:0))return no(State.INVALID);
         if(ids.contains(r.id)||events.containsKey(r.nativeAcceptedEvent))return no(State.REPLAY);
         if(ids.size()>=65536){close();return no(State.OFF);}
         ids.add(r.id);events.put(r.nativeAcceptedEvent,Boolean.TRUE);
@@ -80,7 +80,13 @@ final class PrivateCombatInputScheduler {
         if(cue==null||pending!=cue||phase==null)return State.REPLAY;
         if(!cue.scope.same(s)||!cue.request.same(currentRequest)){release(true);return State.STALE;}
         if(phase==Phase.START){if(began||t!=cue.start)return State.REPLAY;}
-        else{if(!began||cue.request.skill.windup==0)return State.REPLAY;if(t<cue.due)return State.WAIT;if(t!=cue.due){release(true);return State.EXPIRED;}}
+        else if(phase==Phase.FINISH){
+            if(!began||cue.request.skill.windup==0||pulseOrdinal>0)return State.REPLAY;
+            if(t<cue.due)return State.WAIT;if(t!=cue.due){release(true);return State.EXPIRED;}
+        }else{
+            if(!began||cue.request.skill!=Skill.SPIKE_VOLLEY||pulseOrdinal<1||pulseOrdinal>3)return State.REPLAY;
+            if(t<nextPulseTick)return State.WAIT;if(t!=nextPulseTick){release(true);return State.EXPIRED;}
+        }
         // Consume exact phase before entering any root-specific native callback.
         busy=true;dispatching=cue;dispatchPhase=phase;dispatchTick=t;
         if(phase==Phase.START)began=true;
@@ -88,13 +94,22 @@ final class PrivateCombatInputScheduler {
             var effect=cue.handler.execute(cue,phase,t);
             if(closed||dispatching!=cue||pending!=cue)return State.UNKNOWN;
             if(effect==Effect.STARTED&&phase==Phase.START&&cue.request.skill.windup>0)return State.STARTED;
-            if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase==Phase.FINISH||cue.request.skill.windup==0)){
+            if(effect==Effect.MORE_PULSES&&cue.request.skill==Skill.SPIKE_VOLLEY&&phase!=Phase.START&&pulseOrdinal<3){
+                pulseOrdinal++;nextPulseTick=t+3;return State.PULSING;
+            }
+            if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase!=Phase.START||cue.request.skill.windup==0)){
                 release(false);return effect==Effect.APPLIED?State.APPLIED:State.NO_CHANGE;
             }
-            if(effect==Effect.REFUSED){release(phase==Phase.FINISH);return State.REFUSED;}
+            if(effect==Effect.REFUSED){release(phase!=Phase.START);return State.REFUSED;}
             release(true);closed=true;return State.UNKNOWN;
         }catch(RuntimeException|LinkageError uncertain){release(true);closed=true;return State.UNKNOWN;}
         finally{dispatching=null;dispatchPhase=null;dispatchTick=-1;busy=false;}
+    }
+    int expectedTick(Cue cue,Phase phase){
+        if(Thread.currentThread()!=worker||closed||pending!=cue||cue==null||phase==null)return -1;
+        if(phase==Phase.START)return cue.start;
+        if(phase==Phase.FINISH)return pulseOrdinal==0?cue.due:-1;
+        return cue.request.skill==Skill.SPIKE_VOLLEY&&pulseOrdinal>0?nextPulseTick:-1;
     }
     boolean dispatchWitness(Object exactCue,Skill skill,Phase phase,int tick,Scope current){
         return Thread.currentThread()==worker&&enabled&&!closed&&busy&&dispatching==exactCue&&dispatching!=null&&dispatching.request.skill==skill

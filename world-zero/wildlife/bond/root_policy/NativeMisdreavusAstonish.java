@@ -136,8 +136,11 @@ final class NativeMisdreavusAstonish {
             var src=actor.method_48923().method_48802(actor);
             if(!src.method_49708(class_8111.field_42320)||src.method_5526()!=actor||src.method_5529()!=actor)return Commit.REFUSED;
             // This exact exclusive pending attack is the only stock write. Do not separately emit a Ghost hit.
+            var fieldBefore=NativeWildDamageEvidence.observe(world,now.scope.victim,f.hit().tick(),true);
+            if(fieldBefore==null||fieldBefore.worldHealth()!=now.health||fieldBefore.worldAbsorption()!=now.absorption)return Commit.REFUSED;
             boolean did=now.scope.victim.method_5643(src,amount);
-            if(!live(f.hit().tick())||now.scope.victim.method_37908()!=world||!NativeRattataSuckerPunch.confirmed(did,now.health,now.absorption,
+            var field=NativeWildDamageEvidence.settle(fieldBefore,NativeWildDamageEvidence.observe(world,now.scope.victim,f.hit().tick(),false));
+            if(field==null||!live(f.hit().tick())||now.scope.victim.method_37908()!=world||!NativeRattataSuckerPunch.confirmed(did,now.health,now.absorption,
                 now.scope.victim.method_6032(),now.scope.victim.method_6067(),amount)){
                 revoke();throw new IllegalStateException("ambiguous native Astonish impact");
             }

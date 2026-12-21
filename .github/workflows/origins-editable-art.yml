@@ -155,11 +155,14 @@ jobs:
           python3 -m unittest discover -s world-zero/art/iconic_inventory_readability -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/moltres_signature_icon_review -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/signed_early_realm_icon_review -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/signed_drop_held_32_detail -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/zapdos_signature_icon_review -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/overlap_form_corrections -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/overlap_form_corrections_batch2 -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/regional_optional_profession_icons -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/early_bond_skill_glyphs_review -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/early_bond_skill_glyphs_batch2 -p 'test_*.py'
+          python3 -m unittest discover -s world-zero/art/stage2_early_root_skill_glyphs -p 'test_*.py'
           python3 -m unittest discover -s world-zero/art/class_trial_talent_pairs -p 'test_*.py'
           python3 -m unittest test_lullaby_microphone_review_v2
           python3 world-zero/art/lullaby_microphone_review_v2.py "$ORIGINS_ART_CATALOG" "$RUNNER_TEMP/ORIGINS-Lullaby-Microphone-V2-Review.zip"

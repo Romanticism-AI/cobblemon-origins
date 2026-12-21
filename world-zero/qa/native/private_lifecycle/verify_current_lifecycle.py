@@ -15,7 +15,7 @@ def sha(path):return sha256(path.read_bytes()).hexdigest()
 def need(ok,why):
     if not ok:raise ValueError(why)
 
-def verify(base,archive,java='java',expanded=None):
+def verify(base,archive,java='java',expanded=None,successor=None):
     need(sha(archive)==CURRENT,'exact current reviewed rehearsal required')
     pins={n:base/(n+'.jar') for n in ('mojang','loader','intermediary','fabric')}
     for n,p in pins.items():need(sha(p)==PINS[n],'incorrect '+n)
@@ -62,10 +62,13 @@ def verify(base,archive,java='java',expanded=None):
         for klass,args in [('ExpandedRehearsalAdmissionTest',[]),('FabricExpandedCombatLifecycleClosedTest',[str(expanded.resolve())] if expanded else [])]:
             reports.append(subprocess.check_output([java,'-cp',cp(out,runtime,pins['loader']),
                 'origins.qa.lifecycle.'+klass,*args],cwd=root,text=True,timeout=25).strip())
+        for klass,args in [('SuccessorRehearsalAdmissionTest',[]),('FabricSuccessorCombatLifecycleClosedTest',[str(successor.resolve())] if successor else [])]:
+            reports.append(subprocess.check_output([java,'-cp',cp(out,runtime,pins['loader']),
+                'origins.qa.lifecycle.'+klass,*args],cwd=root,text=True,timeout=25).strip())
         return {'schema':'origins/current-lifecycle-compile/1','archive':CURRENT,'derivedReference':sha(runtime),
                 'source':{p.name:sha(p) for p in sorted(HERE.glob('*.java'))},
                 'typedCompiled':True,'tests':reports,'currentAuthorityProvided':False,
-                'serverStarted':False,'authenticatedClientObserved':False,'callbackRegistered':False,'expandedArchiveChecked':expanded is not None}
+                'serverStarted':False,'authenticatedClientObserved':False,'callbackRegistered':False,'expandedArchiveChecked':expanded is not None,'successorArchiveChecked':successor is not None}
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('archive',type=Path);p.add_argument('--java',default='java');p.add_argument('--expanded-archive',type=Path);a=p.parse_args()
-    print(json.dumps(verify(a.inputs.resolve(),a.archive.resolve(),a.java,a.expanded_archive),indent=2))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('archive',type=Path);p.add_argument('--java',default='java');p.add_argument('--expanded-archive',type=Path);p.add_argument('--successor-archive',type=Path);a=p.parse_args()
+    print(json.dumps(verify(a.inputs.resolve(),a.archive.resolve(),a.java,a.expanded_archive,a.successor_archive),indent=2))

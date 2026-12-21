@@ -1,0 +1,469 @@
+{
+  "schema": "origins/stage2-early-root-skill-glyphs/1",
+  "unbound": true,
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "studies": [
+    {
+      "family": "F014",
+      "name": "Wicklight",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        ".....d33d.......",
+        ".....d3.d.......",
+        "....dd333dd.....",
+        "...d333333d.....",
+        "...d344443d.....",
+        "..d3455433d.....",
+        "..d3455433d.....",
+        "..d3444433d.....",
+        "..d3333333d.....",
+        ".ddddddddddd....",
+        ".......d6d......",
+        ".......ddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "493746",
+        "1": "76555d",
+        "2": "a98470",
+        "3": "d5b17b",
+        "4": "f0d08c",
+        "5": "f9e2a1",
+        "6": "8d70b1"
+      },
+      "proof": {
+        "opaque": 87,
+        "components": [
+          87
+        ],
+        "bounds": [
+          1,
+          1,
+          12,
+          14
+        ],
+        "rgbaSHA256": "19da2481b7837fb81687099e41d26cceddff3f23e632d9fa7337f01db0e49e95"
+      },
+      "reason": "Compact lantern glow silhouette with lavender glint; no active light placement."
+    },
+    {
+      "family": "F014",
+      "name": "Flash Fire",
+      "size": 16,
+      "rows": [
+        "................",
+        ".........dd.....",
+        "........d54d....",
+        "........d554d...",
+        ".......d5543d...",
+        "....ddd5543dd...",
+        "...d6665543dd...",
+        "..d666554332d...",
+        "..d666654332d...",
+        "..d667665432d...",
+        "...d66764332d...",
+        "...d6676332d....",
+        "....d666633d....",
+        ".....d66632d....",
+        "......ddd.......",
+        "................"
+      ],
+      "palette": {
+        "d": "4a383b",
+        "1": "855147",
+        "2": "ba7247",
+        "3": "eca55c",
+        "4": "f5cf83",
+        "5": "fdf0b8",
+        "6": "64566a",
+        "7": "a88f96"
+      },
+      "proof": {
+        "opaque": 106,
+        "components": [
+          106
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "dd56e6ee3fab63623b3a624276b94014d455de7ae12e11317620aa76fcf20f7a"
+      },
+      "reason": "Dark angled defense plate with compressed warm flame rising above right edge; indicates defensive Fire motif without magnitude or activation claim."
+    },
+    {
+      "family": "F015",
+      "name": "Shadow Slip",
+      "size": 16,
+      "rows": [
+        "................",
+        ".........dddd...",
+        "........d443d...",
+        ".......d4432d...",
+        "......d4432d....",
+        ".....d44321d....",
+        ".....d443221d...",
+        "....d443221d....",
+        "...d443221d.....",
+        "..d443221d......",
+        ".d433221d.......",
+        "..d33321dd......",
+        "...ddddddd......",
+        ".d5ddd..........",
+        ".ddd............",
+        "................"
+      ],
+      "palette": {
+        "d": "352e48",
+        "1": "57516f",
+        "2": "8276a1",
+        "3": "b2a0c7",
+        "4": "e0d5eb",
+        "5": "7368a0"
+      },
+      "proof": {
+        "opaque": 91,
+        "components": [
+          91
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          15
+        ],
+        "rgbaSHA256": "073483df056881c0469669250be9c7f714ebeb612c554e16cfc98b4a04b681e9"
+      },
+      "reason": "Low sweeping violet shadow silhouette with separate trailing streak; no invisibility promise."
+    },
+    {
+      "family": "F015",
+      "name": "Slipstream",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......dddddd...",
+        ".....dd4444dd...",
+        "....d4443332d...",
+        "...d43333322d...",
+        "..d433dddddd....",
+        ".d433d..........",
+        ".d43d...........",
+        "..d43ddd5d......",
+        "...d433335d.....",
+        "....d333335d....",
+        ".....d32222d....",
+        "......dddddd....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3b3550",
+        "1": "635d88",
+        "2": "9485b9",
+        "3": "c4b1dc",
+        "4": "eee0f4",
+        "5": "7c8fb1"
+      },
+      "proof": {
+        "opaque": 89,
+        "components": [
+          89
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "ab5c2d90ec21ec3853b1ae94e429941f4931ed6a621bc6fc2715546ed54d9843"
+      },
+      "reason": "Curving stream/air arc with pale leading line, unlike dense shadow slip crescent."
+    },
+    {
+      "family": "F016",
+      "name": "Shell Guard",
+      "size": 16,
+      "rows": [
+        "................",
+        "...dddddddd.....",
+        "..d55544443d....",
+        ".d555544432d....",
+        ".d554543332d....",
+        ".d554543432d....",
+        "..d544434322d...",
+        "..d543433322d...",
+        "...d54343322d...",
+        "....d443332d....",
+        ".....d33322d....",
+        "......d322d.....",
+        ".......ddd......",
+        "............d6d.",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3a4e5d",
+        "1": "617d91",
+        "2": "96b1ba",
+        "3": "c9d7cb",
+        "4": "f0e4c9",
+        "5": "fff1dc",
+        "6": "6baac2"
+      },
+      "proof": {
+        "opaque": 109,
+        "components": [
+          3,
+          106
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          14
+        ],
+        "rgbaSHA256": "8949e032e3686ba114c9a8c859a7b476deb4a94a8ff7249587f9b1812c5c92fb"
+      },
+      "reason": "Wide shell-shaped frontal protection and short water-blue glint; no guard value or actual blocking claimed."
+    },
+    {
+      "family": "F016",
+      "name": "Scalchop Habit",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......ddddd....",
+        "......d5554d....",
+        ".....d55443d....",
+        ".....d54432d....",
+        "....d44332d.....",
+        "...d443321d.....",
+        "...d433321d.....",
+        "....d33221d.....",
+        ".....d221dd.....",
+        "......ddd.......",
+        "..d6d.d6d.d6d...",
+        "..ddd.ddd.ddd...",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "3d505d",
+        "1": "638799",
+        "2": "92adb6",
+        "3": "c9d6cc",
+        "4": "eaddbf",
+        "5": "f4e9d0",
+        "6": "6ea5bb"
+      },
+      "proof": {
+        "opaque": 82,
+        "components": [
+          6,
+          6,
+          70
+        ],
+        "bounds": [
+          2,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "a0976d7dd10ba4c94e44f043ea363703617f8d24e09678808b153cadc86fe27f"
+      },
+      "reason": "Single scallop-shaped token plus three separate blue rhythm markers, not an attack damage number."
+    },
+    {
+      "family": "F017",
+      "name": "Tide Slide",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddd.......",
+        "....d5543d......",
+        "...d5543d.......",
+        "...d443322d.....",
+        "..d4433332d.....",
+        ".d43333221d.....",
+        ".dddddddddd.....",
+        "..d555544443d...",
+        "...d544444332d..",
+        "....d43333322d..",
+        ".....d222211d...",
+        "......ddddd.....",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "334c65",
+        "1": "5b83aa",
+        "2": "87b8d4",
+        "3": "b5dfec",
+        "4": "e6f7f6",
+        "5": "8a7056"
+      },
+      "proof": {
+        "opaque": 98,
+        "components": [
+          98
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "0f38a6448706a9fef0d12939bff66d289b6f7fcfeb29c461cf6e0ce433b463fe"
+      },
+      "reason": "Blue gliding boot over long wave strip, distinguishes water movement from whirlpool and stepping."
+    },
+    {
+      "family": "F017",
+      "name": "Sure-footed",
+      "size": 16,
+      "rows": [
+        "................",
+        "......ddd.......",
+        ".....d444d......",
+        ".....d443d......",
+        ".....d443d......",
+        ".....d433dd.....",
+        "....d43332d.....",
+        "...d433322d.....",
+        "..d4333221d.....",
+        "..d3332211d.....",
+        "...dddddddd.....",
+        ".d6666666666d...",
+        ".dddddddddddd...",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "364d62",
+        "1": "53799b",
+        "2": "83a8c5",
+        "3": "b9d6e1",
+        "4": "e0eeed",
+        "5": "c9b17e",
+        "6": "b69a68"
+      },
+      "proof": {
+        "opaque": 89,
+        "components": [
+          89
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          13
+        ],
+        "rgbaSHA256": "f9a63ccc22f9a108ce21884efdb8b250641b4807b9a87117d4550e55cc5ddd47"
+      },
+      "reason": "Boot firmly on flat neutral base; no displacement or speed effect assigned."
+    },
+    {
+      "family": "F018",
+      "name": "Synchronize Ward",
+      "size": 16,
+      "rows": [
+        "................",
+        "..ddddd.ddddd...",
+        ".d4444d4444d....",
+        ".d4433d3344d....",
+        ".d4333d3334d....",
+        "..d4333d333d....",
+        "..d4333d333d....",
+        "...d3333d33d....",
+        "....d36663d.....",
+        ".....d3663d.....",
+        "......d33d......",
+        "......ddd.......",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "4b3f5e",
+        "1": "7b6797",
+        "2": "a99ac4",
+        "3": "d2c4e3",
+        "4": "f1e3f2",
+        "5": "8dc6c0",
+        "6": "b0ded0"
+      },
+      "proof": {
+        "opaque": 92,
+        "components": [
+          92
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          12
+        ],
+        "rgbaSHA256": "007dd43b8d477b354e1dd5ceb05e2d778dcdfcbd5a7e5f42e4d20a7d4855bea4"
+      },
+      "reason": "Two intersecting pale violet protective planes linked by mint center, distinct from a single circular ward."
+    },
+    {
+      "family": "F018",
+      "name": "Empathic Sense",
+      "size": 16,
+      "rows": [
+        "................",
+        "...ddd..ddd.....",
+        "..d444dd444d....",
+        ".d444444444d....",
+        ".d444444344d....",
+        ".d444443444d....",
+        "..d44444444d....",
+        "...d444444d.....",
+        "....d44444d.....",
+        ".....d444d......",
+        "......ddd.......",
+        ".........d66d...",
+        "........d666d...",
+        ".........ddd....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "58425d",
+        "1": "956f9b",
+        "2": "c08fbd",
+        "3": "e3b4d4",
+        "4": "f2d6e8",
+        "5": "94bcb8",
+        "6": "bfe5d6"
+      },
+      "proof": {
+        "opaque": 94,
+        "components": [
+          12,
+          82
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "9b1c334f847e8194b281bca7fb3e2f978cb922f0de7e4b34efe6847a414269f0"
+      },
+      "reason": "Soft linked-heart cue with mint secondary point; no healing transfer or passive arithmetic encoded."
+    }
+  ]
+}

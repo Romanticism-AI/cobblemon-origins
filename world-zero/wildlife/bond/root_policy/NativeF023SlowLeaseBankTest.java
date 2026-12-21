@@ -1,0 +1,36 @@
+package origins.partybond.root;
+
+import java.util.UUID;
+import net.minecraft.class_1324;
+import net.minecraft.class_155;
+import net.minecraft.class_2966;
+import net.minecraft.class_5134;
+import static origins.partybond.root.NativeF023SlowLeaseBank.*;
+
+final class NativeF023SlowLeaseBankTest {
+    static void ok(boolean x){if(!x)throw new AssertionError();}
+    public static void main(String[] args){
+        class_155.method_36208();class_2966.method_12851();
+        Object world=new Object(),room=new Object(),entity=new Object();
+        class_1324 a=new class_1324(class_5134.field_23719,x->{});
+        a.method_6192(.5);var target=new Target(world,entity,UUID.randomUUID(),room,a,true);
+        boolean[] valid={true};var auth=new Authority(){
+            public boolean tick(Object w,int t){return w==world&&t>=0;}
+            public boolean current(Target t,int x){return valid[0]&&t.same(target);}
+        };
+        var bank=new NativeF023SlowLeaseBank(true,world,auth);
+        ok(bank.apply(target,8,20,10)==Result.APPLIED&&Math.abs(a.method_6194()-.46)<1e-12);
+        ok(bank.advance(11));ok(bank.apply(target,15,40,11)==Result.APPLIED&&Math.abs(a.method_6194()-.425)<1e-12);
+        ok(bank.apply(target,8,20,11)==Result.KEPT&&Math.abs(a.method_6194()-.425)<1e-12);
+        for(int i=12;i<51;i++)ok(bank.advance(i));
+        ok(Math.abs(a.method_6194()-.425)<1e-12&&bank.advance(51)&&a.method_6194()==.5);
+        ok(bank.apply(target,8,20,51)==Result.APPLIED);
+        valid[0]=false;ok(bank.advance(52)&&a.method_6194()==.5);valid[0]=true;
+        ok(bank.apply(target,15,40,52)==Result.APPLIED&&!bank.advance(54)&&a.method_6194()==.5);
+        ok(bank.apply(target,15,40,54)==Result.OFF);
+        bank=new NativeF023SlowLeaseBank(true,world,auth);
+        ok(bank.apply(target,15,20,100)==Result.REFUSED&&bank.apply(target,15,40,100)==Result.APPLIED);
+        bank.close();ok(a.method_6194()==.5);
+        System.out.println("PASS F023 exact native temporary strongest-only ledger, no refresh, inclusive expiry, invalidation, missed tick and close cleanup");
+    }
+}
