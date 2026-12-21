@@ -72,6 +72,10 @@ final class GuardianMultiRoster {
         return new PokemonBattleActor(s.pokemon().getUuid(),new BattlePokemon(s.pokemon(),s.pokemon(),
             new ArrayList<>(),new ArrayList<>()),distance,new RandomBattleAI());
     }
+    boolean stillReady(Prepared prepared){
+        try{return spent&&prepared!=null&&ready(prepared.reservation(),prepared.first(),prepared.second());}
+        catch(RuntimeException|LinkageError denied){return false;}
+    }
     Optional<Prepared> prepare(GuardianMultiEvidence.Reservation r,Lead first,Lead second){
         if(spent)return Optional.empty();
         try{

@@ -41,7 +41,7 @@ final class NativeWildDamageEvidence {
         if(w==null||e==null||tick<0||!w.method_8503().method_18854()||w.method_8503().method_3780()!=tick||e.method_37908()!=w
             ||e.getBattleId()!=null||e.isBattling()||e.isBattleClone()||e.method_6139()!=null
             ||prior&&(!e.method_5805()||e.method_31481()||w.method_14190(e.method_5667())!=e))return null;
-        var p=e.getPokemon();if(p==null||p.getEntity()!=e||p.isBattleClone()||p.isPlayerOwned()||p.getOwnerUUID()!=null
+        var p=e.getPokemon();if(p==null||p.getEntity()!=e||p.isBattleClone()||p.isPlayerOwned()||p.isNPCOwned()||p.getOwnerUUID()!=null
             ||p.getOriginalTrainer()!=null||p.getStoreCoordinates().get()!=null)return null;
         float hp=e.method_6032(),abs=e.method_6067();
         if(!Float.isFinite(hp)||!Float.isFinite(abs)||hp<0||abs<0||prior&&hp<=0||p.getMaxHealth()<=0

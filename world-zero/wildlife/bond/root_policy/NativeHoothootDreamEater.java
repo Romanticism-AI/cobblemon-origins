@@ -75,7 +75,7 @@ final class NativeHoothootDreamEater {
     private boolean target(PokemonEntity e,boolean alive){
         if(e==null||e.method_37908()!=world||e.method_31481()||world.method_14190(e.method_5667())!=e||alive&&!e.method_5805()
             ||e.getBattleId()!=null||e.isBattling()||e.isBattleClone())return false;
-        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&p.getOwnerUUID()==null
+        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&!p.isNPCOwned()&&p.getOwnerUUID()==null
             &&p.getOriginalTrainer()==null&&p.getStoreCoordinates().get()==null;
     }
     private Read root(Scope s,int tick){

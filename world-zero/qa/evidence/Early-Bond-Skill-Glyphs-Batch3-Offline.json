@@ -1,0 +1,68 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "slotOrEffectClaimed": false,
+  "stockFreeBoardSHA256": "3f78b9d08ff5dc3c4a74a7d87a766b2fd53ea706de3d252449b431ecab01f40c",
+  "items": [
+    {
+      "family": "F004",
+      "species": "Pidgey",
+      "name": "Keen Eye",
+      "rgbaSHA256": "bc255ff753d7187b36f7c4f8922d0cf2489af8080e5494fb3ef6a8fae0fa4d57",
+      "reason": "Targeting reticle around open amber bird eye; outline stays distinct from eye-only venoms and invisibility.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F004",
+      "species": "Pidgey",
+      "name": "Quick Attack",
+      "rgbaSHA256": "6b2baceeb07b82be66f42f7247ad3f71d3bfcc741692e5dd3d04fece6afe75f7",
+      "reason": "Long pointed forward sweep and separate speed trail, distinct from Blink portal.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F010",
+      "species": "Chingling",
+      "name": "Harmonic Resonance",
+      "rgbaSHA256": "982d2b6852c9ea31d23b9d9b6e2c45819a37758a85197b0a209740cc4ea39f95",
+      "reason": "Central resonance pulse framed by outward paired waves, unlike circular protection ward.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F010",
+      "species": "Chingling",
+      "name": "Helping Hand",
+      "rgbaSHA256": "5ab6bf654360c1e34e3767ba78e63b8de8ea04356445101a6c3ae1156ca00eb4",
+      "reason": "One pale raised palm with stepped fingers and thumb, a second offset lavender palm behind; shared aid rather than protective shield.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F011",
+      "species": "Cleffa",
+      "name": "Cute Charm",
+      "rgbaSHA256": "e9f3673ed24b83addabd422df04415cfe49e03d0ef09bbb4e72d290e7f7567f8",
+      "reason": "Pink rounded heart with paired small glints; no procedural shield or party status implied.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    },
+    {
+      "family": "F011",
+      "species": "Cleffa",
+      "name": "Lunar Reprisal",
+      "rgbaSHA256": "0d7cd49fe14c4fbbf6f9f7a4a1a669df66009491fd274f5e4d46f23b0bd47512",
+      "reason": "Pale lunar crescent cut by a separate returning rose-purple strike, distinct from passive heart.",
+      "runtimeBinding": false,
+      "visualApproval": false,
+      "slotOrEffectClaimed": false
+    }
+  ]
+}

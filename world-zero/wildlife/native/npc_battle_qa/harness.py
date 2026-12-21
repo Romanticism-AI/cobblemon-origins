@@ -74,7 +74,7 @@ def stage(cache, jdk, out, port, source=HERE):
                         source.parent/'NpcBattleProgress.java', source.parent/'DeferredNativeNpcChoice.java',
                         source/'PrivateNpcBattleBoot.java',
                         *(source.parent/'signed_population'/f'SignedPopulation{name}.java' for name in
-                          ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat'))], check=True)
+                          ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat','LateMap','FinalMap'))], check=True)
         out.mkdir(mode=0o700)
         try:
             for path in files(cache):

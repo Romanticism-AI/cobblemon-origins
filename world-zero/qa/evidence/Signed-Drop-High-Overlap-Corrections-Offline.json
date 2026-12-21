@@ -1,0 +1,128 @@
+{
+  "reviewOnly": true,
+  "priorPreviewReplaced": false,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "retainedHeldAlternatives": [
+    {
+      "name": "Grainstone",
+      "rawRGBA": "f9d1acad9d9c28052e8dcce5e67f9ad689859d60c5d271f8bd76f3f89cc5509a"
+    },
+    {
+      "name": "Magma Nodule",
+      "rawRGBA": "e7125063f730f396455ecf92eb8f81e69b02dd9e5a650c5697b31ef6281fbc0c"
+    },
+    {
+      "name": "Night Pollen",
+      "rawRGBA": "b087fa4ad03b82f21b6d887333fb71f0215921b22b069925a627b5635a33a568"
+    },
+    {
+      "name": "Scree Chip",
+      "rawRGBA": "2483605c0eb87cc4959316a40290f53e700b7daed71e50b117366794ad30d441"
+    }
+  ],
+  "alphaMetricIsNotArtApproval": true,
+  "pairs": [
+    {
+      "a": "Basalt Fleck",
+      "b": "Crag Flake",
+      "priorAlphaJaccard": 0.9863,
+      "candidateAlphaJaccard": 0.78
+    },
+    {
+      "a": "Magma Nodule",
+      "b": "Polar Core",
+      "priorAlphaJaccard": 0.9727,
+      "candidateAlphaJaccard": 0.8504
+    },
+    {
+      "a": "Emberglass Bead",
+      "b": "Venom Seal",
+      "priorAlphaJaccard": 0.9655,
+      "candidateAlphaJaccard": 0.7456
+    },
+    {
+      "a": "Duneglass Lens",
+      "b": "Worry Pebble",
+      "priorAlphaJaccard": 0.957,
+      "candidateAlphaJaccard": 0.6792
+    },
+    {
+      "a": "Dry Spark Dust",
+      "b": "Night Pollen",
+      "priorAlphaJaccard": 0.9316,
+      "candidateAlphaJaccard": 0.8
+    },
+    {
+      "a": "Grainstone",
+      "b": "Scree Chip",
+      "priorAlphaJaccard": 0.9286,
+      "candidateAlphaJaccard": 0.561
+    }
+  ],
+  "items": [
+    {
+      "family": "F078",
+      "name": "Basalt Fleck",
+      "category": "common_specific",
+      "priorRGBA": "4fc3352a416c9fff00a1f70fcf8db38776689fe2494cd7dc54649642e3e5bd89",
+      "candidateRGBA": "c63556b919d603fab3424a1944a9433bd52202764c3cfdb07c329953771d6e21",
+      "reason": "Chunky dark irregular basalt flake with coarse split face, broad rough host shape distinct from thin pale Crag Flake.",
+      "visualHold": true
+    },
+    {
+      "family": "F064",
+      "name": "Crag Flake",
+      "category": "common_specific",
+      "priorRGBA": "317a35b400bc7e60d9da37e8dbf5c6d2279d85b3d3cd532a6855d0bf3a424ad5",
+      "candidateRGBA": "a172def14f61419c9586587706ea064748adf41a990b29a4e7317ac9af66c5a6",
+      "reason": "Flat sedimentary pale mountain sliver with long visible layered cleavage; outline shallow and elongated rather than jagged dark block.",
+      "visualHold": true
+    },
+    {
+      "family": "F047",
+      "name": "Polar Core",
+      "category": "rare_signature",
+      "priorRGBA": "9b0a68f46c7e775380bb3427af4900ab591c3083db4a8731c9c3ca72a73f05f9",
+      "candidateRGBA": "47fc23a63da6580e806f70fd72908c3378442b31ea7c002cd6377dabde16ff7e",
+      "reason": "Compact ferrous polarized core with two visibly distinct embedded pole bands and squared shoulder; not a glowing magma pebble.",
+      "visualHold": true
+    },
+    {
+      "family": "F039",
+      "name": "Venom Seal",
+      "category": "rare_signature",
+      "priorRGBA": "0b7574736e5bb0c573f8272b86f900fe4607c7562b07e4af62bf864408fb95c5",
+      "candidateRGBA": "1a5739ef3577248ed08c8c929f6b5800989c5217515d4c75a98750804b814465",
+      "reason": "Stamped wax seal with central olive venom mark and irregular lower wax tail, not a round bead with tiny glint.",
+      "visualHold": true
+    },
+    {
+      "family": "F082",
+      "name": "Duneglass Lens",
+      "category": "rare_signature",
+      "priorRGBA": "d27f5c162f6be76308607e78376bd84caf88d18bcf17c16f7cf6ee1f7a39a78b",
+      "candidateRGBA": "d2001cdbab4aaef62cc5678bf0f36fd575353bdec489923540005e9dfec49aa0",
+      "reason": "Broad shallow amber optical lens with long reflective facet and dark lower rim, not round Worry Pebble.",
+      "visualHold": true
+    },
+    {
+      "family": "F050",
+      "name": "Dry Spark Dust",
+      "category": "common_specific",
+      "priorRGBA": "a68e32d2b8bac917375718f1720dc1c6c8277b238e1298bdba0e08bebf3d8431",
+      "candidateRGBA": "cbfc4ec37b8d24db3a73bd6d8167d17d4efb05653d529a39252f7ca94236e9a4",
+      "reason": "Broad low bed of ochre dust grains with three separate bright coarse clusters; not tall pale soft pollen puff.",
+      "visualHold": true
+    }
+  ],
+  "stockFreeComparisonSHA256": "57a75cee0d117f7aee06467778408acefcdde567b626679959f51b32df623d35",
+  "actualVisualJudgment": {
+    "Basalt Fleck/Crag Flake": "Dark chunky mineral fragment vs pale flat cleavage flake; still generic stone types.",
+    "Magma Nodule/Polar Core": "Retained split molten core alt contrasts white ferrous polarity plates. Generic magnet/capsule ambiguity remains.",
+    "Emberglass Bead/Venom Seal": "Wax teardrop with stamped olive mark clearly departs from orange bead; seal can still read shield.",
+    "Duneglass Lens/Worry Pebble": "Horizontal optical wafer vs round comfort stone; lens still can read amber ingot at 1x.",
+    "Dry Spark Dust/Night Pollen": "Low coarse dust mound and detached spark versus soft lavender retained pollen; dust may read crown/bowl.",
+    "Grainstone/Scree Chip": "Retained layered sediments vs flat jagged light flake, distinguishable shape before color."
+  }
+}

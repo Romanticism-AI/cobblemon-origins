@@ -1,0 +1,234 @@
+{
+  "schema": "origins/signed-drop-high-overlap-batch2/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F087",
+      "name": "Sealed Spore Pearl",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        ".....d4432d.....",
+        "....d44332d.....",
+        "...d443332d.....",
+        "...d443332d.....",
+        "..d4436332d.....",
+        "..d4436332d.....",
+        "..d4436332d.....",
+        "...d433632d.....",
+        "...d433632d.....",
+        "....d33321d.....",
+        ".....d221dd.....",
+        "......dddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "45483b",
+        "1": "796a4e",
+        "2": "a18a65",
+        "3": "d1b78a",
+        "4": "e8d2a7",
+        "5": "f3e5bd",
+        "6": "7f8d5c"
+      },
+      "proof": {
+        "opaque": 93,
+        "components": [
+          93
+        ],
+        "bounds": [
+          2,
+          1,
+          11,
+          14
+        ],
+        "rgbaSHA256": "7b9bc9915615047414270574edf0b916b4e05b5b3878e2cf4c28b7838d73a013"
+      },
+      "reason": "Closed oval spore capsule with continuous binding seam and matte rind, unlike open gill cup of ordinary Spore Pearl."
+    },
+    {
+      "family": "F045",
+      "name": "Laminar Pearl",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddddd...",
+        "...dd55544ddd...",
+        "..d554444332d...",
+        ".d55544433321d..",
+        ".d44444333221d..",
+        ".d33333322211d..",
+        "..d2222222111d..",
+        "..d4444333221d..",
+        "...d333222211d..",
+        "....dddddddddd..",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "484b5c",
+        "1": "72798b",
+        "2": "a1abba",
+        "3": "c9d2d9",
+        "4": "e6e8e6",
+        "5": "f5edde"
+      },
+      "proof": {
+        "opaque": 113,
+        "components": [
+          113
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          11
+        ],
+        "rgbaSHA256": "afe0591c4b05fa7963ca9685510ef329e4859cd0d6bd18192b910bb2273d993c"
+      },
+      "reason": "Stacked thin nacreous pearl lamella, elongated low profile and two clear luster strata rather than a round cabochon/gem."
+    },
+    {
+      "family": "F077",
+      "name": "Clear Halite",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddddd...",
+        "....d55544432d..",
+        "...d555544332d..",
+        "..d5555443321d..",
+        "..d5544433321d..",
+        "..d5444433321d..",
+        "..d5444333221d..",
+        "..d4433332221d..",
+        "..d4333322211d..",
+        "..d333322111d...",
+        "...ddddddddd....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "41515d",
+        "1": "6e8998",
+        "2": "9bb8c6",
+        "3": "c5dce0",
+        "4": "e6eeea",
+        "5": "f9f9eb"
+      },
+      "proof": {
+        "opaque": 121,
+        "components": [
+          121
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          12
+        ],
+        "rgbaSHA256": "285325159a912778ef6fb9884eabcec34b1d0bdcd2e7e4420af9b4833ace929d"
+      },
+      "reason": "Transparent cuboid salt crystal with flat top bevel and vertical face; distinct from sea pearl or round ore."
+    },
+    {
+      "family": "F061",
+      "name": "Loam Plate",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddddd...",
+        "...dd666655dd...",
+        "..d666665544d...",
+        ".d6666554442d...",
+        ".d4444443332d...",
+        ".d3333333321d...",
+        "..d333332221d...",
+        "...d32222211d...",
+        "....d2222111d...",
+        ".....dddddddd...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "493b31",
+        "1": "73583f",
+        "2": "9e7a52",
+        "3": "c49d68",
+        "4": "dcc18c",
+        "5": "84985d",
+        "6": "b4be81"
+      },
+      "proof": {
+        "opaque": 103,
+        "components": [
+          103
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          11
+        ],
+        "rgbaSHA256": "b45703dcd61aea85bcd7e3f2398e9a7f53a7b24388e73cc90b45b2134f8af8fd"
+      },
+      "reason": "Rectangular compact soil slab with green moss top lens and brown layered edge, not rounded pearl or seed."
+    },
+    {
+      "family": "F066",
+      "name": "Sunpit Seed",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........dd....",
+        ".........d54d...",
+        ".......dd543d...",
+        "......d554132d..",
+        ".....d5541322d..",
+        "....d55413221d..",
+        "...d55413221d...",
+        "..d5541321d.....",
+        "..d443321d......",
+        "..d43321d.......",
+        "..d3321d........",
+        "..d21d..........",
+        "..dd............",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "543d35",
+        "1": "8d5b43",
+        "2": "b47e54",
+        "3": "d3a56b",
+        "4": "ebcd8d",
+        "5": "f6ddb1"
+      },
+      "proof": {
+        "opaque": 85,
+        "components": [
+          85
+        ],
+        "bounds": [
+          2,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "929db4a4dea338c0cea17cca14c24e821a3a713fd532521fd323cf1d928d4c12"
+      },
+      "reason": "Elongated woody almond-like sun seed with pointed end and dark husk seam, not a closed water pearl."
+    }
+  ]
+}

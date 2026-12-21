@@ -79,6 +79,7 @@ jobs:
           python3 -B world-zero/encounters/test_duo_enrollment.py
           python3 -B world-zero/encounters/test_canonical_party_admission.py -q
           python3 -B world-zero/encounters/native_pair/test_entrance_contract.py -q
+          python3 -B world-zero/encounters/native_pair/test_guardian_multi_arena.py -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_milestone_recovery.py' -q
           python3 -B -m unittest discover -s world-zero/encounters -p 'test_duo_ticket_lineage.py' -q
           python3 -B -m unittest discover -s world-zero/qa -p 'test_pristine_rehearsal_guards.py'
@@ -394,8 +395,8 @@ jobs:
           python3 "$S/build_private.py" --loader "$B/loader.jar" --javac "$(command -v javac)" --out "$B/private-guardian-OFF.jar"
           # The direct native NPC probe has a separate Cobblemon/Minecraft ABI classpath.
           javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" \
-            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest,WildDropEndObserver}.java \
-            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap}.java
+            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest,WildDropEndObserver,NativeBattleEndIngress}.java \
+            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap,SignedPopulationFinalMap}.java
           for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest NativeCaptureInspectionTest PrivateCaptureAuditJournalTest PrivatePaidCaptureJournalTest; do
             java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
           done
@@ -1016,7 +1017,7 @@ jobs:
           native=world-zero/wildlife/native
           javac -Xlint:all -Werror -d "$B/qa-retained-wild" \
             "$native"/RetainedWildLossObservation*.java "$native"/WildDropEndObserver.java "$native"/NativeBattleEndIngress.java \
-            "$native"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap}.java
+            "$native"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap,SignedPopulationFinalMap}.java
           java -cp "$B/qa-retained-wild" origins.nativeproof.RetainedWildLossObservationTest
           python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"

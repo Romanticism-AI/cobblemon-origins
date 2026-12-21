@@ -20,7 +20,7 @@ with TemporaryDirectory() as tmp:
     subprocess.run([a.javac,'-Werror','-Xlint:all','--release','21','-cp',str(a.loader),'-d',tmp,
                     str(here.parent/'WildDropEndObserver.java'),str(here.parent/'NativeBattleEndIngress.java'),str(here/'UncertifiedWildBoot.java'),
                     *(str(here.parent/'signed_population'/f'SignedPopulation{name}.java') for name in
-                      ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat'))],check=True)
+                      ('Site','Journal','IdentityFence','CaptureExclusion','DefeatEligibility','BoundDefeat','LateMap','FinalMap'))],check=True)
     with ZipFile(a.out,'x') as z:
         for file in [*sorted(classes.rglob('*.class')),here/'fabric.mod.json']:
             name = file.name if file.suffix=='.json' else file.relative_to(classes).as_posix()

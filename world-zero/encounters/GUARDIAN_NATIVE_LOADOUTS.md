@@ -266,3 +266,94 @@ staging this review does not advance the dungeon, mark a clear,
 grant a faction benefit or issue any reward. Production key and
 integration remain absent. A cross-language canonical HMAC
 vector and scheduler-workflow fixture SQLite tests are automated.
+
+A read-only `GuardianMultiSeatAuthority` candidate now binds the
+exact two pre-admitted player/session objects from the canonical
+paired controller to a separately supplied signed ticket. It
+revalidates the real native connection (online non-local),
+world/server thread/game mode/liveness, world clock and nonce
+expiry, arm/geometry/room/live scores, 21 frozen and current
+score fields per seat, class, death snapshot, and no prior return.
+Native `ocs_stage=4` means finished survey controls only; the
+durable scheduler's independent stage 3 is the pending Guardian.
+Both roles must still match throughout the encounter. The
+independent upstream must explicitly validate exact arena
+geometry (both specimens and human seats) and linked-root
+identity; this class supplies neither nor installs a provider.
+No scoreboard writes or native callbacks occurred. The pure
+tests negate each expected field independently in both roles
+across all eight pair sites (416 cases).
+
+### Existing dry four-seat arena geometry (OFF)
+
+All eight pair dungeons now have precise proposed wild Guardian and
+support body envelopes plus two distinct human seats in the **existing**
+authored final chamber. No new terrain or voxels were written. Each
+wild center reserves a separate 3×3 floor and three-block headroom
+envelope; the humans can see both exact wild centers through four
+unobstructed static eye rays. Each human has an independent local
+ground-level dry retreat to the existing canonical combine stance
+with both full wild envelopes excluded, measured as:
+
+| Dungeon | First retreat edges | Second retreat edges |
+| --- | ---: | ---: |
+| Moraine Intake | 14 | 12 |
+| Cinderline Quarry | 6 | 4 |
+| Iceglass Relay | 4 | 3 |
+| Fulgar Runworks | 8 | 8 |
+| Blackglass Hoist | 8 | 5 |
+| Whiteout Roost | 4 | 4 |
+| Thunderhead Array | 8 | 9 |
+| Ashen Crown | 5 | 4 |
+
+The geometry proof reads exact existing region bytes and canonical
+placement manifest 8248567b…; output manifest SHA
+12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a.
+Native read-only checker refuses missing/unloaded or changed dry
+witnesses; each initial original player and wild specimen must
+occupy the corresponding exact proposed position. During a future
+battle it checks the static witness set and a conservative local
+human movement rectangle, not continued physical presence of a
+fainted opponent. The independently approved host must select the
+correct phase and preserve reservation identity; nothing here
+spawns, teleports, installs, activates or claims visual/play
+approval. This verifies local retreats only, not a new complete
+campaign traversal. Exact geometry regeneration, Python contract
+and 2,084 synthetic native witness/refusal cases passed.
+
+The closed `GuardianMultiSession` now explicitly joins arena
+geometry, native canonical pair score checks, bonded roster assembly,
+single same-tick dispatch permission, exact native post-start
+observation, deferred HP witness, End then post-registry-close
+Victory, and detached terminal review. It rechecks all current
+controls and exact initial physical positions before returning
+a single dispatch permission for the same prepared object. An
+unrelated battle cannot be adopted; a later-tick start refuses,
+an early pre-close Victory cannot consume the review, and
+repeated terminal callbacks cannot reissue it. Geometry switches
+from exact initial pads to the local bounded native witness after
+dispatch; terminal cleanup detaches HP observer state. The
+independent signed upstream, actual native event registration,
+actual battle registry dispatch, private production key, approved
+boss/loadouts and live progression remain absent. No fake start or
+victory was executed. 23 pure lifecycle checks verify the
+one-shot state transitions and wrong identity/tick refusals.
+
+The separate fixture-only signed reservation draft derives from the
+actual signed canonical pair admission ticket after exact scheduler
+stage 3: original ordered role IDs and levels, unchanged group
+revision/digest, two present unqualified seats, same native Guardian
+entity, nonce, native world clock and original expiry. It freezes
+the two proposed linked root UUIDs and the four wild specimen
+identities plus exact arena hash and signed original ticket digest.
+Draft payload/MAC and four wild identity burns persist atomically;
+same exact retry is idempotent, changed draft or a reused wild UUID
+cannot replace it. A different fixture key is mandatory. Shared
+faction policy drafts remain separately unapproved (the issuer
+accepts no reward policy). Strict typed Java parser validates the
+exact HMAC and draft IDs/time/arena; its optional native comparisons
+match the same actual reservation and lead objects but it does not
+implement an installed upstream or authorize actual bosses.
+Actual signed canonical admission fixture -> control proofs ->
+native binding -> frozen draft was exercised with no outbox or
+stage progression; deterministic Java/Python HMAC vector matches.

@@ -1,0 +1,34 @@
+package origins.nativeproof;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.UUID;
+
+final class GuardianMultiSignedDraftTest {
+    static UUID u(int n){return new UUID(0,n);}
+    public static void main(String[] args){
+        byte[] key=new byte[32];for(int i=0;i<key.length;i++)key[i]=(byte)i;
+        String raw=String.join("\n",GuardianMultiSignedDraft.FORMAT,"a".repeat(32),"minecraft:overworld","moraine","500",
+            "2000","3000","30","130",u(1).toString(),"10",u(2).toString(),"10",
+            u(101).toString(),u(102).toString(),u(103).toString(),u(104).toString(),u(105).toString(),u(106).toString(),
+            GuardianMultiArena.PIN,"f".repeat(64));
+        byte[] bytes=raw.getBytes(StandardCharsets.US_ASCII);
+        String mac=GuardianMultiReviewReceipt.mac(key,bytes);
+        if(!mac.equals("a765b730dd0de9d64e91a6a2220aafc5880fe3519f72a037c6f00809eef59892"))
+            throw new AssertionError("cross-language HMAC vector");
+        var d=GuardianMultiSignedDraft.verify(key,bytes,mac,Instant.ofEpochSecond(34),2004).orElseThrow();
+        if(!d.firstLead().equals(u(101))||!d.support().equals(u(106))||d.ticket().nonce()!=500)
+            throw new AssertionError("draft exact IDs");
+        for(String bad:new String[]{raw.replace("moraine","reedglass"),raw.replace(u(106).toString(),u(104).toString()),
+                raw.replace(GuardianMultiArena.PIN,"0".repeat(64)),raw.replace("\n10\n","\n11\n"),raw+"\n"}){
+            byte[] b=bad.getBytes(StandardCharsets.US_ASCII);
+            if(GuardianMultiSignedDraft.verify(key,b,GuardianMultiReviewReceipt.mac(key,b),Instant.ofEpochSecond(34),2004).isPresent())
+                throw new AssertionError("invalid re-signed packet");
+        }
+        if(GuardianMultiSignedDraft.verify(key,bytes,mac,Instant.ofEpochSecond(130),2004).isPresent()
+            ||GuardianMultiSignedDraft.verify(key,bytes,mac,Instant.ofEpochSecond(34),3000).isPresent()
+            ||GuardianMultiSignedDraft.verify(key,bytes,"0".repeat(64),Instant.ofEpochSecond(34),2004).isPresent())
+            throw new AssertionError("stale/changed HMAC");
+        System.out.println("PASS: native typed reservation draft cross-language HMAC/identity/clock refusals");
+    }
+}

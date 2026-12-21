@@ -66,6 +66,10 @@ final class NativeSnomSilkLine {
             if(phase==Step.FINISH){pending=null;due=-1;}
             var r=policy.dispatch(++serial,t,phase);
             if(r.status()==Status.AIMING){pending=nativeCue;due=t+CAST;}
+            if(r.status()==Status.LAID&&r.line()!=null){
+                try{if(current(view,t,Step.FINISH))PrivateIceMarker.emit(world,mage,view.room,PrivateIceMarker.silk(r.line().ends().a(),r.line().ends().b()),t);}
+                catch(RuntimeException|LinkageError ignored){/* presentation alone is not gameplay authority */}
+            }
             if(r.status()==Status.UNKNOWN||r.status()==Status.OFF)revoke();
             return r;
         }catch(RuntimeException|LinkageError error){revoke();return no(Status.UNKNOWN);}
@@ -76,7 +80,7 @@ final class NativeSnomSilkLine {
     private boolean target(PokemonEntity e){
         if(e==null||e.method_37908()!=world||!e.method_5805()||e.method_31481()||world.method_14190(e.method_5667())!=e
             ||e.getBattleId()!=null||e.isBattling()||e.isBattleClone())return false;
-        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&p.getOwnerUUID()==null
+        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&!p.isNPCOwned()&&p.getOwnerUUID()==null
             &&p.getOriginalTrainer()==null&&p.getStoreCoordinates().get()==null&&p.getCurrentHealth()>0;
     }
     private Movement move(Scope s,int t){

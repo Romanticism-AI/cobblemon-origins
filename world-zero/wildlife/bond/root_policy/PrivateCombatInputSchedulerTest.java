@@ -63,6 +63,22 @@ public final class PrivateCombatInputSchedulerTest{
         ok(multi.dispatch(vc,sh,vol,Phase.PULSE,26)==State.REPLAY);
         var late=req(Skill.SPIKE_VOLLEY);var lc=multi.stage(sh,late,volley,30).cue();ok(multi.dispatch(lc,sh,late,Phase.START,30)==State.STARTED);
         ok(multi.dispatch(lc,sh,late,Phase.FINISH,38)==State.EXPIRED&&cancelled[0]==1);
+        var delayed=new PrivateCombatInputScheduler(true);var wishScope=scope(Skill.WISH);var wish=req(Skill.WISH);var wh=new Sink(Skill.WISH);wh.last=Effect.DELAYED;
+        var wc=delayed.stage(wishScope,wish,wh,40).cue();ok(wc.due()==48&&delayed.dispatch(wc,wishScope,wish,Phase.START,40)==State.STARTED);
+        ok(delayed.dispatch(wc,wishScope,wish,Phase.FINISH,48)==State.DELAYED&&wh.finish==1&&wh.cancel==0);
+        ok(delayed.dispatch(wc,wishScope,wish,Phase.FINISH,48)==State.REPLAY);
+        ok(delayed.stage(wishScope,req(Skill.WISH),wh,49).state()==State.BUSY);
+        ok(delayed.expectedTick(wc,Phase.DELIVERY)==88&&delayed.dispatch(wc,wishScope,wish,Phase.DELIVERY,87)==State.WAIT);
+        wh.last=Effect.APPLIED;
+        ok(delayed.dispatch(wc,wishScope,wish,Phase.DELIVERY,88)==State.APPLIED&&wh.finish==2&&wh.cancel==0);
+        ok(delayed.dispatch(wc,wishScope,wish,Phase.DELIVERY,88)==State.REPLAY);
+        var second=req(Skill.WISH);var dc=delayed.stage(wishScope,second,wh,90).cue();
+        wh.last=Effect.DELAYED;
+        ok(delayed.dispatch(dc,wishScope,second,Phase.START,90)==State.STARTED&&delayed.dispatch(dc,wishScope,second,Phase.FINISH,98)==State.DELAYED);
+        delayed.advance(139,wishScope);ok(wh.cancel==1&&delayed.dispatch(dc,wishScope,second,Phase.DELIVERY,139)==State.REPLAY);
+        var third=req(Skill.WISH);var tc=delayed.stage(wishScope,third,wh,140).cue();
+        ok(delayed.dispatch(tc,wishScope,third,Phase.START,140)==State.STARTED&&delayed.dispatch(tc,wishScope,third,Phase.FINISH,148)==State.DELAYED);
+        delayed.close();ok(wh.cancel==2&&delayed.dispatch(tc,wishScope,third,Phase.DELIVERY,188)==State.OFF);
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

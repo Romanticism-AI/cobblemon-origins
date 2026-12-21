@@ -52,6 +52,10 @@ final class PrivateNativeMitigationCoordinator {
         if(c==null)throw new IllegalArgumentException("missing Brave Stance controller");
         return bind(Root.F019_BRAVE_STANCE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::revoke);
     }
+    static Writer snowHollow(MinecraftServer s,class_3218 w,class_3222 a,NativeSnoruntSnowHollow c){
+        if(c==null)throw new IllegalArgumentException("missing Snow Hollow controller");
+        return bind(Root.F024_SNOW_HOLLOW,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::revoke);
+    }
     static Writer aronBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeAronIronBrace c){
         if(c==null)throw new IllegalArgumentException("missing Iron Brace controller");
         return bind(Root.F033_IRON_BRACE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);

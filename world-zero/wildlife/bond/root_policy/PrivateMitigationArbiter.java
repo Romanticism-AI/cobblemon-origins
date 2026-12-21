@@ -7,7 +7,7 @@ import java.util.UUID;
 
 /** OFF shared single original damage frame. Never combines independently proposed root reductions. */
 final class PrivateMitigationArbiter {
-    enum Root { F016_SHELL_GUARD,F018_RALTS_WARD,F019_BRAVE_STANCE,F033_IRON_BRACE }
+    enum Root { F016_SHELL_GUARD,F018_RALTS_WARD,F019_BRAVE_STANCE,F024_SNOW_HOLLOW,F033_IRON_BRACE }
     interface Writer {
         Root root();
         float before(Object originalSource,float stock,int tick);
@@ -20,7 +20,7 @@ final class PrivateMitigationArbiter {
         Frame{if(claims!=null)claims=List.copyOf(claims);}
         boolean valid(){return server!=null&&world!=null&&actor!=null&&session!=null&&life!=null&&profile!=null&&room!=null
             &&source!=null&&operation!=null&&event!=null&&!event.equals(new UUID(0,0))&&tick>=0&&claims!=null
-            &&claims.size()<=4&&claims.stream().allMatch(w->w!=null&&w.root()!=null);}
+            &&claims.size()<=5&&claims.stream().allMatch(w->w!=null&&w.root()!=null);}
         boolean same(Frame f){
             if(f==null||!valid()||!f.valid()||server!=f.server||world!=f.world||actor!=f.actor||session!=f.session||life!=f.life
                 ||profile!=f.profile||room!=f.room||source!=f.source||operation!=f.operation||!event.equals(f.event)||tick!=f.tick||claims.size()!=f.claims.size())return false;

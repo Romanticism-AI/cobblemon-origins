@@ -85,12 +85,12 @@ public final class NativeCaptureInspection implements AutoCloseable {
     private final Host host;
     private final Attempt attempt;
     private final UUID boot;
-    private final Class<?> event,pokemon,party,pc,nativePlayer,nativeBall;
+    private final Class<?> event,pokemon,nativePlayer,nativeBall,nativeWildEntity;
     private final PrivateCaptureScope scope;
     private final SignedPopulationCaptureExclusion exclusion;
-    private final Method getParty, getPC, unsubscribe, consumeDebit;
+    private final Method inspectOwned, sameOwned, unsubscribe, consumeDebit;
     private final Object storage, signal, token;
-    private boolean closed, observed;
+    private boolean closed, observed, inspecting;
 
     private NativeCaptureInspection(Host host,Attempt attempt,ClassLoader loader,
         SignedPopulationCaptureExclusion exclusion,boolean subscribe)throws Exception {
@@ -110,16 +110,21 @@ public final class NativeCaptureInspection implements AutoCloseable {
             for (int n; (n = stream.read(data)) != -1;) digest.update(data, 0, n);
             if (!PIN.equals(HexFormat.of().formatHex(digest.digest()))) throw new IllegalStateException("wrong native ABI");
         }
-        var manager = nativeClass(loader, jar, "api.storage.PokemonStoreManager");
+        nativeClass(loader, jar, "api.storage.PokemonStoreManager");
         nativePlayer=Class.forName("net.minecraft.class_3222",false,loader);
         nativeBall=nativeClass(loader,jar,"entity.pokeball.EmptyPokeBallEntity");
+        nativeWildEntity=nativeClass(loader,jar,"entity.pokemon.PokemonEntity");
         event = nativeClass(loader, jar, "api.events.pokemon.PokemonCapturedEvent");
         pokemon = nativeClass(loader, jar, "pokemon.Pokemon");
-        party = nativeClass(loader, jar, "api.storage.party.PlayerPartyStore");
-        pc = nativeClass(loader, jar, "api.storage.pc.PCStore");
+        nativeClass(loader, jar, "api.storage.party.PlayerPartyStore");
+        nativeClass(loader, jar, "api.storage.pc.PCStore");
         storage = cobblemon.getMethod("getStorage").invoke(cobblemon.getField("INSTANCE").get(null));
-        getParty = manager.getMethod("getParty", nativePlayer);
-        getPC = manager.getMethod("getPC", nativePlayer);
+        // Resolve the separate typed cache-only adapter before any subscription;
+        // a missing adapter never falls back to lazy store accessors.
+        var exactStorage=Class.forName("origins.nativeproof.NativeOwnedStorageWitness",false,
+            NativeCaptureInspection.class.getClassLoader());
+        inspectOwned=exactStorage.getMethod("inspectOwned",Object.class,Object.class,Object.class,UUID.class,UUID.class,String.class);
+        sameOwned=exactStorage.getMethod("sameOwned",Object.class,Object.class);
         if (subscribe) {
             // Fail closed if the separate optional exact C2S launch/debit adapter isn't provisioned.
             // Its bridge only consumes evidence from the real native captured publisher; no mock Host boolean is used.
@@ -192,17 +197,18 @@ public final class NativeCaptureInspection implements AutoCloseable {
             && read(mon, "getForm") != null && read(mon, "getForm").equals(read(species, "getStandardForm"));
     }
 
-    private Optional<Location> lookup(Object player, Object callbackMon) throws ReflectiveOperationException {
-        if (player==null||player.getClass()!=nativePlayer||!attempt.profile().equals(uuid(player,"method_5667"))) return Optional.empty();
-        Object activeParty = getParty.invoke(storage, player), activePC = getPC.invoke(storage, player);
-        if (activeParty == null || activePC == null || activeParty.getClass() != party || activePC.getClass() != pc
-            || !attempt.profile().equals(uuid(activeParty, "getPlayerUUID"))
-            || !attempt.profile().equals(uuid(activePC, "getUuid"))) return Optional.empty();
-        return scan((Iterable<?>) activeParty, (Iterable<?>) activePC, callbackMon,
-            mon -> !attempt.specimen().equals(uuid(mon, "getUuid")) ? Match.OTHER
-                : specimenMatches(mon, true) ? Match.EXACT : Match.CONFLICT);
+    private record Ownership(Object nativeSnapshot,Location location){}
+    private Optional<Ownership> lookup(Object player,Object callbackMon)throws ReflectiveOperationException{
+        if(player==null||player.getClass()!=nativePlayer||!attempt.profile().equals(uuid(player,"method_5667")))return Optional.empty();
+        Object exact=inspectOwned.invoke(null,storage,player,callbackMon,attempt.profile(),attempt.specimen(),attempt.species());
+        if(!(exact instanceof Optional<?> result)||result.isEmpty()||!(read(result.get(),"location") instanceof Location place))return Optional.empty();
+        return Optional.of(new Ownership(result.get(),place));
     }
 
+    private boolean same(Optional<Ownership> first,Optional<Ownership> second)throws ReflectiveOperationException{
+        return first.isPresent()&&second.isPresent()&&first.get().location()==second.get().location()
+            &&Boolean.TRUE.equals(sameOwned.invoke(null,first.get().nativeSnapshot(),second.get().nativeSnapshot()));
+    }
     enum Match { OTHER, EXACT, CONFLICT }
     @FunctionalInterface interface Classify { Match evaluate(Object mon) throws ReflectiveOperationException; }
 
@@ -254,30 +260,48 @@ public final class NativeCaptureInspection implements AutoCloseable {
             return null;
         return new LiveSession(player,world,listener,connection,signed,id);
     }
+    private boolean exactCaptureTarget(Object ball,Object target,Object mon,Object player)throws ReflectiveOperationException{
+        if(target==null||target.getClass()!=nativeWildEntity||read(ball,"getCapturingPokemon")!=target||read(target,"getPokemon")!=mon
+            ||read(target,"method_37908")!=read(player,"method_37908"))return false;
+        UUID body=uuid(target,"method_5667");
+        return id(body)&&exclusion.omits(scope.deployment(),scope.world(),scope.canonicalIdentityFence(),body)
+            &&currentPopulationNonmatch();
+    }
     private void onNativeCapture(Object payload) {
-        if (closed || observed || payload == null || payload.getClass() != event
+        if (closed || observed || inspecting || payload == null || payload.getClass() != event
             || !host.sealedPrivateServerThread() || !boot.equals(host.boot())) return;
-        PaidCallbackObservation result;
+        inspecting=true;
         try {
-            Object mon = read(payload, "getPokemon"), player = read(payload, "getPlayer"),
-                ball = read(payload, "getPokeBallEntity");
-            if(player==null||player.getClass()!=nativePlayer||ball==null||ball.getClass()!=nativeBall
-                ||read(ball,"method_24921")!=player||!currentPopulationNonmatch())return;
-            UUID ballId = uuid(ball, "method_5667");
-            if (!id(ballId) || !specimenMatches(mon, true) || !attempt.profile().equals(uuid(player, "method_5667"))
-                || !host.acceptsLive(attempt, player, ball)) return;
-            var session=liveSession(player);
-            if(session==null)return;
-            var location = lookup(player, mon);
-            if (location.isEmpty()||!currentPopulationNonmatch()||!session.same(liveSession(player))||!Boolean.TRUE.equals(
-                    consumeDebit.invoke(null,attempt.reservation(),player,ball))) return; // Neither event nor storage alone is authority.
-            result = new PaidCallbackObservation(new Observation(attempt,boot,ballId,location.get()),
-                scope.deployment(),scope.world(),session.id());
-        } catch (ReflectiveOperationException | RuntimeException incompatible) {
-            return;
-        }
-        observed = true;
-        host.observedPaid(result);
+            PaidCallbackObservation result;
+            try {
+                Object mon = read(payload, "getPokemon"), player = read(payload, "getPlayer"),
+                    ball = read(payload, "getPokeBallEntity");
+                if(player==null||player.getClass()!=nativePlayer||ball==null||ball.getClass()!=nativeBall
+                    ||read(ball,"method_24921")!=player||!currentPopulationNonmatch())return;
+                Object target=read(ball,"getCapturingPokemon");
+                if(!exactCaptureTarget(ball,target,mon,player))return;
+                UUID ballId = uuid(ball, "method_5667");
+                if (!id(ballId) || !specimenMatches(mon, true) || !attempt.profile().equals(uuid(player, "method_5667"))
+                    || !host.acceptsLive(attempt, player, ball)) return;
+                var session=liveSession(player);
+                if(session==null)return;
+                var location=lookup(player,mon);
+                if(location.isEmpty()||closed||!currentPopulationNonmatch()||!session.same(liveSession(player))
+                    ||!host.acceptsLive(attempt,player,ball)||closed||!same(location,lookup(player,mon))
+                    ||!session.same(liveSession(player))||!exactCaptureTarget(ball,target,mon,player)||closed
+                    ||!Boolean.TRUE.equals(consumeDebit.invoke(null,attempt.reservation(),player,ball)))return;
+                // Consuming is a one-shot correlation, not authority. Recheck
+                // the exact current storage after it; uncertain evidence burns,
+                // never falls back to an unproven capture.
+                if(closed||!host.sealedPrivateServerThread()||!boot.equals(host.boot())
+                    ||!exactCaptureTarget(ball,target,mon,player)||!session.same(liveSession(player))
+                    ||!same(location,lookup(player,mon))||closed)return;
+                result=new PaidCallbackObservation(new Observation(attempt,boot,ballId,location.get().location()),
+                    scope.deployment(),scope.world(),session.id());
+            }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return;}
+            observed=true;
+            host.observedPaid(result);
+        }finally{inspecting=false;}
     }
 
     static boolean matchesRestart(Attempt attempt, UUID currentBoot, Observation prior) {
@@ -286,16 +310,19 @@ public final class NativeCaptureInspection implements AutoCloseable {
     }
 
     public Optional<Location> verifyAfterRestart(Observation prior, Object currentNativePlayer) {
-        if (closed || signal != null || !host.sealedPrivateServerThread()
+        if (closed || inspecting || signal != null || !host.sealedPrivateServerThread()
             || !boot.equals(host.boot()) || !matchesRestart(attempt, boot, prior)) return Optional.empty();
+        inspecting=true;
         try {
-            if (!currentPopulationNonmatch()||!attempt.profile().equals(uuid(currentNativePlayer, "method_5667"))
+            var session=liveSession(currentNativePlayer);
+            if (session==null||!currentPopulationNonmatch()||!attempt.profile().equals(uuid(currentNativePlayer, "method_5667"))
                 || !host.acceptsRestart(prior, currentNativePlayer)) return Optional.empty();
             var found=lookup(currentNativePlayer,null);
-            return currentPopulationNonmatch()?found:Optional.empty();
-        } catch (ReflectiveOperationException | RuntimeException incompatible) {
+            return !closed&&session.same(liveSession(currentNativePlayer))&&currentPopulationNonmatch()
+                &&same(found,lookup(currentNativePlayer,null))?Optional.of(found.get().location()):Optional.empty();
+        } catch (ReflectiveOperationException | RuntimeException | LinkageError incompatible) {
             return Optional.empty();
-        }
+        } finally {inspecting=false;}
     }
 
     Optional<Location> verifyAfterRestartJournalPrivate(PrivateCaptureAuditJournal.RestartView journal,
@@ -306,7 +333,8 @@ public final class NativeCaptureInspection implements AutoCloseable {
 
     /** Requires current V2 lease, independent current save seal, and the exact normally loaded native session/store. */
     PaidRestartOwnership verifyPaidAfterRestartPrivate(PrivatePaidCaptureJournal.RestartView journal,Object currentNativePlayer){
-        if(closed||signal!=null||journal==null||!host.sealedPrivateServerThread()||!boot.equals(host.boot()))return null;
+        if(closed||inspecting||signal!=null||journal==null||!host.sealedPrivateServerThread()||!boot.equals(host.boot()))return null;
+        inspecting=true;
         try{
             var session=liveSession(currentNativePlayer);
             var seal=journal.sealed();
@@ -314,10 +342,13 @@ public final class NativeCaptureInspection implements AutoCloseable {
                 ||!host.acceptsRestart(journal.prior(),currentNativePlayer)
                 ||!host.acceptsPaidRestart(journal.prior(),seal.id(),seal.manifestSha256(),currentNativePlayer))return null;
             var found=lookup(currentNativePlayer,null);
-            if(found.isEmpty()||!session.same(liveSession(currentNativePlayer))||!currentPopulationNonmatch()
+            if(found.isEmpty()||closed||!host.acceptsRestart(journal.prior(),currentNativePlayer)
+                ||!host.acceptsPaidRestart(journal.prior(),seal.id(),seal.manifestSha256(),currentNativePlayer)
+                ||closed||!same(found,lookup(currentNativePlayer,null))||!session.same(liveSession(currentNativePlayer))||!currentPopulationNonmatch()
                 ||!boot.equals(host.boot())||!journal.matches(scope.deployment(),scope.world(),boot,attempt,session.id()))return null;
-            return new PaidRestartOwnership(journal,session.id(),found.get());
+            return new PaidRestartOwnership(journal,session.id(),found.get().location());
         }catch(ReflectiveOperationException|RuntimeException|LinkageError incompatible){return null;}
+        finally{inspecting=false;}
     }
 
     @Override public void close() throws ReflectiveOperationException {

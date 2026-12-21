@@ -1,0 +1,284 @@
+{
+  "schema": "origins/signed-drop-high-overlap-corrections/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F078",
+      "name": "Basalt Fleck",
+      "size": 16,
+      "rows": [
+        "................",
+        "......dddd......",
+        "....dd4443dd....",
+        "..dd4433332dd...",
+        ".d443333221d....",
+        ".d443332221d....",
+        ".d433332211d....",
+        "..d33332211d....",
+        "..d3322111d.....",
+        "...d322111d.....",
+        "....d2111dd.....",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "38343e",
+        "1": "514b52",
+        "2": "6c6669",
+        "3": "8b817a",
+        "4": "b4a89b",
+        "5": "d5c7b3"
+      },
+      "proof": {
+        "opaque": 96,
+        "components": [
+          96
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          12
+        ],
+        "rgbaSHA256": "c63556b919d603fab3424a1944a9433bd52202764c3cfdb07c329953771d6e21"
+      },
+      "reason": "Chunky dark irregular basalt flake with coarse split face, broad rough host shape distinct from thin pale Crag Flake."
+    },
+    {
+      "family": "F064",
+      "name": "Crag Flake",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dddddd..",
+        "......dd5554dd..",
+        "....dd5554432d..",
+        "..ddd5544432d...",
+        ".d5544433331d...",
+        "..d443333221d...",
+        "...d3322211d....",
+        "....dd2211dd....",
+        ".....ddddddd....",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "434a54",
+        "1": "667782",
+        "2": "8c9ea8",
+        "3": "b5c5cb",
+        "4": "dfe7e5",
+        "5": "f2f1e8"
+      },
+      "proof": {
+        "opaque": 82,
+        "components": [
+          82
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          10
+        ],
+        "rgbaSHA256": "a172def14f61419c9586587706ea064748adf41a990b29a4e7317ac9af66c5a6"
+      },
+      "reason": "Flat sedimentary pale mountain sliver with long visible layered cleavage; outline shallow and elongated rather than jagged dark block."
+    },
+    {
+      "family": "F047",
+      "name": "Polar Core",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dddddd.....",
+        "....d44443d.....",
+        "...d443333d.....",
+        "..d44333332d....",
+        ".d4436663321d...",
+        ".d4436663321d...",
+        ".d4434443321d...",
+        ".d4437773321d...",
+        ".d4437773321d...",
+        "..d443333321d...",
+        "...d3332211d....",
+        "....d22211d.....",
+        ".....ddddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "333943",
+        "1": "5b6876",
+        "2": "8f9ca9",
+        "3": "c5cdd2",
+        "4": "e2e6de",
+        "5": "976053",
+        "6": "d49784",
+        "7": "6f9eb8",
+        "8": "b1d2dd"
+      },
+      "proof": {
+        "opaque": 123,
+        "components": [
+          123
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "47fc23a63da6580e806f70fd72908c3378442b31ea7c002cd6377dabde16ff7e"
+      },
+      "reason": "Compact ferrous polarized core with two visibly distinct embedded pole bands and squared shoulder; not a glowing magma pebble."
+    },
+    {
+      "family": "F039",
+      "name": "Venom Seal",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....ddddddd....",
+        "...dd5554dd.....",
+        "..d55444332d....",
+        "..d54343332d....",
+        "..d54363332d....",
+        ".d543667332d....",
+        ".d543676332d....",
+        "..d43366622d....",
+        "..d43333221d....",
+        "...d333221d.....",
+        "....d32211d.....",
+        ".....d21dd......",
+        "......ddd.......",
+        "......dd........",
+        "................"
+      ],
+      "palette": {
+        "d": "3d3443",
+        "1": "71485f",
+        "2": "a56f87",
+        "3": "cf9cad",
+        "4": "e6c0ca",
+        "5": "f3dfd5",
+        "6": "668261",
+        "7": "a2b780"
+      },
+      "proof": {
+        "opaque": 112,
+        "components": [
+          112
+        ],
+        "bounds": [
+          1,
+          1,
+          12,
+          15
+        ],
+        "rgbaSHA256": "1a5739ef3577248ed08c8c929f6b5800989c5217515d4c75a98750804b814465"
+      },
+      "reason": "Stamped wax seal with central olive venom mark and irregular lower wax tail, not a round bead with tiny glint."
+    },
+    {
+      "family": "F082",
+      "name": "Duneglass Lens",
+      "size": 16,
+      "rows": [
+        "................",
+        "....dddddddddd..",
+        ".dd5554444332dd.",
+        ".d555544443332d.",
+        ".d554444433322d.",
+        ".d444443333221d.",
+        "..d4333322221d..",
+        "...ddddddddddd..",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "51453e",
+        "1": "8e755b",
+        "2": "ba9a6f",
+        "3": "e2c493",
+        "4": "f3dbab",
+        "5": "fff0cb",
+        "6": "9c8d71"
+      },
+      "proof": {
+        "opaque": 89,
+        "components": [
+          89
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          8
+        ],
+        "rgbaSHA256": "d2001cdbab4aaef62cc5678bf0f36fd575353bdec489923540005e9dfec49aa0"
+      },
+      "reason": "Broad shallow amber optical lens with long reflective facet and dark lower rim, not round Worry Pebble."
+    },
+    {
+      "family": "F050",
+      "name": "Dry Spark Dust",
+      "size": 16,
+      "rows": [
+        "................",
+        "......d5d.......",
+        "....dd...d5d....",
+        "...d54dd..dd54d.",
+        "..d54344ddd443d.",
+        ".d543433443432d.",
+        ".d433334433432d.",
+        ".d433333332221d.",
+        "..d3322332221d..",
+        "...d322222221d..",
+        "....ddddddddd...",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "59472e",
+        "1": "8f7137",
+        "2": "c6a545",
+        "3": "e7cb68",
+        "4": "f8dfa3",
+        "5": "fff1c9"
+      },
+      "proof": {
+        "opaque": 105,
+        "components": [
+          3,
+          102
+        ],
+        "bounds": [
+          1,
+          1,
+          15,
+          11
+        ],
+        "rgbaSHA256": "cbfc4ec37b8d24db3a73bd6d8167d17d4efb05653d529a39252f7ca94236e9a4"
+      },
+      "reason": "Broad low bed of ochre dust grains with three separate bright coarse clusters; not tall pale soft pollen puff."
+    }
+  ]
+}

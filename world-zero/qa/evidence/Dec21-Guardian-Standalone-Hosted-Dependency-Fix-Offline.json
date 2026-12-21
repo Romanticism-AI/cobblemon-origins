@@ -1,0 +1,26 @@
+{
+  "schema": "origins/hosted-guardian-standalone-dependency-closure/1",
+  "failedHostedRun": 50817664629,
+  "failedJob": 156837969717,
+  "actualFailedSymbol": "NativeBattleEndIngress",
+  "loaderSHA256": "ea300b841949a290641db8c137e3da205462a089a7472d8f1657179fd23bcf4a",
+  "addedStandaloneDependencies": [
+    "NativeBattleEndIngress",
+    "SignedPopulationFinalMap"
+  ],
+  "updatedOtherExistingStandaloneBuilders": [
+    "native/npc_battle_qa/harness.py",
+    "native/boot_qa/build.py"
+  ],
+  "localExactLoaderJDK21StrictCompile": true,
+  "guardianTests": true,
+  "receiptAuthorityTests": true,
+  "fabricGuardianClosedTests": true,
+  "privateCaptureCases": 13,
+  "paidCaptureCases": 40,
+  "negativeCanonicalSeatCases": 27,
+  "persistenceJournalOffline": true,
+  "nativePlayerObserved": false,
+  "serverStarted": false,
+  "hostedRerunVerified": false
+}

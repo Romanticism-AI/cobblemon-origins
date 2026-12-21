@@ -137,6 +137,10 @@ def verify(catalog, artifacts, java):
                         str(native/'GuardianMultiHpBoundaryTest.java'),str(native/'GuardianMultiHpTransformCheck.java'),
                         str(native/'GuardianMultiRoster.java'),str(native/'GuardianMultiRosterTest.java'),
                         str(native/'GuardianMultiReviewReceipt.java'),str(native/'GuardianMultiReviewReceiptTest.java'),
+                        str(native/'GuardianMultiSeatAuthority.java'),str(native/'GuardianMultiSeatAuthorityTest.java'),
+                        str(native/'GuardianMultiArena.java'),str(native/'GuardianMultiArenaTest.java'),
+                        str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
+                        str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
                         *map(str,sorted(native.glob('GuardianMulti*Mixin.java')))],check=True,timeout=45)
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianLoadoutObservationTest'],text=True,timeout=10)
@@ -162,6 +166,21 @@ def verify(catalog, artifacts, java):
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiReviewReceiptTest'],text=True,timeout=10)
         print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiSeatAuthorityTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiArenaTest',str(ROOT/'encounters/native_pair/guardian_multi_arenas.json')],
+            text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(ROOT/'encounters/native_pair/test_guardian_multi_arena.py')],check=True,timeout=10)
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiSessionTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianMultiSignedDraftTest'],text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(native/'test_symmetric_guardian_reservation.py')],check=True,timeout=10)
         subprocess.run([sys.executable,str(native/'test_symmetric_guardian_review.py')],check=True,timeout=10)
         roster=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
             '-classpath',str(out),'origins.nativeproof.GuardianMultiRoster'],text=True,timeout=20)
@@ -180,7 +199,7 @@ def verify(catalog, artifacts, java):
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
-        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,
+        print(json.dumps({'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 

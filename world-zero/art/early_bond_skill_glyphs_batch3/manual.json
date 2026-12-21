@@ -1,0 +1,289 @@
+{
+  "schema": "origins/early-bond-skill-glyphs-batch3/1",
+  "catalogSHA256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F004",
+      "name": "Keen Eye",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......22.......",
+        ".....22..22.....",
+        "....2......2....",
+        "...dddddddddd...",
+        "..d444223444d...",
+        ".d444d22d4444d..",
+        ".d444d75d4444d..",
+        "..d444222444d...",
+        "...dddddddddd...",
+        "....2......2....",
+        ".....22..22.....",
+        ".......22.......",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "463a34",
+        "1": "9d6441",
+        "2": "d39a58",
+        "3": "f5d38d",
+        "4": "f5e4ac",
+        "5": "f9f0c5",
+        "6": "785d4b",
+        "7": "302f40"
+      },
+      "proof": {
+        "opaque": 84,
+        "components": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          72
+        ],
+        "bounds": [
+          1,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "bc255ff753d7187b36f7c4f8922d0cf2489af8080e5494fb3ef6a8fae0fa4d57"
+      },
+      "reason": "Targeting reticle around open amber bird eye; outline stays distinct from eye-only venoms and invisibility."
+    },
+    {
+      "family": "F004",
+      "name": "Quick Attack",
+      "size": 16,
+      "rows": [
+        "................",
+        "..........ddd...",
+        ".........d44d...",
+        "........d444d...",
+        ".......d444d....",
+        "......d444d.....",
+        ".....d444d......",
+        "....d3334dddd...",
+        "...d33333333d...",
+        "..d3333ddddd....",
+        ".d332d..........",
+        ".d32d.dddd......",
+        ".ddd.d555d......",
+        "......dddd......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "49494c",
+        "1": "76777c",
+        "2": "a7b1b3",
+        "3": "d0dad9",
+        "4": "f4edde",
+        "5": "9ac4cf"
+      },
+      "proof": {
+        "opaque": 81,
+        "components": [
+          13,
+          68
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "6b2baceeb07b82be66f42f7247ad3f71d3bfcc741692e5dd3d04fece6afe75f7"
+      },
+      "reason": "Long pointed forward sweep and separate speed trail, distinct from Blink portal."
+    },
+    {
+      "family": "F010",
+      "name": "Harmonic Resonance",
+      "size": 16,
+      "rows": [
+        "................",
+        ".......dd.......",
+        "......d44d......",
+        "......d44d......",
+        "......d43d......",
+        "...dd.d43d.dd...",
+        "..d3dd43d.d3d...",
+        ".d3d.d43d.d3d...",
+        ".d3d.d43d.d3d...",
+        "..d3d.d43dd3d...",
+        "...dd.d43d.dd...",
+        "......d33d......",
+        "......d33d......",
+        ".......dd.......",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "483952",
+        "1": "756185",
+        "2": "a88bb2",
+        "3": "d7b3df",
+        "4": "f1dff0"
+      },
+      "proof": {
+        "opaque": 80,
+        "components": [
+          80
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "982d2b6852c9ea31d23b9d9b6e2c45819a37758a85197b0a209740cc4ea39f95"
+      },
+      "reason": "Central resonance pulse framed by outward paired waves, unlike circular protection ward."
+    },
+    {
+      "family": "F010",
+      "name": "Helping Hand",
+      "size": 16,
+      "rows": [
+        "................",
+        "........d7d.....",
+        ".....dd.d7d.....",
+        ".....d4dd7ddd...",
+        "...d4d4d77d7d...",
+        "...d4d4d7d7d....",
+        ".dd4d4d7d7d.....",
+        ".d44d444d7d.....",
+        ".d444444d7d.....",
+        "..d444444d7d....",
+        "...d44444d7d....",
+        "....d33333d7d...",
+        ".....d2222ddd...",
+        ".....dddddd.....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "4f3c4a",
+        "1": "97627f",
+        "2": "c78da4",
+        "3": "e8b4b9",
+        "4": "f6d9c9",
+        "5": "f3d88d",
+        "6": "79628e",
+        "7": "b89bc5"
+      },
+      "proof": {
+        "opaque": 107,
+        "components": [
+          107
+        ],
+        "bounds": [
+          1,
+          1,
+          13,
+          14
+        ],
+        "rgbaSHA256": "5ab6bf654360c1e34e3767ba78e63b8de8ea04356445101a6c3ae1156ca00eb4"
+      },
+      "reason": "One pale raised palm with stepped fingers and thumb, a second offset lavender palm behind; shared aid rather than protective shield."
+    },
+    {
+      "family": "F011",
+      "name": "Cute Charm",
+      "size": 16,
+      "rows": [
+        "................",
+        ".....dd...dd....",
+        "....d44d.d44d...",
+        "...d444d4444d...",
+        "...d44444444d...",
+        "...d44444444d...",
+        "....d4443444d...",
+        "....d3334333d...",
+        ".....d33333d....",
+        "......d222d.....",
+        ".......dd.......",
+        "...d5d.....d5d..",
+        "...ddd.....ddd..",
+        "................",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "523f57",
+        "1": "8c617e",
+        "2": "c38fa5",
+        "3": "eab8c6",
+        "4": "f8d9dc",
+        "5": "f8efde"
+      },
+      "proof": {
+        "opaque": 86,
+        "components": [
+          6,
+          6,
+          74
+        ],
+        "bounds": [
+          3,
+          1,
+          14,
+          13
+        ],
+        "rgbaSHA256": "e9f3673ed24b83addabd422df04415cfe49e03d0ef09bbb4e72d290e7f7567f8"
+      },
+      "reason": "Pink rounded heart with paired small glints; no procedural shield or party status implied."
+    },
+    {
+      "family": "F011",
+      "name": "Lunar Reprisal",
+      "size": 16,
+      "rows": [
+        "................",
+        "........dddd....",
+        "......dd444d....",
+        ".....d444d......",
+        "....d444d.......",
+        "...d444d........",
+        "...d444d........",
+        "...d444d...dd...",
+        "...d444d..d55d..",
+        "...d444ddd554d..",
+        "....d4444554d...",
+        ".....d444554d...",
+        "......d5554d....",
+        ".......dddd.....",
+        "................",
+        "................"
+      ],
+      "palette": {
+        "d": "39394f",
+        "1": "66658d",
+        "2": "9795c5",
+        "3": "c9c9e8",
+        "4": "f0ebd9",
+        "5": "c999cf"
+      },
+      "proof": {
+        "opaque": 84,
+        "components": [
+          84
+        ],
+        "bounds": [
+          3,
+          1,
+          14,
+          14
+        ],
+        "rgbaSHA256": "0d7cd49fe14c4fbbf6f9f7a4a1a669df66009491fd274f5e4d46f23b0bd47512"
+      },
+      "reason": "Pale lunar crescent cut by a separate returning rose-purple strike, distinct from passive heart."
+    }
+  ]
+}

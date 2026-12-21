@@ -116,6 +116,28 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler wish(MinecraftServer s,class_3218 w,class_3222 a,NativeTogepiWish c){
+        if(c==null)throw new IllegalArgumentException("missing Wish");
+        return bind(Skill.WISH,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH&&p!=Phase.DELIVERY)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?TogepiWish.Step.AIM:p==Phase.FINISH?TogepiWish.Step.FINISH:TogepiWish.Step.RESOLVE);
+            if(p==Phase.START&&r.state()==TogepiWish.State.WINDUP)return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==TogepiWish.State.PENDING&&r.due()==c.pendingDeliveryTick(cue))return Effect.DELAYED;
+            if(p==Phase.DELIVERY&&r.state()==TogepiWish.State.HEALED)return Effect.APPLIED;
+            if(p==Phase.DELIVERY&&r.state()==TogepiWish.State.EMPTY)return Effect.NO_CHANGE;
+            return r.state()==TogepiWish.State.OFF||r.state()==TogepiWish.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler snowHollow(MinecraftServer s,class_3218 w,class_3222 a,NativeSnoruntSnowHollow c){
+        if(c==null)throw new IllegalArgumentException("missing Snow Hollow");
+        return bind(Skill.SNOW_HOLLOW,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?SnoruntSnowHollow.Step.AIM:SnoruntSnowHollow.Step.FINISH).state();
+            if(p==Phase.START&&r==SnoruntSnowHollow.Status.AIMING)return Effect.STARTED;
+            if(p==Phase.FINISH&&r==SnoruntSnowHollow.Status.PLACED)return Effect.APPLIED;
+            return r==SnoruntSnowHollow.Status.OFF||r==SnoruntSnowHollow.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler silkLine(MinecraftServer s,class_3218 w,class_3222 a,NativeSnomSilkLine c){
         if(c==null)throw new IllegalArgumentException("missing Silk Line");
         return bind(Skill.SILK_LINE,s,w,a,c::boundTo,(cue,p,t)->{

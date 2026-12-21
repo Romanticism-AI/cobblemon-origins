@@ -1,0 +1,99 @@
+{
+  "reviewOnly": true,
+  "priorPreviewReplaced": false,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "retainedHeldAlternatives": [
+    {
+      "name": "Grainstone",
+      "rawRGBA": "f9d1acad9d9c28052e8dcce5e67f9ad689859d60c5d271f8bd76f3f89cc5509a"
+    }
+  ],
+  "alphaMetricIsNotArtApproval": true,
+  "pairs": [
+    {
+      "a": "Sealed Spore Pearl",
+      "b": "Spore Pearl",
+      "priorAlphaJaccard": 0.9189,
+      "candidateAlphaJaccard": 0.844
+    },
+    {
+      "a": "Sealed Spore Pearl",
+      "b": "Whorl Pearl",
+      "priorAlphaJaccard": 0.9035,
+      "candidateAlphaJaccard": 0.8304
+    },
+    {
+      "a": "Laminar Pearl",
+      "b": "Graveglow Cabochon",
+      "priorAlphaJaccard": 0.9062,
+      "candidateAlphaJaccard": 0.735
+    },
+    {
+      "a": "Loam Plate",
+      "b": "Whorl Pearl",
+      "priorAlphaJaccard": 0.9145,
+      "candidateAlphaJaccard": 0.7917
+    },
+    {
+      "a": "Clear Halite",
+      "b": "Grainstone",
+      "priorAlphaJaccard": 0.9151,
+      "candidateAlphaJaccard": 0.8209
+    },
+    {
+      "a": "Sunpit Seed",
+      "b": "Closed Dew Pearl",
+      "priorAlphaJaccard": 0.907,
+      "candidateAlphaJaccard": 0.6176
+    }
+  ],
+  "items": [
+    {
+      "family": "F087",
+      "name": "Sealed Spore Pearl",
+      "category": "rare_signature",
+      "priorRGBA": "e709edd6aadcad3aa8ece798db579bc3e249bbb47819045bf5fb766e9c2003fb",
+      "candidateRGBA": "7b9bc9915615047414270574edf0b916b4e05b5b3878e2cf4c28b7838d73a013",
+      "reason": "Closed oval spore capsule with continuous binding seam and matte rind, unlike open gill cup of ordinary Spore Pearl.",
+      "visualHold": true
+    },
+    {
+      "family": "F045",
+      "name": "Laminar Pearl",
+      "category": "rare_signature",
+      "priorRGBA": "e5f287e8d10f8013df327c10cbadf104a41356443230f75ad41e9aab6d160aed",
+      "candidateRGBA": "afe0591c4b05fa7963ca9685510ef329e4859cd0d6bd18192b910bb2273d993c",
+      "reason": "Stacked thin nacreous pearl lamella, elongated low profile and two clear luster strata rather than a round cabochon/gem.",
+      "visualHold": true
+    },
+    {
+      "family": "F077",
+      "name": "Clear Halite",
+      "category": "rare_signature",
+      "priorRGBA": "adc2034a283c65c730c5f248d94ba03226d53279e669ae24bc73c93c96ab8ae1",
+      "candidateRGBA": "285325159a912778ef6fb9884eabcec34b1d0bdcd2e7e4420af9b4833ace929d",
+      "reason": "Transparent cuboid salt crystal with flat top bevel and vertical face; distinct from sea pearl or round ore.",
+      "visualHold": true
+    },
+    {
+      "family": "F061",
+      "name": "Loam Plate",
+      "category": "common_specific",
+      "priorRGBA": "2b1ca0802b77e0096eee30f63a9a2bab9838b08f40a77afd21b3e0d7bb05f6b0",
+      "candidateRGBA": "b45703dcd61aea85bcd7e3f2398e9a7f53a7b24388e73cc90b45b2134f8af8fd",
+      "reason": "Rectangular compact soil slab with green moss top lens and brown layered edge, not rounded pearl or seed.",
+      "visualHold": true
+    },
+    {
+      "family": "F066",
+      "name": "Sunpit Seed",
+      "category": "rare_signature",
+      "priorRGBA": "82faae2d914865511ca87a88faa6d3e95eb58df552325d503b6d5794facf6ef0",
+      "candidateRGBA": "929db4a4dea338c0cea17cca14c24e821a3a713fd532521fd323cf1d928d4c12",
+      "reason": "Elongated woody almond-like sun seed with pointed end and dark husk seam, not a closed water pearl.",
+      "visualHold": true
+    }
+  ],
+  "stockFreeComparisonSHA256": "26be269ce9180334051b1ac477276c422b981a9d05832b3035a1d65e05703bb2"
+}

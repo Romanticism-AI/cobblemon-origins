@@ -428,7 +428,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
-            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
+            sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','NativeOwnedStorageWitness.java','NativeOwnedStorageWitnessTest.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
                         'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','NativeBattleEndIngress.java','NativeBattleEndIngressTest.java','RetainedWildLossObservation.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
                         'SignedBergmiteEntitlementReceiptTest.java','SignedBergmiteReceiptSpool.java','SignedBergmiteReceiptSpoolTest.java')]
@@ -1142,6 +1142,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'nativeRetainedWildLossObserverSha256':sha((out/'origins/nativeproof/RetainedWildLossObservation.class').read_bytes()),
                 'signedCaptureProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.NativeCaptureInspectionTest'],cwd=root,text=True,timeout=20).strip(),
+                'nativeOwnedCaptureWitnessTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.nativeproof.NativeOwnedStorageWitnessTest'],cwd=root,text=True,timeout=25).strip(),
+                'nativeOwnedCaptureStorageABI':json.loads(subprocess.check_output([sys.executable,str(wildlife/'native'/'verify_capture_storage_abi.py'),
+                    '--jar',str(cobblemon.resolve()),'--compiled',str(out)],cwd=root,text=True,timeout=150)),
                 'paidCaptureV2Tests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.nativeproof.PrivatePaidCaptureJournalTest'],cwd=root,text=True,timeout=25).strip(),
                 'paidCaptureV2JournalSha256':sha((out/'origins/nativeproof/PrivatePaidCaptureJournal.class').read_bytes()),
@@ -1465,6 +1469,23 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['f023NativeSilkLineMounted']=False
             warrior_transform['wildFieldHpEvidenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeWildDamageEvidenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['wildFieldDamageProvesCaptureWeakening']=False
+            warrior_transform['snoruntNativeSnowHollowClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSnoruntSnowHollowTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['snoruntNativeSnowHollowMounted']=False
+            warrior_transform['privateIceMarkerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateIceMarkerTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['privateIceMarkerObservedLive']=False
+            warrior_transform['togepiNativeWishClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTogepiWishTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['wishDurableCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.WishCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            wish_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeTogepiWish$HostImpl'],text=True,timeout=15)
+            if wish_writer.count('method_6025:')!=1 or 'NativeTogepiWish.receipt:' not in wish_writer:
+                raise ValueError('F029 exact native single heal/no-Favor receipt boundary drift')
+            wish_clock=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeWishCooldownCustody'],text=True,timeout=15)
+            if 'class_3218.method_8510:()J' not in wish_clock or 'MinecraftServer.method_3780:()I' not in wish_clock:
+                raise ValueError('F029 saved vs live native clock boundary drift')
+            warrior_transform['wishNativeSingleHealCall']=True
+            warrior_transform['wishNativeDelayMounted']=False
+            warrior_transform['wishNativeFavorObserved']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

@@ -79,7 +79,7 @@ final class NativeShellderSpikeVolley {
     private boolean fixture(int t){return live(t)&&authority.fixtureLoaded(server,world,NativeSpikeVolleyDamageType.FIXTURE,t)&&NativeSpikeVolleyDamageType.current(world)!=null;}
     private boolean target(PokemonEntity e){if(e==null||e.method_37908()!=world||!e.method_5805()||e.method_31481()
         ||world.method_14190(e.method_5667())!=e||e.getBattleId()!=null||e.isBattling()||e.isBattleClone())return false;
-        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&p.getOwnerUUID()==null
+        var p=e.getPokemon();return p!=null&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&!p.isNPCOwned()&&p.getOwnerUUID()==null
             &&p.getOriginalTrainer()==null&&p.getStoreCoordinates().get()==null&&p.getCurrentHealth()>0;}
     static int nominalMilli(int base,Tier tier){return base>0&&base<=1_000_000&&tier!=null?(int)((long)base*(tier==Tier.SKILL_LINK?12:38)/100):0;}
     static float nominal(int base,Tier tier){double exact=(double)nominalMilli(base,tier)/1000;float n=(float)exact;return n>exact?Math.nextDown(n):n;}
