@@ -30,6 +30,8 @@ CANDIDATES={
  'split-weir-final-v1':'3bec37e734727da75a6be5aea47f66cc77addb75dda697f0aa848e5076d3dbb4',
  'leegrass-detail-v1':'b6cf3a43cfde35c5cdc5aa5519b376979ecd1a847ee4c3f74fba346649b3c8c2',
  'moltres-bagon-rise-v1':'0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b',
+ 'articuno-frozen-seep-v2':'9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc',
+ 'articuno-frozen-seep-v1':'058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f',
  'moltres-bagon-rise-v3':'02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979',
  'moltres-bagon-rise-v2':'17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034',
  'moltres-warm-lee-v3':'9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc',
@@ -53,7 +55,7 @@ CANDIDATES={
  'moraine-final-v2':'e993a7348ad6efa087432d34cc76c6fa9ea31a81c3a65ffb6c7af13aaf74e2b0',
  'moraine-final-v1':'305c88aee1d089821fec205c89539f1fe43234c69a00d9da06052fdce588cf69',
 }
-COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3'))
+COOK_REVISIONS=frozenset(('ashford-v3-cinder-nook-physical','leegrass-v3-physical','leegrass-namespaced-v3-physical','physical-starter-combined','moltres-warm-lee-v1','leegrass-detail-v1','moltres-warm-lee-v2','moltres-warm-lee-v3','moltres-bagon-rise-v1','moltres-bagon-rise-v2','moltres-bagon-rise-v3','articuno-frozen-seep-v1','articuno-frozen-seep-v2'))
 PRED=re.compile(r'\b(if|unless) block\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)')
 LITERAL=re.compile(r'minecraft:[a-z0-9_]+\Z')
 INTEGER=re.compile(r'-?\d+\Z')

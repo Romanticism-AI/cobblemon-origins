@@ -10,14 +10,14 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9);
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
     enum Direction { NONE, LEFT, RIGHT, BACK }
     enum Phase { START, FINISH, PULSE, DELIVERY }
-    enum Effect { STARTED, MORE_PULSES, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
-    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum Effect { STARTED, MORE_PULSES, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
     record Scope(Object server,Object world,Object actor,Object connection,Object session,Object life,Object profile,
                  Object room,Object bond,UUID account,UUID specimen,String family,Role role,Object affinity){
         boolean valid(){return server!=null&&world!=null&&actor!=null&&connection!=null&&session!=null&&life!=null&&profile!=null&&room!=null
@@ -121,6 +121,9 @@ final class PrivateCombatInputScheduler {
             }
             if(effect==Effect.CLOSED_POLICY&&cue.request.skill==Skill.HARVEST&&phase==Phase.FINISH){
                 release(false);return State.CLOSED_POLICY; // no native write, own Seed state unchanged
+            }
+            if(effect==Effect.CONSUMED&&cue.request.skill==Skill.PRESSURE_VENT&&phase==Phase.FINISH){
+                release(false);return State.CONSUMED; // exact cast/cooldown/Pressure release, no proven native HP hit
             }
             if((effect==Effect.APPLIED||effect==Effect.NO_CHANGE)&&(phase!=Phase.START||cue.request.skill.windup==0)){
                 release(false);return effect==Effect.APPLIED?State.APPLIED:State.NO_CHANGE;

@@ -116,6 +116,16 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler pressureVent(MinecraftServer s,class_3218 w,class_3222 a,NativeCroagunkPressureVent c){
+        if(c==null)throw new IllegalArgumentException("missing Pressure Vent controller");
+        return bind(Skill.PRESSURE_VENT,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.action(cue,t,p==Phase.START?CroagunkPressureVent.Step.AIM:CroagunkPressureVent.Step.VENT);
+            if(p==Phase.START&&r.state()==CroagunkPressureVent.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==CroagunkPressureVent.State.CONSUMED)return r.targets()>0?Effect.APPLIED:Effect.CONSUMED;
+            return r.state()==CroagunkPressureVent.State.OFF||r.state()==CroagunkPressureVent.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler sootheWind(MinecraftServer s,class_3218 w,class_3222 a,NativeChikoritaSootheWind c){
         if(c==null)throw new IllegalArgumentException("missing Soothe Wind controller");
         return bind(Skill.SOOTHE_WIND,s,w,a,c::boundTo,(cue,p,t)->{

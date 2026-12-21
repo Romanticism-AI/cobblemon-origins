@@ -191,5 +191,7 @@ final class CroagunkPressureVent {
         }catch(RuntimeException unavailable){clear();return out(State.STALE);}
         finally{busy=false;}
     }
+    /** A live native host may refuse an unverified durable Pressure grant without resetting the local ICD. */
+    void discardUnverifiedPressure(){if(Thread.currentThread()==worker&&!busy){acquired=-1;pressureGear=null;}}
     void revoke(){if(Thread.currentThread()==worker){clear();stopped=true;}}
 }

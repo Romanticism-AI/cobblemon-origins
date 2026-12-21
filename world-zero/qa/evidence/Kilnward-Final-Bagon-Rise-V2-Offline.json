@@ -1,0 +1,607 @@
+{
+  "geometry": {
+    "addedNativeBlocks": 4699,
+    "authoredFamilies": {
+      "climbing plateau and warm strata": 3623,
+      "outer contiguous volcanic wind rim": 1059,
+      "oxidized volcanic seam": 6,
+      "weathered old retaining course": 11
+    },
+    "bed": [
+      -263,
+      172,
+      2137
+    ],
+    "bedToObserver": 9,
+    "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+    "changedPackets": [
+      174,
+      175,
+      176,
+      207,
+      208
+    ],
+    "codec": "4ebae8b244d1967cfefd8f161a8f0325c312d133ee1d15fcc108d5ea375769f7",
+    "eastRetreat": 10,
+    "installed": false,
+    "nativeClient": false,
+    "newNativeColumns": 313,
+    "newPackets": 0,
+    "newReachableColumns": 242,
+    "newReachableEdgeChecks": 1936,
+    "observer": [
+      -269,
+      170,
+      2140
+    ],
+    "oldDistancesAllThreeOriginsExact": true,
+    "oldEastTie": [
+      -266,
+      169,
+      2147
+    ],
+    "oldReachableStances": 8511,
+    "oldWestTie": [
+      -270,
+      169,
+      2143
+    ],
+    "outerRimReachable": false,
+    "outerRockColumns": 71,
+    "rayDistance": 6.753,
+    "region": "region/r.-1.4.mca",
+    "roadToBed": 58,
+    "roadToObserver": 49,
+    "rootContacts": 150,
+    "source": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+    "species": "F064 Bagon L9 review only",
+    "unsupportedDropOverThree": 0,
+    "visualApproval": false,
+    "westRetreat": 4
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 5 chunks, 10 sections and 9,928 dry blocks.",
+  "rebuildByteIdentical": true,
+  "rejectedVisualV1": {
+    "geometry": {
+      "addedNativeBlocks": 4699,
+      "authoredFamilies": {
+        "climbing plateau and warm strata": 3488,
+        "outer contiguous volcanic wind rim": 1194,
+        "oxidized volcanic seam": 6,
+        "weathered old retaining course": 11
+      },
+      "bed": [
+        -263,
+        172,
+        2137
+      ],
+      "bedToObserver": 9,
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "changedPackets": [
+        174,
+        175,
+        176,
+        207,
+        208
+      ],
+      "codec": "cbb51fd3c680f40a8a9f72158a36995695a2b6ba131beb2b893d3695bdc8792a",
+      "eastRetreat": 10,
+      "installed": false,
+      "nativeClient": false,
+      "newNativeColumns": 313,
+      "newPackets": 0,
+      "newReachableColumns": 233,
+      "newReachableEdgeChecks": 1864,
+      "observer": [
+        -269,
+        170,
+        2140
+      ],
+      "oldDistancesAllThreeOriginsExact": true,
+      "oldEastTie": [
+        -266,
+        169,
+        2147
+      ],
+      "oldReachableStances": 8511,
+      "oldWestTie": [
+        -270,
+        169,
+        2143
+      ],
+      "outerRimReachable": false,
+      "outerRockColumns": 80,
+      "rayDistance": 6.753,
+      "region": "region/r.-1.4.mca",
+      "roadToBed": 58,
+      "roadToObserver": 49,
+      "rootContacts": 150,
+      "source": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "species": "F064 Bagon L9 review only",
+      "unsupportedDropOverThree": 0,
+      "visualApproval": false,
+      "westRetreat": 4
+    },
+    "reason": "alternating crest reads as crenellation, close view blocked by cliff face.",
+    "signedRoutes": {
+      "addedNativeBlocks": 4699,
+      "ashenToBed": 512,
+      "ashenToObserver": 509,
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "embercrustToBed": 758,
+      "embercrustToObserver": 749,
+      "embercrustToRoad": 700,
+      "exactOldVoxelsInChangedPackets": 5229,
+      "nativePlayer": false,
+      "newColumns": 313,
+      "oldDirectEmbercrustToAshen": 1218,
+      "parent": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+      "preservedPhysicalCookCells": 14,
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedCookAwareRoutesAndNativeSafety": {
+    "actualNativeEdgeChecks": 1936,
+    "actualNativeUnsupportedDropOverThree": 0,
+    "addedNativeBlocks": 4699,
+    "ashenToBed": 510,
+    "ashenToObserver": 509,
+    "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+    "embercrustToBed": 758,
+    "embercrustToObserver": 749,
+    "embercrustToRoad": 700,
+    "exactOldVoxelsInChangedPackets": 5229,
+    "nativePlayer": false,
+    "newColumns": 313,
+    "oldDirectEmbercrustToAshen": 1218,
+    "parent": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc",
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v1-eyes-01": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "01-old-west-rise-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -269.5,
+            170.62,
+            2143.5
+          ],
+          "feet": [
+            -270,
+            169,
+            2143
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 10252,
+          "sha256": "01603ac9e34b53679cc94eec8b5b77f845650b623a97b7f8c4e42ffa7aad5f60"
+        },
+        "01-old-west-rise-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -269.5,
+            170.62,
+            2143.5
+          ],
+          "feet": [
+            -270,
+            169,
+            2143
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 7624,
+          "sha256": "dff98e953084724c11085329b3efadb61f024568490ca2b6a54ad21af6a14251"
+        }
+      }
+    },
+    "v1-eyes-02": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "02-old-east-rise-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -265.5,
+            170.62,
+            2147.5
+          ],
+          "feet": [
+            -266,
+            169,
+            2147
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 10252,
+          "sha256": "38b53639f124ec494cd84911063b9d79d6ce024b098e3133de259a95e78b3087"
+        },
+        "02-old-east-rise-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -265.5,
+            170.62,
+            2147.5
+          ],
+          "feet": [
+            -266,
+            169,
+            2147
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 7624,
+          "sha256": "e78be2d192b9e8a8eedfa706f75d14e117dfc474869bee24d6cb2c34afa27e05"
+        }
+      }
+    },
+    "v1-eyes-04": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -268.5,
+            171.62,
+            2140.5
+          ],
+          "feet": [
+            -269,
+            170,
+            2140
+          ],
+          "lookAt": [
+            -262.5,
+            172.4,
+            2137.5
+          ],
+          "nativeFaces": 10252,
+          "sha256": "95685ad47c2545d9d1ebaa8797303e881d74a8f553a99fd152224fd646202c88"
+        }
+      }
+    },
+    "v1-eyes-05": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -268.5,
+            171.62,
+            2140.5
+          ],
+          "feet": [
+            -269,
+            170,
+            2140
+          ],
+          "lookAt": [
+            -263.5,
+            175,
+            2132.5
+          ],
+          "nativeFaces": 10252,
+          "sha256": "89a1e406b8c57f430620ec1149f030bbaf38d237dfc7cde6345a9efdc4db5cb5"
+        }
+      }
+    },
+    "v1-eyes-06": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "06-road-rise-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -299.5,
+            152.62,
+            2158.5
+          ],
+          "feet": [
+            -300,
+            151,
+            2158
+          ],
+          "lookAt": [
+            -263.5,
+            173,
+            2137.5
+          ],
+          "nativeFaces": 12730,
+          "sha256": "1e6b646ce803657cbb1bfecd88f39c19c2e7d84855ce1e836296ba9be2e55cd5"
+        },
+        "06-road-rise-reveal-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -299.5,
+            152.62,
+            2158.5
+          ],
+          "feet": [
+            -300,
+            151,
+            2158
+          ],
+          "lookAt": [
+            -263.5,
+            173,
+            2137.5
+          ],
+          "nativeFaces": 10102,
+          "sha256": "77b56a98e4e1e0fc5cb209d6881a2e929939c66221491a3e4f4d5d144d132726"
+        }
+      }
+    },
+    "v1-eyes-07": {
+      "candidate": "0a7b9545b19aeb2a9b8b229f1ff394feb47ecd6d73468ceee6a35d283613925b",
+      "images": {
+        "07-old-high-route-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -274.5,
+            170.62,
+            2140.5
+          ],
+          "feet": [
+            -275,
+            169,
+            2140
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 10252,
+          "sha256": "d24095d62cd5ca7c17dff3b16c6a0a36b6549630b338b5659ca7329930901c87"
+        },
+        "07-old-high-route-reveal-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -274.5,
+            170.62,
+            2140.5
+          ],
+          "feet": [
+            -275,
+            169,
+            2140
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 7624,
+          "sha256": "263cd7fd43fadb50ca76d7e8b3929ed05243f623d2f1a76e798cc268a27e4ad1"
+        }
+      }
+    },
+    "v2-eyes-01": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "01-old-west-rise-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -269.5,
+            170.62,
+            2143.5
+          ],
+          "feet": [
+            -270,
+            169,
+            2143
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "762d8106e2446a32cf26c207011b47857b5424d31d3119b9fee245e11758b1a4"
+        }
+      }
+    },
+    "v2-eyes-02": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "02-old-east-rise-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -265.5,
+            170.62,
+            2147.5
+          ],
+          "feet": [
+            -266,
+            169,
+            2147
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "bd7bb0f47cc923753d8e91d1dc475e847c877a3c19520b4b14e5a22c99867bb9"
+        }
+      }
+    },
+    "v2-eyes-04": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -268.5,
+            171.62,
+            2140.5
+          ],
+          "feet": [
+            -269,
+            170,
+            2140
+          ],
+          "lookAt": [
+            -262.5,
+            172.4,
+            2137.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "80c0135d5b90fbaa944cc569d7c05424f940ea58f59fb6dbd272a5073b6c6bb5"
+        }
+      }
+    },
+    "v2-eyes-05": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -268.5,
+            171.62,
+            2140.5
+          ],
+          "feet": [
+            -269,
+            170,
+            2140
+          ],
+          "lookAt": [
+            -263.5,
+            175,
+            2132.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "a4247083da17e63edae757ae9b9f14d92d1f022dc484bebdae99409ab4d92807"
+        }
+      }
+    },
+    "v2-eyes-06": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "06-road-rise-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -299.5,
+            152.62,
+            2158.5
+          ],
+          "feet": [
+            -300,
+            151,
+            2158
+          ],
+          "lookAt": [
+            -263.5,
+            173,
+            2137.5
+          ],
+          "nativeFaces": 12300,
+          "sha256": "7892681ef223ca599a012bcae8d0b37ec4acd4988a5ab12161a1e6edbc645c22"
+        }
+      }
+    },
+    "v2-eyes-07": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "07-old-high-route-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -274.5,
+            170.62,
+            2140.5
+          ],
+          "feet": [
+            -275,
+            169,
+            2140
+          ],
+          "lookAt": [
+            -262.5,
+            172.5,
+            2137.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "d8e7007aead76f84f55bb88931dc7a81a9c30d5e1afbe9f5c3b02678313660e4"
+        }
+      }
+    },
+    "v2-eyes-08": {
+      "candidate": "17a6ec7b544a05ae14a106e03b724c14c3d99e1db45e5f8b587c767ad0225034",
+      "images": {
+        "08-old-west-entry-look-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -269.5,
+            170.62,
+            2143.5
+          ],
+          "feet": [
+            -270,
+            169,
+            2143
+          ],
+          "lookAt": [
+            -269.5,
+            171.3,
+            2133.5
+          ],
+          "nativeFaces": 9822,
+          "sha256": "92ce595d8ff91b883b0cc3c8a26c0c11f8e42e29215e216aa1f4e399e0629d36"
+        },
+        "08-old-west-entry-look-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -269.5,
+            170.62,
+            2143.5
+          ],
+          "feet": [
+            -270,
+            169,
+            2143
+          ],
+          "lookAt": [
+            -269.5,
+            171.3,
+            2133.5
+          ],
+          "nativeFaces": 7624,
+          "sha256": "f3dc30933056014555041e6bf7d5f764c3041b9540d615fc4ac588575b636974"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: V2 safer native circulation proven, smoother rim and open entrance, but visually generic gray enclosing wall and bare floor. No native client."
+}

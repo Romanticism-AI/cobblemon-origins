@@ -42,6 +42,8 @@ public final class PrivateNativeCombatInputGateTest{
         if(Skill.STRING_SHOT.windup!=5||Skill.THREAD_REEL.windup!=8||Skill.STRING_SHOT.role!=Role.HUNTER||Skill.THREAD_REEL.role!=Role.HUNTER)throw new AssertionError();
         try{PrivateNativeCombatInputGate.sootheWind(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         if(Skill.SOOTHE_WIND.windup!=7||Skill.SOOTHE_WIND.role!=Role.PRIEST)throw new AssertionError();
+        try{PrivateNativeCombatInputGate.pressureVent(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.PRESSURE_VENT.windup!=9||Skill.PRESSURE_VENT.role!=Role.WARRIOR)throw new AssertionError();
         System.out.println("PASS typed common native input gate OFF, unbound typed handlers and no caller input authority");
     }
 }

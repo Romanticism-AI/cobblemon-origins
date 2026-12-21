@@ -83,6 +83,15 @@ def verify_native_multi_abi(jar,java):
     for token in ('invoke$lambda$2','722: invokevirtual','Pokemon.setCurrentHealth:(I)V'):
         if token not in healing:raise ValueError('Changed native heal boundary '+token)
 
+    for name,tokens in {
+        'MoveInstruction':('String spread','BattleMessage.optionalArgument','getSpreadTargets','getTargetPokemon'),
+        'WinInstruction':('String &','UUID','getActor'),
+    }.items():
+        view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(jar),'com.cobblemon.mod.common.battles.interpreter.instructions.'+name],
+            text=True,timeout=20)
+        if any(token not in view for token in tokens):raise ValueError('Changed native engine instruction '+name)
+
 def verify_native_online_abi(remapped,java):
     # Pin the dedicated online-mode login path and non-local open channel
     # read methods; test bytecode only, no client or auth request.
@@ -101,7 +110,7 @@ def verify_native_online_abi(remapped,java):
             if token not in view:raise ValueError('Native online ABI changed '+clazz+' '+token)
     print('PASS pinned dedicated online-mode, actual session service and local/auth fallback refusal ABI')
 
-def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None):
+def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,engine_study_out=None):
     files={k:artifacts/(k+'.jar') for k in ('mojang','loader','intermediary','cobblemon')}
     for k,p in files.items():
         if sha(p.read_bytes())!=PINS[k]:
@@ -111,6 +120,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None)
     verify_native_multi_abi(files['cobblemon'],java)
     with TemporaryDirectory(prefix='origins-guardian-loadout-abi-') as tmp:
         w=Path(tmp);libs=w/'libs';libs.mkdir()
+        subprocess.run([sys.executable,str(ROOT/'encounters/simulate_guardian_multi.py'),
+            '--catalog',str(catalog),'--jar',str(files['cobblemon']),'--seeds','16',
+            '--out',str(engine_study_out or w/'Guardian-Multi-Engine-Study.json')],check=True,timeout=180)
         with ZipFile(files['loader']) as z:
             common=json.loads(z.read('fabric-installer.json'))['libraries']['common']
         for cfg in common:
@@ -264,7 +276,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None)
             compiler=subprocess.check_output([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-version'],text=True,timeout=10).strip()
             package=build_candidate_library(out,table,catalog,PINS,KOTLIN,compiler,candidate_out,candidate_proof_out)
             print(json.dumps(package,indent=2))
-        print(json.dumps({'candidateLibrary':package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
+        print(json.dumps({'candidateLibrary':package,'readOnlyTypedCompile':True,'nativeObservationExecuted':False,'battleStarted':False,'proposalStartGateOffline':True,'guardianTacticsOffline':True,'guardianChoiceAbiOffline':True,'guardianMultiAbiOffline':True,'guardianBundledEngineSimulation':True,'guardianMultiHpTransformOffline':True,'guardianMultiRosterOffline':True,'guardianMultiReviewOffline':True,'guardianMultiSeatOffline':True,'guardianMultiArenaOffline':True,'guardianMultiFullMapOffline':True,'guardianMultiSessionOffline':True,'guardianMultiSignedDraftOffline':True,'guardianMultiFullMapDraftReviewOffline':True,'guardianMultiFixturePromotionOffline':True,'guardianMultiFactionFixtureOffline':True,'guardianMultiChoiceOffline':True,'guardianMultiNativeBridgeOffline':True,'guardianMultiPrivateHostOffline':True,'guardianMultiOperatorApprovalOffline':True,'guardianMultiInstalledWorldTrustOffline':True,'guardianMultiSpoolOffline':True,
                           'authorization':False,'cobblemon':PINS['cobblemon'],'officialServer':PINS['mojang'],
                           'remappedReferenceSha256':sha(remapped.read_bytes())},indent=2))
 
@@ -276,6 +288,7 @@ if __name__=='__main__':
     p.add_argument('--java',default='java')
     p.add_argument('--candidate-jar-out',type=Path)
     p.add_argument('--candidate-proof-out',type=Path)
+    p.add_argument('--engine-study-out',type=Path)
     a=p.parse_args()
     if a.candidate_proof_out and not a.candidate_jar_out:p.error("--candidate-proof-out requires --candidate-jar-out")
-    verify(a.catalog,a.typed_inputs,a.java,a.candidate_jar_out,a.candidate_proof_out)
+    verify(a.catalog,a.typed_inputs,a.java,a.candidate_jar_out,a.candidate_proof_out,a.engine_study_out)

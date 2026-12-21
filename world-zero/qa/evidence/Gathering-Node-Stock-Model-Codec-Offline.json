@@ -1,0 +1,47 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "serverStarted": false,
+  "clientStarted": false,
+  "nativePlacementProved": false,
+  "collisionProved": false,
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "readOnlyVerifiedLibraryCount": 30,
+  "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+  "parsedModels": 6,
+  "parsedElements": 18,
+  "invalidAngleAndExtentRefusals": 12,
+  "items": [
+    {
+      "modelSHA256": "91136fc82a8e2dc0aa676b6e7d9b46149588a78e7617bac5341b1f058014e250",
+      "parsedElements": 5,
+      "officialReceipt": "Official 1.21.1 client model parser: 5 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "bfb124bd12b973d7116ba2a3a3a323f1bbf8d4f3623fe02d30961186dabe9db5",
+      "parsedElements": 3,
+      "officialReceipt": "Official 1.21.1 client model parser: 3 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "646d8b0e6b8e40bf8e2b33b5718c53731f3c42a2a55aefae3e99b9226845789f",
+      "parsedElements": 3,
+      "officialReceipt": "Official 1.21.1 client model parser: 3 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "03dee25606830c91b99afb44f8eefe79b7017bc8d37f891921306bce78eee4f6",
+      "parsedElements": 2,
+      "officialReceipt": "Official 1.21.1 client model parser: 2 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "4d9b38343a211fdab4b930076ccbc1b537496fd7050437cf8c464aeffc924966",
+      "parsedElements": 3,
+      "officialReceipt": "Official 1.21.1 client model parser: 3 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "46dac1ab6a02069b1372f6d43852b9b1042f0fbdcdadb0ac1dce55a22d55a210",
+      "parsedElements": 2,
+      "officialReceipt": "Official 1.21.1 client model parser: 2 elements, angle and extent negatives; no GPU or client opened"
+    }
+  ]
+}

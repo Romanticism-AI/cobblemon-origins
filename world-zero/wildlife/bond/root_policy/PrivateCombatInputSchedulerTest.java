@@ -94,6 +94,9 @@ public final class PrivateCombatInputSchedulerTest{
         var wc2=breeze.stage(ch,wind,sw,200).cue();ok(breeze.dispatch(wc2,ch,wind,Phase.START,200)==State.STARTED&&breeze.dispatch(wc2,ch,wind,Phase.FINISH,207)==State.PULSING);
         ok(breeze.expectedTick(wc2,Phase.PULSE)==227&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,226)==State.WAIT);
         sw.last=Effect.APPLIED;ok(breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.APPLIED&&breeze.dispatch(wc2,ch,wind,Phase.PULSE,227)==State.REPLAY);
+        var ventGate=new PrivateCombatInputScheduler(true);var croa=scope(Skill.PRESSURE_VENT);var vent=req(Skill.PRESSURE_VENT);var vh=new Sink(Skill.PRESSURE_VENT);vh.last=Effect.CONSUMED;
+        var vcue=ventGate.stage(croa,vent,vh,300).cue();ok(ventGate.dispatch(vcue,croa,vent,Phase.START,300)==State.STARTED
+            &&ventGate.dispatch(vcue,croa,vent,Phase.FINISH,309)==State.CONSUMED&&vh.cancel==0);
         System.out.println("PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences");
     }
 }

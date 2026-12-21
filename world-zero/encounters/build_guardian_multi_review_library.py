@@ -49,6 +49,8 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
             need(ref.decode()+'.class' in out,name+' missing internal '+ref.decode())
     class_pins={name:sha(raw) for name,raw in out.items()}
     source_pins={str((native/(name+'.java')).relative_to(ROOT)):sha((native/(name+'.java')).read_bytes()) for name in sorted(CLASSES-{'GuardianLoadoutSpec'})}
+    for script in ('simulate_guardian_multi.py','simulate_guardian_multi.cjs'):
+        source_pins['encounters/'+script]=sha((ROOT/'encounters'/script).read_bytes())
     source_pins['encounters/guardian_loadouts.py']=sha((ROOT/'encounters/guardian_loadouts.py').read_bytes())
     source_pins['encounters/verify_guardian_loadout_abi.py']=sha((ROOT/'encounters/verify_guardian_loadout_abi.py').read_bytes())
     source_pins['encounters/build_guardian_multi_review_library.py']=sha(Path(__file__).read_bytes())

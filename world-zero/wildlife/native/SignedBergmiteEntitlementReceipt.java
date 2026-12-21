@@ -16,17 +16,24 @@ public final class SignedBergmiteEntitlementReceipt {
         /** Exact same live reviewed admission, never a tag, user record or display name. */
         Recipient current(WildDropEndObserver.SignedObservation nativeProof);
         default boolean approvedComposedMap(WildDropEndObserver.SignedObservation nativeProof){return false;}
+        default boolean approvedCurrentMap(WildDropEndObserver.SignedObservation nativeProof){return false;}
     }
 
     public static byte[] sealPrivate(WildDropEndObserver.SignedObservation event,Review independent,
             SecretKey dedicatedKey)throws GeneralSecurityException{
-        if(event!=null&&event.laterMap())throw new IllegalStateException("composed map requires separate review");
+        if(event!=null&&(event.laterMap()||event.currentMap()))throw new IllegalStateException("composed map requires separate review");
         return seal(event,independent,dedicatedKey);
     }
     public static byte[] sealLaterMapPrivate(WildDropEndObserver.SignedObservation event,Review independent,
             SecretKey dedicatedKey)throws GeneralSecurityException{
         if(event==null||!event.laterMap()||independent==null||!independent.approvedComposedMap(event))
             throw new IllegalStateException("independent composed map receipt review required");
+        return seal(event,independent,dedicatedKey);
+    }
+    public static byte[] sealCurrentMapPrivate(WildDropEndObserver.SignedObservation event,Review independent,
+            SecretKey dedicatedKey)throws GeneralSecurityException{
+        if(event==null||!event.currentMap()||event.laterMap()||independent==null||!independent.approvedCurrentMap(event))
+            throw new IllegalStateException("independent current map receipt review required");
         return seal(event,independent,dedicatedKey);
     }
     private static byte[] seal(WildDropEndObserver.SignedObservation event,Review independent,
@@ -42,12 +49,12 @@ public final class SignedBergmiteEntitlementReceipt {
             ||!event.instance().matches("[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}")
             ||!event.consumedSerial().matches("[a-f0-9]{64}"))
             throw new IllegalStateException("Wrong retained native Articuno recipient scope");
-        String body=String.join("\t",event.laterMap()?"ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V2":DOMAIN,c.deployment().toString(),c.retainedWorld().toString(),event.instance(),
+        String body=String.join("\t",event.currentMap()?"ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V4":event.laterMap()?"ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V2":DOMAIN,c.deployment().toString(),c.retainedWorld().toString(),event.instance(),
             "split-ice-wash-f008","F008","cobblemon:bergmite","Articuno","6",c.entity().toString(),c.pokemon().toString(),
             Long.toString(c.boundSavedTick()),c.encounter().toString(),c.participant().toString(),c.battle().toString(),
             event.consumedSerial(),"NATIVE_PVW_VICTORY");
-        if(event.laterMap()){
-            if(!independent.approvedComposedMap(event))throw new IllegalStateException("composed map review revoked");
+        if(event.currentMap()||event.laterMap()){
+            if(event.currentMap()?!independent.approvedCurrentMap(event):!independent.approvedComposedMap(event))throw new IllegalStateException("map review revoked");
             body+="\t"+event.composedArchive()+"\t"+event.composedLocalPin().replace(" ","\t");
         }
         return authenticatedBody(body,dedicatedKey);

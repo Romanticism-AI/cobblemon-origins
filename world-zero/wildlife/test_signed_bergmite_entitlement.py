@@ -16,7 +16,7 @@ from canonical_drop_spawn_ledger import _SpawnLedger
 from canonical_drop_tables import claim_identity, compile_tables
 from signed_bergmite_entitlement import (_CONSUMED_NAME, _Scope, _VerifiedReceipt, _record_held_recipient,
                                          _sealed_row, _verified, HOLD, open_signed_bergmite_entitlement,
-                                         _RECEIPT_NAME, _record_spooled_recipient, _LATE_MAP)
+                                         _RECEIPT_NAME, _record_spooled_recipient, _LATE_MAP, _CURRENT_MAP)
 
 KEY = bytes(range(32))
 WORLD = 'private-proof:articuno/native'
@@ -35,6 +35,12 @@ class ReceiptPolicy(unittest.TestCase):
         shape = _VerifiedReceipt(x(1),x(2),'fixture',x(3),x(4),50,x(5),x(6),x(7),'','',True)
         self.assertEqual(sha256(_sealed_row(shape)).hexdigest(),
                          '309593bcbc38801cc47352c0245551e8f34ea84ecc0f341398ab512debe62030')
+
+    def test_exact_java_v4_consumption_golden(self):
+        x = lambda i: UUID(int=(1 << 64) | i)
+        shape = _VerifiedReceipt(x(1),x(2),'fixture',x(3),x(4),50,x(5),x(6),x(7),'','',False,True)
+        self.assertEqual(sha256(_sealed_row(shape)).hexdigest(),
+                         '658593a14fbad58bd036ae9dcbc7922b043b3212090332329e5f5bcd5c1a4133')
 
     def test_off_and_nonreceipt(self):
         with self.assertRaises(PermissionError):
@@ -105,6 +111,38 @@ class DurableEntitlement(unittest.TestCase):
         with self.assertRaises(Conflict):
             self.stage()  # V1 signed otherwise exact proof cannot replace V2 row
         self.assertEqual(self.counts(), (1,0,0))
+
+    def test_current_v4_hold_only_wrong_scope_and_cross_version_refusal(self):
+        current_scope = replace(self.scope, independently_reviewed_current_map=True)
+        late_scope = replace(self.scope, independently_reviewed_later_map=True)
+        shape = _VerifiedReceipt(DEPLOY,SAVE,WORLD,ENTITY,POKEMON,60,self.binding.encounter,PLAYER,BATTLE,'','',False,True)
+        current = _sealed_row(shape)
+        fields = list(self.fields)
+        fields[0] = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V4'
+        fields[15] = sha256(current).hexdigest()
+        fields.extend(_CURRENT_MAP)
+        raw = _sign(fields)
+        for scope in (self.scope, late_scope, replace(current_scope,independently_reviewed_later_map=True)):
+            with self.assertRaises(ValueError):
+                self.stage(raw, scope)
+        with self.assertRaises(ValueError):
+            self.stage(raw,current_scope)  # old consumed marker still fixed
+        self.consumed.write_bytes(current)
+        for i in (17,18,19):
+            changed=list(fields);changed[i]='0'*64
+            with self.assertRaises(ValueError):
+                self.stage(_sign(changed),current_scope)
+        self.assertEqual(self.counts(),(0,0,0))
+        self.assertEqual(self.stage(raw,current_scope),HOLD)
+        self.assertEqual(self.stage(raw,current_scope),HOLD)
+        self.assertEqual(self.counts(),(1,0,0))
+        self.assertIsNone(self.ledger.lease(100))
+        # V4 receipt publication is fixed; old canonical event cannot
+        # overwrite or rebind the durable held recipient.
+        self.consumed.write_bytes(_sealed_row(replace(shape,current_map=False)))
+        with self.assertRaises(Conflict):
+            self.stage()
+        self.assertEqual(self.counts(),(1,0,0))
 
     def test_recovery_in_new_process_and_no_dispatch(self):
         self.assertEqual(self.profile.drops, ())

@@ -193,7 +193,7 @@ HP setter, plus original instruction-set forwarding and heal closure.
 A disposable offline transformer verifies the five exact call sites.
 No production Mixin configuration, multi factory, native access
 authority, boss approval, progression journal or reward writer exists. The distinct ally-heal candidate accepts only directly attributed
-Heal Pulse or Floral Healing, exact teammate, same native instruction
+Heal Pulse, Floral Healing, or Life Dew (exact native allies target, self-primary, and both original allied active slots in the spread list), exact teammate, same native instruction
 set and turn as a genuine positive direct guardian/support wound,
 and strictly increased HP without exceeding native max HP. Self-heal,
 residual, delayed Wish, overheal-only, substituted instruction, old
@@ -202,8 +202,7 @@ write must invalidate that wound via the future exact interpreter
 hook. HealInstruction lacks a stored InstructionSet getter; that hook
 must retain its exact original set from dispatch and pair it to
 `invoke$lambda$2` at the HP write. Neither hook is installed in a running server; this
-is a conservative candidate and not a claim that any class currently
-has either healing move or that balancing is proven. All eight canonical pair dungeons have a distinct two-specimen proposal.
+is a conservative candidate. A pinned scan of all 90 eligible roots finds only Togepi F029 naturally learns one of these moves by native level 10 (Life Dew, level 8). This is not a claim that any class has an approved MMO skill or that balancing is proven. All eight canonical pair dungeons have a distinct two-specimen proposal.
 Reedglass remains a solo dungeon: its existing envelope is merely
 referenced as a wild support in Fulgar, and its actual solo path is
 unchanged. In the two level-3 pair dungeons, a second distinct native
@@ -800,3 +799,35 @@ CI publishes the dormant library and build receipt alongside
 existing offline compile evidence. Actual native start,
 registration, operator approvals, client authentication and
 production activation remain unexecuted.
+
+
+### Actual bundled Showdown simulation, not a native player clear
+
+The exact bundled `showdown.zip` (19fd277e...) executes the pinned
+Cobblemon multi format offline. Each four-slot battle refuses to start
+until the fourth slot is populated. The terminal protocol identifies
+both winning actor UUIDs, not just the engine's first winner name.
+Sixteen deterministic seeds for each of two legal same-realm root pairs
+per dungeon use neutral IV15/EV0, natural level-up moves, and a simple
+type/power player policy. Results (wins/16, median turns):
+
+| Site | Baseline | Alternative |
+|---|---:|---:|
+| Moraine | 16, 4 | 16, 3 |
+| Iceglass | 16, 4 | 16, 3 |
+| Whiteout | 16, 5 | 16, 4 |
+| Fulgar | 16, 5 | 16, 3 |
+| Thunderhead | 7, 7 | 16, 4 |
+| Cinderline | 16, 7 | 16, 2 |
+| Blackglass | 1, 6 | 16, 1 |
+| Ashen Crown | 11, 8 | 16, 2 |
+
+The extreme Fire-to-Water matchup is an actionable draft balance gap:
+Psyduck/Gible trivializes Blackglass whereas Charmander/Numel often
+loses; a blanket nerf would worsen it. This small synthetic experiment
+does not determine a population win rate, optimal build, or approved
+final boss stats. Togepi's actual native-level-8 Life Dew protocol is
+self-primary p3b with spread p1a,p3b after an actual opponent wound;
+teammate HP changes 22 to 27/27. The self heal is explicitly not
+contribution. Same-turn actual HP receipts remain mandatory; no source
+hook is registered or exercised in Minecraft.

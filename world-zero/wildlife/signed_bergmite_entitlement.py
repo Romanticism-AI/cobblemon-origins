@@ -16,6 +16,10 @@ from canonical_drop_tables import compile_tables
 _DOMAIN = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V1'
 _SITE = 'split-ice-wash-f008'
 _DOMAIN_V2 = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V2'
+_DOMAIN_V4 = 'ORIGINS-BERGMITE-ENTITLEMENT-EVENT-V4'
+_CURRENT_MAP = ('02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7',
+                '70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9',
+                '2ce51ec736956fd445eb70b25d3e802ec47b2974c699eb812c9c5bf639258463')
 _LATE_MAP = ('bdadaf55ef4df4ccda0394f892fd7f2b82d9dbc2249dd99318164fbd741c1a6c',
              '70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9',
              'd5c7d5dedf975e5bba51e9438ab026f1e474229db6ac5cf7962cde6d04a23bff')
@@ -33,6 +37,7 @@ class _Scope:
     instance: str
     reviewed_fence_directory: Path
     independently_reviewed_later_map: bool = False
+    independently_reviewed_current_map: bool = False
 
 
 @dataclass(frozen=True)
@@ -49,6 +54,7 @@ class _VerifiedReceipt:
     consumed_serial: str
     receipt_serial: str
     later_map: bool = False
+    current_map: bool = False
 
 
 def _uuid(s: str) -> UUID:
@@ -68,10 +74,13 @@ def _verified(raw: bytes, private_signer_key: bytes, scope: _Scope) -> _Verified
         raise ValueError('untrusted native entitlement envelope')
     fields = body.decode('ascii').split('\t')
     later_map = scope.independently_reviewed_later_map
-    if type(later_map) is not bool:
+    current_map = scope.independently_reviewed_current_map
+    if type(later_map) is not bool or type(current_map) is not bool or (later_map and current_map):
         raise ValueError('noncanonical composed map review')
-    if (len(fields) != (20 if later_map else 17) or fields[0] != (_DOMAIN_V2 if later_map else _DOMAIN)
-            or (later_map and tuple(fields[17:]) != _LATE_MAP)
+    expected_map = _CURRENT_MAP if current_map else _LATE_MAP if later_map else ()
+    domain = _DOMAIN_V4 if current_map else _DOMAIN_V2 if later_map else _DOMAIN
+    if (len(fields) != (20 if expected_map else 17) or fields[0] != domain
+            or (expected_map and tuple(fields[17:]) != expected_map)
             or tuple(fields[4:9]) != (_SITE, 'F008', 'cobblemon:bergmite', 'Articuno', '6')
             or fields[16] != 'NATIVE_PVW_VICTORY'
             or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.:/-]{0,127}', fields[3])
@@ -86,7 +95,7 @@ def _verified(raw: bytes, private_signer_key: bytes, scope: _Scope) -> _Verified
             or tick > (1 << 63)-65):
         raise ValueError('native entitlement is not for this retained deployment/instance')
     return _VerifiedReceipt(deployment, world, fields[3], entity, pokemon, tick, encounter, account,
-                            battle, fields[15], sha256(raw).hexdigest(), later_map)
+                            battle, fields[15], sha256(raw).hexdigest(), later_map, current_map)
 
 
 def _crc32c(data: bytes) -> int:
@@ -99,9 +108,9 @@ def _crc32c(data: bytes) -> int:
 
 
 def _sealed_row(v: _VerifiedReceipt) -> bytes:
-    fields = ('ORIGINS-SIGNED-DEFEAT-CONSUMED-V2' if v.later_map else 'ORIGINS-SIGNED-DEFEAT-CONSUMED-V1',
+    fields = ('ORIGINS-SIGNED-DEFEAT-CONSUMED-V4' if v.current_map else 'ORIGINS-SIGNED-DEFEAT-CONSUMED-V2' if v.later_map else 'ORIGINS-SIGNED-DEFEAT-CONSUMED-V1',
               v.deployment, v.retained_world, _SITE, v.entity, v.pokemon, v.bound_tick, v.encounter, v.account, v.battle)
-    row = ' '.join(map(str, fields + (_LATE_MAP if v.later_map else ()))).encode('ascii')
+    row = ' '.join(map(str, fields + (_CURRENT_MAP if v.current_map else _LATE_MAP if v.later_map else ()))).encode('ascii')
     return row + b' ' + format(_crc32c(row), 'x').encode('ascii') + b'\n'
 
 

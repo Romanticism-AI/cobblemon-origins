@@ -31,13 +31,16 @@ public final class WildDropEndObserver {
         private final String instance;
         private final SignedPopulationBoundDefeat.Claim consumedClaim;
         private final String consumedSerial,composedArchive,composedLocalPin;
+        private final boolean laterMap,currentMap;
         private SignedObservation(Observation fields,SignedPopulationBoundDefeat bound){
             instance=fields.instance();consumedClaim=bound.claim();this.consumedSerial=bound.consumptionSerial();
             composedArchive=bound.composedArchive();composedLocalPin=bound.composedLocalPin();
+            laterMap=bound.laterMap();currentMap=bound.currentMap();
         }
         public String instance(){return instance;}
         public SignedPopulationBoundDefeat.Claim consumedClaim(){return consumedClaim;}
-        public boolean laterMap(){return composedArchive!=null;}
+        public boolean laterMap(){return laterMap;}
+        public boolean currentMap(){return currentMap;}
         public String composedArchive(){return composedArchive;}
         public String composedLocalPin(){return composedLocalPin;}
         public String consumedSerial(){return consumedSerial;}
@@ -51,6 +54,7 @@ public final class WildDropEndObserver {
         default boolean approvedSignedDefeat(SignedPopulationBoundDefeat.Claim claim,Object exactNativePlayer,
                 Object exactWildEntity,Object exactNativeBattle){return false;}
         default boolean approvedComposedMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
+        default boolean approvedCurrentMap(SignedPopulationBoundDefeat.Claim claim,String archive,String localPin){return false;}
         /** No payout or ordinary observer fallthrough; the production consumer is deliberately absent. */
         default void observedSigned(SignedObservation proof){}
         /**
@@ -102,12 +106,18 @@ public final class WildDropEndObserver {
     public static AutoCloseable openSignedPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
         if(consumed==null)throw new IllegalStateException("consumed signed defeat proof is required");
-        if(consumed.laterMap())throw new IllegalStateException("composed map requires separate approval");
+        if(consumed.laterMap()||consumed.currentMap())throw new IllegalStateException("composed map requires separate approval");
         return open(host,loader,null,consumed,true);
     }
     public static AutoCloseable openSignedLaterMapPrivate(Host host,ClassLoader loader,
             SignedPopulationBoundDefeat consumed)throws Exception{
         if(consumed==null||!consumed.laterMap())throw new IllegalStateException("exact composed map proof required");
+        return open(host,loader,null,consumed,true);
+    }
+
+    public static AutoCloseable openSignedCurrentMapPrivate(Host host,ClassLoader loader,
+            SignedPopulationBoundDefeat consumed)throws Exception{
+        if(consumed==null||!consumed.currentMap()||consumed.laterMap())throw new IllegalStateException("exact current map proof required");
         return open(host,loader,null,consumed,true);
     }
 
@@ -207,7 +217,8 @@ public final class WildDropEndObserver {
             &&scope.equals(host.approvedDefeatScope());
     }
     private static boolean mapApproved(Host host,SignedPopulationBoundDefeat bound){
-        return !bound.laterMap()||host.approvedComposedMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin());
+        return (!bound.laterMap()||host.approvedComposedMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()))
+            &&(!bound.currentMap()||host.approvedCurrentMap(bound.claim(),bound.composedArchive(),bound.composedLocalPin()));
     }
     private boolean signedMatch(UUID entity,UUID pokemon,UUID participant,UUID battleId,String species,
             Object player,Object wild,Object battle,Object original){

@@ -69,6 +69,21 @@ final class GuardianMultiEvidenceTest {
         check(false,healer.heal(heal,b,allyMon,set,8,9,2,10));
         check(true,healer.hit(new Object(),a,g,8,3));
         check(true,healer.complete());
+        check(true,GuardianMultiEvidence.spreadAllyHeal("lifedew"));
+        check(false,GuardianMultiEvidence.spreadAllyHeal("healpulse"));
+        check(false,GuardianMultiEvidence.spreadAllyHeal("floralhealing"));
+        check(false,GuardianMultiEvidence.spreadAllyHeal(null));
+        var allied=Set.of("p1a","p3b");var all=Set.of("p1a","p2a","p3b","p4b");
+        check(true,GuardianMultiEvidence.spreadMatches(List.of("p1a","p3b"),"p1a",allied,true));
+        check(true,GuardianMultiEvidence.spreadMatches(List.of("p1a","p3b"),"p3b",allied,true));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of("p1a","p3b"),"p2a",allied,true));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of("p1a","p1a"),"p1a",allied,true));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of("p1a","p2a"),"p1a",allied,true));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of("p1a"),"p1a",allied,true));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of(),"p1a",allied,true));
+        check(true,GuardianMultiEvidence.spreadMatches(List.of("p1a","p3b"),"p1a",all,false));
+        check(true,GuardianMultiEvidence.spreadMatches(List.of("p1a"),"p1a",all,false));
+        check(false,GuardianMultiEvidence.spreadMatches(List.of("p1a","p5a"),"p1a",all,false));
         System.out.println("Guardian symmetric candidate "+cases+" pure shape/contribution cases PASS");
     }
 }

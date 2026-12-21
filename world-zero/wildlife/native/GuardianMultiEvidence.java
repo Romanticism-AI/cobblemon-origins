@@ -171,6 +171,40 @@ final class GuardianMultiEvidence {
     }
     private boolean active(){return !retired&&battle!=null&&guardianFaint==null&&current()&&sides()
         &&BattleRegistry.getBattle(battle.getBattleId())==battle&&!battle.getEnded();}
+    static boolean spreadMatches(List<String> reported,String victim,Set<String> exactSlots,boolean allRequired){
+        return reported!=null&&victim!=null&&exactSlots!=null&&!reported.isEmpty()
+            &&reported.size()<=exactSlots.size()&&new HashSet<>(reported).size()==reported.size()
+            &&exactSlots.containsAll(reported)&&reported.contains(victim)
+            &&(!allRequired||reported.size()==exactSlots.size());
+    }
+    private boolean targets(MoveInstruction move,BattlePokemon victim,boolean allyHeal){
+        if(move==null||victim==null||move.getMove()==null)return false;
+        if(!allyHeal&&move.getSpreadTargets().isEmpty())return move.getTargetPokemon()==victim;
+        var kind=move.getMove().getTarget();
+        if(kind==null)return false;
+        // Life Dew's primary target is its user; the native [spread] field
+        // explicitly names both allied active slots. Only the other human's
+        // actually healed Pokémon is eligible. Direct hits such as Powder
+        // Snow may similarly report an actual non-primary opponent.
+        if(allyHeal){
+            if(!"lifedew".equals(move.getMove().getName())||kind!=MoveTarget.allies
+                ||move.getTargetPokemon()!=move.getUserPokemon())return false;
+        }else if(!Set.of(MoveTarget.allAdjacentFoes,MoveTarget.allAdjacent,MoveTarget.all,MoveTarget.foeSide).contains(kind))return false;
+        Set<String> slots=new HashSet<>();String exact=null;
+        for(var a:battle.getActivePokemon()){
+            if(a.getPNX()==null)continue;
+            if(allyHeal&&a.getActor()!=first&&a.getActor()!=second)continue;
+            if(!slots.add(a.getPNX()))return false;
+            if(a.getBattlePokemon()==victim){if(exact!=null)return false;exact=a.getPNX();}
+        }
+        return (!allyHeal||slots.size()==2)&&spreadMatches(move.getSpreadTargets(),exact,slots,allyHeal);
+    }
+    static boolean spreadAllyHeal(String move){return "lifedew".equals(move);}
+    private boolean healTargets(MoveInstruction move,BattlePokemon victim){
+        if(move==null||move.getMove()==null||victim==null)return false;
+        if(spreadAllyHeal(move.getMove().getName()))return targets(move,victim,true);
+        return move.getSpreadTargets().isEmpty()&&move.getTargetPokemon()==victim;
+    }
     /** Future native host must pair the exact scheduled HP-write closure to this
      * exact instruction; no generic event subscription/host is installed here. */
     boolean beforeHpWrite(DamageInstruction damage){
@@ -184,7 +218,7 @@ final class GuardianMultiEvidence {
                 ||move.getMove()==null||move.getUserPokemon()==null||move.getTargetPokemon()==null
                 ||!set.getInstructions().contains(damage)||!set.getInstructions().contains(move))return false;
             var source=move.getUserPokemon();var victim=damage.getExpectedTarget();var actor=source.getActor();
-            if(victim==null||victim!=move.getTargetPokemon()
+            if(victim==null||!targets(move,victim,false)
                 ||actor.getPokemonList().stream().noneMatch(mon->mon==source)
                 ||damage.getPublicMessage().battlePokemon(0,battle)!=victim||victim.getHealth()<=0)return false;
             var owner=victim.getActor();
@@ -217,11 +251,11 @@ final class GuardianMultiEvidence {
                 ||set.getInstructions().stream().noneMatch(x->x==heal))return false;
             var cause=set.getMostRecentCauser(heal);
             if(!(cause instanceof MoveInstruction move)||move.getInstructionSet()!=set||move.getMove()==null
-                ||!Set.of("healpulse","floralhealing").contains(move.getMove().getName())
+                ||!Set.of("healpulse","floralhealing","lifedew").contains(move.getMove().getName())
                 ||move.getUserPokemon()==null||move.getTargetPokemon()==null
                 ||heal.getPrivateMessage().hasOptionalArgument("from")||heal.getPublicMessage().hasOptionalArgument("from"))return false;
             var source=move.getUserPokemon();var actor=source.getActor();var victim=heal.getPrivateMessage().battlePokemon(0,battle);
-            if(victim==null||victim!=move.getTargetPokemon()||heal.getPublicMessage().battlePokemon(0,battle)!=victim
+            if(victim==null||!healTargets(move,victim)||heal.getPublicMessage().battlePokemon(0,battle)!=victim
                 ||(actor!=first&&actor!=second)||victim.getActor()!=(actor==first?second:first)
                 ||actor.getPokemonList().stream().noneMatch(x->x==source)
                 ||victim.getHealth()<=0||victim.getHealth()>=victim.getMaxHealth())return false;

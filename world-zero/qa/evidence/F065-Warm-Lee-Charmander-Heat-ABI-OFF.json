@@ -1,0 +1,11 @@
+{
+  "remap": "a963341142df7304e2b0abbf365a379f698840709ea08a1154b44d7a54e63e86",
+  "exactNativeTimerReadback": true,
+  "entitySetterField": "field_5956",
+  "playerInvulnerabilityClamps": true,
+  "playerAbilityInspectedBeforeWrite": true,
+  "privateFlameField": "field_11240",
+  "privateParticleBooleanReturn": true,
+  "installed": false,
+  "nativeEffectExecuted": false
+}

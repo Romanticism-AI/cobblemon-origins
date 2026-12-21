@@ -427,6 +427,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'reedlock_weedle').glob('*.java'))
             sources+=sorted((wildlife/'native'/'leegrass_pidgey').glob('*.java'))
             sources+=sorted((wildlife/'native'/'splitweir_rattata').glob('*.java'))
+            sources+=sorted((wildlife/'native'/'quarry_charmander').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -797,6 +798,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'splitWeirRattataEscapeOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.splitweir.rattata.RattataWoundEscapeTest'],cwd=root,text=True,timeout=20).strip(),
                 'splitWeirRattataNativeObserved':False,
+                'quarryCharmanderHeatOffline':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.quarry.charmander.CharmanderHeatWindowTest'],cwd=root,text=True,timeout=20).strip(),
+                'quarryCharmanderNativeObserved':False,
                 'sharedHuntControlTests':subprocess.check_output([java,'-ea','-cp',str(out),
                     'origins.hunt.control.HuntControlSlotsTest'],cwd=root,text=True,timeout=15).strip(),
                 'sharedHuntReturnTests':subprocess.check_output([java,'-ea','-cp',str(out),
@@ -1186,7 +1190,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest','SignedPopulationCurrentMapTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1442,6 +1446,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if 'class_3218.method_8510:()J' not in guardian_clock or 'long 2147483647l' not in guardian_clock or 'lrem' not in guardian_clock:
                 raise ValueError('Guardian exact native gametime scoreboard query drift')
             warrior_transform['guardianSelectionAuthorityMounted']=False
+            warrior_transform['regionalStagedAdmissionClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.RegionalStagedRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['regionalCombatAndGuardianClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricRegionalCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentLifecycleCombatCallbackRegistered']=False
             warrior_transform['seelNativeDivingRescueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSeelDivingRescueTest'],cwd=root,text=True,timeout=15).strip()
             writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
@@ -1583,6 +1589,19 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['croagunkNativePressureClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCroagunkPressureVentTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['croagunkDurableCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CroagunkCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
+            vent_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCroagunkPressureVent$HostImpl'],text=True,timeout=15)
+            if vent_writer.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in vent_writer or 'NativeCroagunkPressureVent.receipt:' not in vent_writer:
+                raise ValueError('F039 single native hit per prepared Vent target / field receipt boundary drift')
+            vent_clock=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCroagunkCooldownCustody'],text=True,timeout=15)
+            if 'class_3218.method_8510:()J' not in vent_clock or 'MinecraftServer.method_3780:()I' not in vent_clock:
+                raise ValueError('F039 saved vs live clock drift')
+            warrior_transform['croagunkNativeSingleHitPerTarget']=True
+            warrior_transform['croagunkNativePressureMounted']=False
+            warrior_transform['croagunkNativePoisonStatusGranted']=False
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),

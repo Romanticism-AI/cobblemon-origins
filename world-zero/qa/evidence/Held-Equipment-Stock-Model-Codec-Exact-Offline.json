@@ -1,0 +1,127 @@
+{
+  "reviewOnly": true,
+  "nativeClientObserved": false,
+  "serverStarted": false,
+  "clientStarted": false,
+  "mountAuthorized": false,
+  "visualOrSlotApprovalClaimed": false,
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "verifiedReusableLibraries": 30,
+  "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+  "parsedModels": 22,
+  "parsedElements": 475,
+  "invalidAngleAndExtentRefusals": 44,
+  "items": [
+    {
+      "modelSHA256": "b66d9a9eab5af86b8c55f76f9890b51684c39504cfaaab562224d50e4d9c78ba",
+      "parsedElements": 22,
+      "receipt": "Official 1.21.1 client model parser: 22 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "90204e429bd0b0da2d6a1ae57fff46a193cb1724beac3a8b1601a0a3a0f8facd",
+      "parsedElements": 21,
+      "receipt": "Official 1.21.1 client model parser: 21 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "2601cadca94fe46c6c1815fece3b1e6ed78fe192abed9df727f0eabe1eeb8f97",
+      "parsedElements": 29,
+      "receipt": "Official 1.21.1 client model parser: 29 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "e3052ba83cdb3980445bf775ea75a2cc6c1502707d891a385e044da5c9caf4ff",
+      "parsedElements": 21,
+      "receipt": "Official 1.21.1 client model parser: 21 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "bf6a01a34908b07a565d7c18166fe365a291e2f8de7e861b507e34c653b2ac6d",
+      "parsedElements": 30,
+      "receipt": "Official 1.21.1 client model parser: 30 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "d85e2e0937eec76512ec37ed05482f060f851b610b1c4f63191aaa1fa4298ddc",
+      "parsedElements": 37,
+      "receipt": "Official 1.21.1 client model parser: 37 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "8d1ae79f9c99d4f345a1b2faa11cbc31a5acc519852c5ee7512d71830c0ddb00",
+      "parsedElements": 20,
+      "receipt": "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "23e77fe6ce48aef46c87369589b3ace6009ffa515dbc39e986f928e9fdc93ae7",
+      "parsedElements": 20,
+      "receipt": "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "3b111aaec9089afe50df8e673f02bfba0859abb98cb88009a5b38eb516c3544c",
+      "parsedElements": 31,
+      "receipt": "Official 1.21.1 client model parser: 31 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "899cd66d662265b02186b49daecf7d2e3cae3de339d23ecf8af0aab14cacafe6",
+      "parsedElements": 25,
+      "receipt": "Official 1.21.1 client model parser: 25 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "be9c381461957cde6715cbf08d2d643ab3e8c46566c8ef1c6b2a6deed087bcc0",
+      "parsedElements": 18,
+      "receipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "cbd4bfbb1a15a104554aa1974fe670982be12219688a31f4f901f7d3bf17245a",
+      "parsedElements": 24,
+      "receipt": "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "2fde9df23b31574e8f143c0b29cd00766bf2f7a2bb591f8601c7e97207da6c00",
+      "parsedElements": 24,
+      "receipt": "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "2ff0dcfe4022e8ade0b946e52509bb9f05cebb4d1311978c858b81e0836a0d54",
+      "parsedElements": 19,
+      "receipt": "Official 1.21.1 client model parser: 19 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "f42d0a28d905a99cb5fcc291e021e1219981750323febc299372126c6b17b368",
+      "parsedElements": 22,
+      "receipt": "Official 1.21.1 client model parser: 22 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "c2007478a3dc65483e4e6c705d2cf35df4847f8941aee45024408ceb0e34f08e",
+      "parsedElements": 15,
+      "receipt": "Official 1.21.1 client model parser: 15 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "4d02c3431ae3dcfb616123caf164e787065278537131b416b0c3c85308c2067d",
+      "parsedElements": 17,
+      "receipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "74457455cb1da0121a3ded67e6df333768cc7c770d20acbaf3e461c0d670fadd",
+      "parsedElements": 16,
+      "receipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "7768ab985438ead84f42883f804751f9805c44e412d471ac3b52ac1611bba10d",
+      "parsedElements": 13,
+      "receipt": "Official 1.21.1 client model parser: 13 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "4282091d9f351d2eb708750e04cc08f998f67d97bdbfb00bb4f2c18e39f17cd9",
+      "parsedElements": 18,
+      "receipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "5a46943bd59f336461de464e4590233669931941531426c493f02fc9285419e7",
+      "parsedElements": 15,
+      "receipt": "Official 1.21.1 client model parser: 15 elements, angle and extent negatives; no GPU or client opened"
+    },
+    {
+      "modelSHA256": "34e9d8e4fb2fb9086c48cdf4398d09f6e78822159fc431b73815b2f888d5adc4",
+      "parsedElements": 18,
+      "receipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+    }
+  ]
+}
