@@ -15,8 +15,11 @@ final class CroagunkCooldownLedgerTest{
             ok(!reopened.ready(who,Lane.PRESSURE,now+199)&&reopened.ready(who,Lane.PRESSURE,now+200)&&!reopened.ready(who,Lane.VENT,now+200));
             ok(reopened.reserve(who,other,Lane.VENT,now+304)==null&&reopened.reserve(who,other,Lane.PRESSURE,now+200)!=null);
             ok(reopened.retains(reel,now+201)&&!reopened.retains(string,now+201));
+            var drain=reopened.reserve(who,other,Lane.DRAIN,now+202);var sweep=reopened.reserve(who,other,Lane.SWEEP,now+202);
+            ok(drain!=null&&drain.until()==now+402&&sweep!=null&&sweep.until()==now+342&&!reopened.ready(who,Lane.DRAIN,now+401)
+                &&reopened.ready(who,Lane.SWEEP,now+342));
             Files.delete(file);try{CroagunkCooldownLedger.open(file,world,true);throw new AssertionError();}catch(java.io.IOException expected){}
         }finally{try(var files=Files.list(temp)){for(var p:files.toList())Files.deleteIfExists(p);}Files.deleteIfExists(temp);}
-        System.out.println("PASS F039 independent saved-world 200/300t owner/root/lane cooldown across reopen/specimen switch, no reset");
+        System.out.println("PASS F039 independent saved-world 140/200/300t owner/root/lane cooldown across reopen/specimen switch, no reset");
     }
 }

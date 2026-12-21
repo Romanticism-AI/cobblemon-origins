@@ -52,16 +52,20 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
         default boolean approvedComposedMap(MinecraftServer server,class_3218 world,class_3222 actor,
                 PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
+        default boolean approvedCurrentMap(MinecraftServer server,class_3218 world,class_3222 actor,
+                PokemonEntity specimen,Seat exact,String archive,String localPin,int tick){return false;}
     }
     static final class Started {
         private final PokemonBattle battle;
         private final UUID deployment,retainedWorld,encounter,account,entity,specimen,selected;
         private final int tick;
-        private final boolean laterMap;
+        private final boolean laterMap,currentMap;
+        private final long boundSavedTick;
         private Started(PokemonBattle b,IcewashNaturalChallenge a,UUID party,int t){
             battle=b;deployment=a.lease.deployment();retainedWorld=a.lease.retainedWorld();
             encounter=a.lease.encounter();account=a.actor.method_5667();entity=a.target.method_5667();
             specimen=a.lease.original().getUuid();selected=party;tick=t;laterMap=a.lease.binding().laterMap();
+            currentMap=a.lease.binding().currentMap();boundSavedTick=a.lease.binding().boundSavedTick();
         }
         UUID battleId(){return battle.getBattleId();}
         UUID deployment(){return deployment;}
@@ -73,6 +77,13 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
         UUID selected(){return selected;}
         int tick(){return tick;}
         boolean laterMap(){return laterMap;}
+        boolean currentMap(){return currentMap;}
+        /** Exact real accepted native start identity only; never terminal victory or reward. */
+        SignedPopulationBoundDefeat.Claim currentDefeatClaim(){
+            if(!currentMap)return null;
+            var claim=new SignedPopulationBoundDefeat.Claim(deployment,retainedWorld,entity,specimen,encounter,account,battleId(),boundSavedTick);
+            return claim.valid()?claim:null;
+        }
         boolean sameNativeBattle(PokemonBattle b){return battle==b;}
     }
     private record NativeStart(PokemonBattle battle,PlayerBattleActor player,PokemonBattleActor wild,
@@ -103,14 +114,18 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
     }
     static synchronized IcewashNaturalChallenge arm(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity target,PrivateHost h){
-        return arm(requested,s,w,a,target,h,false);
+        return arm(requested,s,w,a,target,h,false,false);
     }
     static synchronized IcewashNaturalChallenge armReviewedLaterMap(boolean requested,MinecraftServer s,class_3218 w,
             class_3222 a,PokemonEntity target,PrivateHost h){
-        return arm(requested,s,w,a,target,h,true);
+        return arm(requested,s,w,a,target,h,true,false);
+    }
+    static synchronized IcewashNaturalChallenge armReviewedCurrentMap(boolean requested,MinecraftServer s,class_3218 w,
+            class_3222 a,PokemonEntity target,PrivateHost h){
+        return arm(requested,s,w,a,target,h,false,true);
     }
     private static IcewashNaturalChallenge arm(boolean requested,MinecraftServer s,class_3218 w,
-            class_3222 a,PokemonEntity target,PrivateHost h,boolean laterMap){
+            class_3222 a,PokemonEntity target,PrivateHost h,boolean laterMap,boolean currentMap){
         if(!requested||s==null||w==null||a==null||target==null||h==null||!s.method_18854()
             ||ACTIVE.get()!=null||preparing||hooks==Hooks.POISONED)return null;
         preparing=true;
@@ -123,7 +138,7 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
             if(!IcewashNativeBrace.validTransport(s,w,a,a.field_13987,c,a.method_45163()))return null;
             int now=s.method_3780();
             var p=h.current(s,w,a,target,now);
-            if(!valid(p,w,a,target,now)||p.binding().laterMap()!=laterMap
+            if(!valid(p,w,a,target,now)||p.binding().laterMap()!=laterMap||p.binding().currentMap()!=currentMap
                 ||!mapApproved(h,s,w,a,target,p,now)||p.generation()<=lastGeneration||!IcewashNativeBrace.original(w,target)
                 ||s.method_3780()!=now||!IcewashNativeBrace.validTransport(s,w,a,a.field_13987,c,p.signed()))return null;
             var slot=HuntControlSlots.reserve(HuntControlSlots.Kind.ICEWASH_CHALLENGE,
@@ -190,8 +205,10 @@ public final class IcewashNaturalChallenge implements AutoCloseable {
             &&p.generation()>0&&tick>=0&&p.expires()>tick&&p.expires()-(long)tick<=240;
     }
     private static boolean mapApproved(PrivateHost h,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity target,Seat p,int tick){
-        return !p.binding().laterMap()||h.approvedComposedMap(s,w,a,target,p,SignedPopulationLateMap.ARCHIVE,
-                SignedPopulationLateMap.localPin(SITE),tick);
+        return (!p.binding().laterMap()||h.approvedComposedMap(s,w,a,target,p,SignedPopulationLateMap.ARCHIVE,
+                SignedPopulationLateMap.localPin(SITE),tick))
+            &&(!p.binding().currentMap()||h.approvedCurrentMap(s,w,a,target,p,SignedPopulationCurrentMap.ARCHIVE,
+                SignedPopulationCurrentMap.localPin(SITE),tick));
     }
     private boolean bound(int tick)throws ReflectiveOperationException{
         var original=target.getPokemon();

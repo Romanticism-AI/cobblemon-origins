@@ -1,0 +1,1684 @@
+{
+  "schema": "origins/guardian-balance-paired-seed-offline-summary/1",
+  "reports": {
+    "screening-final": "25c9b8d6866f76b98f48949671736ccd38f3506ec3a2b5d1592de6b6af29570e",
+    "holdout": "233464a738e9d0fb0eee6c3dcdbeaef2793ffa86caffa43b5e80133ec624cea0",
+    "selection": "d9e76d808631a9189c32c1076ad7820a191d882978f1b9458673b7968913c468"
+  },
+  "authorization": false,
+  "nativePlayer": false,
+  "nativeServer": false,
+  "policy": "simple base power x type x STAB, no class skills, items, healing logic or coordination",
+  "recommendedForFurtherStudy": [
+    "blackglass",
+    "ashencrown",
+    "moraine",
+    "iceglass"
+  ],
+  "rejectedOrHeld": [
+    "whiteout",
+    "cinderline",
+    "fulgar",
+    "thunderhead"
+  ],
+  "phases": {
+    "screening-final": {
+      "seedStart": 1,
+      "seedsPerPair": 32,
+      "cases": 4352,
+      "censored": 0,
+      "variants": [
+        {
+          "site": "moraine",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            31
+          ],
+          "medianTurns": [
+            4,
+            3,
+            4,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "moraine",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            0,
+            30,
+            32,
+            0
+          ],
+          "medianTurns": [
+            5,
+            3,
+            5,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "moraine",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            21,
+            32,
+            32,
+            18
+          ],
+          "medianTurns": [
+            6,
+            3,
+            4,
+            7
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "moraine",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            31,
+            32,
+            32,
+            22
+          ],
+          "medianTurns": [
+            4,
+            3,
+            4,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            4,
+            3,
+            3,
+            4
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            22,
+            32,
+            32,
+            28
+          ],
+          "medianTurns": [
+            6,
+            4,
+            5,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            31,
+            32,
+            32,
+            12
+          ],
+          "medianTurns": [
+            5,
+            4,
+            4,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "medianTurns": [
+            4,
+            4,
+            6,
+            4
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            30,
+            31,
+            32,
+            14
+          ],
+          "medianTurns": [
+            6,
+            4,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            26,
+            31,
+            32,
+            1
+          ],
+          "medianTurns": [
+            7,
+            5,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            31,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            7,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            28,
+            32,
+            0,
+            32
+          ],
+          "medianTurns": [
+            7,
+            4,
+            8,
+            7
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            6,
+            32
+          ],
+          "medianTurns": [
+            6,
+            3,
+            8,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            6,
+            32
+          ],
+          "medianTurns": [
+            6,
+            3,
+            8,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "thunderhead",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            17,
+            32,
+            26,
+            11
+          ],
+          "medianTurns": [
+            7,
+            4,
+            7,
+            7
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "thunderhead",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            2,
+            31,
+            0,
+            0
+          ],
+          "medianTurns": [
+            6,
+            5,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "thunderhead",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            31,
+            32,
+            22,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            5,
+            4
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "thunderhead",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            9,
+            32,
+            16,
+            17
+          ],
+          "medianTurns": [
+            6,
+            4,
+            7,
+            7
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            7,
+            2,
+            5,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            32,
+            31,
+            0,
+            32
+          ],
+          "medianTurns": [
+            6,
+            4,
+            5,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            22,
+            32
+          ],
+          "medianTurns": [
+            5,
+            4,
+            27,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            0,
+            31,
+            0,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            6,
+            6
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            2,
+            32,
+            32,
+            31
+          ],
+          "medianTurns": [
+            6,
+            1,
+            2,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            9,
+            32,
+            29,
+            32
+          ],
+          "medianTurns": [
+            5,
+            6,
+            11,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            18,
+            32,
+            25,
+            32
+          ],
+          "medianTurns": [
+            6,
+            5,
+            8,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            13,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            6,
+            4,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            25,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            8,
+            2,
+            4,
+            3
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            20,
+            21,
+            0,
+            32
+          ],
+          "medianTurns": [
+            8,
+            6,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            29,
+            32,
+            31,
+            32
+          ],
+          "medianTurns": [
+            7,
+            4,
+            8,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "draft-c-not-approved",
+          "humanPairWins": [
+            0,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            4,
+            3,
+            5,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "draft-d-not-approved",
+          "humanPairWins": [
+            32,
+            32,
+            8,
+            32
+          ],
+          "medianTurns": [
+            6,
+            3,
+            8,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "draft-d-not-approved",
+          "humanPairWins": [
+            31,
+            32,
+            31,
+            32
+          ],
+          "medianTurns": [
+            6,
+            2,
+            4,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        }
+      ]
+    },
+    "holdout": {
+      "seedStart": 33,
+      "seedsPerPair": 32,
+      "cases": 1792,
+      "censored": 0,
+      "variants": [
+        {
+          "site": "moraine",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            4,
+            3,
+            4,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "moraine",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            26,
+            32,
+            32,
+            18
+          ],
+          "medianTurns": [
+            6,
+            3,
+            4,
+            7
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            32,
+            31
+          ],
+          "medianTurns": [
+            4,
+            3,
+            3,
+            4
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "iceglass",
+          "variant": "draft-a-not-approved",
+          "humanPairWins": [
+            21,
+            30,
+            32,
+            27
+          ],
+          "medianTurns": [
+            6,
+            5,
+            5,
+            6
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            31,
+            32,
+            32,
+            22
+          ],
+          "medianTurns": [
+            5,
+            4,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "whiteout",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            29,
+            32,
+            32,
+            12
+          ],
+          "medianTurns": [
+            6,
+            4,
+            4,
+            5
+          ],
+          "pairs": [
+            [
+              "Piplup",
+              "Swinub"
+            ],
+            [
+              "Psyduck",
+              "Oshawott"
+            ],
+            [
+              "Sneasel",
+              "Snorunt"
+            ],
+            [
+              "Togepi",
+              "Piplup"
+            ]
+          ]
+        },
+        {
+          "site": "fulgar",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            32,
+            32,
+            31,
+            32
+          ],
+          "medianTurns": [
+            5,
+            3,
+            7,
+            5
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "thunderhead",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            16,
+            32,
+            26,
+            11
+          ],
+          "medianTurns": [
+            7,
+            4,
+            7,
+            7
+          ],
+          "pairs": [
+            [
+              "Shinx",
+              "Bulbasaur"
+            ],
+            [
+              "Machop",
+              "Bulbasaur"
+            ],
+            [
+              "Rowlet",
+              "Riolu"
+            ],
+            [
+              "Oddish",
+              "Magnemite"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            31,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            7,
+            2,
+            5,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "cinderline",
+          "variant": "draft-d-not-approved",
+          "humanPairWins": [
+            31,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            7,
+            2,
+            4,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            2,
+            32,
+            32,
+            31
+          ],
+          "medianTurns": [
+            6,
+            1,
+            2,
+            5
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "blackglass",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            16,
+            32,
+            30,
+            32
+          ],
+          "medianTurns": [
+            6,
+            5,
+            4,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "canonical-proposal",
+          "humanPairWins": [
+            26,
+            32,
+            32,
+            32
+          ],
+          "medianTurns": [
+            8,
+            2,
+            4,
+            3
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        },
+        {
+          "site": "ashencrown",
+          "variant": "draft-b-not-approved",
+          "humanPairWins": [
+            28,
+            32,
+            30,
+            32
+          ],
+          "medianTurns": [
+            7,
+            4,
+            8,
+            4
+          ],
+          "pairs": [
+            [
+              "Charmander",
+              "Numel"
+            ],
+            [
+              "Psyduck",
+              "Gible"
+            ],
+            [
+              "Larvitar",
+              "Petilil"
+            ],
+            [
+              "Axew",
+              "Growlithe"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "screeningSelection": {
+    "ashencrown": "draft-b-not-approved",
+    "blackglass": "draft-b-not-approved",
+    "cinderline": "draft-d-not-approved",
+    "fulgar": "canonical-proposal",
+    "iceglass": "draft-a-not-approved",
+    "moraine": "draft-b-not-approved",
+    "thunderhead": "canonical-proposal",
+    "whiteout": "draft-b-not-approved"
+  }
+}

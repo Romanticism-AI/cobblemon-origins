@@ -1190,7 +1190,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'signedRushwaterSeparateJournal':True,
                 'signedRushwaterTests':[subprocess.check_output([java,'-ea','-cp',frostpine_cp,
                     'origins.population.signed.'+fixture],cwd=root,text=True,timeout=25).strip() for fixture in
-                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest','SignedPopulationCurrentMapTest')]}
+                    ('SignedPopulationJournalTest','SignedPopulationNativeInsertionClosedTest','SignedPopulationObserverPreflightTest','SignedPopulationManagedRunTest','SignedPopulationRetainedOriginalTest','SignedPopulationStarlyProposalTest','SignedPopulationWeedleProposalTest','SignedPopulationCleffaProposalTest','SignedPopulationChinglingProposalTest','SignedPopulationHoothootProposalTest','SignedPopulationPidgeyProposalTest','SignedPopulationRattataProposalTest','SignedPopulationFinalMapTest','SignedPopulationLateMapTest','SignedLaterMapDefeatTest','SignedPopulationCurrentMapTest','SignedCurrentMapDefeatTest')]}
         l6_return={}
         if include_root_bond:
             native='origins.nativeproof.l6return.L6NativeReturn'
@@ -1589,6 +1589,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['sootheNativeSingleHealPerRecipient']=True
             warrior_transform['sootheNativePulseMounted']=False
             warrior_transform['sootheNativeLeafGuardGranted']=False
+            warrior_transform['croagunkNativeDirectClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCroagunkDirectTechniquesTest'],cwd=root,text=True,timeout=15).strip()
+            direct_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),
+                'origins.partybond.root.NativeCroagunkDirectTechniques'],text=True,timeout=15)
+            if direct_writer.count('method_5643:')!=1 or direct_writer.count('method_6025:')!=1 or 'NativeCroagunkTechniqueReceiptLedger.deliver:' not in direct_writer:
+                raise ValueError('F039 direct single native damage/heal writer or Pressure receipt ingress drift')
+            warrior_transform['croagunkNativeDirectMounted']=False
             warrior_transform['croagunkNativePressureClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeCroagunkPressureVentTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['croagunkDurableCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CroagunkCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             vent_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

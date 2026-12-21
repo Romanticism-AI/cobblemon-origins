@@ -1,0 +1,143 @@
+"""Proposed alternative to the recognition-only level 3–10 survey lane.
+
+Actual native player progression remains unmounted: authoritative owns
+admission, source evidence and durable native profile CAS. This module stages
+one absolute profile projection, never calls a game command or awards XP.
+"""
+from dataclasses import dataclass,asdict
+from hashlib import sha256
+import json,re,sqlite3
+from pathlib import Path
+from uuid import UUID
+from canonical_drop_evidence_gate import Binding,Start,End,inspect_pair
+from canonical_drop_tables import compile_tables
+from hunt_cohort_placement import compile_plan,MATRIX
+
+ROOT=Path(__file__).resolve().parents[1]
+GEOMETRY='02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7'
+MATRIX_PIN='0cdd82ae235c4d31dfb343078a9763f158a43813ce8cafd3b8c46737ec9a82b1'
+CURVE_PIN='023aef334256f2a3d2e20c6bafd6b90a7b3de948bbcce7b66350f313dfbaa435'
+XP=(0,1,3,6,10,15,21,28,36,45)
+CLASS_IDS=frozenset(range(1,7))
+REALMS=frozenset(('Articuno','Zapdos','Moltres'))
+MILESTONES={'Articuno':('moraine','iceglass','whiteout'),
+            'Zapdos':('reedglass','fulgar','thunderhead'),
+            'Moltres':('cinderline','blackglass','ashencrown')}
+
+class Refused(ValueError):pass
+def need(v,msg):
+    if not v:raise Refused(msg)
+def uid(x):return type(x) is UUID and x.int!=0
+def digest(raw):return sha256(raw).hexdigest()
+def level(xp):return max(i for i,t in enumerate(XP,1) if t<=xp)
+
+@dataclass(frozen=True)
+class Profile:
+    owner:UUID;world:UUID;realm:str;class_id:int;xp:int;level:int;points:int
+    revision:int;first_service_paid:bool;survey_off:bool;milestones:tuple[str,...]
+    def valid(self):
+        return (uid(self.owner) and uid(self.world) and self.realm in REALMS and
+                type(self.class_id) is int and self.class_id in CLASS_IDS and
+                type(self.xp) is int and 3<=self.xp<=45 and self.level==level(self.xp)
+                and type(self.level) is int and type(self.points) is int and 0<=self.points<=self.level-1
+                and type(self.revision) is int and self.revision>=0 and self.first_service_paid is True
+                and self.survey_off is True and type(self.milestones) is tuple
+                and self.milestones==MILESTONES[self.realm][:len(self.milestones)]
+                and (self.level<4 or len(self.milestones)>=1)
+                and (self.level<7 or len(self.milestones)>=2)
+                and (len(self.milestones)<3 or self.level==10))
+
+@dataclass(frozen=True)
+class NativeHunt:
+    start:Start;end:End;binding:Binding;observed_level:int;geometry:str
+    native_current_instance:bool;native_admitted_specimen:bool;native_actor_current:bool
+    native_profile_revision:int;session:UUID;receipt:UUID
+    # True means independently attained, never a result supplied from the client.
+    independently_verified:bool
+
+@dataclass(frozen=True)
+class Projection:
+    result:str;xp:int;level:int;points:int;revision:int;advanced:bool
+
+class Book:
+    def __init__(self,raw):
+        curve=(ROOT/'combat/progression_registry.mjs').read_bytes()
+        need(digest(curve)==CURVE_PIN and digest(MATRIX.read_bytes())==MATRIX_PIN,'exact prior curve and cohort matrix required')
+        need(tuple(map(int,re.search(rb'export const XP=Object.freeze\(\[([\d,]+)\]\);',curve)[1].split(b',')))==XP,'curve drift')
+        self.tables=compile_tables(raw)
+        plan=compile_plan(raw)
+        self.rows={(r['realm'],r['family']):r for r in plan['cohorts']}
+        self.catalog=digest(raw)
+
+    def decide(self,p,h):
+        need(type(p) is Profile and p.valid() and type(h) is NativeHunt,'invalid current profile or native hunt proof')
+        need(h.geometry==GEOMETRY and uid(h.session) and uid(h.receipt) and
+            h.native_profile_revision==p.revision and type(h.native_profile_revision) is int and
+            all(v is True for v in (h.native_current_instance,h.native_admitted_specimen,h.native_actor_current,h.independently_verified)),
+            'missing independently current native custody')
+        b=h.binding;need(type(b) is Binding and b.world==str(p.world) and b.realm==p.realm,'crossed realm/world')
+        profile=self.tables.get(b.species);need(profile is not None,'unreviewed root')
+        inspect_pair(h.start,h.end,b,profile,h.native_current_instance)
+        need(h.start.participant==p.owner and h.receipt not in (h.start.battle,h.start.participant,b.specimen,b.encounter,h.session),
+            'native participant or receipt alias')
+        row=self.rows.get((p.realm,b.family))
+        need(row is not None and type(h.observed_level) is int and row['level']==h.observed_level,'wrong exact reviewed cohort level')
+        # Every valid confirmed fight is consumed even if it gives no character XP.
+        # It must never become payable after a later level, milestone, or restart.
+        reason='EARNED'
+        if p.level==10:reason='LEVEL_CAP'
+        elif abs(h.observed_level-p.level)>1:reason='LEVEL_RANGE'
+        elif p.xp+1==XP[p.level] and p.level in (3,6) and len(p.milestones)<(1 if p.level==3 else 2):reason='MILESTONE_REQUIRED'
+        new=p.xp+(reason=='EARNED');lv=level(new);advanced=lv>p.level
+        return Projection(reason,new,lv,p.points+int(advanced),p.revision+1,advanced)
+
+def immutable_hunt(h):
+    return (str(h.receipt),str(h.start.battle),str(h.binding.specimen),str(h.binding.encounter),
+            str(h.start.participant),h.binding.world,h.binding.realm,h.binding.family,h.binding.species,
+            h.observed_level,h.geometry,str(h.session),h.native_profile_revision)
+
+def encoded(p):return json.dumps(asdict(p),sort_keys=True,separators=(',',':'),default=str)
+
+def open_live(*args,**kwargs):
+    raise PermissionError('no independently authorized native hunt-XP profile host or save acknowledgement')
+
+class _ProjectionJournal:
+    """Detached SQLite reservation/ack demo, never a game profile owner.
+
+    One event and immutable projection; do not release a failed/unknown event.
+    Reconciliation only accepts the exact original before/after profile and
+    independently verified native durable save receipt in the future host.
+    """
+    def __init__(self,path,book,world):
+        need(uid(world),'world identity required')
+        self.world=world;self.book=book;self.db=sqlite3.connect(path,isolation_level=None,timeout=5)
+        self.db.executescript('''
+        CREATE TABLE IF NOT EXISTS hunt_xp_world(id INTEGER PRIMARY KEY CHECK(id=1), world TEXT NOT NULL, geometry TEXT NOT NULL, catalog TEXT NOT NULL);
+        CREATE TABLE IF NOT EXISTS hunt_xp_claim(receipt TEXT PRIMARY KEY,battle TEXT UNIQUE NOT NULL,specimen TEXT UNIQUE NOT NULL,encounter TEXT UNIQUE NOT NULL,owner TEXT NOT NULL,scope TEXT NOT NULL,before TEXT NOT NULL,after TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('HELD','ACKNOWLEDGED')),save TEXT UNIQUE);
+        CREATE UNIQUE INDEX IF NOT EXISTS one_held_hunt_projection ON hunt_xp_claim(owner) WHERE state='HELD';
+        ''')
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            self.db.execute('INSERT OR IGNORE INTO hunt_xp_world VALUES(1,?,?,?)',(str(world),GEOMETRY,book.catalog))
+            need(self.db.execute('SELECT world,geometry,catalog FROM hunt_xp_world WHERE id=1').fetchone()==(str(world),GEOMETRY,book.catalog),'cross-world or catalog ledger')
+            self.db.commit()
+        except BaseException:self.db.rollback();self.db.close();raise
+    def close(self):self.db.close()
+    def reserve(self,p,h):
+        need(p.world==self.world,'wrong world journal')
+        need(type(h) is NativeHunt,'native receipt required')
+        # Revalidate durable identity, not a future profile if a replay is returned.
+        decision=self.book.decide(p,h)
+        ident=immutable_hunt(h);claim=json.dumps(ident,separators=(',',':'));before=encoded(p);after=encoded(decision)
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            old=self.db.execute('SELECT scope,before,after,state FROM hunt_xp_claim WHERE receipt=?',(ident[0],)).fetchone()
+            if old is not None:
+                need(old[:3]==(claim,before,after),'altered existing native claim')
+                self.db.commit();return decision,old[3]
+            try:self.db.execute('INSERT INTO hunt_xp_claim VALUES(?,?,?,?,?,?,?,? ,\'HELD\',NULL)',(*ident[:4],ident[4],claim,before,after))
+            except sqlite3.IntegrityError as e:raise Refused('native battle, specimen or encounter consumed, or unresolved owner projection') from e
+            self.db.commit();return decision,'HELD'
+        except BaseException:self.db.rollback();raise
+    def acknowledge(self,*args,**kwargs):
+        raise PermissionError('native durable profile acknowledgement is not registered')

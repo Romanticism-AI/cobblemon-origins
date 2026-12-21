@@ -1,0 +1,499 @@
+{
+  "geometry": {
+    "addedNativeBlocks": 3500,
+    "authoredFamilies": {
+      "dry glacial seep bench": 2404,
+      "frozen outer cascade mantle": 920,
+      "hand-shaped continuous icefall strata": 22,
+      "melt-seep gravel lip": 5,
+      "protruding frozen ice tongue": 149
+    },
+    "bed": [
+      -1480,
+      151,
+      -2299
+    ],
+    "bedToObserver": 9,
+    "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+    "changedPackets": [
+      483,
+      484,
+      515,
+      516,
+      547
+    ],
+    "codec": "14d7063763f1a149bceff8142a51d1f13b6125fa2a5f33574d17c1cdb965a92e",
+    "installed": false,
+    "nativeClient": false,
+    "newNativeColumns": 250,
+    "newPackets": 0,
+    "newReachableColumns": 179,
+    "newReachableEdgeChecks": 1432,
+    "northRetreat": 8,
+    "observer": [
+      -1475,
+      152,
+      -2303
+    ],
+    "oldDistancesAllThreeOriginsExact": true,
+    "oldNorthTie": [
+      -1469,
+      154,
+      -2305
+    ],
+    "oldReachableStances": 6652,
+    "oldSouthTie": [
+      -1470,
+      153,
+      -2301
+    ],
+    "outerIceMantleColumns": 66,
+    "outerRimReachable": false,
+    "rayDistance": 6.777,
+    "region": "region/r.-3.-5.mca",
+    "roadToBed": 76,
+    "roadToObserver": 71,
+    "rootContacts": 147,
+    "source": "02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979",
+    "southRetreat": 7,
+    "species": "F030 Vanillite L8 review only",
+    "unsupportedDropOverThree": 0,
+    "visualApproval": false
+  },
+  "officialMojangReader": "Mojang 1.21.1 RegionFile, NBT and block-state codec decoded 5 chunks, 11 sections and 9,514 dry blocks.",
+  "rebuildByteIdentical": true,
+  "rejectedVisualV1": {
+    "geometry": {
+      "addedNativeBlocks": 3500,
+      "authoredFamilies": {
+        "dry glacial seep bench": 2569,
+        "frozen outer cascade mantle": 920,
+        "hand-shaped continuous icefall strata": 6,
+        "melt-seep gravel lip": 5
+      },
+      "bed": [
+        -1480,
+        151,
+        -2299
+      ],
+      "bedToObserver": 9,
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "changedPackets": [
+        483,
+        484,
+        515,
+        516,
+        547
+      ],
+      "codec": "00beeaa83495a8960fc892362552e729b940cfe4e54cd779824d863bab405c4b",
+      "installed": false,
+      "nativeClient": false,
+      "newNativeColumns": 250,
+      "newPackets": 0,
+      "newReachableColumns": 184,
+      "newReachableEdgeChecks": 1472,
+      "northRetreat": 8,
+      "observer": [
+        -1475,
+        152,
+        -2303
+      ],
+      "oldDistancesAllThreeOriginsExact": true,
+      "oldNorthTie": [
+        -1469,
+        154,
+        -2305
+      ],
+      "oldReachableStances": 6652,
+      "oldSouthTie": [
+        -1470,
+        153,
+        -2301
+      ],
+      "outerIceMantleColumns": 66,
+      "outerRimReachable": false,
+      "rayDistance": 6.777,
+      "region": "region/r.-3.-5.mca",
+      "roadToBed": 76,
+      "roadToObserver": 71,
+      "rootContacts": 147,
+      "source": "02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979",
+      "southRetreat": 7,
+      "species": "F030 Vanillite L8 review only",
+      "unsupportedDropOverThree": 0,
+      "visualApproval": false
+    },
+    "reason": "flat rectangular ice slab, repeated white/grey strata and broad pure sheet floor.",
+    "signedRoutes": {
+      "actualNativeEdgeChecks": 1472,
+      "actualNativeUnsupportedDropOverThree": 0,
+      "addedNativeBlocks": 3500,
+      "calciteToBed": 636,
+      "calciteToObserver": 627,
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "exactOldVoxelsInChangedPackets": 6014,
+      "nativePlayer": false,
+      "needlewindToBed": 468,
+      "needlewindToObserver": 463,
+      "needlewindToRoad": 500,
+      "newColumns": 250,
+      "oldDirectNeedlewindToCalcite": 1080,
+      "parent": "02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979",
+      "preservedPhysicalCookCells": 14,
+      "preservedSignedDistances": 42,
+      "priorCompositionRetained": true,
+      "unchangedRegions": 54,
+      "visualApproval": false
+    }
+  },
+  "rootIndependentAbsolutePredicateAudit": {
+    "changed": 0,
+    "missingChunks": 0,
+    "occurrences": 1735,
+    "passed": true,
+    "unique": 1217
+  },
+  "rootIndependentRegionalGuardConditions": {
+    "passed": true,
+    "results": 1983
+  },
+  "rootIndependentRelativeAudit": {
+    "passed": true,
+    "raySteps": 16,
+    "startYawSamples": 4728
+  },
+  "signedCookAwareRoutesAndNativeSafety": {
+    "actualNativeEdgeChecks": 1432,
+    "actualNativeUnsupportedDropOverThree": 0,
+    "addedNativeBlocks": 3500,
+    "calciteToBed": 636,
+    "calciteToObserver": 627,
+    "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+    "exactOldVoxelsInChangedPackets": 6014,
+    "nativePlayer": false,
+    "needlewindToBed": 468,
+    "needlewindToObserver": 463,
+    "needlewindToRoad": 500,
+    "newColumns": 250,
+    "oldDirectNeedlewindToCalcite": 1080,
+    "parent": "02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979",
+    "preservedPhysicalCookCells": 14,
+    "preservedSignedDistances": 42,
+    "priorCompositionRetained": true,
+    "unchangedRegions": 54,
+    "visualApproval": false
+  },
+  "visualCameras": {
+    "v1-eyes-01": {
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "images": {
+        "01-old-north-seep-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1468.5,
+            155.62,
+            -2304.5
+          ],
+          "feet": [
+            -1469,
+            154,
+            -2305
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 12864,
+          "sha256": "623da34bdd5f1e1c3f61125a4cba0839752895257f92ffeac89a2dd6b97230f3"
+        },
+        "01-old-north-seep-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1468.5,
+            155.62,
+            -2304.5
+          ],
+          "feet": [
+            -1469,
+            154,
+            -2305
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 11040,
+          "sha256": "96e6c0d5ac490e2476319fef48f9ee613bde55fdb629e21fe7a6416860dc25fa"
+        }
+      }
+    },
+    "v1-eyes-02": {
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "images": {
+        "02-old-south-seep-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1469.5,
+            154.62,
+            -2300.5
+          ],
+          "feet": [
+            -1470,
+            153,
+            -2301
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 12864,
+          "sha256": "173237afb5e66c26bf83f857553368ecac1edfea5b0528c4846d1fdbfefb1bc9"
+        },
+        "02-old-south-seep-tie-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1469.5,
+            154.62,
+            -2300.5
+          ],
+          "feet": [
+            -1470,
+            153,
+            -2301
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 11040,
+          "sha256": "591e7ef8d7cff3393143117b8c571de3d5e0812c822285bffc81100c29b2c16f"
+        }
+      }
+    },
+    "v1-eyes-04": {
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1474.5,
+            153.62,
+            -2302.5
+          ],
+          "feet": [
+            -1475,
+            152,
+            -2303
+          ],
+          "lookAt": [
+            -1479.5,
+            151.5,
+            -2298.5
+          ],
+          "nativeFaces": 12864,
+          "sha256": "3806db980a4343d8afde84b0dda1a1823bbfcbb275f81428d0c7b9da723b5699"
+        }
+      }
+    },
+    "v1-eyes-05": {
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1474.5,
+            153.62,
+            -2302.5
+          ],
+          "feet": [
+            -1475,
+            152,
+            -2303
+          ],
+          "lookAt": [
+            -1484.5,
+            155.5,
+            -2299.5
+          ],
+          "nativeFaces": 12864,
+          "sha256": "371bca4573479170ee4988572b37cd32aee1d2d5c84ad24ee8b39340de0f66c0"
+        }
+      }
+    },
+    "v1-eyes-06": {
+      "candidate": "058253e5168b4b7a7d6fd69d39777494ad773be8dd9471698a777502fa92345f",
+      "images": {
+        "06-old-ridge-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1462.5,
+            158.62,
+            -2319.5
+          ],
+          "feet": [
+            -1463,
+            157,
+            -2320
+          ],
+          "lookAt": [
+            -1484.5,
+            154.0,
+            -2299.5
+          ],
+          "nativeFaces": 17269,
+          "sha256": "3759a0d9952af4c54a30c1052a06aa8e338d67205b69bfd6e5b18c355e29e762"
+        },
+        "06-old-ridge-reveal-before.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1462.5,
+            158.62,
+            -2319.5
+          ],
+          "feet": [
+            -1463,
+            157,
+            -2320
+          ],
+          "lookAt": [
+            -1484.5,
+            154.0,
+            -2299.5
+          ],
+          "nativeFaces": 15445,
+          "sha256": "0ff87e4f0ccbebd7553e4c2da010606bb816a171ebe16dbff8f2d83659ba6b21"
+        }
+      }
+    },
+    "v2-eyes-01": {
+      "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+      "images": {
+        "01-old-north-seep-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1468.5,
+            155.62,
+            -2304.5
+          ],
+          "feet": [
+            -1469,
+            154,
+            -2305
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 12988,
+          "sha256": "27e15e9e1b455bd4a1b4ab8cd67f3ab30ad1c4c6d0b1469038eff09e0cf9d2d4"
+        }
+      }
+    },
+    "v2-eyes-02": {
+      "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+      "images": {
+        "02-old-south-seep-tie-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1469.5,
+            154.62,
+            -2300.5
+          ],
+          "feet": [
+            -1470,
+            153,
+            -2301
+          ],
+          "lookAt": [
+            -1480.5,
+            153,
+            -2299.5
+          ],
+          "nativeFaces": 12988,
+          "sha256": "c775bfbb1fd19511934cfad6cd4fd5d379540e3193dffcc9bf721351ccba4499"
+        }
+      }
+    },
+    "v2-eyes-04": {
+      "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+      "images": {
+        "04-candidate-habitat-observer-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1474.5,
+            153.62,
+            -2302.5
+          ],
+          "feet": [
+            -1475,
+            152,
+            -2303
+          ],
+          "lookAt": [
+            -1479.5,
+            151.5,
+            -2298.5
+          ],
+          "nativeFaces": 12988,
+          "sha256": "5f1a41695cecc40955b6016cfdc7ccd0d04d9ebd36bc9c0770e31b274dfa6bd9"
+        }
+      }
+    },
+    "v2-eyes-05": {
+      "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+      "images": {
+        "05-candidate-shelter-approach-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": false,
+          "eyes": [
+            -1474.5,
+            153.62,
+            -2302.5
+          ],
+          "feet": [
+            -1475,
+            152,
+            -2303
+          ],
+          "lookAt": [
+            -1484.5,
+            155.5,
+            -2299.5
+          ],
+          "nativeFaces": 12988,
+          "sha256": "c0433754186976943e7d5e1cbafe7c2aae0ceca39224c3328a2bdd281e0b7b02"
+        }
+      }
+    },
+    "v2-eyes-06": {
+      "candidate": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc",
+      "images": {
+        "06-old-ridge-reveal-after.png": {
+          "beforeSameCameraWasNaturalStandingStance": true,
+          "eyes": [
+            -1462.5,
+            158.62,
+            -2319.5
+          ],
+          "feet": [
+            -1463,
+            157,
+            -2320
+          ],
+          "lookAt": [
+            -1484.5,
+            154.0,
+            -2299.5
+          ],
+          "nativeFaces": 17393,
+          "sha256": "77ebbda5dccc409f14bf6e396cdade1364e5eb6282ac8fcfa113339f5c6ec477"
+        }
+      }
+    }
+  },
+  "visualDisposition": "HOLD: V2 physically raised asymmetrical blue cascade more distinctive, old generic gray bench and unfinished skyline remain; no native client."
+}

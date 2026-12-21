@@ -1,0 +1,332 @@
+{
+  "reviewOnly": true,
+  "runtimeChanged": false,
+  "nativeClientObserved": false,
+  "mountAuthorized": false,
+  "selectorAssigned": false,
+  "priorPackReplaced": false,
+  "items": [
+    {
+      "key": "frostiron_brace",
+      "name": "Frostiron Brace",
+      "carrier": "iron_ingot",
+      "cmd": 423240,
+      "source": "profession_chains.json",
+      "inputs": {
+        "frostpine_timber": 1,
+        "frostiron_ingot": 1
+      },
+      "dormantSource": false,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "accbfa6c73a6acff127c9c208622a0131fc16bbfeac5386c5346a5b4baea1056",
+      "newHand32RGBA": "98b5657231b083922457657baa056a3264975a2e996ddea46683e7618078240a",
+      "newNearest16RGBA": "b389e4ad4b7606bcea7d4a4ad4ec7af7a75e6b16cfd8c778e3b6f2f483b16e10",
+      "reason": "Rigid right-angle frostiron brace, rivet apertures in two perpendicular limbs and warm timber bedding at foot; reads reinforcement rather than generic ingot.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "stormfern_wrap",
+      "name": "Stormfern Wrap",
+      "carrier": "paper",
+      "cmd": 423241,
+      "source": "profession_chains.json",
+      "inputs": {
+        "stormfern_fiber": 2
+      },
+      "dormantSource": false,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "64d3f0357891d788c040512d6b246f20403c2eb5c6dca9a7a3fb5449ac9e2bfc",
+      "newHand32RGBA": "ac388489400c90e5417f7a44c150601106229770d0f65e8fb38c8416495050e8",
+      "newNearest16RGBA": "649b6ad298673dd957a100040edcd88ba297f4da9e801946ff22d6d919a6d85b",
+      "reason": "Rolled pale plant-fiber cloth with a visible curled cross-section and diagonal green binding strip; no paste surface.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "reedlock_poultice",
+      "name": "Reedlock Poultice",
+      "carrier": "paper",
+      "cmd": 423242,
+      "source": "profession_chains.json",
+      "inputs": {
+        "stormfern_wrap": 1,
+        "stormfern_fiber": 1
+      },
+      "dormantSource": false,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "fa01a756e1e25e57ab06346458e3a17c5328b94b33f6eb0b55b0d507e8ed9ecb",
+      "newHand32RGBA": "b9a541b3bca6e85d6770c15920c81cb32e6ae03702a7dc6a3e795dbdba3bb7fd",
+      "newNearest16RGBA": "fbab2d41ec751bb9e71a26af3a5b5f8b6f0859483bde49a30042675c3c56e77e",
+      "reason": "Wide folded dressing with clustered green herb paste on exposed center, clear cream cloth margins and folded corners; distinct from wound roll.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "blackglass_rivet",
+      "name": "Blackglass Rivet",
+      "carrier": "copper_ingot",
+      "cmd": 423243,
+      "source": "profession_chains.json",
+      "inputs": {
+        "blackglass_copper": 2
+      },
+      "dormantSource": false,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "c0cc9111b16cd49a915cb92efa16c7d818c85516fd088c1bb6c04e392c75968b",
+      "newHand32RGBA": "660c29fe363d07b93ad3fbebe6ea8932f8dc2dee47090f6ed38f9420ae750bd5",
+      "newNearest16RGBA": "1c4e5a3f8aac414c37f3f86113915d9c24d68cb578e25d63f24bd5b5f8a03c78",
+      "reason": "One headed copper rivet with wide hammered dome, dark underside, long tapered shaft and visible pointed tail; not a copper ingot or nail bundle.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "meltwater_cake",
+      "name": "Meltwater Trail Cake",
+      "carrier": "bread",
+      "cmd": 423245,
+      "source": "profession_chains.json",
+      "inputs": {
+        "river_pith": 2
+      },
+      "dormantSource": true,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "425e1ad06e14f8f792486ae04c266ca0779f6891bfb6d74110465d92df9ada4c",
+      "newHand32RGBA": "fe8543dd76f26f4be7f1409d5e3c025d0c43b52f59fa203ebc681e9a8807b79f",
+      "newNearest16RGBA": "4f7f1e537d7a20ac17c90f44052fc65b471e4a74c7900b8f12a6f71a0e51dd73",
+      "reason": "Triangular cut wedge of browned grain cake with angled exposed pale crumb, toasted inclusions and crust at thick edge, not a generic bread loaf.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "frostpine_binding",
+      "name": "Frostpine Binding",
+      "carrier": "string",
+      "cmd": 423246,
+      "source": "profession_chains.json",
+      "inputs": {
+        "cured_hide": 1,
+        "frostpine_timber": 1
+      },
+      "dormantSource": true,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "priorNativeSize": null,
+      "priorRGBA": null,
+      "newHand32RGBA": "64518ca88b145608a821ad472584f4126d7516b5141109b9096942c67cdd7814",
+      "newNearest16RGBA": "7f582bb5705b3f25d31470a804ec18f6e0516485f34547023c43653a99cf0be8",
+      "reason": "Looped leather binding strap with open aperture, separate pale wooden toggle/peg and tied dark seam; retains hide and timber meaning, distinct from harvested cord.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "meltwater_lantern_salve",
+      "source": "economy/meltwater_lantern_salve.py",
+      "sourceSHA256": "f51823a70ce9213a742aa8c71c3fe4e4242f88b6fc48a448970d8d142877d448",
+      "symbol": "SALVE",
+      "name": "Meltwater Lantern Salve",
+      "carrier": "paper",
+      "realm": "Articuno",
+      "qualityGrades": [
+        1,
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "cmd": null,
+      "optionalEconomySource": true,
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "3196a71446ebaeb350841c677321b993329395c9f1859608d789e893e520f2bb",
+      "newHand32RGBA": "5d99632dd77fcca8e6818ea7a23f61a7e635fe1d10b7779342ea627c3f898280",
+      "newNearest16RGBA": "e87cb9a2522b14806e83a3303c831d6a644fb954fdd893751b855ad18c0e5d48",
+      "reason": "Wide squat sealed balm pot, thick bronze lid, pale cool glass and distinct dark-framed translucent balm window; not potion bottle.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "blackglass_survey_chalk",
+      "source": "economy/blackglass_survey_chalk.py",
+      "sourceSHA256": "953a1a0763b35fffe9d9273e54b892ffb2597519192108b40bbbe3336b536a2a",
+      "symbol": "CHALK",
+      "name": "Blackglass Survey Chalk",
+      "carrier": "paper",
+      "realm": "Moltres",
+      "qualityGrades": [
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "cmd": null,
+      "optionalEconomySource": true,
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "eba1b5b9b32cd71ac40ea91046393c3cc8287588b30072da249bd29641400c06",
+      "newHand32RGBA": "3aa7accb7626fef0174b39a08ce29c85b978f66f99e0ede6c001a6e01830585d",
+      "newNearest16RGBA": "0124c427e33940c127b3b562fa00ecde99b2f76c86bdad4f26917ccedda6147f",
+      "reason": "Thick chalk stick with broad pale writing face, chipped bevel and short charcoal protective sleeve; no spark, wand, or blade.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "rushwater_trail_ration",
+      "source": "economy/rushwater_siltbud_cook.py",
+      "sourceSHA256": "cac3481f4cddf21fb3a40149c513399ba22814bb76dc3a92553062337aa2fdda",
+      "symbol": "food",
+      "name": "Rushwater Trail Ration",
+      "carrier": "bread",
+      "realm": "Zapdos",
+      "qualityGrades": [
+        1,
+        2
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "cmd": null,
+      "optionalEconomySource": true,
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "aa2666e6e1aa4709b872c1b71ee926b5877038c8fe7946823c20f3cce3f3f255",
+      "newHand32RGBA": "0296ccd99981b03c92d79884115d358fdbf18fc1d5bc7ccd5e4e7a245e343b07",
+      "newNearest16RGBA": "0a4ec8e2a2a1cc213d76cc36904807a7c3f4f50b4dd6f1962bd76f4193b446dd",
+      "reason": "Larger square portable grain ration, golden loaf half exposed above folded dark green reed leaf package with crossed binding. Distinct from cut cake or herbal dressing.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "cinder_cap_crumble",
+      "source": "economy/ember_scrape_sootcap_cook.py",
+      "sourceSHA256": "9e316b140d7c502ebbb4d65153de93f15ace774331b05638d500af0d8da76620",
+      "symbol": "food",
+      "name": "Cinder Cap Crumble",
+      "carrier": "cookie",
+      "realm": "Moltres",
+      "qualityGrades": [
+        1,
+        2,
+        3
+      ],
+      "rawOrFoodIdentityOnly": true,
+      "modelAssignmentAllowed": false,
+      "cmd": null,
+      "optionalEconomySource": true,
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "3f06d4b2341fb0dd63c76ff33980222300af9abe83f0b96cf7d0046acb8fd951",
+      "newHand32RGBA": "7452b1b987a703e617dc79bef873db47e81abaeaf3b00a3b5ec8fa45e33045b8",
+      "newNearest16RGBA": "e28957a521092296956e7830666ba555eb1da1529468945b2da54ce4744e68e4",
+      "reason": "Three visibly broken angular baked crumb clusters with toasted pores, dark cinder ingredient flecks and one small separated crumb; not a single round cookie.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "stillwing_repair_kit",
+      "name": "Stillwing Repair Kit",
+      "carrier": "paper",
+      "cmd": 423212,
+      "source": "canonical_repair_kit.py",
+      "inputs": {
+        "frostpine_timber": 2
+      },
+      "sourceSHA256": "bfd4b4bf6cf001a6055fe87820ce163dff773bd1f7628806ba5c6cafc6dfc248",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "6d65c5a74e4b96d1ab1ca7f65a0d6996e35375af3965695493b4b2e0d15618f3",
+      "newHand32RGBA": "0796a1bf05ace2d6b4fb318a92aa7c201e1531336c14f705eeec3d83e83409a5",
+      "newNearest16RGBA": "f5b6b0041f7f0b338172cbded749fb9c9f283ab33c4bde66d6198d724b8e3ce5",
+      "reason": "Open wooden repair box with broad bottom, tool heads protruding above lid, contrasting metal spanner, hammer and latch. Distinct from provisions.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "frostiron_ingot",
+      "name": "Frostiron Ingot",
+      "carrier": "iron_ingot",
+      "cmd": 423214,
+      "source": "forge_economy.py",
+      "legacyRecipeInput": true,
+      "trainingCustodyDistinct": true,
+      "supervisedTrainingSourceSHA256": "92f1fd9450acb2d0c87c45fe7b84ff64462b27d7c3af3484d7b0fc224a4174e6",
+      "sourceSHA256": "1ce23dca9fbf2c44815db99aaa1c7256036d720cc0ec8db4ca0b836027859145",
+      "priorNativeSize": [
+        16,
+        16
+      ],
+      "priorRGBA": "94f77f89c084f66b0b98f4c19f48af7e0a6cae42fc5b7b22aa92d81858d0a28c",
+      "newHand32RGBA": "9554457fed0cd88a152d3872ac8601a115c2591e573620ffef8fd52a45d8c1d3",
+      "newNearest16RGBA": "6abbc5db544271a2b811d3ec253b3e2d3daf431982ac668aec8314fece7b37b4",
+      "reason": "Frostiron bar with large beveled rectangular metal faces, bright cool blue-grey surface and short distinct frost fissure; reads actual smelted ingot.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "cistern_fitting",
+      "name": "Cistern Fitting",
+      "carrier": "copper_ingot",
+      "cmd": 423244,
+      "source": "profession_chains.json",
+      "inputs": {
+        "blackglass_rivet": 1,
+        "blackglass_copper": 1
+      },
+      "dormantSource": false,
+      "sourceSHA256": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+      "retainedExistingNativeSize": [
+        32,
+        32
+      ],
+      "retainedExistingRGBA": "d8ed35869d7984df8b6af74c4b7299ef902b5eb8d30a99a3be144119215789e6",
+      "reason": "Prior hand32 shape remains stronger; rejected unnecessary duplicate redraw.",
+      "visualHold": true,
+      "mountAuthorized": false
+    },
+    {
+      "key": "rootweave_shears",
+      "name": "Rootweave Shears",
+      "carrier": "shears",
+      "cmd": 423274,
+      "source": "wildlife/stormlee_herbalist_tier2.py",
+      "qualificationOnly": true,
+      "sourceSHA256": "5315b72532315811c9654cbdbd63ad17f53a119de26e5d054c71f30fdda95fe7",
+      "retainedExistingNativeSize": [
+        32,
+        32
+      ],
+      "retainedExistingRGBA": "a1c0a3f4633bb55ff5230fe5bedb786e65283752deb955931b0675c325f0eb04",
+      "reason": "Existing native32 precision pruning shears already communicate distinct Tier II tool; retained rather than duplicate.",
+      "visualHold": true,
+      "mountAuthorized": false
+    }
+  ],
+  "stockFreeReviewSHA256": "0367f1ba2cc24bf9b4d5b58ac1dbc8b4e49d24389d2c1053a30badaf52cdc974",
+  "privateStockComparisonSHA256": "37bbc965ab7399892c22195220d8e840bd035bffca05bc502417c944555e8cb8"
+}

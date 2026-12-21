@@ -1,6 +1,11 @@
 name: ORIGINS fishing compile reference
 on:
   workflow_dispatch:
+    inputs:
+      run_guardian_balance:
+        description: "Run unapproved paired 32-seed screening and independent holdout"
+        type: boolean
+        default: false
   push:
     branches: [work/origins-world-zero]
     paths:
@@ -28,11 +33,14 @@ on:
       - 'world-zero/encounters/guardian_loadouts.py'
       - 'world-zero/encounters/verify_guardian_loadout_abi.py'
       - 'world-zero/encounters/build_guardian_multi_review_library.py'
+      - 'world-zero/encounters/simulate_guardian_multi.*'
+      - 'world-zero/encounters/*guardian_multi_balance.py'
       - 'world-zero/wildlife/native/GuardianLoadoutObservation.java'
       - 'world-zero/wildlife/native/GuardianProposalStartGate*.java'
       - 'world-zero/wildlife/native/GuardianTactics*.java'
       - 'world-zero/wildlife/native/GuardianChoiceAI*.java'
       - 'world-zero/wildlife/native/GuardianMulti*.java'
+      - 'world-zero/wildlife/native/GuardianReedglassOptionalPair*.java'
       - 'world-zero/wildlife/native/symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/test_symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/GuardianEvidence.java'
@@ -58,6 +66,9 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
       - name: Compile closed V2 fishing and typed Root Bond reference without a server
         run: |
           set -euo pipefail
@@ -74,6 +85,7 @@ jobs:
           echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
           python3 -B world-zero/economy/native/iceglass/verify_native_read.py "$base" | tee "$RUNNER_TEMP/Iceglass-Native-Receipt-Compile.json"
           ORIGINS_CANONICAL_CATALOG="$base/catalog.json" ORIGINS_COBBLEMON_JAR="$base/cobblemon.jar" python3 -B world-zero/encounters/test_guardian_loadouts.py
+          python3 -B world-zero/encounters/test_select_guardian_multi_balance.py
           python3 -B world-zero/encounters/guardian_loadouts.py --catalog "$base/catalog.json" --jar "$base/cobblemon.jar" --out "$RUNNER_TEMP/Guardian-Loadout-Proposals.json"
           python3 -B world-zero/encounters/verify_guardian_loadout_abi.py --catalog "$base/catalog.json" --typed-inputs "$base" \
             --candidate-jar-out "$RUNNER_TEMP/ORIGINS-Guardian-Multi-Review-Library-OFF.jar" \
@@ -120,5 +132,43 @@ jobs:
         with:
           name: Workshop-native-detached-custody-no-runtime
           path: ${{ runner.temp }}/Workshop-Native-Projection.json
+          retention-days: 14
+          if-no-files-found: error
+
+  guardian-balance-review:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_guardian_balance }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Optional guardian balance screening and independent holdout
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/origins-balance-inputs"
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$base"
+          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$base/catalog.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
+          python3 -B world-zero/encounters/study_guardian_multi_balance.py \
+            --catalog "$base/catalog.json" --jar "$base/cobblemon.jar" \
+            --out "$RUNNER_TEMP/Guardian-Balance-Screening.json"
+          python3 -B world-zero/encounters/select_guardian_multi_balance.py \
+            --study "$RUNNER_TEMP/Guardian-Balance-Screening.json" \
+            --out "$RUNNER_TEMP/Guardian-Balance-Selection.json" > "$RUNNER_TEMP/Guardian-Balance-Scores.json"
+          python3 -B world-zero/encounters/study_guardian_multi_balance.py \
+            --catalog "$base/catalog.json" --jar "$base/cobblemon.jar" \
+            --selection "$RUNNER_TEMP/Guardian-Balance-Selection.json" --seed-start 33 \
+            --out "$RUNNER_TEMP/Guardian-Balance-Holdout.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Guardian-balanced-drafts-OFF-no-runtime
+          path: ${{ runner.temp }}/Guardian-Balance-*.json
           retention-days: 14
           if-no-files-found: error

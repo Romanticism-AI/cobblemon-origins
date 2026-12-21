@@ -6,7 +6,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from zipfile import ZipFile
 import json
-from verify_guardian_multi_full_map import ROOM, MAPS, REGIONS, full_review, need, sha
+from verify_guardian_multi_full_map import ROOM, MAPS, REGIONS, need, sha
 from verify_guardian_multi_arena import LAYOUT, proof
 
 STARTERS='c070697f70e0793bd11e4913ca43dcd6d65ec42a35f7ca583324a7af5c7e91be'

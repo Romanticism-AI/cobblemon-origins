@@ -116,6 +116,18 @@ final class PrivateNativeCombatInputGate {
             return result==SeelDivingRescue.Status.OFF||result==SeelDivingRescue.Status.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler croagunkDirect(MinecraftServer s,class_3218 w,class_3222 a,NativeCroagunkDirectTechniques c,NativeCroagunkDirectTechniques.Technique ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing F039 direct technique");
+        var skill=ability==NativeCroagunkDirectTechniques.Technique.DRAIN?Skill.DRAIN_PUNCH:Skill.LOW_SWEEP;
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCroagunkDirectTechniques.Step.AIM:NativeCroagunkDirectTechniques.Step.FINISH,ability);
+            if(p==Phase.START&&r.state()==NativeCroagunkDirectTechniques.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCroagunkDirectTechniques.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeCroagunkDirectTechniques.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeCroagunkDirectTechniques.State.OFF||r.state()==NativeCroagunkDirectTechniques.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler pressureVent(MinecraftServer s,class_3218 w,class_3222 a,NativeCroagunkPressureVent c){
         if(c==null)throw new IllegalArgumentException("missing Pressure Vent controller");
         return bind(Skill.PRESSURE_VENT,s,w,a,c::boundTo,(cue,p,t)->{

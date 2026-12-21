@@ -20,10 +20,17 @@ public final class ChinglingBoundSpecimen implements AutoCloseable {
         return new ChinglingBoundSpecimen(SignedPopulationRetainedOriginal.openReviewedFinalMap(journal,deployment,world,
             SignedPopulationSite.FROSTPINE_CHINGLING_F010,requested,independentlyAttested,independentMapApproval,independentSiteApproval),deployment,world);
     }
+    public static ChinglingBoundSpecimen openReviewedCurrent(Path journal,UUID deployment,UUID world,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        return new ChinglingBoundSpecimen(SignedPopulationRetainedOriginal.openReviewedCurrentMap(journal,deployment,world,
+            SignedPopulationSite.FROSTPINE_CHINGLING_F010,requested,independentlyAttested,independentMapApproval,independentSiteApproval),deployment,world);
+    }
+    public boolean currentMap(){return held.currentMap();}
     public boolean finalMap(){return held.finalMap();}
     public boolean matches(UUID deployment,UUID world,UUID entity,UUID pokemon,String archive,String region,long savedTick){
         var s=SignedPopulationSite.FROSTPINE_CHINGLING_F010;
-        return this.deployment.equals(deployment)&&this.world.equals(world)&&(held.finalMap()?SignedPopulationFinalMap.ARCHIVE:s.archive).equals(archive)&&s.region.equals(region)
+        return this.deployment.equals(deployment)&&this.world.equals(world)&&(held.currentMap()?SignedPopulationCurrentMap.ARCHIVE:held.finalMap()?SignedPopulationFinalMap.ARCHIVE:s.archive).equals(archive)
+            &&(held.currentMap()?SignedPopulationCurrentMap.localPin(s).split(" ",-1)[0]:s.region).equals(region)
             &&held.matchesOriginal(entity,pokemon,savedTick);
     }
     @Override public void close()throws IOException{held.close();}

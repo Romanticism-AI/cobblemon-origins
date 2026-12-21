@@ -38,6 +38,7 @@ final class HangingwaterNativeHoothootCall {
     private static long lastGeneration;
     private enum Hooks { NEW, INSTALLED, POISONED }
     private static Hooks managedHooks=Hooks.NEW;
+    static final String CURRENT_ARCHIVE="02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7";
     static final String COMPOSED_ARCHIVE="860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06";
     static final String COMPOSED_REGION="70e8ee0834e7dd4ee1f49b6f2093bb2ea8853a681d53cc0abcb03bf12b122ae9";
     private static boolean preparing;
@@ -56,6 +57,8 @@ final class HangingwaterNativeHoothootCall {
         /** Independently reviewed exact current native Hangingwater instance, original F013 managed
          * encounter and issued current Articuno participant, explicitly opted in. No I/O; no tag derives authority. */
         Seat current(MinecraftServer server,class_3218 world,class_3222 actor,PokemonEntity specimen,int tick);
+        default boolean approvedCurrentHoothoot(MinecraftServer server,class_3218 world,class_3222 actor,
+                PokemonEntity specimen,Seat exact,HoothootBoundSpecimen retained,int tick){return false;}
         default boolean approvedComposedHoothoot(MinecraftServer server,class_3218 world,class_3222 actor,
                 PokemonEntity specimen,Seat exact,HoothootBoundSpecimen retained,int tick){return false;}
     }
@@ -88,7 +91,12 @@ final class HangingwaterNativeHoothootCall {
     }
     static synchronized HangingwaterNativeHoothootCall armManaged(boolean requested,MinecraftServer s,class_3218 w,
                     class_3222 actor,PokemonEntity p,PrivateHost host,HoothootBoundSpecimen retained){
-        if(retained==null||managedHooks==Hooks.POISONED)return null;
+        if(retained==null||retained.currentMap()||managedHooks==Hooks.POISONED)return null;
+        return arm(requested,s,w,actor,p,host,retained);
+    }
+    static synchronized HangingwaterNativeHoothootCall armManagedCurrent(boolean requested,MinecraftServer s,class_3218 w,
+                    class_3222 actor,PokemonEntity p,PrivateHost host,HoothootBoundSpecimen retained){
+        if(retained==null||!retained.currentMap()||managedHooks==Hooks.POISONED)return null;
         return arm(requested,s,w,actor,p,host,retained);
     }
     private static HangingwaterNativeHoothootCall arm(boolean requested,MinecraftServer s,class_3218 w,
@@ -105,7 +113,7 @@ final class HangingwaterNativeHoothootCall {
             var signed=actor.method_45163();
             if(!validTransport(s,w,actor,handler,channel,signed)||!original(w,p))return null;
             var lease=host.current(s,w,actor,p,s.method_3780());
-            if(!validSeat(lease,signed,p,w,s.method_3780(),retained!=null)||lease.generation()<=lastGeneration
+            if(!validSeat(lease,signed,p,w,s.method_3780(),retained!=null,retained!=null&&retained.currentMap())||lease.generation()<=lastGeneration
                 ||retained!=null&&!managedApproved(host,s,w,actor,p,lease,retained,s.method_3780()))return null;
             var a=new HangingwaterNativeHoothootCall(s,w,actor,p,f,channel,host,lease,retained);
             if(!a.exact())return null;
@@ -130,14 +138,18 @@ final class HangingwaterNativeHoothootCall {
         ACTIVE.compareAndSet(this,null);
         HuntControlSlots.finishRelease(control);
     }
-    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,boolean managed){
+    private static boolean validSeat(Seat x,class_7822 signed,PokemonEntity p,class_3218 w,int tick,boolean managed,boolean currentMap){
         return x!=null&&x.approval()!=null&&x.generation()>0&&x.signed()==signed
             &&x.exactPokemon()==p.getPokemon()&&real(x.deployment())&&real(x.retainedWorld())
-            &&real(x.encounter())&&mapPins(managed,x.archive(),x.region())
+            &&real(x.encounter())&&mapPins(managed,currentMap,x.archive(),x.region())
             &&x.realm()==1&&x.playerLevel()>=4&&x.playerLevel()<=10&&w.method_8510()>=0&&tick>=0&&x.until()>tick
             &&x.until()-(long)tick<=240;
     }
     static boolean mapPins(boolean managed,String archive,String region){
+        return mapPins(managed,false,archive,region);
+    }
+    static boolean mapPins(boolean managed,boolean currentMap,String archive,String region){
+        if(currentMap)return managed&&CURRENT_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region);
         return managed?COMPOSED_ARCHIVE.equals(archive)&&COMPOSED_REGION.equals(region):ARCHIVE.equals(archive)&&REGION.equals(region);
     }
     private static boolean managedApproved(PrivateHost host,MinecraftServer s,class_3218 w,class_3222 a,
@@ -146,7 +158,7 @@ final class HangingwaterNativeHoothootCall {
         long saved=w.method_8510();
         return held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
                 exact.archive(),exact.region(),saved)
-            &&host.approvedComposedHoothoot(s,w,a,e,exact,held,tick)&&w.method_8510()==saved&&s.method_3780()==tick
+            &&(held.currentMap()?host.approvedCurrentHoothoot(s,w,a,e,exact,held,tick):host.approvedComposedHoothoot(s,w,a,e,exact,held,tick))&&w.method_8510()==saved&&s.method_3780()==tick
             &&held.matches(exact.deployment(),exact.retainedWorld(),e.method_5667(),exact.exactPokemon().getUuid(),
                 exact.archive(),exact.region(),saved);
     }
@@ -202,7 +214,7 @@ final class HangingwaterNativeHoothootCall {
                     ||!match(world,-1672,101,-1628,"minecraft:andesite"))
                 ||!validTransport(server,world,player,handler,channel,entered.signed())||!original(world,target))return false;
             var now=host.current(server,world,player,target,tick);
-            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,retained!=null)
+            return entered.same(now)&&validSeat(now,entered.signed(),target,world,tick,retained!=null,retained!=null&&retained.currentMap())
                 &&(retained==null||managedApproved(host,server,world,player,target,now,retained,tick))&&server.method_3780()==tick
                 &&player.field_13987==handler&&playChannel.get(handler)==channel&&actorId.equals(player.method_5667())
                 &&entityId.equals(target.method_5667())&&pokemonId.equals(target.getPokemon().getUuid())

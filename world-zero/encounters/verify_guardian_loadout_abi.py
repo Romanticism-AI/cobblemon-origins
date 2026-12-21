@@ -172,6 +172,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianMultiSeatAuthority.java'),str(native/'GuardianMultiSeatAuthorityTest.java'),
                         str(native/'GuardianMultiArena.java'),str(native/'GuardianMultiArenaTest.java'),
                         str(native/'GuardianMultiFullMapArenaTest.java'),
+                        str(native/'GuardianReedglassOptionalPairObservation.java'),str(native/'GuardianReedglassOptionalPairObservationTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
                         str(native/'GuardianMultiSignedDraft.java'),str(native/'GuardianMultiSignedDraftTest.java'),
                         str(native/'GuardianMultiChoiceAI.java'),str(native/'GuardianMultiChoiceAITest.java'),
@@ -213,6 +214,16 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             text=True,timeout=10)
         print(result.strip())
         subprocess.run([sys.executable,str(ROOT/'encounters/native_pair/test_guardian_multi_arena.py')],check=True,timeout=10)
+        reedglass=ROOT/'encounters/native_pair'
+        optional_map=os.environ.get('ORIGINS_REEDGLASS_OPTIONAL_MAP')
+        reed_args=[str(reedglass/'reedglass-optional-pair-02c.json')]
+        if optional_map:reed_args.append(optional_map)
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassOptionalPairObservationTest',*reed_args],text=True,timeout=10)
+        print(result.strip())
+        subprocess.run([sys.executable,str(reedglass/'test_reedglass_optional_pair.py')],check=True,timeout=20,
+            env=dict(os.environ,ORIGINS_CANONICAL_CATALOG=str(catalog),ORIGINS_COBBLEMON_JAR=str(files['cobblemon'])))
+
         source=ROOT/'encounters/native_pair'
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMultiFullMapArenaTest',str(source/'guardian_multi_arenas.json'),
@@ -267,6 +278,15 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'GuardianMultiHpTransformCheck'],text=True,timeout=30)
         print(result.strip())
+        view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
+            '-classpath',str(out),'origins.nativeproof.GuardianMultiEvidence'],text=True,timeout=20)
+        heal_path=view.split('boolean beforeHealWrite(',1)[1].split('boolean afterHealWrite(',1)[0]
+        heal_targets=view.split('boolean healTargets(',1)[1].split('boolean beforeHpWrite(',1)[0]
+        if 'healTargets:' not in heal_path or 'spreadAllyHeal:' not in heal_targets or 'targets:' not in heal_targets:
+            raise ValueError('Native heal closure must dispatch through exact ally-spread target gate')
+        if not any('iconst_1' in line and 'targets:' in heal_targets.split(line,1)[1][:180]
+                   for line in heal_targets.splitlines()):
+            raise ValueError('Life Dew must select ally rather than damage spread validation')
         view=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):

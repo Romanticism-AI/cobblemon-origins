@@ -7,7 +7,7 @@ import net.minecraft.class_1324;
 /** OFF world-local exact temporary slow ledger; native tick/target custody must be supplied by a separate admitted host. */
 final class NativeF023SlowLeaseBank {
     enum Result { APPLIED, REFUSED, KEPT, UNKNOWN, OFF }
-    enum Source { F023_SILK_LINE,F037_STRING,F037_REEL }
+    enum Source { F023_SILK_LINE,F037_STRING,F037_REEL,F039_LOW_SWEEP }
     record Target(Object world,Object entity,UUID uuid,Object room,class_1324 attribute,boolean eligible){
         boolean valid(){return world!=null&&entity!=null&&uuid!=null&&!uuid.equals(new UUID(0,0))&&room!=null&&attribute!=null&&eligible;}
         boolean same(Target t){return t!=null&&valid()&&t.valid()&&world==t.world&&entity==t.entity&&uuid.equals(t.uuid)&&room==t.room&&attribute==t.attribute;}
@@ -58,7 +58,8 @@ final class NativeF023SlowLeaseBank {
     static boolean reviewed(Source source,int percent,int duration){
         return source==Source.F023_SILK_LINE&&(percent==15&&duration==40||percent==8&&duration==20)
             ||source==Source.F037_STRING&&(percent==22&&duration==40||percent==10&&duration==20)
-            ||source==Source.F037_REEL&&percent==35&&duration==30;
+            ||source==Source.F037_REEL&&percent==35&&duration==30
+            ||source==Source.F039_LOW_SWEEP&&(percent==20&&duration==30||percent==10&&duration==20);
     }
     boolean canOffer(Source source,Target t,int percent,int duration,int tick){
         if(!thread()||closed||busy||t==null||!t.valid()||t.world!=world||tick<0||tick>Integer.MAX_VALUE-40||!reviewed(source,percent,duration))return false;

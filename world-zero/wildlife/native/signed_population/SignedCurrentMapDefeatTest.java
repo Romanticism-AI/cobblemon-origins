@@ -30,6 +30,20 @@ public final class SignedCurrentMapDefeatTest {
                 require(held.matches(deploy,world,"F008",o.entity(),o.pokemon(),SignedPopulationCurrentMap.ARCHIVE,
                     SignedPopulationCurrentMap.localPin(SignedPopulationSite.ICEWASH_F008).split(" ",-1)[0],50));
             }
+            try(var held=IcewashBoundSpecimen.openReviewedCurrentMap(p,deploy,world,true,true,true,true)){
+                require(held.currentMap()&&!held.laterMap()&&held.boundSavedTick()==50);
+                require(held.matches(deploy,world,o.entity(),o.pokemon(),50));
+                require(!held.matches(deploy,world,o.entity(),o.pokemon(),49));
+            }
+            try(var nope=IcewashBoundSpecimen.openReviewedLaterMap(p,deploy,world,true,true,true)){
+                throw new AssertionError("V2 not current holder "+nope);
+            }catch(IOException expected){n++;}
+            try(var nope=IcewashBoundSpecimen.openReviewedCurrentMap(p,deploy,world,true,true,false,true)){
+                throw new AssertionError("missing current map approval "+nope);
+            }catch(IOException expected){n++;}
+            try(var nope=IcewashBoundSpecimen.openReviewedCurrentMap(p,deploy,world,true,true,true,false)){
+                throw new AssertionError("missing current site approval "+nope);
+            }catch(IOException expected){n++;}
             try(var nope=IcewashBoundSpecimen.openPrivate(p,deploy,world,true,true)){
                 throw new AssertionError("old holder "+nope);
             }catch(IOException expected){n++;}

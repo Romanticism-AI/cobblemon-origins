@@ -43,4 +43,23 @@ final class NativeCroagunkCooldownCustody{
             ||t<receipt.tick()||t>=receipt.until())return false;
         try{return ledger.retains(r,world.method_8510());}catch(IOException|RuntimeException denied){return false;}
     }
+    private static CroagunkCooldownLedger.Lane techniqueLane(NativeCroagunkDirectTechniques.Technique t){
+        return t==NativeCroagunkDirectTechniques.Technique.DRAIN?CroagunkCooldownLedger.Lane.DRAIN:CroagunkCooldownLedger.Lane.SWEEP;
+    }
+    boolean readyTechnique(Scope s,NativeCroagunkDirectTechniques.Technique technique,int t){
+        if(!live(t)||s==null||!s.valid()||technique==null)return false;
+        try{return ledger.ready(warrior.method_5667(),techniqueLane(technique),world.method_8510());}catch(IOException|RuntimeException denied){return false;}
+    }
+    NativeCroagunkDirectTechniques.Cooldown reserveTechnique(Scope s,NativeCroagunkDirectTechniques.Action a,int t,int until){
+        if(!live(t)||s==null||!s.valid()||a==null||a.cue()==null||a.technique()==null||t<0||t>Integer.MAX_VALUE-a.technique().cd||until!=t+a.technique().cd)return null;
+        try{long saved=world.method_8510();var r=ledger.reserve(warrior.method_5667(),s.croagunk(),techniqueLane(a.technique()),saved);
+            if(r==null||!live(t)||world.method_8510()!=saved||!ledger.retains(r,saved))return null;
+            return new NativeCroagunkDirectTechniques.Cooldown(r,a.cue(),warrior.method_5667(),a.technique(),t,until);
+        }catch(IOException|RuntimeException denied){return null;}
+    }
+    boolean retainsTechnique(NativeCroagunkDirectTechniques.Cooldown c,int t){
+        if(!live(t)||c==null||!(c.ledger() instanceof CroagunkCooldownLedger.Reservation r)||c.owner()==null||!c.owner().equals(warrior.method_5667())
+            ||!r.owner().equals(c.owner())||c.technique()==null||r.lane()!=techniqueLane(c.technique())||t<c.callbackTick()||t>=c.until())return false;
+        try{return ledger.retains(r,world.method_8510());}catch(IOException|RuntimeException denied){return false;}
+    }
 }

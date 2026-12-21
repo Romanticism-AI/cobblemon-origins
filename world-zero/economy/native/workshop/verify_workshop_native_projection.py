@@ -22,7 +22,7 @@ def check(ok,msg):
 def sha(path):return sha256(path.read_bytes()).hexdigest()
 
 
-def verify(inputs,java):
+def verify(inputs,java,review=None):
     mojang,loader,intermediary=[(inputs/(n+'.jar')).resolve() for n in ('mojang','loader','intermediary')]
     fabric=(inputs/'fabric.jar').resolve()
     check(sha(fabric)==PINS['fabric'],'exact Fabric API required')
@@ -68,8 +68,36 @@ def verify(inputs,java):
         from workshop_native_cas import Progress
         from workshop_native_journal import progress_sha
         check('progress_zero='+progress_sha(Progress((0,)*3,(0,)*9,(0,)*3,())) in samefile,'native progress digest differs')
-        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
+        admission=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopAdmissionTest'],cwd=root,text=True,timeout=40)
+        check('PASS: three courts, fifteen barrier omissions, expiry/session/leave refusal, unresolved release fence' in admission,'native admission contract failed')
+        wireVerified=False;pipeVerified=False;coordinatorVerified=False
+        if review is not None:
+            from workshop_native_cas import Book,read,REVIEW,plan
+            from workshop_native_wire import encode_plan,decode_proof
+            from test_workshop_native_cas import cell,request,snapshot,eligibility,Z
+            from dataclasses import replace
+            peer=read(review.read_bytes(),REVIEW);book=Book(raw,peer['REVIEW_ONLY/ORIGINS-Canonical-Workshops-OFF.zip'])
+            cells=[None]*41;cells[5]=cell(book,'stormfern_wrap',2,1);cells[0]=cell(book,'stormfern_fiber',3,2)
+            s=snapshot(cells,replace(Z,practice=(3,)*9));r=request('reedlock_poultice',2);p=plan(book,r,s,eligibility(book,r,s))
+            wire=root/'plan.tsv';proof=root/'proof.tsv';wire.write_bytes(encode_plan(p))
+            cross=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopWireTest',str(wire),str(proof)],cwd=root,text=True,timeout=40)
+            check('PASS: exact Python Workshop wire, native snapshot/XP/debit recomputation and malformed refusal' in cross and decode_proof(proof.read_bytes(),p).after==p.after,'private wire fixture mismatch')
+            wireVerified=True
+            composite=subprocess.check_output([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopCoordinatorTest',str(wire)],cwd=root,text=True,timeout=40)
+            check('PASS: exact STARTED lease/tick/wire coordinator policy; closed host' in composite,'closed native coordinator policy failed')
+            coordinatorVerified=True
+            from workshop_local_ipc import PrivateWorkshopPipe
+            proc=subprocess.Popen([java,'-Xmx180m','-cp',cp(out,runtime,attachment),'origins.workshop.WorkshopLocalIpcTest'],cwd=root,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+            channel=PrivateWorkshopPipe(proc,proc.pid)
+            try:
+                receipt=channel.exchange_once(p);proc.wait(timeout=7);output=proc.stderr.read().decode()
+                check(receipt.after==p.after and proc.returncode==0 and 'PASS: native Workshop dedicated inherited pipe once' in output,'native inherited private pipe fixture refused: '+output)
+                pipeVerified=True
+            finally:
+                if proc.poll() is None:proc.kill();proc.wait()
+                proc.stderr.close();channel.close()
+        return dict(schema='origins/workshop-native-projection/1',pinnedInputs=PINS,referenceSha256=sha(runtime),source={p.name:sha(p) for p in sorted(HERE.glob('*.java'))},nativeOutputs=15,nativeCommercialGrades=3,trainingExcluded=True,detachedProjection=True,refusesChangedInventory=True,refusesReorderedDebits=True,refusesFullInventory=True,hostRegistered=False,nativeSameFileSave=False,detachedFabricSameFileFixture=True,nativeProgressDigestMatches=True,nativeAdmissionContract=True,detachedWireFixture=wireVerified,detachedInheritedPipe=pipeVerified,nativeCompositeContract=coordinatorVerified,privateTransportMounted=False,installedFreeze=False,realClientObserved=False,liveInventoryMutation=False,startedMinecraftServer=False)
 
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');a=p.parse_args()
-    print(json.dumps(verify(a.inputs,a.java),sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');p.add_argument('--review',type=Path);a=p.parse_args()
+    print(json.dumps(verify(a.inputs,a.java,a.review),sort_keys=True))

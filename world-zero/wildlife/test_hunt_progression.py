@@ -1,0 +1,77 @@
+"""Candidate native source shape and detached XP conservation, not player gameplay."""
+from dataclasses import replace
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from uuid import UUID
+from unittest import TestCase,main
+import os
+from hunt_progression import *
+from hunt_progression import _ProjectionJournal
+
+U=lambda n:UUID(int=n)
+
+class Campaign(TestCase):
+    @classmethod
+    def setUpClass(cls):
+        p=os.environ.get('ORIGINS_CANONICAL_CATALOG')
+        if not p:raise __import__('unittest').SkipTest('exact catalog not supplied')
+        cls.book=Book(Path(p).read_bytes())
+
+    def player(self,realm='Articuno',xp=3,ms=(),points=2):
+        return Profile(U(1),U(2),realm,2,xp,level(xp),points,3,True,True,ms)
+
+    def evidence(self,p,index=1,level_=None,realm=None):
+        realm=realm or p.realm;lv=level_ or p.level
+        row=next(r for r in self.book.rows.values() if r['realm']==realm and r['level']==lv)
+        b=Binding(U(index*100+1),U(index*100+2),str(p.world),realm,row['family'],row['species'],True)
+        s=Start(U(index*100+3),p.owner,b,True)
+        e=End(s.battle,p.owner,b.specimen,1,1,'VICTORY',True,True,True,True)
+        return NativeHunt(s,e,b,lv,GEOMETRY,True,True,True,p.revision,U(99),U(index*100+4),True)
+
+    def test_three_realms_exact_42_earned_and_milestone_gates(self):
+        for realm in REALMS:
+            p=self.player(realm);earned=0
+            for i in range(1,43):
+                if p.level in (3,6) and p.xp+1==XP[p.level]:
+                    h=self.evidence(p,i);v=self.book.decide(p,h)
+                    self.assertEqual(v.result,'MILESTONE_REQUIRED')
+                    p=replace(p,milestones=MILESTONES[realm][:(1 if p.level==3 else 2)])
+                h=self.evidence(p,i+100);v=self.book.decide(p,h)
+                self.assertEqual(v.result,'EARNED');earned+=v.xp-p.xp
+                p=replace(p,xp=v.xp,level=v.level,points=v.points,revision=v.revision)
+            self.assertEqual((earned,p.xp,p.level,p.points),(42,45,10,9))
+            self.assertEqual(self.book.decide(p,self.evidence(p,333)).result,'LEVEL_CAP')
+
+    def test_refusal_matrix(self):
+        p=self.player();h=self.evidence(p)
+        for bad in (replace(p,survey_off=False),replace(p,first_service_paid=False),replace(p,class_id=True),replace(p,points=3),replace(p,xp=6,level=4)):
+            with self.subTest(bad=bad),self.assertRaises(Refused):self.book.decide(bad,h)
+        for bad in (replace(h,geometry='f'*64),replace(h,native_admitted_specimen=False),replace(h,native_profile_revision=4),replace(h,independently_verified=False),replace(h,receipt=h.start.battle),replace(h,observed_level=2),self.evidence(p,2,realm='Zapdos')):
+            with self.subTest(bad=bad),self.assertRaises(Refused):self.book.decide(p,bad)
+        for bad in (replace(h.end,result='CAPTURED'),replace(h.end,winner_count=2),replace(h.end,wild_unowned_original=False)):
+            with self.assertRaises(ValueError):self.book.decide(p,replace(h,end=bad))
+        self.assertEqual(self.book.decide(p,self.evidence(p,2,level_=1)).result,'LEVEL_RANGE')
+
+    def test_restart_retains_single_claim_and_blocks_new_before_ack(self):
+        p=self.player();h=self.evidence(p)
+        with TemporaryDirectory() as td:
+            path=Path(td)/'xp.sqlite';j=_ProjectionJournal(path,self.book,p.world)
+            v,state=j.reserve(p,h);self.assertEqual((v.xp,state),(4,'HELD'));j.close()
+            j=_ProjectionJournal(path,self.book,p.world)
+            self.assertEqual(j.reserve(p,h),(v,state))
+            for other in (self.evidence(p,9),replace(h,receipt=U(95)),replace(h,session=U(98))):
+                with self.assertRaises(Refused):j.reserve(p,other)
+            with self.assertRaises(PermissionError):j.acknowledge(p,h)
+            self.assertEqual(j.db.execute('SELECT COUNT(*) FROM hunt_xp_claim').fetchone(),(1,))
+            j.close()
+            with self.assertRaises(Refused):_ProjectionJournal(path,self.book,U(17))
+        with self.assertRaises(PermissionError):open_live()
+
+    def test_all_planned_level_bands_have_choices(self):
+        for realm in REALMS:
+            for lv in range(3,10):
+                rows=[r for r in self.book.rows.values() if r['realm']==realm and abs(r['level']-lv)<=1]
+                self.assertGreaterEqual(len(rows),6)
+                self.assertTrue(all(r['actualSpawnApproved'] is False for r in rows))
+
+if __name__=='__main__':main()

@@ -35,6 +35,13 @@ final class IcewashNaturalChallengeTest {
         need(!nativeStack());
         need(IcewashNaturalChallenge.arm(false,null,null,null,null,null)==null);
         need(IcewashNaturalChallenge.arm(true,null,null,null,null,null)==null);
+        need(IcewashNaturalChallenge.armReviewedCurrentMap(false,null,null,null,null,null)==null);
+        need(IcewashNaturalChallenge.armReviewedCurrentMap(true,null,null,null,null,null)==null);
+        var host=(IcewashNaturalChallenge.PrivateHost)(a,b,c,d,e)->null;
+        need(!host.approvedCurrentMap(null,null,null,null,null,null,null,0));
+        need(!host.approvedComposedMap(null,null,null,null,null,null,null,0));
+        need(java.lang.reflect.Modifier.isPrivate(IcewashNaturalChallenge.Started.class.getDeclaredConstructors()[0].getModifiers()));
+
         var instance=new IcewashChallengeSuccessMixin(){};
         var seam=IcewashChallengeSuccessMixin.class.getDeclaredMethod("origins$observeExistingChallenge",
             BattleStartResult.class,Function1.class,BattleChallengePacket.class,MinecraftServer.class,class_3222.class);

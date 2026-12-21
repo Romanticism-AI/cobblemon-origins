@@ -78,6 +78,22 @@ public final class SignedPopulationCurrentMapTest {
                     need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,107));
                 }
                 need(!bound.matches(deployment,world,site.family,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                if(site.weedleProposal())try(var h=WeedleFinalBoundSpecimen.openReviewedCurrent(p,deployment,world,true,true,true,true)){
+                    need(h.currentMap()&&!h.finalMap()&&h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                    need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationFinalMap.ARCHIVE,region,108));
+                }
+                if(site.chinglingProposal())try(var h=ChinglingBoundSpecimen.openReviewedCurrent(p,deployment,world,true,true,true,true)){
+                    need(h.currentMap()&&!h.finalMap()&&h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                    need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationFinalMap.ARCHIVE,region,108));
+                }
+                if(site.cleffaProposal())try(var h=CleffaBoundSpecimen.openReviewedCurrent(p,deployment,world,true,true,true,true)){
+                    need(h.currentMap()&&!h.finalMap()&&h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                    need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationFinalMap.ARCHIVE,region,108));
+                }
+                if(site.hoothootProposal())try(var h=HoothootBoundSpecimen.openReviewedCurrent(p,deployment,world,true,true,true,true)){
+                    need(h.currentMap()&&h.matches(deployment,world,t.original.entity(),t.original.pokemon(),SignedPopulationCurrentMap.ARCHIVE,region,108));
+                    need(!h.matches(deployment,world,t.original.entity(),t.original.pokemon(),site.archive,region,108));
+                }
                 try(var fleet=SignedPopulationIdentityFence.open(SignedPopulationIdentityFence.scope(p,old))){
                     need(fleet.denies(site)&&!fleet.burn(site,new SignedPopulationJournal.Original(116,new UUID(4,site.ordinal()+1),new UUID(5,site.ordinal()+1))));
                 }

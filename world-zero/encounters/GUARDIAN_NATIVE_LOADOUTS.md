@@ -831,3 +831,73 @@ self-primary p3b with spread p1a,p3b after an actual opponent wound;
 teammate HP changes 22 to 27/27. The self heal is explicitly not
 contribution. Same-turn actual HP receipts remain mandatory; no source
 hook is registered or exercised in Minecraft.
+
+### Separate paired draft balance screening (OFF)
+
+An optional CI workflow dispatch now runs `study_guardian_multi_balance.py`
+with 32 deterministic seeds per pair, four same-realm linked-root pairs
+per dungeon, and the separately named A/B/C/D alternatives. The original
+Guardian/support roster and actual signed map, admission and progression
+sources are unchanged. Each sampled Pokémon is native level 5, 8 or 10
+per admission tier; moves are checked from the pinned native natural
+level-up table, ability from the native available abilities and stats
+are ordinary legal IV/EV distributions (no custom HP writer).
+Root roles in individual output are read from the exact canonical
+90-root Stage II registry. The four pairs (in order below) are:
+
+- Articuno: Piplup/Swinub, Psyduck/Oshawott, Sneasel/Snorunt, Togepi/Piplup.
+- Zapdos: Shinx/Bulbasaur, Machop/Bulbasaur, Rowlet/Riolu, Oddish/Magnemite.
+- Moltres: Charmander/Numel, Psyduck/Gible, Larvitar/Petilil, Axew/Growlithe.
+
+The screening comprises 4,352 actual bundled Showdown turns-to-terminal
+battle experiments (34 site-variant records × 4 pairs × 32 seeds).
+Candidates A/B/C/D explore normal stat envelopes, legal support
+species/levels and native move cadence. For one branch the automatic
+default command initially failed to commit choices; fixed by calling
+actual Battle.choose with "default", not direct side.autoChoose. No
+unresolved outcomes remain in the corrected screening. One Petilil
+Cinderline draft nevertheless takes median 27 turns for the slowest
+pair and is rejected. No native game service runs.
+
+The diagnostic selection uses exact rational arithmetic: target
+observed 72% wins, penalty 4× for shortfall below 25%, 2× for wins
+above 95%, absolute distance from 72%, 0.25 per median turn below 3,
+0.15 per median turn above 10, 2× censored rate. Lower score is better;
+it is a declared heuristic, not an optimal-build claim. Selected
+variants are then compared against unchanged baseline on seeds 33–64,
+not retuned from the holdout.
+
+| Dungeon | Selected in screening | Unchanged holdout wins/32 | Selected holdout wins/32 | Selected median turns | Decision |
+|---|---|---|---|---|---|
+| Moraine | B | 32/32/32/32 | 26/32/32/18 | 6/3/4/7 | Shortlist |
+| Iceglass | A | 32/32/32/31 | 21/30/32/27 | 6/5/5/6 | Shortlist |
+| Whiteout | B | 31/32/32/22 | 29/32/32/12 | 6/4/4/5 | Reject; worsens weakest pair |
+| Fulgar | Unchanged | 32/32/31/32 | 32/32/31/32 | 5/3/7/5 | No satisfactory variant |
+| Thunderhead | Unchanged | 16/32/26/11 | 16/32/26/11 | 7/4/7/7 | No satisfactory variant |
+| Cinderline | D | 31/32/32/32 | 31/32/32/32 | 7/2/4/4 | No material gain; reject |
+| Blackglass | B | 2/32/32/31 | 16/32/30/32 | 6/5/4/4 | Shortlist |
+| Ashen Crown | B | 26/32/32/32 | 28/32/30/32 | 7/4/8/4 | Shortlist |
+
+The best actionable draft is Blackglass: a lower signature cadence
+plus Petilil rather than another Water-weak support, with ordinary
+defensive stats, makes the Fire pair more viable without another
+one-turn Water clear. The Petilil support is a same-realm linked root
+candidate, not an established boss or ecology spawn. No actual
+Guardian/support replacement is approved. Ashen's draft similarly uses
+Petilil and the native Solid Rock ability. The plausible early
+Articuno changes should never be generalized to all levels.
+
+The four roots/type pairings, neutral player IV15/EV0 and simplistic
+damage policy omit healing decisions (Life Dew only separately verified),
+class skills, equipment, MMO coordination and capture mechanics.
+Seed sequences are deterministic, not a randomly sampled player
+population; even 32/32 cannot prove guaranteed success. As a rough
+interval example *if* 32 trials had been iid Bernoulli random draws,
+the Wilson 95% lower bound at 32 wins is about 89%; this is not a valid
+population confidence claim for these fixed synthetic seeds. The
+shortlist is for further design/real-client review, not activation.
+
+Local execution used Node v24.24.0; the workflow uses the same runtime
+major and exact bundled engine SHA. No Minecraft/Fabric server,
+authenticated client, approved reward, signed deployment, or player
+progression is implied by these reports.

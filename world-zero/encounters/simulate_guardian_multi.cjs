@@ -12,7 +12,7 @@ function mon(b,s,n){
   need(s.moves.every(id=>b.dex.moves.get(id).exists),'unknown native move');
   return {name:s.species,species:s.species,level:s.level,ability:s.ability,uuid:uid(n),moves:s.moves,
     movesInfo:s.moves.map(id=>({pp:b.dex.moves.get(id).pp,maxPp:b.dex.moves.get(id).pp})),
-    nature:'Serious',evs:{hp:0,atk:0,def:0,spa:0,spd:0,spe:0},ivs:{hp:15,atk:15,def:15,spa:15,spd:15,spe:15}};
+    nature:'Serious',evs:s.evs||{hp:0,atk:0,def:0,spa:0,spd:0,spe:0},ivs:s.ivs||{hp:15,atk:15,def:15,spa:15,spd:15,spe:15}};
 }
 function start(specimens,seed){
   let b=new Battle({format,seed:[seed,2,3,4],send:()=>{}});
@@ -34,7 +34,7 @@ function battle(p,pair,seed){
       let available=active.getMoveRequestData().moves.map((m,i)=>({...m,index:i+1})).filter(m=>!m.disabled&&m.pp>0);
       let foes=(idx===1||idx===3?[b.sides[1],b.sides[3]]:[b.sides[0],b.sides[2]])
         .map((s,i)=>({target:s.active[0],location:i+1})).filter(t=>t.target&&!t.target.fainted);
-      if(!available.length||!foes.length){side.autoChoose();continue;}
+      if(!available.length||!foes.length){need(b.choose(side.id,"default"),"native default choice refused");continue;}
       let m,target;
       if(idx===2){
         let order=[];const pressured=100*active.hp<=35*active.maxhp;
@@ -42,7 +42,8 @@ function battle(p,pair,seed){
         order.push(...(turn%(pressured?2:p.rhythm)===0?[p.signature,p.basic]:[p.basic,p.signature]));
         m=order.map(id=>available.find(x=>x.id===id)).find(Boolean)||available[0];target=foes[(turn-1)%foes.length];
       }else if(idx===4){
-        m=available.find(x=>x.id===p.supportBasic)||available[0];target=foes[turn%foes.length];
+        const supportMove=p.supportSignature&&turn%2===0?p.supportSignature:p.supportBasic;
+        m=available.find(x=>x.id===supportMove)||available[0];target=foes[turn%foes.length];
       }else{
         // Synthetic example only: choose highest observed base power × type
         // matchup × STAB; no claimed optimal skills, build, healing or AI.
@@ -61,6 +62,7 @@ function battle(p,pair,seed){
       need(b.choose(side.id,cmd),'illegal actual engine command '+p.site+' '+side.id+' '+cmd);
     }
   }
+  if(!b.ended&&input.balanceStudy)return {outcome:'censored',turns:b.turn,hp:b.sides.map(s=>s.active[0]?.hp||0)};
   need(b.ended,'bounded engine battle did not end '+p.site);
   const win=b.log.filter(x=>x.startsWith('|win|'));
   let outcome;
@@ -70,7 +72,7 @@ function battle(p,pair,seed){
     else if(JSON.stringify(winners)===JSON.stringify([ids[1],ids[3]].sort()))outcome='wildPair';
     else throw Error('actual engine missing complete winner-side pair '+win[0]);
   }else{
-    need(win.length===0&&b.log.includes('|tie|'),'missing exact native protocol winner');
+    need(win.length===0&&b.log.some(s=>s==='|tie|'||s==='|tie'),'missing exact native protocol winner');
     outcome='tie';
   }
   const hp=b.sides.map(s=>s.active[0]?.hp||0);
@@ -78,9 +80,10 @@ function battle(p,pair,seed){
     'winner before both opposite native specimens fainted');
   return {outcome,turns:b.turn,hp};
 }
-function summarize(p,pair,seeds){
+function summarize(p,pair,seeds,seedStart=1){
   let wins={humanPair:0,wildPair:0,tie:0},turns=[];
-  for(let seed=1;seed<=seeds;seed++){let r=battle(p,pair,seed);wins[r.outcome]++;turns.push(r.turns)}
+  if(input.balanceStudy)wins.censored=0;
+  for(let seed=seedStart;seed<seedStart+seeds;seed++){let r=battle(p,pair,seed);wins[r.outcome]++;turns.push(r.turns)}
   turns.sort((a,b)=>a-b);
   return {pair:pair.map(x=>({species:x.species,level:x.level,moves:x.moves,ability:x.ability})),...wins,
     minTurns:turns[0],medianTurns:turns[Math.floor(turns.length/2)],maxTurns:turns[turns.length-1]};
@@ -103,6 +106,12 @@ function lifeDew(h){
   need(proto.slice(i).some(s=>s.startsWith('|-heal|p3b:')),'expected own heal also observed');
   return {species:'Togepi',nativeLevel:8,move:'Life Dew',primary:'p3b',spread:['p1a','p3b'],
     partnerHpBefore:before,partnerHpAfter:after,partnerMaxHp:max,ownHealObserved:true,ownHealContribution:false};
+}
+if(input.balanceStudy){
+  const sites=input.cases.map(p=>({site:p.site,realm:p.realm,variant:p.variant,guardian:p.guardian,support:p.support,
+    choices:p.pairs.map(pair=>summarize(p,pair,input.seeds,input.seedStart||1))}));
+  console.log(JSON.stringify({seedsPerPair:input.seeds,seedStart:input.seedStart||1,format:format,sites}));
+  process.exit(0);
 }
 const sites=input.cases.map(p=>({site:p.site,realm:p.realm,guardian:p.guardian,support:p.support,
   baseline:summarize(p,p.pairs[0],input.seeds),alternative:summarize(p,p.pairs[1],input.seeds)}));

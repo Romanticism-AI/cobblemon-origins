@@ -45,3 +45,41 @@ fixture tests pass (including first-seat failure, second-seat failure,
 exception, post-check failure, and uncertain compensation HOLD). No
 Minecraft server/player was launched, no game score was written,
 and no boss, egg or reward is approved or issued.
+
+### Reedglass optional pair geometry — separate, not in the eight pair contract
+
+Reedglass remains the canonical solo-admissible Level 3 dungeon, with
+no egg and no changes to its gate or reward. In exact full map 02c587…
+the Relief Chamber has space for a *separate unapproved* optional 2+2
+draft: Guardian (1499,69,673), support (1502,69,668), players
+(1505,69,675) and (1505,69,671). Existing combine (1509,69,672) and
+return (1503,69,681) stay untouched.
+
+`reedglass-optional-pair-02c.json` is an independent exact manifest
+(0e0cf510…), not a ninth row added to the historical eight-site arena
+manifest. It proves 225 native block witnesses with three-block
+headroom, four clear sight rays, local dry player retreat paths of
+7/5 blocks to the combine and 8/12 to the return. Canonical solo
+combine→guardian and guardian→return paths remain 11/12 blocks even
+with the optional support footprint excluded. No landscape edits.
+
+The distinct speculative specimens both match proposed F088 Poliwag
+native level 5, naturally legal Water Gun and Water Absorb. They
+require distinct native entities and Pokémon UUIDs. The typed
+`GuardianReedglassOptionalPairObservation` is read-only and unregistered;
+it checks exact loaded witness states and actor/seat/specimen identity,
+no chunk loading, spawning, battle start, admission or reward. It
+explicitly does not issue installed-world provenance or an approval.
+The eight established symmetric roster remains unchanged and excludes
+Reedglass. That class is not included in the previous eight-lane
+dormant JAR allowlist.
+
+The independent bundled Showdown optional-pair study uses 32 fixed
+seeds per four naturally legal Level 5 Zapdos pairs. Two Poliwag win
+rates for human pairs are 32/32 for each, upper median 2/2/3/2 turns:
+too easy as a challenging pair encounter. A hypothetical same-realm
+Lotad support comparison also wins 32/32 for each (3/3/4/2 turns).
+Neither comparison is an approved roster, a real native client, nor
+an actual battle start. Keep solo admission and avoid promoting either
+draft before meaningful balance work. The Lotad comparison specifically
+does not change the exact Poliwag geometry manifest.

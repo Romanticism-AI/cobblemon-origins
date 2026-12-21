@@ -16,7 +16,7 @@ import java.util.UUID;
 /** OFF F039 world-save clock cooldown custody. One cooldown per owner/root/lane, not per specimen, not per JVM instance. */
 final class CroagunkCooldownLedger {
     private static final String MAGIC="ORIGINS_F039_CROAGUNK_COOLDOWN_V1";
-    enum Lane { PRESSURE(200), VENT(300); final int cd; Lane(int cd){this.cd=cd;} }
+    enum Lane { PRESSURE(200), VENT(300), DRAIN(200), SWEEP(140); final int cd; Lane(int cd){this.cd=cd;} }
     record Reservation(UUID owner,UUID specimen,Lane lane,long accepted,long until){
         boolean valid(){return owner!=null&&specimen!=null&&!owner.equals(new UUID(0,0))&&!specimen.equals(new UUID(0,0))
             &&lane!=null&&accepted>=0&&accepted<=Long.MAX_VALUE-lane.cd&&until==accepted+lane.cd;}

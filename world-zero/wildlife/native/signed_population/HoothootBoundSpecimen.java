@@ -15,9 +15,16 @@ public final class HoothootBoundSpecimen implements AutoCloseable {
         return new HoothootBoundSpecimen(SignedPopulationRetainedOriginal.openReviewedHoothoot(journal,deployment,world,
             SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013,requested,independentlyAttested,independentHoothootApproval),deployment,world);
     }
+    public static HoothootBoundSpecimen openReviewedCurrent(Path journal,UUID deployment,UUID world,
+            boolean requested,boolean independentlyAttested,boolean independentMapApproval,boolean independentSiteApproval)throws IOException{
+        return new HoothootBoundSpecimen(SignedPopulationRetainedOriginal.openReviewedCurrentMap(journal,deployment,world,
+            SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013,requested,independentlyAttested,independentMapApproval,independentSiteApproval),deployment,world);
+    }
+    public boolean currentMap(){return held.currentMap();}
     public boolean matches(UUID deployment,UUID world,UUID entity,UUID pokemon,String archive,String region,long savedTick){
         var s=SignedPopulationSite.HANGINGWATER_HOOTHOOT_F013;
-        return this.deployment.equals(deployment)&&this.world.equals(world)&&s.archive.equals(archive)&&s.region.equals(region)
+        return this.deployment.equals(deployment)&&this.world.equals(world)&&(held.currentMap()?SignedPopulationCurrentMap.ARCHIVE:s.archive).equals(archive)
+            &&(held.currentMap()?SignedPopulationCurrentMap.localPin(s).split(" ",-1)[0]:s.region).equals(region)
             &&held.matchesOriginal(entity,pokemon,savedTick);
     }
     @Override public void close()throws IOException{held.close();}

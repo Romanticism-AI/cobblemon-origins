@@ -1,0 +1,140 @@
+{
+  "schema": "origins/current-regional-alpha-readiness/1",
+  "ready": false,
+  "target": {
+    "archive": "30111886fb87eea54820a5fc4384c31924dbfa1663a88ba08013f749a0912b75",
+    "geometry": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7",
+    "optionalReview": "f3337de19f6841df17c07d0374fac279e5f13123aa2f74cc9aaadbbc56daa197",
+    "exactRegionFiles": 55,
+    "exactDisabledPackFiles": 29,
+    "nativeLevelDatSha256": "ab561d780e9418d3e9831d14c5a99115f264c5b4a442d264bf3e42df615970d6",
+    "verifiedAssembly": true
+  },
+  "offlineVerified": {
+    "signedDistances": 42,
+    "nativeChunks": 16739,
+    "nativeDryBlocks": 48571526,
+    "arenaWitnesses": 1038,
+    "canonicalFixedOccurrences": 1735,
+    "regionalGuardOccurrences": 1983,
+    "compatiblePopulationSites": 8,
+    "detachedWorkshopOutputs": 15
+  },
+  "evidence": {
+    "routes": "45c97641fe185f591eabac75f35515686494c7505f268f4e47e597ec159fcdde",
+    "codec": "9a5d32e7cf31b413d3b03a1d7736ed4123191a2ceef977ee15443cb7c6189093",
+    "arenas": "2535677cd2d8e827b494eb17cc1e407aed1d9df0ca4d8ddbc41c8383148fec6e",
+    "fixed": "a973919a72c79741e7a5027e811652e1face2841c9581cb14732fc68b07f6b35",
+    "guards": "dbdba60d7f38764a94484562f59f12a29a64002b8bb4ee87753b2d9537fae4c2",
+    "stage": "76ad831ed9537dbc1c33d6d1629a1d7349d3e5526d7ffbe087eb617e1b98d11b",
+    "lifecycle": "62ab774af44ce16259e3a8b7b3849b3df6d329f7d4f06c1a4233ab15d9f144de",
+    "workshop": "079aed98e35b9b42cfee444476b3e890874b15153510b7cfe6cb53114dad9896",
+    "population": "e30e8e7cf7744c6370552fe20e637cedec45ee5809938a2e6418bdd4bf66997f",
+    "combat": "baebe8088cfac28714dad580c49c832863f229296748affa71712d88560b0823"
+  },
+  "excluded": "Late habitat geometry siblings, historical bot/NPC/zero-player sessions and separate visual studies are not current installed-player evidence.",
+  "unmet": {
+    "authenticated_clients": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Authorized ordinary online Fabric client, whitelist, realm selection, reconnect and death."
+    },
+    "natural_wild_lifecycle": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Two players on one independently admitted exact current-map habitat; threat, retreat and natural regeneration."
+    },
+    "wild_native_battle": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "One ordinary exact wild PvW accepted start, terminal event and original participant."
+    },
+    "native_capture_persistence": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Native ball debit, owned Party/PC specimen save and restart without duplicate capture."
+    },
+    "common_and_rare_drop_delivery": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Approve exact table; observed common/rare outcomes and delivery across full inventory/restart."
+    },
+    "authenticated_class_bond_equipment": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Legal six-class admission including Guardian, owned native bond, skill/talent and issued gear."
+    },
+    "professions_economy_multiplayer": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Native current same-player Workshop save/receipt, two-player contention and durable trade."
+    },
+    "party_egg_and_faction_settlement": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Original party native clear, same-run egg, independently approved individual/faction effect."
+    },
+    "in_game_visual_review": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Ordinary Java graphical client with matching resource pack, actual sanctuary, hunts, dungeons, held models and sprites."
+    },
+    "rooted_dungeon_battles": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "All nine actual native player guardian clears with unapproved boss choices and reward policies resolved independently.",
+      "nineMilestones": {
+        "moraine": {
+          "realm": "articuno",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "iceglass": {
+          "realm": "articuno",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "whiteout": {
+          "realm": "articuno",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        },
+        "reedglass": {
+          "realm": "zapdos",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "fulgar": {
+          "realm": "zapdos",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "thunderhead": {
+          "realm": "zapdos",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        },
+        "cinderline": {
+          "realm": "moltres",
+          "level": 3,
+          "approved": false,
+          "nativeClear": false
+        },
+        "blackglass": {
+          "realm": "moltres",
+          "level": 6,
+          "approved": false,
+          "nativeClear": false
+        },
+        "ashencrown": {
+          "realm": "moltres",
+          "level": 10,
+          "approved": false,
+          "nativeClear": false
+        }
+      }
+    },
+    "coherent_campaign_traversal": {
+      "status": "UNMET",
+      "nextNativeAcceptance": "Real ordinary player travel from each sanctuary through each milestone, then home with no fixture teleport."
+    }
+  },
+  "runtimeActivation": false,
+  "authenticatedPlayerObserved": false
+}
