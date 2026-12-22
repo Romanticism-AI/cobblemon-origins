@@ -42,6 +42,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
  public boolean flush(CorrectedCaptureNativeSaveBoundary.FlushToken t){return t!=null&&put("FLUSH","flush",t.payload(),t::seal,true);}
  public boolean clearStore(CorrectedCaptureCustodyClear.Token t){return t!=null&&keys.containsKey(CLEAR_KEY)&&put("CUSTODY_CLEAR_STORE",CLEAR_KEY,t.payload(),t::seal,false);}
  public boolean custodyClearReady(){return !failed&&keys.containsKey(CLEAR_KEY);}
+ public boolean custodyClearReady(String pin){try{return custodyClearReady()&&ModeCaptureSpawnProof.serial(keys.get(CLEAR_KEY).getEncoded()).equals(pin);}catch(GeneralSecurityException denied){return false;}}
  public boolean healthy(){return !failed;}
  /** Queue may still drain retained exact receipts after native lane fails.
   * A worker disk error leaves head intact for exact retry, never a false ACK. */
