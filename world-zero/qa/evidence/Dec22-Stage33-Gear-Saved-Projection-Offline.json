@@ -1,0 +1,30 @@
+{
+  "schema": "origins/stage33-equipment-native-offline/1",
+  "stage": "591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a",
+  "nativeRemappedSha256": "b0f44a9c568742b487def1bbe3b4d08c9632ba80c226fff4ee5532d1ce1da0b6",
+  "source": {
+    "world-zero/equipment/native/Stage33GearSlotProjectionTest.java": "2a2bd31e2b766212feb9a03c59b42655f36e6ff59160a3ab89ef79da2201f934",
+    "world-zero/equipment/native/Stage33GearSavedProjection.java": "46f074b9cb7d900d1142c1de186a96ca92ca7cd65c3a11b6981c7c411edc8deb",
+    "world-zero/equipment/native/Stage33GearSlotProjection.java": "49434137aaa5e8c7fb314f163ec093268c8f5fa50099bf1684d3868c9418ba0a"
+  },
+  "exactFixtureCases": 96,
+  "physicalSlots": [
+    "head",
+    "chest",
+    "legs",
+    "feet",
+    "weapon",
+    "shield"
+  ],
+  "virtualSlots": [
+    "necklace",
+    "ring_1",
+    "ring_2",
+    "relic"
+  ],
+  "sameNativePlayerRootReadback": true,
+  "nativeStackCodec": true,
+  "nativeServerBooted": false,
+  "clientObserved": false,
+  "liveWriter": false
+}

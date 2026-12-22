@@ -397,10 +397,12 @@ jobs:
             --output "$B/loader.jar"
           echo "ea300b841949a290641db8c137e3da205462a089a7472d8f1657179fd23bcf4a  $B/loader.jar" | sha256sum -c -
           python3 "$S/build_private.py" --loader "$B/loader.jar" --javac "$(command -v javac)" --out "$B/private-guardian-OFF.jar"
-          # The direct native NPC probe has a separate Cobblemon/Minecraft ABI classpath.
+          # Keep only loader-independent policy sources here. The exact native
+          # lifecycle compiler below verifies the released reactive observable
+          # and retained loss observer (including the native challenge type).
           javac -Werror -Xlint:all --release 21 -cp "$B/loader.jar" -d "$B/classes" \
-            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest,WildDropEndObserver,NativeBattleEndIngress}.java \
-            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap,SignedPopulationFinalMap}.java
+            "$S"/{GuardianEvidence,GuardianEvidenceTest,FabricGuardianMod,FabricGuardianModTest,ReceiptAuthority,ReceiptAuthorityTest,CanonicalSeatTest,NativeCaptureInspection,NativeCaptureInspectionTest,PrivateCaptureAuditJournal,PrivateCaptureAuditJournalTest,PrivatePaidCaptureJournal,PrivatePaidCaptureJournalTest}.java \
+            "$S"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationLateMap,SignedPopulationFinalMap,SignedPopulationCurrentMap,SignedPopulationCommercialMap}.java
           for NAME in GuardianEvidenceTest ReceiptAuthorityTest FabricGuardianModTest NativeCaptureInspectionTest PrivateCaptureAuditJournalTest PrivatePaidCaptureJournalTest; do
             java -cp "$B/classes:$B/loader.jar" "origins.nativeproof.$NAME"
           done
@@ -1018,11 +1020,21 @@ jobs:
           python3 world-zero/qa/visual/check_client_gametest_capability.py "$B/mods/fabric-api-0.116.19+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-client-gametest-capability.json"
           python3 world-zero/wildlife/verify_cobblemon_drop_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar"
-          native=world-zero/wildlife/native
-          javac -Xlint:all -Werror -d "$B/qa-retained-wild" \
-            "$native"/RetainedWildLossObservation*.java "$native"/WildDropEndObserver.java "$native"/NativeBattleEndIngress.java \
-            "$native"/signed_population/{SignedPopulationSite,SignedPopulationJournal,SignedPopulationIdentityFence,SignedPopulationCaptureExclusion,SignedPopulationDefeatEligibility,SignedPopulationBoundDefeat,SignedPopulationLateMap,SignedPopulationFinalMap}.java
-          java -cp "$B/qa-retained-wild" origins.nativeproof.RetainedWildLossObservationTest
+          # The retained loss and release-specific observable tests were
+          # already executed in the exact typed lifecycle compile above; require
+          # those real receipts rather than recompiling an obsolete pure subset.
+          python3 - "$RUNNER_TEMP/current-native-lifecycle.json" <<'PY'
+          import json,sys
+          proof=json.load(open(sys.argv[1]))
+          if proof.get("typedCompiled") is not True or proof.get("fullTypedClosure") is not True:
+              raise SystemExit("Exact typed lifecycle compile missing")
+          if proof.get("serverStarted") is not False or proof.get("callbackRegistered") is not False:
+              raise SystemExit("Unexpected native fixture activation")
+          if proof.get("nativeRetainedWildLossTest") != "Retained wild loss controls passed; no runtime or native client.":
+              raise SystemExit("Missing exact retained wild loss fixture")
+          if proof.get("nativeGuardianReactiveTest") != "Pinned native observable self-unsubscribe preserves peer delivery; no game event fired.":
+              raise SystemExit("Missing exact native observable fixture")
+          PY
           python3 world-zero/wildlife/verify_rogue_target_abi.py "$B/mods/Cobblemon-fabric-1.8.4+1.21.1.jar" \
             > "$RUNNER_TEMP/origins-rogue-native-target-abi.json"
           python3 world-zero/qa/run_reedglass_headless.py \

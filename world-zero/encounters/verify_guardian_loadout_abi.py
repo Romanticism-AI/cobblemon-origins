@@ -183,7 +183,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(out),
                         str(table),str(native/'GuardianLoadoutObservation.java'),
                         str(native/'GuardianLoadoutObservationTest.java'),
-                        str(native/'GuardianEvidence.java'),str(native/'GuardianEvidenceTest.java'),str(native/'ReceiptAuthority.java'),
+                        str(native/'GuardianEvidence.java'),str(native/'GuardianEvidenceTest.java'),str(native/'GuardianNativeObservableTest.java'),str(native/'ReceiptAuthority.java'),
                         str(native/'GuardianProposalStartGate.java'),
                         str(native/'GuardianProposalStartGateTest.java'),str(native/'GuardianTactics.java'),
                         str(native/'GuardianTacticsTest.java'),str(native/'GuardianChoiceAI.java'),
@@ -275,6 +275,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianEvidenceTest'],text=True,timeout=10)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianNativeObservableTest'],text=True,timeout=10)
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianMagikarpScenarioAffordanceTest'],text=True,timeout=10)

@@ -525,7 +525,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
             sources += [wildlife/'native'/n for n in ('NativeCaptureInspection.java','NativeCaptureInspectionTest.java','NativeOwnedStorageWitness.java','NativeOwnedStorageWitnessTest.java','NativeCaptureArtifactFixture.java','PrivatePaidCaptureJournal.java','PrivatePaidCaptureJournalTest.java',
-                        'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','NativeBattleEndIngress.java','NativeBattleEndIngressTest.java','RetainedWildLossObservation.java',
+                        'PrivateCaptureAuditJournal.java','WildDropEndObserver.java','NativeBattleEndIngress.java','NativeBattleEndIngressTest.java','RetainedWildLossObservation.java','GuardianNativeObservableTest.java',
                         'RetainedWildLossObservationTest.java','SignedBergmiteEntitlementReceipt.java',
                         'SignedBergmiteEntitlementReceiptTest.java','SignedBergmiteReceiptSpool.java','SignedBergmiteReceiptSpoolTest.java')]
             sources+=sorted((wildlife/'native'/'l6_return').glob('*.java'))
@@ -533,7 +533,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'root_policy'/'mixin').glob('*.java'))
@@ -566,9 +566,21 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 path=lifecycle_archives.get(kind) if kind else None
                 args=[str(Path(path).resolve())] if path is not None else []
                 reports.append(subprocess.check_output([java,'-ea','-cp',cp,'origins.qa.lifecycle.'+name,*args],cwd=root,text=True,timeout=30).strip())
+            # These proofs used to be compiled by a loader-only javac command. The
+            # current bound observer now requires the actual Icewash native start
+            # class, and the reactive fixture directly instantiates Cobblemon.
+            # Execute both on this exact typed closure, with no server.
+            retained=subprocess.check_output([java,'-ea','-cp',str(out),
+                'origins.nativeproof.RetainedWildLossObservationTest'],cwd=root,text=True,timeout=20).strip()
+            reactive=subprocess.check_output([java,'-ea','-cp',cp,
+                'origins.nativeproof.GuardianNativeObservableTest'],cwd=root,text=True,timeout=20).strip()
+            if (retained!='Retained wild loss controls passed; no runtime or native client.'
+                or reactive!='Pinned native observable self-unsubscribe preserves peer delivery; no game event fired.'):
+                raise ValueError('Exact native guardian/retained-wild fixture missing')
             return {'schema':'origins/current-lifecycle-compile/1','archive':sha(Path(lifecycle_archives['current']).read_bytes()),
                 'derivedReference':sha(runtime.read_bytes()),'source':{p.name:sha(p.read_bytes()) for p in sorted(scope.glob('*.java'))},
-                'typedCompiled':True,'fullTypedClosure':True,'tests':reports,'currentAuthorityProvided':False,'serverStarted':False,
+                'typedCompiled':True,'fullTypedClosure':True,'tests':reports,'nativeRetainedWildLossTest':retained,
+                'nativeGuardianReactiveTest':reactive,'currentAuthorityProvided':False,'serverStarted':False,
                 'authenticatedClientObserved':False,'callbackRegistered':False,'expandedArchiveChecked':lifecycle_archives.get('expanded') is not None,
                 'successorArchiveChecked':lifecycle_archives.get('successor') is not None,'regionalArchiveChecked':lifecycle_archives.get('regional') is not None,
                 'lateCommercialArchiveChecked':lifecycle_archives.get('late') is not None,'lateWorkshopArchiveChecked':lifecycle_archives.get('workshop') is not None}
@@ -1269,6 +1281,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 'typedSignedPopulationBoundDefeatSha256':sha((out/'origins/population/signed/SignedPopulationBoundDefeat.class').read_bytes()),
                 'signedDefeatProofExclusionTest':subprocess.check_output([java,'-ea','-cp',str(out),
                 'origins.nativeproof.RetainedWildLossObservationTest'],cwd=root,text=True,timeout=20).strip(),
+                'nativeGuardianReactiveTest':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
+                    'origins.nativeproof.GuardianNativeObservableTest'],cwd=root,text=True,timeout=20).strip(),
                 'signedDefeatNativeEventsObserved':False,
                 'typedSignedDefeatEligibilitySha256':sha((out/'origins/population/signed/SignedPopulationDefeatEligibility.class').read_bytes()),
                 'nativeBattleEndIngressTests':subprocess.check_output([java,'-ea','-cp',frostpine_cp,
@@ -1499,6 +1513,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['privatePracticeMountExclusionOffline']=lines[0]
             warrior_transform['privatePracticeMountExclusionLive']=False
             warrior_transform['equippedProfileFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.EquippedProfileFenceTest'],cwd=root,text=True,timeout=15).strip()
+            gear_test=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33GearSlotProjectionTest'],cwd=root,text=True,timeout=60)
+            if 'PASS 96 native physical/virtual equipment custody' not in gear_test:raise ValueError('missing exact ten-slot gear fixture')
+            warrior_transform['stage33TenSlotGearSavedNativeOffline']=gear_test.strip()
+            warrior_transform['stage33TenSlotGearMounted']=False
             warrior_transform['equippedProfileNativeReaderCompiled']=True
             warrior_transform['equippedProfileNativeObserved']=False
             warrior_transform['swinubNativeSightClosedTest']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSwinubMarkSightTest'],cwd=root,text=True,timeout=15).strip()

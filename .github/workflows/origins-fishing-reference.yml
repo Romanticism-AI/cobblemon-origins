@@ -12,6 +12,7 @@ on:
       - 'world-zero/fishing/native/**'
       - 'world-zero/economy/native/iceglass/**'
       - 'world-zero/economy/native/workshop/**'
+      - 'world-zero/equipment/native/Stage33Gear*.java'
       - 'world-zero/wildlife/native/hunt_progression/**'
       - 'world-zero/wildlife/hunt_progression.py'
       - 'world-zero/wildlife/native/drop_preflight/**'
@@ -69,6 +70,8 @@ on:
       - 'world-zero/wildlife/native/*reedglass_solo_fixture_promotion.py'
       - 'world-zero/wildlife/native/test_symmetric_guardian_*.py'
       - 'world-zero/wildlife/native/GuardianEvidence.java'
+      - 'world-zero/wildlife/native/GuardianEvidenceTest.java'
+      - 'world-zero/wildlife/native/GuardianNativeObservableTest.java'
       - 'world-zero/wildlife/native/ReceiptAuthority.java'
       - '.github/workflows/origins-fishing-reference.yml'
 permissions:
