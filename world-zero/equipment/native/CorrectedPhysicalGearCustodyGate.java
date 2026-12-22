@@ -14,6 +14,9 @@ import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
 /** OFF precise native physical custody fence for corrected ordinary gear. Stock click classification
  * never mutates a title, reserves a lease, changes equipment, or blocks ordinary stack sorting. */
 public final class CorrectedPhysicalGearCustodyGate{
+ public interface ScreenMounted{} public interface ActionMounted{}
+ public static boolean transformed(){return ScreenMounted.class.isAssignableFrom(class_1703.class)&&ActionMounted.class.isAssignableFrom(class_3244.class);}
+ public static synchronized boolean installedExact(MinecraftServer s,CorrectedPhysicalGearCustodyGate g){return g!=null&&INSTALLED.get(s)==g;}
  public static final String DOMAIN="origins/corrected-woodland-physical-binding-status/1";
  public record Status(UUID owner,UUID session,UUID serial,long epoch,String fingerprint,String stage,String geometry,String packset,UUID world,UUID deployment,long tick,String binding,String titleReceipt,String equipReceipt){
   Map<String,Object> fields(){var m=new TreeMap<String,Object>();m.put("owner",owner.toString());m.put("session",session.toString());m.put("serial",serial.toString());m.put("epoch",epoch);m.put("fingerprint",fingerprint);m.put("stage",stage);m.put("geometry",geometry);m.put("packset",packset);m.put("world",world.toString());m.put("deployment",deployment.toString());m.put("tick",tick);m.put("binding",binding);m.put("titleReceipt",titleReceipt);m.put("equipReceipt",equipReceipt);return m;}
@@ -35,7 +38,7 @@ public final class CorrectedPhysicalGearCustodyGate{
  public static CorrectedPhysicalGearCustodyGate candidate(boolean requested,MinecraftServer s,CorrectedNativeOwnerFence f,Full43RuntimeCodeWitness.Witness c,Host h,SecretKey k){
   if(!requested)return null;if(s==null||f==null||h==null||!CorrectedGearAdmissionProof.key(k)||!s.method_18854()||!scope(f.scope(),c)||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,f)||!h.exactReviewedPhysicalCustody(s,f.scope(),c))return null;return new CorrectedPhysicalGearCustodyGate(s,f,c,h,k);
  }
- public static synchronized boolean install(CorrectedPhysicalGearCustodyGate g){if(g==null||!g.server.method_18854()||!scope(g.fence.scope(),g.code)||!Stage33OwnerFreezeHooks.installedCorrectedExact(g.server,g.fence)||!g.host.exactReviewedPhysicalCustody(g.server,g.fence.scope(),g.code)||INSTALLED.containsKey(g.server))return false;INSTALLED.put(g.server,g);return true;}
+ public static synchronized boolean install(CorrectedPhysicalGearCustodyGate g){if(g==null||!transformed()||!g.server.method_18854()||!scope(g.fence.scope(),g.code)||!Stage33OwnerFreezeHooks.installedCorrectedExact(g.server,g.fence)||!g.host.exactReviewedPhysicalCustody(g.server,g.fence.scope(),g.code)||INSTALLED.containsKey(g.server))return false;INSTALLED.put(g.server,g);return true;}
  private static CorrectedPhysicalGearCustodyGate gate(class_1657 p){if(!(p instanceof class_3222 actor)||!(p.method_37908() instanceof class_3218 w)||w.method_8503()==null)return null;var s=w.method_8503();synchronized(CorrectedPhysicalGearCustodyGate.class){var g=INSTALLED.get(s);return g!=null&&actor.method_37908()==w?g:null;}}
  static boolean marked(class_1799 stack){return CorrectedGearTitle.correctedOrdinary(stack);}
  static boolean weapon(class_1799 stack){var id=marked(stack)?Stage33GearSlotProjection.identity(stack):null;return id!=null&&"weapon".equals(id.kind());}

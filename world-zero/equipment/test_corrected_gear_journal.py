@@ -52,6 +52,19 @@ class Journal(unittest.TestCase):
   g=self.start(self.move(nonce=12,rev=4,equip=False));raw,tag=self.receipt(g,H(102));s=self.local.commit_native(raw,tag);self.settle(s);self.assertIsNone(self.local.settled_binding(self.owner,'RING_1'));self.assertIsNotNone(self.local.settled_title(self.serial))
   self.local.db.execute('INSERT INTO corrected_gear_binding_v1 VALUES(?,?,?,?,?,?,?)',(self.owner,'RING_1',*old_binding))
   with self.assertRaises(Refused):self.local.settled_binding(self.owner,'RING_1')
+ def test_reconnect_complete_current_binding_and_native_marker(self):
+  from corrected_gear_reconnect import sign_reconnect,DOMAIN
+  key=b'C'*32;g=self.start(self.craft());raw,tag=self.receipt(g,H(800));self.settle(self.local.commit_native(raw,tag))
+  self.other(2);g=self.start(self.move());raw,tag=self.receipt(g,H(801));self.settle(self.local.commit_native(raw,tag))
+  actual=[dict(serial=self.serial,epoch=1,fingerprint=self.fp)]
+  p=g.owner_plan
+  proof=sign_reconnect(self.local,self.owner,self.session,p.observed+4,p.revision,H(900),H(901),p.intent,actual,key);body=json.loads(proof.raw)
+  self.assertEqual(body["bindings"][0]["physical"],-1);self.assertEqual(body["lastGearPlanSha"],p.intent);self.assertEqual(proof.tag,mac(key,(DOMAIN+"\0").encode()+proof.raw,"sha256"))
+  with self.assertRaises(Refused):sign_reconnect(self.local,self.owner,self.session,p.observed+4,p.revision,H(900),H(901),p.intent,[],key)
+  with self.assertRaises(Refused):sign_reconnect(self.local,self.owner,self.session,p.observed+4,p.revision,H(900),H(901),H(999),actual,key)
+  old=self.local.settled_binding(self.owner,"RING_1");self.local.db.execute("DELETE FROM corrected_gear_binding_v1 WHERE owner=? AND slot=?",(self.owner,"RING_1"))
+  with self.assertRaises(Refused):sign_reconnect(self.local,self.owner,self.session,p.observed+4,p.revision,H(900),H(901),p.intent,actual,key)
+  self.local.db.execute("INSERT INTO corrected_gear_binding_v1 VALUES(?,?,?,?,?,?,?)",(self.owner,"RING_1",*old))
  def test_physical_status_unbound_bound_and_missing_binding(self):
   from corrected_gear_admission import sign_physical_status,PHYSICAL_DOMAIN
   key=b"U"*32;g=self.start(self.craft());raw,tag=self.receipt(g,H(700));s=self.local.commit_native(raw,tag)

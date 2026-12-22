@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Cancels only the stock item method itself, after any separate MMO dispatch. */
 @Mixin(value=class_1799.class,remap=false)
-public abstract class CorrectedEquipmentStackUseMixin{
+public abstract class CorrectedEquipmentStackUseMixin implements CorrectedEquipmentInteractionGate.StackMounted{
  @Inject(method="method_7913(Lnet/minecraft/class_1937;Lnet/minecraft/class_1657;Lnet/minecraft/class_1268;)Lnet/minecraft/class_1271;",at=@At("HEAD"),cancellable=true,require=1,expect=1,allow=1,remap=false)
  private void origins$denyStockUse(class_1937 w,class_1657 p,class_1268 hand,CallbackInfoReturnable<class_1271<class_1799>> ci){
   var stack=(class_1799)(Object)this;if(CorrectedEquipmentInteractionGate.deny(w,p,stack))ci.setReturnValue(class_1271.method_22431(stack));

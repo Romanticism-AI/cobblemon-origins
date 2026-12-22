@@ -11,6 +11,9 @@ import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
  * MMO skill dispatch remains separate: this gate never calls a skill, changes HP, edits inventory,
  * blocks generic native entity interaction, or acts on ordinary unmarked Cobblemon/vanilla stacks. */
 public final class CorrectedEquipmentInteractionGate{
+ public interface StackMounted{} public interface ShieldMounted{}
+ public static boolean transformed(){return StackMounted.class.isAssignableFrom(class_1799.class)&&ShieldMounted.class.isAssignableFrom(class_1309.class);}
+ public static synchronized boolean installedExact(MinecraftServer s,CorrectedEquipmentInteractionGate g){return g!=null&&INSTALLED.get(s)==g;}
  public interface Host{boolean exactReviewedCarrierGate(MinecraftServer server,CorrectedNativeOwnerFence.Scope scope,Full43RuntimeCodeWitness.Witness code);}
  private static final Map<MinecraftServer,CorrectedEquipmentInteractionGate> INSTALLED=new WeakHashMap<>();
  private final MinecraftServer server;private final CorrectedNativeOwnerFence fence;private final Full43RuntimeCodeWitness.Witness code;private final Host host;
@@ -26,7 +29,7 @@ public final class CorrectedEquipmentInteractionGate{
   return new CorrectedEquipmentInteractionGate(s,f,c,h);
  }
  public static synchronized boolean install(CorrectedEquipmentInteractionGate g){
-  if(g==null||!g.server.method_18854()||!scope(g.fence.scope(),g.code)||!Stage33OwnerFreezeHooks.installedCorrectedExact(g.server,g.fence)||!g.host.exactReviewedCarrierGate(g.server,g.fence.scope(),g.code)||INSTALLED.containsKey(g.server))return false;
+  if(g==null||!transformed()||!g.server.method_18854()||!scope(g.fence.scope(),g.code)||!Stage33OwnerFreezeHooks.installedCorrectedExact(g.server,g.fence)||!g.host.exactReviewedCarrierGate(g.server,g.fence.scope(),g.code)||INSTALLED.containsKey(g.server))return false;
   INSTALLED.put(g.server,g);return true;
  }
  /** Exact stock gate marker predicate. Native arbitrary malformed item custom_data is not ORIGINS. */
