@@ -3,6 +3,7 @@ import java.util.*;
 import javax.crypto.spec.SecretKeySpec;
 import com.google.gson.JsonParser;
 import net.minecraft.*;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 /** Detached corrected scope/source wire and native storage NBT checks only. */
 public final class CorrectedCaptureNativeBridgeTest{
  static int cases;static void check(boolean b){if(!b)throw new AssertionError("corrected capture case "+cases);cases++;}
@@ -18,6 +19,11 @@ public final class CorrectedCaptureNativeBridgeTest{
   var first=new CorrectedCaptureSpawnHost.PaidReservation(s,q.slot(),q.generation(),q.actor(),q.session(),q.ballReservation(),q.paidBallProofSha(),q.unitFingerprint(),q.ballItem(),100,140,null);
   var p=new CorrectedCaptureSpawnHost.PaidReservation(s,q.slot(),q.generation(),q.actor(),q.session(),q.ballReservation(),q.paidBallProofSha(),q.unitFingerprint(),q.ballItem(),100,140,ModeCaptureSpawnProof.mac(k('c'),first.payload()));
   check(p.exact(s,q.slot(),1,q.actor(),q.session(),120,k('c'))&&!p.exact(s,q.slot(),1,q.actor(),q.session(),141,k('c'))&&!p.exact(s,q.slot(),1,q.actor(),u(9),120,k('c')));
+  var plan=new CorrectedOwnerPermit.Plan(s.stage(),s.archive(),s.packset(),s.world(),s.deployment(),q.actor(),q.session(),q.ballReservation(),"CAPTURE_STOCK",1,100,140,q.paidBallProofSha());
+  check(CorrectedCaptureEconomyBridge.joins(q,plan,false,120));check(!CorrectedCaptureEconomyBridge.joins(q,plan,true,120));check(!CorrectedCaptureEconomyBridge.joins(q,plan,false,141));
+  var wrong=new CorrectedOwnerPermit.Plan(s.stage(),s.archive(),s.packset(),s.world(),s.deployment(),q.actor(),q.session(),q.ballReservation(),"CAPTURE_STOCK",1,100,140,h('1'));check(!CorrectedCaptureEconomyBridge.joins(q,wrong,false,120));
+  var returned=new CorrectedOwnerPermit.Plan(s.stage(),s.archive(),s.packset(),s.world(),s.deployment(),q.actor(),q.session(),u(99),"CAPTURE_STOCK",2,140,180,h('2'));check(CorrectedCaptureEconomyBridge.joins(q,returned,true,150));check(!CorrectedCaptureEconomyBridge.joins(other,returned,true,150));
+  var alias=new CorrectedOwnerPermit.Plan(s.stage(),s.archive(),s.packset(),s.world(),s.deployment(),q.actor(),q.session(),q.pokemon(),"CAPTURE_STOCK",2,140,180,h('2'));check(!CorrectedCaptureEconomyBridge.joins(q,alias,true,150));
   check(CorrectedCaptureBallFingerprint.digest(JsonParser.parseString("{\"id\":\"cobblemon:poke_ball\",\"count\":1}")).equals("000b351d1d7b0acd3c4f4159873bcbf2039cc572b4fcd9cf0de4bf3de79ec567"));
   check(new CorrectedCaptureNativeSaveBoundary.Pending(q.slot(),1,q.entity(),q.pokemon(),q.actor(),q.session(),q.ballReservation(),h('d'),100,"NATIVE_CAPTURE_FAILED").exact());
   check(!new CorrectedCaptureNativeSaveBoundary.Pending(q.slot(),1,q.entity(),q.pokemon(),q.actor(),q.session(),q.ballReservation(),h('d'),100,"ORDINARY_DEFEAT").exact());
