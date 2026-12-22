@@ -107,6 +107,11 @@ class Test(unittest.TestCase):
    v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=3,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
    raw,tag=wrap(PREPARED,v,keys['prepared']);ps=digest(raw);ack=receipt('PREPARED',raw,tag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'inserting');self.assertEqual(ack,receipt('PREPARED',raw,tag,520))
    with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,slot,1,X(600),X(601),H(800),521)
+   foreign_slot=next(z for z in capture.sites if z!=slot)
+   with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,foreign_slot,1,X(1),X(601),H(800),521)
+   with self.assertRaises(ValueError),j.txn():
+    physical.reserve_locked(ORDINARY,foreign_slot,1,X(600),X(601),H(800),521)
+    physical.claim_seat_locked(ORDINARY,foreign_slot,1,X(1),X(3),X(602))
    permitRaw,permitTag=transport.schedule_insertion(slot,1,ps,520,lead=2) # exact retained planned attempt
    self.assertEqual(auth(permitRaw,permitTag,keys['witness'],INSERTION)['insertTick'],522)
    self.assertTrue(capture.prepared_exact(slot,1,ps,522));self.assertFalse(capture.prepared_exact(slot,1,ps,523))
