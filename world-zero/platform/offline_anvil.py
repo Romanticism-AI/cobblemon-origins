@@ -81,12 +81,22 @@ MOLTRES_COOL_POOLS=(
     ('Scoria Cistern Runoff',-971,84,806,((-7,-1,1),(-6,-1,1),(-5,-2,2),(-4,-3,3),(-3,-6,4),(-2,-8,6),(-1,-9,8),(0,-10,9),(1,-10,10),(2,-9,10),(3,-8,9),(4,-7,8),(5,-5,6),(6,-3,3),(7,-1,1))),
     ('Redwash Mineral Spring',-1306,114,496,((-6,-2,2),(-5,-4,5),(-4,-6,7),(-3,-8,7),(-2,-9,8),(-1,-9,9),(0,-9,9),(1,-8,10),(2,-8,10),(3,-7,9),(4,-6,8),(5,-3,6),(6,-1,3))))
 MOLTRES_COOL_SOURCES=frozenset().union(*(macro_pool_cells(s) for s in MOLTRES_COOL_POOLS))
-def reviewed_source_water(meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False):
+LATE_COLD_SHORE_POOLS=(
+ ('Shelterwood Sedge Melt Pond',-1300,103,-465,((-4,-1,1),(-3,-2,2),(-2,-3,2),(-1,-3,3),(0,-3,3),(1,-2,3),(2,-2,2),(3,-1,1))),
+ ('Moraine Pebble Run',-1791,94,-1130,((-3,-1,1),(-2,-2,1),(-1,-3,2),(0,-2,3),(1,-1,2),(2,0,2),(3,1,1))),
+ ('Iceglass Shiver Tarn',-1457,129,-1927,((-3,-1,1),(-2,-2,2),(-1,-3,3),(0,-3,3),(1,-3,2),(2,-2,2),(3,-1,1))))
+def late_cold_shore_cells(spec):
+    name,X,Y,Z,rows=spec;f=macro_pool_columns(spec)
+    def inside(x,z,r):return all((x+a,z+b) in f for a in range(-r,r+1) for b in range(-r,r+1))
+    return frozenset((x,Y-d,z) for x,z in f for d in range(1+int(inside(x,z,1))+int(name=='Iceglass Shiver Tarn' and inside(x,z,2))))
+LATE_COLD_SHORE_SOURCES=frozenset().union(*(late_cold_shore_cells(s) for s in LATE_COLD_SHORE_POOLS))
+def reviewed_source_water(meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,late_cold_shore_sources=False):
     return ((MELTWATER_SOURCES if meltwater_sources else frozenset())|
             (RIMEWOOD_POOL_SOURCES if rimewood_pool_sources else frozenset())|
             (RUSHWATER_MARSH_SOURCES if rushwater_marsh_sources else frozenset())|
             (MACRO_HABITAT_SOURCES if macro_habitat_sources else frozenset())|
-            (MOLTRES_COOL_SOURCES if moltres_cool_sources else frozenset()))
+            (MOLTRES_COOL_SOURCES if moltres_cool_sources else frozenset()) |
+            (LATE_COLD_SHORE_SOURCES if late_cold_shore_sources else frozenset()))
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
 NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
 NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
@@ -143,8 +153,8 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False):
-    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources,late_cold_shore_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
     solid_height=[0]*256
@@ -218,8 +228,8 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False):
-    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources,late_cold_shore_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)

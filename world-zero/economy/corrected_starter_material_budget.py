@@ -9,7 +9,7 @@ from corrected_starter_parts import Journal as Parts
 from corrected_recurring_tool_repair import Journal as Routine
 from corrected_workshop_paid import Journal as Workshop
 import json
-PROTECTED=frozenset((*MATS.values(),'stormfern_wrap','blackglass_rivet','cistern_fitting','reedlock_poultice'))
+PROTECTED=frozenset((*MATS.values(),'stormfern_wrap','blackglass_rivet','cistern_fitting','reedlock_poultice','frostiron_brace'))
 def exact_plan(raw):
  d=json.loads(raw);d.pop('schema');p=Plan(**d);need(p.valid() and canonical(p.body())==raw,'immutable material source plan');return p
 class MaterialBudget:
@@ -18,7 +18,13 @@ class MaterialBudget:
   if lockbank is not None:
    from corrected_lockbank_paid import Journal
    need(type(lockbank)is Journal and lockbank.shared is harvest.shared,'exact distinct Lockbank source')
-  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared
+  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None
+ def attach_alchemy(self,alchemy):
+  from corrected_alchemy_paid import CorrectedAlchemyJournal
+  need(type(alchemy)is CorrectedAlchemyJournal and alchemy.shared is self.shared,'exact corrected paid Alchemy input source');self.alchemy=alchemy;alchemy.attach_material_budget(self)
+ def attach_brace(self,brace):
+  from corrected_frostiron_brace import Journal
+  need(type(brace)is Journal and brace.material is self and brace.shared is self.shared,'exact corrected Frostiron Brace material source');self.brace=brace
  def ledger(self,owner):
   def outer():return self.shared.db.execute("SELECT nonce,lane,revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,)).fetchall()
   before=outer();source={};stock=Counter();trace=[]
@@ -55,6 +61,14 @@ class MaterialBudget:
    delta=[(k,g,-n) for _,k,g,n in t.debits if k in PROTECTED]
    if t.recipe.key in PROTECTED:delta.append((t.recipe.key,t.recipe.grade,1))
    put(p,self.w.durable(p),delta)
+  if self.alchemy is not None:
+   for raw, in self.alchemy.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED'",(owner,)):
+    p=exact_plan(raw);_,t=self.alchemy.row(p)
+    if self.shared.release_permit(p) is not None:
+     delta=[(t.before.cells[i].key,t.before.cells[i].grade,-n) for i,n in t.debits if t.before.cells[i].key in PROTECTED]
+     put(p,self.alchemy.durable(p),delta)
+  if self.brace is not None:
+   for p,t,v in self.brace.released(owner):put(p,v,[('frostpine_timber',t.request.grade,-1),('frostiron_brace',t.request.grade,1)])
   gear=[(n,rev) for n,lane,rev in before if lane=='GEAR_CRAFT']
   if gear:
    bridge=self.w.basic_bridge;need(bridge is not None,'exact gear source required');bridge.calculate(owner)
@@ -63,7 +77,7 @@ class MaterialBudget:
     need(rec is not None and d is not None and rec.plan.owner_plan.revision==rev,'exact actual mixed-grade gear frame source required')
     delta=tuple((d['frame'],g,-d['q'+str(g)]) for g in (1,2,3) if d['frame'] in PROTECTED and d['q'+str(g)])
     source[nonce]=(rev,'GEAR_CRAFT',rec.receipt_sha,delta)
-  watched={'HARVEST','STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT'}
+  watched={'HARVEST','STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY'}
   for nonce,lane,rev in before:
    if lane not in watched:continue
    need(nonce in source and source[nonce][:2]==(rev,lane),'missing exact graded paid source')

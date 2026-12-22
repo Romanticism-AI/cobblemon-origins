@@ -81,6 +81,9 @@ class Test(unittest.TestCase):
    good=host.miss;host.miss=s.sign(m.MISS,dict(witness,returnedItemEntity=UUID(int=504).hex),miss)
    with self.assertRaises(ValueError):returns.recover(host,p)
    host.miss=good;returned_fixture=dict(previous=fixtures[-1],order=s.asdict(o),plan=p.body(),fields=m.auth(host.return_save[0],host.return_save[1],save,m.SAVE),raw=host.return_save[0].decode(),tag=host.return_save[1].hex());receipt=returns.recover(host,p);self.assertEqual(j.head(U(1))[-1],(0,0,0,4));self.assertEqual(host.state.cells[7].count,1);self.assertEqual(returns.durable(p),receipt);f.settle(receipt,digest(lane['CAPTURE_STOCK'],DOMAIN+b'SETTLE\0'+s.canonical(receipt.body()),'sha256'))
+   from corrected_capture_profession_progress import CaptureProfession
+   cp=CaptureProfession(j,returns).calculate(U(1));self.assertEqual((cp.paidCopper,cp.paidRefined,cp.minerXP,cp.smithXP),(1,1,5,5))
+   with self.assertRaises(ValueError):CaptureProfession(j).calculate(U(1))
    j.close();f.close()
   emit_return=os.getenv("ORIGINS_CORRECTED_RETURN_FIXTURE")
   if emit_return:Path(emit_return).write_bytes(s.canonical(returned_fixture))

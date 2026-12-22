@@ -13,7 +13,7 @@ public final class CorrectedOwnerPermit {
     static final String PITH="444eb0882d4cecdc530683e21b6fa2f9c0197656843b7486747e33aa2e78d3df",WOODLAND="cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65";
     static final String PACKSET="ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390";
     static final Map<String,String> GEOMETRY=Map.of(PITH,"cbf2eb14ec4f05930c284976fb0a326dc354905f5de7d5e8971f61cf2fdaafe1",WOODLAND,"60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba");
-    static final Set<String> LANES=Set.of("GEAR","GEAR_CRAFT","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","CAPTURE_BARTER","BOND","DUNGEON_REWARD","COOK","TOOL_ISSUE","ALCHEMY","FOOD_HARVEST","ALCHEMY_USE","FISHING","ORIGIN","FROSTIRON_TOOL","FROSTIRON_HARVEST","FROSTIRON_FORGE","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE");
+    static final Set<String> LANES=Set.of("GEAR","GEAR_CRAFT","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","CAPTURE_BARTER","BOND","DUNGEON_REWARD","COOK","TOOL_ISSUE","ALCHEMY","FOOD_HARVEST","ALCHEMY_USE","FISHING","ORIGIN","FROSTIRON_TOOL","FROSTIRON_HARVEST","FROSTIRON_FORGE","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FROSTIRON_BRACE");
     private static final byte[] DOMAIN=(SCHEMA+"\0PERMIT\0").getBytes(StandardCharsets.US_ASCII);
     private static final Gson GSON=new Gson();
     public record Plan(String stage,String geometry,String packset,UUID world,UUID deployment,UUID owner,UUID session,UUID nonce,String lane,long revision,long observed,long expires,String intent){

@@ -1,0 +1,1446 @@
+{
+  "actualNativeChanges": {
+    "dryMaterialChanged": 177,
+    "solidToAir": 63,
+    "solidToWater": 140
+  },
+  "actualPostWriteNativeHabitatAndDistrictProof": true,
+  "archive": "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1",
+  "base": "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551",
+  "exactNegativeUnscopedOrWrongPositionRefusals": 12,
+  "nativeBehaviorApproved": false,
+  "newDistinctStaticRootCandidates": 4,
+  "newPhysicalWaterColumns": 105,
+  "newSourceWaterCells": 140,
+  "regions": {
+    "region/r.-3.-1.mca": {
+      "dryMaterialChanged": 76,
+      "packets": [
+        78,
+        79,
+        110,
+        111
+      ],
+      "solidToWater": 58,
+      "sourceRegion": "a3d2d38a7e1bffccf1f40d9270f8e3815edaa81b0b52d8325ea28c48a4153575",
+      "targetRegion": "e844601925df3e91a0c86a8311668f9775c434c61c9678a5b5e3aabb286b13ee"
+    },
+    "region/r.-3.-4.mca": {
+      "dryMaterialChanged": 53,
+      "packets": [
+        228,
+        229
+      ],
+      "solidToAir": 36,
+      "solidToWater": 49,
+      "sourceRegion": "f3fe0ece482a5e27a76a16a4c6d3480fae3b33b00c49bdf69ad09428cc615003",
+      "targetRegion": "fd3c489d4a71895ef5d8d8d09f3186f2a1991c134a5c4b703354cf990b5cb540"
+    },
+    "region/r.-4.-3.mca": {
+      "dryMaterialChanged": 48,
+      "packets": [
+        815,
+        816
+      ],
+      "solidToAir": 27,
+      "solidToWater": 33,
+      "sourceRegion": "4e4dc5a2aeadaba31363d578ec5c01a7d00b2a5d51e41408c28d5969e665a610",
+      "targetRegion": "203904aa31c03627c540edb0240ad738774e0934a8dc34c8990d36ef3157495b"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/late-cold-shore-static-habitats/1",
+  "simultaneousNewEntitiesAuthorized": 0,
+  "sites": {
+    "Iceglass Shiver Tarn": {
+      "actualWetHabitat": {
+        "actualDryShoreColumns": 32,
+        "actualDryToWaterFloorProbes": 64,
+        "actualSourceContainmentProbes": 196,
+        "actualSourceWaterCount": 49,
+        "actualSurfaceAirProbes": 144,
+        "actualWaterColumns": 36,
+        "actualWaterDepthRange": [
+          1,
+          3
+        ],
+        "mutuallyExclusiveBedSeat": true,
+        "simultaneousNewEntitiesAuthorized": 0,
+        "speciesStaticRows": [
+          {
+            "actualBboxRecheckRequired": true,
+            "actualDryObserverFeet": [
+              -1454,
+              131,
+              -1924
+            ],
+            "actualTransparentWaterRationalRay": true,
+            "actualWaterBodyFeetModel": [
+              -1457,
+              128,
+              -1927
+            ],
+            "actualWaterBodySourceEnvelope": [
+              [
+                [
+                  -1458,
+                  128,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1458,
+                  128,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1458,
+                  128,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1458,
+                  129,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1458,
+                  129,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1458,
+                  129,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  128,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  128,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  128,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  129,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  129,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1457,
+                  129,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  128,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  128,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  128,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  129,
+                  -1928
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  129,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1456,
+                  129,
+                  -1926
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ]
+            ],
+            "canonical": {
+              "district": "Iceglass Relay",
+              "family": "F020",
+              "level": "7",
+              "niche": "Cold low beach and water entry",
+              "realm": "Articuno",
+              "source": "proposal",
+              "temperament": "passive"
+            },
+            "declaredBody": {
+              "baseScale": 0.7,
+              "conservativeHeight": 1.1,
+              "conservativeWidth": 1.2,
+              "fixed": false,
+              "modelHeight": 0.77,
+              "modelWidth": 0.84,
+              "rawHeight": 1.1,
+              "rawWidth": 1.2
+            },
+            "dryLanding": {
+              "actualDryBedFeet": [
+                -1462,
+                131,
+                -1929
+              ],
+              "actualDryBodyAir": [
+                [
+                  -1463,
+                  131,
+                  -1930
+                ],
+                [
+                  -1463,
+                  131,
+                  -1929
+                ],
+                [
+                  -1463,
+                  131,
+                  -1928
+                ],
+                [
+                  -1463,
+                  132,
+                  -1930
+                ],
+                [
+                  -1463,
+                  132,
+                  -1929
+                ],
+                [
+                  -1463,
+                  132,
+                  -1928
+                ],
+                [
+                  -1463,
+                  133,
+                  -1930
+                ],
+                [
+                  -1463,
+                  133,
+                  -1929
+                ],
+                [
+                  -1463,
+                  133,
+                  -1928
+                ],
+                [
+                  -1462,
+                  131,
+                  -1930
+                ],
+                [
+                  -1462,
+                  131,
+                  -1929
+                ],
+                [
+                  -1462,
+                  131,
+                  -1928
+                ],
+                [
+                  -1462,
+                  132,
+                  -1930
+                ],
+                [
+                  -1462,
+                  132,
+                  -1929
+                ],
+                [
+                  -1462,
+                  132,
+                  -1928
+                ],
+                [
+                  -1462,
+                  133,
+                  -1930
+                ],
+                [
+                  -1462,
+                  133,
+                  -1929
+                ],
+                [
+                  -1462,
+                  133,
+                  -1928
+                ],
+                [
+                  -1461,
+                  131,
+                  -1930
+                ],
+                [
+                  -1461,
+                  131,
+                  -1929
+                ],
+                [
+                  -1461,
+                  131,
+                  -1928
+                ],
+                [
+                  -1461,
+                  132,
+                  -1930
+                ],
+                [
+                  -1461,
+                  132,
+                  -1929
+                ],
+                [
+                  -1461,
+                  132,
+                  -1928
+                ],
+                [
+                  -1461,
+                  133,
+                  -1930
+                ],
+                [
+                  -1461,
+                  133,
+                  -1929
+                ],
+                [
+                  -1461,
+                  133,
+                  -1928
+                ]
+              ],
+              "actualEntryFeet": [
+                -1461,
+                131,
+                -1929
+              ],
+              "actualRationalClearEyeRay": true,
+              "actualSolidSupportRaw": [
+                [
+                  [
+                    -1463,
+                    130,
+                    -1930
+                  ],
+                  {
+                    "Name": "minecraft:packed_ice"
+                  }
+                ],
+                [
+                  [
+                    -1463,
+                    130,
+                    -1929
+                  ],
+                  {
+                    "Name": "minecraft:packed_ice"
+                  }
+                ],
+                [
+                  [
+                    -1463,
+                    130,
+                    -1928
+                  ],
+                  {
+                    "Name": "minecraft:packed_ice"
+                  }
+                ],
+                [
+                  [
+                    -1462,
+                    130,
+                    -1930
+                  ],
+                  {
+                    "Name": "minecraft:snow_block"
+                  }
+                ],
+                [
+                  [
+                    -1462,
+                    130,
+                    -1929
+                  ],
+                  {
+                    "Name": "minecraft:packed_ice"
+                  }
+                ],
+                [
+                  [
+                    -1462,
+                    130,
+                    -1928
+                  ],
+                  {
+                    "Name": "minecraft:packed_ice"
+                  }
+                ],
+                [
+                  [
+                    -1461,
+                    130,
+                    -1930
+                  ],
+                  {
+                    "Name": "minecraft:snow_block"
+                  }
+                ],
+                [
+                  [
+                    -1461,
+                    130,
+                    -1929
+                  ],
+                  {
+                    "Name": "minecraft:snow_block"
+                  }
+                ],
+                [
+                  [
+                    -1461,
+                    130,
+                    -1928
+                  ],
+                  {
+                    "Name": "minecraft:andesite"
+                  }
+                ]
+              ]
+            },
+            "family": "F020",
+            "groundModelAllowed": true,
+            "nativeSpawnApproved": false,
+            "nativeSwimmingBehaviorApproved": false,
+            "releasedSpeciesSha256": "65a02f1c79f9dfa93c82df5ad6f3c0e8f4c739199236bc84ae422563f26b7a5f",
+            "runtimeActivated": false,
+            "species": "Seel"
+          },
+          {
+            "actualBboxRecheckRequired": true,
+            "actualDryObserverFeet": [
+              -1454,
+              131,
+              -1924
+            ],
+            "actualTransparentWaterRationalRay": true,
+            "actualWaterBodyFeetModel": [
+              -1457,
+              127,
+              -1927
+            ],
+            "actualWaterBodySourceEnvelope": [
+              [
+                [
+                  -1457,
+                  127,
+                  -1927
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ]
+            ],
+            "canonical": {
+              "district": "Iceglass Relay",
+              "family": "F021",
+              "level": "7",
+              "niche": "Stone submerged at coldwater edge",
+              "realm": "Articuno",
+              "source": "proposal",
+              "temperament": "defensive"
+            },
+            "declaredBody": {
+              "baseScale": 0.8,
+              "conservativeHeight": 0.5,
+              "conservativeWidth": 0.6,
+              "fixed": false,
+              "modelHeight": 0.4,
+              "modelWidth": 0.48,
+              "rawHeight": 0.5,
+              "rawWidth": 0.6
+            },
+            "dryLanding": null,
+            "family": "F021",
+            "groundModelAllowed": false,
+            "nativeSpawnApproved": false,
+            "nativeSwimmingBehaviorApproved": false,
+            "releasedSpeciesSha256": "ca8d96cf864caa11e5272b9d4ea2da605e381c1fee507167cb310c23271bac17",
+            "runtimeActivated": false,
+            "species": "Shellder"
+          }
+        ]
+      },
+      "actualWideDistrictDryApproach": {
+        "actualDryBedToEntrySteps": 1,
+        "actualNativeDistrictAnchor": [
+          -1450,
+          123,
+          -1902
+        ],
+        "actualObserverToEntryReciprocalDrySteps": 14,
+        "districtApproaches": [
+          {
+            "actualAnchorReciprocalDrySteps": 39,
+            "feet": [
+              -1462,
+              131,
+              -1929
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 38,
+            "feet": [
+              -1461,
+              131,
+              -1929
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 26,
+            "feet": [
+              -1454,
+              131,
+              -1924
+            ]
+          }
+        ]
+      },
+      "center": [
+        -1457,
+        129,
+        -1927
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 168,
+        "actualProtectedAndBoundaryTerminals": 238,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 2460,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 2496,
+        "orderedPriorPairsExact": 56644
+      }
+    },
+    "Moraine Pebble Run": {
+      "actualWetHabitat": {
+        "actualDryShoreColumns": 32,
+        "actualDryToWaterFloorProbes": 60,
+        "actualSourceContainmentProbes": 132,
+        "actualSourceWaterCount": 33,
+        "actualSurfaceAirProbes": 108,
+        "actualWaterColumns": 27,
+        "actualWaterDepthRange": [
+          1,
+          2
+        ],
+        "mutuallyExclusiveBedSeat": false,
+        "simultaneousNewEntitiesAuthorized": 0,
+        "speciesStaticRows": [
+          {
+            "actualBboxRecheckRequired": true,
+            "actualDryObserverFeet": [
+              -1790,
+              96,
+              -1126
+            ],
+            "actualTransparentWaterRationalRay": true,
+            "actualWaterBodyFeetModel": [
+              -1791,
+              93,
+              -1130
+            ],
+            "actualWaterBodySourceEnvelope": [
+              [
+                [
+                  -1791,
+                  93,
+                  -1130
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ],
+              [
+                [
+                  -1791,
+                  94,
+                  -1130
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ]
+            ],
+            "canonical": {
+              "district": "Moraine Intake",
+              "family": "F016",
+              "level": "3",
+              "niche": "Stable shallow glacial shore",
+              "realm": "Articuno",
+              "source": "proposal",
+              "temperament": "defensive"
+            },
+            "declaredBody": {
+              "baseScale": 0.5,
+              "conservativeHeight": 1.25,
+              "conservativeWidth": 0.9,
+              "fixed": false,
+              "modelHeight": 0.625,
+              "modelWidth": 0.45,
+              "rawHeight": 1.25,
+              "rawWidth": 0.9
+            },
+            "dryLanding": {
+              "actualDryBedFeet": [
+                -1794,
+                96,
+                -1128
+              ],
+              "actualDryBodyAir": [
+                [
+                  -1795,
+                  96,
+                  -1129
+                ],
+                [
+                  -1795,
+                  96,
+                  -1128
+                ],
+                [
+                  -1795,
+                  96,
+                  -1127
+                ],
+                [
+                  -1795,
+                  97,
+                  -1129
+                ],
+                [
+                  -1795,
+                  97,
+                  -1128
+                ],
+                [
+                  -1795,
+                  97,
+                  -1127
+                ],
+                [
+                  -1795,
+                  98,
+                  -1129
+                ],
+                [
+                  -1795,
+                  98,
+                  -1128
+                ],
+                [
+                  -1795,
+                  98,
+                  -1127
+                ],
+                [
+                  -1794,
+                  96,
+                  -1129
+                ],
+                [
+                  -1794,
+                  96,
+                  -1128
+                ],
+                [
+                  -1794,
+                  96,
+                  -1127
+                ],
+                [
+                  -1794,
+                  97,
+                  -1129
+                ],
+                [
+                  -1794,
+                  97,
+                  -1128
+                ],
+                [
+                  -1794,
+                  97,
+                  -1127
+                ],
+                [
+                  -1794,
+                  98,
+                  -1129
+                ],
+                [
+                  -1794,
+                  98,
+                  -1128
+                ],
+                [
+                  -1794,
+                  98,
+                  -1127
+                ],
+                [
+                  -1793,
+                  96,
+                  -1129
+                ],
+                [
+                  -1793,
+                  96,
+                  -1128
+                ],
+                [
+                  -1793,
+                  96,
+                  -1127
+                ],
+                [
+                  -1793,
+                  97,
+                  -1129
+                ],
+                [
+                  -1793,
+                  97,
+                  -1128
+                ],
+                [
+                  -1793,
+                  97,
+                  -1127
+                ],
+                [
+                  -1793,
+                  98,
+                  -1129
+                ],
+                [
+                  -1793,
+                  98,
+                  -1128
+                ],
+                [
+                  -1793,
+                  98,
+                  -1127
+                ]
+              ],
+              "actualEntryFeet": [
+                -1793,
+                96,
+                -1128
+              ],
+              "actualRationalClearEyeRay": true,
+              "actualSolidSupportRaw": [
+                [
+                  [
+                    -1795,
+                    95,
+                    -1129
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1795,
+                    95,
+                    -1128
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1795,
+                    95,
+                    -1127
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1794,
+                    95,
+                    -1129
+                  ],
+                  {
+                    "Name": "minecraft:andesite"
+                  }
+                ],
+                [
+                  [
+                    -1794,
+                    95,
+                    -1128
+                  ],
+                  {
+                    "Name": "minecraft:andesite"
+                  }
+                ],
+                [
+                  [
+                    -1794,
+                    95,
+                    -1127
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1793,
+                    95,
+                    -1129
+                  ],
+                  {
+                    "Name": "minecraft:calcite"
+                  }
+                ],
+                [
+                  [
+                    -1793,
+                    95,
+                    -1128
+                  ],
+                  {
+                    "Name": "minecraft:andesite"
+                  }
+                ],
+                [
+                  [
+                    -1793,
+                    95,
+                    -1127
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ]
+              ]
+            },
+            "family": "F016",
+            "groundModelAllowed": true,
+            "nativeSpawnApproved": false,
+            "nativeSwimmingBehaviorApproved": false,
+            "releasedSpeciesSha256": "c3f82219799342dc06541b071c70bcc58ab5bc92f9bce37ab3936884e52a3feb",
+            "runtimeActivated": false,
+            "species": "Oshawott"
+          }
+        ]
+      },
+      "actualWideDistrictDryApproach": {
+        "actualDryBedToEntrySteps": 1,
+        "actualNativeDistrictAnchor": [
+          -1791,
+          84,
+          -1092
+        ],
+        "actualObserverToEntryReciprocalDrySteps": 5,
+        "districtApproaches": [
+          {
+            "actualAnchorReciprocalDrySteps": 39,
+            "feet": [
+              -1794,
+              96,
+              -1128
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 38,
+            "feet": [
+              -1793,
+              96,
+              -1128
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 35,
+            "feet": [
+              -1790,
+              96,
+              -1126
+            ]
+          }
+        ]
+      },
+      "center": [
+        -1791,
+        94,
+        -1130
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 179,
+        "actualProtectedAndBoundaryTerminals": 197,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 2642,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 2669,
+        "orderedPriorPairsExact": 38809
+      }
+    },
+    "Shelterwood Sedge Melt Pond": {
+      "actualWetHabitat": {
+        "actualDryShoreColumns": 34,
+        "actualDryToWaterFloorProbes": 70,
+        "actualSourceContainmentProbes": 232,
+        "actualSourceWaterCount": 58,
+        "actualSurfaceAirProbes": 168,
+        "actualWaterColumns": 42,
+        "actualWaterDepthRange": [
+          1,
+          2
+        ],
+        "mutuallyExclusiveBedSeat": false,
+        "simultaneousNewEntitiesAuthorized": 0,
+        "speciesStaticRows": [
+          {
+            "actualBboxRecheckRequired": true,
+            "actualDryObserverFeet": [
+              -1299,
+              104,
+              -461
+            ],
+            "actualTransparentWaterRationalRay": true,
+            "actualWaterBodyFeetModel": [
+              -1300,
+              103,
+              -465
+            ],
+            "actualWaterBodySourceEnvelope": [
+              [
+                [
+                  -1300,
+                  103,
+                  -465
+                ],
+                {
+                  "Name": "minecraft:water",
+                  "Properties": {
+                    "level": "0"
+                  }
+                }
+              ]
+            ],
+            "canonical": {
+              "district": "Shelterwood Basin",
+              "family": "F088",
+              "level": "2",
+              "niche": "Shallow vegetated meltwater pool",
+              "realm": "Articuno",
+              "source": "proposal",
+              "temperament": "skittish"
+            },
+            "declaredBody": {
+              "baseScale": 0.8,
+              "conservativeHeight": 0.8,
+              "conservativeWidth": 0.6,
+              "fixed": false,
+              "modelHeight": 0.6400000000000001,
+              "modelWidth": 0.48,
+              "rawHeight": 0.8,
+              "rawWidth": 0.6
+            },
+            "dryLanding": {
+              "actualDryBedFeet": [
+                -1305,
+                104,
+                -468
+              ],
+              "actualDryBodyAir": [
+                [
+                  -1306,
+                  104,
+                  -469
+                ],
+                [
+                  -1306,
+                  104,
+                  -468
+                ],
+                [
+                  -1306,
+                  104,
+                  -467
+                ],
+                [
+                  -1306,
+                  105,
+                  -469
+                ],
+                [
+                  -1306,
+                  105,
+                  -468
+                ],
+                [
+                  -1306,
+                  105,
+                  -467
+                ],
+                [
+                  -1306,
+                  106,
+                  -469
+                ],
+                [
+                  -1306,
+                  106,
+                  -468
+                ],
+                [
+                  -1306,
+                  106,
+                  -467
+                ],
+                [
+                  -1305,
+                  104,
+                  -469
+                ],
+                [
+                  -1305,
+                  104,
+                  -468
+                ],
+                [
+                  -1305,
+                  104,
+                  -467
+                ],
+                [
+                  -1305,
+                  105,
+                  -469
+                ],
+                [
+                  -1305,
+                  105,
+                  -468
+                ],
+                [
+                  -1305,
+                  105,
+                  -467
+                ],
+                [
+                  -1305,
+                  106,
+                  -469
+                ],
+                [
+                  -1305,
+                  106,
+                  -468
+                ],
+                [
+                  -1305,
+                  106,
+                  -467
+                ],
+                [
+                  -1304,
+                  104,
+                  -469
+                ],
+                [
+                  -1304,
+                  104,
+                  -468
+                ],
+                [
+                  -1304,
+                  104,
+                  -467
+                ],
+                [
+                  -1304,
+                  105,
+                  -469
+                ],
+                [
+                  -1304,
+                  105,
+                  -468
+                ],
+                [
+                  -1304,
+                  105,
+                  -467
+                ],
+                [
+                  -1304,
+                  106,
+                  -469
+                ],
+                [
+                  -1304,
+                  106,
+                  -468
+                ],
+                [
+                  -1304,
+                  106,
+                  -467
+                ]
+              ],
+              "actualEntryFeet": [
+                -1304,
+                104,
+                -468
+              ],
+              "actualRationalClearEyeRay": true,
+              "actualSolidSupportRaw": [
+                [
+                  [
+                    -1306,
+                    103,
+                    -469
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1306,
+                    103,
+                    -468
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1306,
+                    103,
+                    -467
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1305,
+                    103,
+                    -469
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1305,
+                    103,
+                    -468
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1305,
+                    103,
+                    -467
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1304,
+                    103,
+                    -469
+                  ],
+                  {
+                    "Name": "minecraft:tuff"
+                  }
+                ],
+                [
+                  [
+                    -1304,
+                    103,
+                    -468
+                  ],
+                  {
+                    "Name": "minecraft:moss_block"
+                  }
+                ],
+                [
+                  [
+                    -1304,
+                    103,
+                    -467
+                  ],
+                  {
+                    "Name": "minecraft:moss_block"
+                  }
+                ]
+              ]
+            },
+            "family": "F088",
+            "groundModelAllowed": true,
+            "nativeSpawnApproved": false,
+            "nativeSwimmingBehaviorApproved": false,
+            "releasedSpeciesSha256": "500f4fb942bb1d1aee96bfcfb04d63892a860cd5ab596c28884ce8c44f43250d",
+            "runtimeActivated": false,
+            "species": "Poliwag"
+          }
+        ]
+      },
+      "actualWideDistrictDryApproach": {
+        "actualDryBedToEntrySteps": 1,
+        "actualNativeDistrictAnchor": [
+          -1285,
+          108,
+          -472
+        ],
+        "actualObserverToEntryReciprocalDrySteps": 12,
+        "districtApproaches": [
+          {
+            "actualAnchorReciprocalDrySteps": 46,
+            "feet": [
+              -1305,
+              104,
+              -468
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 45,
+            "feet": [
+              -1304,
+              104,
+              -468
+            ]
+          },
+          {
+            "actualAnchorReciprocalDrySteps": 33,
+            "feet": [
+              -1299,
+              104,
+              -461
+            ]
+          }
+        ]
+      },
+      "center": [
+        -1300,
+        103,
+        -465
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 202,
+        "actualProtectedAndBoundaryTerminals": 258,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 2728,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 2770,
+        "orderedPriorPairsExact": 66564
+      }
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

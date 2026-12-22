@@ -52,7 +52,11 @@ final class CorrectedGearReconnectProjection{
   return List.copyOf(rows.values());
  }
  static boolean reconcile(Stage33GearSlotProjection.Snapshot s,Envelope e,class_7225.class_7874 lookup){
-  if(s==null||lookup==null||!valid(e)||!s.owner().equals(e.owner())||!e.inventoryDigest().equals(CorrectedGearSavedProjection.digest(s,lookup)))return false;
+  return s!=null&&lookup!=null&&valid(e)&&e.inventoryDigest().equals(CorrectedGearSavedProjection.digest(s,lookup))&&reconcileCustody(s,e,lookup);
+ }
+ /** Same exact complete titles and durable binding locations, independent of mundane inventory and legal unbound bag rearrangement. */
+ static boolean reconcileCustody(Stage33GearSlotProjection.Snapshot s,Envelope e,class_7225.class_7874 lookup){
+  if(s==null||lookup==null||!valid(e)||!s.owner().equals(e.owner()))return false;
   var actual=observed(s,lookup);if(actual==null||actual.size()!=e.titles().size())return false;
   for(int i=0;i<actual.size();i++){var a=actual.get(i);var t=e.titles().get(i);if(!a.serial().equals(t.serial())||a.epoch()!=t.epoch()||!a.fingerprint().equals(t.fingerprint()))return false;}
   var occupied=new HashMap<Integer,Binding>();var virtual=new EnumMap<Stage33GearSlotProjection.Slot,Binding>(Stage33GearSlotProjection.Slot.class);

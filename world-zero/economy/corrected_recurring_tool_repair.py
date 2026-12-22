@@ -41,12 +41,12 @@ def project(q,head,cells,proof,budget=None):
  return Order(q,head,after,cells,tuple(a),slot,tuple(debits),proof)
 def intent(source,t):return h(canonical(dict(source=source,order=asdict(t))))
 def fields(source,t,p,tick):
- q=t.request;need(p.valid() and (p.owner,p.world,p.deployment,p.session,p.nonce,p.observed,p.lane,p.intent)==(q.owner,q.world,q.deployment,q.session,q.nonce,q.tick,'TOOL_REPAIR_CRAFT' if q.kind=='craft' else 'TOOL_REPAIR_USE',intent(source,t)) and type(tick)is int and q.tick<=tick<=q.tick+40,'exact recurring owner-lane')
+ q=t.request;need(p.valid() and (p.owner,p.world,p.deployment,p.session,p.nonce,p.observed,p.lane,p.intent)==(q.owner,q.world,q.deployment,q.session,q.nonce,q.tick,'TOOL_REPAIR_CRAFT' if q.kind=='craft' else 'TOOL_REPAIR_USE',intent(source,t)) and type(tick)is int and q.tick<=tick<=min(q.tick+40,p.expires),'exact recurring owner-lane')
  return dict(schema=CRAFT if q.kind=='craft' else REPAIR,source=source,plan=p.body(),realm=t.before.realm,serial=t.before.serial,toolSha=t.before.toolSha,issueSha=t.before.issueSha,harvestRevision=t.before.revision,priorHarvest=t.before.prior,wearBefore=t.before.uses,wearAfter=t.after.uses,xp=t.before.xp,earnedStock=t.before.stock,kind=q.kind,grade=q.grade,residual=q.residual,partSha=q.partSha,partIssue=q.partIssue,sourceProof=t.sourceProof,selected=q.selected,slot=t.slot,debits=t.debits,inventoryBefore=inventory_digest(t.inventoryBefore),inventoryAfter=inventory_digest(t.inventoryAfter),tick=tick)
 def decode(raw):
  d=json.loads(raw);return Order(Request(**d['request']),head_doc(d['before']),head_doc(d['after']),tuple(None if c is None else Cell(**c) for c in d['inventoryBefore']),tuple(None if c is None else Cell(**c) for c in d['inventoryAfter']),d['slot'],tuple(tuple(x) for x in d['debits']),d['sourceProof'])
 class Journal:
- def __init__(self,parts,craft_key,repair_key,*,lockbank=None):
+ def __init__(self,parts,craft_key,repair_key,*,lockbank=None,alchemy=None):
   need(type(parts)is Parts and type(parts.workshop)is Workshop and all(type(k)is bytes and len(k)==32 and any(k) for k in (craft_key,repair_key)) and len({craft_key,repair_key,parts.key,parts.harvest.hit_key,parts.harvest.native_key,parts.harvest.issue.key,*parts.shared.keys.values(),parts.shared._coordinator})==len(parts.shared.keys)+7,'exact independent recurring native craft/repair keys')
   self.parts=parts;self.harvest=parts.harvest;self.shared=parts.shared;self.db=self.harvest.db;self.craft_key=craft_key;self.repair_key=repair_key
   need(self.harvest.book.sources.pins.get('ORIGINS-Canonical-Repair-Kit-OFF.zip')==KIT_SOURCE,'exact repeatable canonical basic kit provider')
@@ -62,6 +62,8 @@ class Journal:
   self.harvest.attach_recurring(self)
   from corrected_starter_material_budget import MaterialBudget
   self.material_budget=MaterialBudget(self.harvest,self.parts,self,self.parts.workshop,lockbank)
+  self.parts.workshop.attach_material_budget(self.material_budget)
+  if alchemy is not None:self.material_budget.attach_alchemy(alchemy)
  def _rows(self,owner,kind):
   return self.db.execute("SELECT plan FROM recurring_tool_orders WHERE owner=? AND kind=? AND phase='COMMITTED' ORDER BY saved",(owner,kind)).fetchall()
  def _scope(self,raw):
@@ -81,6 +83,11 @@ class Journal:
    for nonce, in self.shared.db.execute("SELECT nonce FROM owner_operation WHERE owner=? AND lane='GEAR_CRAFT' AND state='settled'",(owner,)):
     r=j.settled_receipt(nonce);need(r is not None,'exact gear receipt');recipe=bridge.recipes[r.plan.body['craft']['item']]
     if recipe['frame']=='frostpine_timber':spent+=recipe['frameCount']
+  if self.material_budget.brace is not None:spent+=len(self.material_budget.brace.released(owner))
+  if self.material_budget.alchemy is not None:
+   for raw, in self.material_budget.alchemy.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED'",(owner,)):
+    p=self._scope(raw);_,t=self.material_budget.alchemy.row(p)
+    if self.shared.release_permit(p) is not None:spent+=sum(n for i,n in t.debits if t.before.cells[i].key=='frostpine_timber')
   budget=sum(head.stock)-spent;need(budget>=0,'unearned or already spent Timber');return budget
  def part_source(self,owner,q):
   used=self.parts.db.execute('SELECT partIssue FROM service WHERE owner=?',(owner,)).fetchone();need(used is not None and used[0]!=q.partIssue,'first service part already consumed')

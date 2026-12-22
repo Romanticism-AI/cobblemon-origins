@@ -85,7 +85,7 @@ class Journal:
   need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and all(type(k) is bytes and len(k)==32 and any(k) for k in (obs_key,native_key)) and len({obs_key,native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+3,'distinct exact commercial keys')
   from corrected_profession_aggregation import CommercialRanks
   need(type(progress) is CommercialRanks and progress.shared is shared,'exact read-only corrected profession source required')
-  self.progress=progress;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
+  self.progress=progress;self.brace=None;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
   if create:fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(path.is_file() and path.stat().st_nlink==1 and path.stat().st_mode&0o077==0,'private exact journal')
   self.db=sqlite3.connect(path.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
@@ -107,10 +107,42 @@ class Journal:
  def node(self):return decode_node(json.loads(self.db.execute('SELECT node FROM meta').fetchone()[0]))
  def current(self,owner):
   r=self.db.execute('SELECT head FROM owners WHERE owner=?',(owner,)).fetchone();return None if r is None else decode_head(json.loads(r[0]))
+ def attach_brace(self,brace):
+  from corrected_frostiron_brace import Journal as Brace
+  need(type(brace)is Brace and brace.commercial is self and brace.shared is self.shared,'one exact corrected commercial Brace source');self.brace=brace
+ def _brace_edges(self,owner):
+  if self.brace is None:
+   need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='FROSTIRON_BRACE' AND state='settled'",(owner,)).fetchone(),'missing exact paid Brace source')
+   return ()
+  return self.brace.released(owner)
+ def _after_braces(self,head,edges,lower,upper=None):
+  for p,t,v in edges:
+   if p.revision<=lower or upper is not None and p.revision>=upper:continue
+   need(head is not None and head.owner==p.owner,'Brace before earned commercial tool')
+   g=t.request.grade;c=list(head.credits);need(c[g+2]>=1,'commercial Brace spent unavailable grade');c[g+2]-=1;head=replace(head,credits=tuple(c))
+  return head
+ def effective_current(self,owner):
+  head=self.current(owner);edges=self._brace_edges(owner)
+  if head is None:need(not edges,'missing commercial owner');return None
+  row=self.shared.db.execute("SELECT revision FROM owner_operation WHERE nonce=? AND owner=?",(head.last,owner)).fetchone();need(row is not None,'exact last commercial shared revision');return self._after_braces(head,edges,row[0])
+ def paid_ingot(self,owner,grade):
+  need(type(grade)is int and grade in (1,2,3),'exact commercial ingot grade')
+  self.earned(owner);head=self.effective_current(owner);need(head is not None and head.credits[grade+2]>=1,'paid exact grade Frostiron Ingot unavailable')
+  # A commercial recovery is Q1 but canonical Brace requires same-grade normal smelt.
+  normal=0;spent=0;trace=[]
+  for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase IN ('COMMITTED','RELEASED') ORDER BY rowid",(owner,)):
+   d=json.loads(raw);d.pop('schema');p=SharedPlan(**d);r,t=self.row(p);v=self.durable(p)
+   if self.shared.release_permit(p) is None:continue
+   if t.seat.action=='smelt' and t.seat.grade==grade:normal+=1
+   if t.seat.action=='repair' and t.seat.grade==grade:spent+=1
+   trace.append((p.nonce,v.receipt,t.seat.action,t.seat.grade))
+  edges=self._brace_edges(owner);spent+=sum(t.request.grade==grade for _,t,_ in edges)
+  need(normal>spent,'commercial recovery/training Ingot cannot fund Brace; all normal smelt credits consumed')
+  return h(canonical(dict(source=self.book.identity,owner=owner,grade=grade,head=asdict(head),native=trace,brace=[(p.nonce,v.receipt) for p,_,v in edges])))
  def preview(self,host,q,w):
   need(type(q) is Seat and q.valid() and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and stable(host.exact_commercial_profile_and_native_source,q,self.book.identity) is True,'actual authenticated exact commercial scope, three unique shelf work receipts and ranks')
   need((q.minerXP,q.smithXP)==self.progress.commercial_xp(q.owner,self),'signed commercial ranks differ from independently settled profession sources')
-  sha=signed(OBS,seat_fields(self.book,q),w,self.obs_key);return transition(q,self.current(q.owner),self.node(),stable(host.exact_commercial_slots,q),sha)
+  sha=signed(OBS,seat_fields(self.book,q),w,self.obs_key);return transition(q,self.effective_current(q.owner),self.node(),stable(host.exact_commercial_slots,q),sha)
  def observe(self,host,q,w,s=None):
   node=self.node();t=self.preview(host,q,w)
   if type(t) is Proposal:fields(self.book,t,s,q.tick)
@@ -134,7 +166,7 @@ class Journal:
  def start(self,host,s):
   r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and (t.seat.minerXP,t.seat.smithXP)==self.progress.commercial_xp(s.owner,self) and stable(host.exact_commercial_profile_and_native_source,t.seat,self.book.identity) is True and stable(host.exact_commercial_frozen,t,s) is True and stable(host.exact_commercial_slots,t.seat)==t.projection.before,'actual shared native STARTED and prior full inventory')
   with self.tx():
-   need(self.row(s)==(r,t) and self.current(s.owner)==t.before and (t.seat.action!='harvest' or self.node()==t.beforeNode),'changed before native STARTED');self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],s.nonce))
+   need(self.row(s)==(r,t) and self.effective_current(s.owner)==t.before and (t.seat.action!='harvest' or self.node()==t.beforeNode),'changed before native STARTED');self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],s.nonce))
   return t
  def durable(self,s):
   r,t=self.row(s);need(r[0] in ('COMMITTED','RELEASED') and type(r[3]) is int and type(r[4]) is int and r[3]<=r[4]<=r[3]+40,'durable actual Frostiron native proof absent');v=verify(self.book,t,s,r[4],Wire(r[5],r[6]),self.native_key);need((v.native_file,v.receipt)==r[7:9],'changed native Frostiron proof');return v
@@ -145,7 +177,7 @@ class Journal:
   tick=stable(host.exact_commercial_saved_tick,t);need(type(tick) is int and r[3]<=tick<=r[3]+40,'exact saved time');w=stable(host.exact_commercial_native_wire,t);v=verify(self.book,t,s,tick,w,self.native_key)
   need(stable(host.exact_commercial_slots,t.seat)==t.projection.after and stable(host.exact_commercial_same_file_frozen,t,s,v.native_file) is True,'actual same-file tool, stock, XP and native receipt')
   with self.tx():
-   need(self.row(s)==(r,t) and self.current(s.owner)==t.before and self.shared.outstanding(s.owner)==held and (t.seat.action!='harvest' or self.node()==t.beforeNode),'changed actual current head')
+   need(self.row(s)==(r,t) and self.effective_current(s.owner)==t.before and self.shared.outstanding(s.owner)==held and (t.seat.action!='harvest' or self.node()==t.beforeNode),'changed actual current head')
    if t.seat.action=='harvest':self.db.execute('UPDATE meta SET node=?',(canonical(asdict(t.afterNode)),))
    if t.before is None:
     self.db.execute('INSERT INTO owners VALUES(?,?,?)',(s.owner,t.seat.serial,canonical(asdict(t.after))))
@@ -160,9 +192,9 @@ class Journal:
 
  def earned(self,owner):
   """Read only fully released native XP. No alternate profile setter."""
-  prior=None;paid=None;released=set()
+  prior=None;paid=None;released=set();edges=self._brace_edges(owner);last_revision=0
   for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase IN ('COMMITTED','RELEASED') ORDER BY rowid",(owner,)):
-   d=json.loads(raw);d.pop('schema');s=SharedPlan(**d);r,t=self.row(s);v=self.durable(s);need(t.before==prior,'changed commercial head without prior native receipt');prior=t.after;p=self.shared.release_permit(s)
+   d=json.loads(raw);d.pop('schema');s=SharedPlan(**d);r,t=self.row(s);v=self.durable(s);prior=self._after_braces(prior,edges,last_revision,s.revision);last_revision=s.revision;need(t.before==prior,'changed commercial head without prior native receipt');prior=t.after;p=self.shared.release_permit(s)
    if p is not None:
     need(p.payload==canonical(dict(plan=s.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)),'wrong exact commercial owner release');paid=prior;released.add(s.nonce)
    else:need(self.shared.outstanding(owner) is not None and self.shared.outstanding(owner)[0]==s and prior==self.current(owner),'unreleased head outside exact native fence')

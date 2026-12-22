@@ -80,7 +80,7 @@ class Journal:
  def __init__(self,path,book,shared,key,*,basic_bridge=None,create=False):
   need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'exact separate final Workshop book and native key')
   need(basic_bridge is None or type(basic_bridge) is CorrectedBasicGearContribution and basic_bridge.journal.common is shared,'foreign or historical corrected basic paid XP authority')
-  self.book=book;self.shared=shared;self._key=key;self.basic_bridge=basic_bridge;p=Path(path).absolute();need(not p.is_symlink(),'no journal symlink')
+  self.book=book;self.shared=shared;self._key=key;self.basic_bridge=basic_bridge;self.material_budget=None;self.brace=None;p=Path(path).absolute();need(not p.is_symlink(),'no journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private owner journal required')
   self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
@@ -119,10 +119,22 @@ class Journal:
    contribution=self.basic_bridge.calculate(owner);return contribution.xp,contribution.evidence_sha
   need(self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='GEAR_CRAFT' AND state='settled'",(owner,)).fetchone() is None,'unavailable exact basic gear paid source')
   return (0,0,0),h(b'origins/corrected-basic-craft-xp-contribution/1\0'+canonical(dict(stage=self.book.stage,geometry=self.book.geometry,packset=self.book.packset,owner=owner,world=self.shared.world,deployment=self.shared.deployment,released=[])))
+ def attach_brace(self,brace):
+  from corrected_frostiron_brace import Journal
+  need(type(brace)is Journal and brace.material.w is self and brace.shared is self.shared,'exact independently earned Articuno Brace profession source');self.brace=brace
+ def attach_material_budget(self,budget):
+  from corrected_starter_material_budget import MaterialBudget
+  need(type(budget)is MaterialBudget and budget.w is self and budget.shared is self.shared,'one exact corrected graded material source')
+  self.material_budget=budget
+ def exact_graded_input(self,p,g):
+  if self.material_budget is None:return True # historical detached source review only; actual native host must attach
+  from corrected_starter_material_budget import PROTECTED
+  if not any(key in PROTECTED for _,key,_,_ in p.debits):return True # independent commercial path remains separate
+  return g.input_custody_sha==self.material_budget.workshop_input(p.request.owner,p)
  def prepare(self,host,request,scope,g):
   before=stable(host.snapshot,request.owner);e=stable(host.eligibility,request,before);p=self.book.project(request,before,e)
   raw=payload(p,e,g);fields(self.book,p,e,g,scope,request.tick)
-  need((scope.world,scope.deployment)==(self.shared.world,self.shared.deployment) and (g.basic_paid_xp,g.basic_evidence_sha)==self.basic(request.owner) and stable(host.exact_corrected_workshop_gate,p,g,self.book.identity) is True,'native stage33 input/court/current profile/earned stock not independently verified')
+  need((scope.world,scope.deployment)==(self.shared.world,self.shared.deployment) and (g.basic_paid_xp,g.basic_evidence_sha)==self.basic(request.owner) and self.exact_graded_input(p,g) and stable(host.exact_corrected_workshop_gate,p,g,self.book.identity) is True,'native stage33 input/court/current profile/earned stock not independently verified')
   with self.tx():
    need(self.current(request.owner)==(before.revision,before.last_nonce,before.progress) and self.shared.outstanding(request.owner) is None and not self.db.execute("SELECT 1 FROM orders WHERE nonce=? OR (owner=? AND phase!='COMMITTED')",(request.nonce,request.owner)).fetchone(),'old or unresolved Workshop writer')
    self.db.execute("INSERT INTO orders VALUES(?,?,'PREPARED',?,?,NULL,NULL,NULL,NULL,NULL,NULL)",(request.nonce,request.owner,raw,canonical(scope.body())))
@@ -133,7 +145,7 @@ class Journal:
   p,e,g=decode(self.book,row[1]);fields(self.book,p,e,g,scope,p.request.tick);return row,p,e,g
  def start(self,host,scope):
   row,p,e,g=self._row(scope);held=self.shared.outstanding(scope.owner)
-  need((g.basic_paid_xp,g.basic_evidence_sha)==self.basic(scope.owner) and row[0]=='PREPARED' and held is not None and held[0]==scope and held[1]=='started' and stable(host.snapshot,scope.owner)==p.before and stable(host.exact_corrected_workshop_gate,p,g,self.book.identity) is True and stable(host.exact_corrected_workshop_frozen,p,scope) is True,'one exact actual native shared STARTED Workshop scope')
+  need((g.basic_paid_xp,g.basic_evidence_sha)==self.basic(scope.owner) and self.exact_graded_input(p,g) and row[0]=='PREPARED' and held is not None and held[0]==scope and held[1]=='started' and stable(host.snapshot,scope.owner)==p.before and stable(host.exact_corrected_workshop_gate,p,g,self.book.identity) is True and stable(host.exact_corrected_workshop_frozen,p,scope) is True,'one exact actual native shared STARTED Workshop scope')
   with self.tx():
    need(self._row(scope)==(row,p,e,g) and self.current(scope.owner)==(p.before.revision,p.before.last_nonce,p.before.progress) and self.shared.outstanding(scope.owner)==held,'Workshop scope changed before start')
    self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],scope.nonce))
@@ -171,4 +183,4 @@ class Journal:
   need((revision,last,previous)==account,'local Workshop profession head differs from exact source chain')
   outer={n for n, in self.shared.db.execute("SELECT nonce FROM owner_operation WHERE owner=? AND lane='WORKSHOP' AND state='settled'",(owner,))}
   need(seen==outer,'missing independent settled Workshop source')
-  basic,_=self.basic(owner);total=tuple(min(576,a+b) for a,b in zip(released.xp,basic));return total,tuple(bisect_right(CURVE,x) for x in total)
+  basic,_=self.basic(owner);brace=0 if self.brace is None else self.brace.prior(owner).xp;need(self.brace is not None or not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='FROSTIRON_BRACE' AND state='settled'",(owner,)).fetchone(),'missing exact paid Articuno Brace XP source');total=tuple(min(576,a+b+(brace if i==0 else 0)) for i,(a,b) in enumerate(zip(released.xp,basic)));return total,tuple(bisect_right(CURVE,x) for x in total)

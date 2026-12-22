@@ -7,6 +7,7 @@ import java.util.*;
 import javax.crypto.Mac;
 import javax.crypto.SecretKey;
 import net.minecraft.class_1799;
+import net.minecraft.class_7225;
 
 /** Distinct native companion to an exact corrected GEAR_CRAFT same-file receipt.
  * Material grades are counted on the actual preflight and projected inventory, not inferred
@@ -25,8 +26,8 @@ final class CorrectedGearFrameDebit{
    if(class_1799.method_31577(one,template)){if(a.method_7947()<1||a.method_7947()>a.method_7914())throw new IllegalArgumentException("invalid stack count");n+=a.method_7947();}
   }return n;
  }
- static Detail project(CorrectedGearReceipt.Mark m,Stage33BasicCraftProjection.Index index,Stage33GearSlotProjection.Snapshot before,Stage33GearSlotProjection.Snapshot after){
-  if(!CorrectedGearReceipt.valid(m)||!CorrectedGearReceipt.CRAFT.equals(m.lane())||index==null||before==null||after==null||!m.scope().owner().equals(before.owner())||!before.owner().equals(after.owner()))return null;
+ static Detail project(CorrectedGearReceipt.Mark m,Stage33BasicCraftProjection.Index index,Stage33GearSlotProjection.Snapshot before,Stage33GearSlotProjection.Snapshot after,class_7225.class_7874 registry){
+  if(!CorrectedGearReceipt.valid(m)||!CorrectedGearReceipt.CRAFT.equals(m.lane())||index==null||before==null||after==null||!m.scope().owner().equals(before.owner())||!before.owner().equals(after.owner())||registry==null||!CorrectedGearReceipt.before(m).equals(CorrectedGearSavedProjection.digest(before,registry))||!CorrectedGearReceipt.after(m).equals(CorrectedGearSavedProjection.digest(after,registry)))return null;
   try{var d=m.craft().get();var r=index.recipe(d.item());if(r==null||!r.realm().equals(d.realm())||!r.profession().equals(d.profession()))return null;
    int[] spent=new int[3];int sum=0,minimum=4;
    for(int q=1;q<=3;q++){var template=index.template(r.frame(),q);int n=count(before,template)-count(after,template);

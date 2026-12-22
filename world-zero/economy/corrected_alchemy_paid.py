@@ -20,7 +20,7 @@ def verify(book,t,s,tick,wire,key):
  d=json.loads(wire.raw);need(type(d) is dict and canonical(d)==wire.raw,'noncanonical native Alchemy proof');file=d.pop('nativeFileSha',None);need(sh(file) and canonical(d)==canonical(fields(book,t,s,tick)),'wrong native Alchemy food/XP projection');return Settlement(s,h(wire.raw),file,tick)
 class CorrectedAlchemyJournal:
  def __init__(self,path,book,shared,key,*,create=False):
-  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/ALCHEMY/native key required');self.book=book;self.shared=shared;self.key=key;p=Path(path).absolute();need(not p.is_symlink(),'no Alchemy journal symlink')
+  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/ALCHEMY/native key required');self.book=book;self.shared=shared;self.key=key;self.material_budget=None;p=Path(path).absolute();need(not p.is_symlink(),'no Alchemy journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private Alchemy ledger required');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
   try:
@@ -46,9 +46,21 @@ class CorrectedAlchemyJournal:
  def enroll(self,host,owner):
   b=stable(host.snapshot,owner);need(type(b) is Snapshot and (b.owner,b.world,b.revision,b.last_nonce,b.progress)==(owner,self.shared.world,0,None,Progress()) and stable(host.corrected_fresh_alchemy_enrollment,owner,b,self.book.identity) is True,'fresh exact native Alchemy account required')
   with self.tx():need(self.current(owner) is None,'duplicated Alchemy enrollment');self.db.execute('INSERT INTO owners VALUES(?,0,NULL,?)',(owner,canonical(asdict(Progress()))))
+ def attach_material_budget(self,budget):
+  from corrected_starter_material_budget import MaterialBudget
+  need(type(budget)is MaterialBudget and budget.alchemy is self and budget.shared is self.shared,'exact independent protected Alchemy material budget');self.material_budget=budget
+ def exact_material_input(self,t):
+  if self.material_budget is None:return True # detached source review only; actual host must attach
+  from collections import Counter
+  from corrected_starter_material_budget import PROTECTED
+  stock,_=self.material_budget.ledger(t.request.owner);cost=Counter()
+  for i,n in t.debits:
+   c=t.before.cells[i]
+   if c.key in PROTECTED:cost[c.key,c.grade]+=n
+  return bool(cost) and all(stock.get(k,0)>=n for k,n in cost.items())
  def prepare(self,host,r,s,g):
   t=project(self.book.alchemy,r,stable(host.snapshot,r.owner),g);fields(self.book,t,s,r.tick)
-  need((s.deployment,s.world)==(self.shared.deployment,self.shared.world) and stable(host.exact_corrected_alchemy_gate,t,self.book.identity) is True,'native current paid ingredient, court, profile not independently verified')
+  need((s.deployment,s.world)==(self.shared.deployment,self.shared.world) and self.exact_material_input(t) and stable(host.exact_corrected_alchemy_gate,t,self.book.identity) is True,'native current paid ingredient, court, profile not independently verified')
   with self.tx():
    need(self.current(r.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(r.owner) is None and self.db.execute("SELECT 1 FROM orders WHERE nonce=? OR (owner=? AND phase!='COMMITTED')",(r.nonce,r.owner)).fetchone() is None,'outstanding Alchemy order or owner action')
    self.db.execute("INSERT INTO orders VALUES(?,?,'PREPARED',?,?,NULL,NULL,NULL,NULL,NULL,NULL)",(r.nonce,r.owner,payload(t),canonical(s.body())))
@@ -56,7 +68,7 @@ class CorrectedAlchemyJournal:
  def row(self,s):
   r=self.db.execute('SELECT phase,payload,scope,started,saved,raw,tag,file,receipt FROM orders WHERE nonce=?',(s.nonce,)).fetchone();need(r is not None and r[2]==canonical(s.body()),'missing immutable Alchemy order');t=decode(self.book.alchemy,r[1]);fields(self.book,t,s,t.request.tick);return r,t
  def start(self,host,s):
-  r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and stable(host.snapshot,s.owner)==t.before and stable(host.exact_corrected_alchemy_gate,t,self.book.identity) is True and stable(host.exact_corrected_alchemy_frozen,t,s) is True,'no exact actual shared STARTED Alchemy owner scope')
+  r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and stable(host.snapshot,s.owner)==t.before and self.exact_material_input(t) and stable(host.exact_corrected_alchemy_gate,t,self.book.identity) is True and stable(host.exact_corrected_alchemy_frozen,t,s) is True,'no exact actual shared STARTED Alchemy owner scope')
   with self.tx():
    need(self.row(s)==(r,t) and self.current(s.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(s.owner)==held,'changed Alchemy owner before native mutation');self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],s.nonce))
   return t

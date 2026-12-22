@@ -5,9 +5,13 @@ from corrected_lockbank_paid import Journal as Lockbank
 from corrected_workshop_paid import Journal as Workshop
 import json
 class CommercialRanks:
- def __init__(self,shared,starter,lockbank,workshop):
+ def __init__(self,shared,starter,lockbank,workshop,*,capture=None):
   need(type(shared)is CorrectedOwnerFenceJournal and type(starter)is Starter and type(lockbank)is Lockbank and type(workshop)is Workshop and starter.shared is shared and lockbank.shared is shared and workshop.shared is shared,'exact typed corrected profession sources')
-  self.shared=shared;self.starter=starter;self.lockbank=lockbank;self.workshop=workshop
+  self.shared=shared;self.starter=starter;self.lockbank=lockbank;self.workshop=workshop;self.capture=None
+  if capture is not None:self.attach_capture(capture)
+ def attach_capture(self,capture):
+  from corrected_capture_profession_progress import CaptureProfession
+  need(type(capture)is CaptureProfession and capture.shared is self.shared,'exact independent paid copper/refinement source');self.capture=capture
  def _released_harvests(self,owner,journal):
   seen=set()
   for raw, in journal.db.execute("SELECT scope FROM orders WHERE owner=? AND phase IN ('COMMITTED','RELEASED') ORDER BY rowid",(owner,)):
@@ -28,7 +32,11 @@ class CommercialRanks:
   craft=self.workshop.levels(owner)[0][1] if self.workshop.current(owner) is not None else 0
   if self.workshop.current(owner) is None:
    need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane IN ('WORKSHOP','GEAR_CRAFT') AND state='settled'",(owner,)).fetchone(),'missing exact crafting progression journal')
-  return min(720,sx+lx),craft
+  cx=cs=0
+  if self.capture is not None:
+   c=self.capture.calculate(owner);cx,cs=c.minerXP,c.smithXP
+  else:need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='CAPTURE_STOCK' AND state='settled'",(owner,)).fetchone(),'missing exact corrected capture copper profession source')
+  return min(720,sx+lx+cx),min(576,craft+cs)
  def commercial_xp(self,owner,commercial):
   from corrected_frostiron_paid import Journal
   need(type(commercial)is Journal and commercial.shared is self.shared,'foreign corrected Frostiron contribution')

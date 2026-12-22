@@ -1,0 +1,150 @@
+{
+  "animatedStockFrames": {
+    "sea_lantern": {
+      "exactAnimatedTextureSha256": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+      "extractedFrameSha256": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+      "stockFrameIndex": 0
+    }
+  },
+  "images": {
+    "Iceglass Lamp House East Beacon": {
+      "after": {
+        "actualFeet": [
+          -1467,
+          142,
+          -1922
+        ],
+        "actualNativeFaces": 39577,
+        "aim": [
+          -1478,
+          139,
+          -1938
+        ],
+        "archive": "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551",
+        "sha256": "d460a5622c1f70b56772739e702b2951abac7327f179300ea6de9c31a695f99d",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1467,
+          142,
+          -1922
+        ],
+        "actualNativeFaces": 38259,
+        "aim": [
+          -1478,
+          139,
+          -1938
+        ],
+        "archive": "c2e4371ea160c6176a7faffd52f02e732237e6dc554cc6625f75d71c3d936637",
+        "sha256": "73e8015f5cabd203c96de332ed6b48633a9d3f280433b02a6b377e8a9fa98bb9",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      }
+    },
+    "Iceglass Lamp House Southwest": {
+      "after": {
+        "actualFeet": [
+          -1501,
+          132,
+          -1928
+        ],
+        "actualNativeFaces": 41222,
+        "aim": [
+          -1478,
+          139,
+          -1939
+        ],
+        "archive": "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551",
+        "sha256": "2669d4ef2eb7f830ed1bf7d1f896e64d17e71b72828af0f4e727323dc8367c5f",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1501,
+          132,
+          -1928
+        ],
+        "actualNativeFaces": 39904,
+        "aim": [
+          -1478,
+          139,
+          -1939
+        ],
+        "archive": "c2e4371ea160c6176a7faffd52f02e732237e6dc554cc6625f75d71c3d936637",
+        "sha256": "917294b4950451ba3b60873d1c106cbd3e2acafdf7c5ade6ba8df8d6eb3009cf",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/iceglass-lamp-house-stock-eyes/1",
+  "visualApproval": false,
+  "visualReview": "HOLD: copper beacon and entrance are legible, but masonry is a generic block mass, roof timber/snow feels striped, and both stock cameras crop the crown. No Minecraft client render."
+}

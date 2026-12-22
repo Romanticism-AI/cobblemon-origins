@@ -59,7 +59,7 @@ jobs:
           bash world-zero/qa/recover_current_72_geometry.sh "$V" "$M" "$D/catalog.json" "$D/stage72" 72 | tee "$D/stage72.log"
           bash world-zero/qa/recover_dec22_macro_geometry.sh "$D/stage72" "$M" "$D/cobblemon.jar" "$D/macro" ecotone | tee "$D/macro.log"
           bash world-zero/qa/recover_dec22_macro_ecology.sh "$D/macro" | tee "$D/ecology.log"
-      - name: Build and verify actual latest rock and wayside successors
+      - name: Build and verify actual latest route and Iceglass successors
         env:
           D: ${{ runner.temp }}/origins-replay
         run: |
@@ -71,17 +71,29 @@ jobs:
           python3 -B world-zero/continental/wayside_utility_ruins.py "$D/main-route-rock-relief.zip" "$G" "$T" "$D/wayside-utility-ruins.zip" > "$D/wayside-utility-ruins.json"
           echo "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af  $D/wayside-utility-ruins.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_wayside_utility_ruins_native_codec.py "$D/wayside-utility-ruins.zip" --server-jar "$D/server.jar" > "$D/wayside-native-codec.json"
-          sha256sum "$D/macro/woodland.zip" "$D/macro/hunt-vistas.zip" "$D/macro/hunt-vistas-top.npz" "$D/wayside-utility-ruins.zip" > "$D/checksums.txt"
+          python3 -B world-zero/continental/main_route_native_side_banks.py "$D/wayside-utility-ruins.zip" "$D/macro/surface.npz" "$G" "$T" "$D/main-route-native-side-banks.zip" > "$D/main-route-native-side-banks.json"
+          echo "c2e4371ea160c6176a7faffd52f02e732237e6dc554cc6625f75d71c3d936637  $D/main-route-native-side-banks.zip" | sha256sum -c -
+          python3 -B world-zero/continental/iceglass_lamp_house.py "$D/main-route-native-side-banks.zip" "$G" "$T" "$D/iceglass-lamp-house.zip" > "$D/iceglass-lamp-house.json"
+          echo "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551  $D/iceglass-lamp-house.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_iceglass_lamp_house_native_codec.py "$D/iceglass-lamp-house.zip" --server-jar "$D/server.jar" > "$D/iceglass-native-codec.json"
+          python3 -B world-zero/continental/late_cold_shore_habitats.py "$D/iceglass-lamp-house.zip" "$D/cobblemon.jar" world-zero/qa/evidence/Seventy-Two-Rotation-Ecology-Candidates-OFF.json "$G" "$T" "$D/late-cold-shore-habitats.zip" > "$D/late-cold-shore-habitats.json"
+          echo "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1  $D/late-cold-shore-habitats.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_cold_shore_native_codec.py "$D/late-cold-shore-habitats.zip" --server-jar "$D/server.jar" > "$D/late-cold-shore-native-codec.json"
+          sha256sum "$D/macro/woodland.zip" "$D/late-cold-shore-habitats.zip" > "$D/checksums.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORIGINS-Woodland-gameplay-basis-and-latest-wayside-geometry-OFF
+          name: ORIGINS-Woodland-gameplay-basis-and-latest-cold-shores-geometry-OFF
           path: |
             ${{ runner.temp }}/origins-replay/macro/woodland.zip
-            ${{ runner.temp }}/origins-replay/macro/hunt-vistas-top.npz
-            ${{ runner.temp }}/origins-replay/wayside-utility-ruins.zip
+            ${{ runner.temp }}/origins-replay/late-cold-shore-habitats.zip
             ${{ runner.temp }}/origins-replay/main-route-rock-relief.json
             ${{ runner.temp }}/origins-replay/wayside-utility-ruins.json
             ${{ runner.temp }}/origins-replay/wayside-native-codec.json
+            ${{ runner.temp }}/origins-replay/main-route-native-side-banks.json
+            ${{ runner.temp }}/origins-replay/iceglass-lamp-house.json
+            ${{ runner.temp }}/origins-replay/iceglass-native-codec.json
+            ${{ runner.temp }}/origins-replay/late-cold-shore-habitats.json
+            ${{ runner.temp }}/origins-replay/late-cold-shore-native-codec.json
             ${{ runner.temp }}/origins-replay/checksums.txt
           compression-level: 0
           retention-days: 7

@@ -10,7 +10,7 @@ import origins.workshop.CorrectedProfessionEconomyUnit;
  * independent lane. The external source supplies only its immutable plan. */
 public final class CorrectedCaptureEconomyBridge {
  public interface Source {
-  CorrectedOwnerPermit.Plan currentThrowPlan(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,long tick);
+  CorrectedCaptureThrowReady currentThrowReady(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,long tick);
   ReturnPlan currentReturnPlan(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick);
  }
  public record ReturnPlan(CorrectedOwnerPermit.Plan plan,String priorStockReceiptSha) {}
@@ -35,8 +35,8 @@ public final class CorrectedCaptureEconomyBridge {
  }
  public CorrectedNativeOwnerFence.WriteToken claimThrow(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,int selected,class_1799 stack,long tick){
   if(!current(actor,seat,tick)||selected<0||selected>8||actor.method_31548().field_7545!=selected||actor.method_31548().method_5438(selected)!=stack||!seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(stack,world.method_30349())))return null;
-  var plan=source.currentThrowPlan(seat,actor,tick);
-  if(!joins(seat,plan,false,tick)||!plan.equals(source.currentThrowPlan(seat,actor,tick))||claims.containsKey(plan.nonce())||!fence.startedExactUnclaimed(actor,plan))return null;
+  var ready=source.currentThrowReady(seat,actor,tick);var plan=ready==null?null:ready.current(seat,tick);var next=source.currentThrowReady(seat,actor,tick);var repeated=next==null?null:next.current(seat,tick);
+  if(!joins(seat,plan,false,tick)||!plan.equals(repeated)||claims.containsKey(plan.nonce())||!fence.startedExactUnclaimed(actor,plan))return null;
   return retainClaim(seat,actor,plan,false,economy.claimPaidThrow(active,actor,plan,selected,stack,seat.witness(),tick),tick);
  }
  public CorrectedNativeOwnerFence.WriteToken claimReturn(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick){

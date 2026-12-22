@@ -467,9 +467,17 @@ public final class CorrectedGuardianClassObserver {
  public static void head(class_3244 h,class_7472 p){}
  public static void tail(class_3244 h,class_7472 p){}
 }""")
+    request_stub=stage/'CorrectedCaptureRequestObserver.java'
+    request_stub.write_text("""package origins.nativeproof;
+import net.minecraft.*;
+public final class CorrectedCaptureRequestObserver {
+ public interface Mounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
     cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
-        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
     receipts={}
     for mode in ('exact','missing','extra-return','unmounted'):
         response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
@@ -1625,7 +1633,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 if 'PASS' not in result:raise ValueError('corrected native equipment or presentation evidence missing '+cls)
                 warrior_transform[label]=result.strip()
 
-            for cls,label,marker in [('CorrectedEquipmentInteractionGateTest','correctedMarkedCarrierInteractionOffline','PASS 451'),('CorrectedPhysicalGearCustodyGateTest','correctedPhysicalGearCustodyOffline','PASS 1849')]:
+            for cls,label,marker in [('CorrectedEquipmentInteractionGateTest','correctedMarkedCarrierInteractionOffline','PASS 451'),('CorrectedPhysicalGearCustodyGateTest','correctedPhysicalGearCustodyOffline','PASS 18861')]:
                 result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,str(basic_index)],cwd=root,text=True,timeout=50)
                 if marker not in result:raise ValueError('corrected native marked equipment guard evidence missing '+cls)
                 warrior_transform[label]=result.strip()
@@ -1853,6 +1861,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if 'PASS 11 corrected Woodland whole-runtime composition' not in corrected_composition:raise ValueError('corrected full-runtime actual adapter admission drift')
             warrior_transform['correctedWoodlandCompositionOffline']=corrected_composition.strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedOrdinaryCompositionUnitOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinaryCompositionUnitTest'],cwd=root,text=True,timeout=20).strip()
             ordinary_offline=wildlife/'native'/'renewable_population'/'offline'
             ordinary_out=root/'corrected-ordinary-transform-check';ordinary_out.mkdir()
             ordinary_cfg=ordinary_offline/'origins.corrected-ordinary.offline-test.mixins.json';(ordinary_out/ordinary_cfg.name).write_bytes(ordinary_cfg.read_bytes())

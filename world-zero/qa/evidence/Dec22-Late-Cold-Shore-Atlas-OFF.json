@@ -1,0 +1,16 @@
+{
+  "allNativeTopColumns": 13155224,
+  "atlasHtmlSha256": "3e6d1ba7309eb01fb3b346458f4bfaa965873fb9f39f1b8fee81bddecc44649e",
+  "changedNativeTop": 177,
+  "changedPackets": 8,
+  "changedRegions": 3,
+  "desktopMobileBrowserTests": [
+    "1280 \u00d7 820 PASS 13,155,224 actual columns, three actual new water habitats (4 static roots), corrected hunt status, exact interaction",
+    "390 \u00d7 844 PASS 13,155,224 actual columns, three actual new water habitats (4 static roots), corrected hunt status, exact interaction"
+  ],
+  "geometry": "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1",
+  "nativeNewTopColumns": 0,
+  "populationAuthority": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "runtimeActivated": false,
+  "visualApproval": false
+}

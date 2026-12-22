@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8.7","package":"origins.equipment.mixin","compatibilityLevel":"JAVA_21","mixins":["CorrectedGearDeathInventoryMixin","CorrectedGearDeathActorMixin","CorrectedGearDeathCopyMixin","CorrectedGearDeathRespawnMixin","CorrectedGearDeathManagerMixin"],"injectors":{"defaultRequire":1}}

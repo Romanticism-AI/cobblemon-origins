@@ -13,8 +13,18 @@ from corrected_owner_fence import CorrectedOwnerFenceJournal,LANES,DOMAIN as FEN
 from corrected_starter_service_journal import exact_scope,CUSTODY,PAID
 from test_workshop_native_cas import eligibility
 from tempfile import TemporaryDirectory
+from corrected_recurring_tool_repair import Journal as RecurringJournal,Request as RoutineRequest,REPAIR as ROUTINE_REPAIR,fields as routine_fields,intent as routine_intent
+from corrected_starter_harvest import Continuation,RoutineContinuation,CONTINUATION,ROUTINE,fields as harvest_fields
+from corrected_workshop_paid import Gate,profile_sha,intent as workshop_intent,fields as workshop_fields
+import workshop_native_cas as native
 import unittest
 class Host(HarvestHost):
+ def exact_recurring_tool_inventory(self,*a):return self.cells
+ def exact_recurring_tool_gate(self,*a):return True
+ def exact_recurring_tool_frozen(self,*a):return True
+ def exact_recurring_tool_saved_tick(self,*a):return self.tick
+ def exact_recurring_tool_native_wire(self,*a):return self.wire
+ def exact_recurring_tool_same_file(self,*a):return True
  def snapshot(self,*a):return self.state
  def corrected_fresh_workshop_enrollment(self,*a):return True
  def exact_corrected_workshop_gate(self,*a):return True
@@ -57,6 +67,36 @@ class Test(unittest.TestCase):
      sr=canonical([PAID,summary]);st=digest(paid,sr,'sha256');cr=canonical([CUSTODY,dict(marker=m,markerSha=p.intent,nativeFileSha='e'*64,summarySha=h(sr))]);ct=digest(custody,cr,'sha256');start(f,p)
      e=j.settle_starter_service(p,cr,ct,sr,st,custody,paid);self.assertTrue(j.durable_starter_service(p,p.intent));self.assertEqual(j.current_wear(p.owner),new)
      with self.assertRaises(ValueError):j.service_custody(s.owner,part)
-     j.close();j=Journal(Path(tmp)/'part',hj,wj,b'a'*32,service_keys=(custody,paid));self.assertEqual(j.settle_starter_service(p,cr,ct,sr,st,custody,paid),e);self.assertTrue(j.durable_starter_service(p,p.intent));j.close();wj.close();hj.close();mj.close()
+     j.close();j=Journal(Path(tmp)/'part',hj,wj,b'a'*32,service_keys=(custody,paid));self.assertEqual(j.settle_starter_service(p,cr,ct,sr,st,custody,paid),e);self.assertTrue(j.durable_starter_service(p,p.intent))
+     old=fh.independently_durable_lane_commit;fh.independently_durable_lane_commit=lambda x:j.durable_starter_service(x.plan,x.receipt) if x.plan.lane=='FIELD_USE' else old(x)
+     settle(f,Settlement(p,e.receiptSha,e.nativeFileSha,5501));hj.apply_first_service(s.owner)
+     host.cells=tuple(None if i==wp.output_slot or c is None else Cell(c.native_unit_sha,c.count,c.key,c.grade) for i,c in enumerate(wp.after.cells))
+     routine=RecurringJournal(j,b'c'*32,b'd'*32)
+     def gather(clock,prior,expected,domain):
+      fh.ledger=hj;head=hj.custody(s.owner)
+      if None not in host.cells[:36]:
+       inv=list(host.cells);spare=next(i for i,c in enumerate(inv[:36]) if i!=7 and c is not None and c.key is None);inv[spare]=None;host.cells=tuple(inv)
+      for tick in (clock,clock+9,clock+18):
+       q=replace(t.hit,tick=tick,event=U(99),uses=head.uses);q=replace(q,event=event_id(book,q));raw=canonical(hit_fields(book,q));wire=HarvestWire(raw,digest(b'h'*32,(HIT+'\0').encode()+raw,'sha256'))
+       if tick<clock+18:hj.observe(host,q,wire);continue
+       order=hj.preview(host,q,wire);self.assertIsInstance(order,expected);hs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.event,'HARVEST',prior.revision+1,tick,tick+60,h(canonical(asdict(order))));hj.observe(host,q,wire,hs)
+      start(f,hs);hj.start(host,hs);host.cells=order.inventoryAfter;host.tick=clock+19;doc=harvest_fields(book,order,hs,host.tick);doc['nativeFileSha']=h(f'{realm}:{clock}'.encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
+     hs=p
+     for time in (6500,7500,8500):hs=gather(time,hs,Continuation,CONTINUATION)
+     wear=2 if realm==2 else 1;self.assertEqual(j.current_wear(s.owner),wear);host.wear=wear
+     def craft(key,clock,nonce,prior):
+      current=wj.current(s.owner);cells=tuple(None if c is None else native.Cell(c.digest,c.key,c.grade,None if c.key is None else wb.catalog[c.key,c.grade],c.count) for c in host.cells)
+      if None not in cells[:36]:
+       buf=list(cells);spare=next(i for i,c in enumerate(buf[:36]) if i!=7 and c is not None and c.key is None);buf[spare]=None;cells=tuple(buf)
+      host.state=native.Snapshot(s.owner,s.world,s.session,*current[:2],7,cells,current[2]);req=native.Request(U(nonce),s.owner,s.world,s.session,clock,key,1);elig=host.eligibility(req,host.state);res=wb.project(req,host.state,elig)
+      sc=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,req.nonce,'WORKSHOP',prior.revision+1,clock,clock+60,'d'*64);basic,src=wj.basic(s.owner);credit=routine.material_budget.workshop_input(s.owner,res);gate=Gate(s.owner,s.world,s.deployment,s.session,req.nonce,key,1,res.recipe.realm,profile_sha(sc,res,src),basic,src,credit,'f'*64,True,True,True);sc=replace(sc,intent=workshop_intent(wb,res,elig,gate))
+      fh.ledger=wj;wj.prepare(host,req,sc,gate);start(f,sc);wj.start(host,sc);host.state=res.after;host.actual=NativeScope(sc.owner,sc.world,sc.deployment,sc.session,sc.nonce,clock+1);doc=workshop_fields(wb,res,elig,gate,sc,clock+1);doc['nativeFileSha']=h(f'{realm}:{clock}'.encode());raw=canonical(doc);host.ww=WorkshopWire(raw,digest(b'w'*32,WORKSHOP_DOMAIN+raw,'sha256'));v=wj.recover(host,sc);settle(f,v)
+      host.cells=tuple(None if c is None else Cell(c.native_unit_sha,c.count,c.key,c.grade) for c in res.after.cells);return res,sc,v
+     if realm==3:_,hs,_=craft('blackglass_rivet',9500,9001,hs)
+     res,hs,paidpart=craft('stormfern_wrap' if realm==2 else 'cistern_fitting',9600,9002,hs)
+     inv=list(host.cells);inv[40],inv[res.output_slot]=inv[res.output_slot],inv[40];host.cells=tuple(inv)
+     q=RoutineRequest(s.owner,s.world,s.deployment,s.session,U(9003),9800,7,'repair',part,paidpart.receipt,1,False);rr,_=routine.preview(host,q);rs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.nonce,'TOOL_REPAIR_USE',hs.revision+1,9800,9860,routine_intent(routine.source,rr));routine.prepare(host,q,rs);fh.ledger=routine;start(f,rs);routine.start(host,rs);host.cells=rr.inventoryAfter;host.tick=9801;doc=routine_fields(routine.source,rr,rs,host.tick);doc['nativeFileSha']=h(f'{realm}:9801'.encode());raw=canonical(doc);host.wire=Wire(raw,digest(b'd'*32,(ROUTINE_REPAIR+'\0').encode()+raw,'sha256'));v=routine.recover(host,rs);settle(f,v);hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),10 if realm==2 else 11)
+     hs=gather(10500,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),7 if realm==2 else 8);self.assertEqual(routine.material_budget.available(s.owner,'stormfern_wrap' if realm==2 else 'cistern_fitting',1),0)
+     j.close();wj.close();hj.close();mj.close()
     finally:ij.close();f.close()
 if __name__=='__main__':unittest.main()

@@ -109,6 +109,10 @@ public final class CorrectedNativeOwnerFence {
   if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<plan.observed()||world.method_8510()>plan.expires())return false;
   var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.STARTED&&!e.used&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);
  }
+ /** One independently parsed STARTED permit for the same already RESERVED actual actor and plan. */
+ public synchronized boolean advanceExact(class_3222 p,CorrectedOwnerPermit.Plan plan,byte[] raw,byte[] seal){
+  var q=exact(raw,seal);return q!=null&&"STARTED".equals(q.phase())&&q.plan().equals(plan)&&reservedExact(p,plan)&&advance(raw,seal);
+ }
  public synchronized boolean advance(byte[] raw,byte[] seal){
   var q=exact(raw,seal);if(q==null||!"STARTED".equals(q.phase()))return false;var e=locks.get(q.plan().owner());
   if(e==null||e.phase!=Phase.RESERVED||!e.plan.equals(q.plan())||world.method_8510()<q.tick()||world.method_8510()>q.plan().expires()||!actor(e.player,e.plan,e.session,e.connection))return false;

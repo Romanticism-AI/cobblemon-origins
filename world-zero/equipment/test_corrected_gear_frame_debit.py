@@ -19,9 +19,13 @@ class FrameDebit(Journal):
   def sign(o):
    b=canonical(o);return b,mac(self.receipt_key,(FRAME_SCHEMA+"\0").encode()+b,"sha256")
   with self.assertRaises(Refused):self.local.commit_native(raw,tag)
-  for changed in (dict(body,q1=1,q2=0),dict(body,q2=0,q3=2),dict(body,q3=2),dict(body,nativeFileSha=H(2002)),dict(body,commonCount=4),dict(body,gearReceiptSha=H(4))):
+  for changed in (dict(body,q1=1,q2=0),dict(body,q2=-1,q3=3),dict(body,q3=2),dict(body,nativeFileSha=H(2002)),dict(body,commonCount=4),dict(body,gearReceiptSha=H(4))):
    with self.assertRaises(Refused):self.local.commit_native(raw,tag,*sign(changed))
   self.assertIsNone(self.local.local_receipt(g.owner_plan.nonce))
+  # Q3-only debit is legal at rank2: output grade is capped by earned rank, not inferred from consumed grade.
+  from corrected_gear_journal import parse_frame_debit,parse_receipt
+  high_only=dict(body,q2=0,q3=2)
+  self.assertEqual(parse_frame_debit(*sign(high_only),self.receipt_key,parse_receipt(raw,tag,self.receipt_key),self.local.frame_recipes),high_only)
   fr,ft=sign(body);s=self.local.commit_native(raw,tag,fr,ft);self.assertIsNone(self.local.settled_frame_debit(g.owner_plan.nonce));self.settle(s)
   self.assertEqual(self.local.settled_frame_debit(g.owner_plan.nonce),body)
   self.assertEqual(self.local.commit_native(raw,tag,fr,ft),s)

@@ -43,7 +43,7 @@ final class CorrectedGearCraftIngress{
   var s=offer.scope();if(!s.valid()||!s.deployment(fence.scope())||!s.owner().equals(p.method_5667())||!s.session().equals(p.method_45163().comp_1085())||s.observed()!=now||s.expires()-now>40||s.revision()!=head+1)return Stage33GearCommand.Result.DENIED;
   var before=host.snapshot(w,p);var q=new Stage33BasicCraftProjection.Request(s.owner(),offer.serial(),recipe.id(),realm,recipe.profession(),offer.rank(),minimumGrade);
   var proposed=CorrectedGearPlanProjection.craft(s,before,recipes,gear,q,w.method_30349(),quality,offer.visual(),offer.loadedProfile());if(proposed==null)return Stage33GearCommand.Result.DENIED;
-  var m=proposed.mark();var materials=CorrectedGearFrameDebit.project(m,recipes,before,proposed.projected().expected());
+  var m=proposed.mark();var materials=CorrectedGearFrameDebit.project(m,recipes,before,proposed.projected().expected(),w.method_30349());
   var rank=CorrectedGearAdmissionProof.verify(host.previewEarnedRank(w,p,m),m,CorrectedGearAdmissionProof.PREVIEW_RANK,now,rankKey,false,null);if(materials==null||rank==null)return Stage33GearCommand.Result.DENIED;
   CorrectedGearAdmissionProof visual=null;
   if(offer.visual()!=null){visual=CorrectedGearAdmissionProof.verify(host.previewLoadedVisualProof(w,p,m),m,CorrectedGearAdmissionProof.VISUAL,now,visualKey,false,host.reviewedLoadedVisualProfile(fence.scope()));if(visual==null)return Stage33GearCommand.Result.DENIED;}
