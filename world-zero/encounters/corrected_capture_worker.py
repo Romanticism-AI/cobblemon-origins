@@ -11,7 +11,7 @@ from saved_absence import read
 DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
 CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
-KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush'}
+KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
  def __init__(self,population,root,host,*,explicit=False):
@@ -25,9 +25,12 @@ class Worker:
   self._root();hashid(serial);p=self.root/(serial+'.receipt');need(stat.S_IMODE(p.lstat().st_mode)==0o600,'private native receipt mode')
   envelope=read(self.root,p.name,8192);x=json.loads(envelope);need(type(x)is list and len(x)==2 and x[0]==DOMAIN and canonical(x)==envelope,'wrong corrected native transport envelope')
   v=x[1];need(type(v)is dict and set(v)=={'kind','serial','raw','tag'} and v['serial']==serial and v['kind'] in KEY and type(v['raw'])is str and 0<len(v['raw'])<=7000 and re.fullmatch('[0-9a-f]+',v['raw']) and len(v['raw'])%2==0 and hashid(v['tag']),'wrong exact native receipt')
-  raw=bytes.fromhex(v['raw']);need(digest(raw)==serial,'wrong native serial');value=raw_auth(raw,v['tag'],self.pop.keys[KEY[v['kind']]])
+  raw=bytes.fromhex(v['raw']);need(digest(raw)==serial,'wrong native serial');key=self.pop.keys.get(KEY[v['kind']]);
+  if v['kind']=='CUSTODY_CLEAR_STORE':
+   need(self.pop.custody is not None,'explicit corrected custody clear source not attached');key=self.pop.custody.store_key
+  value=raw_auth(raw,v['tag'],key)
   if v['kind']=='TERMINAL':need(type(value)is list and len(value)==4 and value[0]==OUTCOME,'wrong native terminal wire');fields=value[3]
-  elif v['kind'] in ('REMOVAL','STORE'):need(type(value)is dict,'wrong native raw object');fields=value
+  elif v['kind'] in ('REMOVAL','STORE','CUSTODY_CLEAR_STORE'):need(type(value)is dict,'wrong native raw object');fields=value
   else:need(type(value)is list and len(value)==2 and value[0]==dict(PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
   need(type(fields)is dict and fields['scope']==self.pop.scope and type(fields['generation'])is int and fields['generation']>0 and fields['slot'] in self.pop.sites,'wrong corrected event scope')
   return v['kind'],raw,v['tag'],fields
@@ -66,6 +69,8 @@ class Worker:
   elif k=='MISS':self.pop.missed(raw,tag,now)
   elif k=='REMOVAL':self.pop.removed(raw,tag,now)
   elif k=='STORE':self.pop.storage(raw,tag,now)
+  elif k=='CUSTODY_CLEAR_STORE':
+   need(self.pop.custody is not None,'explicit corrected custody clear source not attached');self.pop.custody.store(raw,tag,now)
   elif k=='FLUSH':
    prior=None if r is None or r[20] is None else digest(r[20])
    self.pop.flush(raw,tag,now,previous_sha=prior)
