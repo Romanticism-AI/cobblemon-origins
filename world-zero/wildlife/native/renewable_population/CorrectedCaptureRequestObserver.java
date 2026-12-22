@@ -55,7 +55,7 @@ public final class CorrectedCaptureRequestObserver implements AutoCloseable {
  private static boolean stack(String merged){return StackWalker.getInstance(Set.of(StackWalker.Option.RETAIN_CLASS_REFERENCE,StackWalker.Option.SHOW_HIDDEN_FRAMES)).walk(f->CorrectedGuardianClassObserver.exactCaller(f.skip(2).limit(3).toList(),merged));}
  public static void head(class_3244 handler,class_7472 packet){
   var x=active;if(x==null||packet==null||handler==null||!COMMAND.equals(packet.comp_808())||!x.server.method_18854())return;
-  if(!stack("origins$guardianPlainHead")){x.close();return;}try{if(x.pending!=null){x.close();return;}var p=handler.method_32311();var c=x.choice(p);if(c!=null&&c.handler()==handler)x.pending=new Pending(c,packet,x.world.method_8510(),x.server.method_3780());}catch(Exception denied){x.close();}
+  if(!stack("origins$guardianPlainHead")){x.close();return;}try{if(x.pending!=null){x.close();return;}var p=handler.method_32311();var c=x.choice(p);if(c!=null&&c.handler()==handler)x.pending=new Pending(c,packet,x.world.method_8510(),x.server.method_3780());else if(p!=null&&p.field_13987==handler&&x.available(p.method_5671()))p.method_7353(class_2561.method_43470("Stand at an available capture observation point with a plain Poké Ball selected. If an encounter was requested, wait for it to be ready."),true);}catch(Exception denied){x.close();}
  }
  public static void tail(class_3244 handler,class_7472 packet){var x=active;if(x==null||packet==null||handler==null||!COMMAND.equals(packet.comp_808())||!x.server.method_18854())return;if(!stack("origins$guardianPlainTail")){x.close();return;}if(x.pending!=null&&x.pending.packet()==packet&&x.pending.choice().handler()==handler)x.pending=null;}
  private int execute(CommandContext<class_2168> cmd){
