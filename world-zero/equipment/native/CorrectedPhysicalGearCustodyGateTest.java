@@ -15,6 +15,18 @@ final class CorrectedPhysicalGearCustodyGateTest{
    need(CorrectedPhysicalGearCustodyGate.source(index,armor,true)==(index>=36));need(CorrectedPhysicalGearCustodyGate.source(index,weapon,false));
    var ordinary=new class_1799(armor.method_7909(),1);need(!CorrectedPhysicalGearCustodyGate.destination(index,selected,ordinary)&&!CorrectedPhysicalGearCustodyGate.source(index,ordinary,false));
   }
+  var empty=class_1799.field_8037;var mundane=new class_1799(armor.method_7909(),1);
+  for(int selected=0;selected<9;selected++)for(int index=-1;index<41;index++)for(int button=0;button<9;button++){
+   boolean legal=index>=0&&index<36&&(index==button||button!=selected);
+   need(CorrectedPhysicalGearCustodyGate.denyExactClick(index,button,selected,class_1713.field_7791,weapon,empty,mundane,true,true,true)==!legal);
+   need(CorrectedPhysicalGearCustodyGate.denyExactClick(index,button,selected,class_1713.field_7794,armor,empty,empty,true,true,true));
+   need(CorrectedPhysicalGearCustodyGate.denyExactClick(index,button,selected,class_1713.field_7790,armor,empty,empty,true,true,true));
+   need(!CorrectedPhysicalGearCustodyGate.denyExactClick(index,button,selected,class_1713.field_7790,mundane,empty,empty,false,false,false));
+   boolean recovery=index>=0&&index<36&&(button==0||button==1)&&index!=selected;
+   need(CorrectedPhysicalGearCustodyGate.denyExactClick(index,button,selected,class_1713.field_7790,empty,weapon,empty,true,true,true)==!recovery);
+  }
+  need(CorrectedPhysicalGearCustodyGate.denyExactClick(-1,0,0,class_1713.field_7791,mundane,empty,armor,true,true,true));
+  need(CorrectedPhysicalGearCustodyGate.denyExactClick(3,40,0,class_1713.field_7791,armor,empty,mundane,true,true,true));
   var st=new CorrectedPhysicalGearCustodyGate.Status(owner,new UUID(0,4),serial,1,"a".repeat(64),CorrectedGearScope.STAGE,CorrectedGearScope.GEOMETRY,CorrectedGearScope.PACKSET,new UUID(0,5),new UUID(0,6),(1L<<33)+1,"NONE","b".repeat(64),"none");
   var key=new SecretKeySpec("u".repeat(32).getBytes(java.nio.charset.StandardCharsets.US_ASCII),"HmacSHA256");var mac=Mac.getInstance("HmacSHA256");mac.init(key);mac.update((CorrectedPhysicalGearCustodyGate.DOMAIN+"\0").getBytes(java.nio.charset.StandardCharsets.US_ASCII));var tag=mac.doFinal(new com.google.gson.Gson().toJson(st.fields()).getBytes(java.nio.charset.StandardCharsets.US_ASCII));
   need(CorrectedPhysicalGearCustodyGate.authenticate(new CorrectedPhysicalGearCustodyGate.Signed(st,tag),st,key));tag[0]^=1;need(!CorrectedPhysicalGearCustodyGate.authenticate(new CorrectedPhysicalGearCustodyGate.Signed(st,tag),st,key));

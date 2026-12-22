@@ -57,33 +57,30 @@ public final class CorrectedPhysicalGearCustodyGate{
  }
  private static int index(class_1735 slot,class_1661 inventory){return slot!=null&&slot.field_7871==inventory?slot.method_34266():-1;}
  private boolean protectedSource(class_3222 p,int index,class_1799 stack){return marked(stack)&&source(index,stack,unbound(p,stack));}
- /** Packet click preflight. Drag end rechecks all current target slots, not merely drag-add packet. */
+ /** A marked title never occupies a cursor or external inventory. Only signed-unbound
+  * number-key SWAP between own bag cells is ordinary movable custody; a pre-existing
+  * cursor from an older runtime may be placed once into an empty legal own bag cell. */
+ static boolean denyExactClick(int index,int button,int selected,class_1713 action,class_1799 current,class_1799 cursor,class_1799 other,boolean signedCurrent,boolean signedCursor,boolean signedOther){
+  boolean c=marked(current),u=marked(cursor),o=action==class_1713.field_7791&&marked(other);
+  if(!c&&!u&&!o)return false;
+  if(u)return !(action==class_1713.field_7790&&(button==0||button==1)&&index>=0&&index<36&&current!=null&&current.method_7960()&&signedCursor&&!destination(index,selected,cursor));
+  if(action!=class_1713.field_7791)return true;
+  if(index==button&&index>=0&&index<36&&button<9)return false; // native same cell no-op
+  if(index<0||index>=36||button<0||button>=9)return true;
+  return c&&(!signedCurrent||destination(button,selected,current))||o&&(!signedOther||destination(index,selected,other));
+ }
  public static boolean denyClick(class_1703 handler,int slotId,int button,class_1713 action,class_1657 player,Set<class_1735> drag){
   var g=gate(player);if(g==null||handler==null||action==null||!(player instanceof class_3222 p))return false;var inv=p.method_31548();var cursor=handler.method_34255();
   var slot=slotId>=0&&slotId<handler.field_7761.size()?handler.field_7761.get(slotId):null;int index=index(slot,inv);var current=slot==null?class_1799.field_8037:slot.method_7677();
-  if(action==class_1713.field_7789){
-   if(g.protectedSource(p,-1,cursor))return true;
-   if(marked(cursor)){if(destination(index,inv.field_7545,cursor))return true;if(drag!=null)for(var target:drag)if(destination(index(target,inv),inv.field_7545,cursor))return true;}return false;
-  }
-  if(action==class_1713.field_7791&&(button>=0&&button<9||button==40)){
-   var second=inv.method_5438(button);if(index==button)return false;
-   return g.protectedSource(p,index,current)||g.protectedSource(p,button,second)||destination(index,inv.field_7545,second)||destination(button,inv.field_7545,current);
-  }
-  if(action==class_1713.field_7796||action==class_1713.field_7795)return marked(current)||g.protectedSource(p,-1,cursor);
-  if(action==class_1713.field_7790&&slotId==-999&&marked(cursor))return true;
-  if(action==class_1713.field_7793){return g.protectedSource(p,-1,cursor)||g.protectedSource(p,index,current);}
-  if(g.protectedSource(p,index,current)||g.protectedSource(p,-1,cursor))return true;
-  if(action==class_1713.field_7790&&destination(index,inv.field_7545,cursor))return true;
-  return false;
+  var other=action==class_1713.field_7791&&(button>=0&&button<9||button==40)?inv.method_5438(button):class_1799.field_8037;
+  return denyExactClick(index,button,inv.field_7545,action,current,cursor,other,!marked(current)||g.unbound(p,current),!marked(cursor)||g.unbound(p,cursor),!marked(other)||g.unbound(p,other));
  }
- /** Stock merge helper: exact marked stacks have maxCount=1, so stock skips merge; inspect only
-  * first acceptable empty slot in actual direction. Preserve earlier valid ordinary bag destination. */
+ /** No marked title moves through stock merge/shift insertion once this custody lane is active.
+  * Corrected native writer uses exact numbered cells; signed unbound number-key SWAP is separate.
+  * All non-ORIGINS items keep vanilla merge behavior. */
  public static boolean denyInsert(class_1703 handler,class_1799 item,int first,int end,boolean reverse){
-  if(!marked(item)||handler==null||first<0||end<first||end>handler.field_7761.size())return false;
-  for(int i=reverse?end-1:first;reverse?i>=first:i<end;i+=reverse?-1:1){
-   var slot=handler.field_7761.get(i);if(!slot.method_7677().method_7960()||!slot.method_7680(item))continue;
-   if(slot.field_7871 instanceof class_1661 inv&&gate(inv.field_7546)!=null)return destination(slot.method_34266(),inv.field_7545,item);return false;
-  }return false;
+  if(!marked(item)||handler==null)return false;
+  synchronized(CorrectedPhysicalGearCustodyGate.class){return !INSTALLED.isEmpty();}
  }
  /** Direct swap/drop player-action packet is separate from ScreenHandler. Hotbar selection is not mutation. */
  public static boolean denyAction(class_1657 player,class_2846.class_2847 action){
