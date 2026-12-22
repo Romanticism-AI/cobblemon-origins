@@ -14,10 +14,10 @@ CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
 KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
- def __init__(self,population,root,host,*,explicit=False):
-  need(explicit is True and type(population)is CorrectedCapturePopulation and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'exact private corrected worker')
+ def __init__(self,population,root,host,*,insertion_lead=8,explicit=False):
+  need(explicit is True and type(insertion_lead)is int and 2<=insertion_lead<=20 and type(population)is CorrectedCapturePopulation and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'exact private corrected worker')
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private corrected native receipt spool')
-  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino);self.cursor=None
+  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino);self.cursor=None;self.insertion_lead=insertion_lead
   population.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_transport(serial TEXT PRIMARY KEY,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,accepted INTEGER NOT NULL,ack BLOB NOT NULL,ack_mac TEXT NOT NULL)')
  def _root(self):
   st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino)==self.root_pin and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'changed actual native transport root')
@@ -53,6 +53,8 @@ class Worker:
   if k=='PREPARED':
    if r is None:self.pop.prepare(raw,tag,self._plan(v),self.host,now)
    else:need((r[2],r[3])==(raw,tag),'different retained actual prepare')
+   r,p=self._retained(slot,gen,now)
+   if r[0]=='prepared':self.schedule_insertion(slot,gen,serial,now,lead=self.insertion_lead)
   elif k=='BOUND':
    need(r is not None,'actual prepared seat not yet durable')
    if r[5] is None:self.pop.bound(raw,tag,self.host,now)
