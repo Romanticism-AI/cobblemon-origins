@@ -41,11 +41,11 @@ class Test(unittest.TestCase):
    def prepare_action(action,source,nonce,tick,rev,target=None):
     o=stock.order(book,host.state,nonce,action,source,0,tick,target,ledger.units)
     p=stock.Plan(WOODLAND,GEOMETRY[WOODLAND],PACKSET,U(2),U(4),U(1),U(3),nonce,'CAPTURE_STOCK',rev,tick,tick+80,stock.intent(book,o))
-    ledger.prepare(host,p,o);seal=hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\\0'+stock.canonical(p.body()),'sha256');shared.reserve(p,seal,tick);return p,o,seal
+    ledger.prepare(host,p,o);seal=hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\0'+stock.canonical(p.body()),'sha256');shared.reserve(p,seal,tick);return p,o,seal
    def finish(p,o,seal,tick,started=False):
     if not started:shared.start(p,seal,tick);ledger.start(host,p)
     r,_=ledger._row(p);saved=tick+40 if o.action in ('blacksmith_refine','artisan_assemble') else tick+1;fields=ledger.fields(p,o,r,saved);host.wire=stock.sign(stock.NATIVE,dict(fields,nativeFileSha=H(1000+p.revision)),sk['native']);host.state=o.after
-    receipt=ledger.recover(host,p);shared.settle(receipt,hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'SETTLE\\0'+stock.canonical(receipt.body()),'sha256'))
+    receipt=ledger.recover(host,p);shared.settle(receipt,hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'SETTLE\0'+stock.canonical(receipt.body()),'sha256'))
    for i in range(5):
     for n in range(3):
      t=100+i*60+n*6;nonce=stock.hit_event(book.geometry,U(1),U(3),f'n{i}',U(900+i),t);raw,tag=stock.sign(stock.HIT,dict(scope=stock.mode_scope(shared),source=book.identity,actor=U(1),session=U(3),event=nonce,node=f'n{i}',marker=U(900+i),tick=t),sk['hit']);src=ledger.nursery_hit(host,raw,tag)
