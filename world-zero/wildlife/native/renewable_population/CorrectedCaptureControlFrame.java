@@ -13,6 +13,7 @@ public final class CorrectedCaptureControlFrame {
  private record Row(String slot,long gen,String state,UUID entity,UUID pokemon,UUID actor,UUID session,String prepared,String bound,String retired,CorrectedCaptureInsertionPermit insertion,CorrectedCaptureNativeObserver.Seat seat,byte[] witness){}
  private CorrectedCaptureControlFrame(CorrectedOriginScope s,long issued,long expires,Map<String,Long> a,Map<String,Row> r){scope=s;this.issued=issued;this.expires=expires;available=Map.copyOf(a);rows=Map.copyOf(r);}
  public boolean current(CorrectedOriginScope expected,long now){return scope.equals(expected)&&issued<=now&&now<=expires;}
+ public long nextGeneration(CorrectedOriginScope s,String slot,long now){return current(s,now)?available.getOrDefault(slot,0L):0L;}
  public boolean canPrepare(CorrectedOriginScope s,String slot,long gen,long now){return current(s,now)&&Objects.equals(available.get(slot),gen);}
  private boolean matches(Row r,CorrectedCaptureSpawnHost.Prepared p,long now){
   try{return p!=null&&r!=null&&current(p.paid().scope(),now)&&r.gen()==p.generation()&&r.entity().equals(p.entity())&&r.pokemon().equals(p.pokemon())&&r.actor().equals(p.actor())&&r.session().equals(p.session())&&r.prepared().equals(p.sha());}catch(Exception e){return false;}
