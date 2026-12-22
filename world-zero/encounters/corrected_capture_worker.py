@@ -12,7 +12,7 @@ DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
 CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
 THROW_READY='ORIGINS-STAGE33-CORRECTED-CAPTURE-THROW-READY-V1'
-KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
+KEY={'REQUEST':'request','PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
  def __init__(self,population,root,host,*,insertion_lead=8,explicit=False):
@@ -27,12 +27,14 @@ class Worker:
   envelope=read(self.root,p.name,8192);x=json.loads(envelope);need(type(x)is list and len(x)==2 and x[0]==DOMAIN and canonical(x)==envelope,'wrong corrected native transport envelope')
   v=x[1];need(type(v)is dict and set(v)=={'kind','serial','raw','tag'} and v['serial']==serial and v['kind'] in KEY and type(v['raw'])is str and 0<len(v['raw'])<=7000 and re.fullmatch('[0-9a-f]+',v['raw']) and len(v['raw'])%2==0 and hashid(v['tag']),'wrong exact native receipt')
   raw=bytes.fromhex(v['raw']);need(digest(raw)==serial,'wrong native serial');key=self.pop.keys.get(KEY[v['kind']]);
+  if v['kind']=='REQUEST':
+   need(getattr(self.pop,'requests',None) is not None,'actual native capture player request source not attached');key=self.pop.requests.key
   if v['kind']=='CUSTODY_CLEAR_STORE':
    need(self.pop.custody is not None,'explicit corrected custody clear source not attached');key=self.pop.custody.store_key
   value=raw_auth(raw,v['tag'],key)
   if v['kind']=='TERMINAL':need(type(value)is list and len(value)==4 and value[0]==OUTCOME,'wrong native terminal wire');fields=value[3]
   elif v['kind'] in ('REMOVAL','STORE','CUSTODY_CLEAR_STORE'):need(type(value)is dict,'wrong native raw object');fields=value
-  else:need(type(value)is list and len(value)==2 and value[0]==dict(PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
+  else:need(type(value)is list and len(value)==2 and value[0]==dict(REQUEST='ORIGINS-STAGE33-CORRECTED-CAPTURE-PLAYER-REQUEST-V1',PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
   need(type(fields)is dict and fields['scope']==self.pop.scope and type(fields['generation'])is int and fields['generation']>0 and fields['slot'] in self.pop.sites,'wrong corrected event scope')
   return v['kind'],raw,v['tag'],fields
  def _plan(self,fields):
@@ -49,6 +51,12 @@ class Worker:
    self.pop._gate(now);past=self.pop.j.db.execute('SELECT kind,raw,mac,ack,ack_mac FROM corrected_capture_transport WHERE serial=?',(serial,)).fetchone()
    if past is not None:
     need(past[:3]==(k,raw,tag),'changed immutable actual receipt');a=auth(past[3],past[4],self.pop.keys['witness'],ACK);need(a['serial']==serial and a['kind']==k and a['slot']==slot and a['generation']==gen,'wrong retained worker ACK');return past[3:]
+  if k=='REQUEST':
+   need(getattr(self.pop,'requests',None) is not None,'actual native capture request source unavailable');issued,issued_mac=self.pop.requests.ingest(raw,tag,self.host,now)
+   ack,mac=wrap(ACK,dict(scope=self.pop.scope,serial=serial,kind=k,slot=slot,generation=gen,entity=None,pokemon=None,state='reserved-stock',accepted=now,requestAckSha=digest(issued)),self.pop.keys['witness'])
+   with self.pop.j.txn():
+    self.pop._gate(now);self.pop.j.db.execute('INSERT INTO corrected_capture_transport VALUES(?,?,?,?,?,?,?)',(serial,k,raw,tag,now,ack,mac))
+   return ack,mac
   r,p=self._retained(slot,gen,now)
   # Each crash-recovery shortcut rechecks the retained signed raw proof.
   if k=='PREPARED':
@@ -89,7 +97,7 @@ class Worker:
    self.pop._gate(now);r,p=self.pop._row(slot,gen);need(r[0]=='seated','actual native seated target required');seat=self.pop._seat(r,p);plan=self.pop._stock_plan(r,p)
   stock=self.pop.stock;sr,o=stock._row(plan);held=stock.shared.outstanding(plan.owner);need(sr[0] in ('PREPARED','STARTED') and sr[5] is not None and json.loads(sr[5])==seat and held is not None and held[0]==plan and held[1] in ('reserved','started') and now<=plan.expires,'exact actual paid seat/common stock reservation')
   if held[1]=='started':return stock.shared.recovery_permit(plan)
-  tag=stable(self.host.retained_capture_stock_plan_tag,plan);need(type(tag)is bytes and len(tag)==32,'independent actual stock plan signer')
+  tag=self.pop.requests.plan_tag(plan) if getattr(self.pop,'requests',None) is not None else stable(self.host.retained_capture_stock_plan_tag,plan);need(type(tag)is bytes and len(tag)==32,'independent actual stock plan signer')
   return stock.shared.start(plan,tag,now)
  def confirm_throw(self,slot,gen,now):
   """Read actual native STARTED install through stock Host and then commit
