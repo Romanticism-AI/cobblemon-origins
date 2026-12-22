@@ -109,6 +109,6 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,gen
    def __getattr__(self,k):return getattr(host,k)
   receipt=self.pop.returns.recover(ActualMiss(),p);shared=self.pop.stock.shared;release=shared.release_permit(p)
   if release is None:
-   lane_tag=stable(host.authorize_capture_return_settlement,receipt);release=shared.settle(receipt,lane_tag)
-  need(shared.release_permit(p)==release,'actual returned stock common release missing')
+   lane_tag=stable(host.authorize_capture_return_settlement,receipt);shared.settle(receipt,lane_tag);release=shared.release_permit(p)
+  need(release is not None and shared.release_permit(p)==release,'actual returned stock common release missing')
   return release,self.pop.miss_permit(slot,gen,p,now)
