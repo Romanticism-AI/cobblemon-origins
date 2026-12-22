@@ -15,7 +15,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
  private final Thread gameThread;private final Path root;private final Map<String,SecretKey> keys;private final ArrayBlockingQueue<Wire> queued=new ArrayBlockingQueue<>(512);
  private volatile boolean failed;
  public CorrectedCaptureNativeReceiptQueue(boolean explicit,Thread gameThread,Path root,Map<String,SecretKey> keys,Map<String,String> pins)throws GeneralSecurityException{
-  if(!explicit||gameThread==null||root==null||!root.isAbsolute()||!keys.keySet().equals(KEYS)||!pins.keySet().equals(KEYS)||new HashSet<>(pins.values()).size()!=KEYS.size())throw new GeneralSecurityException("exact corrected native source worker queue");
+  if(!explicit||gameThread==null||root==null||!root.isAbsolute()||keys==null||pins==null||!keys.keySet().equals(KEYS)||!pins.keySet().equals(KEYS)||new HashSet<>(pins.values()).size()!=KEYS.size())throw new GeneralSecurityException("exact corrected native source worker queue");
   for(var e:keys.entrySet())if(!ModeCaptureSpawnProof.key(e.getValue())||!ModeCaptureSpawnProof.serial(e.getValue().getEncoded()).equals(pins.get(e.getKey())))throw new GeneralSecurityException("wrong independent native receipt key pin");
   this.gameThread=gameThread;this.root=root;this.keys=Map.copyOf(keys);
  }
@@ -23,12 +23,12 @@ public final class CorrectedCaptureNativeReceiptQueue {
   try{if(failed||raw==null||raw.length<1||raw.length>3500||tag==null||tag.length!=32)return fail();
    String serial=ModeCaptureSpawnProof.serial(raw);byte[] envelope=FiftyRegionalAdmission.canonical(List.of(DOMAIN,Map.of("kind",kind,"serial",serial,"raw",HexFormat.of().formatHex(raw),"tag",HexFormat.of().formatHex(tag))));
    if(envelope.length>8192||!queued.offer(new Wire(serial,envelope)))return fail();return true;
-  }catch(RuntimeException|LinkageError ex){return fail();}
+  }catch(GeneralSecurityException|RuntimeException|LinkageError ex){return fail();}
  }
  private boolean fail(){failed=true;return false;}
  private interface Seal{byte[] sign(SecretKey k)throws Exception;}
  private boolean put(String kind,String key,byte[] raw,Seal seal,boolean nativeThread){
-  try{return (!nativeThread||Thread.currentThread()==gameThread)&&add(kind,raw,seal.sign(keys.get(key)));}catch(Exception|LinkageError ex){return fail();}
+  try{if(nativeThread&&Thread.currentThread()!=gameThread)return fail();return add(kind,raw,seal.sign(keys.get(key)));}catch(Exception|LinkageError ex){return fail();}
  }
  public boolean prepared(CorrectedCaptureSpawnHost.Prepared t){return t!=null&&put("PREPARED","prepared",t.payload(),t::seal,true);}
  public boolean bound(CorrectedCaptureSpawnHost.Bound t){return t!=null&&put("BOUND","generation",t.payload(),t::seal,true);}
