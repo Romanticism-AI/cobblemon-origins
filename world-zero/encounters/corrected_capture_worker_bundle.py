@@ -42,7 +42,7 @@ class Bundle:
      except (ValueError,KeyError):pass # actual same-file stock receipt not yet available
      if state=='debited' and getattr(self.pop,'return_offers',None) is not None:
       try:
-       permit('RETURN_STARTED',self.pop.return_offers.start(slot,gen,now))
+       permit('RETURN_STARTED',self.pop.return_offers.start(slot,gen,now,self.worker.host))
        try:
         ready=self.pop.return_offers.confirm(slot,gen,self.worker.host,now);projection=self.worker.write_projection(slot,gen,now,returned=True);emit('RETURN_READY',*ready);emit('WRITE_PROJECTION',*projection)
        except ValueError:pass
