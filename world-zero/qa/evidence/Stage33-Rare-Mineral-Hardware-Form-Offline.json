@@ -1,0 +1,311 @@
+{
+  "comparison32BoardSHA256": "07d076af982d2690aebe4b9b557a61193c73e2ae6d2482fa39fcf50c7b3fe5b1",
+  "comparisonBoardSHA256": "15ced4e500cf5c9cb551873545d388b9cc2f31137d303f7d739ec6e154fab222",
+  "items": {
+    "Boreweight": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "29226e2e07f331920a576d1305c81260ed5819f3cc7e75aa0805feef94a02a6b",
+          "rgbaSHA256": "90caec3292dfe03cae3f450f48fe4cdec4aa58a0516b420028d1f7c82291838f"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "Flat inset collar, heavier lower taper rather than tiny loop; pendant ambiguity remains.",
+      "fallback": 641363,
+      "family": "F090",
+      "identity": "origins:drop_f090_boreweight",
+      "modelId": 641362,
+      "priorArtSource": "signed_drop_native16_candidates/manual.json",
+      "priorQualityHold": "Short plumb-bob silhouette is heavier than the first draft, but could still be a pendant.",
+      "priorStage33RgbaSHA256": "28f72712bd9136fb707749bdabeb6d822a53ef12ce8eeef4825ac108e3d52c82",
+      "visualApproval": false
+    },
+    "Cloudglass Needle": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "93923451fe398cfa3406e93df2fe00346bcd5ab2fc644afb73afd36e6012e7f2",
+          "rgbaSHA256": "c42ea60f560b821d2fc9478dc9bd888d025317d310553a4805dcaa34b9353e15"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "Retain previous thin diagonal needle as editorial preference: vertical new needle remains clear but less convincingly slim.",
+      "fallback": 641123,
+      "family": "F030",
+      "identity": "origins:drop_f030_cloudglass_needle",
+      "modelId": 641122,
+      "priorArtSource": "signed_drop_native16_candidates/manual.json",
+      "priorQualityHold": "Glass needle detail may disappear against alternate slot backgrounds.",
+      "priorStage33RgbaSHA256": "b565091d54c22e7585245275118a9954888d98ab7ab8ba4043c5185f4ecbf4db",
+      "visualApproval": false
+    },
+    "Fault Eyelet": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "a04b3aba6be8f63b2a393127332a2785b13552f04274cfffba07e6b2ce8b1e9b",
+          "rgbaSHA256": "495329d837adbaa846dc3d3c443f2880331544c0a9764e40f6d2ff31ee1e6597"
+        },
+        "32": {
+          "pngSHA256": "2ed1738d0a08609fa6772f66f5a995d32695a5578a161025a0490433cee6c0a0",
+          "rgbaSHA256": "481c7050d5275d1c211bbcf4ae8f45e822c86f66115d0af658c1e0121aa3fb8c"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "16 angular stone aperture reads hardware. Independent 32 makes thick chipped rim and shadowed aperture more specific; still a generic ring at 1x.",
+      "fallback": 641359,
+      "family": "F089",
+      "identity": "origins:drop_f089_fault_eyelet",
+      "modelId": 641358,
+      "priorArtSource": "signed_drop_native16_candidates/manual.json",
+      "priorQualityHold": "Stone eyelet can read as generic ring or hardware even with visible central aperture and fracture edge.",
+      "priorStage33RgbaSHA256": "eaec196c9431b79d2b8953b3fcb93de60e3b26a5d1d08e038434f6468121751d",
+      "visualApproval": false
+    },
+    "Hollow Hornstone": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "287290f1fdd9ca0f109094440ab0a9c8255d73184eceda2f7090fa04e0995f0f",
+          "rgbaSHA256": "29dcc4fea74bfc9026bf7d278b0322a096e57a81cc89551c4bd90f960164197d"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "New hollow rim and longer crooked tail are comparable; prior source remains preserved, and earlier longer-horn preference is not superseded.",
+      "fallback": 641303,
+      "family": "F075",
+      "identity": "origins:drop_f075_hollow_hornstone",
+      "modelId": 641302,
+      "priorArtSource": "material_native_alternatives/manual.json",
+      "priorQualityHold": "Retained alternative remains optional; exact old artwork should not be superseded automatically.",
+      "priorStage33RgbaSHA256": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34",
+      "visualApproval": false
+    },
+    "Magnetite Scale": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "7cf07561659b749a6ba9c90fbee5fefe8c91f099d8262952aaa9ba57994be446",
+          "rgbaSHA256": "bf29c1313e03a1cafe2fb1e5a21c240ed0a772de74d4e146ddbc9cc0ec472ba4"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "New pointed overlapping metal scale is less coin-like than prior stage33 alternate. Earlier older art preference remains unchanged; no automatic replacement.",
+      "fallback": 641135,
+      "family": "F033",
+      "identity": "origins:drop_f033_magnetite_scale",
+      "modelId": 641134,
+      "priorArtSource": "material_native_alternatives/manual.json",
+      "priorQualityHold": "Retained alternate previously had readability concerns at native size; no replacement chosen.",
+      "priorStage33RgbaSHA256": "02c1866a5ad1d5570df6124733cdbf34541b9e9e4f6cfd2ea5cea723076ce929",
+      "visualApproval": false
+    },
+    "Scentglass Lens": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "05429726a5a2360a0758caa416ee97879ab6a9bdd207baaef66dd9f5bc98656c",
+          "rgbaSHA256": "71d195e6df1a9720a5b81e79f2cc0ea6fd9df199919705b3c159010d63534c17"
+        },
+        "32": {
+          "pngSHA256": "d2126f8a6a9496e6d0b2135eeda2226c39179b89c5503ce8f54b9cb015482cf0",
+          "rgbaSHA256": "cc4bd0fff39d89d2a2429efe66598b74246361c5fe53ee402c30e25d544f30bb"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "New 16/32 polished filled disk reads glass more than medal, but gem ambiguity remains. Independently authored 32 preference for form detail only; native slot held.",
+      "fallback": 641295,
+      "family": "F073",
+      "identity": "origins:drop_f073_scentglass_lens",
+      "modelId": 641294,
+      "priorArtSource": "signed_drop_native16_candidates/manual.json",
+      "priorQualityHold": "May resemble a small decorative medal rather than lens.",
+      "priorStage33RgbaSHA256": "5e91f2aab255a79c488c8e5da4d4c7a315aad0c2c74a1704d3560ec6f1a69f48",
+      "visualApproval": false
+    },
+    "Scentstone Nodule": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "e645fb150b6a45ec2f2539e9a9580e5d95c95815329f7a6298a75e5b0c9f62ac",
+          "rgbaSHA256": "c565e236e1af5ab6be904f71594d7592bd6175f02836faca663692a775c2a2d7"
+        }
+      },
+      "category": "rare_signature",
+      "decision": "Filled mineral depression avoids smooth ring, but can still read a bowl. Retain existing exact stage33 review source; no preferred replacement.",
+      "fallback": 641115,
+      "family": "F028",
+      "identity": "origins:drop_f028_scentstone_nodule",
+      "modelId": 641114,
+      "priorArtSource": "material_native_alternatives/manual.json",
+      "priorQualityHold": "Hole in nodule may read as coin or shell; prior alternative remains optional.",
+      "priorStage33RgbaSHA256": "89a5e03f414fa5831a11cc69dd16becd533edd849838a7c40d45405ce4916f0d",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "6adc44bea4b88d0c9a84ce667e5e9783603d8fadf0707a9be23dc28b2fd3b325",
+  "metrics16Only": [
+    {
+      "a": "Scentstone Nodule",
+      "b": "Cloudglass Needle",
+      "newMaximumShiftedJaccard": 0.398305,
+      "oldMaximumShiftedJaccard": 0.321168,
+      "reduced": false
+    },
+    {
+      "a": "Scentstone Nodule",
+      "b": "Magnetite Scale",
+      "newMaximumShiftedJaccard": 0.650407,
+      "oldMaximumShiftedJaccard": 0.806723,
+      "reduced": true
+    },
+    {
+      "a": "Scentstone Nodule",
+      "b": "Scentglass Lens",
+      "newMaximumShiftedJaccard": 0.849206,
+      "oldMaximumShiftedJaccard": 0.773109,
+      "reduced": false
+    },
+    {
+      "a": "Scentstone Nodule",
+      "b": "Hollow Hornstone",
+      "newMaximumShiftedJaccard": 0.608,
+      "oldMaximumShiftedJaccard": 0.770492,
+      "reduced": true
+    },
+    {
+      "a": "Scentstone Nodule",
+      "b": "Fault Eyelet",
+      "newMaximumShiftedJaccard": 0.727273,
+      "oldMaximumShiftedJaccard": 0.770492,
+      "reduced": true
+    },
+    {
+      "a": "Scentstone Nodule",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.820513,
+      "oldMaximumShiftedJaccard": 0.702479,
+      "reduced": false
+    },
+    {
+      "a": "Cloudglass Needle",
+      "b": "Magnetite Scale",
+      "newMaximumShiftedJaccard": 0.44898,
+      "oldMaximumShiftedJaccard": 0.362069,
+      "reduced": false
+    },
+    {
+      "a": "Cloudglass Needle",
+      "b": "Scentglass Lens",
+      "newMaximumShiftedJaccard": 0.354331,
+      "oldMaximumShiftedJaccard": 0.362832,
+      "reduced": true
+    },
+    {
+      "a": "Cloudglass Needle",
+      "b": "Hollow Hornstone",
+      "newMaximumShiftedJaccard": 0.320755,
+      "oldMaximumShiftedJaccard": 0.272,
+      "reduced": false
+    },
+    {
+      "a": "Cloudglass Needle",
+      "b": "Fault Eyelet",
+      "newMaximumShiftedJaccard": 0.314961,
+      "oldMaximumShiftedJaccard": 0.303279,
+      "reduced": false
+    },
+    {
+      "a": "Cloudglass Needle",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.475728,
+      "oldMaximumShiftedJaccard": 0.354545,
+      "reduced": false
+    },
+    {
+      "a": "Magnetite Scale",
+      "b": "Scentglass Lens",
+      "newMaximumShiftedJaccard": 0.627907,
+      "oldMaximumShiftedJaccard": 0.89899,
+      "reduced": true
+    },
+    {
+      "a": "Magnetite Scale",
+      "b": "Hollow Hornstone",
+      "newMaximumShiftedJaccard": 0.471074,
+      "oldMaximumShiftedJaccard": 0.707965,
+      "reduced": true
+    },
+    {
+      "a": "Magnetite Scale",
+      "b": "Fault Eyelet",
+      "newMaximumShiftedJaccard": 0.507353,
+      "oldMaximumShiftedJaccard": 0.663793,
+      "reduced": true
+    },
+    {
+      "a": "Magnetite Scale",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.743119,
+      "oldMaximumShiftedJaccard": 0.867347,
+      "reduced": true
+    },
+    {
+      "a": "Scentglass Lens",
+      "b": "Hollow Hornstone",
+      "newMaximumShiftedJaccard": 0.6,
+      "oldMaximumShiftedJaccard": 0.766355,
+      "reduced": true
+    },
+    {
+      "a": "Scentglass Lens",
+      "b": "Fault Eyelet",
+      "newMaximumShiftedJaccard": 0.702899,
+      "oldMaximumShiftedJaccard": 0.643478,
+      "reduced": false
+    },
+    {
+      "a": "Scentglass Lens",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.746032,
+      "oldMaximumShiftedJaccard": 0.808081,
+      "reduced": true
+    },
+    {
+      "a": "Hollow Hornstone",
+      "b": "Fault Eyelet",
+      "newMaximumShiftedJaccard": 0.492647,
+      "oldMaximumShiftedJaccard": 0.630252,
+      "reduced": true
+    },
+    {
+      "a": "Hollow Hornstone",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.540984,
+      "oldMaximumShiftedJaccard": 0.703704,
+      "reduced": true
+    },
+    {
+      "a": "Fault Eyelet",
+      "b": "Boreweight",
+      "newMaximumShiftedJaccard": 0.628788,
+      "oldMaximumShiftedJaccard": 0.559322,
+      "reduced": false
+    }
+  ],
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "priorPackModified": false,
+  "priorPins": {
+    "all153ReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e",
+    "materialAlternativeSHA256": "fa9c791ce509644e13e1a3525534353245899048deea4d845ab56ba183c18553",
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480"
+  },
+  "reviewArchiveSHA256": "857a668bf0f60b8940c39b3c3fc2239f82172da3765b2398375619458aaf7583",
+  "reviewOnly": true,
+  "schema": "origins/stage33-rare-mineral-and-hardware-native-off/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "item/amethyst_shard": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+    "item/flint": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0",
+    "item/goat_horn": "0c2b09ff61fb0cfe36ea21b025a07fda539aac71f248ba45ddfd7d1aaeecb1f1",
+    "item/iron_ingot": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+    "item/iron_nugget": "c9647153bb90c1ba20e2405707cc872d32284674a0086e19e8dc82fbccdfc775",
+    "item/spyglass": "b09e9b9046db1935cd9c35a2e4e3b7763485ec3effbc5077ebeaec1c28513b43"
+  },
+  "targetedTests": 3
+}

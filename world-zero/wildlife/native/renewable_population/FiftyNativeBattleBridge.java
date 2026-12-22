@@ -156,7 +156,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
         this.server=server;this.world=world;this.host=host;this.scope=scope;transportField=field;this.stageKey=stageKey;this.files=files;
     }
     public static synchronized FiftyNativeBattleBridge openPrivate(boolean requested,MinecraftServer s,class_3218 w,Host host,javax.crypto.SecretKey stageKey,FiftyStage33NativeInventory.Witness files)throws Exception{
-        if(!requested||s==null||w==null||host==null||!runtime(s,w)||!versions()||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)throw new IllegalStateException("private reviewed native renewable bridge required");
+        if(!requested||s==null||w==null||host==null||!runtime(s,w)||!versions()||Stage33PopulationModeFence.v2Active(s)||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)throw new IllegalStateException("private reviewed native renewable bridge required");
         var scope=host.independentlyReviewedScope(s,w);
         if(scope==null||!scope.exact()||!scope.equals(host.independentlyReviewedScope(s,w))||!stageCurrent(s,w,host,scope,stageKey,files))throw new IllegalStateException("exact independent renewable namespace required");
         var src=Path.of(CobblemonEvents.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
@@ -186,6 +186,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
         }catch(RuntimeException|LinkageError denied){x.close();throw denied;}
     }
     private static synchronized FiftyNativeBattleBridge active(MinecraftServer s){return ACTIVE.get(s);}
+    static synchronized boolean legacyArmed(MinecraftServer s){return ACTIVE.containsKey(s);}
     private static synchronized void forget(MinecraftServer s,FiftyNativeBattleBridge x){if(ACTIVE.get(s)==x)ACTIVE.remove(s);}
     @Override public void close(){
         if(!server.method_18854())throw new IllegalStateException("close on native server thread");
@@ -199,7 +200,7 @@ public final class FiftyNativeBattleBridge implements AutoCloseable {
             &&review.equals(h.currentStageReview(s,w,t));
         }catch(Exception|LinkageError denied){return false;}
     }
-    private boolean liveScope(){return !closed&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&stageCurrent(server,world,host,scope,stageKey,files);}
+    private boolean liveScope(){return !closed&&!Stage33PopulationModeFence.v2Active(server)&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&stageCurrent(server,world,host,scope,stageKey,files);}
     private static boolean sameOriginal(NativeRoster a,NativeRoster b){
         return a!=null&&b!=null&&a.player()==b.player()&&a.wild()==b.wild()&&a.wildMember()==b.wildMember()
             &&a.original()==b.original()&&a.actor()==b.actor()&&a.entity()==b.entity();

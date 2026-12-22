@@ -79,8 +79,9 @@ public final class FiftyFirstEngagementHost implements AutoCloseable{
  private final Map<String,Wait> pending=new LinkedHashMap<>();private final Map<String,Expired> releasing=new LinkedHashMap<>();private boolean closed,reading;
  private FiftyFirstEngagementHost(MinecraftServer s,class_3218 w,Host h,FiftyRegionalAdmission.Scope scope,SecretKey key,FiftyStage33NativeInventory.Witness files,Field f)throws GeneralSecurityException{server=s;world=w;host=h;this.scope=scope;stageKey=key;stagePin=MessageDigest.getInstance("SHA-256").digest(key.getEncoded());this.files=files;connection=f;}
  private static synchronized FiftyFirstEngagementHost active(MinecraftServer s){return ACTIVE.get(s);}
+ static synchronized boolean legacyArmed(MinecraftServer s){return ACTIVE.containsKey(s);}
  public static synchronized FiftyFirstEngagementHost arm(boolean requested,MinecraftServer s,class_3218 w,Host h,SecretKey key,FiftyStage33NativeInventory.Witness files){
-   if(!requested||h==null||key==null||files==null||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)return null;
+   if(!requested||h==null||key==null||files==null||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||Stage33PopulationModeFence.v2Active(s)||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)return null;
    try{
      var sc=h.independentlyReviewedScope(s,w);if(sc==null||!sc.exact()||!nativeJar())return null;
      var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
@@ -96,7 +97,7 @@ public final class FiftyFirstEngagementHost implements AutoCloseable{
    return HexFormat.of().formatHex(sha.digest()).equals("77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978")&&path.equals(java.nio.file.Path.of(BattleChallengePacket.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath());
  }
  private boolean current(long t){
-   try{var r=host.currentStageReview(server,world,t);return !closed&&FiftyRegionalAdmission.runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&host.noLegacyOrPilotNativeAuthority(server,world)&&r!=null&&FiftyRegionalAdmission.trustedStage(server,world,scope,r,host.stageReviewTag(r),stageKey,files,t)&&r.equals(host.currentStageReview(server,world,t));}
+   try{var r=host.currentStageReview(server,world,t);return !closed&&!Stage33PopulationModeFence.v2Active(server)&&FiftyRegionalAdmission.runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&host.noLegacyOrPilotNativeAuthority(server,world)&&r!=null&&FiftyRegionalAdmission.trustedStage(server,world,scope,r,host.stageReviewTag(r),stageKey,files,t)&&r.equals(host.currentStageReview(server,world,t));}
    catch(Exception|LinkageError denied){return false;}
  }
  private boolean exact(ManagedSeat s,PokemonEntity e){

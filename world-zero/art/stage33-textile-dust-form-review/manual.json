@@ -1,0 +1,510 @@
+{
+  "schema": "origins/stage33-textile-dust-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Coiled Fleece",
+      "family": "F048",
+      "category": "common_specific",
+      "modelId": 641192,
+      "form": "A compact golden crimped fleece curl with visible dark curved inner seam and loose curled edge.",
+      "palette": {
+        "o": "55493d",
+        "d": "85725a",
+        "m": "b49b70",
+        "l": "ddbe82",
+        "h": "f4dfa7",
+        "p": "fff0c2"
+      },
+      "runs": [
+        [
+          5,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "oolhplhloo"
+        ],
+        [
+          2,
+          4,
+          "olhplhmmmdo"
+        ],
+        [
+          1,
+          5,
+          "olhllmdmmddo"
+        ],
+        [
+          1,
+          6,
+          "olllmd..lmdo"
+        ],
+        [
+          1,
+          7,
+          "olmmdl..lddo"
+        ],
+        [
+          1,
+          8,
+          "olmmdolhlddo"
+        ],
+        [
+          2,
+          9,
+          "ommdodmlddo"
+        ],
+        [
+          2,
+          10,
+          "olmmdddlmdo"
+        ],
+        [
+          3,
+          11,
+          "olhlllmmdo"
+        ],
+        [
+          4,
+          12,
+          "omllldddo"
+        ],
+        [
+          6,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Night Pollen",
+      "family": "F049",
+      "category": "common_specific",
+      "modelId": 641196,
+      "form": "A compact coarse cluster of separate oval pale blue-violet pollen grains joined along one lower accumulation edge.",
+      "palette": {
+        "o": "46505b",
+        "d": "718389",
+        "m": "90aaa8",
+        "l": "b9d0cb",
+        "h": "e0e7d2",
+        "p": "d9b8da"
+      },
+      "runs": [
+        [
+          3,
+          4,
+          "ooo....ooo"
+        ],
+        [
+          2,
+          5,
+          "olhlo..opplo"
+        ],
+        [
+          1,
+          6,
+          "olhmdoooppdo"
+        ],
+        [
+          1,
+          7,
+          "omlmmolhlddo"
+        ],
+        [
+          2,
+          8,
+          "oodoolhmlmoo"
+        ],
+        [
+          4,
+          9,
+          "olhmmddo"
+        ],
+        [
+          4,
+          10,
+          "olhmlldo"
+        ],
+        [
+          5,
+          11,
+          "ommmddo"
+        ],
+        [
+          6,
+          12,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Conductive Tuft",
+      "family": "F056",
+      "category": "common_specific",
+      "modelId": 641224,
+      "form": "A sharply upright tuft of dark-rooted hair with separated gold-tipped tapered bristles, no magical sparkle or crystal.",
+      "palette": {
+        "o": "39434e",
+        "d": "55636b",
+        "m": "7b836a",
+        "l": "b2a365",
+        "h": "e3ca88",
+        "p": "f4e5b3"
+      },
+      "runs": [
+        [
+          8,
+          1,
+          "oo"
+        ],
+        [
+          7,
+          2,
+          "opo"
+        ],
+        [
+          7,
+          3,
+          "ohpo"
+        ],
+        [
+          5,
+          4,
+          "ooohpo"
+        ],
+        [
+          5,
+          5,
+          "olmhpo.oo"
+        ],
+        [
+          5,
+          6,
+          "olmhplopo"
+        ],
+        [
+          6,
+          7,
+          "omhlmlmo"
+        ],
+        [
+          6,
+          8,
+          "omlhlmdo"
+        ],
+        [
+          6,
+          9,
+          "omlmmmdo"
+        ],
+        [
+          7,
+          10,
+          "ommmddo"
+        ],
+        [
+          7,
+          11,
+          "odmmddo"
+        ],
+        [
+          7,
+          12,
+          "oddmdo"
+        ],
+        [
+          8,
+          13,
+          "oddo"
+        ],
+        [
+          9,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Gill Pulp",
+      "family": "F057",
+      "category": "common_specific",
+      "modelId": 641228,
+      "form": "Single fan-shaped fungus gill segment with dark upper lip, four broad radial pale gills and soft clipped lower margin.",
+      "palette": {
+        "o": "55483b",
+        "d": "82694c",
+        "m": "b09a73",
+        "l": "d5c096",
+        "h": "f0dfb4",
+        "s": "a88d67"
+      },
+      "runs": [
+        [
+          4,
+          2,
+          "ooooooo"
+        ],
+        [
+          2,
+          3,
+          "oolmllmmoo"
+        ],
+        [
+          1,
+          4,
+          "odmmmlmdddoo"
+        ],
+        [
+          1,
+          5,
+          "olhmhlhmhlmdo"
+        ],
+        [
+          1,
+          6,
+          "olhmhlhmhlmdo"
+        ],
+        [
+          1,
+          7,
+          "olhmhlhmhlmdo"
+        ],
+        [
+          2,
+          8,
+          "olhmhlhmhddo"
+        ],
+        [
+          3,
+          9,
+          "olhmhlhmhdo"
+        ],
+        [
+          4,
+          10,
+          "olhmhlhmmdo"
+        ],
+        [
+          5,
+          11,
+          "olhmhlddo"
+        ],
+        [
+          6,
+          12,
+          "olmlddo"
+        ],
+        [
+          7,
+          13,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "name": "Warm Fur",
+      "family": "F073",
+      "category": "common_specific",
+      "modelId": 641292,
+      "form": "An irregular laid-flat cinnamon pelt swatch, shaggy tapered lower edge and pale fur tuft over a darker cut hide corner.",
+      "palette": {
+        "o": "553c34",
+        "d": "8d5c40",
+        "m": "bd8457",
+        "l": "d6a56b",
+        "h": "f0cd8e",
+        "p": "f7e4b6"
+      },
+      "runs": [
+        [
+          9,
+          2,
+          "ooo"
+        ],
+        [
+          8,
+          3,
+          "oohplo"
+        ],
+        [
+          6,
+          4,
+          "ophhlloo"
+        ],
+        [
+          4,
+          5,
+          "oophhllmdo"
+        ],
+        [
+          3,
+          6,
+          "ophhllmddo"
+        ],
+        [
+          3,
+          7,
+          "olhmlmddo"
+        ],
+        [
+          2,
+          8,
+          "olmlmmddoo"
+        ],
+        [
+          1,
+          9,
+          "olmlmddodoo"
+        ],
+        [
+          1,
+          10,
+          "olmlmdoo.oo"
+        ],
+        [
+          1,
+          11,
+          "omlmdoo"
+        ],
+        [
+          1,
+          12,
+          "omdoo"
+        ],
+        [
+          2,
+          13,
+          "odoo"
+        ],
+        [
+          3,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Softfelt Tuft",
+      "family": "F074",
+      "category": "common_specific",
+      "modelId": 641296,
+      "form": "A soft pale pink felt pad with two fluffy low overlapping scalloped puffs and a visibly flattened underside, not long fur.",
+      "palette": {
+        "o": "63505c",
+        "d": "a47c8b",
+        "m": "c4a1aa",
+        "l": "dfc0c5",
+        "h": "f3dce0",
+        "p": "fff0e8"
+      },
+      "runs": [
+        [
+          5,
+          4,
+          "oooo"
+        ],
+        [
+          3,
+          5,
+          "oolhloo.ooo"
+        ],
+        [
+          2,
+          6,
+          "olhplhlohlho"
+        ],
+        [
+          1,
+          7,
+          "olhphlhlhphlo"
+        ],
+        [
+          1,
+          8,
+          "olhhllhlhhlmdo"
+        ],
+        [
+          1,
+          9,
+          "olhllmllhlmddo"
+        ],
+        [
+          2,
+          10,
+          "olllmmmlmmddo"
+        ],
+        [
+          2,
+          11,
+          "ommmddddmddo"
+        ],
+        [
+          3,
+          12,
+          "oddmddddddo"
+        ],
+        [
+          5,
+          13,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Scree Meal",
+      "family": "F076",
+      "category": "common_specific",
+      "modelId": 641304,
+      "form": "Broad low ochre gravel meal pile, granules broken into coarse contrasting flat clusters along a shallow mound.",
+      "palette": {
+        "o": "514637",
+        "d": "87734e",
+        "m": "ad955f",
+        "l": "d0b77a",
+        "h": "e8d4a1",
+        "s": "9e824f"
+      },
+      "runs": [
+        [
+          7,
+          7,
+          "oooo"
+        ],
+        [
+          4,
+          8,
+          "ooolhmoo"
+        ],
+        [
+          2,
+          9,
+          "olhmhllmlddoo"
+        ],
+        [
+          1,
+          10,
+          "olhmmlhmlmddo"
+        ],
+        [
+          1,
+          11,
+          "omlhmmlhmmddo"
+        ],
+        [
+          2,
+          12,
+          "oddmdddddddo"
+        ],
+        [
+          4,
+          13,
+          "ooooooooo"
+        ]
+      ]
+    }
+  ]
+}

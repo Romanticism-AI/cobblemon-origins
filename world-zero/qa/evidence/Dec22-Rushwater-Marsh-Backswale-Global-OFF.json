@@ -1,0 +1,544 @@
+{
+  "archive": "634e863b772e1933a68f5a5699ff2c46e35365c79398818dcf4c0e770924f601",
+  "base": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "byRealm": {
+    "Articuno": 24,
+    "Moltres": 24,
+    "Zapdos": 24
+  },
+  "changedPackets": [
+    89,
+    90,
+    121,
+    122
+  ],
+  "nativeChunks": 16909,
+  "nativePlayed": false,
+  "newBankHomeDistances": {
+    "marshObserver": 656,
+    "shroomishDryBed": 637
+  },
+  "originalFishingBankDistances": [
+    1673,
+    1670
+  ],
+  "physicalSlots": 72,
+  "preservedHomeToBedAndObserverDistances": 144,
+  "preservedSignedDistances": 42,
+  "rawProtectedCellsExact": 19141,
+  "rimewoodBankDistances": [
+    3178,
+    3183
+  ],
+  "rows": [
+    {
+      "exactCellWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6",
+      "homeToBed": 174,
+      "homeToObserver": 165,
+      "realm": "Articuno",
+      "site": "frostpine-hollow"
+    },
+    {
+      "exactCellWitness": "2ce51ec736956fd445eb70b25d3e802ec47b2974c699eb812c9c5bf639258463",
+      "homeToBed": 3424,
+      "homeToObserver": 3416,
+      "realm": "Articuno",
+      "site": "split-ice-wash"
+    },
+    {
+      "exactCellWitness": "3f23bb8e9fde21a1272e15862c14d19d6e860dec9c17c04eb62b49eb193d8571",
+      "homeToBed": 171,
+      "homeToObserver": 165,
+      "realm": "Articuno",
+      "site": "east-hollow-calcite"
+    },
+    {
+      "exactCellWitness": "b438b0a3db22038618a1d201e8f2cde0b22e9c784bdfcf0e0e22e4712fecdfb1",
+      "homeToBed": 299,
+      "homeToObserver": 294,
+      "realm": "Articuno",
+      "site": "frostpine-echo-ledge"
+    },
+    {
+      "exactCellWitness": "a6941931bd7c652e5e7a98af535f0b36dc07a0ff47970beed442a08808a74850",
+      "homeToBed": 3128,
+      "homeToObserver": 3123,
+      "realm": "Articuno",
+      "site": "hangingwater-dry-receiver"
+    },
+    {
+      "exactCellWitness": "cec844d66d2e0b1a828a545f2cde733e145b237edd6d69a64c3574c51f4d9cfd",
+      "homeToBed": 4179,
+      "homeToObserver": 4174,
+      "realm": "Articuno",
+      "site": "whiteout-frozen-seep"
+    },
+    {
+      "exactCellWitness": "89b2aeb1551d59236d6a6964f1bee8bffb00569091a94b6062aceb6c5689261a",
+      "homeToBed": 234,
+      "homeToObserver": 227,
+      "realm": "Articuno",
+      "site": "frostwillow-run-geodude"
+    },
+    {
+      "exactCellWitness": "bfa4b5db9101411f184dd682efa1001d8c980510f4c8913d5febd4cc6a35115f",
+      "homeToBed": 249,
+      "homeToObserver": 242,
+      "realm": "Articuno",
+      "site": "frostwillow-run-igglybuff"
+    },
+    {
+      "exactCellWitness": "ccb69b96c56675a91e5187c144d2479124c98d539e133ef0491790ec618268cf",
+      "homeToBed": 267,
+      "homeToObserver": 260,
+      "realm": "Articuno",
+      "site": "frostwillow-run-pidgey"
+    },
+    {
+      "exactCellWitness": "f4d8bb97c0a7b11f61fe16ef2ba57225f3d77063a4337b1a8e6589d34258597b",
+      "homeToBed": 270,
+      "homeToObserver": 263,
+      "realm": "Articuno",
+      "site": "frostwillow-run-rattata"
+    },
+    {
+      "exactCellWitness": "88bcd74888b5318bf7e5eec7d84024c7bdd1d6ad472ae071e9bfff5bf4f26ed3",
+      "homeToBed": 3173,
+      "homeToObserver": 3165,
+      "realm": "Articuno",
+      "site": "hangingwater-rimewood-abra"
+    },
+    {
+      "exactCellWitness": "af58d2aca0497225d6c37326318331eab0e40d35b35d27c006656abeb4ee4fc3",
+      "homeToBed": 3194,
+      "homeToObserver": 3186,
+      "realm": "Articuno",
+      "site": "hangingwater-rimewood-togepi"
+    },
+    {
+      "exactCellWitness": "efd04df8852595f6b62c18444f8bd035f71c080c916e0ae19f1a48f049085791",
+      "homeToBed": 3212,
+      "homeToObserver": 3204,
+      "realm": "Articuno",
+      "site": "hangingwater-rimewood-snom"
+    },
+    {
+      "exactCellWitness": "8c53373645989ddc527aa39d03808d37e2f0355a26c09deb49ef3ed03e2435a6",
+      "homeToBed": 3215,
+      "homeToObserver": 3207,
+      "realm": "Articuno",
+      "site": "hangingwater-rimewood-rufflet"
+    },
+    {
+      "exactCellWitness": "2fd5d93a881510781512cd6ddd9933902a83e8c3c7a12597b74caef0df84c542",
+      "homeToBed": 4838,
+      "homeToObserver": 4846,
+      "realm": "Articuno",
+      "site": "calcite-breach-snorunt"
+    },
+    {
+      "exactCellWitness": "eae2ec5f7716515dfec17129adc25b899fb24e4935ea46671b01e67cfb176d8b",
+      "homeToBed": 4924,
+      "homeToObserver": 4916,
+      "realm": "Articuno",
+      "site": "calcite-breach-ralts"
+    },
+    {
+      "exactCellWitness": "dcd5c3f5a71e8fc88c82f975d9dc24f748fdad099c61b4b648e9a38ba92c0b63",
+      "homeToBed": 3682,
+      "homeToObserver": 3674,
+      "realm": "Articuno",
+      "site": "needlewind-tarns-sneasel"
+    },
+    {
+      "exactCellWitness": "dec909a02492b9ecc3b5c70cd06a813f8f0ecf193b23b25f68c841c346fb3cc6",
+      "homeToBed": 3748,
+      "homeToObserver": 3740,
+      "realm": "Articuno",
+      "site": "needlewind-tarns-zorua"
+    },
+    {
+      "exactCellWitness": "a0990e991c2012a7176d02b3b0b01cd879eddfe200a4a27aaae8ca4223838da0",
+      "homeToBed": 1979,
+      "homeToObserver": 1971,
+      "realm": "Articuno",
+      "site": "moraine-snowmelt-fan-swinub"
+    },
+    {
+      "exactCellWitness": "1ffde097e3a5064feca8cece85fcb191e5bfa82e5b5e8208023c8eb3d6ec3862",
+      "homeToBed": 1981,
+      "homeToObserver": 1973,
+      "realm": "Articuno",
+      "site": "moraine-snowmelt-fan-paras"
+    },
+    {
+      "exactCellWitness": "5b0d4199d3dddca2e41e65b8c147c4a33ad7a1d55bb58f513c189f17fc312d49",
+      "homeToBed": 2003,
+      "homeToObserver": 1995,
+      "realm": "Articuno",
+      "site": "moraine-snowmelt-fan-starly"
+    },
+    {
+      "exactCellWitness": "bb04096dd2a4065f7bb0eb7e13c77c6379bf19d1442084ec38d2670139d4cc91",
+      "homeToBed": 3500,
+      "homeToObserver": 3508,
+      "realm": "Articuno",
+      "site": "iceglass-bergmite-2"
+    },
+    {
+      "exactCellWitness": "7e448cd15f50077138f3f6781534268e1ae3a769dce2c15ea93a0406fa58c697",
+      "homeToBed": 3740,
+      "homeToObserver": 3782,
+      "realm": "Articuno",
+      "site": "needlewind-sneasel-2"
+    },
+    {
+      "exactCellWitness": "6eabdf7ecb7b38091219cc6f6543266b5f36e2ee3f9814184732bd493088ca5f",
+      "homeToBed": 4336,
+      "homeToObserver": 4328,
+      "realm": "Articuno",
+      "site": "whiteout-snorunt-2"
+    },
+    {
+      "exactCellWitness": "1be418aee413e625d89a6d99b915c644ddd5164cd9c5cbb16e537460f98d26c0",
+      "homeToBed": 644,
+      "homeToObserver": 634,
+      "realm": "Zapdos",
+      "site": "rushwater-flats"
+    },
+    {
+      "exactCellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+      "homeToBed": 1105,
+      "homeToObserver": 1103,
+      "realm": "Zapdos",
+      "site": "reedlock-fen-floodgate"
+    },
+    {
+      "exactCellWitness": "b4c874da92cc19f425796c30496c31dafc937dc31ea56e2be613480e3afb37c1",
+      "homeToBed": 198,
+      "homeToObserver": 190,
+      "realm": "Zapdos",
+      "site": "leegrass-moss-seam"
+    },
+    {
+      "exactCellWitness": "76e8825461d95052434a1dbf05f165f6da9353737b2c25ce2bfe76474a8f157a",
+      "homeToBed": 2769,
+      "homeToObserver": 2761,
+      "realm": "Zapdos",
+      "site": "fulgar-training-terrace"
+    },
+    {
+      "exactCellWitness": "51d02c87594a9a5c21593be0f8c66a649068797eaa38a0557a29401bbe6ca572",
+      "homeToBed": 250,
+      "homeToObserver": 243,
+      "realm": "Zapdos",
+      "site": "reedwind-meadows-geodude"
+    },
+    {
+      "exactCellWitness": "e0884b16aa2852589926758ae31b8c7b07b23c4fa8085cbc3e5283d4e4b5ac45",
+      "homeToBed": 267,
+      "homeToObserver": 260,
+      "realm": "Zapdos",
+      "site": "reedwind-meadows-igglybuff"
+    },
+    {
+      "exactCellWitness": "8acdc6742394b577d79fa651644018f5e7b39de29e1559a17248eac3c2f32350",
+      "homeToBed": 274,
+      "homeToObserver": 267,
+      "realm": "Zapdos",
+      "site": "reedwind-meadows-pidgey"
+    },
+    {
+      "exactCellWitness": "e323a7bbc14899e20b8cb92e90966ec1dd0cd87b058e39ea298d279f6083f901",
+      "homeToBed": 288,
+      "homeToObserver": 281,
+      "realm": "Zapdos",
+      "site": "reedwind-meadows-rattata"
+    },
+    {
+      "exactCellWitness": "f8384a7bbf3179a4a72ff0d1adf8fa16f1f8219f0bf013b9a5d0835ad38d8110",
+      "homeToBed": 2714,
+      "homeToObserver": 2706,
+      "realm": "Zapdos",
+      "site": "gale-reed-commons-budew"
+    },
+    {
+      "exactCellWitness": "5953a8e77d01b229cda9e4f157200222c83fee8a5fe25a25e1ff631dd524a914",
+      "homeToBed": 2737,
+      "homeToObserver": 2729,
+      "realm": "Zapdos",
+      "site": "gale-reed-commons-oddish"
+    },
+    {
+      "exactCellWitness": "e864a6caacf835d044418b577ea6dab2ed9b8f23e19ece42cc0f4c00ceae75f2",
+      "homeToBed": 2753,
+      "homeToObserver": 2745,
+      "realm": "Zapdos",
+      "site": "gale-reed-commons-mareep"
+    },
+    {
+      "exactCellWitness": "5d3ee21c152171af4aa74314cd97f5c9f27f7ef1debbb70eeef3f085c9a930e9",
+      "homeToBed": 2757,
+      "homeToObserver": 2749,
+      "realm": "Zapdos",
+      "site": "gale-reed-commons-riolu"
+    },
+    {
+      "exactCellWitness": "be6e780dc8d6d42bc529abcc4d5b0e1250ff8a5e27f6eeb47bdb81b0beda654e",
+      "homeToBed": 5499,
+      "homeToObserver": 5507,
+      "realm": "Zapdos",
+      "site": "galespine-high-pasture-shinx"
+    },
+    {
+      "exactCellWitness": "aabbbff799c923c65e9fa412a6b16bebf026713e1914463f5f35b7ab3c226c78",
+      "homeToBed": 5571,
+      "homeToObserver": 5579,
+      "realm": "Zapdos",
+      "site": "galespine-high-pasture-scyther"
+    },
+    {
+      "exactCellWitness": "a315429de37ced27cf46164955b96af6a5f6e62c43940b38d054f1c04db5b95b",
+      "homeToBed": 5519,
+      "homeToObserver": 5511,
+      "realm": "Zapdos",
+      "site": "galespine-high-pasture-croagunk"
+    },
+    {
+      "exactCellWitness": "a134c644ed2e5df3bcc8075b81e589ab7140d5500bec77707a0b206ba4064213",
+      "homeToBed": 6008,
+      "homeToObserver": 6016,
+      "realm": "Zapdos",
+      "site": "thunderhead-scree-rookidee"
+    },
+    {
+      "exactCellWitness": "768e37d05858e84622f9edc167351fd4aacd47265fc9f3d99a1785cca9a27df3",
+      "homeToBed": 4086,
+      "homeToObserver": 4094,
+      "realm": "Zapdos",
+      "site": "fulgar-riolu-2"
+    },
+    {
+      "exactCellWitness": "64024d6ee1f8a453823c476a0c91dddad9b05c91d087dc5db38d92546dc31f76",
+      "homeToBed": 5535,
+      "homeToObserver": 5527,
+      "realm": "Zapdos",
+      "site": "galespine-croagunk-2"
+    },
+    {
+      "exactCellWitness": "eda083867047844ac04010bf7fd17ea7ff182a9167577e692a7160a80c447a55",
+      "homeToBed": 5556,
+      "homeToObserver": 5564,
+      "realm": "Zapdos",
+      "site": "galespine-shinx-2"
+    },
+    {
+      "exactCellWitness": "47154d9e15fb761dc63f846d5b1317ffec20d7e5b0fe9aabcf7d94d4ce3fef9d",
+      "homeToBed": 5577,
+      "homeToObserver": 5569,
+      "realm": "Zapdos",
+      "site": "galespine-shinx-3"
+    },
+    {
+      "exactCellWitness": "dcc7650ebb997f2a1c50b34cda6072bf222a0e5b2827d369b8d9527484057a67",
+      "homeToBed": 4049,
+      "homeToObserver": 4041,
+      "realm": "Zapdos",
+      "site": "fulgar-leeward-basin-riolu"
+    },
+    {
+      "exactCellWitness": "9915d92d46e077b9025a934412b06d2a6027d6eca464c95878f95fa13a97106f",
+      "homeToBed": 4054,
+      "homeToObserver": 4046,
+      "realm": "Zapdos",
+      "site": "fulgar-leeward-basin-croagunk"
+    },
+    {
+      "exactCellWitness": "60fc686031c725eb8fbb0db0ca9ba10280218fca5ccfee9f163f93b519e3b926",
+      "homeToBed": 4086,
+      "homeToObserver": 4078,
+      "realm": "Zapdos",
+      "site": "fulgar-leeward-basin-shinx"
+    },
+    {
+      "exactCellWitness": "2cd045cf31e4501828858f51a05a399c7f643c3e510e862118bc23993fcc4731",
+      "homeToBed": 4085,
+      "homeToObserver": 4077,
+      "realm": "Zapdos",
+      "site": "fulgar-leeward-basin-mareep"
+    },
+    {
+      "exactCellWitness": "a8fa9f51ba50103885cbc1a45d5bddfa793791b3d9a47e5f2e316ed75da927f9",
+      "homeToBed": 240,
+      "homeToObserver": 236,
+      "realm": "Moltres",
+      "site": "ember-scrape"
+    },
+    {
+      "exactCellWitness": "a452753f3b0314a001d0e747b1681a59ef2ee1b3e30f6029821845ffdffe3269",
+      "homeToBed": 73,
+      "homeToObserver": 65,
+      "realm": "Moltres",
+      "site": "splitweir-silt-verge"
+    },
+    {
+      "exactCellWitness": "64e01c04c5120c0c0e805e05c4bd36ba4c741e13ebfdac8dabc0847cb1683dec",
+      "homeToBed": 2678,
+      "homeToObserver": 2669,
+      "realm": "Moltres",
+      "site": "quarry-warm-lee"
+    },
+    {
+      "exactCellWitness": "15ab326e68bad0e5b5448cb305c894a4d07f5d17a16d8afe0a2efa21fb34198b",
+      "homeToBed": 5797,
+      "homeToObserver": 5788,
+      "realm": "Moltres",
+      "site": "kilnward-rise"
+    },
+    {
+      "exactCellWitness": "d554a74b47938d8774c0159aee3cac6774d141404ed9de8a1c634c6443613052",
+      "homeToBed": 102,
+      "homeToObserver": 95,
+      "realm": "Moltres",
+      "site": "emberthorn-wash-geodude"
+    },
+    {
+      "exactCellWitness": "cd611d41a170847c35bb3e3105a4eea3550dd998fca58cf26ddc72ceed2d0338",
+      "homeToBed": 116,
+      "homeToObserver": 109,
+      "realm": "Moltres",
+      "site": "emberthorn-wash-igglybuff"
+    },
+    {
+      "exactCellWitness": "575425cd5bc1dc48e0347ecd946a8be09231d5c298ab35fdb08df37b0386934e",
+      "homeToBed": 133,
+      "homeToObserver": 126,
+      "realm": "Moltres",
+      "site": "emberthorn-wash-pidgey"
+    },
+    {
+      "exactCellWitness": "e410da2d6712e387a2a9867cb7692409cb3d172f6d5b230a3d9b6a74eac3f26b",
+      "homeToBed": 134,
+      "homeToObserver": 127,
+      "realm": "Moltres",
+      "site": "emberthorn-wash-rattata"
+    },
+    {
+      "exactCellWitness": "01f1c92991c68dabcaf1fbb31c7d659e0d33a5d4fbf06deac8b97da8dba2110f",
+      "homeToBed": 2726,
+      "homeToObserver": 2718,
+      "realm": "Moltres",
+      "site": "blackglass-cinderwood-ekans"
+    },
+    {
+      "exactCellWitness": "c028b7c5e8df2e64ba0c84c56b126c4290faa79806fbb1c000dec0d1381ff315",
+      "homeToBed": 2738,
+      "homeToObserver": 2730,
+      "realm": "Moltres",
+      "site": "blackglass-cinderwood-cyndaquil"
+    },
+    {
+      "exactCellWitness": "ff2698f1f1c1b76173e749914d7bb72a6f7a92c8eca9885ba5377c060cb8781f",
+      "homeToBed": 2760,
+      "homeToObserver": 2752,
+      "realm": "Moltres",
+      "site": "blackglass-cinderwood-nacli"
+    },
+    {
+      "exactCellWitness": "b8760e068b8b825210a4b2357d32be07465dbb161285fe13a4815e058981d112",
+      "homeToBed": 2759,
+      "homeToObserver": 2751,
+      "realm": "Moltres",
+      "site": "blackglass-cinderwood-growlithe"
+    },
+    {
+      "exactCellWitness": "99579310e63dd42f8c25de8ddff70085981fa5e52d0086c0b4fac2968aa18d2e",
+      "homeToBed": 6152,
+      "homeToObserver": 6160,
+      "realm": "Moltres",
+      "site": "ashen-crown-shoulders-rhyhorn"
+    },
+    {
+      "exactCellWitness": "59beb8ac12099fcf320727ffa059955ec52c674233de0e5ec16c3705a6a8d491",
+      "homeToBed": 5201,
+      "homeToObserver": 5209,
+      "realm": "Moltres",
+      "site": "embercrust-ravines-gible"
+    },
+    {
+      "exactCellWitness": "6a8dc3566e3ed92718bf683aad34eb6a5127bfad1157d5b3b314720baa9b3775",
+      "homeToBed": 5276,
+      "homeToObserver": 5284,
+      "realm": "Moltres",
+      "site": "embercrust-ravines-houndour"
+    },
+    {
+      "exactCellWitness": "70aa95493b3c65686ceab9f74989c1006366ce4b5cba68430e2d806ab5300086",
+      "homeToBed": 5228,
+      "homeToObserver": 5220,
+      "realm": "Moltres",
+      "site": "embercrust-ravines-larvitar"
+    },
+    {
+      "exactCellWitness": "ef26febb9e6e01ab430704d62341ddff253502d8aa6cc120f35173f23ffe18ba",
+      "homeToBed": 2612,
+      "homeToObserver": 2620,
+      "realm": "Moltres",
+      "site": "warmlee-charmander-2"
+    },
+    {
+      "exactCellWitness": "aadb30150004ad7964ebe16110a0d4aed28499078217a3a894417ad6f1c29376",
+      "homeToBed": 2668,
+      "homeToObserver": 2660,
+      "realm": "Moltres",
+      "site": "warmlee-ekans-2"
+    },
+    {
+      "exactCellWitness": "18ea9673e18d9097172175b66d5c838f0e4a19144fcfad686beb14963743b8e2",
+      "homeToBed": 2728,
+      "homeToObserver": 2720,
+      "realm": "Moltres",
+      "site": "warmlee-numel-2"
+    },
+    {
+      "exactCellWitness": "6b71cbbe2f5dedeac187064b13c19dd52058564ae4f5694708091e89c52b87b5",
+      "homeToBed": 2764,
+      "homeToObserver": 2772,
+      "realm": "Moltres",
+      "site": "warmlee-charmander-3"
+    },
+    {
+      "exactCellWitness": "05b419185ca5e01d57e50729d71203d2b95cf13d7b0f346f63c30b13e40f2ca7",
+      "homeToBed": 1960,
+      "homeToObserver": 1952,
+      "realm": "Moltres",
+      "site": "cinderline-west-ash-fan-numel"
+    },
+    {
+      "exactCellWitness": "a5d1f41b72e955ae16d797a2a1d27f26529eeb604407949c716483d5bc74934f",
+      "homeToBed": 1967,
+      "homeToObserver": 1959,
+      "realm": "Moltres",
+      "site": "cinderline-west-ash-fan-ekans"
+    },
+    {
+      "exactCellWitness": "80e43fccc960ee52f2d5023f1e8f47edba8d5649a4b1e7915440788d4dfe12bc",
+      "homeToBed": 1995,
+      "homeToObserver": 1987,
+      "realm": "Moltres",
+      "site": "cinderline-west-ash-fan-charmander"
+    },
+    {
+      "exactCellWitness": "891bbfae74ead9d1c0c36f36d95b2f9980e0deea81bcfd651835615f7b6ce023",
+      "homeToBed": 1999,
+      "homeToObserver": 1991,
+      "realm": "Moltres",
+      "site": "cinderline-west-ash-fan-torchic"
+    }
+  ],
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false,
+  "waterDryFeetForbidden": 228,
+  "waterSources": 228
+}

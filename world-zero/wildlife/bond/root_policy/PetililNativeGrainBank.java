@@ -12,11 +12,12 @@ final class PetililNativeGrainBank{
     private UUID account;private class_3218 physicalWorld;private SouthernDirectCooldownLedger custody;
     private final Window window=new Window();
     static final class Window{
-        private int count,expires=-1;
-        void advance(int t){if(t>=expires){count=0;expires=-1;}}
-        void gain(int t){advance(t);count=next(count);expires=t+360;}
+        private int count,expires=-1;private long revision;
+        void advance(int t){if(t>=expires&&count>0){count=0;expires=-1;revision++;}}
+        void gain(int t){advance(t);count=next(count);expires=t+360;revision++;}
         int count(){return count;}
-        void clear(){count=0;expires=-1;}
+        long revision(){return revision;}
+        void clear(){if(count!=0||expires!=-1)revision++;count=0;expires=-1;}
     }
     private boolean terminal;
     private final Set<NativeWildDamageEvidence.FieldKey> damage=new HashSet<>();
@@ -31,6 +32,17 @@ final class PetililNativeGrainBank{
         if(owner==null||world==null||ledger==null||owner.method_37908()!=world||!world.method_8503().method_18854()||world.method_8503().method_3780()!=t)return false;
         var id=owner.method_5667();if(account!=null&&(!account.equals(id)||physicalWorld!=world||custody!=ledger))return false;
         if(!advance(s,t))return false;account=id;physicalWorld=world;custody=ledger;return true;
+    }
+    static final class Snapshot{
+        private final PetililNativeGrainBank bank;private final NativeSouthernDirect.Scope scope;private final long revision;private final int count;
+        private Snapshot(PetililNativeGrainBank b,NativeSouthernDirect.Scope s,long r,int n){bank=b;scope=s;revision=r;count=n;}
+        int count(){return count;}
+    }
+    Snapshot snapshot(NativeSouthernDirect.Scope s,int t){return advance(s,t)?new Snapshot(this,s,window.revision(),window.count()):null;}
+    boolean still(Snapshot x,NativeSouthernDirect.Scope s,int t){return x!=null&&x.bank==this&&advance(s,t)&&x.scope.same(scope)&&x.revision==window.revision()&&x.count==window.count();}
+    boolean spend(Snapshot x,NativeSouthernDirect.Scope s,NativePetililWard.SpendProof proof,int t){
+        if(proof==null||proof.tick()!=t||x==null||proof.count()!=x.count||!still(x,s,t)||proof.owner()==null||!proof.owner().method_5667().equals(account)||proof.head()==null||proof.head().source()!=SouthernSupportWardBank.Source.INFUSION||proof.head().seat().donorActor()!=proof.owner())return false;
+        window.clear();return true;
     }
     static int next(int count){return count<0||count>3?-1:Math.min(3,count+1);}
     private boolean earned(NativeSouthernDirect.Scope s,class_3222 owner,class_3218 w,SouthernDirectCooldownLedger l,int t)throws IOException{

@@ -1,0 +1,265 @@
+{
+  "comparisonBoardSHA256": "01bd45649448ddaabe3c2e69473e556a30fbb7bd70b929bebbfa73c7f7e9a72f",
+  "items": {
+    "Dewspun Cord": {
+      "candidatePNG_SHA256": "f4cf7a9b6dc09e8422b395c996a0cdacb360a5c23b31ea7a21d2e1cadb9132b7",
+      "category": "rare_signature",
+      "editorialDecision": "Pale green cord and distinct blue bead; generic lasso read remains and two pair overlaps increase.",
+      "fallback": 641223,
+      "identity": "origins:drop_f055_dewspun_cord",
+      "modelId": 641222,
+      "priorQualityHold": "Open loop may resemble a curved bone or hook; the dew bead is clearer enlarged.",
+      "priorRGBA_SHA256": "e8f5b1030315d66d7144387975df86c73d1e511e2fcb27c7724bb6807b28db0a",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F055",
+      "visualApproval": false
+    },
+    "Dune Fiber": {
+      "candidatePNG_SHA256": "668c400d47a053452bb0a7cd53bf8a365fb7bb86956180d342c374dc1cb03f15",
+      "category": "common_shared",
+      "editorialDecision": "Loose dry fan visibly split into three tips; may still read reeds, and shape overlap with Tacking Silk/Dewspun Cord worsens.",
+      "fallback": 640009,
+      "identity": "origins:drop_shared_dune_fiber",
+      "modelId": 640008,
+      "priorQualityHold": "Forked dry fiber silhouette is close to other fibrous drops.",
+      "priorRGBA_SHA256": "bc81220ce802ed1cafbcb7037ff1dcd61fcc1dd4cf73e20012482b5df19c39ea",
+      "sharedFamilyNotExclusive": true,
+      "sourceDrawingFamily": "F082",
+      "visualApproval": false
+    },
+    "Frost Silk": {
+      "candidatePNG_SHA256": "72efb66a77fde2c5474fdd5d333d8da0cbdd21f11b035a919a737f5d9ea9c544",
+      "category": "common_specific",
+      "editorialDecision": "Elongated oval open hank with pale parallel strands and trailing end; may read lasso at native size.",
+      "fallback": 641093,
+      "identity": "origins:drop_f023_frost_silk",
+      "modelId": 641092,
+      "priorQualityHold": "Open loop reads as a generic thread hank; frost identity depends on palette.",
+      "priorRGBA_SHA256": "e26334eec75af14f60be68ac8603d7b5139be8e632e7248fc791329e5c7071fc",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F023",
+      "visualApproval": false
+    },
+    "Heat-Treated Fiber": {
+      "candidatePNG_SHA256": "9954a06f5e14ea9ec62f102044faa8dec7cdb00ce77ea49a830500501256d024",
+      "category": "common_shared",
+      "editorialDecision": "Thick twisted zig-zag with dark cut end; can read stylized lightning. Shape-only overlap with Dewspun Cord worsens; both remain held.",
+      "fallback": 640017,
+      "identity": "origins:drop_shared_heat_treated_fiber",
+      "modelId": 640016,
+      "priorQualityHold": "General curled strand; scorch detail remains small at 1\u00d7.",
+      "priorRGBA_SHA256": "961a0338dac097f80856ab4801da44cfb5e6b5e3448bd85b77835f616e43c6ea",
+      "sharedFamilyNotExclusive": true,
+      "sourceDrawingFamily": "F080",
+      "visualApproval": false
+    },
+    "Spore Fiber": {
+      "candidatePNG_SHA256": "80e5fadbc1d81de48269f5f09390564d6d3d7aaf363931c29fcc0a6021487434",
+      "category": "common_specific",
+      "editorialDecision": "Low asymmetric branch with three visible green spore heads. First read can still resemble a twig.",
+      "fallback": 641349,
+      "identity": "origins:drop_f087_spore_fiber",
+      "modelId": 641348,
+      "priorQualityHold": "Green tips are tiny; outline remains close to Dune Fiber.",
+      "priorRGBA_SHA256": "f866c1e6d166ccf57431457461ce6700dd09f0bf3c7424e8f08cdd2b44d6fccd",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F087",
+      "visualApproval": false
+    },
+    "Tacking Silk": {
+      "candidatePNG_SHA256": "a303ee88067c16901f275fb95cdf92bb00bffc984098d136776ffcd987ab0fc6",
+      "category": "common_specific",
+      "editorialDecision": "Compact adhesive skein and small trailing tack point; exact silk vs a knot remains unclear at 1x.",
+      "fallback": 641177,
+      "identity": "origins:drop_f044_tacking_silk",
+      "modelId": 641176,
+      "priorQualityHold": "Hooked pink coil remains close to other silk materials at native size.",
+      "priorRGBA_SHA256": "78b0b26d9b2db57cbdb26830db6a5e93b7669b062874f7aa627359db04940d1e",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F044",
+      "visualApproval": false
+    },
+    "Tension Fiber": {
+      "candidatePNG_SHA256": "2243e63d74d3061ea73b7f0f5f902378874d819bb6189b341ed59a1fb173ad43",
+      "category": "common_specific",
+      "editorialDecision": "Retain prior narrow fiber as editorial preference: new three taut strands are distinct but read like ladder/woven band; alternative only.",
+      "fallback": 641185,
+      "identity": "origins:drop_f046_tension_fiber",
+      "modelId": 641184,
+      "priorQualityHold": "Separated strands improve texture but still read as a generic cord/material.",
+      "priorRGBA_SHA256": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F046",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "7a07a185f810ddf8def51f9ca32fc3deb8e6811d1cf506264d9df4d61cdc22ff",
+  "metrics": [
+    {
+      "a": "Dune Fiber",
+      "b": "Heat-Treated Fiber",
+      "newMaximumShiftedJaccard": 0.537037,
+      "oldMaximumShiftedJaccard": 0.73494,
+      "reduced": true
+    },
+    {
+      "a": "Dune Fiber",
+      "b": "Frost Silk",
+      "newMaximumShiftedJaccard": 0.483607,
+      "oldMaximumShiftedJaccard": 0.605769,
+      "reduced": true
+    },
+    {
+      "a": "Dune Fiber",
+      "b": "Tacking Silk",
+      "newMaximumShiftedJaccard": 0.547009,
+      "oldMaximumShiftedJaccard": 0.533333,
+      "reduced": false
+    },
+    {
+      "a": "Dune Fiber",
+      "b": "Tension Fiber",
+      "newMaximumShiftedJaccard": 0.422018,
+      "oldMaximumShiftedJaccard": 0.756098,
+      "reduced": true
+    },
+    {
+      "a": "Dune Fiber",
+      "b": "Dewspun Cord",
+      "newMaximumShiftedJaccard": 0.634615,
+      "oldMaximumShiftedJaccard": 0.606383,
+      "reduced": false
+    },
+    {
+      "a": "Dune Fiber",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.558559,
+      "oldMaximumShiftedJaccard": 0.845238,
+      "reduced": true
+    },
+    {
+      "a": "Heat-Treated Fiber",
+      "b": "Frost Silk",
+      "newMaximumShiftedJaccard": 0.357143,
+      "oldMaximumShiftedJaccard": 0.539216,
+      "reduced": true
+    },
+    {
+      "a": "Heat-Treated Fiber",
+      "b": "Tacking Silk",
+      "newMaximumShiftedJaccard": 0.379032,
+      "oldMaximumShiftedJaccard": 0.480392,
+      "reduced": true
+    },
+    {
+      "a": "Heat-Treated Fiber",
+      "b": "Tension Fiber",
+      "newMaximumShiftedJaccard": 0.464646,
+      "oldMaximumShiftedJaccard": 0.675,
+      "reduced": true
+    },
+    {
+      "a": "Heat-Treated Fiber",
+      "b": "Dewspun Cord",
+      "newMaximumShiftedJaccard": 0.616162,
+      "oldMaximumShiftedJaccard": 0.58427,
+      "reduced": false
+    },
+    {
+      "a": "Heat-Treated Fiber",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.393162,
+      "oldMaximumShiftedJaccard": 0.686047,
+      "reduced": true
+    },
+    {
+      "a": "Frost Silk",
+      "b": "Tacking Silk",
+      "newMaximumShiftedJaccard": 0.660714,
+      "oldMaximumShiftedJaccard": 0.68932,
+      "reduced": true
+    },
+    {
+      "a": "Frost Silk",
+      "b": "Tension Fiber",
+      "newMaximumShiftedJaccard": 0.311475,
+      "oldMaximumShiftedJaccard": 0.554455,
+      "reduced": true
+    },
+    {
+      "a": "Frost Silk",
+      "b": "Dewspun Cord",
+      "newMaximumShiftedJaccard": 0.434426,
+      "oldMaximumShiftedJaccard": 0.64,
+      "reduced": true
+    },
+    {
+      "a": "Frost Silk",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.471074,
+      "oldMaximumShiftedJaccard": 0.584906,
+      "reduced": true
+    },
+    {
+      "a": "Tacking Silk",
+      "b": "Tension Fiber",
+      "newMaximumShiftedJaccard": 0.355932,
+      "oldMaximumShiftedJaccard": 0.466019,
+      "reduced": true
+    },
+    {
+      "a": "Tacking Silk",
+      "b": "Dewspun Cord",
+      "newMaximumShiftedJaccard": 0.548673,
+      "oldMaximumShiftedJaccard": 0.564356,
+      "reduced": true
+    },
+    {
+      "a": "Tacking Silk",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.483333,
+      "oldMaximumShiftedJaccard": 0.557692,
+      "reduced": true
+    },
+    {
+      "a": "Tension Fiber",
+      "b": "Dewspun Cord",
+      "newMaximumShiftedJaccard": 0.475248,
+      "oldMaximumShiftedJaccard": 0.62069,
+      "reduced": true
+    },
+    {
+      "a": "Tension Fiber",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.475728,
+      "oldMaximumShiftedJaccard": 0.705882,
+      "reduced": true
+    },
+    {
+      "a": "Dewspun Cord",
+      "b": "Spore Fiber",
+      "newMaximumShiftedJaccard": 0.518182,
+      "oldMaximumShiftedJaccard": 0.56701,
+      "reduced": true
+    }
+  ],
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "priorPackModified": false,
+  "priorPins": {
+    "all153ReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e",
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480"
+  },
+  "reviewArchiveSHA256": "5f1519e4386c254b895364fee7a1853cd8a8fb058cc3ffb96672931a3ba595ec",
+  "reviewOnly": true,
+  "schema": "origins/stage33-fiber-native-form-off/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "item/dried_kelp": "0ad7fd2bea0a736be8185f150cd95d34c61b8f0aa5c4f320d3fee0fd61ddb157",
+    "item/feather": "56513599c70b5da268ebf37e3245ef1f0fc9645a8b654aedd69069ec2f757513",
+    "item/lead": "8970ef231b71a4aec68b56d77d4bab27d69fdeb59e4a5faa6c837c3ccc9f87a5",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da",
+    "item/wheat": "9ed5d3338d238528fa04c9fd86bd1e5f87a194576eed3f5e6bb86dcf18470039"
+  },
+  "targetedTests": 3
+}

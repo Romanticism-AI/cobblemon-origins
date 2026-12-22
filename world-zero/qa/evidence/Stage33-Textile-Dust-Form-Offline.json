@@ -1,0 +1,267 @@
+{
+  "comparisonBoardSHA256": "9d4cb27a5a13e801b9c2f096885cf782d867d7d48ac06877a0bfa425061bb594",
+  "items": {
+    "Coiled Fleece": {
+      "candidatePNG_SHA256": "81348a4b75ed29649a004a61310d70ea07d052f523dee156d27b10a299ecdfec",
+      "category": "common_specific",
+      "editorialDecision": "Compact visible fleece curl, distinct from softfelt cloud. May read wool roll or curl rather than exact material.",
+      "fallback": 641193,
+      "identity": "origins:drop_f048_coiled_fleece",
+      "modelId": 641192,
+      "priorQualityHold": "Rounded clump with curling strands may resemble generic fur.",
+      "priorRGBA_SHA256": "9f4614d703f726b79f819c096a29399a40075de9e89bc5a90629de22fc975a50",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F048",
+      "visualApproval": false
+    },
+    "Conductive Tuft": {
+      "candidatePNG_SHA256": "8e64189b8297d2ba451fabc7ec4256f7fa07833a119784a20b7a3dfd58e2ecea",
+      "category": "common_specific",
+      "editorialDecision": "Upright pointed dark-rooted bristles rather than a feather; detail can read crown/claw at 1x.",
+      "fallback": 641225,
+      "identity": "origins:drop_f056_conductive_tuft",
+      "modelId": 641224,
+      "priorQualityHold": "Yellow tuft risks reading as generic wool; dark slot weakens conductive detailing.",
+      "priorRGBA_SHA256": "9a3257073d8eeef0bc5060afb54b684739253e0f62ae82febf448b43801cdf0b",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F056",
+      "visualApproval": false
+    },
+    "Gill Pulp": {
+      "candidatePNG_SHA256": "e6d21df6cf87a637a89154d7adfba5fd06148f9dd1e9e74557b3de440d979e28",
+      "category": "common_specific",
+      "editorialDecision": "Fan-shaped fungus-gill segment with actual radial broad stripes vs generic pulp. May read shell at native scale.",
+      "fallback": 641229,
+      "identity": "origins:drop_f057_gill_pulp",
+      "modelId": 641228,
+      "priorQualityHold": "Soft gill folds could resemble wool or a seed at native size.",
+      "priorRGBA_SHA256": "9dcdf6345dbbbd51ca5df2baf2e39a6245624d9e0a748647419545d4030f1df4",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F057",
+      "visualApproval": false
+    },
+    "Night Pollen": {
+      "candidatePNG_SHA256": "a6c57e62b47efd6f50a348d16a5b4ff795d2513a42de62a54089e0843a8cd17f",
+      "category": "common_specific",
+      "editorialDecision": "Several pale oval grains, pronounced cluster gaps; may still read seed or dust cluster.",
+      "fallback": 641197,
+      "identity": "origins:drop_f049_night_pollen",
+      "modelId": 641196,
+      "priorQualityHold": "Soft pale mound can resemble another dust at native size.",
+      "priorRGBA_SHA256": "1664c516fcf6f608c13d413e5acb89be8eecfe2a8c597b55f05a2e61def47281",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F049",
+      "visualApproval": false
+    },
+    "Scree Meal": {
+      "candidatePNG_SHA256": "dd8732686dcfb734e40a5552497eb6d421f2e5679be1d8e16655206c9d477047",
+      "category": "common_specific",
+      "editorialDecision": "Broader low grit mound with coarse granular patches; may resemble sand or food dust.",
+      "fallback": 641305,
+      "identity": "origins:drop_f076_scree_meal",
+      "modelId": 641304,
+      "priorQualityHold": "Ochre granule mound remains close to Dry Spark Dust; no brightness-only quality approval.",
+      "priorRGBA_SHA256": "bebf67cb06c80c9579ee568aefbb26a47aa7a1aed03d40aff4a0cc79b478ec56",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F076",
+      "visualApproval": false
+    },
+    "Softfelt Tuft": {
+      "candidatePNG_SHA256": "c627bc6583419e7af7a1b4bdb55b6283cf4e1000d52ca434fcc04f20b843efd4",
+      "category": "common_specific",
+      "editorialDecision": "Rounded low doubled plush puff, flattened underside; exact felt texture remains tooltip-level.",
+      "fallback": 641297,
+      "identity": "origins:drop_f074_softfelt_tuft",
+      "modelId": 641296,
+      "priorQualityHold": "Pale round wool/felt silhouette, specificity not reliably visible at 1\u00d7.",
+      "priorRGBA_SHA256": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F074",
+      "visualApproval": false
+    },
+    "Warm Fur": {
+      "candidatePNG_SHA256": "78bb81b2193af5bfa7438120ebcafc27df99236c599ca48a5ef520423972b146",
+      "category": "common_specific",
+      "editorialDecision": "Retain prior ragged pelt as editorial preference: new elongated swatch lowers mask overlap but may read orange feather; alternative only.",
+      "fallback": 641293,
+      "identity": "origins:drop_f073_warm_fur",
+      "modelId": 641292,
+      "priorQualityHold": "Irregular torn edge improved, but material class remains generic without tooltip.",
+      "priorRGBA_SHA256": "9ac03890347d3970cbf58c8bf22db0611d6ef22d0012d209851f3e21ade57888",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F073",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "b22845838c3982ea35ff5ee1f305105fd3a23ff9035c77ace0e4a3579a29fdf5",
+  "metrics": [
+    {
+      "a": "Coiled Fleece",
+      "b": "Night Pollen",
+      "newMaximumShiftedJaccard": 0.622951,
+      "oldMaximumShiftedJaccard": 0.801587,
+      "reduced": true
+    },
+    {
+      "a": "Coiled Fleece",
+      "b": "Conductive Tuft",
+      "newMaximumShiftedJaccard": 0.587302,
+      "oldMaximumShiftedJaccard": 0.711712,
+      "reduced": true
+    },
+    {
+      "a": "Coiled Fleece",
+      "b": "Gill Pulp",
+      "newMaximumShiftedJaccard": 0.818182,
+      "oldMaximumShiftedJaccard": 0.857143,
+      "reduced": true
+    },
+    {
+      "a": "Coiled Fleece",
+      "b": "Warm Fur",
+      "newMaximumShiftedJaccard": 0.543478,
+      "oldMaximumShiftedJaccard": 0.844262,
+      "reduced": true
+    },
+    {
+      "a": "Coiled Fleece",
+      "b": "Softfelt Tuft",
+      "newMaximumShiftedJaccard": 0.740458,
+      "oldMaximumShiftedJaccard": 0.895652,
+      "reduced": true
+    },
+    {
+      "a": "Coiled Fleece",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.52,
+      "oldMaximumShiftedJaccard": 0.808333,
+      "reduced": true
+    },
+    {
+      "a": "Night Pollen",
+      "b": "Conductive Tuft",
+      "newMaximumShiftedJaccard": 0.60396,
+      "oldMaximumShiftedJaccard": 0.666667,
+      "reduced": true
+    },
+    {
+      "a": "Night Pollen",
+      "b": "Gill Pulp",
+      "newMaximumShiftedJaccard": 0.655738,
+      "oldMaximumShiftedJaccard": 0.775,
+      "reduced": true
+    },
+    {
+      "a": "Night Pollen",
+      "b": "Warm Fur",
+      "newMaximumShiftedJaccard": 0.535088,
+      "oldMaximumShiftedJaccard": 0.755725,
+      "reduced": true
+    },
+    {
+      "a": "Night Pollen",
+      "b": "Softfelt Tuft",
+      "newMaximumShiftedJaccard": 0.711712,
+      "oldMaximumShiftedJaccard": 0.813008,
+      "reduced": true
+    },
+    {
+      "a": "Night Pollen",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.617021,
+      "oldMaximumShiftedJaccard": 0.865546,
+      "reduced": true
+    },
+    {
+      "a": "Conductive Tuft",
+      "b": "Gill Pulp",
+      "newMaximumShiftedJaccard": 0.619048,
+      "oldMaximumShiftedJaccard": 0.72549,
+      "reduced": true
+    },
+    {
+      "a": "Conductive Tuft",
+      "b": "Warm Fur",
+      "newMaximumShiftedJaccard": 0.439024,
+      "oldMaximumShiftedJaccard": 0.608333,
+      "reduced": true
+    },
+    {
+      "a": "Conductive Tuft",
+      "b": "Softfelt Tuft",
+      "newMaximumShiftedJaccard": 0.586777,
+      "oldMaximumShiftedJaccard": 0.722222,
+      "reduced": true
+    },
+    {
+      "a": "Conductive Tuft",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.480769,
+      "oldMaximumShiftedJaccard": 0.712963,
+      "reduced": true
+    },
+    {
+      "a": "Gill Pulp",
+      "b": "Warm Fur",
+      "newMaximumShiftedJaccard": 0.496552,
+      "oldMaximumShiftedJaccard": 0.788136,
+      "reduced": true
+    },
+    {
+      "a": "Gill Pulp",
+      "b": "Softfelt Tuft",
+      "newMaximumShiftedJaccard": 0.784615,
+      "oldMaximumShiftedJaccard": 0.888889,
+      "reduced": true
+    },
+    {
+      "a": "Gill Pulp",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.577236,
+      "oldMaximumShiftedJaccard": 0.828829,
+      "reduced": true
+    },
+    {
+      "a": "Warm Fur",
+      "b": "Softfelt Tuft",
+      "newMaximumShiftedJaccard": 0.55303,
+      "oldMaximumShiftedJaccard": 0.796748,
+      "reduced": true
+    },
+    {
+      "a": "Warm Fur",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.546296,
+      "oldMaximumShiftedJaccard": 0.746032,
+      "reduced": true
+    },
+    {
+      "a": "Softfelt Tuft",
+      "b": "Scree Meal",
+      "newMaximumShiftedJaccard": 0.63964,
+      "oldMaximumShiftedJaccard": 0.836207,
+      "reduced": true
+    }
+  ],
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "priorPackModified": false,
+  "priorPins": {
+    "all153ReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e",
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480"
+  },
+  "reviewArchiveSHA256": "b92bff5dd79955e7f164f30fd5c34f18c20041546cbc8013e72522ff1472a506",
+  "reviewOnly": true,
+  "schema": "origins/stage33-textile-dust-native-form-off/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "block/brown_mushroom": "a7e9990f39be45a2f09c0e4b690ee04cf72930e924a3abf5e615153b8d1af931",
+    "block/pink_wool": "ea5d97e12e3d9c95f29d91c944f3409902bb0c5f880024c8c40fc3c464a441b1",
+    "block/white_wool": "66688395b5ddc7f413c2e91ffabd33abfc78e0a870ce0111c45d7d09d9b4e100",
+    "item/glowstone_dust": "00962db45edce6a24fe10364a6408e11af506875a2ffa63a54777c13ccd12989",
+    "item/gunpowder": "e23356d9ff24102af4d9ffb48e319d73f235f8bdca8da92fa3a26cef791d33e1",
+    "item/leather": "7af3f49400e6a71b9695ee304fb8398c50f52204d361ccdd7517e52aeefb5054",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "targetedTests": 3
+}

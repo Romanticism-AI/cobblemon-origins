@@ -75,7 +75,7 @@ public final class FiftyNativeSaveBoundary implements AutoCloseable {
     private boolean closed,reading;
     private FiftyNativeSaveBoundary(MinecraftServer s,class_3218 w,Host h,FiftyRegionalAdmission.Scope scope,UUID boot,FiftyRegionalAdmission.StageReview review,byte[] stageTag,SecretKey stageKey,FiftyStage33NativeInventory.Witness files){server=s;world=w;host=h;this.scope=scope;this.boot=boot;this.stageReview=review;this.stageTag=stageTag.clone();this.stageKey=stageKey;this.files=files;}
     public static synchronized FiftyNativeSaveBoundary armPrivate(boolean requested,MinecraftServer s,class_3218 w,Host h,FiftyRegionalAdmission.StageReview review,byte[] stageTag,SecretKey stageKey,FiftyStage33NativeInventory.Witness files){
-        if(!requested||s==null||w==null||h==null||!runtime(s,w)||!versions()||ACTIVE.containsKey(s))return null;
+        if(!requested||s==null||w==null||h==null||!runtime(s,w)||!versions()||Stage33PopulationModeFence.v2Active(s)||ACTIVE.containsKey(s))return null;
         var scope=h.independentlyReviewedScope(s,w);var boot=h.independentlyReviewedServerBoot(s,w);
         if(scope==null||!scope.exact()||!real(boot)||boot.equals(scope.deployment())||boot.equals(scope.world())||!scope.equals(h.independentlyReviewedScope(s,w))||!boot.equals(h.independentlyReviewedServerBoot(s,w)))return null;
         try{
@@ -92,7 +92,7 @@ public final class FiftyNativeSaveBoundary implements AutoCloseable {
         var x=active(w.method_8503());if(x!=null&&x.world==w)x.observe();
     }
     private boolean scopeCurrent(){
-        try{return !closed&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&boot.equals(host.independentlyReviewedServerBoot(server,world))
+        try{return !closed&&!Stage33PopulationModeFence.v2Active(server)&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&boot.equals(host.independentlyReviewedServerBoot(server,world))
             &&FiftyRegionalAdmission.trustedStage(server,world,scope,stageReview,stageTag,stageKey,files,world.method_8510());
         }catch(Exception|LinkageError denied){return false;}
     }

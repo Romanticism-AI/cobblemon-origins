@@ -62,7 +62,7 @@ final class Stage33RuntimeComposition {
     private void join(class_3222 player){if(!current())return;try{if(player==null||!operator.authenticated(server,player,scope))return;for(var k:Kind.values())units.get(k).join(server,player,token);}catch(RuntimeException|LinkageError failure){retire();}}
     private void leave(class_3222 player){if(!current())return;try{for(var k:Kind.values())units.get(k).leave(server,player,token);}catch(RuntimeException|LinkageError failure){retire();}}
     private void tick(){if(!current())return;try{for(var k:Kind.values())units.get(k).tick(server,token);}catch(RuntimeException|LinkageError failure){retire();}}
-    void retire(){fence.retire();for(var u:units.values())try{u.retire();}catch(RuntimeException|LinkageError refused){/* every unit must be retired independently */}}
+    void retire(){fence.retire();if(commonFence instanceof Stage33NativeOwnerFence f)Stage33OwnerFreezeHooks.retire(server,f);for(var u:units.values())try{u.retire();}catch(RuntimeException|LinkageError refused){/* every unit must be retired independently */}}
     static Stage33RuntimeComposition register(boolean requested,MinecraftServer server,Scope scope,Operator op,Map<Kind,Unit> units,Object sharedOwnerFence)throws IOException{
         if(!requested)return null;
         if(ACTIVE_RUNTIME==null||scope==null||!scope.valid()||!ACTIVE_RUNTIME.equals(scope.activeRuntime()))throw new IOException("no independently approved active Stage33 composition");
@@ -70,6 +70,7 @@ final class Stage33RuntimeComposition {
         var parts=new EnumMap<Kind,Prepared>(Kind.class);for(var k:Kind.values())parts.put(k,Objects.requireNonNull(units.get(k)).prepare(server,scope,sharedOwnerFence));if(!exactPrepared(scope,sharedOwnerFence,parts))throw new IOException("missing exact native integration dependencies");
         var hashes=new EnumMap<Kind,String>(Kind.class);for(var k:Kind.values())hashes.put(k,parts.get(k).adapterSha());if(!op.current(server,scope,hashes,sharedOwnerFence)||!BURNED.compareAndSet(false,true))throw new IOException("independent scope not approved or previous attempt");
         var fence=new Fence();var composition=new Stage33RuntimeComposition(scope,server,op,units,hashes,sharedOwnerFence,fence);var registrations=new ArrayList<Runnable>();
+        registrations.add(()->{if(!Stage33OwnerFreezeHooks.attach(server,scope,ownerFence))throw new IllegalStateException("exact shared owner guard missing");});
         for(var k:Kind.values())registrations.add(()->{if(!units.get(k).attach(server,composition.token,parts.get(k)))throw new IllegalStateException("unit attach refused "+k);});
         registrations.add(()->ServerPlayConnectionEvents.JOIN.register((handler,sender,nativeServer)->{if(nativeServer==server&&fence.active())composition.join(handler.method_32311());}));
         registrations.add(()->ServerPlayConnectionEvents.DISCONNECT.register((handler,nativeServer)->{if(nativeServer==server&&fence.active())composition.leave(handler.method_32311());}));

@@ -16,7 +16,7 @@ import java.util.UUID;
 /** OFF F072–F076 world-save clock cooldown custody. One cooldown per owner/root/lane, not per specimen, not per JVM instance. */
 final class SouthernDirectCooldownLedger {
     private static final String MAGIC="ORIGINS_F072_F076_SOUTHERN_DIRECT_COOLDOWN_V1";
-    enum Lane { CHOMP(80), SCENT(80), CAUTERIZE(200), PEBBLE(80), CALL(140), BOLT(80), GRAVEL(80), PATCH(100), POUCH(280), PACK_CUE(180), BRACE(160), MAUL(160), FISSURE(180), ROUGH_SKIN(180), KEEN_NOSE(140), TRAIL_SWEEP(160), KEEPER_VOLLEY(340), SALT_FLICK(80), KILN_SHOT(80), LEAF_DART(80), CINDER_SHOT(80), SUN_GRAIN(60), RINSE_STONE(120), SUNLIT_REMEDY(160); final int cd; Lane(int cd){this.cd=cd;} }
+    enum Lane { CHOMP(80), SCENT(80), CAUTERIZE(200), PEBBLE(80), CALL(140), BOLT(80), GRAVEL(80), PATCH(100), POUCH(280), PACK_CUE(180), BRACE(160), MAUL(160), FISSURE(180), ROUGH_SKIN(180), KEEN_NOSE(140), TRAIL_SWEEP(160), KEEPER_VOLLEY(340), SALT_FLICK(80), KILN_SHOT(80), LEAF_DART(80), CINDER_SHOT(80), SUN_GRAIN(60), RINSE_STONE(120), SUNLIT_REMEDY(160), MAGMA_PIN(140), PRESSURE_CHECK(180), PRESSURE_RELEASE(380), MAGMA_HEAT(180), BRINE_DRAW(240), AROMATIC_GUARD(280), SUNLEAF_INFUSION(360), RUN_AWAY(140), HOOF_SPARK(180), TRAIL_GATE(260); final int cd; Lane(int cd){this.cd=cd;} }
     record Reservation(UUID owner,UUID specimen,Lane lane,long accepted,long until){
         boolean valid(){return owner!=null&&specimen!=null&&!owner.equals(new UUID(0,0))&&!specimen.equals(new UUID(0,0))
             &&lane!=null&&accepted>=0&&accepted<=Long.MAX_VALUE-lane.cd&&until==accepted+lane.cd;}

@@ -10,6 +10,9 @@ public final class ModeCaptureNativeObserverTest {
  private static void check(boolean b){if(!b)throw new AssertionError();}
  private static byte[] tag(ModeCaptureNativeObserver.Seat q,SecretKeySpec k)throws Exception{var h=Mac.getInstance("HmacSHA256");h.init(k);return h.doFinal(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-MODE-CAPTURE-WITNESS-V2",q.fields())));}
  public static void main(String[] args)throws Exception{
+  check(ModeCaptureNativeObserver.usePacketBci(false)==141&&ModeCaptureNativeObserver.usePacketBci(true)==170);
+  check(!ModeCaptureNativeObserver.paidMissReturnExact(null,null));
+  check(!ModeCaptureNativeObserver.paidUseExact(null,null));
   var scope=new FiftyRegionalAdmission.Scope(u(1),u(2),FiftyStage33Roster.ARCHIVE,FiftyStage33Roster.POLICY,FiftyStage33Roster.STAGE,FiftyStage33Roster.PACKSET);
   var seat=new ModeCaptureNativeObserver.Seat(scope,"split-ice-wash/bed-01",1,u(3),u(4),u(5),u(6),u(7),d('a'),d('b'),"cobblemon:poke_ball",d('c'));
   var other=new ModeCaptureNativeObserver.Seat(scope,"split-ice-wash/bed-01",2,u(3),u(4),u(5),u(6),u(7),d('a'),d('b'),"cobblemon:poke_ball",d('c'));

@@ -75,6 +75,15 @@ class Test(unittest.TestCase):
         self.assertEqual(self.j.settle_pair(ar,at,br,bt),"settled")
         self.assertIsNotNone(self.j.release_permit(a));self.assertIsNotNone(self.j.release_permit(b))
         self.assertEqual(self.j.settle_pair(ar,at,br,bt),"replay")
+    def test_capture_barter_expiry_is_paired(self):
+        a=self.p(5,"CAPTURE_BARTER");b=self.p(8,"CAPTURE_BARTER",owner=9,session=10)
+        self.j.reserve_pair(a,self.tag(a),b,self.tag(b),a.observed)
+        with self.assertRaises(Refused):self.j.expire(a,a.expires+1)
+        self.host.unstarted=False
+        with self.assertRaises(Refused):self.j.expire_pair(a,b,a.expires+1)
+        self.assertIsNotNone(self.j.outstanding(a.owner));self.assertIsNotNone(self.j.outstanding(b.owner))
+        self.host.unstarted=True;self.assertTrue(self.j.expire_pair(a,b,a.expires+1))
+        self.assertIsNone(self.j.outstanding(a.owner));self.assertIsNone(self.j.outstanding(b.owner))
     def test_closed(self):
         with self.assertRaises(PermissionError):open_native_owner_fence(self.path)
 if __name__=='__main__':unittest.main()

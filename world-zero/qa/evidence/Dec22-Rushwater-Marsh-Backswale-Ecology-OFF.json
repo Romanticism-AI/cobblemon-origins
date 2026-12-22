@@ -1,0 +1,156 @@
+{
+  "alternateRows": [
+    {
+      "approval": "agent_reviewed",
+      "bodyAirCells": 9,
+      "bodyWaterSurfaceCells": 9,
+      "canonicalPlacement": {
+        "district": "Rushwater Flats",
+        "family": "F045",
+        "level": "2",
+        "niche": "Still shallow vegetated basin",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "passive"
+      },
+      "conservativeStandardBody": {
+        "baseScale": 0.9,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.54,
+        "modelWidth": 0.81,
+        "rawHeight": 0.6,
+        "rawWidth": 0.9
+      },
+      "family": "F045",
+      "humanDryFootingNeverAllowed": true,
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canWalkOnWater": true,
+          "swimSpeed": 0.3
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "nativeSpawnApproved": false,
+      "nativeUnderwaterBreathingNotClaimed": true,
+      "species": "Lotad",
+      "staticSurfaceCenter": [
+        925,
+        68,
+        557
+      ]
+    },
+    {
+      "approval": "agent_reviewed",
+      "bodyAirCells": 9,
+      "bodyDrySupportCells": 9,
+      "canonicalPlacement": {
+        "district": "Rushwater Flats",
+        "family": "F057",
+        "level": "2",
+        "niche": "Decaying logs at marsh margin",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "passive"
+      },
+      "conservativeStandardBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.6,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.48,
+        "modelWidth": 0.5599999999999999,
+        "rawHeight": 0.6,
+        "rawWidth": 0.7
+      },
+      "dryRefuge": [
+        [
+          914,
+          69,
+          557
+        ],
+        [
+          913,
+          69,
+          557
+        ],
+        [
+          913,
+          69,
+          558
+        ],
+        [
+          913,
+          69,
+          559
+        ],
+        [
+          913,
+          69,
+          560
+        ],
+        [
+          913,
+          69,
+          561
+        ]
+      ],
+      "family": "F057",
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "avoidsWater": true
+        }
+      },
+      "nativeSpawnApproved": false,
+      "separateHorizontalFallenLogCells": [
+        [
+          914,
+          69,
+          553
+        ],
+        [
+          915,
+          69,
+          553
+        ],
+        [
+          916,
+          69,
+          553
+        ],
+        [
+          917,
+          69,
+          553
+        ]
+      ],
+      "species": "Shroomish",
+      "staticDryCenter": [
+        914,
+        69,
+        557
+      ]
+    }
+  ],
+  "archive": "634e863b772e1933a68f5a5699ff2c46e35365c79398818dcf4c0e770924f601",
+  "base": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "nativeMod": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "nativeScaleABI": {
+    "effectiveScaleMethodSha256": "3385e020822343f81d98276af45d9ee6b6c15eddfe44133681c9588940cbf85b",
+    "entityDimensionsMethodSha256": "4f7f9dc03a536a6ff1661c421bdb872b3bb979717ff9988bcfa3bb07953d7a02",
+    "freshScaleModifierDefault": 1.0,
+    "model": "non-alpha standard adult unshrunk, scale modifier 1 and entity scale 1, conservative max(raw hitbox, raw*baseScale) for static fit only; real entity bbox mandatory, not upper bound"
+  },
+  "newSimultaneousSlots": 0,
+  "otherFishingSpeciesHeld": true,
+  "primaryExclusiveSlot": "rushwater-flats",
+  "priorHeldRootProof": "9a80624560badcc794f7a912c0cf2d554f13103c5d931717a87025bfee65ccb0",
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

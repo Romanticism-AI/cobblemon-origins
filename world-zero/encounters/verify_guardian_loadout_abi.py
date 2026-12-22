@@ -341,6 +341,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(reedglass/'test_stage33_guardian_witnesses.py')],check=True,timeout=30)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_return_geometry.py')],check=True,timeout=120)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_egg_geometry.py')],check=True,timeout=30)
+        subprocess.run([sys.executable,str(reedglass/'test_stage33_nine_puzzle_overlay.py')],check=True,timeout=120)
         stage33spool=w/'native33-spool-fixture'
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33NativeEventSpoolTest',str(stage33spool)],text=True,timeout=10)

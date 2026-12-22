@@ -18,19 +18,22 @@ public final class Stage33NativeOwnerFence {
     interface Host{
         boolean exactDeployment(MinecraftServer s,class_3218 w,Stage33RuntimeComposition.Scope scope);
         boolean originalAuthenticated(MinecraftServer s,class_3218 w,class_3222 p,Stage33OwnerPermit.Plan plan);
+        default boolean safeToFreeze(class_3218 w,class_3222 p,Stage33OwnerPermit.Plan plan){return false;}
+        default boolean exactPaidThrowInput(class_3218 w,class_3222 p,Stage33OwnerPermit.Plan plan,int selected,String unitFingerprint){return false;}
+        default boolean exactPaidReturnPickup(class_3218 w,class_3222 p,Stage33OwnerPermit.Plan plan,net.minecraft.class_1542 object,String unitFingerprint){return false;}
         boolean durableRecovered(Stage33OwnerPermit.Permit permit);
         boolean durableReleased(Stage33OwnerPermit.Permit permit);
     }
     private enum Phase{RESERVED,STARTED,QUARANTINED}
     private static final class Entry {
         final Stage33OwnerPermit.Plan plan;final Object generation=new Object();
-        Phase phase=Phase.RESERVED;boolean used;class_3222 player;class_7822 session;class_2535 connection;
+        Phase phase=Phase.RESERVED;boolean used,inputClaimed;class_3222 player;class_7822 session;class_2535 connection;
         Entry(Stage33OwnerPermit.Plan p){plan=p;}
     }
     public static final class WriteToken {
-        private final Stage33NativeOwnerFence owner;private final UUID actor;private final Object generation;private final String lane;private final UUID nonce;
-        private WriteToken(Stage33NativeOwnerFence owner,Entry e){this.owner=owner;actor=e.plan.owner();generation=e.generation;lane=e.plan.lane();nonce=e.plan.nonce();}
-        public UUID owner(){return actor;}public String lane(){return lane;}public UUID nonce(){return nonce;}
+        private final Stage33NativeOwnerFence owner;private final UUID actor;private final Object generation;private final String lane,intent;private final UUID nonce;
+        private WriteToken(Stage33NativeOwnerFence owner,Entry e){this.owner=owner;actor=e.plan.owner();generation=e.generation;lane=e.plan.lane();intent=e.plan.intent();nonce=e.plan.nonce();}
+        public UUID owner(){return actor;}public String lane(){return lane;}public UUID nonce(){return nonce;}public String intentSha(){return intent;}
     }
     private final MinecraftServer server;private final class_3218 world;private final Stage33RuntimeComposition.Scope scope;private final SecretKey coordinator;private final Host host;
     private final Map<UUID,Entry> locks=new HashMap<>();
@@ -65,7 +68,7 @@ public final class Stage33NativeOwnerFence {
     synchronized boolean installReserved(byte[] raw,byte[] seal,class_3222 p){
         var q=exact(raw,seal);if(q==null||!"RESERVED".equals(q.phase())||p==null||locks.containsKey(q.plan().owner())||
             world.method_8510()<q.tick()||world.method_8510()>q.plan().expires())return false;
-        var ss=p.method_45163();var conn=connection(p);if(!actor(p,q.plan(),ss,conn))return false;
+        var ss=p.method_45163();var conn=connection(p);if(!actor(p,q.plan(),ss,conn)||p.field_7512!=p.field_7498||!p.field_7512.method_34255().method_7960()||p.method_6115()||p.method_5765()||!host.safeToFreeze(world,p,q.plan()))return false;
         var e=new Entry(q.plan());e.player=p;e.session=ss;e.connection=conn;locks.put(q.plan().owner(),e);return true;
     }
     synchronized boolean advance(byte[] raw,byte[] seal){
@@ -80,16 +83,41 @@ public final class Stage33NativeOwnerFence {
         var e=new Entry(q.plan());e.phase="STARTED".equals(q.phase())?Phase.QUARANTINED:Phase.RESERVED;
         e.used=e.phase==Phase.QUARANTINED;locks.put(q.plan().owner(),e);return true;
     }
-    synchronized WriteToken claim(class_3222 p,String lane,UUID nonce){
-        if(!current()||p==null||lane==null||nonce==null)return null;var e=locks.get(p.method_5667());
-        if(e==null||e.phase!=Phase.STARTED||e.used||!e.plan.lane().equals(lane)||!e.plan.nonce().equals(nonce)||e.player!=p||
+    synchronized boolean paidThrowInput(class_3222 p,net.minecraft.class_1268 hand){
+        if(!current()||p==null||hand!=net.minecraft.class_1268.field_5808)return false;
+        var e=locks.get(p.method_5667());
+        if(e==null||e.phase!=Phase.STARTED||e.used||e.inputClaimed||!e.plan.lane().equals("CAPTURE_STOCK")||e.player!=p||
+            !actor(p,e.plan,e.session,e.connection))return false;
+        var inv=p.method_31548();int selected=inv.field_7545;
+        if(selected<0||selected>8||inv.method_5438(selected)!=p.method_5998(hand))return false;
+        var unit=origins.nativeproof.ModeCaptureBallFingerprint.fingerprint(inv.method_5438(selected),world.method_30349());
+        if(!Stage33OwnerPermit.hash(unit)||!origins.nativeproof.ModeCaptureNativeObserver.paidUseExact(p,hand)||!host.exactPaidThrowInput(world,p,e.plan,selected,unit)||!host.exactPaidThrowInput(world,p,e.plan,selected,unit))return false;
+        e.inputClaimed=true;return true;
+    }
+    synchronized boolean paidReturnPickup(class_3222 p,net.minecraft.class_1542 object){
+        if(!current()||p==null||object==null||object.method_37908()!=world||object.method_31481()||world.method_14190(object.method_5667())!=object)return false;
+        var e=locks.get(p.method_5667());
+        if(e==null||e.phase!=Phase.STARTED||e.used||e.inputClaimed||!e.plan.lane().equals("CAPTURE_STOCK")||e.player!=p||
+            !actor(p,e.plan,e.session,e.connection))return false;
+        var stack=object.method_6983();if(stack==null||stack.method_7960()||stack.method_7947()!=1)return false;
+        var unit=origins.nativeproof.ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349());
+        if(!Stage33OwnerPermit.hash(unit)||!origins.nativeproof.ModeCaptureNativeObserver.paidMissReturnExact(object,p)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit))return false;
+        e.inputClaimed=true;return true;
+    }
+    public synchronized WriteToken claim(class_3222 p,String lane,UUID nonce,String intentSha){
+        if(!current()||p==null||lane==null||nonce==null||!Stage33OwnerPermit.hash(intentSha))return null;var e=locks.get(p.method_5667());
+        if(e==null||e.phase!=Phase.STARTED||e.used||!e.plan.lane().equals(lane)||!e.plan.nonce().equals(nonce)||!e.plan.intent().equals(intentSha)||e.player!=p||
             !actor(p,e.plan,e.session,e.connection))return null;
         e.used=true;return new WriteToken(this,e);
     }
     /** Worker-safe identity check; never dereferences a live player/world on another thread. */
     public synchronized boolean stillFrozen(WriteToken t){
         if(t==null||t.owner!=this)return false;var e=locks.get(t.actor);
-        return e!=null&&e.used&&e.generation==t.generation&&e.plan.nonce().equals(t.nonce)&&e.plan.lane().equals(t.lane)&&e.phase!=Phase.RESERVED;
+        return e!=null&&e.used&&e.generation==t.generation&&e.plan.nonce().equals(t.nonce)&&e.plan.lane().equals(t.lane)&&e.phase==Phase.STARTED;
+    }
+    public synchronized void quarantine(WriteToken t){
+        if(t==null||t.owner!=this)return;var e=locks.get(t.actor);
+        if(e!=null&&e.generation==t.generation&&e.used&&e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;
     }
     synchronized void lost(UUID owner){
         var e=locks.get(owner);if(e==null)return;
@@ -102,5 +130,7 @@ public final class Stage33NativeOwnerFence {
         if("EXPIRED".equals(q.phase())&&e.phase!=Phase.RESERVED||"SETTLED".equals(q.phase())&&e.phase==Phase.RESERVED)return false;
         locks.remove(q.plan().owner());return true;
     }
+    synchronized boolean anyFrozen(){return !locks.isEmpty();}
+    synchronized void externalMutation(UUID owner){var e=locks.get(owner);if(e!=null&&e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;}
     public synchronized boolean frozen(UUID owner){return owner!=null&&locks.containsKey(owner);}
 }

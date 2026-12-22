@@ -170,6 +170,10 @@ def verify(job,proof,archive):
 
 def build(job,proof,archive):
     evidence=verify(job,proof,archive)
+    return _build_verified(evidence)
+
+def _build_verified(evidence,*,stage33=False):
+    # Historical bytes unchanged. Separate Stage33 source review has stronger seat/fixed guards.
     out={}
     def obj(p,n):out[p]=(json.dumps(n,sort_keys=True,separators=(',',':'))+'\n').encode()
     def fn(p,*rows):out[f'data/{NS}/function/{p}.mcfunction']=('\n'.join(rows)+'\n').encode()
@@ -181,7 +185,10 @@ def build(job,proof,archive):
     def button(label,code):
         return {'text':label,'color':'aqua','clickEvent':{'action':'run_command','value':f'/trigger {USE} set {code}'}}
     authority=tuple(f'score #armed {g} matches 1' for g in AUTH)
+    if stage33:authority+=tuple(f'score #{k} ocs_ctl matches 1' for k in ('armed','geometry','room_reedglass'))
     eligible='gamemode=adventure,scores={owz_realm=2,owpa_home=2,owpa_slot1=1,owzp_class=1..5,owzp_lv=3..10,owca_death=0}'
+    if stage33:
+        eligible=eligible.replace('owzp_class=1..5','owzp_class=1..6').removesuffix('}')+',owz_entry_safe=0,ocs_site=2,ocs_stage=1..2,ocs_nonce=1..,ocs_group=1..,ocs_role=1,ocs_size=1..2,ocs_level=3..10}'
     local=f'x=1520.5,y=68,z=670.5,distance=..7,{eligible},nbt={{DeathTime:0s}}'
     stance=f'@s[x=1520.5,y=68,z=670.5,distance=..0.82,{eligible},nbt={{DeathTime:0s,OnGround:1b}}]'
     solid,air=required()
@@ -193,7 +200,7 @@ def build(job,proof,archive):
     fn('load',f'scoreboard objectives add {CTL} dummy',f'scoreboard objectives add {USE} trigger',
        f'scoreboard objectives add {GUIDE} dummy',setv('#armed',0),f'scoreboard players add #laid {CTL} 0',
        setv('#detent',0),f'scoreboard players reset * {USE}',f'scoreboard players reset * {GUIDE}')
-    fn('operator/arm',*(need(q) for q in authority),setv('#armed',1),'return 1')
+    fn('operator/arm',*(need(q) for q in authority),*([need(call('fixed')),need(call('known'))] if stage33 else []),setv('#armed',1),'return 1')
     fn('operator/disarm',setv('#armed',0),f'scoreboard players reset * {USE}',f'scoreboard players reset * {GUIDE}',
        'execute in minecraft:overworld run '+call('stow/quiet'),'return 1')
     fn('tick',f'execute unless {isv("#armed",1)} in minecraft:overworld run return run '+call('stow/quiet'),
@@ -207,7 +214,15 @@ def build(job,proof,archive):
         {'text':'Diversion Gallery winch: set one gangboard over the dry settling channel. Stand on the north winch footing. '},
         button('[West bridge · Relief side]',1),{'text':'  '},button('[East bridge · Intake side]',2),
         {'text':'. The other side stays dry and can be climbed out. No flow is changed.'}],separators=(',',':')))
-    fn('player',f'execute unless score @s {GUIDE} matches 1 run '+call('guide'),
+    if stage33:
+        fn('current_scope',*(need(q) for q in authority),need('dimension minecraft:overworld'),
+           need('entity @s['+eligible+',nbt={DeathTime:0s}]'),
+           'execute if entity @s[nbt={Health:0.0f}] run return 0',
+           *(need(f'score @s ocs_{a} = @s ocs_{b}') for a,b in (('nonce','seen'),('group','bg'),('size','bz'),('role','br'),('site','bs'),('deaths','dm'))),
+           need('score @s owz_realm = @s ocs_bw'),need('score @s ocs_role <= @s ocs_size'),need('score @s owzp_lv >= @s ocs_level'),
+           need('score #now ocs_clock matches 0..'),need('score @s ocs_exp > #now ocs_clock'),
+           'function origins_starter:authority/read',need('score #alive ocs_ctl matches 1'),'return 1')
+    fn('player',*([f'execute unless {call("current_scope")} run return run '+call('leave')] if stage33 else []),f'execute unless score @s {GUIDE} matches 1 run '+call('guide'),
        *(f'execute if score @s {USE} matches {v["selector"]} run '+call('choose/'+k) for k,v in LANES.items()),
        f'scoreboard players set @s {USE} 0',f'scoreboard players enable @s {USE}')
     fn('fixed',*(need(f'loaded {xyz(q)}') for q in reserved),
@@ -221,6 +236,7 @@ def build(job,proof,archive):
         bit=v['selector'];title=key.title()
         fn('choose/'+key,*(need(q) for q in authority),need(isv('#armed',1)),need('dimension minecraft:overworld'),
            f'execute unless entity {stance} run return run '+say('Stand on the north winch footing to shift the gangboard.','yellow'),
+           *([need(call('current_scope'))] if stage33 else []),
            f'execute if {isv("#laid",bit)} if {call("known")} run return run '+say(f'{title} bridge is already down. No change.'),
            *(f'execute if {q} run return run '+say('The gallery is occupied. Leave the crossing and its landing clear before shifting.','yellow') for q in detectors),
            f'execute if {isv("#detent","1..")} run return run '+say('The winch is settling. Wait a moment before shifting again.','yellow'),
@@ -231,6 +247,7 @@ def build(job,proof,archive):
            setv('#armed',0),say('Bridge did not lower cleanly. Step away and use the fixed dry path.','yellow'))
         fn('stow/'+key,*(f'execute if block {xyz(q)} minecraft:{PLANK} run setblock {xyz(q)} minecraft:air replace' for q in v['plates']))
     fn('stow/quiet',need(isv('#laid','1..2')),*(need(f'loaded {xyz(q)}') for q in reserved),
+       *([need(call('fixed')),need(call('known'))] if stage33 else []),
        *(f'execute if {q} run return 0' for q in detectors),call('stow/owned'),'return 1')
     fn('stow/owned',*(f'execute if {isv("#laid",v["selector"])} run '+call('stow/'+k) for k,v in LANES.items()),
        setv('#laid',0),'return 1')

@@ -94,13 +94,31 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   var m=ACTIVE.get(s);return m!=null&&m.values().stream().anyMatch(x->!x.closed&&x.target==e&&x.seat.entity().equals(e.method_5667()));
  }
  private static boolean nativeFrame(Class<?> type,String method,int bci){return WALK.walk(s->s.limit(20).anyMatch(f->f.getDeclaringClass()==type&&method.equals(f.getMethodName())&&f.getByteCodeIndex()==bci));}
- private static boolean nativeUse(){return nativeFrame(class_3244.class,"method_12065",141)&&nativeFrame(class_3225.class,"method_14256",49)&&nativeFrame(class_1799.class,"method_7913",7);}
+ // Exact packet caller shifts only when the independently reviewed native
+ // owner-freeze packet mixin is actually transformed into the target class.
+ static int usePacketBci(boolean packetsMounted){return packetsMounted?170:141;}
+ private static boolean nativeUse(){
+  boolean mounted=origins.qa.lifecycle.Stage33OwnerFreezeHooks.PacketsMounted.class.isAssignableFrom(class_3244.class);
+  return nativeFrame(class_3244.class,"method_12065",usePacketBci(mounted))&&nativeFrame(class_3225.class,"method_14256",49)&&nativeFrame(class_1799.class,"method_7913",7);
+ }
  private boolean selected(class_1268 hand,class_1799 stack,long t)throws Exception{
   var inventory=actor.method_31548();int index=inventory.field_7545;
   return hand==class_1268.field_5808&&index>=0&&index<=8&&inventory.method_5438(index)==stack&&actor.method_5998(hand)==stack
       &&!stack.method_7960()&&stack.method_7909() instanceof PokeBallItem
       &&seat.unitFingerprint().equals(ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349()))
       &&host.selectedPaidBall(seat,actor,index,stack,t)&&inventory.field_7545==index&&inventory.method_5438(index)==stack;
+ }
+ /** Read-only pre-network owner-fence input check. It does not authorize,
+  * consume or mark a throw, and deliberately has no nativeUse stack witness:
+  * the later actual stock use/launch/debit must still separately prove that. */
+ public static boolean paidUseExact(class_3222 actor,class_1268 hand){
+  if(actor==null||hand!=class_1268.field_5808||actor.method_37908()==null)return false;
+  var s=actor.method_37908().method_8503();if(s==null||!s.method_18854())return false;
+  var x=active(actor.method_37908(),actor.method_5667());
+  try{return x!=null&&x.actor==actor&&!x.closed&&!x.spent&&x.launch==null&&x.paid==null
+      &&ModeCaptureSpawnHost.exactBound(s,x.target,x.seat)&&x.current()&&x.wild()
+      &&x.selected(hand,actor.method_5998(hand),x.world.method_8510());}
+  catch(Exception|LinkageError denied){return false;}
  }
  /** Actual server-side stock use boundary. An active capture seat cannot
   * spend an offhand, foreign stock or second unreserved ball. */
@@ -218,6 +236,21 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
     x.returnedContaminated=true;x.pickup=null;
    }
   }
+ }
+ /** Read-only narrow gate for the independent native owner-freeze host.
+  * True never grants refund/credit or marks pickup. The same native returned
+  * object and current exact paid capture seat must still hold; the independent
+  * stock lease host must ALSO approve this one physical pickup. */
+ public static boolean paidMissReturnExact(class_1542 item,class_1657 who){
+  if(item==null||!(who instanceof class_3222 actor)||item.method_37908()==null)return false;
+  var s=item.method_37908().method_8503();if(s==null||!s.method_18854())return false;
+  var x=active(item.method_37908(),actor.method_5667());
+  if(x==null||x.actor!=actor||x.closed||x.spent||x.returnedContaminated||x.returned==null||x.paid==null||x.hitTick>=0)return false;
+  var r=x.returned;
+  try{return r.entity()==item&&r.id().equals(item.method_5667())&&x.world.method_14190(r.id())==item&&!item.method_31481()
+      &&ModeCaptureMissInventory.same(r.unit(),item.method_6983())&&ModeCaptureSpawnHost.exactBound(s,x.target,x.seat)
+      &&x.current()&&x.wild()&&x.seat.unitFingerprint().equals(ModeCaptureBallFingerprint.fingerprint(item.method_6983(),x.world.method_30349()));}
+  catch(Exception|LinkageError denied){return false;}
  }
  public static void beforeMissPickup(class_1542 item,class_1657 who){
   if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$beforeMissPickup","method_5694"))return;

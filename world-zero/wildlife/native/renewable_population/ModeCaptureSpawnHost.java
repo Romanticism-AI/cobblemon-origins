@@ -136,10 +136,11 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         if(!requested||h==null||files==null||!ModeCaptureSpawnProof.distinct(stage,scheduler,ball,ledger,witness)
                 ||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!transformed()
                 ||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)return null;
-        if(!Stage33PopulationModeFence.claim(s,Stage33PopulationModeFence.Mode.CAPTURE_V2))return null;
-        boolean armed=false;
+        boolean armed=false,claimed=false;
         try{
             var sc=h.independentlyReviewedScope(s,w);if(sc==null||!sc.exact()||!nativeJar())return null;
+            if(FiftyFirstEngagementHost.legacyArmed(s)||FiftyNativeBattleBridge.legacyArmed(s)||!Stage33PopulationModeFence.claimV2(s,sc,Stage33PopulationModeFence.Role.CAPTURE_ONLY))return null;
+            claimed=true;
             var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
             var x=new ModeCaptureSpawnHost(s,w,h,sc,stage,scheduler,ball,ledger,witness,files,f);if(!x.current(w.method_8510()))return null;
             if(hooks==Hooks.NEW){
@@ -151,7 +152,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
                 hooks=Hooks.INSTALLED;
             }
             ACTIVE.put(s,x);armed=true;return x;
-        }catch(Exception|LinkageError denied){return null;}finally{if(!armed)Stage33PopulationModeFence.release(s,Stage33PopulationModeFence.Mode.CAPTURE_V2);}
+        }catch(Exception|LinkageError denied){return null;}finally{if(!armed&&claimed)Stage33PopulationModeFence.releaseV2(s,Stage33PopulationModeFence.Role.CAPTURE_ONLY,false);}
     }
     private static boolean nativeJar()throws Exception{
         var p=Path.of(PokemonProperties.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
@@ -220,6 +221,10 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             &&world.method_8333(x.entity,landing,e->e instanceof class_1309&&e.method_5805()).isEmpty()
             &&world.method_8333(x.entity,players,e->e instanceof class_3222&&e.method_5805()).isEmpty()&&aliases(x,added);
     }
+    private static Stage33PopulationModeFence.V2Seat shared(ModeCaptureSpawnProof.Identity i){
+        return new Stage33PopulationModeFence.V2Seat(i.scope(),Stage33PopulationModeFence.Role.CAPTURE_ONLY,i.slot(),i.generation(),
+            i.entity(),i.pokemon(),i.actor(),i.session(),i.reservation());
+    }
     private static boolean sameAlias(ModeCaptureSpawnProof.Identity a,ModeCaptureSpawnProof.Identity b){
         return !Collections.disjoint(List.of(a.actor(),a.session(),a.entity(),a.pokemon(),a.reservation()),List.of(b.actor(),b.session(),b.entity(),b.pokemon(),b.reservation()));
     }
@@ -238,7 +243,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         reading=true;
         try{
             long t=world.method_8510();var site=FiftyStage33Roster.exact(slot);
-            if(site==null||t<0||t>Long.MAX_VALUE-40||!current(t)||a.field_13987==null)return false;
+            if(site==null||t<0||t>Long.MAX_VALUE-40||!current(t)||a.field_13987==null||ModeOrdinaryFirstEngagementHost.busyActor(server,a)||com.cobblemon.mod.common.battles.BattleRegistry.getBattleByParticipatingPlayer(a)!=null)return false;
             var ses=a.method_45163();var conn=(class_2535)connectionField.get(a.field_13987);long generation=host.nextCaptureGeneration(server,world,slot,t);
             if(generation<=0||!FiftyRegionalAdmission.actor(server,world,a,ses,conn)||!FiftyRegionalAdmission.onSite(world,a,site))return false;
             var projection=projection(a,ses,site,generation,t);if(projection==null)return false;
@@ -253,6 +258,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             var x=new Retained(p,site,a,ses,conn,e,m);
             if(!actor(x,t,true)||!original(x,false)||!landing(x,false)||!paidStillExact(x,t)||host.nextCaptureGeneration(server,world,slot,t)!=generation)return false;
             for(var other:retained.values())if(sameAlias(i,other.p.id))return false;
+            if(!Stage33PopulationModeFence.reserveV2(server,shared(i)))return false;
             // Publish held identity BEFORE worker or native callbacks. Even a
             // thrown worker exception never releases this exact mode original.
             retained.put(slot,x);
@@ -272,7 +278,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
     }
     private void insert(Retained x,long t)throws Exception{
         var i=x.p.id;
-        if(!actor(x,t,true)||projection(x.actor,x.session,x.site,i.generation(),t)==null||!original(x,false)||!landing(x,false)||!paidStillExact(x,t)||!preparedAck(x,t)){fence(x);return;}
+        if(!Stage33PopulationModeFence.exactV2(server,shared(i))||!actor(x,t,true)||projection(x.actor,x.session,x.site,i.generation(),t)==null||!original(x,false)||!landing(x,false)||!paidStillExact(x,t)||!preparedAck(x,t)){fence(x);return;}
         var frame=new GustbreakInsertionCorrelation.Expected(world,x.entity,x.pokemon,i.entity(),i.pokemon(),t);attempting=x;
         try{
             if(correlation.begin(frame)){
@@ -299,7 +305,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
     private boolean exactRetained(Retained x,ModeCaptureNativeObserver.Seat q,PokemonEntity e){
         // The stock captured callback is after discard. Retain same Java
         // object (not live lookup) until independent terminal/retirement.
-        return x.acknowledged&&!x.fenced&&seatMatches(x,q)&&e==x.entity&&e.getPokemon()==x.pokemon
+        return x.acknowledged&&!x.fenced&&Stage33PopulationModeFence.exactV2(server,shared(x.p.id))&&seatMatches(x,q)&&e==x.entity&&e.getPokemon()==x.pokemon
             &&q.entity().equals(e.method_5667())&&q.pokemon().equals(x.pokemon.getUuid())&&e.method_5752().contains(MARKER);
     }
     private void armObserver(Retained x,long t)throws GeneralSecurityException{
@@ -336,6 +342,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
                 try{
                     if(host.independentlyRetired(x.p.id,t)&&aliases(x,false)&&world.method_14190(x.p.id.entity())==null){
                         if(x.observer!=null){x.observer.close();if(!x.observer.closed())continue;}
+                        if(!Stage33PopulationModeFence.retireV2(server,shared(x.p.id)))continue;
                         retained.remove(e.getKey());continue;
                     }
                     if(x.fenced)continue;
@@ -372,13 +379,13 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
     }
     @Override public void close(){
         if(!server.method_18854())throw new IllegalStateException("server thread required");
-        if(closed||!retained.isEmpty())return;closed=true;synchronized(ModeCaptureSpawnHost.class){if(ACTIVE.remove(server,this))Stage33PopulationModeFence.release(server,Stage33PopulationModeFence.Mode.CAPTURE_V2);}
+        if(closed||!retained.isEmpty())return;closed=true;synchronized(ModeCaptureSpawnHost.class){if(ACTIVE.remove(server,this))Stage33PopulationModeFence.releaseV2(server,Stage33PopulationModeFence.Role.CAPTURE_ONLY,false);}
     }
     private void stopFence(){
         if(!server.method_18854())return;
         for(var x:retained.values()){fence(x);if(x.observer!=null)x.observer.stopFence();}
         // No removal, unlock, catchability write or alias reuse is attempted.
         // Uncatchable stock flag plus deny-only persistent marker remain.
-        closed=true;synchronized(ModeCaptureSpawnHost.class){if(ACTIVE.remove(server,this))Stage33PopulationModeFence.release(server,Stage33PopulationModeFence.Mode.CAPTURE_V2);}
+        closed=true;synchronized(ModeCaptureSpawnHost.class){if(ACTIVE.remove(server,this))Stage33PopulationModeFence.releaseV2(server,Stage33PopulationModeFence.Role.CAPTURE_ONLY,true);}
     }
 }

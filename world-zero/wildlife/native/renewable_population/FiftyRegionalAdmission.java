@@ -32,6 +32,26 @@ public final class FiftyRegionalAdmission {
    private final Map<String,Object> fields;private final byte[] stageKeyDigest,schedulerKeyDigest;
    private Gate(Map<String,Object> f,SecretKey stageKey,SecretKey schedulerKey)throws GeneralSecurityException{fields=Map.copyOf(f);var sha=MessageDigest.getInstance("SHA-256");stageKeyDigest=sha.digest(stageKey.getEncoded());schedulerKeyDigest=sha.digest(schedulerKey.getEncoded());}
    public byte[] payload(){return canonical(fields);}
+   /** Separate mode-v2 regional wire from the same proven native observation.
+    * The original V1 gate bytes and signatures remain unchanged. */
+   byte[] modeV2Payload(){
+      var f=new TreeMap<String,Object>(fields);var raw=fields.get("scope");
+      if(!(raw instanceof Map<?,?> map))throw new IllegalStateException("missing actual gate scope");
+      var scope=new TreeMap<String,Object>();for(var e:map.entrySet())scope.put((String)e.getKey(),e.getValue());
+      scope.put("modeSchema","ordinary-and-capture-v2");f.put("scope",scope);f.put("schema","ORIGINS-STAGE33-MODE-CAPABLE-REGIONAL-V1");return canonical(f);
+   }
+   boolean independentModeSigner(SecretKey key)throws GeneralSecurityException{
+      if(key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32)return false;
+      var d=MessageDigest.getInstance("SHA-256").digest(key.getEncoded());
+      return !MessageDigest.isEqual(d,stageKeyDigest)&&!MessageDigest.isEqual(d,schedulerKeyDigest);
+   }
+   byte[] sealModeV2(SecretKey key)throws GeneralSecurityException{
+      if(key==null||key.getEncoded()==null)throw new GeneralSecurityException("independent mode regional key required");
+      var d=MessageDigest.getInstance("SHA-256").digest(key.getEncoded());
+      if(MessageDigest.isEqual(d,stageKeyDigest)||MessageDigest.isEqual(d,schedulerKeyDigest))throw new GeneralSecurityException("mode regional signer must be independent");
+      return mac(key,modeV2Payload());
+   }
+
    boolean exact(Scope scope,String slot,long generation,String purpose,UUID actor,UUID session,long now){
       return scope.fields().equals(fields.get("scope"))&&slot.equals(fields.get("slot"))&&Long.valueOf(generation).equals(fields.get("generation"))&&purpose.equals(fields.get("purpose"))
          &&hex(actor).equals(fields.get("actor"))&&hex(session).equals(fields.get("session"))&&fields.get("observed") instanceof Long issued&&fields.get("expires") instanceof Long until&&issued<=now&&now<=until;

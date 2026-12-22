@@ -10,7 +10,8 @@ import json,os,sqlite3
 STAGE="591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a"
 SCHEMA="origins/stage33-owner-fence/1"
 DOMAIN=(SCHEMA+"\0").encode()
-LANES=frozenset(("GEAR","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","BOND","DUNGEON_REWARD"))
+LANES=frozenset(("GEAR","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","CAPTURE_BARTER","BOND","DUNGEON_REWARD"))
+PAIR_LANES=frozenset(("TITLE_TRANSFER","CAPTURE_BARTER"))
 MAX=2**63-1
 class Refused(ValueError):pass
 def need(v,m):
@@ -105,11 +106,11 @@ class OwnerFenceJournal:
         self.db.execute("INSERT INTO owner_operation VALUES(?,?,?,?,?,'reserved',NULL,NULL,NULL,NULL)",(p.nonce,p.owner,p.lane,p.revision,canonical(p.body())))
         return self._permit(p,"RESERVED",now)
     def reserve(self,p,tag,now):
-        self._auth(p,tag);need(p.lane!="TITLE_TRANSFER","two-owner title transfer requires paired lock")
+        self._auth(p,tag);need(p.lane not in PAIR_LANES,"two-owner operation requires paired lock")
         with self.txn():return self._reserve(p,now)
     def _pair(self,a,b):
         self._scope(a);self._scope(b)
-        need(a.lane==b.lane=="TITLE_TRANSFER" and a.intent==b.intent and a.observed==b.observed and a.expires==b.expires and
+        need(a.lane==b.lane and a.lane in PAIR_LANES and a.intent==b.intent and a.observed==b.observed and a.expires==b.expires and
             len({a.owner,b.owner,a.session,b.session,a.nonce,b.nonce})==6,"wrong independent pair lock scope")
     def reserve_pair(self,a,at,b,bt,now):
         self._auth(a,at);self._auth(b,bt);self._pair(a,b)
@@ -121,7 +122,7 @@ class OwnerFenceJournal:
         self.db.execute("UPDATE owner_operation SET state='started',started=? WHERE nonce=?",(now,p.nonce))
         return self._permit(p,"STARTED",now)
     def start(self,p,tag,now):
-        self._auth(p,tag);need(p.lane!="TITLE_TRANSFER","two-owner title transfer requires paired start")
+        self._auth(p,tag);need(p.lane not in PAIR_LANES,"two-owner operation requires paired start")
         with self.txn():return self._start(p,now)
     def start_pair(self,a,at,b,bt,now):
         self._auth(a,at);self._auth(b,bt);self._pair(a,b)
@@ -130,12 +131,20 @@ class OwnerFenceJournal:
         with self.txn():
             st=self._row(p)[1];need(st in ("started","quarantined"),"no dispatched owner operation")
             self.db.execute("UPDATE owner_operation SET state='quarantined' WHERE nonce=?",(p.nonce,))
+    def _expire(self,p,now):
+        row=self._row(p)
+        if row[1]!="reserved" or not tick(now) or now<=p.expires:return False
+        need(self.host.no_native_dispatch(p) is True and self.host.no_native_dispatch(p) is True,"unstarted state not independently proved")
+        self.db.execute("UPDATE owner_operation SET state='expired' WHERE nonce=?",(p.nonce,))
+        return True
     def expire(self,p,now):
+        self._scope(p);need(p.lane not in PAIR_LANES,"paired expiry required")
+        with self.txn():return self._expire(p,now)
+    def expire_pair(self,a,b,now):
+        self._pair(a,b)
         with self.txn():
-            row=self._row(p)
-            if row[1]!="reserved" or not tick(now) or now<=p.expires:return False
-            need(self.host.no_native_dispatch(p) is True and self.host.no_native_dispatch(p) is True,"unstarted state not independently proved")
-            self.db.execute("UPDATE owner_operation SET state='expired' WHERE nonce=?",(p.nonce,))
+            if self._row(a)[1]!="reserved" or self._row(b)[1]!="reserved" or not tick(now) or now<=a.expires:return False
+            need(self._expire(a,now) and self._expire(b,now),"partial paired expiry refused")
         return True
     def _settlement(self,s,tag):
         need(type(s) is Settlement and s.valid(),"invalid settlement")
@@ -155,7 +164,7 @@ class OwnerFenceJournal:
         self.db.execute("UPDATE owner_head SET revision=?,tick=? WHERE owner=?",(p.revision,s.settled_tick,p.owner))
         return "settled"
     def settle(self,s,tag):
-        raw=self._settlement(s,tag);need(s.plan.lane!="TITLE_TRANSFER","paired title release required")
+        raw=self._settlement(s,tag);need(s.plan.lane not in PAIR_LANES,"paired release required")
         with self.txn():return self._settle(s,tag,raw)
     def settle_pair(self,a,at,b,bt):
         ar=self._settlement(a,at);br=self._settlement(b,bt);self._pair(a.plan,b.plan)

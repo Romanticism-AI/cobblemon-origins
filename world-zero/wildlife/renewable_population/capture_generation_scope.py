@@ -87,10 +87,23 @@ class OutcomeEnvelope:
 class ModeOutcomeAuthority:
     """Three independent externally supplied event keys. No signer, host or
     actual native player is created by this consumer."""
-    def __init__(self,ordinary,capture,retirement):
+    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None):
         keys=(ordinary,capture,retirement);require(all(type(k) is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==3,'three distinct outcome keys');self.keys=keys
+        if ordinary_saved is not None:
+            from mode_ordinary_saved_absence import ModeOrdinarySavedAbsenceAuthority
+            require(type(ordinary_saved) is ModeOrdinarySavedAbsenceAuthority and len(set(ordinary_saved.keys+keys))==5,
+                    'independent V2 ordinary flush, snapshot and outcome authorities')
+        self.ordinary_saved=ordinary_saved
     def review(self,kind,scope,e,opaque):
-        if type(scope) is not CaptureStageScope or type(opaque) is not OutcomeEnvelope or type(opaque.native_tag) is not bytes:return None
+        if type(scope) is not CaptureStageScope:return None
+        saved=None
+        if kind=='NATIVE_TERMINAL_SAVE_ABSENCE':
+            from mode_ordinary_saved_absence import OrdinaryRetirement
+            if self.ordinary_saved is None or type(opaque) is not OrdinaryRetirement:return None
+            saved=self.ordinary_saved.review(kind,scope,e,opaque.snapshot)
+            if type(saved) is not Receipt:return None
+            opaque=opaque.outcome
+        if type(opaque) is not OutcomeEnvelope or type(opaque.native_tag) is not bytes:return None
         try:
             if kind=='EXACT_NATIVE_TERMINAL' and e.get('mode')==ORDINARY and e.get('reason')=='NATIVE_PVW_DEFEAT':key=self.keys[0]
             elif kind=='EXACT_NATIVE_CAPTURE_TERMINAL' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE' and all(validhex(e[k],64) for k in ('paidBallProofSha','captureCallbackProofSha')):key=self.keys[1]
@@ -99,7 +112,13 @@ class ModeOutcomeAuthority:
             elif kind=='NATIVE_CAPTURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE' and all(validhex(e[k],64) for k in ('ownedStorageProof','nativeRestartProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_FAILED' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
             else:return None
-            raw=canonical([OUTCOME,kind,scope.fields(),e]);return Receipt(sha256(raw).hexdigest(),_digest([kind,scope.fields(),e])) if hmac.compare_digest(hmac.digest(key,raw,'sha256'),opaque.native_tag) else None
+            raw=canonical([OUTCOME,kind,scope.fields(),e]);context=_digest([kind,scope.fields(),e])
+            if not hmac.compare_digest(hmac.digest(key,raw,'sha256'),opaque.native_tag):return None
+            serial=sha256(raw).hexdigest()
+            if saved is not None:
+                if saved.context!=context:return None
+                serial=_digest(['mode-v2-ordinary-actual-retirement',serial,saved.serial])
+            return Receipt(serial,context)
         except (ValueError,TypeError,KeyError,UnicodeError):return None
 class ModePopulation(RenewablePopulation):
     _scope_type=CaptureStageScope;_policy_reader=staticmethod(candidate_policy);_policy_digest=POLICY;_namespace=NAME;_schema_version='renewable-mode-capable-v2';_schema_sql=SCHEMA
@@ -107,6 +126,9 @@ class ModePopulation(RenewablePopulation):
         require(type(authority) is CaptureModeAuthority,'exact separate mode-capable native authority required')
         self.outcomes=outcomes
         require(outcomes is None or type(outcomes) is ModeOutcomeAuthority and len(set(outcomes.keys+(authority._native,authority._regional,authority._ball)))==6,'independent outcome and original spawn keys required')
+        if outcomes is not None and outcomes.ordinary_saved is not None:
+            require(len(set(outcomes.keys+outcomes.ordinary_saved.keys+(authority._native,authority._regional,authority._ball)))==8,
+                    'ordinary actual saved authority must also be independent of spawn, regional and Ball keys')
         require(type(authority) is CaptureModeAuthority,'exact separate mode-capable native authority required')
         super().__init__(directory,scope,policy_path,authority,fresh=fresh,review=review)
     def _receipt(self,kind,fields,opaque):
@@ -137,7 +159,11 @@ class ModePopulation(RenewablePopulation):
                 tx.execute("""INSERT INTO generations(slot,generation,entity,pokemon,planned_tick,mode,capture_actor,capture_session,ball_reservation,phase)
                   VALUES(?,?,?,?,?,?,?,?,?,'PENDING')""",(slot,generation,e,p,planned,mode,actor,session,ball))
                 tx.executemany('INSERT INTO aliases VALUES(?,?,?)',[(alias,slot,generation) for alias in sorted({e,p})])
-                if mode==CAPTURE:tx.execute('INSERT INTO capture_preparations VALUES(?,?,?,?,?,?,?,?,?)',(slot,generation,ack.serial,canonical(fields).decode(),opaque.regional,opaque.regional_tag,opaque.ball,opaque.ball_tag,opaque.native_tag))
+                # Same immutable mode ledger, retain the actual signed envelope in
+                # existing P/B tables for both modes. Their historical names
+                # stay unchanged. Empty blob, not a fabricated paid Ball, is
+                # the exact ordinary no-Ball representation.
+                tx.execute('INSERT INTO capture_preparations VALUES(?,?,?,?,?,?,?,?,?)',(slot,generation,ack.serial,canonical(fields).decode(),opaque.regional,opaque.regional_tag,opaque.ball if mode==CAPTURE else b'',opaque.ball_tag if mode==CAPTURE else b'',opaque.native_tag))
                 tx.execute("""UPDATE slots SET generation=?,state='PENDING',entity=?,pokemon=?,spawn_tick=?,mode=?,capture_actor=?,capture_session=?,ball_reservation=? WHERE slot=?""",(generation,e,p,planned,mode,actor,session,ball,slot))
             except sqlite3.IntegrityError as ex:raise Conflict('duplicate native UUID/paid ball/capture actor/session') from ex
             return generation
@@ -149,13 +175,11 @@ class ModePopulation(RenewablePopulation):
     def begin_battle(self,slot,generation,*args,**kw):self._ordinary(slot,generation);return super().begin_battle(slot,generation,*args,**kw)
     def release_engagement(self,slot,generation,*args,**kw):self._ordinary(slot,generation);return super().release_engagement(slot,generation,*args,**kw)
     def bind_spawn(self,slot,generation,entity,pokemon,now,native_tick,opaque,*,processing_now=None):
-        with self._lock:
-            r=self._slot(self.db,slot);mode=r['mode']
-        if mode!=CAPTURE:return super().bind_spawn(slot,generation,entity,pokemon,now,native_tick,opaque,processing_now=processing_now)
+        _tick(native_tick)
         processing=self._receipt_processing(now,processing_now,eligible=now==native_tick)
         with self._tx() as tx:
             self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
-            require(r['state']=='PENDING' and r['mode']==CAPTURE and r['spawn_tick']==native_tick and native_tick<=now,'wrong capture B')
+            require(r['state']=='PENDING' and r['mode'] in (CAPTURE,ORDINARY) and r['spawn_tick']==native_tick and native_tick<=now,'wrong exact mode B')
             fields=self._context(r,now,event_tick=native_tick);ack=self._receipt('EXACT_NATIVE_ADD_AND_LOAD',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_ADD_AND_LOAD')
             tx.execute("UPDATE generations SET phase='BOUND',insert_serial=? WHERE slot=? AND generation=?",(ack.serial,slot,generation));tx.execute("UPDATE slots SET state='BOUND' WHERE slot=?",(slot,));tx.execute('INSERT INTO capture_bound VALUES(?,?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode(),opaque.native_tag))
     def capture_mode_witness(self,slot,generation):

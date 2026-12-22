@@ -1,0 +1,123 @@
+{
+  "comparisonBoardSHA256": "e99b627b3df66599b22f2f6d03978672a962f21ba92d45648d0a06bb07d98074",
+  "existingPackModified": false,
+  "items": {
+    "Canopy Barb": {
+      "candidatePNG_SHA256": "5fc7deaae57e696aaefc4bd27bcebe687cba3c6cee4313435c7536e0aa64a30b",
+      "candidateRgbaSHA256": "9d47f44de59c387074f653ce3fa8ba57e31bc439c02f6166756b512e2494ce00",
+      "category": "common_specific",
+      "editorialDecision": "New woody backward hook more clearly bent than prior twig; exact botanical material remains ambiguous.",
+      "fallback": 641213,
+      "family": "F053",
+      "identity": "origins:drop_f053_canopy_barb",
+      "modelId": 641212,
+      "priorQualityHold": "Small hook and leaf/plant silhouette remain confusable.",
+      "priorRgbaSHA256": "8216b697623beb5984c7941a468be012bdad774988a80fe0d64757ab26423074",
+      "visualApproval": false
+    },
+    "Chitin Shaving": {
+      "candidatePNG_SHA256": "c03489c685e8810b23f4a80aad8d2ee351d3b5aa0618b7518815cb0fd1078861",
+      "candidateRgbaSHA256": "deeb5514714eed4952a6717cec3f75a51e467a292a1fd699d0d73f04f95e54e7",
+      "category": "common_specific",
+      "editorialDecision": "Broad open peeled ribbon distinguishes from a living leaf, but can be mistaken for curled metal or ring fragment.",
+      "fallback": 641217,
+      "family": "F054",
+      "identity": "origins:drop_f054_chitin_shaving",
+      "modelId": 641216,
+      "priorQualityHold": "Crescent improves the previous shape but may still be interpreted as a curled leaf.",
+      "priorRgbaSHA256": "ccf1f3dc5875c9a54eb13e27e367f9a065e0231cec3c1d7611874588f59ba6fb",
+      "visualApproval": false
+    },
+    "Counterglow Wick": {
+      "candidatePNG_SHA256": "f34851b0ade7061be5ddd1d9220bd911f49899be6ee4e5859fe2f64aec9e8678",
+      "candidateRgbaSHA256": "1c65d3890740305523ac6b74910962c1f0db204e3a4f3070da00d0fb35712cc4",
+      "category": "rare_signature",
+      "editorialDecision": "Retain prior brighter cap for first-read warmth; alternate upright char stub and split braid clarify form but dark slot can lose detail. Canopy Barb shape overlap remains worse.",
+      "fallback": 641347,
+      "family": "F086",
+      "identity": "origins:drop_f086_counterglow_wick",
+      "modelId": 641346,
+      "priorQualityHold": "Revised short glowing wick; native-scale silhouette may read as a small glowing branch.",
+      "priorRgbaSHA256": "f36df867f3acb90172546d287dcd43cfa0fef8d48f7c1db3f0f5bcd730fdcd25",
+      "visualApproval": false
+    },
+    "Shear Serration": {
+      "candidatePNG_SHA256": "d23d5f86bf6d32fd3f7ea289ead6e4873b19d5e46559d40b58dffffa3bbd2a17",
+      "candidateRgbaSHA256": "7a3a2a9055277b6b7a01c5798ab51ed04f1c755cb84302044bb462b41c5fa013",
+      "category": "rare_signature",
+      "editorialDecision": "Pale stepped cutting edge and dark chitin mass contrast more clearly than old blade-shaped leaf.",
+      "fallback": 641219,
+      "family": "F054",
+      "identity": "origins:drop_f054_shear_serration",
+      "modelId": 641218,
+      "priorQualityHold": "Step-cut edge is visible enlarged; green silhouette remains leaf-like at 1\u00d7.",
+      "priorRgbaSHA256": "5dfa627b72877d923e9314a5db09e77ce875e4d95efde27260c697b5c70dbfaf",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "b7dfb8e12f8308d0b2c86b4e74bac54a2a1ab22e0e953ae8a6d9fd8a62ef27b1",
+  "materialIdentityApproved": false,
+  "nativeClientVerified": false,
+  "noNewSelector": true,
+  "priorPINS": {
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480",
+    "stage33ArtReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e"
+  },
+  "reviewArchiveSHA256": "f878a983cf35d4df033e70c48b00ba65625aac3c03fffa2b4e150a79f5de56ee",
+  "reviewOnly": true,
+  "schema": "origins/stage33-botanical-chitin-visual-candidate-off/1",
+  "shapePairwiseMetrics": [
+    {
+      "a": "Canopy Barb",
+      "b": "Chitin Shaving",
+      "newMaximumShiftedJaccard": 0.4,
+      "oldMaximumShiftedJaccard": 0.545455,
+      "reduced": true
+    },
+    {
+      "a": "Canopy Barb",
+      "b": "Shear Serration",
+      "newMaximumShiftedJaccard": 0.542857,
+      "oldMaximumShiftedJaccard": 0.725,
+      "reduced": true
+    },
+    {
+      "a": "Canopy Barb",
+      "b": "Counterglow Wick",
+      "newMaximumShiftedJaccard": 0.634146,
+      "oldMaximumShiftedJaccard": 0.560976,
+      "reduced": false
+    },
+    {
+      "a": "Chitin Shaving",
+      "b": "Shear Serration",
+      "newMaximumShiftedJaccard": 0.487603,
+      "oldMaximumShiftedJaccard": 0.595745,
+      "reduced": true
+    },
+    {
+      "a": "Chitin Shaving",
+      "b": "Counterglow Wick",
+      "newMaximumShiftedJaccard": 0.394495,
+      "oldMaximumShiftedJaccard": 0.590909,
+      "reduced": true
+    },
+    {
+      "a": "Shear Serration",
+      "b": "Counterglow Wick",
+      "newMaximumShiftedJaccard": 0.526316,
+      "oldMaximumShiftedJaccard": 0.56044,
+      "reduced": true
+    }
+  ],
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "block/fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+    "item/blaze_rod": "d402755c56b25d84ce73ba1f064252844b2ee9b2f6e3d17566450687a26d9c81",
+    "item/charcoal": "8694dbb742b7aeea35fda24643f078a3624e083109a3968431f944ff3c178473",
+    "item/flint": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0",
+    "item/stick": "2b5a6b7202fcd3a45663ccf249fe87de076e8c735e0b6ab8a3bf2a812332b4ff",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "targetedTests": 3
+}

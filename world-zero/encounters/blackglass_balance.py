@@ -126,6 +126,10 @@ def pack(job,proof,*,shared_native=None):
     evidence=verify(job,proof)
     shared=shared_native is not None
     if shared:evidence['sharedCounterweight']=verify_shared_native(*shared_native)
+    return _pack_verified(evidence,shared)
+
+def _pack_verified(evidence,shared):
+    # Pure command compilation after an independently verified geometry review.
     files={}
     def js(key,obj):files[key]=json.dumps(obj,separators=(',',':'),ensure_ascii=False)+'\n'
     def fn(name,*lines):files[f'data/{NS}/function/{name}.mcfunction']='\n'.join(lines)+'\n'

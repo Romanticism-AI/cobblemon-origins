@@ -41,7 +41,16 @@ def verify(out,java='java'):
     unique(merge,5,'origins$missMerge')
     replace=pickup.split(' method_6979(',1)[1].split('\n  public ',1)[0]
     unique(replace,3,'origins$missReplacement')
-    print('PASS transformed collision 162/1090, caught 263, pre-use 18, debit 102, launch 159; miss drop 6/101, pickup 3/19/72/93/123 and merge/replace guard; no game class loading')
+    challenge=disassemble(out,'com.cobblemon.mod.common.net.serverhandling.ChallengeHandler',java)
+    packet=challenge.split(' handle(com.cobblemon.mod.common.net.messages.server.BattleChallengePacket',1)[1].split('\n  private ',1)[0]
+    for offset,token in ((18,'origins$denyManagedCaptureChallenge'),(48,'origins$withholdV2OrdinaryFirstPacket'),
+            (245,'BattleBuilder.pve$default'),(276,'origins$observeV2OrdinaryRejection')):
+        unique(packet,offset,token)
+    world=disassemble(out,'net.minecraft.class_3218',java)
+    save=world.split(' method_14176(',1)[1].split('\n  private ',1)[0]
+    for offset,token in ((15,'origins$observeModeV2OrdinaryFlush'),(69,'method_31836:()V'),(87,'origins$observeModeV2OrdinaryFlush')):
+        unique(save,offset,token)
+    print('PASS transformed collision 162/1090, caught 263, pre-use 18, debit 102, launch 159; drop/pickup/merge guards; challenge 18/48/245/276; flush 15/69/87; no game class loading')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('transformed',type=Path);p.add_argument('--java',default='java');a=p.parse_args();verify(a.transformed,a.java)

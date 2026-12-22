@@ -40,8 +40,19 @@ RIMEWOOD_POOL_ROWS=((-1531,-1673,-1669),(-1530,-1675,-1667),(-1529,-1675,-1666),
                     (-1528,-1675,-1666),(-1527,-1675,-1666),(-1526,-1674,-1668),
                     (-1525,-1672,-1670))
 RIMEWOOD_POOL_SOURCES=frozenset((x,y,z) for z,a,b in RIMEWOOD_POOL_ROWS for x in range(a,b+1) for y in (94,95))
-def reviewed_source_water(meltwater_sources=False,rimewood_pool_sources=False):
-    return (MELTWATER_SOURCES if meltwater_sources else frozenset())|(RIMEWOOD_POOL_SOURCES if rimewood_pool_sources else frozenset())
+# Independent naturally shallow Rushwater backswale with a deeper center
+# and one exact horizontal fallen wood remnant. No generic pool or log flag.
+RUSHWATER_MARSH_ROWS=((553,921,925),(554,919,927),(555,918,929),(556,918,930),
+                     (557,919,931),(558,921,931),(559,922,930),(560,922,929),
+                     (561,923,928),(562,923,926))
+RUSHWATER_MARSH_SOURCES=(frozenset((x,67,z) for z,a,b in RUSHWATER_MARSH_ROWS for x in range(a,b+1))|
+                        frozenset((x,66,z) for x in range(923,928) for z in range(555,560)))
+RUSHWATER_FALLEN_LOGS=frozenset((x,69,553) for x in range(914,918))
+RUSHWATER_LOG_X='minecraft:spruce_log[axis=x]'
+def reviewed_source_water(meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False):
+    return ((MELTWATER_SOURCES if meltwater_sources else frozenset())|
+            (RIMEWOOD_POOL_SOURCES if rimewood_pool_sources else frozenset())|
+            (RUSHWATER_MARSH_SOURCES if rushwater_marsh_sources else frozenset()))
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
 NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
 NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
@@ -98,8 +109,8 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False):
-    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources);wet_mode=bool(water_cells)
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
     solid_height=[0]*256
@@ -108,6 +119,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
     for (x,y,z),material in cells.items():
         if material=="minecraft:water" and (cx*16+x,y,cz*16+z) not in water_cells:
             raise ValueError("Only independently reviewed source water cells allowed")
+        if material==RUSHWATER_LOG_X and (not rushwater_marsh_sources or (cx*16+x,y,cz*16+z) not in RUSHWATER_FALLEN_LOGS):
+            raise ValueError('Exact reviewed horizontal fallen log only')
         if material in STORMFERN_HOSTS and not stormfern_hosts:
             raise ValueError('Stormfern physical host requires explicit candidate codec')
         if material in COMMERCIAL_SHELF and not commercial_shelf:
@@ -129,6 +142,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         indices={b:i for i,b in enumerate(palette)}
         def entry(v):
             props=[]
+            if v==RUSHWATER_LOG_X:
+                props=[field(10,'Properties',compound([field(8,'axis',string('x'))]))]
             if v=='minecraft:water' and wet_mode:
                 props=[field(10,'Properties',compound([field(8,'level',string('0'))]))]
             if v=='minecraft:podzol' and cook_plants:
@@ -136,7 +151,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
             if v=='minecraft:spruce_leaves' and persistent_spruce:
                 props=[field(10,'Properties',compound([field(8,k,string(val))
                     for k,val in (('distance','7'),('persistent','true'),('waterlogged','false'))]))]
-            return compound([field(8,'Name',string(v)),*props])
+            return compound([field(8,'Name',string('minecraft:spruce_log' if v==RUSHWATER_LOG_X else v)),*props])
         entries=[entry(v) for v in palette]
         data=[]
         if len(palette)>1:
@@ -169,8 +184,8 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False):
-    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources);wet_mode=bool(water_cells)
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)
@@ -182,6 +197,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
     if cook_plants:
         allowed=allowed|{v.removeprefix('minecraft:') for v in COOK_PLANTS|COOK_SOILS}
     if wet_mode:allowed=allowed|{'water'}
+    if rushwater_marsh_sources:allowed=allowed|{'spruce_log[axis=x]'}
     if stormfern_hosts:
         allowed=allowed|{v.removeprefix('minecraft:') for v in STORMFERN_HOSTS}
     if commercial_shelf:
@@ -196,7 +212,13 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         if sy in seen or not -4<=sy<=19:raise ValueError('Invalid section position')
         seen.add(sy)
         if s['biomes']!={'palette':['minecraft:plains']}:raise ValueError('Unexpected biome palette')
-        p=s['block_states'];pal=[i['Name'] for i in p['palette']]
+        p=s['block_states'];pal=[]
+        for entry in p['palette']:
+            name=entry['Name']
+            if name=='minecraft:spruce_log' and entry.get('Properties',{}).get('axis') in ('x','z'):
+                if not rushwater_marsh_sources or entry.get('Properties')!={'axis':'x'}:raise ValueError('Unreviewed horizontal log state')
+                name=RUSHWATER_LOG_X
+            pal.append(name)
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
         for entry in p['palette']:
@@ -224,6 +246,8 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
             if m!=AIR:
                 x=i&15;z=(i>>4)&15;y=sy*16+(i>>8)
                 if m=='minecraft:water' and (cx*16+x,y,cz*16+z) not in water_cells:raise ValueError('Unreviewed source water cell')
+                if m==RUSHWATER_LOG_X and (not rushwater_marsh_sources or (cx*16+x,y,cz*16+z) not in RUSHWATER_FALLEN_LOGS):
+                    raise ValueError('Unreviewed horizontal log cell')
                 cells[x,y,z]=m
     heights=[0]*256
     solid_heights=[0]*256

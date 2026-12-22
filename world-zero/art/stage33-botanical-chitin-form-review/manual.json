@@ -1,0 +1,316 @@
+{
+  "schema": "origins/stage33-botanical-chitin-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Canopy Barb",
+      "family": "F053",
+      "category": "common_specific",
+      "modelId": 641212,
+      "form": "A woody olive canopy thorn: thin curved backward hook, clipped rough base and hard bright outer edge, not a broad leaf.",
+      "palette": {
+        "o": "49473b",
+        "d": "66704d",
+        "m": "8d9762",
+        "l": "b4b87e",
+        "h": "dfd9ab",
+        "w": "a38665"
+      },
+      "runs": [
+        [
+          9,
+          2,
+          "oooo"
+        ],
+        [
+          7,
+          3,
+          "oolhlo"
+        ],
+        [
+          6,
+          4,
+          "olhhlo"
+        ],
+        [
+          5,
+          5,
+          "olhmdo"
+        ],
+        [
+          5,
+          6,
+          "olmdo"
+        ],
+        [
+          5,
+          7,
+          "omddo"
+        ],
+        [
+          6,
+          8,
+          "olmo"
+        ],
+        [
+          6,
+          9,
+          "ommo"
+        ],
+        [
+          6,
+          10,
+          "omdmo"
+        ],
+        [
+          5,
+          11,
+          "oldmo"
+        ],
+        [
+          4,
+          12,
+          "omwdo"
+        ],
+        [
+          4,
+          13,
+          "owdo"
+        ],
+        [
+          5,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Chitin Shaving",
+      "family": "F054",
+      "category": "common_specific",
+      "modelId": 641216,
+      "form": "A thin peeled curved chitin ribbon, pale underside folded inward and coarse buff cut edge, with a distinctly curled open shape. Not a living leaf.",
+      "palette": {
+        "o": "4b4d3d",
+        "d": "76845b",
+        "m": "9ea875",
+        "l": "c4cd9a",
+        "h": "e7dfbc",
+        "s": "a8a17d"
+      },
+      "runs": [
+        [
+          4,
+          3,
+          "oooooooo"
+        ],
+        [
+          3,
+          4,
+          "olhhlhllmdoo"
+        ],
+        [
+          2,
+          5,
+          "olhllmdsmmdo"
+        ],
+        [
+          2,
+          6,
+          "olmdo"
+        ],
+        [
+          2,
+          7,
+          "omdo"
+        ],
+        [
+          2,
+          8,
+          "omdo"
+        ],
+        [
+          3,
+          9,
+          "omdo....olo"
+        ],
+        [
+          4,
+          10,
+          "olmd..olhlo"
+        ],
+        [
+          5,
+          11,
+          "olhlllhldo"
+        ],
+        [
+          6,
+          12,
+          "odddddoo"
+        ]
+      ]
+    },
+    {
+      "name": "Shear Serration",
+      "family": "F054",
+      "category": "rare_signature",
+      "modelId": 641218,
+      "form": "Detached rigid chitin cutting edge: broad flattened wedge with three sharply stepped pale saw teeth along its exposed edge and a blunt dark root.",
+      "palette": {
+        "o": "3c4439",
+        "d": "59684d",
+        "m": "839c64",
+        "l": "a9c58d",
+        "h": "ebdfb8",
+        "s": "6e8858"
+      },
+      "runs": [
+        [
+          10,
+          2,
+          "oooo"
+        ],
+        [
+          8,
+          3,
+          "oolhlo"
+        ],
+        [
+          6,
+          4,
+          "oollhho"
+        ],
+        [
+          4,
+          5,
+          "oolllhhoo"
+        ],
+        [
+          2,
+          6,
+          "oolllmhho"
+        ],
+        [
+          1,
+          7,
+          "olmmlmmhhdo"
+        ],
+        [
+          1,
+          8,
+          "olmmlmddhhoo"
+        ],
+        [
+          1,
+          9,
+          "omlmmddhho"
+        ],
+        [
+          1,
+          10,
+          "omldddhhoo"
+        ],
+        [
+          2,
+          11,
+          "odmddhho"
+        ],
+        [
+          3,
+          12,
+          "odddhhoo"
+        ],
+        [
+          4,
+          13,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Counterglow Wick",
+      "family": "F086",
+      "category": "rare_signature",
+      "modelId": 641346,
+      "form": "A short upright compact braided wick stub, capped by a physical warm char tip, darker folded twin strand at the lower end. No literal flame or emission.",
+      "palette": {
+        "o": "4d3644",
+        "d": "795260",
+        "m": "ae7780",
+        "l": "d8a487",
+        "h": "e8ac79",
+        "p": "ffe0a4",
+        "a": "5e4855",
+        "b": "c17a52"
+      },
+      "runs": [
+        [
+          7,
+          2,
+          "ooo"
+        ],
+        [
+          6,
+          3,
+          "ophbo"
+        ],
+        [
+          6,
+          4,
+          "ohhbo"
+        ],
+        [
+          5,
+          5,
+          "odbmdo"
+        ],
+        [
+          5,
+          6,
+          "omlddo"
+        ],
+        [
+          5,
+          7,
+          "odmldo"
+        ],
+        [
+          5,
+          8,
+          "omlddo"
+        ],
+        [
+          5,
+          9,
+          "odmldo"
+        ],
+        [
+          5,
+          10,
+          "omlddo"
+        ],
+        [
+          4,
+          11,
+          "oamdmdao"
+        ],
+        [
+          4,
+          12,
+          "oad..dao"
+        ],
+        [
+          4,
+          13,
+          "oao..oao"
+        ],
+        [
+          5,
+          14,
+          "oo..oo"
+        ]
+      ]
+    }
+  ]
+}

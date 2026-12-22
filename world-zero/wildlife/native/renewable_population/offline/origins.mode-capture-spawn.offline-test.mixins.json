@@ -10,7 +10,9 @@
     "ModeCaptureChallengeGuardMixin",
     "ModeCaptureFailureMixin",
     "ModeCaptureMissMixin",
-    "ModeCaptureReturnPickupMixin"
+    "ModeCaptureReturnPickupMixin",
+    "ModeOrdinaryFirstEngagementMixin",
+    "ModeOrdinaryWorldFlushMixin"
   ],
   "injectors": { "defaultRequire": 1 }
 }

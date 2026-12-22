@@ -19,6 +19,8 @@ on:
       - 'world-zero/equipment/test_stage33_gear_operation_journal.py'
       - 'world-zero/economy/capture_stock_proof_bridge.py'
       - 'world-zero/economy/test_capture_stock_proof_bridge.py'
+      - 'world-zero/economy/capture_stock_barter*.py'
+      - 'world-zero/economy/test_capture_stock_barter*.py'
       - 'world-zero/economy/capture_nursery_native_design.py'
       - 'world-zero/economy/test_capture_nursery_native_design.py'
       - 'world-zero/encounters/scheduler.py'
@@ -97,7 +99,9 @@ jobs:
           python3 -B world-zero/economy/test_skinning_pace.py
           python3 -B world-zero/equipment/test_stage33_gear_operation_journal.py
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
+          python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py
+          python3 -B world-zero/economy/test_capture_stock_barter.py
           python3 -B world-zero/economy/test_capture_nursery_native_design.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py

@@ -1,0 +1,837 @@
+{
+  "schema": "origins/stage33-lapidarist-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Scentstone Nodule",
+      "family": "F028",
+      "category": "rare_signature",
+      "modelId": 641114,
+      "form": "An irregular green-gray scent stone with one offset ochre mineral pocket, chipped shoulder and shadowed depression, not a complete ring.",
+      "palette": {
+        "o": "3d4a49",
+        "d": "536966",
+        "m": "7b9790",
+        "l": "a6b5a7",
+        "h": "d5d5b9",
+        "r": "9a7859",
+        "s": "bea17b"
+      },
+      "runs": [
+        [
+          5,
+          2,
+          "ooooo"
+        ],
+        [
+          3,
+          3,
+          "oolhlmdo"
+        ],
+        [
+          2,
+          4,
+          "olhhlmdsdoo"
+        ],
+        [
+          1,
+          5,
+          "olhllmdrsrddo"
+        ],
+        [
+          1,
+          6,
+          "olllmdrddrdo"
+        ],
+        [
+          1,
+          7,
+          "omlmdsrdsrdo"
+        ],
+        [
+          1,
+          8,
+          "omlmdssrrdddo"
+        ],
+        [
+          2,
+          9,
+          "ommdrsmmdldo"
+        ],
+        [
+          3,
+          10,
+          "odmmmlmdldo"
+        ],
+        [
+          4,
+          11,
+          "oddmdddo"
+        ],
+        [
+          5,
+          12,
+          "odddo"
+        ],
+        [
+          6,
+          13,
+          "ooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Cloudglass Needle",
+      "family": "F030",
+      "category": "rare_signature",
+      "modelId": 641122,
+      "form": "Vertical narrow ice-blue glass needle with pointed apex, continuous bright internal facet, dark thin rim and a broken root tip.",
+      "palette": {
+        "o": "3e4d64",
+        "d": "61788f",
+        "m": "88a9b8",
+        "l": "bbd3d8",
+        "h": "e8efde",
+        "s": "6f8b9d"
+      },
+      "runs": [
+        [
+          8,
+          1,
+          "oo"
+        ],
+        [
+          8,
+          2,
+          "olo"
+        ],
+        [
+          7,
+          3,
+          "ohlo"
+        ],
+        [
+          7,
+          4,
+          "ohlo"
+        ],
+        [
+          7,
+          5,
+          "ohmo"
+        ],
+        [
+          7,
+          6,
+          "olmo"
+        ],
+        [
+          6,
+          7,
+          "olmo"
+        ],
+        [
+          6,
+          8,
+          "olmo"
+        ],
+        [
+          6,
+          9,
+          "olso"
+        ],
+        [
+          6,
+          10,
+          "omso"
+        ],
+        [
+          5,
+          11,
+          "omdso"
+        ],
+        [
+          5,
+          12,
+          "odmdo"
+        ],
+        [
+          6,
+          13,
+          "odo"
+        ],
+        [
+          6,
+          14,
+          "oo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Magnetite Scale",
+      "family": "F033",
+      "category": "rare_signature",
+      "modelId": 641134,
+      "form": "Thin pointed overlapping blue-black metal scale with two broad striated ridge faces and an angled exposed dark edge.",
+      "palette": {
+        "o": "424a58",
+        "d": "566577",
+        "m": "7b8e9e",
+        "l": "a0b4bc",
+        "h": "d0d8d2",
+        "s": "546073"
+      },
+      "runs": [
+        [
+          10,
+          2,
+          "oooo"
+        ],
+        [
+          8,
+          3,
+          "oohhdo"
+        ],
+        [
+          6,
+          4,
+          "oohhdlmo"
+        ],
+        [
+          5,
+          5,
+          "ohlldlmmdo"
+        ],
+        [
+          4,
+          6,
+          "ohlmdlmldo"
+        ],
+        [
+          4,
+          7,
+          "olmddlmmdo"
+        ],
+        [
+          4,
+          8,
+          "olmddmmddo"
+        ],
+        [
+          5,
+          9,
+          "omdssmmdo"
+        ],
+        [
+          5,
+          10,
+          "omdssdmo"
+        ],
+        [
+          5,
+          11,
+          "odssdo"
+        ],
+        [
+          5,
+          12,
+          "oddo"
+        ],
+        [
+          5,
+          13,
+          "odo"
+        ],
+        [
+          5,
+          14,
+          "oo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Scentglass Lens",
+      "family": "F073",
+      "category": "rare_signature",
+      "modelId": 641294,
+      "form": "An oblique thick rose-glass optical lens; dark left edge, filled clear pale field, diagonal reflected glare and visibly beveled thickness, no opaque medal center.",
+      "palette": {
+        "o": "533f52",
+        "d": "825d73",
+        "m": "b28393",
+        "l": "d4b0b5",
+        "h": "f3dccc",
+        "p": "ebeee0"
+      },
+      "runs": [
+        [
+          6,
+          2,
+          "ooooo"
+        ],
+        [
+          4,
+          3,
+          "oolllmdoo"
+        ],
+        [
+          3,
+          4,
+          "olhhphlmldo"
+        ],
+        [
+          2,
+          5,
+          "olhpphlllmdo"
+        ],
+        [
+          1,
+          6,
+          "olhphlllhlmddo"
+        ],
+        [
+          1,
+          7,
+          "olhhlllhlmlddo"
+        ],
+        [
+          1,
+          8,
+          "ollhlhllmlddo"
+        ],
+        [
+          2,
+          9,
+          "odllllmllmddo"
+        ],
+        [
+          3,
+          10,
+          "odmllmldddo"
+        ],
+        [
+          4,
+          11,
+          "oddmdddddoo"
+        ],
+        [
+          6,
+          12,
+          "ooooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Hollow Hornstone",
+      "family": "F075",
+      "category": "rare_signature",
+      "modelId": 641302,
+      "form": "A long crooked basalt-horn fragment with visible wide cut-open mouth and layered stone rim, then narrow taper bending downward-right.",
+      "palette": {
+        "o": "43343e",
+        "d": "67515c",
+        "m": "8c6c69",
+        "l": "b58b72",
+        "h": "e2b18b",
+        "p": "efcf9e"
+      },
+      "runs": [
+        [
+          3,
+          2,
+          "ooooo"
+        ],
+        [
+          2,
+          3,
+          "ohppldo"
+        ],
+        [
+          1,
+          4,
+          "ohpoolldo"
+        ],
+        [
+          1,
+          5,
+          "ohpo..oldo"
+        ],
+        [
+          1,
+          6,
+          "olld..omdo"
+        ],
+        [
+          2,
+          7,
+          "olldoommdo"
+        ],
+        [
+          3,
+          8,
+          "olllmmdddo"
+        ],
+        [
+          5,
+          9,
+          "omlmdddo"
+        ],
+        [
+          6,
+          10,
+          "omlmddo"
+        ],
+        [
+          7,
+          11,
+          "omdddo"
+        ],
+        [
+          8,
+          12,
+          "odddo"
+        ],
+        [
+          10,
+          13,
+          "odo"
+        ],
+        [
+          11,
+          14,
+          "oo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Fault Eyelet",
+      "family": "F089",
+      "category": "rare_signature",
+      "modelId": 641358,
+      "form": "Heavy fractured stone plate with a true square through-aperture cut into an uneven rectangular corner, not a smooth coin or ring.",
+      "palette": {
+        "o": "424049",
+        "d": "6c6869",
+        "m": "8c8886",
+        "l": "b7b2a5",
+        "h": "ded8c6",
+        "s": "58565f"
+      },
+      "runs": [
+        [
+          3,
+          2,
+          "oooooo"
+        ],
+        [
+          2,
+          3,
+          "oolhhlhlmoo"
+        ],
+        [
+          1,
+          4,
+          "olhlhllmdmdoo"
+        ],
+        [
+          1,
+          5,
+          "olhmdoooomddo"
+        ],
+        [
+          1,
+          6,
+          "olmdo...oddo"
+        ],
+        [
+          1,
+          7,
+          "olmd....oddo"
+        ],
+        [
+          1,
+          8,
+          "ommd....oddo"
+        ],
+        [
+          1,
+          9,
+          "ommd....odddo"
+        ],
+        [
+          2,
+          10,
+          "omdooooodmddo"
+        ],
+        [
+          2,
+          11,
+          "omlmmmdsddo"
+        ],
+        [
+          3,
+          12,
+          "oddmdddo"
+        ],
+        [
+          4,
+          13,
+          "oooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Boreweight",
+      "family": "F090",
+      "category": "rare_signature",
+      "modelId": 641362,
+      "form": "A dense squat mining plumb-weight: flat square socket collar atop broad weighted angular body and blunt lower point, no suspension loop.",
+      "palette": {
+        "o": "493d39",
+        "d": "785d50",
+        "m": "a78b6c",
+        "l": "c9b08a",
+        "h": "ead3a5",
+        "s": "67544d"
+      },
+      "runs": [
+        [
+          4,
+          2,
+          "ooooooo"
+        ],
+        [
+          4,
+          3,
+          "olhddhmo"
+        ],
+        [
+          4,
+          4,
+          "omdssddo"
+        ],
+        [
+          3,
+          5,
+          "oohhhlmdoo"
+        ],
+        [
+          2,
+          6,
+          "olhhllmdddo"
+        ],
+        [
+          2,
+          7,
+          "olhmlmmdldo"
+        ],
+        [
+          2,
+          8,
+          "olmlmmdsldo"
+        ],
+        [
+          2,
+          9,
+          "omlmmdsddo"
+        ],
+        [
+          3,
+          10,
+          "ommdsddo"
+        ],
+        [
+          4,
+          11,
+          "odmsddo"
+        ],
+        [
+          5,
+          12,
+          "odddo"
+        ],
+        [
+          6,
+          13,
+          "odo"
+        ],
+        [
+          7,
+          14,
+          "o"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Scentglass Lens",
+      "family": "F073",
+      "category": "rare_signature",
+      "modelId": 641294,
+      "size": 32,
+      "form": "Oblique thick rose-glass optical disk seen at modest angle; broad polished center, diagonal soft reflection band, continuous oblique curved rim, thin shaded lower side.",
+      "palette": {
+        "o": "503e51",
+        "d": "7d5b6e",
+        "s": "986b80",
+        "m": "bd8ea0",
+        "l": "d4b0bb",
+        "h": "efcfcc",
+        "p": "f7e9df",
+        "b": "a57891"
+      },
+      "runs": [
+        [
+          10,
+          5,
+          "oooooooooooo"
+        ],
+        [
+          8,
+          6,
+          "oodlllllllllddoo"
+        ],
+        [
+          6,
+          7,
+          "oodlhhhhhhhhhlddoo"
+        ],
+        [
+          4,
+          8,
+          "oodlhhhppphhhhhlmddoo"
+        ],
+        [
+          3,
+          9,
+          "odlhhhpppphhlhhhlmmdoo"
+        ],
+        [
+          3,
+          10,
+          "odlhhpppphhlhhhhlmmddo"
+        ],
+        [
+          2,
+          11,
+          "odlhpppphhlhhhhhllmdsdo"
+        ],
+        [
+          2,
+          12,
+          "odlhppphhlhhhhhhllmdsdo"
+        ],
+        [
+          2,
+          13,
+          "odlhpphhlhhhhhhhllmdsdo"
+        ],
+        [
+          2,
+          14,
+          "odlphhhlhhhhhhhhllmdsdo"
+        ],
+        [
+          2,
+          15,
+          "odlhhlhhhhhhhhhhllmdsdo"
+        ],
+        [
+          2,
+          16,
+          "odllhhhhhhhhhhhlllmdddo"
+        ],
+        [
+          3,
+          17,
+          "odllhhhhhhlhhlllmmdsdo"
+        ],
+        [
+          3,
+          18,
+          "odmllhhhhhhhhlllmmdsdo"
+        ],
+        [
+          4,
+          19,
+          "odmlllhlllllllmmdsddo"
+        ],
+        [
+          5,
+          20,
+          "odmllllllmllllmdsddo"
+        ],
+        [
+          6,
+          21,
+          "odmllmlllmbmmdsddo"
+        ],
+        [
+          7,
+          22,
+          "odmmmllllmbmdsddo"
+        ],
+        [
+          8,
+          23,
+          "oddmmbbbbbmddo"
+        ],
+        [
+          10,
+          24,
+          "oddddddddddo"
+        ],
+        [
+          12,
+          25,
+          "oooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Fault Eyelet",
+      "family": "F089",
+      "category": "rare_signature",
+      "modelId": 641358,
+      "size": 32,
+      "form": "Thick fractured stone plate with irregular chipped outer corners, bevel around a true offset square through-aperture, deep shadow inside and one stair-step mineral fracture.",
+      "palette": {
+        "o": "46434d",
+        "d": "6b666a",
+        "m": "8e8888",
+        "l": "b5b0a5",
+        "h": "d9d4bd",
+        "s": "57555e",
+        "b": "a59d91"
+      },
+      "runs": [
+        [
+          7,
+          3,
+          "oooooooooooo"
+        ],
+        [
+          5,
+          4,
+          "oolhhlhhlhlhmmdoo"
+        ],
+        [
+          3,
+          5,
+          "oolhhlllhlhlllmdsdoo"
+        ],
+        [
+          3,
+          6,
+          "olhhlhlllhlhlmmddsdo"
+        ],
+        [
+          2,
+          7,
+          "olhhlllmdsmmllmdsdddoo"
+        ],
+        [
+          2,
+          8,
+          "olhllmmdoodmmllmddsdo"
+        ],
+        [
+          2,
+          9,
+          "olhllmdoodsosmdmddsddo"
+        ],
+        [
+          2,
+          10,
+          "olhlmdoos....odmddsdo"
+        ],
+        [
+          2,
+          11,
+          "olhlmdo......odmddsdo"
+        ],
+        [
+          2,
+          12,
+          "olhlmdo......odmddsdo"
+        ],
+        [
+          2,
+          13,
+          "olmmdo.......odmddsdo"
+        ],
+        [
+          2,
+          14,
+          "olmmdo.......odmddsdoo"
+        ],
+        [
+          3,
+          15,
+          "olmmdo......odmddsdo"
+        ],
+        [
+          3,
+          16,
+          "omlmdo......odmddsdo"
+        ],
+        [
+          3,
+          17,
+          "omlmds......odmddsdo"
+        ],
+        [
+          3,
+          18,
+          "omlmddo.....odmddsdo"
+        ],
+        [
+          4,
+          19,
+          "omlmddooooooodmddsdo"
+        ],
+        [
+          4,
+          20,
+          "omlmmmdmddddmmdsddoo"
+        ],
+        [
+          4,
+          21,
+          "omlmmmdmsmmllmdsddo"
+        ],
+        [
+          5,
+          22,
+          "omlmmmdsmmllmdsdddo"
+        ],
+        [
+          6,
+          23,
+          "odmmmdsmmmdsddoo"
+        ],
+        [
+          7,
+          24,
+          "oddmmdsmdsddoo"
+        ],
+        [
+          9,
+          25,
+          "odddddddoo"
+        ],
+        [
+          11,
+          26,
+          "ooooooo"
+        ]
+      ]
+    }
+  ]
+}

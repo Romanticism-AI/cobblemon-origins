@@ -1,0 +1,563 @@
+{
+  "schema": "origins/stage33-fiber-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Dune Fiber",
+      "family": "F082",
+      "category": "common_shared",
+      "modelId": 640008,
+      "form": "Loose dry fan of three rigid tan reed fibers, widely split tips converging at a narrow rough base.",
+      "palette": {
+        "o": "514437",
+        "d": "867051",
+        "m": "b29a6e",
+        "l": "d4c092",
+        "h": "f1e0b4",
+        "s": "a88d5e"
+      },
+      "runs": [
+        [
+          3,
+          2,
+          "oo..oo..oo"
+        ],
+        [
+          3,
+          3,
+          "olo.olo.olo"
+        ],
+        [
+          4,
+          4,
+          "olo.olo.olo"
+        ],
+        [
+          4,
+          5,
+          "omo.olo.olo"
+        ],
+        [
+          5,
+          6,
+          "olo.olo.mo"
+        ],
+        [
+          5,
+          7,
+          "omo.omo.mo"
+        ],
+        [
+          6,
+          8,
+          "oloomo.lo"
+        ],
+        [
+          6,
+          9,
+          "omoomoomo"
+        ],
+        [
+          7,
+          10,
+          "olmmhmo"
+        ],
+        [
+          7,
+          11,
+          "omdsdo"
+        ],
+        [
+          7,
+          12,
+          "omdo"
+        ],
+        [
+          7,
+          13,
+          "odo"
+        ],
+        [
+          7,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Heat-Treated Fiber",
+      "family": "F080",
+      "category": "common_shared",
+      "modelId": 640016,
+      "form": "Single thick heat-cured twisted S-braid, visible broad weave and scorched black-brown cut end; no flame.",
+      "palette": {
+        "o": "483833",
+        "d": "714839",
+        "m": "a46c50",
+        "l": "c98d62",
+        "h": "e9bc8b",
+        "b": "473738"
+      },
+      "runs": [
+        [
+          9,
+          1,
+          "oooo"
+        ],
+        [
+          8,
+          2,
+          "ohlmdo"
+        ],
+        [
+          8,
+          3,
+          "olhddo"
+        ],
+        [
+          7,
+          4,
+          "omlhdo"
+        ],
+        [
+          6,
+          5,
+          "omhldo"
+        ],
+        [
+          5,
+          6,
+          "olhddo"
+        ],
+        [
+          5,
+          7,
+          "omlhdo"
+        ],
+        [
+          6,
+          8,
+          "odlhmo"
+        ],
+        [
+          7,
+          9,
+          "odhmmo"
+        ],
+        [
+          7,
+          10,
+          "olhddo"
+        ],
+        [
+          6,
+          11,
+          "omhldo"
+        ],
+        [
+          5,
+          12,
+          "ombddo"
+        ],
+        [
+          4,
+          13,
+          "obddo"
+        ],
+        [
+          5,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "name": "Frost Silk",
+      "family": "F023",
+      "category": "common_specific",
+      "modelId": 641092,
+      "form": "A fine icy-blue flattened oval silk hank, broad negative center, pale overlapping parallel strands and one free end.",
+      "palette": {
+        "o": "46535e",
+        "d": "6e98a9",
+        "m": "99bfca",
+        "l": "c2dedc",
+        "h": "e9f6ef",
+        "s": "a8c9ce"
+      },
+      "runs": [
+        [
+          4,
+          3,
+          "oooooooo"
+        ],
+        [
+          2,
+          4,
+          "oolhhlhlhmoo"
+        ],
+        [
+          1,
+          5,
+          "olhhlmmddlddo"
+        ],
+        [
+          1,
+          6,
+          "olhmo.....olo"
+        ],
+        [
+          1,
+          7,
+          "olmo......olo"
+        ],
+        [
+          1,
+          8,
+          "olmo.....olmo"
+        ],
+        [
+          2,
+          9,
+          "olhlo..olhmo"
+        ],
+        [
+          3,
+          10,
+          "olhhlhllhmo"
+        ],
+        [
+          5,
+          11,
+          "oolmmddo"
+        ],
+        [
+          10,
+          12,
+          "odo"
+        ],
+        [
+          11,
+          13,
+          "olo"
+        ],
+        [
+          12,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Tacking Silk",
+      "family": "F044",
+      "category": "common_specific",
+      "modelId": 641176,
+      "form": "Compact adhesive mauve silk knot; two layered folds, small loop gap, single loose thread ending in a pale tack point.",
+      "palette": {
+        "o": "513f51",
+        "d": "83687e",
+        "m": "af8d9f",
+        "l": "d2b3c3",
+        "h": "f1dfe2",
+        "s": "aa8397",
+        "b": "d9b787"
+      },
+      "runs": [
+        [
+          4,
+          3,
+          "oooooo"
+        ],
+        [
+          3,
+          4,
+          "oohhllmoo"
+        ],
+        [
+          2,
+          5,
+          "olhlmddhlmo"
+        ],
+        [
+          2,
+          6,
+          "olhmo..olhlo"
+        ],
+        [
+          2,
+          7,
+          "omldohllmdo"
+        ],
+        [
+          2,
+          8,
+          "omddolhlddo"
+        ],
+        [
+          3,
+          9,
+          "odlhlmdddo"
+        ],
+        [
+          4,
+          10,
+          "olmdmddoo"
+        ],
+        [
+          8,
+          11,
+          "odldoo"
+        ],
+        [
+          10,
+          12,
+          "olmoo"
+        ],
+        [
+          12,
+          13,
+          "obo"
+        ],
+        [
+          13,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Tension Fiber",
+      "family": "F046",
+      "category": "common_specific",
+      "modelId": 641184,
+      "form": "Three long taut parallel coarse fibers tied together at both ends, tensioned straight rather than loose or coiled.",
+      "palette": {
+        "o": "523d39",
+        "d": "916b59",
+        "m": "b79072",
+        "l": "d8b893",
+        "h": "f0d9af",
+        "s": "bd9a79"
+      },
+      "runs": [
+        [
+          9,
+          2,
+          "oooo"
+        ],
+        [
+          8,
+          3,
+          "olhlso"
+        ],
+        [
+          7,
+          4,
+          "olhlso"
+        ],
+        [
+          6,
+          5,
+          "ol.mm.lo"
+        ],
+        [
+          5,
+          6,
+          "ol.mm.lo"
+        ],
+        [
+          4,
+          7,
+          "ol.mm.lo"
+        ],
+        [
+          3,
+          8,
+          "ol.mm.lo"
+        ],
+        [
+          2,
+          9,
+          "ol.mm.lo"
+        ],
+        [
+          2,
+          10,
+          "olmhlso"
+        ],
+        [
+          2,
+          11,
+          "omhldo"
+        ],
+        [
+          3,
+          12,
+          "omdso"
+        ],
+        [
+          4,
+          13,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "name": "Dewspun Cord",
+      "family": "F055",
+      "category": "rare_signature",
+      "modelId": 641222,
+      "form": "A green curved leaf-cord loop around one prominent rounded blue dew bead; longer loose tail and dark cord edge.",
+      "palette": {
+        "o": "455046",
+        "d": "63834e",
+        "m": "87a76b",
+        "l": "c5d69b",
+        "h": "e8efc5",
+        "b": "6ab3bc",
+        "p": "d5ebd8"
+      },
+      "runs": [
+        [
+          7,
+          2,
+          "ooooo"
+        ],
+        [
+          5,
+          3,
+          "oolhlloo"
+        ],
+        [
+          4,
+          4,
+          "olhlo..olo"
+        ],
+        [
+          3,
+          5,
+          "olmo..obpo"
+        ],
+        [
+          3,
+          6,
+          "olmo.obpbo"
+        ],
+        [
+          3,
+          7,
+          "omlo.obmbo"
+        ],
+        [
+          4,
+          8,
+          "olmoobbo"
+        ],
+        [
+          5,
+          9,
+          "olmlmoo"
+        ],
+        [
+          6,
+          10,
+          "olmdo"
+        ],
+        [
+          6,
+          11,
+          "oldo"
+        ],
+        [
+          5,
+          12,
+          "olmo"
+        ],
+        [
+          4,
+          13,
+          "olmo"
+        ],
+        [
+          4,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "name": "Spore Fiber",
+      "family": "F087",
+      "category": "common_specific",
+      "modelId": 641348,
+      "form": "A low branching fungal hypha tuft with three small moss-green spore heads and rust-pink soft stems, no root or reed fan.",
+      "palette": {
+        "o": "514038",
+        "d": "896653",
+        "m": "b58973",
+        "l": "d4aa90",
+        "h": "eac5aa",
+        "g": "83a46a",
+        "s": "b7c196"
+      },
+      "runs": [
+        [
+          2,
+          4,
+          "ooo......ooo"
+        ],
+        [
+          1,
+          5,
+          "ogso.....ogso"
+        ],
+        [
+          2,
+          6,
+          "ogmo....ogmo"
+        ],
+        [
+          3,
+          7,
+          "olmo...olmo"
+        ],
+        [
+          4,
+          8,
+          "olmo..olmo"
+        ],
+        [
+          5,
+          9,
+          "ohmo.olmo"
+        ],
+        [
+          3,
+          10,
+          "oooohlmolmo"
+        ],
+        [
+          2,
+          11,
+          "ogsoolhmoo"
+        ],
+        [
+          3,
+          12,
+          "ogmoolmdo"
+        ],
+        [
+          5,
+          13,
+          "omddoo"
+        ],
+        [
+          7,
+          14,
+          "ooo"
+        ]
+      ]
+    }
+  ]
+}

@@ -45,6 +45,7 @@ final class NativeSouthernDirect {
     record Receipt(Object observer,Permit permit,class_1282 source,PokemonEntity target,int tick,float amount,int pct,boolean accepted,NativeWildDamageEvidence.Evidence field,Control control,Element element,boolean noProc){}
     record Pending(Object cue,Scope scope,Action action,Object connection,PartyStatus party,int due){}
     record Mark(Contact target,Skill origin,int expires){}
+    record Recovery(Object evaluator,int base){boolean valid(){return evaluator!=null&&base>=4&&base<=100;}boolean same(Recovery r){return r!=null&&valid()&&r.valid()&&evaluator==r.evaluator&&base==r.base;}}
     record PartyStatus(Object revision,Object party,boolean solo,boolean known){
         boolean valid(){return revision!=null&&known&&(solo?party==null:party!=null);}
         boolean same(PartyStatus b){return b!=null&&valid()&&b.valid()&&revision==b.revision&&party==b.party&&solo==b.solo;}
@@ -60,6 +61,10 @@ final class NativeSouthernDirect {
          * No reduced-Watchfire Scent Shot; Sweep renewal must use the exact shared mark authority. */
         boolean completeBasePolicy(Scope s,Skill k,int t);
         PartyStatus party(Scope s,int t);
+        NativePonytaStride stride(Scope s,int t);
+        Recovery recovery(Scope s,Action a,int t);
+        Object reserveRecovery(Scope s,Action a,int ticks,int t);
+        boolean retainedRecovery(Scope s,Action a,Object token,int ticks,int t);
         PetililNativeGrainBank grains(Scope s,int t); // exact shared, complete admitted effective-combat observer
         /** Independent actor session, exact party membership, consent, and manual-direct/no-proc event authority. */
         boolean eligiblePackHit(Scope s,PartyStatus p,NativePackCueObservation.Receipt hit,int t);
@@ -69,7 +74,7 @@ final class NativeSouthernDirect {
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final NativeRootBondEligibility eligibility;private final Authority authority;
     private final SouthernDirectCooldownLedger ledger;private final NativeF023SlowLeaseBank bank;
-    private Pending pending;private Scope markScope;private Mark mark;private PetililNativeGrainBank grainBank;private PartyStatus packParty;private NativeWildDamageEvidence.FieldKey callField;private final HoundourPackCueWindow pack=new HoundourPackCueWindow();
+    private Pending pending;private Scope markScope;private Mark mark;private PetililNativeGrainBank grainBank;private NativePonytaStride strideBank;private PartyStatus packParty;private NativeWildDamageEvidence.FieldKey callField;private final HoundourPackCueWindow pack=new HoundourPackCueWindow();
     private final Set<Object> packEvents=Collections.newSetFromMap(new IdentityHashMap<>()),packActions=Collections.newSetFromMap(new IdentityHashMap<>());private final HashSet<NativeWildDamageEvidence.FieldKey> packFields=new HashSet<>();private Object connection,markConnection;private int lastObserved=-1;private boolean busy,retired;
     private final IdentityHashMap<Object,Boolean> ops=new IdentityHashMap<>(),writeOps=new IdentityHashMap<>();private final HashSet<UUID> permits=new HashSet<>(),castIds=new HashSet<>();
     private NativeSouthernDirect(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a,SouthernDirectCooldownLedger l,NativeF023SlowLeaseBank b){server=s;world=w;actor=p;eligibility=e;authority=a;ledger=l;bank=b;}
@@ -83,7 +88,7 @@ final class NativeSouthernDirect {
     private boolean scope(Scope s,int t){return live(t)&&(!busy||actor.field_13987==connection)&&s!=null&&s.valid()&&s.same(authority.current(server,world,actor,t))&&authority.exclusiveBank(world,bank,t);}
     private boolean owned(Scope s,int t){var e=eligibility.observe(world,actor,t,s.root);return e.role()==s.family.role&&e.decision().reason()==Reason.BASE_ELIGIBLE&&s.family.id.equals(e.decision().family())&&e.ownership()!=null&&e.ownership().session()==s.session;}
     private void clearMark(){mark=null;pack.clear();packParty=null;callField=null;}
-    private void clear(){clearMark();markScope=null;markConnection=null;pending=null;if(grainBank!=null){grainBank.clear();grainBank=null;}}
+    private void clear(){clearMark();markScope=null;markConnection=null;pending=null;if(grainBank!=null){grainBank.clear();grainBank=null;}strideBank=null;}
     private void sync(Scope s,int t){
         if(markScope==null||!markScope.same(s)||markConnection!=actor.field_13987||lastObserved>=0&&(t<lastObserved||t>lastObserved+1)){clear();markScope=s;markConnection=actor.field_13987;}
         lastObserved=t;
@@ -92,7 +97,7 @@ final class NativeSouthernDirect {
         if(mark!=null&&mark.origin==Skill.CALL&&(packParty==null||!packParty.same(authority.party(s,t))))clearMark();
     }
     boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)){clear();return false;}
-        busy=true;connection=actor.field_13987;try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)){clear();return false;}sync(s,t);if(s.family==Family.PETILIL){var g=authority.grains(s,t);if(g==null||grainBank!=null&&grainBank!=g||!g.bind(s,actor,world,ledger,t)){clear();return false;}grainBank=g;}return true;}
+        busy=true;connection=actor.field_13987;try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)){clear();return false;}sync(s,t);if(s.family==Family.PETILIL){var g=authority.grains(s,t);if(g==null||grainBank!=null&&grainBank!=g||!g.bind(s,actor,world,ledger,t)){clear();return false;}grainBank=g;}if(s.family==Family.PONYTA){var run=authority.stride(s,t);if(run==null||!run.boundLedger(ledger)||strideBank!=null&&strideBank!=run||run.snapshot(server,world,actor,s,t)==null){clear();return false;}strideBank=run;}return true;}
         catch(RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;connection=null;}}
     private static V v(class_243 p){return new V(p.field_1352,p.field_1351,p.field_1350);}
     private static Body body(PokemonEntity e){var b=e.method_5829();return new Body(new V(b.field_1323,b.field_1322,b.field_1321),new V(b.field_1320,b.field_1325,b.field_1324));}
@@ -157,7 +162,7 @@ final class NativeSouthernDirect {
         if(step==Step.AIM&&pending!=null||step==Step.FINISH&&(pending==null||pending.cue!=cue||pending.due!=t||pending.action.skill!=k))return no(State.REFUSED);
         busy=true;connection=actor.field_13987;
         try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)||s.family!=k.family||!authority.completeBasePolicy(s,k,t))return no(State.REFUSED);sync(s,t);
-            if(k==Skill.LEAF_DART&&(grainBank==null||authority.grains(s,t)!=grainBank))return no(State.REFUSED);
+            if(k==Skill.LEAF_DART&&(grainBank==null||authority.grains(s,t)!=grainBank)||k==Skill.CINDER_SHOT&&(strideBank==null||authority.stride(s,t)!=strideBank))return no(State.REFUSED);
             var a=authority.action(s,cue,k,step,t);
             if(a==null||!a.valid()||a.cue!=cue||a.skill!=k||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t))return no(State.REFUSED);
             var c=direct(s,a.target,t,k.range);if(c==null||!c.equals(direct(s,a.target,t,k.range)))return no(State.REFUSED);
@@ -172,7 +177,12 @@ final class NativeSouthernDirect {
             if(src.method_5526()!=actor||src.method_5529()!=actor||!src.method_49708(class_8111.field_42320)||src.method_48789(class_8103.field_42969)||src.method_48789(class_8103.field_42241)||src.method_48789(class_8103.field_42242)||src.method_48789(class_8103.field_42243)||src.method_48789(class_8103.field_42244)||src.method_48789(class_8103.field_42245)||src.method_48789(class_8103.field_43116))return no(State.REFUSED);
             boolean called=k==Skill.BOLT&&exactMark(mark,c,t,Skill.CALL)&&packParty!=null&&packParty.same(party);
             int bonus=called?pack.bonus(t,party.solo,ledger.ready(owner,SouthernDirectCooldownLedger.Lane.PACK_CUE,now)):0;
-            var castEye=v(actor.method_33571());int pct=k.pct+bonus+rangeBonus(k,castEye,c.at);
+            var castEye=v(actor.method_33571());
+            NativePonytaStride.Snapshot stride=k==Skill.CINDER_SHOT?strideBank.snapshot(server,world,actor,s,t):null;
+            Recovery recovery=k==Skill.CINDER_SHOT?authority.recovery(s,a,t):null;
+            if(k==Skill.CINDER_SHOT&&(stride==null||recovery==null||!recovery.valid()||recovery.evaluator==cue))return no(State.REFUSED);
+            int recover=k==Skill.CINDER_SHOT?NativePonytaStride.recovery(recovery.base,stride.active(t)):0;
+            int pct=k.pct+bonus+rangeBonus(k,castEye,c.at);
             double exact=(double)a.milliB*pct/100000;float amount=(float)exact;if(amount>exact)amount=Math.nextDown(amount);
             NativeF023SlowLeaseBank.Target slowTarget=null;
             if(slow(c.kind,scented)>0){var attr=c.e.method_5996(class_5134.field_23719);if(attr==null)return no(State.REFUSED);
@@ -182,6 +192,9 @@ final class NativeSouthernDirect {
             if(p==null||p.id==null||p.id.equals(new UUID(0,0))||p.operation==null||p.operation==cue||p.action!=a||p.contact!=c||p.source!=src||p.amount!=amount||p.tick!=t||!p.exclusive||permits.size()>=65536||permits.contains(p.id)||writeOps.containsKey(p.operation)||!authority.stillReserved(p,t))return no(State.REFUSED);
             permits.add(p.id);writeOps.put(p.operation,Boolean.TRUE);ops.put(cue,Boolean.TRUE);castIds.add(a.id);
             var cd=ledger.reserve(owner,s.root,k.lane,now);
+            if(cd==null||!ledger.retains(cd,now)){revoke();return no(State.UNKNOWN);}
+            Object recoveryToken=k==Skill.CINDER_SHOT?authority.reserveRecovery(s,a,recover,t):null;
+            if(k==Skill.CINDER_SHOT&&(recoveryToken==null||recoveryToken==cue||recoveryToken==recovery.evaluator||recoveryToken==p.operation||!authority.retainedRecovery(s,a,recoveryToken,recover,t)||!strideBank.still(stride,s,t)||!recovery.same(authority.recovery(s,a,t)))){revoke();return no(State.UNKNOWN);}
             if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!owned(s,t)||!authority.completeBasePolicy(s,k,t)||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t)||!c.equals(direct(s,a.target,t,k.range))||!castEye.equals(v(actor.method_33571()))||!authority.stillReserved(p,t)||party!=null&&!party.same(authority.party(s,t))){revoke();return no(State.UNKNOWN);}
             var before=NativeWildDamageEvidence.observe(world,c.e,t,true);if(before==null){revoke();return no(State.UNKNOWN);}
             boolean did=c.e.method_5643(src,amount);var after=NativeWildDamageEvidence.observe(world,c.e,t,false);var field=NativeWildDamageEvidence.settle(before,after);
@@ -196,6 +209,9 @@ final class NativeSouthernDirect {
                     if(r==NativeF023SlowLeaseBank.Result.APPLIED)control=Control.APPLIED;else if(r==NativeF023SlowLeaseBank.Result.KEPT)control=Control.KEPT;else{revoke();return no(State.UNKNOWN);}}}
             var r=authority.settled(s,p,pct,did,field,control,t);
             if(r==null||r.observer==null||r.observer==p.operation||r.observer==a.classifier||r.permit!=p||r.source!=src||r.target!=c.e||r.tick!=t||r.amount!=amount||r.pct!=pct||r.accepted!=did||r.field!=field||r.control!=control||r.element!=k.element||!r.noProc||!scope(s,t)||!ledger.retains(cd,now)||party!=null&&!party.same(authority.party(s,t))){revoke();return no(State.UNKNOWN);}
+            if(k==Skill.CINDER_SHOT){
+                if(!authority.retainedRecovery(s,a,recoveryToken,recover,t)||!strideBank.still(stride,s,t)||stride.active(t)&&!strideBank.consume(stride,s,t)){revoke();return no(State.UNKNOWN);}
+            }
             if(!miss&&bonus>0){
                 if(party.solo){
                     var cueCd=ledger.reserve(owner,s.root,SouthernDirectCooldownLedger.Lane.PACK_CUE,now);
