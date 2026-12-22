@@ -16,7 +16,8 @@ from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact,STAGE
 from corrected_capture_worker import Worker,DOMAIN as TRANSPORT,ACK as TRANSPORT_ACK,CONTROL as TRANSPORT_CONTROL
 sys.path.insert(0,str(WORLD/'wildlife/native'))
 from test_saved_absence import root,compound,integer,long,region,ordinary
-from test_capture_save_artifact import party,pc
+from test_capture_save_artifact import party,pc,member,field as nfield,num,string as nstring,compound as ncompound
+from corrected_capture_custody_clear import Journal as Custody,MARKER,marker_fields,CLEAR_PERMIT,CLEAR_STORE,CLEAR_ACK
 U=lambda n:str(UUID(int=n));X=lambda n:UUID(int=n).hex;H=lambda n:format(n,'064x');K=lambda n:bytes([n])*32
 class Host:
  def __init__(self):self.state=stock.Snapshot(U(1),U(2),'Articuno',3,1,1,0,None,(None,)*41,(0,0,0,0))
@@ -33,8 +34,11 @@ class Host:
  def exact_native_capture_prepare(self,*a):return True
  def exact_native_capture_insertion(self,*a):return True
  def exact_native_capture_bound(self,*a):return True
+ def current_native_custody_clear_actor(self,*a):return True
 class Test(unittest.TestCase):
- def test_failure_actual_debit_to_physical_retirement(self):
+ def test_failure_actual_debit_to_physical_retirement(self):self.exercise(False)
+ def test_success_actual_custody_marker_clear(self):self.exercise(True)
+ def exercise(self,success):
   with tempfile.TemporaryDirectory() as d:
    d=Path(d);host=Host();lane={k:K(i+1) for i,k in enumerate(sorted(LANES))}
    sk={k:K(100+i) for i,k in enumerate(('registry','hit','native','debit','ball'))}
@@ -67,6 +71,8 @@ class Test(unittest.TestCase):
    keys={name:K(i+150) for i,name in enumerate(('prepared','generation','witness','debit','outcome','miss','removal','flush','store','saved','permit'))};keys['debit']=sk['debit']
    a,at=wrap(APPROVAL,dict(scope=ledger.scope,policySha=POLICY_PIN,physicalApproval=physical.approvalPin,stockSource=book.identity,review='explicit-corrected-native-capture-only-no-activation',keys={k:digest(v) for k,v in keys.items()},nativeHostSha=H(9000),issued=100,expires=9999),K(169))
    capture=CorrectedCapturePopulation(j,physical,ledger,POLICY_PATH.read_bytes(),a,at,K(169),keys,100,explicit=True)
+   worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
+   custody=Custody(capture,worker,K(182),K(183),K(184),explicit=True) if success else None
    spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,explicit=True)
    def receipt(kind,raw,tag,now):
     ser=digest(raw);path=spool/(ser+'.receipt');body=canonical([TRANSPORT,dict(kind=kind,serial=ser,raw=raw.hex(),tag=macstr(tag))])
@@ -86,22 +92,28 @@ class Test(unittest.TestCase):
    b={x:v[x] for x in BASE};b.update(observed=523,preparedSha=ps,insertedTick=522,insertionProofSha=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',ps,522,523,v['entity'],v['pokemon']])))
    raw,tag=wrap(GEN,b,keys['generation']);ack=receipt('BOUND',raw,tag,523);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'seated');seatraw,seattag=capture.seat_wire(slot,1,523);seat=auth(seatraw,seattag,keys['witness'],WITNESS)
    shared.start(p,k,524);ledger.start(host,p);dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=525,selected=0,beforeCount=4,afterCount=3),sk['debit']);receipt('DEBIT',dr,dt,525)
-   evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=525,hitTick=526,eventTick=530,outcome='FAILED_ROLL',location='WILD_RELEASED')
-   tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
+   evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=525,hitTick=526,eventTick=530,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
+   tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
    with self.assertRaises(ValueError):receipt('TERMINAL',tr,tt,530)
    finish(p,o,k,524,started=True);ack=receipt('TERMINAL',tr,tt,530);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'terminal')
-   pr,pt=capture.failure_permit(slot,1,531);pv=auth(pr,pt,keys['permit'],FREMOVE)
-   removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=FREMOVED,terminalSerial=pv['terminalSerial'],observedTick=532,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1',seat,pv['terminalSerial'],532,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
-   raw=canonical(removed);receipt('REMOVAL',raw,hmac.digest(keys['removal'],raw,'sha256').hex(),532)
-   fv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')};fv.update(terminalSerial=digest(tr),terminalTick=530,reason='NATIVE_CAPTURE_FAILED',flushTick=533,boot=X(999))
+   if not success:
+    pr,pt=capture.failure_permit(slot,1,531);pv=auth(pr,pt,keys['permit'],FREMOVE)
+    removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=FREMOVED,terminalSerial=pv['terminalSerial'],observedTick=532,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1',seat,pv['terminalSerial'],532,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
+    raw=canonical(removed);receipt('REMOVAL',raw,hmac.digest(keys['removal'],raw,'sha256').hex(),532)
+   fv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')};fv.update(terminalSerial=digest(tr),terminalTick=530,reason='NATIVE_CAPTURE' if success else 'NATIVE_CAPTURE_FAILED',flushTick=533,boot=X(999))
    fr,ft=wrap(FLUSH,fv,keys['flush']);receipt('FLUSH',fr,ft,533)
    live=d/'native';live.mkdir(mode=0o700);(live/'entities').mkdir()
    (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',533)))))
    ep=live/'entities/r.0.0.mca';ep.write_bytes(region([ordinary(UUID(int=9999))]))
-   for kind,data in (('playerpartystore',party()),('pcstore',pc())):
+   bare=member(specimen=UUID(int=501),species=v['species'],trainer=UUID(int=1)).replace(nfield('Level',3,num(2)),nfield('Level',3,num(v['level'])))
+   marked=bare[:-1]+nfield('PersistentData',10,ncompound(nfield(MARKER,10,ncompound(*(nfield(k,8,nstring(value)) for k,value in marker_fields(v,ps).items())))))+b'\0'
+   native_party=party(nfield('Slot0',10,marked)) if success else party()
+   clear_party=party(nfield('Slot0',10,bare))
+   for kind,data in (('playerpartystore',native_party),('pcstore',pc())):
     path=live/'pokemon'/kind/U(1)[:2]/(U(1)+'.dat');path.parent.mkdir(parents=True);path.write_bytes(data)
+    if success:
+     sv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};sv.update(schema=STORE,terminalSerial=digest(tr),terminalTick=530,queuedTick=531,location='PARTY',store='PARTY' if kind=='playerpartystore' else 'PC',presence='PRESENT' if kind=='playerpartystore' else 'ABSENT',serializedPrimarySha=digest(data));sr=canonical(sv);receipt('STORE',sr,hmac.digest(keys['store'],sr,'sha256'),532)
    st=live.stat();stageRaw,stageTag=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=532,expiresTick=550,nativeInstallationProofSha=H(999)),K(180))
-   worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
    snap=worker.export(live,d/'export',fr,ft,stageRaw,stageTag,534)
    view=worker.review(snap,534);self.assertEqual(view['terminalSerial'],digest(tr))
    saved=snap.root/'entities/r.0.0.mca';before=saved.read_bytes();saved.write_bytes(region([ordinary(UUID(int=500))]))
@@ -111,6 +123,18 @@ class Test(unittest.TestCase):
    bad=worker.export(live,d/'aliased',fr,ft,stageRaw,stageTag,534)
    with self.assertRaises(ValueError):worker.review(bad,534)
    worker.retire(snap,534)
+   if success:
+    self.assertTrue(capture.pending_owned(X(501),534))
+    permit,pt=custody.permit(slot,1,X(3),X(910),host,535);q=auth(permit,pt,K(182),CLEAR_PERMIT)
+    self.assertFalse(q['recoverAbsent'])
+    for kind,data in (('PARTY',clear_party),('PC',pc())):
+     s=dict(schema=CLEAR_STORE,scope=ledger.scope,slot=slot,generation=1,actor=X(1),entity=X(500),pokemon=X(501),session=X(3),nonce=X(910),permitSha=digest(permit),clearTick=536,location='PARTY',store=kind,presence='PRESENT_CLEARED' if kind=='PARTY' else 'ABSENT',serializedPrimarySha=digest(data));raw=canonical(s);receipt('CUSTODY_CLEAR_STORE',raw,hmac.digest(K(183),raw,'sha256'),537)
+    with self.assertRaises(ValueError):custody.complete(slot,1,live,d/'still-marked',stageRaw,stageTag,537)
+    self.assertTrue(capture.pending_owned(X(501),537))
+    ep.write_bytes(before)
+    (live/'pokemon/playerpartystore'/U(1)[:2]/(U(1)+'.dat')).write_bytes(clear_party)
+    clearance=custody.complete(slot,1,live,d/'clear-export',stageRaw,stageTag,537)
+    self.assertEqual(clearance['outcome'],'ACTUAL_MARKER_FREE_NATIVE_OWNED_DURABLE');self.assertFalse(capture.pending_owned(X(501),537));self.assertEqual(auth(*custody.ack(slot,1,538),K(184),CLEAR_ACK)['nonce'],X(910))
    with j.txn():self.assertEqual(physical.latest_locked(slot)['state'],'retired')
    self.assertEqual(host.state.credits,(0,0,0,3));j.close();ledger.close();shared.close()
 if __name__=='__main__':unittest.main()
