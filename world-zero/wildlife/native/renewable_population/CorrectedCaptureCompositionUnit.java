@@ -102,6 +102,12 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
   if(!requestObserver.consumeAck(ack,actor,t))throw new IllegalStateException("actual native capture request ACK replay");
   return true;
  }
+ public boolean acceptThrowStarted(CorrectedWoodlandRuntimeComposition.Token active,class_3222 actor,byte[] raw,byte[] tag){
+  if(!activated(active)||actor==null||!CorrectedCaptureSpawnHost.knownActor(server,actor))return false;var ack=requestAcks.get(actor.method_5667());long t=world.method_8510();
+  if(ack==null||!ack.current(CorrectedOriginScope.from(permit.scope()),t)||actor.method_45163()==null||!ack.session().equals(actor.method_45163().comp_1085()))return false;
+  if(fence.startedExactUnclaimed(actor,ack.plan()))return true;
+  return fence.advanceExact(actor,ack.plan(),raw,tag)&&fence.startedExactUnclaimed(actor,ack.plan());
+ }
  public boolean clearCustody(CorrectedWoodlandRuntimeComposition.Token active,CorrectedCaptureCustodyClear.Permit p,class_3222 actor){return activated(active)&&custody!=null&&p!=null&&p.seat()!=null&&custody.clear(active,p,catalog.site(p.seat().slot()),actor);}
  public boolean acknowledgeCustody(CorrectedWoodlandRuntimeComposition.Token active,CorrectedCaptureCustodyClear.Ack ack){return activated(active)&&custody!=null&&custody.acknowledge(active,ack);}
  public CorrectedCaptureSpawnHost runtime(CorrectedWoodlandRuntimeComposition.Token active){return activated(active)?capture:null;}
