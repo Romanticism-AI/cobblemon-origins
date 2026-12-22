@@ -42,7 +42,9 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   default boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void paidDebit(CorrectedCaptureNativeObserver.PaidDebitToken token,CorrectedNativeOwnerFence.WriteToken claim){}
   default void outcome(CorrectedCaptureNativeObserver.Token token){}
-  default void missedPickup(CorrectedCaptureNativeObserver.MissToken token){}
+  default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
+  default boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
+  default void missedPickup(CorrectedCaptureNativeObserver.MissToken token,CorrectedNativeOwnerFence.WriteToken claim){}
   default void failedRemoval(CorrectedCaptureNativeObserver.RemovalToken token){}
   default void missRemoval(CorrectedCaptureNativeObserver.MissRemovalToken token){}
   default void onlineStore(CorrectedCaptureOnlineStoreWitness.Token token){}
@@ -191,7 +193,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    public boolean selectedPaidBall(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,int selected,class_1799 stack,long t){return actor==r.pending().actor()&&host.selectedPaidBall(r.pending().p().paid,actor,selected,stack,t);}
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeThrow(q,a,selected,stack,t):null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeThrow(q,a,token,t);}
-   public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t){host.missedPickup(t);}
+   public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeReturn(q,a,actual,t):null;}public boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeReturn(q,a,token,t);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t,CorrectedNativeOwnerFence.WriteToken claim){host.missedPickup(t,claim);}
    public boolean independentlyRetired(CorrectedCaptureNativeObserver.Seat q,long t){return seatIdentity(r,q)&&host.durableRetired(r.bound(),t);}
    public void observedFailedRemoval(CorrectedCaptureNativeObserver.RemovalToken t){host.failedRemoval(t);}public void observedMissRemoval(CorrectedCaptureNativeObserver.MissRemovalToken t){host.missRemoval(t);}public void observedOnlineStore(CorrectedCaptureOnlineStoreWitness.Token t){host.onlineStore(t);}
   };}
