@@ -1,0 +1,50 @@
+package origins.nativeproof;
+import java.io.*;
+import java.nio.file.Path;
+import java.security.GeneralSecurityException;
+import java.util.*;
+import java.util.concurrent.ArrayBlockingQueue;
+import javax.crypto.SecretKey;
+/** Actual opaque callback transport; no game-thread disk I/O and no generic
+ * "publish event" API. Worker persistence is immutable/no-clobber, and any
+ * full/failed queue retains the native custody lane rather than invent proof. */
+public final class CorrectedCaptureNativeReceiptQueue {
+ public static final String DOMAIN="ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1";
+ private static final Set<String> KEYS=Set.of("prepared","generation","debit","outcome","miss","removal","store","flush");
+ private record Wire(String serial,byte[] envelope){}
+ private final Thread gameThread;private final Path root;private final Map<String,SecretKey> keys;private final ArrayBlockingQueue<Wire> queued=new ArrayBlockingQueue<>(512);
+ private volatile boolean failed;
+ public CorrectedCaptureNativeReceiptQueue(boolean explicit,Thread gameThread,Path root,Map<String,SecretKey> keys,Map<String,String> pins)throws GeneralSecurityException{
+  if(!explicit||gameThread==null||root==null||!root.isAbsolute()||!keys.keySet().equals(KEYS)||!pins.keySet().equals(KEYS)||new HashSet<>(pins.values()).size()!=KEYS.size())throw new GeneralSecurityException("exact corrected native source worker queue");
+  for(var e:keys.entrySet())if(!ModeCaptureSpawnProof.key(e.getValue())||!ModeCaptureSpawnProof.serial(e.getValue().getEncoded()).equals(pins.get(e.getKey())))throw new GeneralSecurityException("wrong independent native receipt key pin");
+  this.gameThread=gameThread;this.root=root;this.keys=Map.copyOf(keys);
+ }
+ private boolean add(String kind,byte[] raw,byte[] tag){
+  try{if(failed||raw==null||raw.length<1||raw.length>3500||tag==null||tag.length!=32)return fail();
+   String serial=ModeCaptureSpawnProof.serial(raw);byte[] envelope=FiftyRegionalAdmission.canonical(List.of(DOMAIN,Map.of("kind",kind,"serial",serial,"raw",HexFormat.of().formatHex(raw),"tag",HexFormat.of().formatHex(tag))));
+   if(envelope.length>8192||!queued.offer(new Wire(serial,envelope)))return fail();return true;
+  }catch(RuntimeException|LinkageError ex){return fail();}
+ }
+ private boolean fail(){failed=true;return false;}
+ private interface Seal{byte[] sign(SecretKey k)throws Exception;}
+ private boolean put(String kind,String key,byte[] raw,Seal seal,boolean nativeThread){
+  try{return (!nativeThread||Thread.currentThread()==gameThread)&&add(kind,raw,seal.sign(keys.get(key)));}catch(Exception|LinkageError ex){return fail();}
+ }
+ public boolean prepared(CorrectedCaptureSpawnHost.Prepared t){return t!=null&&put("PREPARED","prepared",t.payload(),t::seal,true);}
+ public boolean bound(CorrectedCaptureSpawnHost.Bound t){return t!=null&&put("BOUND","generation",t.payload(),t::seal,true);}
+ public boolean debit(CorrectedCaptureNativeObserver.PaidDebitToken t){return t!=null&&put("DEBIT","debit",t.payload(),t::seal,true);}
+ public boolean terminal(CorrectedCaptureNativeObserver.Token t){return t!=null&&put("TERMINAL","outcome",t.terminalPayload(),t::seal,true);}
+ public boolean miss(CorrectedCaptureNativeObserver.MissToken t){return t!=null&&put("MISS","miss",t.payload(),t::seal,true);}
+ public boolean removed(CorrectedCaptureNativeObserver.RemovalToken t){return t!=null&&put("REMOVAL","removal",t.payload(),t::seal,true);}
+ public boolean removedMiss(CorrectedCaptureNativeObserver.MissRemovalToken t){return t!=null&&put("REMOVAL","removal",t.payload(),t::seal,true);}
+ public boolean store(CorrectedCaptureOnlineStoreWitness.Token t){return t!=null&&put("STORE","store",t.payload(),t::seal,false);}
+ public boolean flush(CorrectedCaptureNativeSaveBoundary.FlushToken t){return t!=null&&put("FLUSH","flush",t.payload(),t::seal,true);}
+ public boolean healthy(){return !failed;}
+ /** Queue may still drain retained exact receipts after native lane fails.
+  * A worker disk error leaves head intact for exact retry, never a false ACK. */
+ public synchronized int drainOffThread(int limit)throws IOException{
+  if(Thread.currentThread()==gameThread||limit<1||limit>64)throw new IOException("exact off-thread corrected receipt budget");int delivered=0;
+  while(delivered<limit){var w=queued.peek();if(w==null)break;RenewableNativeReceiptSpool.publishModeV2Exact(root,w.serial(),w.envelope());if(queued.poll()!=w)throw new IOException("changed corrected receipt queue head");delivered++;}
+  return delivered;
+ }
+}
