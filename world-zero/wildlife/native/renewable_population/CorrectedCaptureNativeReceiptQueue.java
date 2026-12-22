@@ -23,7 +23,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
  }
  private boolean add(String kind,byte[] raw,byte[] tag){
   try{if(failed||raw==null||raw.length<1||raw.length>3500||tag==null||tag.length!=32)return fail();
-   String serial=ModeCaptureSpawnProof.serial(raw);byte[] envelope=FiftyRegionalAdmission.canonical(List.of(DOMAIN,Map.of("kind",kind,"serial",serial,"raw",HexFormat.of().formatHex(raw),"tag",HexFormat.of().formatHex(tag))));
+   String serial=ModeCaptureSpawnProof.serial(raw);byte[] envelope=CorrectedCaptureBallFingerprint.canonical(new com.google.gson.GsonBuilder().disableHtmlEscaping().create().toJsonTree(List.of(DOMAIN,Map.of("kind",kind,"serial",serial,"raw",HexFormat.of().formatHex(raw),"tag",HexFormat.of().formatHex(tag))))).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
    if(envelope.length>8192)return fail();synchronized(queueLock){var old=pending.get(serial);if(old!=null)return Arrays.equals(old.envelope(),envelope)||fail();var saved=durable.get(serial);if(saved!=null)return Arrays.equals(saved,envelope)||fail();var wire=new Wire(serial,envelope);if(!queued.offer(wire))return fail();pending.put(serial,wire);return true;}
   }catch(GeneralSecurityException|RuntimeException|LinkageError ex){return fail();}
  }
