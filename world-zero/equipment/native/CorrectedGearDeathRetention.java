@@ -13,6 +13,7 @@ import javax.crypto.SecretKey;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
 import net.minecraft.*;
+import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
 import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
 import origins.nativeproof.Full43RuntimeCodeWitness;
