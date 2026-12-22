@@ -13,7 +13,7 @@ final class CorrectedGearCraftCommandTest{
  }
  public static void main(String[] args)throws Exception{
   var host=new Host();var d=new CommandDispatcher<String>();var root=d.register(LiteralArgumentBuilder.<String>literal("originsgear"));CorrectedGearCraftCommand.add(root,host);
-  need(d.execute("originsgear recipes","player")==1&&host.feedback.stream().anyMatch(s->s.contains("Frostpine Quilted Vest")));
+  need(d.execute("originsgear recipes","player")==1&&host.feedback.stream().anyMatch(s->s.contains("artisan 1")));need(d.execute("originsgear recipes artisan 1","player")==1&&host.feedback.stream().anyMatch(s->s.contains("Frostpine Quilted Vest")));
   need(d.execute("originsgear craft frostpine_quilted_vest 2","player")==1&&host.calls==1&&host.min==2&&host.slug.equals("frostpine_quilted_vest")&&host.feedback.getLast().contains("requested"));
   need(d.execute("originsgear craft invalid-slug 2","player")==0&&host.calls==1);
   for(String cmd:List.of("originsgear craft frostpine_quilted_vest 0","originsgear craft frostpine_quilted_vest 4","originsgear craft frostpine_quilted_vest 1 extra")){try{d.execute(cmd,"player");throw new AssertionError("invalid request");}catch(com.mojang.brigadier.exceptions.CommandSyntaxException ok){checks++;}}
