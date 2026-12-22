@@ -57,3 +57,20 @@ class Journal:
  def plan_tag(self,plan):
   row=self.pop.j.db.execute('SELECT plan,lane_tag FROM corrected_capture_request WHERE request=? AND phase=\'reserved\'',(UUID(plan.nonce).hex,)).fetchone()
   need(row is not None and row[0]==canonical(plan.body()),'no independently retained actual capture request plan');self.pop.stock.shared._auth(plan,row[1]);return row[1]
+
+ def pending_acks(self,now):
+  """Independent worker returns only exact currently RESERVED stock response.
+  Native ACK consumption verifies original actual same-session request."""
+  ticks(now);out=[]
+  for raw,tag,praw,lane_tag,ack,at in self.pop.j.db.execute("SELECT raw,mac,plan,lane_tag,ack,ack_mac FROM corrected_capture_request WHERE phase='reserved' ORDER BY request"):
+   v=auth(raw,tag,self.key,REQUEST);a=auth(ack,at,self.pop.keys['witness'],ACK);p=json.loads(praw);p.pop('schema');plan=Plan(**p);self.pop.stock.shared._auth(plan,lane_tag)
+   need(plan.body()==a['plan'] and a['requestSha']==digest(raw),'wrong retained actual request response')
+   if now>a['expires']:continue
+   held=self.pop.stock.shared.outstanding(plan.owner)
+   if held is None or held[0]!=plan or held[1]!='reserved':continue
+   row,o=self.pop.stock._row(plan)
+   if row[0]!='PREPARED':continue
+   br,bt=self.pop.stock.reservation_wire(plan);need(a['ballReservation']==dict(raw=br.hex(),tag=bt.hex()),'changed actual paid stock reservation')
+   out.append((ack,at))
+   need(len(out)<=100,'too many unresolved native capture requests')
+  return tuple(out)
