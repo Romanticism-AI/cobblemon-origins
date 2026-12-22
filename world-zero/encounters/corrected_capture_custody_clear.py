@@ -30,8 +30,10 @@ class Journal:
         independent=[permit_key,store_key,saved_key,artifact.stage_key,artifact.export_key,*pop.keys.values(),*pop.j.keys.values(),pop.j.deploy_key,pop.physical._key]
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent exact clear marker proof keys')
         self.pop,self.artifact,self.permit_key,self.store_key,self.saved_key=pop,artifact,permit_key,store_key,saved_key
+        need(getattr(pop,'custody',None) is None,'actual custody authority already attached')
         pop.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear(slot TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL,retirement_sha TEXT NOT NULL,permit BLOB,permit_mac TEXT,saved BLOB,saved_mac TEXT,PRIMARY KEY(slot,generation));
 CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,permit_sha TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,permit_sha,store));""")
+        pop.custody=self
     def register_locked(self,slot,gen,retirement,now):
         """Call inside capture's same retirement transaction after the actual
         artifact review proved captured original marked. No release race."""
