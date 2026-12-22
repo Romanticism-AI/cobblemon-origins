@@ -14,7 +14,8 @@ class Journal:
   independent=[request_key,*pop.keys.values(),*pop.j.keys.values(),pop.j.deploy_key,pop.physical._key,*pop.stock.shared.keys.values(),pop.stock.shared._coordinator,*(v for k,v in pop.stock.keys.items() if k!='debit')]
   need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'distinct native capture request signer')
   self.pop,self.key=pop,request_key;pop.requests=self
-  pop.j.db.execute("CREATE TABLE IF NOT EXISTS corrected_capture_request(request TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,plan BLOB NOT NULL,lane_tag BLOB NOT NULL,phase TEXT NOT NULL CHECK(phase IN ('prepared','reserved')),ack BLOB,ack_mac TEXT)")
+  pop.j.db.execute("CREATE TABLE IF NOT EXISTS corrected_capture_request(request TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,plan BLOB NOT NULL,lane_tag BLOB NOT NULL,phase TEXT NOT NULL CHECK(phase IN ('prepared','reserved')),ack BLOB,ack_mac TEXT,expires INTEGER NOT NULL)")
+  pop.j.db.execute("CREATE INDEX IF NOT EXISTS corrected_capture_request_pending ON corrected_capture_request(phase,expires)")
  def ingest(self,raw,tag,host,now):
   v=auth(raw,tag,self.key,REQUEST);need(set(v)=={'scope','slot','generation','actor','session','request','selected','ballCount','unitFingerprint','ballItem','observed','profileProofSha','authProofSha','regionalProofSha','characterLevel','regionalMilestoneLevel'} and v['scope']==self.pop.scope and v['slot'] in self.pop.sites and type(v['generation'])is int and v['generation']>0 and type(v['selected'])is int and 0<=v['selected']<=8 and type(v['ballCount'])is int and 1<=v['ballCount']<=64 and v['unitFingerprint']==stock.MODE_UNIT and v['ballItem']==stock.BALL and len({hexid(v[k]) for k in ('actor','session','request')})==3 and all(hashid(v[k]) for k in ('profileProofSha','authProofSha','regionalProofSha')) and ticks(v['observed'])<=now<=v['observed']+40,'actual exact native player capture request')
   site=self.pop.sites[v['slot']];need(site['level']<=v['characterLevel']<=10 and v['regionalMilestoneLevel'] in (0,3,6,10) and v['regionalMilestoneLevel']>=site['regionalMilestoneFloor'] and stable(host.current_capture_request,v,now) is True,'actual authenticated actor/observer stance and regional gate')
@@ -38,7 +39,7 @@ class Journal:
    plan=Plan(s.shared.stage,s.shared.geometry,s.shared.packset,s.shared.world,s.shared.deployment,actor,session,nonce,'CAPTURE_STOCK',rev,v['observed'],v['observed']+80,stock.intent(s.book,o))
    lane_tag=stable(host.authorize_capture_stock_plan,plan,o,raw);s.shared._auth(plan,lane_tag)
    with self.pop.j.txn():
-    self.pop._gate(now);self.pop.j.db.execute("INSERT INTO corrected_capture_request VALUES(?,?,?, ?,?,'prepared',NULL,NULL)",(v['request'],raw,macstr(tag),canonical(plan.body()),lane_tag))
+    self.pop._gate(now);self.pop.j.db.execute("INSERT INTO corrected_capture_request VALUES(?,?,?, ?,?,'prepared',NULL,NULL,?)",(v['request'],raw,macstr(tag),canonical(plan.body()),lane_tag,plan.expires))
   s.shared._auth(plan,lane_tag)
   need(plan.owner==actor and plan.session==session and plan.nonce==nonce and now<=plan.expires,'wrong retained actual stock request')
   found=s.db.execute('SELECT 1 FROM orders WHERE nonce=?',(plan.nonce,)).fetchone()
@@ -62,7 +63,7 @@ class Journal:
   """Independent worker returns only exact currently RESERVED stock response.
   Native ACK consumption verifies original actual same-session request."""
   ticks(now);out=[]
-  for raw,tag,praw,lane_tag,ack,at in self.pop.j.db.execute("SELECT raw,mac,plan,lane_tag,ack,ack_mac FROM corrected_capture_request WHERE phase='reserved' ORDER BY request"):
+  for raw,tag,praw,lane_tag,ack,at in self.pop.j.db.execute("SELECT raw,mac,plan,lane_tag,ack,ack_mac FROM corrected_capture_request WHERE phase='reserved' AND expires>=? ORDER BY request",(now,)):
    v=auth(raw,tag,self.key,REQUEST);a=auth(ack,at,self.pop.keys['witness'],ACK);p=json.loads(praw);p.pop('schema');plan=Plan(**p);self.pop.stock.shared._auth(plan,lane_tag)
    need(plan.body()==a['plan'] and a['requestSha']==digest(raw),'wrong retained actual request response')
    if now>a['expires']:continue
