@@ -153,7 +153,33 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False):
+# Exact OFF Lamp House shape positions; no general stair/slab palette.
+LAMP_ROOF_STATES={}
+def _lamp_shape(i,y,j,name,props):
+    key='minecraft:'+name+'['+','.join(k+'='+v for k,v in sorted(props.items()))+']';LAMP_ROOF_STATES[-1480+i,y,-1939+j]=key
+for i in range(-6,7):
+ for j in range(-3,5):
+  if (i<=-3 and j>=2) or (i>=4 and j<=-2):continue
+  y=145-abs(i)
+  if i==0:_lamp_shape(i,y,j,'spruce_slab',{'type':'bottom','waterlogged':'false'})
+  else:_lamp_shape(i,y,j,('spruce' if abs(i)==6 else 'dark_oak')+'_stairs',{'facing':'east' if i<0 else 'west','half':'bottom','shape':'straight','waterlogged':'false'})
+for i in range(6,10):
+ for j in range(-1,3):
+  if i==9 and j==2:continue
+  if i in(6,9) or j in(-1,2):
+   facing=('east' if i==6 else 'west') if i in(6,9) else ('south' if j==-1 else 'north');_lamp_shape(i,147,j,'dark_oak_stairs',{'facing':facing,'half':'bottom','shape':'straight','waterlogged':'false'})
+  else:_lamp_shape(i,147,j,'spruce_slab',{'type':'bottom','waterlogged':'false'})
+for i in range(5,11):
+ for j in range(-2,4):
+  if i not in(5,10) and j not in(-2,3):continue
+  facing='east' if i==5 else 'west' if i==10 else 'south' if j==-2 else 'north';_lamp_shape(i,143,j,'stone_brick_stairs',{'facing':facing,'half':'top','shape':'straight','waterlogged':'false'})
+for j in range(-3,2):_lamp_shape(-7,138,j,'dark_oak_slab',{'type':'top','waterlogged':'false'})
+_lamp_shape(7,138,4,'dark_oak_slab',{'type':'top','waterlogged':'false'})
+LAMP_ROOF_KEYS=frozenset(LAMP_ROOF_STATES.values());LAMP_ROOF_NAMES=frozenset(k.split('[',1)[0] for k in LAMP_ROOF_KEYS)
+assert len(LAMP_ROOF_STATES)==127
+def lamp_shape_properties(key):return dict(v.split('=',1) for v in key.split('[',1)[1][:-1].split(','))
+
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False,lamp_roof_shapes=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources,late_cold_shore_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
@@ -165,6 +191,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
             raise ValueError("Only independently reviewed source water cells allowed")
         if material in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} and not horizontal_log_allowed(material,(cx*16+x,y,cz*16+z),rushwater_marsh_sources,macro_vista_logs):
             raise ValueError('Exact reviewed horizontal fallen log only')
+        if material in LAMP_ROOF_KEYS and not (lamp_roof_shapes and LAMP_ROOF_STATES.get((cx*16+x,y,cz*16+z))==material):raise ValueError('Exact reviewed Lamp roof shape only')
+        if material in LAMP_ROOF_NAMES:raise ValueError('Unspecified partial shape refused')
         if material in STORMFERN_HOSTS and not stormfern_hosts:
             raise ValueError('Stormfern physical host requires explicit candidate codec')
         if material in COMMERCIAL_SHELF and not commercial_shelf:
@@ -188,6 +216,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
             props=[]
             if v in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X}:
                 props=[field(10,'Properties',compound([field(8,'axis',string(v[-2]))]))]
+            if v in LAMP_ROOF_KEYS:
+                props=[field(10,'Properties',compound([field(8,k,string(val)) for k,val in sorted(lamp_shape_properties(v).items())]))]
             if v=='minecraft:water' and wet_mode:
                 props=[field(10,'Properties',compound([field(8,'level',string('0'))]))]
             if v=='minecraft:podzol' and cook_plants:
@@ -195,7 +225,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
             if (v=='minecraft:spruce_leaves' and persistent_spruce) or (macro_woodland and v in MACRO_WOODLAND_LEAVES):
                 props=[field(10,'Properties',compound([field(8,k,string(val))
                     for k,val in (('distance','7'),('persistent','true'),('waterlogged','false'))]))]
-            return compound([field(8,'Name',string(v.split('[',1)[0] if v in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} else v)),*props])
+            return compound([field(8,'Name',string(v.split('[',1)[0] if v in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X}|LAMP_ROOF_KEYS else v)),*props])
         entries=[entry(v) for v in palette]
         data=[]
         if len(palette)>1:
@@ -228,7 +258,7 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False,late_cold_shore_sources=False,lamp_roof_shapes=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources,late_cold_shore_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
@@ -243,6 +273,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
     if cook_plants:
         allowed=allowed|{v.removeprefix('minecraft:') for v in COOK_PLANTS|COOK_SOILS}
     if wet_mode:allowed=allowed|{'water'}
+    if lamp_roof_shapes:allowed=allowed|{v.removeprefix('minecraft:') for v in LAMP_ROOF_KEYS}
     if rushwater_marsh_sources:allowed=allowed|{'spruce_log[axis=x]'}
     if macro_vista_logs:allowed=allowed|{v.removeprefix('minecraft:') for v in MACRO_VISTA_LOG_KEYS}
     if stormfern_hosts:
@@ -265,6 +296,10 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
             if name in MACRO_WOODLAND_LOGS and entry.get('Properties',{}).get('axis') in ('x','z'):
                 axis=entry['Properties']['axis'];key=name+'[axis='+axis+']'
                 if entry.get('Properties')!={'axis':axis} or not ((rushwater_marsh_sources and key==RUSHWATER_LOG_X) or (macro_vista_logs and key in MACRO_VISTA_LOG_KEYS)):raise ValueError('Unreviewed horizontal log state')
+                name=key
+            if name in LAMP_ROOF_NAMES:
+                key=name+'['+','.join(k+'='+v for k,v in sorted(entry.get('Properties',{}).items()))+']'
+                if not lamp_roof_shapes or key not in LAMP_ROOF_KEYS:raise ValueError('Unreviewed native Lamp shape state')
                 name=key
             pal.append(name)
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
@@ -296,6 +331,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
                 if m=='minecraft:water' and (cx*16+x,y,cz*16+z) not in water_cells:raise ValueError('Unreviewed source water cell')
                 if m in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} and not horizontal_log_allowed(m,(cx*16+x,y,cz*16+z),rushwater_marsh_sources,macro_vista_logs):
                     raise ValueError('Unreviewed horizontal log cell')
+                if m in LAMP_ROOF_KEYS and not (lamp_roof_shapes and LAMP_ROOF_STATES.get((cx*16+x,y,cz*16+z))==m):raise ValueError('Unreviewed native Lamp shape position')
                 cells[x,y,z]=m
     heights=[0]*256
     solid_heights=[0]*256
@@ -434,6 +470,7 @@ def parse_neutral(mask_path,job_path,realm_sha,masks):
                 raise ValueError('Neutral write outside owned mask or invalid non-dry material')
             for y in range(a,b+1):
                 if (x,y,z) in cells:raise ValueError('Overlapping neutral authored voxels')
+                if m in LAMP_ROOF_KEYS and not (lamp_roof_shapes and LAMP_ROOF_STATES.get((cx*16+x,y,cz*16+z))==m):raise ValueError('Unreviewed native Lamp shape position')
                 cells[x,y,z]=m;count+=1
                 if len(cells)>sparse.MAX_PER_CHUNK or count>sparse.MAX_WRITTEN_BLOCKS:
                     raise ValueError('Neutral geometry budget exceeded')

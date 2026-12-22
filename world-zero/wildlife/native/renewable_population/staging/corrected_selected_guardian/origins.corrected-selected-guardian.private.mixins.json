@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "origins.nativeproof",
+  "compatibilityLevel": "JAVA_21",
+  "server": [
+    "GuardianMultiDamageMixin",
+    "GuardianMultiHealMixin",
+    "GuardianMultiInstructionMixin",
+    "GuardianMultiSetterMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

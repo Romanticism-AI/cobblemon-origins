@@ -21,14 +21,14 @@ final class CorrectedGearDeathProjection{
  }
  static boolean physicalEquals(Stage33GearSlotProjection.Snapshot a,Stage33GearSlotProjection.Snapshot b){if(a==null||b==null||!a.owner().equals(b.owner())||a.selected()!=b.selected())return false;for(int i=0;i<41;i++)if(!class_1799.method_7973(a.stack(i),b.stack(i)))return false;return true;}
  static boolean oldAfter(Plan p,Stage33GearSlotProjection.Snapshot old,boolean stockKeep){return p!=null&&CorrectedGearSavedProjection.same(stockKeep?p.before():p.retained(),old);}
- /** Ordinary items in replacement are left unchanged; never overwrite or recover absent marked stack. */
+ /** A non-keep stock replacement must be empty except exact copied marked cells; unexpected ordinary stock quarantines rather than overwrites. */
  static Stage33GearSlotProjection.Snapshot replacement(Plan p,Stage33GearSlotProjection.Snapshot old,Stage33GearSlotProjection.Snapshot replacement,boolean stockKeep,class_7225.class_7874 reg){
   if(!oldAfter(p,old,stockKeep)||replacement==null||!old.owner().equals(replacement.owner()))return null;
   if(stockKeep)return physicalEquals(old,replacement)?new Stage33GearSlotProjection.Snapshot(old.owner(),old.selected(),cells(replacement),old.virtual()):null;
   var result=cells(replacement);var seen=new HashSet<Integer>();
   for(int i=0;i<41;i++){
    if(p.physical().contains(i)){if(!result[i].method_7960()&&!class_1799.method_7973(result[i],old.stack(i)))return null;result[i]=old.stack(i);seen.add(i);}
-   else if(Stage33GearSlotProjection.marked(result[i]))return null;
+   else if(!result[i].method_7960())return null;
   }
   if(!seen.equals(p.physical()))return null;
   var next=new Stage33GearSlotProjection.Snapshot(old.owner(),old.selected(),result,old.virtual());return CorrectedGearReconnectProjection.reconcileCustody(next,p.prior(),reg)?next:null;

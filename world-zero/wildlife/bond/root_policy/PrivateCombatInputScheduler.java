@@ -6,7 +6,7 @@ import java.util.UUID;
 
 /** Private exact accepted server action scheduler. It is not an input/authentication issuer. */
 final class PrivateCombatInputScheduler {
-    enum Role { WARRIOR, HUNTER, ROGUE, MAGE, PRIEST, GUARDIAN_RESERVED }
+    enum Role { WARRIOR, HUNTER, ROGUE, MAGE, PRIEST, GUARDIAN_RESERVED, GUARDIAN }
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),

@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 /** OFF candidate, exact pinned Kotlin default bridge; no registration. */
 @Mixin(value=HealInstruction.class,remap=false)
-public abstract class GuardianMultiHealMixin {
+public abstract class GuardianMultiHealMixin implements GuardianMultiHpBoundary.HealMounted {
     @Redirect(method="invoke",at=@At(value="INVOKE",
         target="Lcom/cobblemon/mod/common/api/battles/model/PokemonBattle;dispatchWaiting$default(Lcom/cobblemon/mod/common/api/battles/model/PokemonBattle;FLkotlin/jvm/functions/Function0;ILjava/lang/Object;)V"),
         require=1,expect=1,allow=1,remap=false)

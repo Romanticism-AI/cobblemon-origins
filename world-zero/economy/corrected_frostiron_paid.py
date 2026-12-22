@@ -39,7 +39,7 @@ def transition(q,head,node,before,proof):
  need(q.valid() and type(before) is InventorySlots and (before.owner,before.session,before.world)==(q.owner,q.session,q.world) and sh(proof),'exact current commercial observation')
  need(type(node) is Node and (head is None if q.action=='issue' else type(head) is Head and (head.owner,head.serial,head.qualification)==(q.owner,q.serial,q.qualification)),'no historical or foreign commercial issuer')
  need(head is None or q.minerXP>=head.miner and q.smithXP>=head.smith,'profile cannot omit already earned commercial XP');need(bisect_right(CURVE,q.minerXP)>=4 and (q.action in ('issue','harvest') or bisect_right(SMITH_CURVE,q.smithXP)>=3),'candidate commercial Miner rank4 / Blacksmith rank3 requirements')
- stock=tuple(sum(c.count for c in before.cells[:36] if c is not None and c.material==k) for k in range(6));out=list(stock);free=[i for i,c in enumerate(before.cells[:36]) if c is None];grade=q.grade;old=0 if head is None else head.uses;new=old;nextNode=node;awardM=awardS=0
+ need(before.revision==(0 if head is None else head.revision),'exact commercial inventory revision matches local paid head');stock=tuple(sum(c.count for c in before.cells[:36] if c is not None and c.material==k) for k in range(6));out=list(stock);free=[i for i,c in enumerate(before.cells[:36]) if c is None];grade=q.grade;old=0 if head is None else head.uses;new=old;nextNode=node;awardM=awardS=0
  credits=[0]*6 if head is None else list(head.credits);oldStock=tuple(credits);slot=None
  need(all(a<=b for a,b in zip(oldStock,stock)),'earned commercial credits must remain in exact inventory; no external/training substitution')
  if q.action=='issue':
@@ -85,7 +85,7 @@ class Journal:
   need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and all(type(k) is bytes and len(k)==32 and any(k) for k in (obs_key,native_key)) and len({obs_key,native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+3,'distinct exact commercial keys')
   from corrected_profession_aggregation import CommercialRanks
   need(type(progress) is CommercialRanks and progress.shared is shared,'exact read-only corrected profession source required')
-  self.progress=progress;self.brace=None;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
+  self.progress=progress;self.brace=None;self.qualification=None;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
   if create:fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(path.is_file() and path.stat().st_nlink==1 and path.stat().st_mode&0o077==0,'private exact journal')
   self.db=sqlite3.connect(path.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
@@ -107,6 +107,11 @@ class Journal:
  def node(self):return decode_node(json.loads(self.db.execute('SELECT node FROM meta').fetchone()[0]))
  def current(self,owner):
   r=self.db.execute('SELECT head FROM owners WHERE owner=?',(owner,)).fetchone();return None if r is None else decode_head(json.loads(r[0]))
+ def attach_qualification(self,qualification):
+  from corrected_frostiron_qualification import Journal
+  need(type(qualification)is Journal and qualification.shared is self.shared and qualification.book.identity==self.book.identity and qualification.key not in (self.obs_key,self.native_key),'distinct actual shelf qualification source');self.qualification=qualification
+ def exact_qualification(self,q):
+  return self.qualification is None or self.qualification.qualifications(q.owner)==q.qualification # detached legacy fixture only; actual active host must attach
  def attach_brace(self,brace):
   from corrected_frostiron_brace import Journal as Brace
   need(type(brace)is Brace and brace.commercial is self and brace.shared is self.shared,'one exact corrected commercial Brace source');self.brace=brace
@@ -140,7 +145,7 @@ class Journal:
   need(normal>spent,'commercial recovery/training Ingot cannot fund Brace; all normal smelt credits consumed')
   return h(canonical(dict(source=self.book.identity,owner=owner,grade=grade,head=asdict(head),native=trace,brace=[(p.nonce,v.receipt) for p,_,v in edges])))
  def preview(self,host,q,w):
-  need(type(q) is Seat and q.valid() and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and stable(host.exact_commercial_profile_and_native_source,q,self.book.identity) is True,'actual authenticated exact commercial scope, three unique shelf work receipts and ranks')
+  need(type(q) is Seat and q.valid() and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.exact_qualification(q) and stable(host.exact_commercial_profile_and_native_source,q,self.book.identity) is True,'actual authenticated exact commercial scope, three unique shelf work receipts and ranks')
   need((q.minerXP,q.smithXP)==self.progress.commercial_xp(q.owner,self),'signed commercial ranks differ from independently settled profession sources')
   sha=signed(OBS,seat_fields(self.book,q),w,self.obs_key);return transition(q,self.effective_current(q.owner),self.node(),stable(host.exact_commercial_slots,q),sha)
  def observe(self,host,q,w,s=None):
@@ -164,7 +169,7 @@ class Journal:
   if t.seat.action=='harvest':need(len(hits)==3 and all((a.owner,a.session,a.marker,a.serial,a.leave,a.action)==(t.seat.owner,t.seat.session,t.seat.marker,t.seat.serial,t.seat.leave,'harvest') for a in hits) and all(6<=b.tick-a.tick<100 for a,b in zip(hits,hits[1:])) and t.beforeNode.last==hits[1].tick and t.beforeNode.grade==1+(8<=hits[1].tick-hits[0].tick<=14),'exact native direct strike chain')
   return r,t
  def start(self,host,s):
-  r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and (t.seat.minerXP,t.seat.smithXP)==self.progress.commercial_xp(s.owner,self) and stable(host.exact_commercial_profile_and_native_source,t.seat,self.book.identity) is True and stable(host.exact_commercial_frozen,t,s) is True and stable(host.exact_commercial_slots,t.seat)==t.projection.before,'actual shared native STARTED and prior full inventory')
+  r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and (t.seat.minerXP,t.seat.smithXP)==self.progress.commercial_xp(s.owner,self) and self.exact_qualification(t.seat) and stable(host.exact_commercial_profile_and_native_source,t.seat,self.book.identity) is True and stable(host.exact_commercial_frozen,t,s) is True and stable(host.exact_commercial_slots,t.seat)==t.projection.before,'actual shared native STARTED and prior full inventory')
   with self.tx():
    need(self.row(s)==(r,t) and self.effective_current(s.owner)==t.before and (t.seat.action!='harvest' or self.node()==t.beforeNode),'changed before native STARTED');self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],s.nonce))
   return t

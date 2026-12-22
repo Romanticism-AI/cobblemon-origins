@@ -97,4 +97,6 @@ final class NativeRootBondEligibility {
             resolved && form!=null && species.getStandardForm()==form && form.getSpecies()==species,
             root,!found.isBattleClone() && !found.isUncatchable());
     }
+
+ Read correctedOwned(class_3218 world,class_3222 owner,int tick,UUID pokemonId){if(authority==null||pokemonId==null)return null;try{var nativeSession=session(world,owner,tick);if(nativeSession==null)return null;var first=read(world,owner,tick,pokemonId,nativeSession);var again=session(world,owner,tick);var second=again==nativeSession?read(world,owner,tick,pokemonId,again):null;return session(world,owner,tick)==nativeSession&&policy.assess(null,tick,pokemonId,first,second).reason()==Reason.BASE_ELIGIBLE?first:null;}catch(RuntimeException|LinkageError e){return null;}}
 }

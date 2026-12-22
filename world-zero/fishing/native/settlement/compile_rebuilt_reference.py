@@ -475,9 +475,17 @@ public final class CorrectedCaptureRequestObserver {
  public static void head(class_3244 h,class_7472 p){}
  public static void tail(class_3244 h,class_7472 p){}
 }""")
+    combat_stub=stage/'CorrectedCombatBondCompositionUnit.java'
+    combat_stub.write_text("""package origins.partybond.root;
+import net.minecraft.*;
+public final class CorrectedCombatBondCompositionUnit {
+ public interface Mounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
     cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
-        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
     receipts={}
     for mode in ('exact','missing','extra-return','unmounted'):
         response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
@@ -578,10 +586,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'quarry_charmander').glob('*.java'))
             sources+=sorted((wildlife/'native'/'commercial_habitats').glob('*.java'))
             sources+=sorted((wildlife/'native'/'renewable_population').glob('*.java'))
+            # Actual selected Guardian unit references released native typed prior sources;
+            # the loadout table is generated from the exact canonical catalog/native registry.
+            for dependency in [wildlife/'native'/'guardian_generated'/'GuardianLoadoutSpec.java',wildlife/'native'/'ReceiptAuthority.java',*sorted((wildlife/'native').glob('Guardian*.java')),*sorted((wildlife/'native').glob('Stage33*.java'))]:
+                if dependency not in sources:sources.append(dependency)
             sources+=sorted((wildlife/'native'/'renewable_population'/'mixin').glob('*.java'))
             physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
             sources += sorted(physical_workshops.glob('*.java'))
             sources += sorted((physical_workshops/'bridge').glob('*.java'))
+            sources += sorted((physical_workshops.parent/'iceglass').glob('Corrected*.java'))
             sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
             sources += sorted((wildlife/'native'/'dungeon_reward').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
@@ -608,7 +621,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
             '-Xlint:all,-classfile','-source','21','-target','21','-cp',
             os.pathsep.join(map(str,(runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
-            '-d',str(out),*map(str,sorted(sources))],cwd=root,check=True,timeout=60)
+            '-d',str(out),*map(str,sorted(set(sources)))],cwd=root,check=True,timeout=60)
         if lifecycle_archives is not None:
             if not include_root_bond:raise ValueError("registered ingress requires actual full typed source closure")
             scope=HERE.parents[2]/'qa'/'native'/'private_lifecycle'
@@ -1628,7 +1641,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['stage33BasicVisualSelectorOffline']=basic_visual.strip()
 
             basic_index=HERE.parents[2]/'equipment'/'stage33_basic_native_index.json';basic_craft_index=HERE.parents[2]/'equipment'/'stage33_basic_craft_native_index.json'
-            for cls,label,args in [('CorrectedGearReconnectProjectionTest','correctedGearReconnectOffline',[str(basic_index)]),('CorrectedPresentationCompositionUnitTest','correctedPresentationOffline',[]),('CorrectedGearCraftCommandTest','correctedGearCraftCommandOffline',[str(basic_craft_index)])]:
+            for cls,label,args in [('CorrectedGearReconnectProjectionTest','correctedGearReconnectOffline',[str(basic_index)]),('CorrectedPresentationCompositionUnitTest','correctedPresentationOffline',[]),('CorrectedGearCraftCommandTest','correctedGearCraftCommandOffline',[str(basic_craft_index)]),('CorrectedGearDeathProjectionTest','correctedGearDeathProjectionOffline',[str(basic_index)])]:
                 result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,*args],cwd=root,text=True,timeout=50)
                 if 'PASS' not in result:raise ValueError('corrected native equipment or presentation evidence missing '+cls)
                 warrior_transform[label]=result.strip()

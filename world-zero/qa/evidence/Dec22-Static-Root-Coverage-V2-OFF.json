@@ -1,0 +1,246 @@
+{
+  "all90NativePlayable": false,
+  "currentWoodlandGameplayScopeChanged": false,
+  "distinctRootsWithPhysicalOrStaticProposal": 82,
+  "heldRootScopes": [
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Whiteout Roost",
+          "family": "F015",
+          "level": "9",
+          "niche": "Secluded glacier-wall cavities",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "family": "F015",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Misdreavus"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Iceglass Relay",
+          "family": "F032",
+          "level": "6",
+          "niche": "High dry cave mouth",
+          "realm": "Articuno",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "family": "F032",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Zubat"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F034",
+          "level": "10",
+          "niche": "Magnetic rock faults",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "family": "F034",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Beldum"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F040",
+          "level": "10",
+          "niche": "Sheltered storm-worn ruins",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "family": "F040",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Dreepy"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F041",
+          "level": "7",
+          "niche": "Quiet disused shelter",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "defensive"
+        }
+      ],
+      "family": "F041",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Duskull"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F043",
+          "level": "8",
+          "niche": "Unoccupied dark drainage cavity",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "aggressive"
+        }
+      ],
+      "family": "F043",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Gastly"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Fulgar Runworks",
+          "family": "F047",
+          "level": "6",
+          "niche": "Fulgar High Haul Brow",
+          "realm": "Zapdos",
+          "source": "survey",
+          "temperament": "defensive"
+        }
+      ],
+      "family": "F047",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Magnemite"
+    },
+    {
+      "canonicalPlacements": [
+        {
+          "district": "Thunderhead Divide",
+          "family": "F058",
+          "level": "8",
+          "niche": "Quiet lee stone pockets",
+          "realm": "Zapdos",
+          "source": "proposal",
+          "temperament": "skittish"
+        }
+      ],
+      "family": "F058",
+      "priorDisposition": "HELD_NATIVE_AERIAL_OR_HOVER_CONTAINMENT",
+      "species": "Solosis"
+    }
+  ],
+  "nativeBehaviorApproval": false,
+  "newRuntimeEntitiesAuthorized": 0,
+  "rootGroups": {
+    "conditionalFlightLanding": [
+      "F042",
+      "F053",
+      "F060"
+    ],
+    "newColdShoreStaticWater": [
+      "F016",
+      "F020",
+      "F021",
+      "F088"
+    ],
+    "newDistinctStaticGrounds": [
+      "F014",
+      "F037",
+      "F057",
+      "F066",
+      "F068",
+      "F069",
+      "F074",
+      "F079",
+      "F082",
+      "F089"
+    ],
+    "physicalPrimaryProposals": [
+      "F001",
+      "F002",
+      "F004",
+      "F006",
+      "F007",
+      "F008",
+      "F010",
+      "F011",
+      "F013",
+      "F018",
+      "F019",
+      "F022",
+      "F023",
+      "F024",
+      "F027",
+      "F028",
+      "F029",
+      "F030",
+      "F031",
+      "F035",
+      "F039",
+      "F046",
+      "F048",
+      "F049",
+      "F051",
+      "F052",
+      "F054",
+      "F056",
+      "F059",
+      "F062",
+      "F064",
+      "F065",
+      "F067",
+      "F070",
+      "F072",
+      "F073",
+      "F075",
+      "F076",
+      "F077",
+      "F078",
+      "F081",
+      "F084",
+      "F087"
+    ],
+    "priorStaticGroundRotations": [
+      "F033",
+      "F036",
+      "F038",
+      "F044",
+      "F050",
+      "F055",
+      "F061",
+      "F063",
+      "F071",
+      "F080",
+      "F083",
+      "F085",
+      "F086",
+      "F090"
+    ],
+    "uniqueStaticWaterAlternatives": [
+      "F003",
+      "F005",
+      "F009",
+      "F012",
+      "F017",
+      "F025",
+      "F026",
+      "F045"
+    ]
+  },
+  "runtimeActivated": false,
+  "schema": "origins/deduplicated-static-root-geography-review/2",
+  "sourceReceiptSha256": {
+    "Dec22-Iceglass-Lamp-House-Native-OFF.json": "98f1432300be76227b796f7cb7f152babd053c0952dc7a7477a04961cf880591",
+    "Dec22-Late-Cold-Shore-Habitats-Native-OFF.json": "1d4d61ae7edfcc62c2d3294fc045ca7070cac3b613e01df0f0f54a45981eb0da",
+    "Dec22-Latest-Garden-Cave-Static-OFF.json": "bbedaa4fcdbce61625a88c1c04edf583541df24476f5fe85f3e88118d69f2f3d",
+    "Dec22-Macro-Five-Water-Species-Static-OFF.json": "7a754a2b61dcd232bf3d2785f58a90a2270fe5f0acf7cdcf418b7f1d8ee60452",
+    "Dec22-Redwash-Dwebble-Static-OFF.json": "0bb634539b3f962fae791681ff7855926a18a96c3fd9e9e7f4d6a9262b33c045",
+    "Seventy-Two-Rotation-Ecology-Candidates-OFF.json": "9a80624560badcc794f7a912c0cf2d554f13103c5d931717a87025bfee65ccb0",
+    "seventy_two_slots_candidate.json": "f26ca26833cf6191089c6258ec166e6fd78d90f3147c6d339099fcb74a9f8347"
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

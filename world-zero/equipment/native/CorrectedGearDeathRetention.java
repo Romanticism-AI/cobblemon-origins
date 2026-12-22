@@ -30,23 +30,25 @@ public final class CorrectedGearDeathRetention{
   Path playerdata(class_3218 w);
   CorrectedGearReconnectProjection.Signed priorProof(class_3218 w,class_3222 actor,CorrectedGearReconnectProjection.Actual prior,long revision,long observed);
   /** Independent durable death hold, blocks other owner operations through replacement/readback. Nonzero nonce, NO automatic title recovery. */
-  UUID beginDeathHold(class_3218 w,class_3222 actor,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan,long revision,long observed);
+  boolean beginDeathHold(class_3218 w,class_3222 actor,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan,UUID nonce,Proof signedStart);
   boolean nativeDeathHold(UUID nonce,class_3222 oldActor,long revision);
   /** Worker-safe immutable durable hold; no native actor access here. */
   boolean durableDeathHold(UUID nonce,UUID owner,UUID session,long revision);
+  /** Main-thread cached exact durable hold projection, including restart hydration. Unknown means held. */
+  boolean ownerDeathHeld(UUID owner);
   void quarantine(UUID owner,UUID nonce);
   void enqueueReadback(Work work);
   boolean commitDeath(Proof proof);
  }
- static final String DOMAIN="origins/corrected-woodland-gear-death-retention/1";
+ static final String DOMAIN="origins/corrected-woodland-gear-death-retention/1",HOLD_DOMAIN="origins/corrected-woodland-gear-death-hold/1";
  record Proof(byte[] payload,byte[] tag){Proof{payload=payload.clone();tag=tag.clone();}public byte[] payload(){return payload.clone();}public byte[] tag(){return tag.clone();}}
  private static final Map<MinecraftServer,CorrectedGearDeathRetention> INSTALLED=new WeakHashMap<>();
  private record Seen(int slot,class_1799 reference){}
  private static final class Seat{
-  final class_3222 old;final UUID owner,session,nonce;final long revision,observed;final CorrectedGearReconnectProjection.Actual prior;final CorrectedGearDeathProjection.Plan plan;
+  final class_3222 old;final UUID owner,session,nonce;final long revision,observed;final CorrectedGearReconnectProjection.Actual prior;final CorrectedGearDeathProjection.Plan plan;final String startSha;
   final Map<class_1799,Seen> refs=new IdentityHashMap<>();final Set<class_1799> pending=Collections.newSetFromMap(new IdentityHashMap<>());
   boolean dropEntered,dropExited,ended,stockKeep,denied,copied,finished,saving;volatile boolean settled;class_3222 replacement;Stage33GearSlotProjection.Snapshot expected;
-  Seat(class_3222 old,UUID sess,UUID nonce,long revision,long observed,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan){this.old=old;owner=old.method_5667();session=sess;this.nonce=nonce;this.revision=revision;this.observed=observed;this.prior=prior;this.plan=plan;denied=plan==null||nonce==null;var inv=old.method_31548();for(int i=0;i<41;i++){var s=inv.method_5438(i);if(CorrectedGearTitle.correctedOrdinary(s))refs.put(s,new Seen(i,s));}}
+  Seat(class_3222 old,UUID sess,UUID nonce,long revision,long observed,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan,String startSha){this.startSha=startSha;this.old=old;owner=old.method_5667();session=sess;this.nonce=nonce;this.revision=revision;this.observed=observed;this.prior=prior;this.plan=plan;denied=plan==null||nonce==null||!CorrectedGearReceipt.hash(startSha);var inv=old.method_31548();for(int i=0;i<41;i++){var s=inv.method_5438(i);if(CorrectedGearTitle.correctedOrdinary(s))refs.put(s,new Seen(i,s));}}
  }
  static final class Work{
   private final CorrectedGearDeathRetention gate;private final Seat seat;private final Path dir;private final class_7225.class_7874 registry;private final long committed;private final double x,y,z;private final float health;private final Thread nativeThread;private boolean attempted;
@@ -54,7 +56,7 @@ public final class CorrectedGearDeathRetention{
   synchronized boolean begin(){if(attempted)return false;attempted=true;return true;}
  }
  private final MinecraftServer server;private final CorrectedNativeOwnerFence fence;private final Host host;private final AttachmentType<Map<String,class_1799>> virtual;private final AttachmentType<CorrectedGearReceipt.Mark> receipt;private final SecretKey reconnectKey,deathKey;private final java.lang.reflect.Method save;
- private final Map<UUID,Seat> seats=new HashMap<>();
+ private final Map<UUID,Seat> seats=new java.util.concurrent.ConcurrentHashMap<>();
  private CorrectedGearDeathRetention(MinecraftServer s,CorrectedNativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,SecretKey reconnect,SecretKey death,java.lang.reflect.Method save){server=s;fence=f;host=h;virtual=v;receipt=r;reconnectKey=reconnect;deathKey=death;this.save=save;}
  static synchronized CorrectedGearDeathRetention install(boolean requested,MinecraftServer s,CorrectedNativeOwnerFence f,Full43RuntimeCodeWitness.Witness code,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,SecretKey reconnect,SecretKey death)throws ReflectiveOperationException{
   if(!requested)return null;
@@ -62,6 +64,10 @@ public final class CorrectedGearDeathRetention{
   var save=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!save.trySetAccessible()||save.getReturnType()!=Void.TYPE)return null;var g=new CorrectedGearDeathRetention(s,f,h,v,r,reconnect,death,save);INSTALLED.put(s,g);return g;
  }
  private static CorrectedGearDeathRetention gate(class_1657 p){if(!(p instanceof class_3222)||!(p.method_37908() instanceof class_3218 w))return null;synchronized(CorrectedGearDeathRetention.class){return INSTALLED.get(w.method_8503());}}
+ static synchronized boolean installedExact(MinecraftServer server,CorrectedGearDeathRetention g){return g!=null&&INSTALLED.get(server)==g;}
+ private boolean heldOwner(UUID owner){var s=seats.get(owner);if(s!=null&&!s.settled)return true;try{return host.ownerDeathHeld(owner);}catch(RuntimeException|LinkageError unknown){return true;}}
+ public static boolean frozen(class_1657 player){var g=gate(player);return g!=null&&g.heldOwner(player.method_5667());}
+ public static void externalMutation(class_3222 player){var g=gate(player);if(g==null||!g.heldOwner(player.method_5667()))return;var s=g.seats.get(player.method_5667());if(s!=null&&!s.settled)g.deny(s);else try{g.host.quarantine(player.method_5667(),null);}catch(RuntimeException|LinkageError unknown){/* host remains held */}}
  private Stage33GearSlotProjection.Snapshot capture(class_3222 p){
   try{var m=((AttachmentTarget)p).getAttached(virtual);var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(m!=null)m.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var a=new class_1799[41];for(int i=0;i<41;i++)a[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,a,v);}catch(RuntimeException|LinkageError refused){return null;}
  }
@@ -70,16 +76,16 @@ public final class CorrectedGearDeathRetention{
  private boolean exactOld(Seat s){try{return s!=null&&!s.denied&&s.nonce!=null&&s.session!=null&&s.old.method_45163()!=null&&s.session.equals(s.old.method_45163().comp_1085())&&server.method_18854()&&host.nativeDeathHold(s.nonce,s.old,s.revision);}catch(RuntimeException|LinkageError denied){return false;}}
  private void begin(class_3222 p){
   if(!anyMarked(p))return;var existing=seats.get(p.method_5667());if(existing!=null&&existing.settled)seats.remove(p.method_5667());else if(existing!=null){deny(existing);return;}
-  var w=(class_3218)p.method_37908();long observed=w.method_8510(),revision=-1;try{revision=host.settledOwnerRevision(w,p);}catch(RuntimeException|LinkageError denied){/* local seat remains quarantined */}UUID sess=p.method_45163()==null?null:p.method_45163().comp_1085(),nonce=null;CorrectedGearReconnectProjection.Actual prior=null;CorrectedGearDeathProjection.Plan plan=null;
+  var w=(class_3218)p.method_37908();long observed=w.method_8510(),revision=-1;try{revision=host.settledOwnerRevision(w,p);}catch(RuntimeException|LinkageError denied){/* local seat remains quarantined */}UUID sess=p.method_45163()==null?null:p.method_45163().comp_1085(),nonce=null;CorrectedGearReconnectProjection.Actual prior=null;CorrectedGearDeathProjection.Plan plan=null;String startSha=null;
   var before=capture(p);var cursor=p.field_7512==null?null:p.field_7512.method_34255();
   try{if(server.method_18854()&&server.method_3760().method_14602(p.method_5667())==p&&!p.method_5805()&&!fence.frozen(p.method_5667())&&sess!=null&&revision>=0&&cursor!=null&&!Stage33GearSlotProjection.marked(cursor)){
    prior=CorrectedGearReconnectProjection.readPrimary(host.playerdata(w),p.method_5667(),w.method_30349());var signed=prior==null?null:host.priorProof(w,p,prior,revision,observed);
    if(CorrectedGearReconnectProjection.verify(prior,signed,p.method_5667(),sess,fence.scope(),revision,observed,w.method_30349(),reconnectKey)){
     var repeat=CorrectedGearReconnectProjection.readPrimary(host.playerdata(w),p.method_5667(),w.method_30349());
-    if(repeat!=null&&prior.fileSha().equals(repeat.fileSha())&&CorrectedGearReconnectProjection.verify(repeat,host.priorProof(w,p,repeat,revision,observed),p.method_5667(),sess,fence.scope(),revision,observed,w.method_30349(),reconnectKey)&&CorrectedGearSavedProjection.same(before,capture(p))){plan=CorrectedGearDeathProjection.plan(before,signed.envelope(),w.method_30349());if(plan!=null)nonce=host.beginDeathHold(w,p,prior,plan,revision,observed);}
+    if(repeat!=null&&prior.fileSha().equals(repeat.fileSha())&&CorrectedGearReconnectProjection.verify(repeat,host.priorProof(w,p,repeat,revision,observed),p.method_5667(),sess,fence.scope(),revision,observed,w.method_30349(),reconnectKey)&&CorrectedGearSavedProjection.same(before,capture(p))){plan=CorrectedGearDeathProjection.plan(before,signed.envelope(),w.method_30349());if(plan!=null){var candidate=UUID.randomUUID();var start=signStart(plan,prior,candidate,w.method_30349());if(host.beginDeathHold(w,p,prior,plan,candidate,start)){nonce=candidate;startSha=hash(start.payload());}}}
    }
-  }}catch(RuntimeException|LinkageError refused){nonce=null;}
-  var seat=new Seat(p,sess,Stage33GearOperationReceipt.uuid(nonce)?nonce:null,revision,observed,prior,plan);seats.put(seat.owner,seat);if(!exactOld(seat))deny(seat);
+  }}catch(Exception|LinkageError refused){nonce=null;}
+  var seat=new Seat(p,sess,Stage33GearOperationReceipt.uuid(nonce)?nonce:null,revision,observed,prior,plan,startSha);seats.put(seat.owner,seat);if(!exactOld(seat))deny(seat);
  }
  public static void deathHead(class_1657 p){var g=gate(p);if(g!=null)g.begin((class_3222)p);}
  public static void dropHead(class_1661 inv){var g=gate(inv.field_7546);if(g==null)return;var p=(class_3222)inv.field_7546;var s=g.seats.get(p.method_5667());if(s==null&&g.anyMarked(p)){g.begin(p);s=g.seats.get(p.method_5667());}if(s==null)return;if(s.old!=p||s.dropEntered){g.deny(s);return;}s.dropEntered=true;if(s.plan==null||!CorrectedGearSavedProjection.same(s.plan.before(),g.capture(p)))g.deny(s);}
@@ -94,7 +100,7 @@ public final class CorrectedGearDeathRetention{
  public static void dropReturn(class_1661 inv){var g=gate(inv.field_7546);if(g==null)return;var s=g.seats.get(inv.field_7546.method_5667());if(s==null)return;s.dropExited=true;if(!s.pending.isEmpty()||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(s.old),false))g.deny(s);}
  public static void deathReturn(class_1657 p){var g=gate(p);if(g==null)return;var s=g.seats.get(p.method_5667());if(s==null)return;s.ended=true;s.stockKeep=!s.dropEntered;if(s.dropEntered&&!s.dropExited||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(s.old),s.stockKeep))g.deny(s);}
  /** Primary respawn packet and direct PlayerManager replacement must deny unresolved old custody. */
- public static boolean denyRespawn(class_3222 old){var g=gate(old);if(g==null)return false;var s=g.seats.get(old.method_5667());if(s==null)return g.anyMarked(old);return s.old!=old||!s.ended||s.copied||!g.exactOld(s)||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(old),s.stockKeep);}
+ public static boolean denyRespawn(class_3222 old){var g=gate(old);if(g==null)return false;var s=g.seats.get(old.method_5667());if(s==null)return g.heldOwner(old.method_5667())||g.anyMarked(old);return s.old!=old||!s.ended||s.copied||!g.exactOld(s)||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(old),s.stockKeep);}
  /** Native copyFrom RETURN, original references only; Fabric virtual attachment is checked later. */
  public static void copyReturn(class_3222 replacement,class_3222 old,boolean alive){
   if(alive)return;var g=gate(old);if(g==null)return;var s=g.seats.get(old.method_5667());if(s==null)return;
@@ -118,9 +124,14 @@ public final class CorrectedGearDeathRetention{
   * save is called. Old dead retained state itself may be saved; prior valid title file is never
   * overwritten by an empty/ambiguous replacement. */
  public static boolean denySave(class_3222 p){
-  var g=gate(p);if(g==null)return false;var s=g.seats.get(p.method_5667());if(s==null||s.settled)return false;
+  var g=gate(p);if(g==null)return false;var s=g.seats.get(p.method_5667());if(s==null)return g.heldOwner(p.method_5667());if(s.settled)return g.heldOwner(p.method_5667());
   if(p==s.old)return !s.ended||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(p),s.stockKeep);
   return p!=s.replacement||!s.saving||!s.copied||s.expected==null||!CorrectedGearSavedProjection.same(s.expected,g.capture(p));
+ }
+ private static String hash(byte[] raw)throws Exception{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw));}
+ private Proof signStart(CorrectedGearDeathProjection.Plan plan,CorrectedGearReconnectProjection.Actual prior,UUID nonce,class_7225.class_7874 registry)throws Exception{
+  var e=plan.prior();var fields=new TreeMap<String,Object>();fields.put("schema",HOLD_DOMAIN);fields.put("owner",e.owner().toString());fields.put("session",e.session().toString());fields.put("nonce",nonce.toString());fields.put("revision",e.revision());fields.put("observed",e.observed());fields.put("scope",e.fields());fields.put("priorFileSha",prior.fileSha());fields.put("beforeInventorySha",CorrectedGearSavedProjection.digest(plan.before(),registry));fields.put("retainedInventorySha",CorrectedGearSavedProjection.digest(plan.retained(),registry));
+  byte[] raw=new com.google.gson.Gson().toJson(fields).getBytes(StandardCharsets.US_ASCII);var mac=Mac.getInstance("HmacSHA256");mac.init(deathKey);mac.update((HOLD_DOMAIN+"\0").getBytes(StandardCharsets.US_ASCII));return new Proof(raw,mac.doFinal(raw));
  }
  private static byte[] forcePrimary(Path dir,UUID owner)throws Exception{
   if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||!dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
@@ -135,7 +146,7 @@ public final class CorrectedGearDeathRetention{
    var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(8*1024*1024));var actual=CorrectedGearSavedProjection.read(root,s.owner,work.registry);var m=CorrectedGearReceipt.read(root,work.registry);
    var pos=root.method_10554("Pos",6);String newFile=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw));
    if(newFile.equals(s.prior.fileSha())||!root.method_10573("Health",5)||!(work.health>0)||Float.compare(root.method_10583("Health"),work.health)!=0||pos.size()!=3||Double.compare(pos.method_10611(0),work.x)!=0||Double.compare(pos.method_10611(1),work.y)!=0||Double.compare(pos.method_10611(2),work.z)!=0||!CorrectedGearSavedProjection.same(actual,s.expected)||m==null||!s.prior.lastGearPlanSha().equals(CorrectedGearReceipt.planSha(m))||!CorrectedGearReconnectProjection.reconcileCustody(actual,s.plan.prior(),work.registry))throw new IllegalStateException("uncertain native death replacement");
-   var fields=new TreeMap<String,Object>();fields.put("schema",DOMAIN);fields.put("owner",s.owner.toString());fields.put("session",s.session.toString());fields.put("nonce",s.nonce.toString());fields.put("revision",s.revision);fields.put("observed",s.observed);fields.put("committedTick",work.committed);fields.put("scope",s.plan.prior().fields());fields.put("priorFileSha",s.prior.fileSha());fields.put("replacementFileSha",newFile);fields.put("replacementInventorySha",CorrectedGearSavedProjection.digest(actual,work.registry));fields.put("stockKeep",s.stockKeep);
+   var fields=new TreeMap<String,Object>();fields.put("schema",DOMAIN);fields.put("owner",s.owner.toString());fields.put("session",s.session.toString());fields.put("nonce",s.nonce.toString());fields.put("revision",s.revision);fields.put("observed",s.observed);fields.put("committedTick",work.committed);fields.put("scope",s.plan.prior().fields());fields.put("priorFileSha",s.prior.fileSha());fields.put("startSha",s.startSha);fields.put("beforeInventorySha",CorrectedGearSavedProjection.digest(s.plan.before(),work.registry));fields.put("retainedInventorySha",CorrectedGearSavedProjection.digest(s.plan.retained(),work.registry));fields.put("replacementFileSha",newFile);fields.put("replacementInventorySha",CorrectedGearSavedProjection.digest(actual,work.registry));fields.put("stockKeep",s.stockKeep);
    byte[] payload=new com.google.gson.Gson().toJson(fields).getBytes(StandardCharsets.US_ASCII);var mac=Mac.getInstance("HmacSHA256");mac.init(deathKey);mac.update((DOMAIN+"\0").getBytes(StandardCharsets.US_ASCII));if(!host.durableDeathHold(s.nonce,s.owner,s.session,s.revision)||!host.commitDeath(new Proof(payload,mac.doFinal(payload))))throw new IllegalStateException("death hold not settled");s.settled=true;return true;
   }catch(Exception|LinkageError failure){try{host.quarantine(s.owner,s.nonce);}catch(RuntimeException|LinkageError unavailable){/* durable hold remains unreleased */}return false;}
  }

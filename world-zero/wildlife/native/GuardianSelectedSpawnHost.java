@@ -174,4 +174,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
         return true;
     }catch(RuntimeException|LinkageError denied){return false;}}
     @Override public void close(){if(!world.method_8503().method_18854())throw new IllegalStateException("native thread");closed=true;ACTIVE.remove(world.method_8503());for(var p:pending.values())host.uncertain(p);pending.clear();}
+
+ boolean attached(){return !closed&&world.method_8503().method_18854()&&ACTIVE.get(world.method_8503())==this;}
+ void forgetCompleted(Bound b){if(b!=null&&world.method_8503().method_18854())bounds.remove(b.prepared().permit().run(),b);}
 }

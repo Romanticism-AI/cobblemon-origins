@@ -1,0 +1,2451 @@
+{
+  "actualDistrictRoute": {
+    "actualDungeonToLampBedDrySteps": 67,
+    "actualReciprocalBedToDungeonDrySteps": 67,
+    "actualSignedDungeonWaypoint": [
+      -1450,
+      123,
+      -1902
+    ],
+    "unchangedNativeDungeonToLampExits": [
+      [
+        [
+          -1480,
+          132,
+          -1934
+        ],
+        62
+      ],
+      [
+        [
+          -1487,
+          132,
+          -1938
+        ],
+        73
+      ],
+      [
+        [
+          -1487,
+          132,
+          -1939
+        ],
+        74
+      ]
+    ]
+  },
+  "actualF014StaticNiche": {
+    "actualBboxRecheckRequired": true,
+    "actualBedFeet": [
+      -1481,
+      133,
+      -1938
+    ],
+    "actualExits": [
+      {
+        "actualReciprocalDrySteps": 5,
+        "exactRationalClearEyeRay": true,
+        "feet": [
+          -1480,
+          132,
+          -1934
+        ]
+      },
+      {
+        "actualReciprocalDrySteps": 6,
+        "exactRationalClearEyeRay": true,
+        "feet": [
+          -1487,
+          132,
+          -1938
+        ]
+      },
+      {
+        "actualReciprocalDrySteps": 7,
+        "exactRationalClearEyeRay": true,
+        "feet": [
+          -1487,
+          132,
+          -1939
+        ]
+      }
+    ],
+    "actualRoofContacts": [
+      [
+        [
+          -1482,
+          142,
+          -1939
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1482,
+          142,
+          -1938
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1482,
+          142,
+          -1937
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1481,
+          143,
+          -1939
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1481,
+          143,
+          -1938
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1481,
+          143,
+          -1937
+        ],
+        {
+          "Name": "minecraft:spruce_planks"
+        }
+      ],
+      [
+        [
+          -1480,
+          145,
+          -1939
+        ],
+        {
+          "Name": "minecraft:spruce_slab",
+          "Properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
+        }
+      ],
+      [
+        [
+          -1480,
+          145,
+          -1938
+        ],
+        {
+          "Name": "minecraft:spruce_slab",
+          "Properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
+        }
+      ],
+      [
+        [
+          -1480,
+          145,
+          -1937
+        ],
+        {
+          "Name": "minecraft:spruce_slab",
+          "Properties": {
+            "type": "bottom",
+            "waterlogged": "false"
+          }
+        }
+      ]
+    ],
+    "actualSupport": [
+      [
+        [
+          -1482,
+          132,
+          -1939
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ],
+      [
+        [
+          -1482,
+          132,
+          -1938
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ],
+      [
+        [
+          -1482,
+          132,
+          -1937
+        ],
+        {
+          "Name": "minecraft:polished_tuff"
+        }
+      ],
+      [
+        [
+          -1481,
+          132,
+          -1939
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ],
+      [
+        [
+          -1481,
+          132,
+          -1938
+        ],
+        {
+          "Name": "minecraft:polished_tuff"
+        }
+      ],
+      [
+        [
+          -1481,
+          132,
+          -1937
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ],
+      [
+        [
+          -1480,
+          132,
+          -1939
+        ],
+        {
+          "Name": "minecraft:polished_tuff"
+        }
+      ],
+      [
+        [
+          -1480,
+          132,
+          -1938
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ],
+      [
+        [
+          -1480,
+          132,
+          -1937
+        ],
+        {
+          "Name": "minecraft:stone_bricks"
+        }
+      ]
+    ],
+    "actualThreeBlockAirEnvelope": [
+      [
+        -1482,
+        133,
+        -1939
+      ],
+      [
+        -1482,
+        134,
+        -1939
+      ],
+      [
+        -1482,
+        135,
+        -1939
+      ],
+      [
+        -1482,
+        133,
+        -1938
+      ],
+      [
+        -1482,
+        134,
+        -1938
+      ],
+      [
+        -1482,
+        135,
+        -1938
+      ],
+      [
+        -1482,
+        133,
+        -1937
+      ],
+      [
+        -1482,
+        134,
+        -1937
+      ],
+      [
+        -1482,
+        135,
+        -1937
+      ],
+      [
+        -1481,
+        133,
+        -1939
+      ],
+      [
+        -1481,
+        134,
+        -1939
+      ],
+      [
+        -1481,
+        135,
+        -1939
+      ],
+      [
+        -1481,
+        133,
+        -1938
+      ],
+      [
+        -1481,
+        134,
+        -1938
+      ],
+      [
+        -1481,
+        135,
+        -1938
+      ],
+      [
+        -1481,
+        133,
+        -1937
+      ],
+      [
+        -1481,
+        134,
+        -1937
+      ],
+      [
+        -1481,
+        135,
+        -1937
+      ],
+      [
+        -1480,
+        133,
+        -1939
+      ],
+      [
+        -1480,
+        134,
+        -1939
+      ],
+      [
+        -1480,
+        135,
+        -1939
+      ],
+      [
+        -1480,
+        133,
+        -1938
+      ],
+      [
+        -1480,
+        134,
+        -1938
+      ],
+      [
+        -1480,
+        135,
+        -1938
+      ],
+      [
+        -1480,
+        133,
+        -1937
+      ],
+      [
+        -1480,
+        134,
+        -1937
+      ],
+      [
+        -1480,
+        135,
+        -1937
+      ]
+    ],
+    "district": "Iceglass Relay",
+    "family": "F014",
+    "level": 7,
+    "nativeSpeciesBehaviorApproved": false,
+    "niche": "abandoned sheltered lamp niches",
+    "runtimeActivated": false,
+    "species": "litwick",
+    "staticGeometryCandidateOnly": true,
+    "temperament": "defensive"
+  },
+  "actualPostWriteNativeProof": true,
+  "archive": "7fa68850894d07093bd275c4842ba9dd2e83a494d2a0055b8649b759c1ea846a",
+  "base": "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1",
+  "localTopology": {
+    "actualConservativeShapeJumpNeighborhoodProbes": 72009,
+    "actualPriorProtectedAndBoundaryPairsExact": 46225,
+    "actualReachableDryStancesExact": 1998,
+    "collisionClaim": "partial shape cells strictly unreachable from old/new dry graph, not modeled as walkable stairs",
+    "reachableFeetNearPartialShape": 0
+  },
+  "nativeChanges": {
+    "addedNativeEaveSlab": 6,
+    "facadeMaterialChanges": 55,
+    "removedWindowVoxels": 4,
+    "replacedWithNativePartialShape": 121
+  },
+  "nativePartialShapeScopes": [
+    [
+      [
+        -1487,
+        138,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1487,
+        138,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1487,
+        138,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1487,
+        138,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1487,
+        138,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1486,
+        139,
+        -1942
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1486,
+        139,
+        -1941
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1486,
+        139,
+        -1940
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1486,
+        139,
+        -1939
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1486,
+        139,
+        -1938
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1485,
+        140,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1485,
+        140,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1485,
+        140,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1485,
+        140,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1485,
+        140,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1484,
+        141,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1484,
+        141,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1484,
+        141,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1484,
+        141,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1484,
+        141,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1483,
+        142,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1483,
+        142,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1483,
+        142,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1483,
+        142,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1483,
+        142,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1482,
+        143,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1481,
+        144,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1942
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1941
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1940
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1939
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1938
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1937
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1936
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1480,
+        145,
+        -1935
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1479,
+        144,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1478,
+        143,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1942
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1941
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1477,
+        142,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1476,
+        141,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1936
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        140,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1940
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1939
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1938
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1937
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1475,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1940
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1939
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1938
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1937
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1936
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        139,
+        -1935
+      ],
+      {
+        "Name": "minecraft:spruce_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        147,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        147,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        147,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1474,
+        147,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "east",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        138,
+        -1935
+      ],
+      {
+        "Name": "minecraft:dark_oak_slab",
+        "Properties": {
+          "type": "top",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        147,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        147,
+        -1939
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        147,
+        -1938
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1473,
+        147,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        147,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        147,
+        -1939
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        147,
+        -1938
+      ],
+      {
+        "Name": "minecraft:spruce_slab",
+        "Properties": {
+          "type": "bottom",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1472,
+        147,
+        -1937
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1471,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "south",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1471,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "north",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1471,
+        147,
+        -1940
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1471,
+        147,
+        -1939
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1471,
+        147,
+        -1938
+      ],
+      {
+        "Name": "minecraft:dark_oak_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "bottom",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1941
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1940
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1939
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1938
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1937
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ],
+    [
+      [
+        -1470,
+        143,
+        -1936
+      ],
+      {
+        "Name": "minecraft:stone_brick_stairs",
+        "Properties": {
+          "facing": "west",
+          "half": "top",
+          "shape": "straight",
+          "waterlogged": "false"
+        }
+      }
+    ]
+  ],
+  "negativeUnscopedOrWrongPositionRefusals": 8,
+  "regions": {
+    "region/r.-3.-4.mca": {
+      "addedNativeEaveSlab": 6,
+      "facadeMaterialChanges": 55,
+      "packets": [
+        195,
+        196,
+        227,
+        228
+      ],
+      "removedWindowVoxels": 4,
+      "replacedWithNativePartialShape": 121,
+      "sourceRegion": "fd3c489d4a71895ef5d8d8d09f3186f2a1991c134a5c4b703354cf990b5cb540",
+      "targetRegion": "79ea7c9edc03230dd0d9cdfc7629be22a8b825ba593058bd9d22970e365c0a12"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/iceglass-lamp-shaped-roof/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

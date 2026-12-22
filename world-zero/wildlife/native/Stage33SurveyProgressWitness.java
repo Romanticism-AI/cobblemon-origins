@@ -207,6 +207,8 @@ final class Stage33SurveyProgressWitness {
                 return Optional.of(new Native(new Stage33SurveyProgressWitness(catalog(anchors).get(site),original,nonce,expires),world,players,authority,f,physical));
             }catch(IOException|ReflectiveOperationException|RuntimeException|LinkageError denied){return Optional.empty();}
         }
+        boolean retired(){return machine.retired;}
+        boolean complete(){return machine.stage==4&&!machine.retired;}
         Optional<Transition> tick(){
             try{
                 if(machine.retired||machine.stage==4)return Optional.empty();

@@ -11,10 +11,12 @@ final class CorrectedResourceMarkerSaveTest{
  public static void main(String[] args)throws Exception{
   class_155.method_36208();class_2966.method_12851();var d=Files.createTempDirectory("corrected-resource-native-fixture-");int n=10;
   try{
-   for(var entry:CorrectedResourceMarkerHost.PINS.entrySet())for(String kind:List.of("FOOD","STARTER")){
-    var keys="FOOD".equals(kind)?CorrectedFoodHarvestReceipt.SITES.keySet():CorrectedStarterHarvestSites.SITES.keySet();
+   boolean frost=args.length==1&&args[0].equals("commercial");
+   for(var entry:CorrectedResourceMarkerHost.PINS.entrySet())for(String kind:frost?List.of("FROSTIRON_SAMPLE","FROSTIRON_COMMERCIAL"):List.of("FOOD","STARTER")){
+    if(frost&&!CorrectedCaptureStockReceipt.STAGE.equals(entry.getKey()))continue;
+    var keys=frost?(kind.equals("FROSTIRON_SAMPLE")?Set.of("west","lee","upper"):Set.of("commercial")):"FOOD".equals(kind)?CorrectedFoodHarvestReceipt.SITES.keySet():CorrectedStarterHarvestSites.SITES.keySet();
     for(String site:new TreeSet<>(keys)){
-     var g=CorrectedResourceMarkerHost.shape(kind,site);var id=new UUID(0,n++);var nonce=new UUID(0,n++);var scope=new CorrectedNativeOwnerFence.Scope(new UUID(0,1),new UUID(0,2),entry.getKey(),entry.getValue().getFirst(),CorrectedResourceMarkerHost.PACKSET,"a".repeat(64));var seat=new CorrectedResourceMarkerHost.Seat(scope,entry.getValue().get("FOOD".equals(kind)?1:2),kind,site,id,nonce,1,100,180);need(seat.valid());
+     var g=CorrectedResourceMarkerHost.shape(kind,site);var id=new UUID(0,n++);var nonce=new UUID(0,n++);var scope=new CorrectedNativeOwnerFence.Scope(new UUID(0,1),new UUID(0,2),entry.getKey(),entry.getValue().getFirst(),CorrectedResourceMarkerHost.PACKSET,"a".repeat(64));var seat=new CorrectedResourceMarkerHost.Seat(scope,frost?CorrectedFrostironCommercialReceipt.SOURCE:entry.getValue().get("FOOD".equals(kind)?1:2),kind,site,id,nonce,1,100,180);need(seat.valid());
      var e=new class_2487();e.method_10582("id","minecraft:interaction");e.method_25927("UUID",id);e.method_10548("width",g.width());e.method_10548("height",g.height());e.method_10556("response",true);var pos=new class_2499();for(double x:new double[]{g.x(),g.y(),g.z()})pos.add(class_2489.method_23241(x));e.method_10566("Pos",pos);var tags=new class_2499();tags.add(class_2519.method_23256(g.tag()));e.method_10566("Tags",tags);
      var root=new class_2487();root.method_10569("DataVersion",3955);root.method_10539("Position",new int[]{g.cx(),g.cz()});var list=new class_2499();list.add(e);root.method_10566("Entities",list);
      byte[] bytes=region(d,root,g);need(e.equals(CorrectedResourceMarkerSave.readImmutable(bytes,seat)));

@@ -43,6 +43,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
   default boolean retainsNativeReturn(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void missedPickup(MissToken token,CorrectedNativeOwnerFence.WriteToken returnClaim){}
+  default void missedDropOffer(DropOffer token){}
   default boolean independentlyRetired(Seat q,long savedTick){return false;}
   default void observedFailedRemoval(RemovalToken token){}
   default void observedMissRemoval(MissRemovalToken token){}
@@ -142,6 +143,38 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
    if(!ModeCaptureSpawnProof.key(key)||MessageDigest.isEqual(stage,key.getEncoded())||MessageDigest.isEqual(witness,key.getEncoded())||MessageDigest.isEqual(ledger,key.getEncoded()))throw new GeneralSecurityException("independent missed removal proof key");
    return mac(key,payload());
   }
+ }
+ public static final class DropOffer{
+  public static final String DOMAIN="ORIGINS-STAGE33-CORRECTED-MISSED-NATIVE-DROP-OFFER-V1";
+  private final Map<String,Object> evidence;private final byte[] stage,witness;
+  private DropOffer(Seat q,CorrectedOrdinarySiteCatalog.Site site,UUID projectile,UUID item,long throwTick,long dropTick,long observed,int selected,int received,String before,String after,String paid,SecretKey stage,SecretKey witness){
+   var d=new TreeMap<>(q.fields());d.put("species",site.species());d.put("family",site.family());d.put("realm",site.realm());d.put("level",site.level());d.put("region",site.region());d.put("populationWitness",site.witness());d.put("projectile",hex(projectile));d.put("returnedItemEntity",hex(item));d.put("throwTick",throwTick);d.put("dropTick",dropTick);d.put("observed",observed);d.put("selected",selected);d.put("receivedSlot",received);d.put("modeBefore",before);d.put("modeAfter",after);d.put("paidDebitProofSha",paid);d.put("outcome","NATIVE_MISSED_RETURN_AVAILABLE");evidence=Map.copyOf(d);this.stage=stage.getEncoded().clone();this.witness=witness.getEncoded().clone();
+  }
+  public Map<String,Object> evidence(){return evidence;}public byte[] payload(){return FiftyRegionalAdmission.canonical(List.of(DOMAIN,evidence));}
+  public String proofSha()throws Exception{return sha(payload());}
+  public byte[] seal(SecretKey key)throws Exception{if(!ModeCaptureSpawnProof.key(key)||MessageDigest.isEqual(stage,key.getEncoded())||MessageDigest.isEqual(witness,key.getEncoded()))throw new GeneralSecurityException("independent native missed drop signer");return mac(key,payload());}
+ }
+ private DropOffer dropOffer;
+ private DropOffer projectDropOffer()throws Exception{
+  if(returned==null||returnClaim!=null||closed||spent||returnedContaminated||paid==null||debitToken==null||!paidMissReturnExact(returned.entity(),actor))return null;
+  var inv=actor.method_31548();int selected=inv.field_7545;if(selected<0||selected>8)return null;var unit=returned.unit();var before=ModeCaptureMissInventory.snapshot(actor);if(before==null)return null;
+  // Actual released PlayerInventory read-only order: selected, offhand, main
+  // merge; fallback first empty. Offhand is deliberately not a paid return slot.
+  int slot=inv.method_7390(unit);if(slot<0)slot=inv.method_7376();if(slot<0||slot>=36||!ModeCaptureMissInventory.same(before,ModeCaptureMissInventory.snapshot(actor))||inv.field_7545!=selected)return null;
+  var after=Arrays.stream(before).map(class_1799::method_7972).toArray(class_1799[]::new);
+  if(after[slot].method_7960())after[slot]=unit.method_7972();else{if(!class_1799.method_31577(after[slot],unit)||after[slot].method_7947()>=after[slot].method_7914())return null;after[slot].method_7939(after[slot].method_7947()+1);}
+  if(ModeCaptureMissInventory.singleReturn(before,after,unit)!=slot)return null;
+  var reg=world.method_30349();String b=ModeCaptureMissInventory.digest(before,selected,reg),a=ModeCaptureMissInventory.digest(after,selected,reg);if(!FiftyRegionalAdmission.digest(a)||!FiftyRegionalAdmission.digest(b)||a.equals(b)||!paidMissReturnExact(returned.entity(),actor))return null;
+  return new DropOffer(seat,site,paid.projectile().method_5667(),returned.id(),paid.tick(),returned.tick(),world.method_8510(),selected,slot,b,a,debitToken.proofSha(),stageKey,witnessKey);
+ }
+ void reofferMissDrop(){
+  try{var current=projectDropOffer();if(current==null)return;
+   if(dropOffer!=null){var x=dropOffer.evidence();var y=current.evidence();if(world.method_8510()-(Long)x.get("observed")<20&&x.get("modeBefore").equals(y.get("modeBefore"))&&x.get("modeAfter").equals(y.get("modeAfter"))){host.missedDropOffer(dropOffer);return;}}
+   dropOffer=current;host.missedDropOffer(current);
+  }catch(Exception|LinkageError denied){/* exact returned item remains held */}
+ }
+ public static DropOffer currentDropOffer(class_3222 actor,class_1542 item){
+  try{if(!paidMissReturnExact(item,actor))return null;var x=active(item.method_37908(),actor.method_5667());if(x==null||x.dropOffer==null)return null;var actual=x.projectDropOffer();if(actual==null)return null;var prior=x.dropOffer.evidence();var next=actual.evidence();return prior.get("modeBefore").equals(next.get("modeBefore"))&&prior.get("modeAfter").equals(next.get("modeAfter"))&&prior.get("receivedSlot").equals(next.get("receivedSlot"))?x.dropOffer:null;}catch(Exception|LinkageError denied){return null;}
  }
  public static final class MissToken {
   private final Map<String,Object> evidence;
@@ -327,7 +360,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
        ||!x.seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(unit,x.world.method_30349()))
        ||!x.ownedAbsent()||!x.current()||!x.wild())return;
    if(item.method_5752().contains(RETURN_MARKER)||!item.method_5780(RETURN_MARKER)||!item.method_5752().contains(RETURN_MARKER))return;
-   x.returned=new Returned(item,unit.method_7972(),item.method_5667(),x.world.method_8510());
+   x.returned=new Returned(item,unit.method_7972(),item.method_5667(),x.world.method_8510());x.reofferMissDrop();
   }catch(Exception|LinkageError denied){/* hold */ }
  }
  private static boolean pickupPath(String hook,String origin){

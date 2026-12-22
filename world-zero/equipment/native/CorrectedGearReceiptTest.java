@@ -91,6 +91,9 @@ final class CorrectedGearReceiptTest {
    var file="e".repeat(64);byte[] primary=CorrectedGearReceipt.canonical(mm,file,ss.observed()+7);var witness=CorrectedGearFrameDebit.sign(material,mm,file,ss.observed()+7,primary,qkey);
    var body=JsonParser.parseString(new String(witness.payload(),StandardCharsets.US_ASCII)).getAsJsonObject();need(body.get("q2").getAsInt()==1&&body.get("q3").getAsInt()==1&&body.get("gearReceiptSha").getAsString().equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(primary))));
    var mac=Mac.getInstance("HmacSHA256");mac.init(qkey);mac.update((CorrectedGearFrameDebit.SCHEMA+"\0").getBytes(StandardCharsets.US_ASCII));need(MessageDigest.isEqual(witness.tag(),mac.doFinal(witness.payload())));
+   var forgedScope=scope(owner,session,6612,701,ss.observed()+10);var otherMark=craftMark(forgedScope,q,oldB,p,reg,CorrectedGearTitle.PLAIN,CorrectedGearReceipt.NONE);
+   try{CorrectedGearFrameDebit.sign(material,otherMark,file,forgedScope.observed()+7,CorrectedGearReceipt.canonical(otherMark,file,forgedScope.observed()+7),qkey);throw new AssertionError("wrong-plan companion signed");}catch(IllegalArgumentException expected){n++;}
+
   }
 
   String ring="origins_equipment:articuno/frostpine_inset_band";var old=Stage33BasicNativeGear.detached(gear,ring,owner,u(serial++),2,1,qkey);var corrected=CorrectedGearTitle.markOrdinary(old,CorrectedGearTitle.PLAIN);var id=Stage33GearSlotProjection.identity(corrected);

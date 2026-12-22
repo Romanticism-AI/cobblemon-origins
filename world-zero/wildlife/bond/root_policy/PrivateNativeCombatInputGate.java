@@ -938,6 +938,7 @@ final class PrivateNativeCombatInputGate {
     private final NativeRootBondEligibility ownership;private final Authority authority;private final PrivateCombatInputScheduler scheduler;
     private final NativeEarnedTalentLedger profiles;private final NativeRootBondEligibility.PrivateAdmission admitted;
     private final Object gateIdentity=new Object();
+    private CorrectedRootBondEligibility corrected;private CorrectedRootBondEligibility.Verified correctedLast;
     private boolean busy,retired;private Scope dispatchScope,backgroundScope;
     private static final class Background{final BoundHandler handler;int last=-1;boolean ready;Background(BoundHandler h){handler=h;}}
     private final java.util.ArrayList<Background> background=new java.util.ArrayList<>();
@@ -953,6 +954,13 @@ final class PrivateNativeCombatInputGate {
             throw new IllegalArgumentException("exact private native gate scope");
         return new PrivateNativeCombatInputGate(s,w,a,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority,NativeEarnedTalentLedger.candidateProfileOnly(true,s,w,a,admission),admission);
     }
+    static PrivateNativeCombatInputGate correctedCandidateOnly(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility.PrivateAdmission admission,Authority authority,CorrectedRootBondEligibility.Authority bond,Path roots)throws IOException{
+      if(s==null||w==null||a==null||admission==null||authority==null||bond==null||roots==null||!s.method_18854()||w.method_8503()!=s||a.method_37908()!=w)throw new IOException("exact corrected native combat gate scope");
+      var owned=NativeRootBondEligibility.candidateOnly(true,s,roots,admission);var gate=new PrivateNativeCombatInputGate(s,w,a,owned,authority,NativeEarnedTalentLedger.candidateProfileOnly(false,null,null,null,null),admission);gate.corrected=new CorrectedRootBondEligibility(s,w,a,owned,RootBondPolicy.readExact(roots),bond);return gate;
+    }
+    CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
+    int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}
+    boolean hasClassAt(int t){return live(t)&&retainedClassSkill!=null&&classScope(t)!=null;}
     private boolean live(int t){return !retired&&server!=null&&server.method_18854()&&server.method_3780()==t&&server.method_3860()&&server.method_3828()&&server.method_43500()
         &&!server.method_3724()&&actor.method_37908()==world&&!actor.method_31481()&&actor.method_5805()
         &&actor.field_13987!=null&&actor.field_13987.method_32311()==actor&&server.method_3760().method_14602(actor.method_5667())==actor;}
@@ -960,6 +968,10 @@ final class PrivateNativeCombatInputGate {
         if(!live(t))return null;var a=authority.current(server,world,actor,t);
         if(a==null||!a.valid()||a.server()!=server||a.world()!=world||a.actor()!=actor||a.connection()!=actor.field_13987
             ||!a.account().equals(actor.method_5667()))return null;
+        if(corrected!=null){var exact=corrected.exact(t);if(a.role()==Role.GUARDIAN_RESERVED||exact==null||!exact.matches(a,t))return null;
+          if(correctedLast!=null&&!correctedLast.sameLoadout(exact)){scheduler.advance(t,null);retireBackground();correctedLast=exact;return null;}
+          correctedLast=exact;return authority.exclusiveGate(a,gateIdentity,t)&&a.same(authority.current(server,world,actor,t))&&live(t)?a:null;}
+        if(a.role()==Role.GUARDIAN||retainedClass!=null&&retainedClass.talents.correctedSelected())return null;
         var root=ownership.observe(world,actor,t,a.specimen());
         if(root.decision().reason()!=Reason.BASE_ELIGIBLE||!a.family().equals(root.decision().family())||root.ownership()==null
             ||root.ownership().session()!=a.session())return null;
@@ -976,6 +988,7 @@ final class PrivateNativeCombatInputGate {
             case MAGE -> root.role()==PlayerClass.MAGE;
             case PRIEST -> root.role()==PlayerClass.PRIEST;
             case GUARDIAN_RESERVED -> "F033".equals(a.family())&&authority.reservedGuardian(a,t);
+            case GUARDIAN -> false;
         };
         if(a.role()==Role.GUARDIAN_RESERVED&&retainedClass!=null&&retainedClass.talents.correctedSelected())return null;
         if(!role||!authority.exclusiveGate(a,gateIdentity,t)||!a.same(authority.current(server,world,actor,t))
@@ -1139,5 +1152,5 @@ final class PrivateNativeCombatInputGate {
         if(!live(t)){close();return;}
         busy=true;try{var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);if(classAid!=null||classStrike!=null||classGuardian!=null)advanceClass(t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
     }
-    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();retireBackground();retireClass();profiles.revoke();}}
+    void close(){if(server!=null&&server.method_18854()){retired=true;correctedLast=null;dispatchScope=null;scheduler.close();retireBackground();retireClass();profiles.revoke();}}
 }

@@ -1,0 +1,9 @@
+{
+  "activation": false,
+  "authenticatedBattleObserved": false,
+  "canonicalRegistrySha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "generatedJavaSha256": "4d6ab4bcf5e2d07c81d843ff8ea0d95aa1ae7ba3992ff38ea46a5e6ed380d475",
+  "milestonesSha256": "c3e34b1998a240c10678b541c9b17ee4c5f73a14936c2f19f066ef10e20dc3ce",
+  "nativeCobblemonJarSha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "schema": "origins/selected-guardian-exact-generated-loadout/1"
+}

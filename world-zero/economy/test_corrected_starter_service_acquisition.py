@@ -72,13 +72,13 @@ class Test(unittest.TestCase):
     # Further exact signed detached recurrence after first service; physical
     # inventory fixtures and durable SQL, not a native client gameplay claim.
     routine=RecurringJournal(j,b'c'*32,b'd'*32)
-    def gather(clock,prior,expected,domain):
+    def gather(clock,prior,expected,domain,spacing=9):
      fh.ledger=hj
-     for tick in (clock,clock+9,clock+18):
+     for tick in (clock,clock+spacing,clock+2*spacing):
       q=replace(t.hit,tick=tick,event=U(99),uses=hj.custody(s.owner).uses);q=replace(q,event=event_id(book,q));raw=canonical(hit_fields(book,q));w=HarvestWire(raw,digest(b'h'*32,(HIT+'\0').encode()+raw,'sha256'))
-      if tick<clock+18:hj.observe(host,q,w);continue
+      if tick<clock+2*spacing:hj.observe(host,q,w);continue
       post=hj.preview(host,q,w);self.assertIsInstance(post,expected);hs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.event,'HARVEST',prior.revision+1,tick,tick+60,h(canonical(asdict(post))));hj.observe(host,q,w,hs)
-     start(f,hs);hj.start(host,hs);host.cells=post.inventoryAfter;host.tick=clock+19;doc=harvest_fields(book,post,hs,host.tick);doc['nativeFileSha']=h(str(clock).encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
+     start(f,hs);hj.start(host,hs);host.cells=post.inventoryAfter;host.tick=clock+2*spacing+1;doc=harvest_fields(book,post,hs,host.tick);doc['nativeFileSha']=h(str(clock).encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
     hs=gather(6000,hs,Continuation,CONTINUATION);hs=gather(7000,hs,Continuation,CONTINUATION)
     self.assertEqual(j.current_wear(s.owner),3);self.assertEqual(hj.custody(s.owner).stock,(0,0,6))
     inv=list(host.cells);spare=next(i for i,c in enumerate(inv[:36]) if i!=7 and c is not None and c.key is None);inv[spare]=None;host.cells=tuple(inv)
@@ -89,9 +89,85 @@ class Test(unittest.TestCase):
     rr,rs,rv=order(rs,'repair',rv.receipt,8200,9002);self.assertEqual(rr.after.uses,12);hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),12)
     hs=gather(9000,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),9);self.assertEqual(hj.custody(s.owner).stock,(0,0,7));self.assertEqual(hj.custody(s.owner).xp,42)
     from corrected_starter_material_budget import MaterialBudget
-    budget=MaterialBudget(hj,j,routine,wj);self.assertEqual(budget.available(s.owner,"frostpine_timber",3),3);self.assertEqual(budget.available(s.owner,"frostpine_timber",1),0);self.assertEqual(len(budget.exact_frame(s.owner,"frostpine_timber",0,0,3)),64)
+    budget=routine.material_budget;self.assertEqual(budget.available(s.owner,"frostpine_timber",3),3);self.assertEqual(budget.available(s.owner,"frostpine_timber",1),0);self.assertEqual(len(budget.exact_frame(s.owner,"frostpine_timber",0,0,3)),64)
     with self.assertRaises(ValueError):budget.exact_frame(s.owner,"frostpine_timber",1,0,0)
     with self.assertRaises(ValueError):budget.exact_frame(s.owner,"frostpine_timber",0,0,4)
+    # Full exact-source synthetic signed crossprofession economic loop. The
+    # fixture assumes native authentication and character level6, NOT gameplay.
+    import corrected_capture_stock as stock
+    from corrected_capture_profession_progress import CaptureProfession
+    from test_corrected_capture_stock import Host as StockHost
+    from corrected_frostiron_paid import Journal as CommercialJournal,Book as CommercialBook,Seat as CommercialSeat,Wire as CommercialWire,Node as CommercialNode,OBS as COMMERCIAL_OBS,NATIVE as COMMERCIAL_NATIVE,seat_fields,fields as commercial_fields
+    from corrected_profession_aggregation import CommercialRanks
+    from corrected_lockbank_paid import Journal as LockbankJournal,Book as LockbankBook,MarkerJournal,MarkerSeat
+    from corrected_frostiron_brace import Journal as BraceJournal,Request as BraceRequest,DOMAIN as BRACE_DOMAIN,fields as brace_fields,intent as brace_intent
+    from iceglass_slot_plan import InventorySlots,Cell as CommercialCell,MATERIAL_DIGESTS
+    wood=Path(os.environ['ORIGINS_CORRECTED_WOODLAND']).read_bytes();providers=Path(os.environ['ORIGINS_CORRECTED_PROVIDER_CONTAINER']).read_bytes()
+    whole=stock.Book(wood,providers,Path(os.environ['ORIGINS_CORRECTED_COBBLEMON']).read_bytes())
+    sk={k:bytes([100+i])*32 for i,k in enumerate(('registry','hit','native','debit','ball'))};shost=StockHost();shost.state=stock.Snapshot(s.owner,s.world,'Articuno',6,1,1,0,None,(None,)*41,(0,0,0,0))
+    reg=stock.sign(stock.REGISTRY,dict(scope=stock.mode_scope(f),source=whole.identity,units={k:h(k.encode()) for k in stock.ITEMS},modeUnit=stock.MODE_UNIT),sk['registry']);sj=stock.Journal(Path(tmp)/'capture',whole,f,*reg,sk,create=True);shost.ledger=sj;fh.ledger=sj;sj.enroll(shost,s.owner);rank=CaptureProfession(sj)
+    copper=next(k for k,x in whole.nodes.items() if x['realm']=='Articuno' and x['resource']==stock.RAW)
+    def stock_pay(prior,action,source,nonce,tick):
+     so=stock.order(whole,shost.state,nonce,action,source,0,tick,None,sj.units);sp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,nonce,'CAPTURE_STOCK',prior.revision+1,tick,tick+80,stock.intent(whole,so));sj.prepare(shost,sp,so);start(f,sp);sj.start(shost,sp);r,_=sj._row(sp);saved=tick+40 if action=='blacksmith_refine' else tick+1;shost.wire=stock.sign(stock.NATIVE,dict(sj.fields(sp,so,r,saved),nativeFileSha=h(f'stock:{tick}'.encode())),sk['native']);shost.state=so.after;v=sj.recover(shost,sp);settle(f,v);return sp
+    for i in range(20):
+     base=11000+i*1250
+     for tick in (base,base+6,base+12):
+      n=stock.hit_event(whole.geometry,s.owner,s.session,copper,U(9100),tick);raw,tag=stock.sign(stock.HIT,dict(scope=stock.mode_scope(f),source=whole.identity,actor=s.owner,session=s.session,event=n,node=copper,marker=U(9100),tick=tick),sk['hit']);hit=sj.nursery_hit(shost,raw,tag)
+     hs=stock_pay(hs,'harvest_raw_copper',hit,n,tick)
+    for i in range(8):hs=stock_pay(hs,'blacksmith_refine',h(b'station'),U(9200+i),36000+i*100)
+    self.assertEqual((rank.calculate(s.owner).minerXP,rank.calculate(s.owner).smithXP),(100,40))
+    # One same-grade paid Q1 Timber for first Brace. Preserve actual known material.
+    inv=list(host.cells);spare=next(i for i,c in enumerate(inv[:36]) if i!=7 and c is not None and c.key is None);inv[spare]=None;host.cells=tuple(inv);hs=gather(38000,hs,RoutineContinuation,ROUTINE,spacing=6)
+    self.assertEqual(budget.available(s.owner,'frostpine_timber',1),1)
+    lb=LockbankBook(s.stage,wood,providers);ls=MarkerSeat(s.world,s.deployment,s.stage,s.geometry,s.packset,'e'*64,lb.identity,U(9300),U(9301),1,100,180);lm=MarkerJournal(Path(tmp)/'lockbank-marker',lb,s.world,s.deployment,'e'*64,b'L'*32,b'M'*32,create=True);lj=LockbankJournal(Path(tmp)/'lockbank',lb,f,lm,ls,b'N'*32,b'O'*32,create=True)
+    progress=CommercialRanks(f,hj,lj,wj,capture=rank);self.assertEqual(progress.base(s.owner),(100,40))
+    cb=CommercialBook(wood,providers);cj=CommercialJournal(Path(tmp)/'commercial',cb,f,b'P'*32,b'Q'*32,progress=progress,create=True);bj=BraceJournal(cj,routine.material_budget,b'R'*32)
+    from corrected_frostiron_qualification import Journal as QualificationJournal,Hit as QualificationHit,HIT as QUALIFICATION_HIT,event as qualification_event,fields as qualification_fields,FACES as QUALIFICATION_FACES
+    class QualificationHost:
+     def exact_native_qualification_hit(self,*a):return True
+    qhost=QualificationHost();qj=QualificationJournal(Path(tmp)/'qualification',cb,f,b'S'*32,create=True);cj.attach_qualification(qj)
+    for i,face in enumerate(QUALIFICATION_FACES):
+     base=38500+i*50
+     for tick in (base,base+6,base+12):
+      hit=QualificationHit(s.owner,s.world,s.deployment,s.session,U(999),U(9450+i),h(f'marker:{face}'.encode()),face,tick,0,6,h(b'origin fixture'),h(b'profile fixture'));hit=replace(hit,event=qualification_event(cb,hit));raw=canonical(qualification_fields(cb,hit));wire=CommercialWire(raw,digest(b'S'*32,(QUALIFICATION_HIT+'\0').encode()+raw,'sha256'));res=qj.observe(qhost,hit,wire)
+     self.assertTrue(res)
+     with self.assertRaises(ValueError):qj.observe(qhost,hit,wire)
+    qual=qj.qualifications(s.owner);self.assertEqual(len(set(qual)),3);self.assertFalse(qj.qualifications(U(7777)))
+    qj.close();qj=QualificationJournal(Path(tmp)/'qualification',cb,f,b'S'*32);cj.attach_qualification(qj);self.assertEqual(qj.qualifications(s.owner),qual)
+    class CommercialHost:
+     def exact_commercial_profile_and_native_source(self,*a):return True
+     def exact_commercial_slots(self,*a):return self.cells
+     def exact_commercial_frozen(self,*a):return True
+     def exact_commercial_saved_tick(self,*a):return self.tick
+     def exact_commercial_native_wire(self,*a):return self.wire
+     def exact_commercial_same_file_frozen(self,*a):return True
+    ch=CommercialHost();ch.cells=InventorySlots(s.owner,s.session,s.world,0,0,(None,)*41);serial=U(9400)
+    def com(prior,action,clock,nonce,grade=1):
+     fh.ledger=cj;xp=progress.commercial_xp(s.owner,cj);q=CommercialSeat(s.owner,s.world,s.deployment,s.session,nonce,serial,clock,action,grade,U(9401) if action=='harvest' else None,0,6,*xp,qual,h(b'qualified test fixture'))
+     raw=canonical(seat_fields(cb,q));wire=CommercialWire(raw,digest(b'P'*32,(COMMERCIAL_OBS+'\0').encode()+raw,'sha256'));t=cj.preview(ch,q,wire)
+     if type(t)is CommercialNode:cj.observe(ch,q,wire);return prior
+     cs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,nonce,{'issue':'FROSTIRON_TOOL','harvest':'FROSTIRON_HARVEST','smelt':'FROSTIRON_FORGE'}[action],prior.revision+1,clock,clock+60,h(canonical(asdict(t))));cj.observe(ch,q,wire,cs);start(f,cs);cj.start(ch,cs);ch.cells=t.projection.after;ch.tick=clock+1;doc=commercial_fields(cb,t,cs,ch.tick);doc['nativeFileSha']=h(f'commercial:{clock}'.encode());raw=canonical(doc);ch.wire=CommercialWire(raw,digest(b'Q'*32,(COMMERCIAL_NATIVE+'\0').encode()+raw,'sha256'));v=cj.recover(ch,cs);settle(f,v);cj.release(cs);return cs
+    hs=com(hs,'issue',39000,U(9410))
+    for base in (40000,41000):
+     for k in range(3):hs=com(hs,'harvest',base+k*6,U(base+k))
+    hs=com(hs,'smelt',42000,U(9420));self.assertEqual(cj.effective_current(s.owner).credits,(0,0,0,1,0,0))
+    material_slot=next(i for i,c in enumerate(ch.cells.cells) if c is not None and c.material==3)
+    # Same physical material copied between two normalized native inventory projections.
+    inv=list(host.cells);blank=next(i for i,c in enumerate(inv[:36]) if c is None);inv[blank]=Cell(MATERIAL_DIGESTS[3],1,'frostiron_ingot',1);spare=next(i for i,c in enumerate(inv[:36]) if i!=7 and c is not None and c.key is None);inv[spare]=None;bcells=tuple(inv)
+    class BraceHost:
+     def exact_corrected_brace_gate(self,*a):return True
+     def exact_corrected_brace_inventory(self,*a):return self.cells
+     def exact_corrected_brace_frozen(self,*a):return True
+     def exact_corrected_brace_saved_tick(self,*a):return self.tick
+     def exact_corrected_brace_native_wire(self,*a):return self.wire
+     def exact_corrected_brace_same_file(self,*a):return True
+    bh=BraceHost();bh.cells=bcells;rq=BraceRequest(s.owner,s.world,s.deployment,s.session,U(9430),43000,7,1);bo=bj.preview(bh,rq);bp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,rq.nonce,'FROSTIRON_BRACE',hs.revision+1,rq.tick,rq.tick+60,brace_intent(bj.source,bo));bj.prepare(bh,rq,bp);fh.ledger=bj;start(f,bp);bj.start(bh,bp);bh.cells=bo.inventoryAfter;bh.tick=43001;doc=brace_fields(bj.source,bo,bp,bh.tick);doc['nativeFileSha']=h(b'brace-fixture-file');raw=canonical(doc);bh.wire=Wire(raw,digest(b'R'*32,(BRACE_DOMAIN+'\0').encode()+raw,'sha256'));v=bj.recover(bh,bp);settle(f,v)
+    self.assertEqual((bj.prior(s.owner).xp,cj.effective_current(s.owner).credits),(20,(0,)*6));self.assertEqual(budget.available(s.owner,'frostpine_timber',1),0);self.assertEqual(budget.available(s.owner,'frostiron_brace',1),1)
+    with self.assertRaises(ValueError):cj.paid_ingot(s.owner,1)
+    removed=list(ch.cells.cells);removed[material_slot]=None;ch.cells=replace(ch.cells,cells=tuple(removed));hs=bp
+    for k in range(3):hs=com(hs,'harvest',44000+k*6,U(9440+k))
+    self.assertEqual(cj.effective_current(s.owner).credits,(1,0,0,0,0,0));self.assertEqual(progress.commercial_xp(s.owner,cj),(127,52));self.assertEqual(bj.prior(s.owner).xp,20)
+    cj.close();qj.close();sj.close();lj.close();lm.close()
     j.close();hj.close();mj.close();wj.close()
    finally:ij.close();f.close()
 if __name__=='__main__':unittest.main()

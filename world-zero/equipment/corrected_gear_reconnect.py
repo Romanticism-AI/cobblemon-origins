@@ -32,6 +32,9 @@ def sign_reconnect(journal,owner,session,observed,revision,file_sha,inventory_di
         local=journal.db.execute("SELECT slot,serial FROM corrected_gear_binding_v1 WHERE owner=? ORDER BY slot",(owner,)).fetchall()
         active=sorted((r.plan.body["move"]["slot"],serial)for serial,r in latest.items() if r.plan.body["move"]["equip"]is True)
         need(local==active,"missing or stale binding versus complete settled move history")
+        # Corrected basic title transfer/storage is not yet supported; even unbound issued titles must remain in owner custody.
+        complete=journal.db.execute("SELECT serial FROM corrected_gear_title_v1 WHERE owner=? ORDER BY serial",(owner,)).fetchall()
+        need(complete==[(serial,) for serial in needle],"missing or extra unbound corrected title; no recovery mint")
         titles=[]
         for t in actual_titles:
             row=journal.settled_title(t["serial"]);need(row is not None and row[0]==owner and row[2]==t["epoch"] and row[3]==t["fingerprint"],"observed title lacks exact settled native genesis")

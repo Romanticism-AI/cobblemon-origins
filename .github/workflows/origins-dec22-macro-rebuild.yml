@@ -1,5 +1,8 @@
 name: ORIGINS exact macro geometry recovery (offline)
 on:
+  push:
+    branches: [work/origins-world-zero]
+    paths: ['.github/workflows/origins-dec22-macro-rebuild.yml']
   workflow_dispatch:
     inputs:
       habitat_run:
@@ -35,13 +38,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: ORIGINS-three-realm-habitat-lineage-offline
-          run-id: ${{ inputs.habitat_run }}
+          run-id: ${{ inputs.habitat_run || '51098711154' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/habitat-input
       - uses: actions/download-artifact@v4
         with:
           name: ORIGINS-native-lineage-baseline-7d97418d
-          run-id: ${{ inputs.baseline_run }}
+          run-id: ${{ inputs.baseline_run || '51108707274' }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: ${{ runner.temp }}/baseline-input
       - name: Pin inputs and recreate all preceding geometry stages

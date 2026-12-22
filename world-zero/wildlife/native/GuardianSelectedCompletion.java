@@ -95,4 +95,5 @@ final class GuardianSelectedCompletion {
     synchronized boolean hasPending(){if(closed)return false;if(frozenEgg!=null&&!eggPublished)return true;for(int i=0;i<frozenReturns.length;i++)if(frozenReturns[i]!=null&&!publishedReturns[i])return true;return false;}
     synchronized boolean completePublished(){for(boolean p:publishedReturns)if(!p)return false;return egg==null||eggPublished;}
     synchronized void close(){closed=true;Arrays.fill(key,(byte)0);}
+ synchronized boolean expired(long now){long qualified=egg==null?terminal.tick():eggTick;if(egg!=null&&!eggPublished)return now-terminal.tick()>=1200;return qualified>=0&&now-qualified>=12000&&!completePublished();}
 }

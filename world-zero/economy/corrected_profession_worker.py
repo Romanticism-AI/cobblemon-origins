@@ -1,0 +1,185 @@
+"""OFF private corrected profession worker, real typed journal dispatch.
+No native world reads, no main-thread SQLite, no forged save. Independently
+signed native request/freeze/save evidence and exact common owner permits.
+"""
+from dataclasses import dataclass,asdict
+from pathlib import Path
+from hmac import digest,compare_digest
+from hashlib import sha256
+import os,stat,json,sqlite3,re
+from corrected_owner_fence import Plan,Settlement,DOMAIN as FENCE,canonical,need,uid,sh
+from corrected_starter_acquisition import Journal as IssueJournal,Issue,Cell,Wire as IssueWire,project as issue_project,intent as issue_intent,fields as issue_fields,verify as issue_verify
+from corrected_starter_harvest import Journal as HarvestJournal,Hit,Node,Order,Continuation,RoutineContinuation,Wire as HarvestWire,fields as harvest_fields,verify as harvest_verify,HIT,WIRE,CONTINUATION,ROUTINE
+TRANSPORT='origins/corrected-profession-native-transport/1';ACK='origins/corrected-profession-worker-ack/1'
+def h(raw):return sha256(raw).hexdigest()
+def sign(domain,body,key):
+ raw=canonical([domain,body]);return raw,digest(key,raw,'sha256')
+def auth(raw,tag,key,domain):
+ need(type(raw)is bytes and 0<len(raw)<=65536 and type(tag)is bytes and len(tag)==32 and compare_digest(tag,digest(key,raw,'sha256')),'exact independent native transport HMAC')
+ x=json.loads(raw);need(type(x)is list and len(x)==2 and x[0]==domain and type(x[1])is dict and canonical(x)==raw,'wrong immutable native transport');return x[1]
+def plan_doc(raw):
+ d=json.loads(raw) if type(raw)is bytes else dict(raw);d.pop('schema');p=Plan(**d);need(p.valid(),'invalid exact shared operation');return p
+def cells(raw):
+ need(type(raw)is list and len(raw)==41,'exact native persisted inventory observation');a=tuple(None if c is None else Cell(**c) for c in raw)
+ from corrected_starter_harvest import inventory_digest
+ inventory_digest(a);return a
+def permit_doc(v):
+ need(v is not None,'exact shared permit missing');return dict(raw=v.payload.hex(),tag=v.tag.hex())
+@dataclass(frozen=True)
+class Dispatch:
+ plan:Plan;order:object;kind:str
+class SourceHost:
+ """Native signed request, freeze and actual typed same-file proof are immutable.
+ Never queries local player or network on worker; source gate rejects foreign frame.
+ """
+ def __init__(self,request,*,frozen=False,order=None,wire=None,file=None,tick=None,after=None):
+  self.request=request;self.frozen=frozen;self.order=order;self.wire=wire;self.file=file;self.tick=tick;self.after=after
+ def exact_corrected_native_origin_class_and_issue_court(self,q,source):return self.request['kind']=='TOOL_ISSUE' and self.request['source']==source and asdict(q)==self.request['request'] and self.request['gate']=='AUTHENTICATED_NATIVE_CLASS_COURT'
+ def exact_no_native_issued_or_historical_starter(self,q):return self.request['kind']=='TOOL_ISSUE' and asdict(q)==self.request['request'] and self.request['noHistoricalTool'] is True
+ def exact_starter_inventory(self,q):return self.after if self.after is not None else cells(self.request['cells'])
+ def exact_starter_issue_frozen(self,t,p):return self.frozen and self.order==t and p.owner==t.request.owner and p.nonce==t.request.nonce
+ def exact_starter_saved_tick(self,t):need(t==self.order,'foreign native issue receipt');return self.tick
+ def exact_starter_native_wire(self,t):need(t==self.order,'foreign native issue receipt');return self.wire
+ def exact_starter_issue_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
+ def exact_corrected_starter_native_hit(self,q,source):return self.request['kind']=='STARTER_HIT' and self.request['source']==source and asdict(q)==self.request['request'] and self.request['gate']=='AUTHENTICATED_NATIVE_DIRECT_STRIKE'
+ def exact_starter_harvest_inventory(self,q):return self.after if self.after is not None else cells(self.request['cells'])
+ def exact_starter_harvest_frozen(self,t,p):return self.frozen and self.order==t and p.owner==t.hit.owner and p.nonce==t.hit.event
+ def exact_starter_harvest_saved_tick(self,t):need(t==self.order,'foreign native harvest receipt');return self.tick
+ def exact_starter_harvest_native_wire(self,t):need(t==self.order,'foreign native harvest receipt');return self.wire
+ def exact_starter_harvest_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
+class StarterAdapters:
+ """Concrete starter native tool issue and all three distinct harvest receipts."""
+ def __init__(self,issue,harvest):
+  need(type(issue)is IssueJournal and type(harvest)is HarvestJournal and harvest.issue is issue and harvest.shared is issue.shared,'exact concrete starter source journals')
+  self.issue=issue;self.harvest=harvest;self.shared=issue.shared
+ def _plan(self,q,lane,rev,sha):
+  return Plan(self.shared.stage,self.shared.geometry,self.shared.packset,q.world,q.deployment,q.owner,q.session,q.nonce if lane=='TOOL_ISSUE' else q.event,lane,rev,q.tick,q.tick+60,sha)
+ def prepare(self,r,revision):
+  host=SourceHost(r)
+  if r['kind']=='TOOL_ISSUE':
+   need(set(r)=={'kind','source','request','cells','gate','noHistoricalTool'},'exact native tool issue observation');q=Issue(**r['request']);t=issue_project(q,cells(r['cells']));p=self._plan(q,'TOOL_ISSUE',revision,issue_intent(self.issue.book,t));old=self.issue.db.execute('SELECT scope FROM issue WHERE nonce=?',(q.nonce,)).fetchone()
+   if old is not None:
+    exact=plan_doc(old[0]);need(exact==p and self.issue.row(p)[1]==t,'changed prior recovered native issue');return Dispatch(p,t,'TOOL_ISSUE')
+   return Dispatch(p,self.issue.prepare(host,q,p),'TOOL_ISSUE')
+  if r['kind']=='STARTER_HIT':
+   need(set(r)=={'kind','source','request','cells','gate','observation','observationTag'},'exact native starter direct-hit frame');q=Hit(**r['request']);w=HarvestWire(bytes.fromhex(r['observation']),bytes.fromhex(r['observationTag']));old=self.harvest.db.execute('SELECT scope FROM orders WHERE nonce=?',(q.event,)).fetchone()
+   if old is not None:
+    p=plan_doc(old[0]);_,t=self.harvest.row(p);need(t.hit==q and t.inventoryBefore==cells(r['cells']) and p.revision==revision,'changed exact prior native HARVEST');return Dispatch(p,t,'HARVEST')
+   seen=self.harvest.db.execute('SELECT doc,raw,tag FROM hits WHERE event=?',(q.event,)).fetchone()
+   if seen is not None:need(seen==(canonical(asdict(q)),w.raw,w.tag),'changed retained partial native hit');return None
+   t=self.harvest.preview(host,q,w)
+   if type(t)is Node:self.harvest.observe(host,q,w);return None
+   p=self._plan(q,'HARVEST',revision,h(canonical(asdict(t))));return Dispatch(p,self.harvest.observe(host,q,w,p),'HARVEST')
+  raise ValueError('unsupported native profession request')
+ def journal(self,p):
+  need(p.lane in ('TOOL_ISSUE','HARVEST'),'foreign native starter lane');return self.issue if p.lane=='TOOL_ISSUE' else self.harvest
+ def row(self,p):return self.journal(p).row(p)
+ def start(self,p,r):
+  j=self.journal(p);row,t=j.row(p)
+  if row[0] in ('STARTED','COMMITTED','RELEASED'):return t
+  return j.start(SourceHost(r,frozen=True,order=t),p)
+ def marker(self,p,t,tick):
+  return issue_fields(self.issue.book,t,p,tick) if p.lane=='TOOL_ISSUE' else harvest_fields(self.harvest.book,t,p,tick)
+ def receipt_key(self,p):return self.issue.key if p.lane=='TOOL_ISSUE' else self.harvest.native_key
+ def recover(self,p,r,raw,tag):
+  j=self.journal(p);row,t=j.row(p)
+  d=json.loads(raw);tick=d['tick'];file=d['nativeFileSha']
+  if p.lane=='TOOL_ISSUE':
+   wire=IssueWire(raw,tag);v=issue_verify(j.book,t,p,tick,wire,j.key);after=t.after
+  else:
+   wire=HarvestWire(raw,tag);v=harvest_verify(j.book,t,p,tick,wire,j.native_key);after=t.inventoryAfter
+  returned=j.recover(SourceHost(r,frozen=True,order=t,wire=wire,file=file,tick=tick,after=after),p)
+  need(returned==v,'changed exact durable native receipt');return returned
+ def durable(self,p):return self.journal(p).durable(p)
+ def release(self,p):
+  if p.lane=='HARVEST':return self.harvest.release(p)
+  return self.issue.durable(p)
+class Worker:
+ def __init__(self,path,adapters,shared,request_key,ack_key,*,explicit=False,create=False):
+  need(explicit is True and type(adapters)is StarterAdapters and adapters.shared is shared and all(type(k)is bytes and len(k)==32 and any(k) for k in (request_key,ack_key)) and len({request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact explicit native worker and separate keys')
+  self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
+  if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
+  need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private worker journal');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA synchronous=EXTRA')
+  self.scope=dict(stage=shared.stage,geometry=shared.geometry,packset=shared.packset,world=shared.world,deployment=shared.deployment)
+  if create:
+   self.db.execute('CREATE TABLE meta(scope,keyPin,ackPin)');self.db.execute('INSERT INTO meta VALUES(?,?,?)',(canonical(self.scope),h(request_key),h(ack_key)))
+   self.db.execute('CREATE TABLE transport(serial PRIMARY KEY,kind,owner,nonce,raw,tag,response,responseTag)')
+   self.db.execute('CREATE TABLE pending(nonce PRIMARY KEY,owner,plan,request,phase,due)')
+   fd=os.open(p.parent,os.O_DIRECTORY);os.fsync(fd);os.close(fd)
+  need(self.db.execute('SELECT * FROM meta').fetchall()==[(canonical(self.scope),h(request_key),h(ack_key))],'foreign worker journal')
+ def close(self):self.db.close()
+ def _tag(self,p):return digest(self.shared.keys[p.lane],FENCE+b'PLAN\0'+canonical(p.body()),'sha256')
+ def _head(self,owner):
+  r=self.shared.db.execute('SELECT revision FROM owner_head WHERE owner=?',(owner,)).fetchone();return 1 if r is None else r[0]+1
+ def _pending(self,p):
+  r=self.db.execute('SELECT plan,request,phase,due FROM pending WHERE nonce=? AND owner=?',(p.nonce,p.owner)).fetchone();need(r is not None and r[0]==canonical(p.body()),'exact native retained worker plan');return r
+ def ingest(self,raw,tag,now):
+  v=auth(raw,tag,self.request_key,TRANSPORT);need(set(v)=={'scope','phase','owner','nonce','request','plan','proof','proofTag'} and v['scope']==self.scope and uid(v['owner']) and uid(v['nonce']) and type(now)is int,'exact corrected native worker frame')
+  serial=h(raw);old=self.db.execute('SELECT raw,tag,response,responseTag FROM transport WHERE serial=?',(serial,)).fetchone()
+  if old is not None:need(old[:2]==(raw,tag),'changed exact native transport replay');return old[2:]
+  phase=v['phase'];p=None;response=None;state=None
+  if phase=='REQUEST':
+   need(v['plan'] is None and v['proof'] is None and v['proofTag'] is None and type(v['request'])is dict,'exact native preflight request');r=v['request'];q=r['request'];need(q['owner']==v['owner'] and q.get('nonce',q.get('event'))==v['nonce'] and q['tick']<=now<=q['tick']+60,'exact current native request identity and time')
+   retained=self.db.execute('SELECT plan,request,phase,due FROM pending WHERE nonce=?',(v['nonce'],)).fetchone()
+   if retained is None:
+    need(self.shared.outstanding(v['owner']) is None,'another actual native owner write held')
+    d=self.adapters.prepare(r,self._head(v['owner']))
+    if d is None:state='OBSERVED'
+    else:
+     p=d.plan;self.db.execute('INSERT INTO pending VALUES(?,?,?,?,?,NULL)',(p.nonce,p.owner,canonical(p.body()),canonical(r),'PREPARED'))
+   else:
+    p=plan_doc(retained[0]);need(retained[1]==canonical(r),'foreign repeated actual native request')
+   if p is not None:
+    held=self.shared.outstanding(p.owner)
+    if held is None:permit=self.shared.reserve(p,self._tag(p),now)
+    else:need(held[:2]==(p,'reserved'),'native request already started');permit=self.shared.recovery_permit(p)
+    self.db.execute("UPDATE pending SET phase='RESERVED' WHERE nonce=?",(p.nonce,));response=permit_doc(permit);state='RESERVED'
+  else:
+   need(v['request'] is None and type(v['plan'])is dict,'exact native retained plan frame');p=plan_doc(v['plan']);need((p.owner,p.nonce)==(v['owner'],v['nonce']),'foreign native plan');retained=self._pending(p);r=json.loads(retained[1])
+   if phase=='RESERVED_FROZEN':
+    need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('RESERVED','STARTING'),'exact native reserved freeze ACK');held=self.shared.outstanding(p.owner);need(held is not None and held[0]==p and held[1] in ('reserved','started') and now<=p.expires,'actual native reservation missing')
+    if held[1]=='reserved':permit=self.shared.start(p,self._tag(p),now)
+    else:permit=self.shared.recovery_permit(p)
+    self.db.execute("UPDATE pending SET phase='STARTING' WHERE nonce=?",(p.nonce,));response=permit_doc(permit);state='STARTED'
+   elif phase=='STARTED_FROZEN':
+    need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('STARTING','DISPATCH'),'exact actual native STARTED ACK');held=self.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'started') and now<=p.expires,'actual native STARTED missing');t=self.adapters.start(p,r);due=retained[3] if retained[3] is not None else now+6;need(now<due<=min(p.expires,p.observed+40),'exact future native dispatch window expired');marker=self.adapters.marker(p,t,due);self.db.execute("UPDATE pending SET phase='DISPATCH',due=? WHERE nonce=?",(due,p.nonce));response=dict(kind=p.lane,order=asdict(t),marker=marker,due=due);state='DISPATCH'
+   elif phase=='SAVED':
+    need(retained[2] in ('DISPATCH','SETTLED') and type(v['proof'])is str and type(v['proofTag'])is str,'exact actual worker-received native save');proof=bytes.fromhex(v['proof']);sig=bytes.fromhex(v['proofTag']);need(json.loads(proof)['tick']==retained[3],'actual native save tick differs from exact worker dispatch due');settlement=self.adapters.recover(p,r,proof,sig);seal=digest(self.shared.keys[p.lane],FENCE+b'SETTLE\0'+canonical(settlement.body()),'sha256');self.shared.settle(settlement,seal);self.adapters.release(p);response=permit_doc(self.shared.release_permit(p));self.db.execute("UPDATE pending SET phase='SETTLED' WHERE nonce=?",(p.nonce,));state='SETTLED'
+   else:raise ValueError('unknown native profession worker phase')
+  ack,ack_tag=sign(ACK,dict(scope=self.scope,serial=serial,owner=v['owner'],nonce=v['nonce'],phase=state,plan=None if p is None else p.body(),payload=response,observed=now),self.ack_key)
+  self.db.execute('INSERT INTO transport VALUES(?,?,?,?,?,?,?,?)',(serial,phase,v['owner'],v['nonce'],raw,tag,ack,ack_tag));return ack,ack_tag
+
+class Spool:
+ """Private immutable local native-worker receipt/ACK handoff. Off-thread only."""
+ def __init__(self,root,worker):
+  need(type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root and type(worker)is Worker,'exact private spool');a=root.stat();need(stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700 and a.st_uid==os.geteuid(),'private owner spool');self.root=root;self.pin=(a.st_dev,a.st_ino);self.worker=worker
+ def exact(self):
+  a=self.root.stat();need(self.root.resolve(strict=True)==self.root and (a.st_dev,a.st_ino)==self.pin and stat.S_IMODE(a.st_mode)==0o700 and a.st_uid==os.geteuid(),'actual spool changed')
+ def _read(self,name):
+  self.exact();p=self.root/name;a=p.lstat();need(stat.S_ISREG(a.st_mode) and stat.S_IMODE(a.st_mode)==0o600 and a.st_nlink==1 and a.st_uid==os.geteuid() and 0<a.st_size<=200000,'private immutable native frame')
+  fd=os.open(p,os.O_RDONLY|os.O_NOFOLLOW)
+  try:
+   b=os.fstat(fd);need((a.st_ino,a.st_dev,a.st_size,a.st_mtime_ns)==(b.st_ino,b.st_dev,b.st_size,b.st_mtime_ns),'native frame identity changed');raw=os.read(fd,a.st_size+1);need(len(raw)==a.st_size and os.fstat(fd).st_mtime_ns==a.st_mtime_ns,'native frame changed')
+  finally:os.close(fd)
+  return raw
+ def _write(self,name,raw):
+  self.exact();p=self.root/name
+  if p.exists():need(self._read(name)==raw,'immutable native ACK changed');return
+  tmp=self.root/('.'+name+'.tmp');fd=os.open(tmp,os.O_CREAT|os.O_EXCL|os.O_WRONLY|os.O_NOFOLLOW,0o600)
+  try:
+   with os.fdopen(fd,'wb') as f:f.write(raw);f.flush();os.fsync(f.fileno())
+   os.link(tmp,p);os.unlink(tmp);dfd=os.open(self.root,os.O_DIRECTORY)
+   try:os.fsync(dfd)
+   finally:os.close(dfd)
+  finally:
+   if tmp.exists():tmp.unlink()
+ def drain(self,now,limit=16):
+  self.exact();need(type(limit)is int and 1<=limit<=64,'bounded native worker drain');out=[]
+  for p in sorted(self.root.glob('*.receipt')):
+   if len(out)>=limit:break
+   if not re.fullmatch('[0-9a-f]{64}\\.receipt',p.name):continue
+   try:
+    envelope=self._read(p.name);d=json.loads(envelope);need(type(d)is dict and set(d)=={'raw','tag'} and canonical(d)==envelope,'exact private native transport frame');raw=bytes.fromhex(d['raw']);tag=bytes.fromhex(d['tag']);need(h(raw)==p.stem,'native receipt filename differs')
+    ack,seal=self.worker.ingest(raw,tag,now);self._write(p.stem+'.ack',canonical(dict(raw=ack.hex(),tag=seal.hex())));out.append((p.stem,'accepted'))
+   except (OSError,ValueError,KeyError,TypeError) as error:out.append((p.stem,'held',str(error)))
+  return tuple(out)

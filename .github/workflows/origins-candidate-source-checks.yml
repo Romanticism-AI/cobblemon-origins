@@ -122,6 +122,9 @@ jobs:
           PYTHONPATH=world-zero/economy:world-zero/encounters:world-zero/runtime python3 -B world-zero/encounters/test_corrected_capture_population.py
           python3 -B world-zero/encounters/test_corrected_physical_mode_fence.py
           python3 -B world-zero/qa/test_corrected_woodland_runtime_packager.py
+          PYTHONPATH=world-zero:world-zero/economy:world-zero/runtime:world-zero/equipment python3 -B world-zero/equipment/test_corrected_gear_frame_debit.py
+          PYTHONPATH=world-zero:world-zero/economy:world-zero/runtime python3 -B world-zero/economy/test_corrected_recurring_tool_repair.py
+          PYTHONPATH=world-zero:world-zero/economy:world-zero/runtime python3 -B world-zero/economy/test_corrected_frostiron_brace.py
 
           python3 -B world-zero/runtime/test_corrected_equipped_combat_binding.py
           python3 -B world-zero/runtime/test_corrected_origin_journal.py

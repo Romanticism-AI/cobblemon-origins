@@ -152,6 +152,7 @@ public final class CorrectedNativeOwnerFence {
  public synchronized boolean stillFrozen(WriteToken t){if(t==null||t.fence!=this)return false;var e=locks.get(t.owner);return e!=null&&e.used&&e.generation==t.generation&&e.plan.equals(t.plan)&&e.phase==Phase.STARTED;}
  public synchronized void quarantine(WriteToken t){if(t==null||t.fence!=this)return;var e=locks.get(t.owner);if(e!=null&&e.generation==t.generation&&e.used&&e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;}
  public synchronized void lost(UUID owner){var e=locks.get(owner);if(e==null)return;if(e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;e.player=null;e.session=null;e.connection=null;}
+ public synchronized boolean releaseExact(WriteToken t,byte[] raw,byte[] seal){if(t==null||t.fence!=this)return false;var q=exact(raw,seal);return q!=null&&"SETTLED".equals(q.phase())&&q.plan().equals(t.plan)&&stillFrozen(t)&&release(raw,seal);}
  public synchronized boolean release(byte[] raw,byte[] seal){
   var q=exact(raw,seal);if(q==null||world.method_8510()<q.tick()||!Set.of("SETTLED","EXPIRED").contains(q.phase()))return false;
   var e=locks.get(q.plan().owner());if(e==null||!e.plan.equals(q.plan())||!host.durableReleased(q)||!host.durableReleased(q))return false;

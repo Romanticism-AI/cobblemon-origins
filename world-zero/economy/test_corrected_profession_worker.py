@@ -1,0 +1,36 @@
+"""Concrete corrected starter worker, signed synthetic transport on actual source bytes.
+No native game launch. Native writer same-file codec separately verified.
+"""
+from corrected_profession_worker import *
+from corrected_owner_fence import CorrectedOwnerFenceJournal,LANES,DOMAIN as OWNER_DOMAIN,WOODLAND
+from corrected_starter_acquisition import Book as IssueBook
+from corrected_starter_harvest_source import Book as HarvestBook
+from corrected_starter_harvest import *
+from test_corrected_resource_markers import fixture_journal
+from tempfile import TemporaryDirectory
+from test_corrected_starter_acquisition import FH,U
+import unittest,os
+from hmac import digest
+class Test(unittest.TestCase):
+ def test_worker_actual_typed_issue_and_harvest_two_phase(self):
+  if not os.getenv('ORIGINS_CORRECTED_RESOURCE_MARKERS_GOLDEN'):self.skipTest('actual marker fixture required')
+  source=Path(os.environ['ORIGINS_CORRECTED_WOODLAND']).read_bytes();providers=Path(os.environ['ORIGINS_CORRECTED_PROVIDER_CONTAINER']).read_bytes();ib=IssueBook(WOODLAND,source,providers);hb=HarvestBook(WOODLAND,source,providers)
+  key={k:bytes([i+1])*32 for i,k in enumerate(sorted(LANES))};fh=FH();owner,world,deployment,session,serial=map(U,(3,1,2,4,5))
+  with TemporaryDirectory() as d:
+   f=CorrectedOwnerFenceJournal(Path(d)/'f',world,deployment,ib.sources.stage,ib.sources.geometry,ib.sources.packset,key,b'v'*32,fh);ij=IssueJournal(Path(d)/'i',ib,f,b'i'*32,create=True);site=next(v for v in hb.sites.values() if v.realm==1);mj,marker,markerProof=fixture_journal(Path(d)/'marker',hb.sources.stage,'STARTER',site.key);self.assertEqual((marker.world,marker.deployment),(world,deployment));hj=Journal(Path(d)/'h',hb,ij,f,b'h'*32,b'n'*32,marker_journal=mj,create=True);aa=StarterAdapters(ij,hj);fh.ledger=aa;ww=Worker(Path(d)/'w',aa,f,b'r'*32,b'a'*32,explicit=True,create=True)
+   def frame(phase,nonce,now,request=None,plan=None,proof=None,proofTag=None):
+    body=dict(scope=ww.scope,phase=phase,owner=owner,nonce=nonce,request=request,plan=plan,proof=proof,proofTag=proofTag);raw,tag=sign(TRANSPORT,body,b'r'*32);ack,mac=ww.ingest(raw,tag,now);self.assertEqual(ww.ingest(raw,tag,now),(ack,mac));return auth(ack,mac,b'a'*32,ACK)
+   q=Issue(owner,world,deployment,session,U(10),1,2,serial,100,0,'e'*64,'f'*64);r=dict(kind='TOOL_ISSUE',source=ib.identity,request=asdict(q),cells=[None]*41,gate='AUTHENTICATED_NATIVE_CLASS_COURT',noHistoricalTool=True)
+   a=frame('REQUEST',q.nonce,100,request=r);self.assertEqual(a['phase'],'RESERVED');p=plan_doc(a['plan']);a=frame('RESERVED_FROZEN',p.nonce,101,plan=p.body());self.assertEqual(a['phase'],'STARTED');a=frame('STARTED_FROZEN',p.nonce,102,plan=p.body());self.assertEqual(a['phase'],'DISPATCH');due=a['payload']['due'];doc=a['payload']['marker'];doc['nativeFileSha']='a'*64;raw=canonical(doc);tag=digest(ij.key,('origins/corrected-starter-acquisition/1/native'+'\0').encode()+raw,'sha256')
+   a=frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');hj.enroll(owner);self.assertEqual(ij.custody(owner)['wearBefore'],12)
+   _,order=ij.row(p);inv=order.after;head=hj.custody(owner)
+   for tick in (1000,1009,1018):
+    qh=Hit(owner,world,deployment,session,U(99),site.key,marker.marker,markerProof,serial,head.issueSha,head.toolSha,0,head.uses,tick,0);qh=replace(qh,event=event_id(hb,qh));raw=canonical(hit_fields(hb,qh));tag=digest(hj.hit_key,(HIT+'\0').encode()+raw,'sha256');r=dict(kind='STARTER_HIT',source=hb.identity,request=asdict(qh),cells=[asdict(c) if c else None for c in inv],gate='AUTHENTICATED_NATIVE_DIRECT_STRIKE',observation=raw.hex(),observationTag=tag.hex())
+    a=frame('REQUEST',qh.event,tick,request=r)
+    if tick<1018:self.assertEqual(a['phase'],'OBSERVED')
+   self.assertEqual(a['phase'],'RESERVED');p=plan_doc(a['plan']);a=frame('RESERVED_FROZEN',p.nonce,1019,plan=p.body());a=frame('STARTED_FROZEN',p.nonce,1020,plan=p.body());due=a['payload']['due'];doc=a['payload']['marker'];doc['nativeFileSha']='b'*64;raw=canonical(doc);tag=digest(hj.native_key,(WIRE+'\0').encode()+raw,'sha256')
+   with self.assertRaises(ValueError):frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=('0'*64))
+   a=frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');self.assertEqual(hj.custody(owner).uses,9)
+   ww.close();ww=Worker(Path(d)/'w',aa,f,b'r'*32,b'a'*32,explicit=True);self.assertEqual(frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex())['phase'],'SETTLED')
+   ww.close();hj.close();ij.close();mj.close();f.close()
+if __name__=='__main__':unittest.main()

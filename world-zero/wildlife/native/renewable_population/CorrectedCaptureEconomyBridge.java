@@ -11,7 +11,7 @@ import origins.workshop.CorrectedProfessionEconomyUnit;
 public final class CorrectedCaptureEconomyBridge {
  public interface Source {
   CorrectedCaptureThrowReady currentThrowReady(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,long tick);
-  ReturnPlan currentReturnPlan(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick);
+  CorrectedCaptureReturnAuthorization currentReturnReady(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick);
  }
  public record ReturnPlan(CorrectedOwnerPermit.Plan plan,String priorStockReceiptSha) {}
  private record Claim(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,boolean returned,CorrectedNativeOwnerFence.WriteToken token){}
@@ -41,9 +41,9 @@ public final class CorrectedCaptureEconomyBridge {
  }
  public CorrectedNativeOwnerFence.WriteToken claimReturn(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick){
   if(!current(actor,seat,tick)||actual==null||actual.method_37908()!=world||actual.method_31481()||world.method_14190(actual.method_5667())!=actual||!CorrectedCaptureNativeObserver.knownMissReturn(actual)||actual.method_6983().method_7947()!=1||!seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(actual.method_6983(),world.method_30349())))return null;
-  var p=source.currentReturnPlan(seat,actor,actual,tick);
-  if(p==null||!joins(seat,p.plan(),true,tick)||!FiftyRegionalAdmission.digest(p.priorStockReceiptSha())||!p.equals(source.currentReturnPlan(seat,actor,actual,tick))||claims.containsKey(p.plan().nonce())||!fence.startedExactUnclaimed(actor,p.plan()))return null;
-  return retainClaim(seat,actor,p.plan(),true,economy.claimPaidReturn(active,actor,p.plan(),actual,p.priorStockReceiptSha(),tick),tick);
+  var drop=CorrectedCaptureNativeObserver.currentDropOffer(actor,actual);var p=source.currentReturnReady(seat,actor,actual,tick);var repeated=source.currentReturnReady(seat,actor,actual,tick);
+  if(p==null||!p.ready()||!p.current(seat,drop,tick)||repeated==null||!repeated.ready()||!repeated.current(seat,drop,tick)||!p.plan().equals(repeated.plan())||!p.priorReceipt().equals(repeated.priorReceipt())||claims.containsKey(p.plan().nonce())||!fence.startedExactUnclaimed(actor,p.plan()))return null;
+  return retainClaim(seat,actor,p.plan(),true,economy.claimPaidReturn(active,actor,p.plan(),actual,p.priorReceipt(),tick),tick);
  }
  public boolean retains(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,boolean returned,long tick){
   if(!current(actor,seat,tick)||token==null||!fence.stillFrozen(token))return false;

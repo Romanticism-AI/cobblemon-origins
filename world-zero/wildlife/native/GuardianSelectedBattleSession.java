@@ -35,7 +35,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
     private long started=-1,ended=-1,terminalTick=-1;private int soloFaint=-1;private byte[] frozen;private boolean published,attempted;
     private GuardianSelectedBattleSession(GuardianSelectedSpawnHost spawn,GuardianSelectedSpawnHost.Bound b,Host h,class_3218 w,List<Lead> l,byte[] k){this.spawn=spawn;bound=b;host=h;world=w;leads=List.copyOf(l);key=k.clone();nativeThread=Thread.currentThread();}
     static GuardianSelectedBattleSession candidate(boolean explicit,GuardianSelectedSpawnHost spawn,GuardianSelectedSpawnHost.Bound b,Host h,class_3218 w,List<Lead> l,byte[] key,String terminalPin,String permitPin){
-        if(!explicit||spawn==null||b==null||h==null||w==null||l==null||key==null||key.length!=32||Arrays.equals(key,new byte[32])||terminalPin==null||terminalPin.equals(permitPin)||!terminalPin.equals(Stage33SoloGuardianEventExporter.sha(key))||!w.method_8503().method_18854()||!spawn.ready(b))return null;
+        if(!explicit||!GuardianMultiHpBoundary.transformed()||spawn==null||b==null||h==null||w==null||l==null||key==null||key.length!=32||Arrays.equals(key,new byte[32])||terminalPin==null||terminalPin.equals(permitPin)||!terminalPin.equals(Stage33SoloGuardianEventExporter.sha(key))||!w.method_8503().method_18854()||!spawn.ready(b))return null;
         try{
             var session=new GuardianSelectedBattleSession(spawn,b,h,w,l,key);
             return session.current()&&session.assemble()?session:null;
@@ -158,4 +158,5 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
     synchronized boolean hasPendingTerminal(){return frozen!=null&&!published;}
     synchronized Terminal publishedTerminal(){return published&&frozen!=null&&terminalTick>=0?new Terminal(bound,terminalTick,Stage33SoloGuardianEventExporter.sha(frozen)):null;}
     @Override public void close(){if(phase==Phase.CLOSED)return;phase=Phase.CLOSED;for(var s:subs)try{s.unsubscribe();}catch(RuntimeException|LinkageError ignored){}subs.clear();for(var c:choices)c.close();if(pair!=null)pair.retire();if(battle!=null)GuardianMultiHpBoundary.detach(battle);if(solo!=null)solo.close();}
+ GuardianSelectedSpawnHost.Bound bound(){return bound;}
 }

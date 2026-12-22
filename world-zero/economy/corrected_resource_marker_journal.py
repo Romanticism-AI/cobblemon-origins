@@ -20,11 +20,23 @@ class Seat:
  def fields(self):return dict(schema=SCHEMA,**asdict(self))
 def seal(seat,key):return digest(key,(SCHEMA+'\0').encode()+canonical(seat.fields()),'sha256')
 class Book:
- def __init__(self,food,starter):
+ def __init__(self,food,starter,commercial=None):
   need(type(food) is FoodBook and type(starter) is StarterBook and (food.sources.stage,food.sources.geometry,food.sources.packset)==(starter.sources.stage,starter.sources.geometry,starter.sources.packset),'exact selected corrected two physical resource rosters')
   self.stage=food.sources.stage;self.geometry=food.sources.geometry;self.packset=food.sources.packset;self.books={'FOOD':food,'STARTER':starter};self.identity=h(canonical(dict(schema=SCHEMA,stage=self.stage,geometry=self.geometry,packset=self.packset,food=food.identity,starter=starter.identity)))
+  if commercial is not None:
+   from corrected_frostiron_source import Book as CommercialBook
+   from types import SimpleNamespace
+   need(type(commercial)is CommercialBook and (commercial.stage,commercial.geometry,commercial.packset)==(self.stage,self.geometry,self.packset),'exact corrected Woodland commercial marker source')
+   coords={'west':(-1680.84,117.0,-1655.5),'lee':(-1677.84,117.0,-1656.5),'upper':(-1670.5,118.0,-1653.16)}
+   self.books['FROSTIRON_SAMPLE']=SimpleNamespace(identity=commercial.identity,sites={k:SimpleNamespace(center=v,realm=1) for k,v in coords.items()})
+   self.books['FROSTIRON_COMMERCIAL']=SimpleNamespace(identity=commercial.identity,sites={'commercial':SimpleNamespace(center=(-1692.81,85.18,-1966.5),realm=1)})
+   self.identity=h(canonical(dict(schema=SCHEMA,stage=self.stage,geometry=self.geometry,packset=self.packset,food=food.identity,starter=starter.identity,commercial=commercial.identity)))
 def saved(book,seat,inserted,file_sha,entity_sha):
- site=book.books[seat.kind].sites[seat.site];food=seat.kind=='FOOD';return dict(schema=NATIVE,source=seat.source,seatSha=h(canonical(seat.fields())),kind=seat.kind,site=seat.site,marker=seat.marker,tag=('owfood.corrected.' if food else 'owstarter.corrected.')+seat.site,position=list(site.center),width=(0.55 if site.realm==1 else 0.52) if food else (0.55 if site.realm==2 else 0.5),height=(1.2 if site.realm==1 else 0.9) if food else 1.25,response=True,inserted=inserted,entityFileSha=file_sha,entitySha=entity_sha)
+ site=book.books[seat.kind].sites[seat.site];food=seat.kind=='FOOD';frost=seat.kind in ('FROSTIRON_SAMPLE','FROSTIRON_COMMERCIAL')
+ tag=('origins.corrected.frostiron.' if frost else 'owfood.corrected.' if food else 'owstarter.corrected.')+seat.site
+ width=(.36 if seat.kind=='FROSTIRON_COMMERCIAL' else .52) if frost else (0.55 if site.realm==1 else 0.52) if food else (0.55 if site.realm==2 else 0.5)
+ height=(1.0 if seat.kind=='FROSTIRON_COMMERCIAL' else 1.2) if frost else (1.2 if site.realm==1 else 0.9) if food else 1.25
+ return dict(schema=NATIVE,source=seat.source,seatSha=h(canonical(seat.fields())),kind=seat.kind,site=seat.site,marker=seat.marker,tag=tag,position=list(site.center),width=width,height=height,response=True,inserted=inserted,entityFileSha=file_sha,entitySha=entity_sha)
 class Journal:
  def __init__(self,path,b,world,deployment,runtime,key,native_key,*,create=False):
   need(type(b) is Book and all(uid(x) for x in (world,deployment)) and world!=deployment and sh(runtime) and all(type(x) is bytes and len(x)==32 and any(x) for x in (key,native_key)) and key!=native_key,'exact independent corrected marker runtime keys')

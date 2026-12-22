@@ -60,9 +60,9 @@ public final class Stage33OwnerFreezeHooks {
         var s=p.method_37908().method_8503();if(s==null||!s.method_18854())return null;
         synchronized(Stage33OwnerFreezeHooks.class){return CORRECTED.get(s);}
     }
-    public static boolean frozen(class_1657 player){var f=lookup(player);var c=corrected(player);return f!=null&&f.frozen(player.method_5667())||c!=null&&c.frozen(player.method_5667());}
+    public static boolean frozen(class_1657 player){if(origins.equipment.CorrectedGearDeathRetention.frozen(player))return true;var f=lookup(player);var c=corrected(player);return f!=null&&f.frozen(player.method_5667())||c!=null&&c.frozen(player.method_5667());}
     public static boolean denyPickup(class_1542 item,class_1657 player){
-        var c=corrected(player);
+        if(origins.equipment.CorrectedGearDeathRetention.frozen(player))return true;var c=corrected(player);
         // A returned corrected capture item can never escape its exact original
         // paid pickup seat, including between throw settlement and return lease.
         if(origins.nativeproof.CorrectedCaptureNativeObserver.knownMissReturn(item))
@@ -71,7 +71,7 @@ public final class Stage33OwnerFreezeHooks {
         return !(player instanceof class_3222 p&&f.paidReturnPickup(p,item));
     }
     public static boolean denyUse(class_3222 p,net.minecraft.class_1268 hand){
-        var c=corrected(p);if(c!=null&&c.frozen(p.method_5667())){if(c.paidThrowInput(p,hand))return false;return denyPacket(p);}
+        if(origins.equipment.CorrectedGearDeathRetention.frozen(p))return denyPacket(p);var c=corrected(p);if(c!=null&&c.frozen(p.method_5667())){if(c.paidThrowInput(p,hand))return false;return denyPacket(p);}
         var f=lookup(p);
         if(f==null||!f.frozen(p.method_5667()))return false;
         if(f.paidThrowInput(p,hand))return false;
@@ -88,7 +88,7 @@ public final class Stage33OwnerFreezeHooks {
             p.field_13987.method_14364(new class_2626(world,pos));
     }
     public static void naturalDamage(class_3222 p){
-        var f=lookup(p);if(f!=null&&f.frozen(p.method_5667()))f.externalMutation(p.method_5667());
+        origins.equipment.CorrectedGearDeathRetention.externalMutation(p);var f=lookup(p);if(f!=null&&f.frozen(p.method_5667()))f.externalMutation(p.method_5667());
         var c=corrected(p);if(c!=null&&c.frozen(p.method_5667()))c.externalMutation(p.method_5667());
         // Never suppress damage or grant a combat immunity window.
     }

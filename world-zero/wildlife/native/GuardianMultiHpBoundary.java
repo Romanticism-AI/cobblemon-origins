@@ -11,6 +11,8 @@ import java.util.*;
 /** Explicitly inert without future reviewed native host attach and candidate
  * mixin installation. Keeps stock deferred closure exactly once, even upon refusal. */
 public final class GuardianMultiHpBoundary {
+    public interface DamageMounted{} public interface HealMounted{} public interface InstructionMounted{} public interface SetterMounted{}
+    static boolean transformed(){return DamageMounted.class.isAssignableFrom(DamageInstruction.class)&&HealMounted.class.isAssignableFrom(HealInstruction.class)&&InstructionMounted.class.isAssignableFrom(InstructionSet.class)&&SetterMounted.class.isAssignableFrom(Pokemon.class);}
     private static final Map<PokemonBattle,GuardianMultiEvidence> active=new IdentityHashMap<>();
     private record Context(InstructionSet set,HealInstruction instruction,PokemonBattle battle) {}
     private static final ThreadLocal<Context> scheduling=new ThreadLocal<>();

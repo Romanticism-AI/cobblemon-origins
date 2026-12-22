@@ -59,7 +59,7 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
         for(var q:List.copyOf(prepared.entrySet())){
             var p=q.getValue();if(now>=p.permit().expires()){prepared.remove(q.getKey(),p);consumed.add(q.getKey());spawn.abandon(p);host.retired(q.getKey());continue;}
             if(host.insertionDue(p,now)){
-                prepared.remove(q.getKey(),p);consumed.add(q.getKey());var b=spawn.insert(p);if(b!=null)bound.put(q.getKey(),b);else host.retired(q.getKey());
+                prepared.remove(q.getKey(),p);consumed.add(q.getKey());var b=spawn.insert(p);if(b!=null)bound.put(q.getKey(),b);else {spawn.abandon(p);host.retired(q.getKey());}
             }
         }
         for(var q:List.copyOf(bound.entrySet())){
@@ -77,7 +77,7 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
                 if(terminal!=null){var c=host.completion(terminal,now);if(c!=null&&c.belongs(terminal)){w=new Work(w.run(),w.battle(),c,w.busy());active.put(q.getKey(),w);}}
                 if(w.completion()==null&&w.battle().hasPendingTerminal())submit(w);
             }
-            if(w.completion()!=null){w.completion().tick(world);if(w.completion().hasPending())submit(w);if(w.completion().completePublished()){w.completion().close();active.remove(q.getKey(),w);}}
+            if(w.completion()!=null){w.completion().tick(world);if(w.completion().hasPending())submit(w);if(w.completion().completePublished()){w.completion().close();spawn.forgetCompleted(w.battle().bound());active.remove(q.getKey(),w);}else if(w.completion().expired(now)){w.completion().close();active.remove(q.getKey(),w);host.retired(q.getKey());}}
         }
     }
     private void submit(Work work){
@@ -91,4 +91,6 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
         for(var a:active.values()){a.battle().close();if(a.completion()!=null)a.completion().close();host.retired(a.run());}
         prepared.clear();bound.clear();active.clear();receipts.shutdown();spawn.close();
     }
+
+ boolean attached(){return !closed&&world.method_8503().method_18854()&&ACTIVE.get(world.method_8503())==this&&host.deploymentCurrent(world,world.method_8510());}
 }

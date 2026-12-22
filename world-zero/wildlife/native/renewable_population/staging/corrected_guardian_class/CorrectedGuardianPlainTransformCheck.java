@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.transformer.IMixinTransformer;
 public final class CorrectedGuardianPlainTransformCheck{
     static final String CLASS="net.minecraft.class_3244", OWNER=CLASS.replace('.','/'), PACKET="net/minecraft/class_7472";
     static final String EXEC="method_44356", EXEC_DESC="(L"+PACKET+";)V", STOCK="method_58590", STOCK_DESC="(Ljava/lang/String;)V";
-    static final String CONFIG="origins.corrected-guardian-class.private.mixins.json",BRIDGE="origins/nativeproof/CorrectedGuardianClassObserver",REQUEST="origins/nativeproof/CorrectedCaptureRequestObserver",MARKER=REQUEST+"$Mounted";
+    static final String CONFIG="origins.corrected-guardian-class.private.mixins.json",BRIDGE="origins/nativeproof/CorrectedGuardianClassObserver",REQUEST="origins/nativeproof/CorrectedCaptureRequestObserver",MARKER=REQUEST+"$Mounted",COMBAT="origins/partybond/root/CorrectedCombatBondCompositionUnit",COMBAT_MARKER=COMBAT+"$Mounted";
     static void check(boolean b,String why){if(!b)throw new AssertionError(why);}
     static byte[] bytes(ClassLoader l,String n)throws IOException{
         try(var in=l.getResourceAsStream(n.replace('.','/')+".class")){return in==null?null:in.readAllBytes();}}
@@ -65,18 +65,18 @@ public final class CorrectedGuardianPlainTransformCheck{
         var n=model(transformed);var applied=find(n,EXEC,EXEC_DESC);String head=null,tail=null;
         for(var m:n.methods){if(calls(m,BRIDGE,"head","(L"+OWNER+";L"+PACKET+";)V")==1){check(head==null&&m.name.contains("origins$guardianPlainHead"),"duplicate/wrong head");head=m.name;}
             if(calls(m,BRIDGE,"tail","(L"+OWNER+";L"+PACKET+";)V")==1){check(tail==null&&m.name.contains("origins$guardianPlainTail"),"duplicate/wrong tail");tail=m.name;}}
-        check(head!=null&&tail!=null&&n.interfaces.stream().filter(MARKER::equals).count()==1,"missing exact merged native hooks or request marker");
-        String descriptor="(L"+OWNER+";L"+PACKET+";)V";int requestHead=0,requestTail=0,guardianHead=0,guardianTail=0;
+        check(head!=null&&tail!=null&&n.interfaces.stream().filter(MARKER::equals).count()==1&&n.interfaces.stream().filter(COMBAT_MARKER::equals).count()==1,"missing exact merged native hooks or request marker");
+        String descriptor="(L"+OWNER+";L"+PACKET+";)V";int requestHead=0,requestTail=0,guardianHead=0,guardianTail=0,combatHead=0,combatTail=0;
         for(var m:n.methods){
-          requestHead+=calls(m,REQUEST,"head",descriptor);requestTail+=calls(m,REQUEST,"tail",descriptor);guardianHead+=calls(m,BRIDGE,"head",descriptor);guardianTail+=calls(m,BRIDGE,"tail",descriptor);
+          requestHead+=calls(m,REQUEST,"head",descriptor);requestTail+=calls(m,REQUEST,"tail",descriptor);guardianHead+=calls(m,BRIDGE,"head",descriptor);guardianTail+=calls(m,BRIDGE,"tail",descriptor);combatHead+=calls(m,COMBAT,"head",descriptor);combatTail+=calls(m,COMBAT,"tail",descriptor);
           if(m.name.equals(head)||m.name.equals(tail)){
             String hook=m.name.equals(head)?"head":"tail";var owners=new java.util.ArrayList<String>();
             for(var op:m.instructions)if(op instanceof MethodInsnNode c){check(c.name.equals(hook)&&c.desc.equals(descriptor)&&c.getOpcode()==Opcodes.INVOKESTATIC,"unexpected native hook side effect");owners.add(c.owner);}
-            check(owners.equals(java.util.List.of(BRIDGE,REQUEST)),"wrong exact paired native command callback ordering");
+            check(owners.equals(java.util.List.of(BRIDGE,REQUEST,COMBAT)),"wrong exact paired native command callback ordering");
             new Analyzer<>(new BasicVerifier()).analyze(OWNER,m);
           }
         }
-        check(requestHead==1&&requestTail==1&&guardianHead==1&&guardianTail==1,"duplicate or missing distinct native command callbacks");
+        check(requestHead==1&&requestTail==1&&guardianHead==1&&guardianTail==1&&combatHead==1&&combatTail==1,"duplicate or missing distinct native command callbacks");
         int enter=-1,stock=-1,extract=-1,spam=-1,exit=-1,index=0;
         for(var op:applied.instructions){if(op instanceof MethodInsnNode c){
             if(c.owner.equals(OWNER)&&c.name.equals(head)){check(enter<0,"duplicate HEAD");enter=index;}
@@ -89,8 +89,7 @@ public final class CorrectedGuardianPlainTransformCheck{
         new Analyzer<>(new BasicVerifier()).analyze(OWNER,applied);
         int norm=0;for(var m:n.methods)for(var annotations:java.util.Arrays.asList(m.visibleAnnotations,m.invisibleAnnotations)){if(annotations==null)continue;for(var tag:annotations)if(tag.desc.equals("Lorg/spongepowered/asm/mixin/transformer/meta/MixinMerged;")&&tag.values!=null)for(int i=0;i+1<tag.values.size();i+=2)if(tag.values.get(i).equals("sessionId")){tag.values.set(i+1,"origins-private-transform-reviewed");norm++;}}
         check(norm==2,"unexpected merged runtime session count "+norm);var stable=new ClassWriter(0);n.accept(stable);var normalized=sha(stable.toByteArray());
-        if(mode.equals("measure-review")){System.out.println("MEASURE corrected Guardian/capture normalized SHA "+normalized);return;}
-        check(normalized.equals("15bd2d4e3c9f09cbb6f88be937c4845b23f842c7d74dedfb8b91a314baadf8bb"),"unreviewed normalized corrected Guardian/capture command frame "+normalized);
-        System.out.println("PASS exact noncanceling corrected Guardian/capture plain paired HEAD/RETURN around single stock native command; normalized SHA "+normalized);
+        check(normalized.equals("d41a6416719d8365475c48c8b405943883cd1fdd7e8cdbbff2d515a3f7a9d00f"),"unreviewed normalized corrected Guardian/capture/combat command frame "+normalized);
+        System.out.println("PASS exact noncanceling corrected Guardian/capture/combat plain ordered triple HEAD/RETURN around single stock native command; normalized SHA "+normalized);
     }
 }
