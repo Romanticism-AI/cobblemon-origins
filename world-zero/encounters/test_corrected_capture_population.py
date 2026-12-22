@@ -73,7 +73,7 @@ class Test(unittest.TestCase):
    capture=CorrectedCapturePopulation(j,physical,ledger,POLICY_PATH.read_bytes(),a,at,K(169),keys,100,explicit=True)
    worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
    custody=Custody(capture,worker,K(182),K(183),K(184),explicit=True) if success else None
-   spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,explicit=True)
+   spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,insertion_lead=2,explicit=True)
    def receipt(kind,raw,tag,now):
     ser=digest(raw);path=spool/(ser+'.receipt');body=canonical([TRANSPORT,dict(kind=kind,serial=ser,raw=raw.hex(),tag=macstr(tag))])
     if path.exists():self.assertEqual(path.read_bytes(),body)
@@ -82,9 +82,9 @@ class Test(unittest.TestCase):
    slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno');site=capture.sites[slot];p,o,k=prepare_action('ball_throw',H(33),U(202),520,8,stock.Target(slot,1,stock.MODE_UNIT))
    rr,rt=ledger.reservation_wire(p);paid=stock.auth(rr,rt,sk['ball'],stock.RESERVATION)
    v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=10,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
-   raw,tag=wrap(PREPARED,v,keys['prepared']);ps=digest(raw);ack=receipt('PREPARED',raw,tag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'prepared');self.assertEqual(ack,receipt('PREPARED',raw,tag,520))
+   raw,tag=wrap(PREPARED,v,keys['prepared']);ps=digest(raw);ack=receipt('PREPARED',raw,tag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'inserting');self.assertEqual(ack,receipt('PREPARED',raw,tag,520))
    with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,slot,1,X(600),X(601),H(800),521)
-   permitRaw,permitTag=transport.schedule_insertion(slot,1,ps,520,lead=2)
+   permitRaw,permitTag=transport.schedule_insertion(slot,1,ps,520,lead=2) # exact retained planned attempt
    self.assertEqual(auth(permitRaw,permitTag,keys['witness'],INSERTION)['insertTick'],522)
    self.assertTrue(capture.prepared_exact(slot,1,ps,522));self.assertFalse(capture.prepared_exact(slot,1,ps,523))
    frame=auth(*transport.control(521),keys['witness'],TRANSPORT_CONTROL);self.assertEqual(next(z for z in frame['rows'] if z['slot']==slot)['insertion']['raw'],permitRaw.hex())
