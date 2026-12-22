@@ -18,6 +18,8 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
   boolean enqueueSpeciesRefresh(CorrectedNativeSpeciesJarWitness.Witness exact);
   /** Coalesce actual receipt queue draining on the independent worker only. */
   boolean enqueueNativeReceiptDrain(CorrectedCaptureNativeReceiptQueue exact);
+  /** Opaque verified independent worker frame; never SQLite or disk on game thread. */
+  CorrectedCaptureControlFrame controlFrame(CorrectedOriginScope exact,long tick);
  }
  private record Proof(CorrectedOriginScope scope,String adapter,String policy){}
  private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedOrdinarySiteCatalog catalog;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final Admission admission;private final CorrectedProfessionEconomyUnit economy;private final CorrectedCaptureNativeReceiptQueue receipts;private final String adapter,preparedPin,generationPin,flushPin;private final SecretKey stage,witness,ball;
@@ -32,8 +34,9 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
  }
  public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!origins.qa.lifecycle.Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence))return false;token=inactive;return true;}
  private boolean current(){return !retired&&receipts!=null&&receipts.healthy()&&token!=null&&token.current(server,scope);}
+ private CorrectedCaptureControlFrame frame(long t){if(!current())return null;var s=CorrectedOriginScope.from(permit.scope());var f=admission.controlFrame(s,t);return f!=null&&f.current(s,t)?f:null;}
  private void activate(){
-  if(capture!=null&&save!=null)return;if(!current()||server.method_3788()!=0)throw new IllegalStateException("corrected native CAPTURE requires zero-client active composition");
+  if(capture!=null&&save!=null)return;if(!current()||server.method_3788()!=0||frame(world.method_8510())==null)throw new IllegalStateException("corrected native CAPTURE requires zero-client active composition");
   bridge=new CorrectedCaptureEconomyBridge(server,world,fence,token,economy,admission);
   save=CorrectedCaptureNativeSaveBoundary.armPrivate(true,server,world,catalog,permit,code,files,new CorrectedCaptureNativeSaveBoundary.Host(){
    public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.current(sc,s,w,t);}
@@ -44,13 +47,13 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
    public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.current(sc,s,w,t);}
    public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.gate(sc,site,a,t):null;}
    public boolean stillGate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,CorrectedCaptureSpawnHost.Gate old,CorrectedCaptureSpawnHost.Gate next,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.stillGate(sc,site,a,old,next,t);}
-   public boolean canPrepare(CorrectedOriginScope sc,String slot,long gen,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.canPrepare(sc,slot,gen,t);}
+   public boolean canPrepare(CorrectedOriginScope sc,String slot,long gen,long t){var f=frame(t);return f!=null&&f.canPrepare(sc,slot,gen,t);}
    public CorrectedCaptureSpawnHost.PaidReservation paidReservation(CorrectedOriginScope sc,String slot,long gen,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.paidReservation(sc,slot,gen,a,t):null;}
    public boolean selectedPaidBall(CorrectedCaptureSpawnHost.PaidReservation paid,class_3222 a,int selected,class_1799 stack,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.selectedPaidBall(paid,a,selected,stack,t);}
-   public CorrectedCaptureNativeObserver.Seat currentPaidSeat(CorrectedCaptureSpawnHost.Bound b,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.currentPaidSeat(b,a,t):null;}
-   public byte[] witnessTag(CorrectedCaptureNativeObserver.Seat q){return CorrectedCaptureCompositionUnit.this.current()?admission.witnessTag(q):null;}
+   public CorrectedCaptureNativeObserver.Seat currentPaidSeat(CorrectedCaptureSpawnHost.Bound b,class_3222 a,long t){var f=frame(t);var q=f==null?null:f.seat(b,t);return q!=null&&a!=null&&q.actor().equals(a.method_5667())?q:null;}
+   public byte[] witnessTag(CorrectedCaptureNativeObserver.Seat q){long t=world.method_8510();var f=frame(t);return f==null?null:f.witness(q,t);}
    public CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope sc,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.pendingOwnedRoster(sc,t):null;}
-   public boolean exactModeScope(CorrectedOriginScope sc,CorrectedCaptureNativeObserver.Seat q,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.exactModeScope(sc,q,t);}
+   public boolean exactModeScope(CorrectedOriginScope sc,CorrectedCaptureNativeObserver.Seat q,long t){var f=frame(t);return f!=null&&f.witness(q,t)!=null&&admission.exactModeScope(sc,q,t);}
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){if(!CorrectedCaptureCompositionUnit.this.current())return null;var claim=bridge.claimThrow(q,a,selected,stack,t);return fence.stillFrozen(claim)?claim:null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken claim,long t){return CorrectedCaptureCompositionUnit.this.current()&&fence.stillFrozen(claim)&&bridge.retains(q,a,claim,false,t);}
    public void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken claim){fence.quarantine(claim);admission.quarantineNativeClaim(claim);}
@@ -61,11 +64,11 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
    public void missRemoval(CorrectedCaptureNativeObserver.MissRemovalToken v){if(CorrectedCaptureCompositionUnit.this.current()){if(!receipts.removedMiss(v))throw new IllegalStateException("corrected native receipt queue failed");admission.missRemoval(v);}}
    public void onlineStore(CorrectedCaptureOnlineStoreWitness.Token v){if(!retired&&token.active()){if(!receipts.store(v))throw new IllegalStateException("corrected native receipt queue failed");admission.onlineStore(v);}}
    public void prepared(CorrectedCaptureSpawnHost.Prepared v){if(CorrectedCaptureCompositionUnit.this.current()){if(!receipts.prepared(v))throw new IllegalStateException("corrected native receipt queue failed");admission.prepared(v);}}
-   public boolean durablePrepared(CorrectedCaptureSpawnHost.Prepared v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durablePrepared(v,t);}
-   public CorrectedCaptureInsertionPermit insertionPermit(CorrectedCaptureSpawnHost.Prepared v,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.insertionPermit(v,t):null;}
+   public boolean durablePrepared(CorrectedCaptureSpawnHost.Prepared v,long t){var f=frame(t);return f!=null&&f.prepared(v,t);}
+   public CorrectedCaptureInsertionPermit insertionPermit(CorrectedCaptureSpawnHost.Prepared v,long t){var f=frame(t);return f==null?null:f.insertion(v,t);}
    public void bound(CorrectedCaptureSpawnHost.Bound v){if(CorrectedCaptureCompositionUnit.this.current()){if(!receipts.bound(v))throw new IllegalStateException("corrected native receipt queue failed");admission.bound(v);}}
-   public boolean durableBound(CorrectedCaptureSpawnHost.Bound v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durableBound(v,t);}
-   public boolean durableRetired(CorrectedCaptureSpawnHost.Bound v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durableRetired(v,t);}
+   public boolean durableBound(CorrectedCaptureSpawnHost.Bound v,long t){var f=frame(t);return f!=null&&f.bound(v,t);}
+   public boolean durableRetired(CorrectedCaptureSpawnHost.Bound v,long t){var f=frame(t);return f!=null&&f.retired(v,t);}
    public void uncertain(CorrectedCaptureSpawnHost.Prepared v){admission.uncertain(v);}
   },preparedPin,generationPin,stage,witness,ball);
   if(save==null||capture==null)throw new IllegalStateException("corrected actual CAPTURE native arm failed");
