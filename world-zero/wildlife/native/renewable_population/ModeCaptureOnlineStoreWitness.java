@@ -64,6 +64,7 @@ public final class ModeCaptureOnlineStoreWitness {
  }
  public static void completed(Object adapter,Class<?> store,UUID owner,Object detached){
   CorrectedCaptureOnlineStoreWitness.completed(adapter,store,owner,detached);
+  CorrectedCaptureCustodyClear.completed(adapter,store,owner,detached);
   if(adapter==null||adapter.getClass()!=NBTStoreAdapter.class||owner==null||!(detached instanceof class_2487 nbt)||!actualSavePath())return;
   var q=EXPECTED.get(owner);if(q==null||q.adapter()!=adapter)return;
   try{

@@ -589,6 +589,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
             sources += [eq/n for n in ('NativeEquipmentEvidence.java','NativeGearGenesisEvidence.java','NativeSignatureDebitEvidence.java','NativePilotSignatureDebits.java','NativePilotDebitWire.java','Stage33BasicVisualStackFactoryTest.java','Stage33CompleteVisualAuthorityTest.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicVisualStackFactory.java','Stage33CompleteVisualAuthority.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','CorrectedGearRolePolicy.java','CorrectedGearRolePolicyTest.java','CorrectedGearScope.java','CorrectedGearTitle.java','CorrectedGearSlotProjection.java','CorrectedGearSavedProjection.java','CorrectedGearCombatView.java','CorrectedGearCombatViewTest.java','CorrectedGearAdmissionProof.java','CorrectedGearEquipAdmission.java','CorrectedGearEquipAdmissionTest.java','CorrectedGearAdmissionWireTest.java','CorrectedEquipmentInteractionGate.java','CorrectedEquipmentInteractionGateTest.java','CorrectedPhysicalGearCustodyGate.java','CorrectedPhysicalGearCustodyGateTest.java','CorrectedGearNativeWriter.java','CorrectedGearPlanProjection.java','CorrectedGearReceipt.java','CorrectedGearReceiptTest.java','Stage33CompleteSignatureVisualFactory.java','Stage33CompleteSignatureVisualFactoryTest.java','Stage33CompletePilotVisualDelivery.java','Stage33CompletePilotVisualDeliveryTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
+            sources+=sorted(p for p in eq.glob('Corrected*.java') if p not in sources)
             sources+=sorted((eq/'mixin').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
@@ -1619,6 +1620,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['stage33BasicVisualSelectorOffline']=basic_visual.strip()
 
             basic_index=HERE.parents[2]/'equipment'/'stage33_basic_native_index.json';basic_craft_index=HERE.parents[2]/'equipment'/'stage33_basic_craft_native_index.json'
+            for cls,label,args in [('CorrectedGearReconnectProjectionTest','correctedGearReconnectOffline',[str(basic_index)]),('CorrectedPresentationCompositionUnitTest','correctedPresentationOffline',[]),('CorrectedGearCraftCommandTest','correctedGearCraftCommandOffline',[str(basic_craft_index)])]:
+                result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,*args],cwd=root,text=True,timeout=50)
+                if 'PASS' not in result:raise ValueError('corrected native equipment or presentation evidence missing '+cls)
+                warrior_transform[label]=result.strip()
+
             for cls,label,marker in [('CorrectedEquipmentInteractionGateTest','correctedMarkedCarrierInteractionOffline','PASS 451'),('CorrectedPhysicalGearCustodyGateTest','correctedPhysicalGearCustodyOffline','PASS 1849')]:
                 result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,str(basic_index)],cwd=root,text=True,timeout=50)
                 if marker not in result:raise ValueError('corrected native marked equipment guard evidence missing '+cls)
@@ -1868,6 +1874,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedFlightGeometryOffline']=flight_pure.strip()
             warrior_transform['correctedFlightWanderTransformOffline']=flight_mix.strip()
             warrior_transform['correctedFlightNativeMounted']=False
+            corrected_capture_native=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedCaptureNativeBridgeTest'],cwd=root,text=True,timeout=60)
+            if 'corrected native capture scope' not in corrected_capture_native:raise ValueError('corrected capture native source or economy join drift')
+            warrior_transform['correctedCaptureNativeBridgeOffline']=corrected_capture_native.strip()
+
 
 
             faction=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.nativeproof.FactionHealthNativeLeaseTest'],cwd=root,text=True,timeout=60)

@@ -1,0 +1,220 @@
+{
+  "images": {
+    "Cinder Bend Kiln": {
+      "after": {
+        "actualFeet": [
+          -902,
+          102,
+          646
+        ],
+        "actualNativeFaces": 31877,
+        "aim": [
+          -913,
+          104,
+          650
+        ],
+        "archive": "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af",
+        "sha256": "d2cd7c8a0f2324257250928d072a1a599204cce2284e53873863c679d0a6461d",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "podzol_side": "b467dfb29852744f42f0affad95f5bbc8c7e528040da9f18c46ac10c9cee15c2",
+          "podzol_top": "868a87d8655f824a5633d737f9f0dbf92145b99bf1df043818b8f5048490cd45",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -902,
+          102,
+          646
+        ],
+        "actualNativeFaces": 31669,
+        "aim": [
+          -913,
+          104,
+          650
+        ],
+        "archive": "0cc26f1ab3a2119ea352cf1cbcd108430c03b06fccf23ae2079410e32630693f",
+        "sha256": "cb0e242d4370eb82d3d8d1e39a7e9729c4d441ff207f99255ef9634603daca11",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "podzol_side": "b467dfb29852744f42f0affad95f5bbc8c7e528040da9f18c46ac10c9cee15c2",
+          "podzol_top": "868a87d8655f824a5633d737f9f0dbf92145b99bf1df043818b8f5048490cd45",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    },
+    "Frostpine Survey Cairn": {
+      "after": {
+        "actualFeet": [
+          -1201,
+          116,
+          -500
+        ],
+        "actualNativeFaces": 27140,
+        "aim": [
+          -1194,
+          120,
+          -510
+        ],
+        "archive": "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af",
+        "sha256": "6dac7620c862e748e0a65f82c07c4e57a5eb966d863a17b9dceed29cda005eb6",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "podzol_side": "b467dfb29852744f42f0affad95f5bbc8c7e528040da9f18c46ac10c9cee15c2",
+          "podzol_top": "868a87d8655f824a5633d737f9f0dbf92145b99bf1df043818b8f5048490cd45",
+          "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+          "polished_diorite": "bf0a493d29f2864f5b1fe05b6d5963d69fe90065427638df99963696ed46aba8",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+          "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "yellow_terracotta": "9a58331a3f4f0cc1f0d886510a11c62649b4ac20019e45a23b5ebf443c09e316"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1201,
+          116,
+          -500
+        ],
+        "actualNativeFaces": 27026,
+        "aim": [
+          -1194,
+          120,
+          -510
+        ],
+        "archive": "0cc26f1ab3a2119ea352cf1cbcd108430c03b06fccf23ae2079410e32630693f",
+        "sha256": "436b5e2071103fdd17731a3e1ecaaf920e22557880172b64ca678fa99c9bf810",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "podzol_side": "b467dfb29852744f42f0affad95f5bbc8c7e528040da9f18c46ac10c9cee15c2",
+          "podzol_top": "868a87d8655f824a5633d737f9f0dbf92145b99bf1df043818b8f5048490cd45",
+          "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+          "polished_diorite": "bf0a493d29f2864f5b1fe05b6d5963d69fe90065427638df99963696ed46aba8",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+          "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "yellow_terracotta": "9a58331a3f4f0cc1f0d886510a11c62649b4ac20019e45a23b5ebf443c09e316"
+        }
+      }
+    },
+    "Raincut Flood Gauge": {
+      "after": {
+        "actualFeet": [
+          694,
+          76,
+          344
+        ],
+        "actualNativeFaces": 26418,
+        "aim": [
+          697,
+          81,
+          356
+        ],
+        "archive": "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af",
+        "sha256": "b3f2987fa9e2e3f7f310b0fcd400349f86cc7e19d1c6080f1d15ec75fdbecca3",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "cobblestone": "bcda95fdf5afa91747657aa198fc0b69ebf44141de30a718075f74045e9a5def",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "copper_ore": "b83ac68ddccbd37b2fd61f80443e0c7b43fc5bbf9d33dec5b40a167fd0456ad6",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "dirt": "1f0f0e619e7dfe683ea45b9254859f14b0ed5f1debdb242ea878828575be5bf0",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          694,
+          76,
+          344
+        ],
+        "actualNativeFaces": 26226,
+        "aim": [
+          697,
+          81,
+          356
+        ],
+        "archive": "0cc26f1ab3a2119ea352cf1cbcd108430c03b06fccf23ae2079410e32630693f",
+        "sha256": "69d3f2952f8392e91edf2e52e0d6147f28cd487026b5d20fdb2774a97b0a4aff",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "cobblestone": "bcda95fdf5afa91747657aa198fc0b69ebf44141de30a718075f74045e9a5def",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "copper_ore": "b83ac68ddccbd37b2fd61f80443e0c7b43fc5bbf9d33dec5b40a167fd0456ad6",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "dirt": "1f0f0e619e7dfe683ea45b9254859f14b0ed5f1debdb242ea878828575be5bf0",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/wayside-utility-ruins-stock-eyes/1",
+  "visualApproval": false
+}

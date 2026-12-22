@@ -68,6 +68,37 @@ def sign_earned_rank(journal,workshop,raw,key,now):
         need(journal.common.outstanding(p.owner)==current and workshop.levels(p.owner)==(xp,levels) and workshop.basic_bridge.calculate(p.owner)==basic,"corrected profession state changed during signing")
         return Signed(payload,digest(key,(SCHEMA+"\0"+RANK+"\0").encode("ascii")+payload,"sha256"))
 
+PREVIEW_RANK="PREVIEW_EARNED_RANK"
+def sign_preview_earned_rank(journal,workshop,raw,key,now):
+    """Distinct no-reservation preview: exact settled rank on next owner revision.
+    This HMAC kind never substitutes for the reserved native writer's EARNED_RANK."""
+    from corrected_workshop_paid import Journal as WorkshopJournal,json_plan
+    from corrected_gear_profession_progress import CorrectedBasicGearContribution,PROFESSIONS
+    g=parse_plan(raw);p=g.owner_plan
+    need(type(workshop)is WorkshopJournal and type(workshop.basic_bridge)is CorrectedBasicGearContribution and workshop.basic_bridge.journal is journal and workshop.shared is journal.common,"independent exact corrected profession authority required")
+    need(type(key)is bytes and len(key)==32 and any(key) and key not in journal.common.keys.values() and key not in (journal.key,journal.common._coordinator,workshop._key),"independent corrected rank preview key")
+    need(p.lane=="GEAR_CRAFT" and tick(now) and now==p.observed and now<=p.expires,"expired corrected rank preview scope")
+    journal._scope(g)
+    def head():
+        row=journal.common.db.execute("SELECT revision,tick FROM owner_head WHERE owner=?",(p.owner,)).fetchone()
+        return row if row is not None else (0,0)
+    with journal.txn():
+        current=head();need(p.revision==current[0]+1 and now>=current[1] and journal.common.outstanding(p.owner)is None,"preview requires exact next released revision")
+        journal._current_title(g);need(journal.db.execute("SELECT 1 FROM corrected_gear_operation_v1 WHERE nonce=?",(p.nonce,)).fetchone()is None,"preview nonce already used")
+        xp,levels=workshop.levels(p.owner);basic=workshop.basic_bridge.calculate(p.owner)
+        d=g.body["craft"];i=PROFESSIONS.index(d["profession"]);rank=1 if levels[i]<4 else 2 if levels[i]<7 else 3
+        need(d["rank"]==rank,"preview rank differs from earned profession")
+        settled=[]
+        for scope_bytes, in journal.common.db.execute("SELECT plan FROM owner_operation WHERE owner=? AND lane='WORKSHOP' AND state='settled' ORDER BY revision",(p.owner,)):
+            plan=json_plan(scope_bytes);receipt=workshop.durable(plan);permit=journal.common.release_permit(plan)
+            need(permit is not None and permit.payload==canonical(dict(plan=plan.body(),phase="SETTLED",tick=receipt.settled_tick,receipt=receipt.receipt)),"unverified exact Workshop contribution")
+            settled.append((plan.nonce,plan.revision,receipt.receipt))
+        source=h(canonical(dict(schema="origins/corrected-gear-preview-rank-source/1",plan=p.intent,owner=p.owner,head=list(current),workshop=settled,basic=basic.evidence_sha,xp=list(xp),levels=list(levels))))
+        body=dict(g.body["scope"],schema=SCHEMA,kind=PREVIEW_RANK,intent=p.intent,titleFingerprint=g.title_fingerprint,observed=now,expires=min(p.expires,now+5),sourceSha=source,profession=d["profession"],professionXp=xp[i],professionLevel=levels[i],rank=rank)
+        payload=canonical(body)
+        need(head()==current and journal.common.outstanding(p.owner)is None and workshop.levels(p.owner)==(xp,levels) and workshop.basic_bridge.calculate(p.owner)==basic,"corrected preview profession state changed")
+        return Signed(payload,digest(key,(SCHEMA+"\0"+PREVIEW_RANK+"\0").encode("ascii")+payload,"sha256"))
+
 PHYSICAL_DOMAIN="origins/corrected-woodland-physical-binding-status/1"
 def sign_physical_status(journal,owner,session,serial,epoch,fingerprint,observed,key):
     """Independent current settled title/binding proof; native gate checks exact observed

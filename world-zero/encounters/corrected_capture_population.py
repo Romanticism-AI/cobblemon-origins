@@ -14,6 +14,7 @@ PREPARED='ORIGINS-STAGE33-CORRECTED-CAPTURE-PREPARED-V1'
 GEN='ORIGINS-STAGE33-CORRECTED-CAPTURE-GENERATION-V1'
 RESERVATION='ORIGINS-STAGE33-CORRECTED-CAPTURE-PAID-RESERVATION-V1'
 WITNESS='ORIGINS-STAGE33-CORRECTED-CAPTURE-WITNESS-V1'
+INSERTION='ORIGINS-STAGE33-CORRECTED-CAPTURE-INSERTION-PERMIT-V1'
 BINDING='ORIGINS-STAGE33-CORRECTED-CAPTURE-SEAT-BINDING-V1'
 DEBIT='ORIGINS-STAGE33-CORRECTED-CAPTURE-PAID-NATIVE-DEBIT-V1'
 OUTCOME='ORIGINS-STAGE33-CORRECTED-CAPTURE-OUTCOME-V1'
@@ -52,13 +53,14 @@ class CorrectedCapturePopulation:
         if returns is not None:
             from corrected_capture_miss_return import Journal as ReturnJournal
             need(type(returns)is ReturnJournal and returns.stock is stock and returns.shared is stock.shared and returns.miss_key==keys['miss'],'exact independently durable corrected return authority')
-        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope;self.returns=returns
+        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope;self.returns=returns;self.custody=None
         a=auth(approval,tag,approval_key,APPROVAL);self.policy,self.sites=sites(policy_raw,a['policySha'],journal.scope)
         need(set(a)=={'scope','policySha','physicalApproval','stockSource','review','keys','nativeHostSha','issued','expires'} and a['scope']==self.scope and a['physicalApproval']==physical.approvalPin and a['stockSource']==stock.book.identity and a['review']=='explicit-corrected-native-capture-only-no-activation' and a['keys']=={k:digest(v) for k,v in keys.items()} and ticks(a['issued'])<=now<ticks(a['expires']) and hashid(a['nativeHostSha'])!=a['policySha'],'wrong corrected capture approval')
         self.approval=(approval,macstr(tag),digest(approval_key));self.a=a
         journal.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_capture_generation(slot TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL,stock_plan BLOB NOT NULL,prepared BLOB NOT NULL,prepared_mac TEXT NOT NULL,insertion INTEGER,bound BLOB,bound_mac TEXT,seat BLOB,seat_mac TEXT,debit BLOB,debit_mac TEXT,terminal BLOB,terminal_mac TEXT,terminal_serial TEXT UNIQUE,terminal_tick INTEGER,reason TEXT,miss BLOB,miss_mac TEXT,removed BLOB,removed_mac TEXT,flush BLOB,flush_mac TEXT,retirement BLOB,retirement_mac TEXT,PRIMARY KEY(slot,generation));
 CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,store));
+CREATE TABLE IF NOT EXISTS corrected_capture_insertion(slot TEXT NOT NULL,generation INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));
 CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generation INTEGER NOT NULL,return_plan BLOB NOT NULL,proof BLOB NOT NULL,PRIMARY KEY(slot,generation));""")
         with journal.txn():
             journal.db.execute('INSERT OR IGNORE INTO corrected_capture_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
@@ -92,6 +94,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         need(all(v[k]==paid[k] for k in ('scope','slot','generation','actor','session','ballReservation','paidBallProofSha','unitFingerprint','ballItem')) and paid['observed']<=v['observed']<=now<=paid['expires'],'wrong actual paid stock reservation')
         with self.j.txn():
             self._gate(now)
+            if self.custody is not None:
+                pending=self.custody.pending_locked(now);need(len(pending)+self.j.db.execute("SELECT COUNT(*) FROM corrected_capture_generation WHERE state<>'retired'").fetchone()[0]<100 and all(x['actor']!=v['actor'] and x['pokemon']!=v['pokemon'] for x in pending),'prior actual captive custody clear still pending')
             for old,old_tag in self.j.db.execute("SELECT prepared,prepared_mac FROM corrected_capture_generation WHERE state<>'retired'"):
                 q=auth(old,old_tag,self.keys['prepared'],PREPARED)
                 need({v[k] for k in ('actor','session','entity','pokemon','ballReservation')}.isdisjoint({q[k] for k in ('actor','session','entity','pokemon','ballReservation')}),'another unresolved corrected capture seat or native identity alias')
@@ -105,7 +109,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             self._gate(now);rows=[]
             for slot,gen in self.j.db.execute("SELECT slot,generation FROM corrected_capture_generation WHERE state<>'retired' ORDER BY slot,generation"):
                 r,p=self._row(slot,gen);rows.append(dict(slot=slot,generation=gen,actor=p['actor'],pokemon=p['pokemon'],state=r[0],preparedSha=digest(r[2]),boundSha=None if r[5] is None else digest(r[5])))
-            need(len(rows)<=40 and len({r['pokemon'] for r in rows})==len(rows),'ambiguous corrected capture pending custody')
+            if self.custody is not None:rows.extend(self.custody.pending_locked(now))
+            rows.sort(key=lambda r:(r['slot'],r['generation']));need(len(rows)<=100 and len({r['pokemon'] for r in rows})==len(rows) and len({(r['slot'],r['generation']) for r in rows})==len(rows),'ambiguous corrected capture pending custody')
             return wrap(PENDING_OWNED,dict(scope=self.scope,observed=now,expires=now+20,rows=rows),self.keys['witness'])
     def pending_owned(self,pokemon,now):
         hexid(pokemon);raw,tag=self.pending_owned_roster(now);v=auth(raw,tag,self.keys['witness'],PENDING_OWNED)
@@ -113,7 +118,12 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
     def prepared_exact(self,slot,generation,prepared_sha,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation)
-            return r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40
+            if digest(r[2])!=prepared_sha or not p['observed']<=now<=p['observed']+40:return False
+            if r[0]=='prepared':return True
+            if r[0]!='inserting':return False
+            permit=self.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+            if permit is None:return False
+            v=auth(permit[0],permit[1],self.keys['witness'],INSERTION);return v['preparedSha']==prepared_sha and v['insertTick']==r[4] and v['issuedTick']<=now<=v['insertTick']
     def bound_exact(self,slot,generation,bound_sha,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation)
@@ -136,15 +146,25 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             if r[0]!='retired' or r[22] is None or (p['entity'],p['pokemon'])!=(entity,pokemon):return False
             v=auth(r[22],r[23],self.keys['saved'],SAVED);physical=self.physical.assert_locked(CAPTURE,slot,generation,entity,pokemon)
             return physical['state']=='retired' and physical['retirementSha']==digest(r[22]) and v['terminalSerial']==r[13] and v['readyAt']==physical['readyAt']
-    def start_insertion(self,slot,generation,prepared_sha,host,now):
+    def insertion_permit(self,slot,generation,prepared_sha,planned_tick,host,now):
+        """Durably plan an exact future game-thread insertion. No synchronous
+        SQLite calls from native game thread, no automatic missed-tick retry."""
         with self.j.txn():
-            self._gate(now);r,p=self._row(slot,generation);need(r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40 and stable(host.exact_native_capture_insertion,p,now) is True,'wrong actual one-use capture insertion')
-            self.j.db.execute("UPDATE corrected_capture_generation SET state='inserting',insertion=? WHERE slot=? AND generation=?",(now,slot,generation));return True
+            self._gate(now);r,p=self._row(slot,generation);plan=self._stock_plan(r,p)
+            need(digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40,'wrong actual prepared capture')
+            old=self.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+            if old is not None:
+                v=auth(old[0],old[1],self.keys['witness'],INSERTION);need(r[0]=='inserting' and r[4]==v['insertTick']==planned_tick and now<=planned_tick and v['preparedSha']==prepared_sha,'cannot rearm uncertain actual insertion');return old
+            need(r[0]=='prepared' and now<ticks(planned_tick)<=min(now+20,p['observed']+40,plan.expires) and stable(host.exact_native_capture_insertion,p,now) is True,'wrong actual future capture insertion')
+            v={k:p[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')};v.update(preparedSha=prepared_sha,issuedTick=now,insertTick=planned_tick)
+            raw,tag=wrap(INSERTION,v,self.keys['witness']);self.j.db.execute('INSERT INTO corrected_capture_insertion VALUES(?,?,?,?)',(slot,generation,raw,tag));self.j.db.execute("UPDATE corrected_capture_generation SET state='inserting',insertion=? WHERE slot=? AND generation=?",(planned_tick,slot,generation));return raw,tag
     def bound(self,raw,tag,host,now):
         v=auth(raw,tag,self.keys['generation'],GEN);self._base(v)
         need(set(v)==BASE|{'observed','preparedSha','insertedTick','insertionProofSha'} and ticks(v['insertedTick'])<ticks(v['observed'])<=now<=v['observed']+40,'wrong native actual capture bound clock')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);need(r[0]=='inserting' and r[4]==v['insertedTick'] and digest(r[2])==v['preparedSha'] and all(v[k]==p[k] for k in BASE),'different actual prepared target')
+            permit=self.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(v['slot'],v['generation'])).fetchone();need(permit is not None,'no durable future actual insertion permit')
+            ip=auth(permit[0],permit[1],self.keys['witness'],INSERTION);need(ip['preparedSha']==v['preparedSha'] and ip['insertTick']==v['insertedTick'] and all(ip[k]==p[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')),'wrong durable exact future insertion permit')
             expected=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',v['preparedSha'],v['insertedTick'],v['observed'],v['entity'],v['pokemon']]))
             need(v['insertionProofSha']==expected and stable(host.exact_native_capture_bound,p,v,now) is True,'missing actual same native ENTITY_LOAD and later stock association')
             self.physical.activate_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],v['preparedSha'],digest(raw),now)
@@ -283,4 +303,5 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             else:need(r[18] is not None,'missing actual failed/missed original removal')
             self.physical.retire_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),v['readyAt'],now)
             self.j.db.execute("UPDATE corrected_capture_generation SET state='retired',retirement=?,retirement_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
+            if r[15]=='NATIVE_CAPTURE' and self.custody is not None:self.custody.register_locked(v['slot'],v['generation'],raw,now)
         return digest(raw)

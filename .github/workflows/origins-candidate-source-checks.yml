@@ -118,6 +118,11 @@ jobs:
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
           python3 -B world-zero/runtime/test_corrected_owner_fence.py
           python3 -B world-zero/runtime/test_corrected_nine_talent_bridge.py
+          PYTHONPATH=world-zero/economy:world-zero/encounters:world-zero/runtime python3 -B world-zero/economy/test_corrected_capture_stock.py
+          PYTHONPATH=world-zero/economy:world-zero/encounters:world-zero/runtime python3 -B world-zero/encounters/test_corrected_capture_population.py
+          python3 -B world-zero/encounters/test_corrected_physical_mode_fence.py
+          python3 -B world-zero/qa/test_corrected_woodland_runtime_packager.py
+
           python3 -B world-zero/runtime/test_corrected_equipped_combat_binding.py
           python3 -B world-zero/runtime/test_corrected_origin_journal.py
           python3 -B world-zero/runtime/test_corrected_starter_service_journal.py

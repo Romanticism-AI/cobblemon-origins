@@ -31,6 +31,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   /** Independent current selected character and exact selected milestone evidence. */
   default Gate gate(CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,long now){return null;}
   default boolean stillGate(CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,Gate original,Gate current,long now){return false;}
+  default boolean persistentCustody(){return false;}
   /** Shared corrected physical slot fence with capture-only lane; no old alias. */
   default boolean canPrepare(CorrectedOriginScope scope,String slot,long generation,long now){return false;}
   default PaidReservation paidReservation(CorrectedOriginScope scope,String slot,long generation,class_3222 actor,long now){return null;}
@@ -52,7 +53,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   default void onlineStore(CorrectedCaptureOnlineStoreWitness.Token token){}
   default void prepared(Prepared p){}
   default boolean durablePrepared(Prepared p,long now){return false;}
-  default boolean beginInsertion(Prepared p,long now){return false;}
+  default CorrectedCaptureInsertionPermit insertionPermit(Prepared p,long now){return null;}
   default void bound(Bound b){}
   default boolean durableBound(Bound b,long now){return false;}
   default boolean durableRetired(Bound b,long now){return false;}
@@ -113,6 +114,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  }
  private boolean shape(Pending p,boolean inWorld,boolean linked,boolean allowBattle){
   var e=p.entity();var m=p.pokemon();var h=p.p().site;var association=m.getEntity();
+  if(host.persistentCustody()&&!CorrectedCaptureCustodyMarker.matches(p.p(),m))return false;
   if(e.getPokemon()!=m||e.method_37908()!=world||!p.p().entity.equals(e.method_5667())||!p.p().pokemon.equals(m.getUuid())||(inWorld?world.method_14190(e.method_5667())!=e:world.method_14190(e.method_5667())!=null)||linked&&association!=e||!linked&&association!=null&&association!=e||!e.method_5805()||e.method_31481()||!allowBattle&&(e.isBattling()||e.getBattleId()!=null)||m.getCurrentHealth()<=0||m.getOwnerUUID()!=null||m.getOriginalTrainer()!=null||m.getOriginalTrainerType()!=OriginalTrainerType.NONE||m.getStoreCoordinates().get()!=null||m.isBattleClone()||e.isBattleClone()||!m.isUncatchable()||!e.isUncatchable()||m.isAlpha()||m.getShiny()||Float.compare(m.getScaleModifier(),1f)!=0||m.getSpecies()==null||PokemonSpecies.getByIdentifier(m.getSpecies().getResourceIdentifier())!=m.getSpecies()||!h.species().equals(m.getSpecies().getResourceIdentifier().toString())||m.getForm()!=m.getSpecies().getStandardForm()||m.getLevel()!=h.level()||!e.canWalk()||e.canFly()||!e.method_5752().contains(MARKER))return false;
   var b=e.method_5829();return b.field_1320-b.field_1323<=h.width()+.001&&b.field_1324-b.field_1321<=h.width()+.001&&b.field_1325-b.field_1322<=h.height()+.001;
  }
@@ -132,7 +134,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    var props=new PokemonProperties();props.setSpecies(h.species());props.setLevel(h.level());props.setAlpha(false);props.setShiny(false);props.setScaleModifier(1f);props.setOriginalTrainerType(OriginalTrainerType.NONE);props.setCustomProperties(List.of(UncatchableProperty.INSTANCE.uncatchable()));
    var e=props.createEntity(world,null);var m=e.getPokemon();if(m==null)return null;m.setScaleModifier(1f);m.setAlpha(false);UncatchableProperty.INSTANCE.uncatchable().apply(e);e.method_5977(true);e.method_5971();e.method_5780(MARKER);e.method_5814(h.bx()+.5,h.by(),h.bz()+.5);
    var sess=a.method_45163();var handler=a.field_13987;var ids=Arrays.asList(e.method_5667(),m.getUuid(),a.method_5667(),sess.comp_1085(),scope.world(),scope.deployment());if(ids.stream().anyMatch(x->!FiftyRegionalAdmission.real(x))||new HashSet<>(ids).size()!=6)return null;
-   var p=new Prepared(scope,h,generation,now,Math.floorMod(world.method_8532(),24000),ids.get(0),ids.get(1),ids.get(2),ids.get(3),g,paid,preparedPin);var x=new Pending(p,e,m,a,sess,handler,(class_2535)transport.get(handler));
+   var p=new Prepared(scope,h,generation,now,Math.floorMod(world.method_8532(),24000),ids.get(0),ids.get(1),ids.get(2),ids.get(3),g,paid,preparedPin);if(host.persistentCustody()&&!CorrectedCaptureCustodyMarker.mark(p,m))return null;var x=new Pending(p,e,m,a,sess,handler,(class_2535)transport.get(handler));
    if(!actor(x,now)||!landing(x,false,false)||!paidExact(x,now)||!current(now))return null;
    prepared.put(slot,x);try{host.prepared(p);}catch(RuntimeException|LinkageError denied){prepared.remove(slot);consumed.put(slot,generation);host.uncertain(p);return null;}return p;
   }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}
@@ -147,7 +149,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    var x=q.getValue();try{
     if(now-x.p().tick()>40){prepared.remove(q.getKey(),x);fail(x);continue;}
     if(!host.durablePrepared(x.p(),now))continue;
-    if(!actor(x,now)||!landing(x,false,false)||!paidExact(x,now)||!x.p().site.day(Math.floorMod(world.method_8532(),24000))||!host.beginInsertion(x.p(),now))continue;
+    if(!actor(x,now)||!landing(x,false,false)||!paidExact(x,now)||!x.p().site.day(Math.floorMod(world.method_8532(),24000)))continue;var insertionPermit=host.insertionPermit(x.p(),now);if(insertionPermit==null||!insertionPermit.exact(x.p(),now,witnessKey))continue;
     prepared.remove(q.getKey(),x);consumed.put(q.getKey(),x.p().generation());loading=x.entity();saw=false;duplicate=false;boolean added=world.method_18768(x.entity());loading=null;
     if(!added||!saw||duplicate||!landing(x,true,false)||world.method_8510()!=now){fail(x);continue;}inserted.put(q.getKey(),new Inserted(x,now));
    }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){loading=null;prepared.remove(q.getKey(),x);fail(x);}
@@ -171,6 +173,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
     x.entity().method_5977(false);if(x.entity().method_5987()){observer.stopFence();active.remove(q.getKey(),r);observers.remove(q.getKey());fail(x);continue;}
    }catch(RuntimeException|LinkageError denied){awaiting.remove(q.getKey(),r);fail(x);}
   }
+  for(var entry:List.copyOf(active.entrySet()))if(host.durableRetired(entry.getValue().bound(),now))release(entry.getKey(),entry.getValue().pending().p().generation());
  }
  public static String seatWitness(Bound b){try{if(b==null)return null;var p=b.prepared();return CorrectedOrdinarySiteCatalog.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-CAPTURE-SEAT-BINDING-V1",p.sha(),b.sha(),hex(p.entity()),hex(p.pokemon()),hex(p.actor()),hex(p.session()),hex(p.paid().reservation()))));}catch(GeneralSecurityException|RuntimeException e){return null;}}
  private boolean seatIdentity(Retained r,CorrectedCaptureNativeObserver.Seat q){
@@ -207,6 +210,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  }
  static synchronized boolean pendingOwned(Pokemon pokemon){
   if(pokemon==null||pokemon.getUuid()==null||pokemon.getOwnerUUID()==null)return false;
+  if(CorrectedCaptureCustodyMarker.present(pokemon))return true;
   for(var s:LAST_CUSTODY.keySet())if(s.method_18854()&&pendingOwned(s,pokemon.getOwnerUUID(),pokemon.getUuid()))return true;
   return false;
  }

@@ -1,0 +1,17 @@
+{
+  "geometry": "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551",
+  "nativeNewTopColumns": 283,
+  "allNativeTopColumns": 13155224,
+  "changedNativeTop": 1955,
+  "changedRegions": 6,
+  "changedPackets": 49,
+  "runtimeActivated": false,
+  "visualApproval": false,
+  "populationAuthority": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "artifactSha256": "ac05796d0507c8b531f0c04c08571df0508c9d5aba066646b75048f371915d21",
+  "browserChecks": [
+    "1280 \u00d7 820 PASS 13,155,224 actual columns, seven new landmarks, shelters and relay, corrected hunt status, exact interaction",
+    "390 \u00d7 844 PASS 13,155,224 actual columns, seven new landmarks, shelters and relay, corrected hunt status, exact interaction"
+  ],
+  "artifactBytes": 8470694
+}

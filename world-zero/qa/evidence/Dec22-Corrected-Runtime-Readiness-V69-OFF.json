@@ -1,0 +1,136 @@
+{
+  "adapterPins": {
+    "CAPTURE": "b67213fa9f3e45f3443004632704a3dcee0f9d989cb3f20e5f9e16bd7d03d74d",
+    "CHARACTER_PROFILE": "03fbcb1e769eb6ded902aff13357322d5f0d752bb23de9c1b7f99bf2ac15b278",
+    "EQUIPMENT": "acea2fa70fe16103c4232850276b0a03d08391b399632d089820a3cd8a1b546d",
+    "ORIGIN": "a5f5886926b791d91ab89b99f7140f1115fd202e2003b47f1e708f34485f15fc",
+    "PRESENTATION": "8f68ce9c3c667cea9009e8bbedb39f9ddce1fd0a6e5cefba837bc976484fc180",
+    "PROFESSION_ECONOMY": "f76df2c5497353b5dcef07d58df473b0d60c69c2336de5c1886f5dd15aa3df48"
+  },
+  "alphaReady": false,
+  "ambiguousUnits": {},
+  "classManifestSha256": "e876a28e4f5088952c4805349c9327cf827139b54fe11db5b784ab3cc0d89fab",
+  "compiledRosterComplete": false,
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "missingUnits": [
+    "PARTY_DUNGEON",
+    "POPULATION",
+    "COMBAT_BOND",
+    "REWARDS"
+  ],
+  "nativeClientObserved": false,
+  "requiredUnits": [
+    "ORIGIN",
+    "CHARACTER_PROFILE",
+    "PARTY_DUNGEON",
+    "POPULATION",
+    "COMBAT_BOND",
+    "EQUIPMENT",
+    "REWARDS",
+    "CAPTURE",
+    "PROFESSION_ECONOMY",
+    "PRESENTATION"
+  ],
+  "runtimeActivated": false,
+  "schema": "origins/corrected-woodland-native-package-gate/1",
+  "scopePackset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+  "sourceRosterComplete": false,
+  "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65",
+  "uncompiledUnits": [],
+  "units": {
+    "CAPTURE": {
+      "adapterSha256": "b67213fa9f3e45f3443004632704a3dcee0f9d989cb3f20e5f9e16bd7d03d74d",
+      "class": "origins.nativeproof.CorrectedCaptureCompositionUnit",
+      "classFiles": {
+        "origins/nativeproof/CorrectedCaptureCompositionUnit$1.class": "a48df64d29f2e90ac51471d5282e379336df8022cd1cd20dc6b13473ec2c5616",
+        "origins/nativeproof/CorrectedCaptureCompositionUnit$2.class": "4efe5f2d0cd0c45b084f3ef571b69255b7ed8b6a53d3604f5c74c61bcebc70d7",
+        "origins/nativeproof/CorrectedCaptureCompositionUnit$Admission.class": "b3e46363c7efdf45577b47e3ab597510efd7f51643a6438f8bfa4afc940c10f7",
+        "origins/nativeproof/CorrectedCaptureCompositionUnit$Proof.class": "8cb5f183b177337cb76c2fa009f20f2d9d1ea3354120ad5086b1681beb1528de",
+        "origins/nativeproof/CorrectedCaptureCompositionUnit.class": "22ce3e14e470166d3d902e2f896e75c580e1285d57a6a8a4c79e4c1157a2d982"
+      },
+      "compiled": true,
+      "source": "wildlife/native/renewable_population/CorrectedCaptureCompositionUnit.java",
+      "sourceSha256": "a565e50ac306fb42b0ad7e39d480773b8657dcfefe906ba0f4679561504f9c9c"
+    },
+    "CHARACTER_PROFILE": {
+      "adapterSha256": "03fbcb1e769eb6ded902aff13357322d5f0d752bb23de9c1b7f99bf2ac15b278",
+      "class": "origins.huntxp.CorrectedCharacterTalentUnit",
+      "classFiles": {
+        "origins/huntxp/CorrectedCharacterTalentUnit$Host.class": "b81a17c24979b1c22d07e1c8a159951745cef9cc80a2995e1719565268061c78",
+        "origins/huntxp/CorrectedCharacterTalentUnit.class": "dcba0b57a8f23e179bc60d1f05798dcc59b06abe738d58a16897c1977e6a7884"
+      },
+      "compiled": true,
+      "source": "wildlife/native/hunt_progression/CorrectedCharacterTalentUnit.java",
+      "sourceSha256": "7e78e497a90f286f06950a99fe1cc0f5f06d890780538e201f28e87446370db8"
+    },
+    "EQUIPMENT": {
+      "adapterSha256": "acea2fa70fe16103c4232850276b0a03d08391b399632d089820a3cd8a1b546d",
+      "class": "origins.equipment.CorrectedEquipmentCompositionUnit",
+      "classFiles": {
+        "origins/equipment/CorrectedEquipmentCompositionUnit$1.class": "98835cadc668b206b4752ad7b2b4558aa5f128c11b2eae19510b0111fdd55b3e",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$2.class": "f242926ea4c8111b3725219fb3d53639e83c647543c8b88c3e9aa507527c14a0",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$3.class": "a0fa6fbe68d2c5cae9b85400a7a581901a0a6c6ca73edc05735093983327d90e",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$4.class": "fca86179ef84f09e296fe0a6c4ae450dc46dfe5ef5de5fbee698d81b421a278e",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$Admission.class": "ced6ede8186bc5d106233819b795ddaae6dbf89d362c80b4ae818f97ad6ebb2b",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$PreparedProof.class": "8cd050d3cd97204b5581fba6946a1ace6b92f5a57e2a37e96a81b87c0e00b1d9",
+        "origins/equipment/CorrectedEquipmentCompositionUnit$Ready.class": "81c49430cf879aac869185c69cd94a5861072a7a2731ac646221ffe87e89555c",
+        "origins/equipment/CorrectedEquipmentCompositionUnit.class": "d34ec905dc906ce01e841492eea20bfdb67888ccc4ba9cd1a388d7ff5bd749ff"
+      },
+      "compiled": true,
+      "source": "equipment/native/CorrectedEquipmentCompositionUnit.java",
+      "sourceSha256": "af7193bd8d6364170e6797f4b0749094203060a76996dfdda579706d705bd768"
+    },
+    "ORIGIN": {
+      "adapterSha256": "a5f5886926b791d91ab89b99f7140f1115fd202e2003b47f1e708f34485f15fc",
+      "class": "origins.nativeproof.CorrectedOriginCompositionUnit",
+      "classFiles": {
+        "origins/nativeproof/CorrectedOriginCompositionUnit$1.class": "1eef6f5d6e4d26cd79fe8613b11f306cd4f9889c1baee16e923014fc59437233",
+        "origins/nativeproof/CorrectedOriginCompositionUnit$2.class": "bb9bdb0b161282ca98d7c2258e3331d41bfb6e2eb6fa989d532e2b40567776eb",
+        "origins/nativeproof/CorrectedOriginCompositionUnit$Admission.class": "de046417bf73df9b1eda68d30e51bbe2d429223ee4d42d4cf0a1918f3c5545a7",
+        "origins/nativeproof/CorrectedOriginCompositionUnit$Proof.class": "8f9537967c2111c8d38963b8378c09cdd82b01529f01354e18cc42e08fbbb8aa",
+        "origins/nativeproof/CorrectedOriginCompositionUnit.class": "a0736adddeaafac2bdb9aa4b2f222c2a69a88d8bd4cabeb9d5dab5afdd0598a9"
+      },
+      "compiled": true,
+      "source": "wildlife/native/renewable_population/CorrectedOriginCompositionUnit.java",
+      "sourceSha256": "5113846256b08b2b95abf64ca1e0289eb2bf1e0687f744f1441867c72ff233ea"
+    },
+    "PRESENTATION": {
+      "adapterSha256": "8f68ce9c3c667cea9009e8bbedb39f9ddce1fd0a6e5cefba837bc976484fc180",
+      "class": "origins.equipment.CorrectedPresentationCompositionUnit",
+      "classFiles": {
+        "origins/equipment/CorrectedPresentationCompositionUnit$Admission.class": "32aff00f5433e988545988e9c667dca3e18dc89dead1d15b6a06f340bdf8f024",
+        "origins/equipment/CorrectedPresentationCompositionUnit$Client.class": "ec11e606f0ae02465f7e747fbd4bdb6a184a841e5898249c22e8250f88dbd38b",
+        "origins/equipment/CorrectedPresentationCompositionUnit$Hud.class": "1a5bd9f90ebd9cdcc6f8e86a8c55f1d2f037dda05def053fa28f4a07b9f757ca",
+        "origins/equipment/CorrectedPresentationCompositionUnit$Offer.class": "198fc48a5c4c39f0837b8b8cfaf1184496d12f9d27998b7005e6a9af54a815ed",
+        "origins/equipment/CorrectedPresentationCompositionUnit$PackState.class": "267834949bb461a3fd52fd174798f156ca562493ff29e646af0ccbc5dcffeb6b",
+        "origins/equipment/CorrectedPresentationCompositionUnit$ProfileContext.class": "fc6fac263ffc171b6e75d285efa04b652b9d90f860ef226b5b09884d7a361a94",
+        "origins/equipment/CorrectedPresentationCompositionUnit$ReadyProof.class": "3771353cf0a9291fa27daa551b7a7ba84292323d96e6c3759fec834a49ec4dff",
+        "origins/equipment/CorrectedPresentationCompositionUnit$SignedHud.class": "ce888136f04cf096216b9e5b2498e0998297a1d96cebedc01474caf87dea9654",
+        "origins/equipment/CorrectedPresentationCompositionUnit$Status.class": "486912c3a361d40da769223fa5934416fc2e3e1e5e8386f62596c49129415b90",
+        "origins/equipment/CorrectedPresentationCompositionUnit$StatusMounted.class": "4d97b562c0be53ea31626f01f2ddc862bdcf80840cd0ecbd707175ee5a356966",
+        "origins/equipment/CorrectedPresentationCompositionUnit.class": "30b8682a33b848e72319495b21d7dd7f84c3e1f35bfed22821503b21f1173a16"
+      },
+      "compiled": true,
+      "source": "equipment/native/CorrectedPresentationCompositionUnit.java",
+      "sourceSha256": "74fd61d16226e922215716c6a6299276e60a465bc7bdbd21d25c025d720f0e9d"
+    },
+    "PROFESSION_ECONOMY": {
+      "adapterSha256": "f76df2c5497353b5dcef07d58df473b0d60c69c2336de5c1886f5dd15aa3df48",
+      "class": "origins.workshop.CorrectedProfessionEconomyUnit",
+      "classFiles": {
+        "origins/workshop/CorrectedProfessionEconomyUnit$1.class": "2645bdfef648c8a62b1b4cc1b3227e40b6052606e514c27e63defec293354330",
+        "origins/workshop/CorrectedProfessionEconomyUnit$2.class": "8f4aff90dd7de51f4e550c4572d5baa06c55d8b14355488617902094e7953306",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Admission.class": "90e8290e108e34352410bc9f3c3d9cb2580c417179751287f1f6f42bec5a947f",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Attachments.class": "90badbe3d92a5452bdccd013886d0f18d55f16486675dfbe975c3010188f9b56",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Proof.class": "0baadd240b92d682ca4abc2dba0a0f84e47b17681e5755e014c56d73f644a80d",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Ready.class": "07929b9fb1bf7979da3e7f3c22b0e8d6f8da74b774bb9922838a5dc7b2a82794",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Runtime.class": "7ee6e02e23e77c21131cf7692ff41481ed95ab7f0f026cc504413cc5afda35dc",
+        "origins/workshop/CorrectedProfessionEconomyUnit$Seat.class": "d834040d12e55355abe2a74fbbd1233683f78e49d33225c3c78fc76446d8547a",
+        "origins/workshop/CorrectedProfessionEconomyUnit.class": "bdf487b7ee560a75b8f381bfbc79257f24e42908c82592bbbfa9ff4cee8d558a"
+      },
+      "compiled": true,
+      "source": "economy/native/workshop/CorrectedProfessionEconomyUnit.java",
+      "sourceSha256": "abee4c611b0f75caeebac517fd5baf588778a69cfea87112b12078c2ea547dfc"
+    }
+  }
+}

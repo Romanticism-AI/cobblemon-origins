@@ -1,0 +1,977 @@
+{
+  "actualPostWriteLocalAndDistrictNativeProof": true,
+  "archive": "a355ec602d4ca1fd155046fe7ddf79977b0d0e6279a168689aee42d38f88e551",
+  "base": "c2e4371ea160c6176a7faffd52f02e732237e6dc554cc6625f75d71c3d936637",
+  "paidMaterialAuthority": false,
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-3.-4.mca": {
+      "nativeAddedBlocks": 828,
+      "packets": [
+        195,
+        196,
+        227,
+        228
+      ],
+      "sourceRegion": "b40bbd3225629bafbffd2b8de0614bb48225afa0fb58cc8ebc6a4f69ba119099",
+      "targetRegion": "f3fe0ece482a5e27a76a16a4c6d3480fae3b33b00c49bdf69ad09428cc615003"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/iceglass-lamp-house/1",
+  "site": {
+    "actualDistrictRoute": {
+      "actualDungeonToLampBedDrySteps": 67,
+      "actualReciprocalBedToDungeonDrySteps": 67,
+      "actualSignedDungeonWaypoint": [
+        -1450,
+        123,
+        -1902
+      ],
+      "unchangedNativeDungeonToLampExits": [
+        [
+          [
+            -1480,
+            132,
+            -1934
+          ],
+          62
+        ],
+        [
+          [
+            -1487,
+            132,
+            -1938
+          ],
+          73
+        ],
+        [
+          [
+            -1487,
+            132,
+            -1939
+          ],
+          74
+        ]
+      ]
+    },
+    "actualF014StaticNiche": {
+      "actualBboxRecheckRequired": true,
+      "actualBedFeet": [
+        -1481,
+        133,
+        -1938
+      ],
+      "actualExits": [
+        {
+          "actualReciprocalDrySteps": 5,
+          "exactRationalClearEyeRay": true,
+          "feet": [
+            -1480,
+            132,
+            -1934
+          ]
+        },
+        {
+          "actualReciprocalDrySteps": 6,
+          "exactRationalClearEyeRay": true,
+          "feet": [
+            -1487,
+            132,
+            -1938
+          ]
+        },
+        {
+          "actualReciprocalDrySteps": 7,
+          "exactRationalClearEyeRay": true,
+          "feet": [
+            -1487,
+            132,
+            -1939
+          ]
+        }
+      ],
+      "actualRoofContacts": [
+        [
+          [
+            -1482,
+            142,
+            -1939
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1482,
+            142,
+            -1938
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1482,
+            142,
+            -1937
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1481,
+            143,
+            -1939
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1481,
+            143,
+            -1938
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1481,
+            143,
+            -1937
+          ],
+          {
+            "Name": "minecraft:spruce_planks"
+          }
+        ],
+        [
+          [
+            -1480,
+            145,
+            -1939
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1480,
+            145,
+            -1938
+          ],
+          {
+            "Name": "minecraft:dark_oak_planks"
+          }
+        ],
+        [
+          [
+            -1480,
+            145,
+            -1937
+          ],
+          {
+            "Name": "minecraft:dark_oak_planks"
+          }
+        ]
+      ],
+      "actualSupport": [
+        [
+          [
+            -1482,
+            132,
+            -1939
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ],
+        [
+          [
+            -1482,
+            132,
+            -1938
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ],
+        [
+          [
+            -1482,
+            132,
+            -1937
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            -1481,
+            132,
+            -1939
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ],
+        [
+          [
+            -1481,
+            132,
+            -1938
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            -1481,
+            132,
+            -1937
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ],
+        [
+          [
+            -1480,
+            132,
+            -1939
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            -1480,
+            132,
+            -1938
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ],
+        [
+          [
+            -1480,
+            132,
+            -1937
+          ],
+          {
+            "Name": "minecraft:stone_bricks"
+          }
+        ]
+      ],
+      "actualThreeBlockAirEnvelope": [
+        [
+          -1482,
+          133,
+          -1939
+        ],
+        [
+          -1482,
+          134,
+          -1939
+        ],
+        [
+          -1482,
+          135,
+          -1939
+        ],
+        [
+          -1482,
+          133,
+          -1938
+        ],
+        [
+          -1482,
+          134,
+          -1938
+        ],
+        [
+          -1482,
+          135,
+          -1938
+        ],
+        [
+          -1482,
+          133,
+          -1937
+        ],
+        [
+          -1482,
+          134,
+          -1937
+        ],
+        [
+          -1482,
+          135,
+          -1937
+        ],
+        [
+          -1481,
+          133,
+          -1939
+        ],
+        [
+          -1481,
+          134,
+          -1939
+        ],
+        [
+          -1481,
+          135,
+          -1939
+        ],
+        [
+          -1481,
+          133,
+          -1938
+        ],
+        [
+          -1481,
+          134,
+          -1938
+        ],
+        [
+          -1481,
+          135,
+          -1938
+        ],
+        [
+          -1481,
+          133,
+          -1937
+        ],
+        [
+          -1481,
+          134,
+          -1937
+        ],
+        [
+          -1481,
+          135,
+          -1937
+        ],
+        [
+          -1480,
+          133,
+          -1939
+        ],
+        [
+          -1480,
+          134,
+          -1939
+        ],
+        [
+          -1480,
+          135,
+          -1939
+        ],
+        [
+          -1480,
+          133,
+          -1938
+        ],
+        [
+          -1480,
+          134,
+          -1938
+        ],
+        [
+          -1480,
+          135,
+          -1938
+        ],
+        [
+          -1480,
+          133,
+          -1937
+        ],
+        [
+          -1480,
+          134,
+          -1937
+        ],
+        [
+          -1480,
+          135,
+          -1937
+        ]
+      ],
+      "district": "Iceglass Relay",
+      "family": "F014",
+      "level": 7,
+      "nativeSpeciesBehaviorApproved": false,
+      "niche": "abandoned sheltered lamp niches",
+      "runtimeActivated": false,
+      "species": "litwick",
+      "staticGeometryCandidateOnly": true,
+      "temperament": "defensive"
+    },
+    "actualNativeAddedBlocks": 828,
+    "actualRootedNativeBlocks": 828,
+    "architecture": "Abandoned human mountain relay station with gabled snow roof, ruined southwest wing and copper beacon tower",
+    "centerXZ": [
+      -1480,
+      -1939
+    ],
+    "floorY": 132,
+    "localTopology": {
+      "actualBoundaryStances": 175,
+      "actualProtectedAndBoundaryTerminals": 215,
+      "changedPriorDistances": 0,
+      "lostOutsideRockFootprint": 0,
+      "newReachableD8SupportProbes": 648,
+      "newReachableStances": 2034,
+      "newlyReachableStances": 81,
+      "oldReachableStances": 2081,
+      "orderedPriorPairsExact": 46225
+    },
+    "materials": {
+      "minecraft:calcite": 4,
+      "minecraft:copper_block": 16,
+      "minecraft:dark_oak_planks": 76,
+      "minecraft:deepslate_bricks": 81,
+      "minecraft:polished_tuff": 84,
+      "minecraft:sea_lantern": 6,
+      "minecraft:snow_block": 40,
+      "minecraft:spruce_planks": 109,
+      "minecraft:stone_bricks": 234,
+      "minecraft:tuff": 84,
+      "minecraft:tuff_bricks": 94
+    },
+    "name": "Iceglass Lamp House",
+    "nativeRootColumns": [
+      [
+        -1486,
+        -1942
+      ],
+      [
+        -1486,
+        -1941
+      ],
+      [
+        -1486,
+        -1940
+      ],
+      [
+        -1486,
+        -1939
+      ],
+      [
+        -1486,
+        -1938
+      ],
+      [
+        -1486,
+        -1937
+      ],
+      [
+        -1486,
+        -1936
+      ],
+      [
+        -1486,
+        -1935
+      ],
+      [
+        -1485,
+        -1942
+      ],
+      [
+        -1485,
+        -1941
+      ],
+      [
+        -1485,
+        -1940
+      ],
+      [
+        -1485,
+        -1939
+      ],
+      [
+        -1485,
+        -1938
+      ],
+      [
+        -1485,
+        -1937
+      ],
+      [
+        -1485,
+        -1936
+      ],
+      [
+        -1485,
+        -1935
+      ],
+      [
+        -1484,
+        -1942
+      ],
+      [
+        -1484,
+        -1941
+      ],
+      [
+        -1484,
+        -1940
+      ],
+      [
+        -1484,
+        -1939
+      ],
+      [
+        -1484,
+        -1938
+      ],
+      [
+        -1484,
+        -1937
+      ],
+      [
+        -1484,
+        -1936
+      ],
+      [
+        -1484,
+        -1935
+      ],
+      [
+        -1483,
+        -1942
+      ],
+      [
+        -1483,
+        -1941
+      ],
+      [
+        -1483,
+        -1940
+      ],
+      [
+        -1483,
+        -1939
+      ],
+      [
+        -1483,
+        -1938
+      ],
+      [
+        -1483,
+        -1937
+      ],
+      [
+        -1483,
+        -1936
+      ],
+      [
+        -1483,
+        -1935
+      ],
+      [
+        -1482,
+        -1942
+      ],
+      [
+        -1482,
+        -1941
+      ],
+      [
+        -1482,
+        -1940
+      ],
+      [
+        -1482,
+        -1939
+      ],
+      [
+        -1482,
+        -1938
+      ],
+      [
+        -1482,
+        -1937
+      ],
+      [
+        -1482,
+        -1936
+      ],
+      [
+        -1482,
+        -1935
+      ],
+      [
+        -1481,
+        -1942
+      ],
+      [
+        -1481,
+        -1941
+      ],
+      [
+        -1481,
+        -1940
+      ],
+      [
+        -1481,
+        -1939
+      ],
+      [
+        -1481,
+        -1938
+      ],
+      [
+        -1481,
+        -1937
+      ],
+      [
+        -1481,
+        -1936
+      ],
+      [
+        -1481,
+        -1935
+      ],
+      [
+        -1480,
+        -1942
+      ],
+      [
+        -1480,
+        -1941
+      ],
+      [
+        -1480,
+        -1940
+      ],
+      [
+        -1480,
+        -1939
+      ],
+      [
+        -1480,
+        -1938
+      ],
+      [
+        -1480,
+        -1937
+      ],
+      [
+        -1480,
+        -1936
+      ],
+      [
+        -1480,
+        -1935
+      ],
+      [
+        -1479,
+        -1942
+      ],
+      [
+        -1479,
+        -1941
+      ],
+      [
+        -1479,
+        -1940
+      ],
+      [
+        -1479,
+        -1939
+      ],
+      [
+        -1479,
+        -1938
+      ],
+      [
+        -1479,
+        -1937
+      ],
+      [
+        -1479,
+        -1936
+      ],
+      [
+        -1479,
+        -1935
+      ],
+      [
+        -1478,
+        -1942
+      ],
+      [
+        -1478,
+        -1941
+      ],
+      [
+        -1478,
+        -1940
+      ],
+      [
+        -1478,
+        -1939
+      ],
+      [
+        -1478,
+        -1938
+      ],
+      [
+        -1478,
+        -1937
+      ],
+      [
+        -1478,
+        -1936
+      ],
+      [
+        -1478,
+        -1935
+      ],
+      [
+        -1477,
+        -1942
+      ],
+      [
+        -1477,
+        -1941
+      ],
+      [
+        -1477,
+        -1940
+      ],
+      [
+        -1477,
+        -1939
+      ],
+      [
+        -1477,
+        -1938
+      ],
+      [
+        -1477,
+        -1937
+      ],
+      [
+        -1477,
+        -1936
+      ],
+      [
+        -1477,
+        -1935
+      ],
+      [
+        -1476,
+        -1942
+      ],
+      [
+        -1476,
+        -1941
+      ],
+      [
+        -1476,
+        -1940
+      ],
+      [
+        -1476,
+        -1939
+      ],
+      [
+        -1476,
+        -1938
+      ],
+      [
+        -1476,
+        -1937
+      ],
+      [
+        -1476,
+        -1936
+      ],
+      [
+        -1476,
+        -1935
+      ],
+      [
+        -1475,
+        -1942
+      ],
+      [
+        -1475,
+        -1941
+      ],
+      [
+        -1475,
+        -1940
+      ],
+      [
+        -1475,
+        -1939
+      ],
+      [
+        -1475,
+        -1938
+      ],
+      [
+        -1475,
+        -1937
+      ],
+      [
+        -1475,
+        -1936
+      ],
+      [
+        -1475,
+        -1935
+      ],
+      [
+        -1474,
+        -1942
+      ],
+      [
+        -1474,
+        -1941
+      ],
+      [
+        -1474,
+        -1940
+      ],
+      [
+        -1474,
+        -1939
+      ],
+      [
+        -1474,
+        -1938
+      ],
+      [
+        -1474,
+        -1937
+      ],
+      [
+        -1474,
+        -1936
+      ],
+      [
+        -1474,
+        -1935
+      ],
+      [
+        -1473,
+        -1941
+      ],
+      [
+        -1473,
+        -1940
+      ],
+      [
+        -1473,
+        -1939
+      ],
+      [
+        -1473,
+        -1938
+      ],
+      [
+        -1473,
+        -1937
+      ],
+      [
+        -1473,
+        -1936
+      ],
+      [
+        -1472,
+        -1941
+      ],
+      [
+        -1472,
+        -1940
+      ],
+      [
+        -1472,
+        -1939
+      ],
+      [
+        -1472,
+        -1938
+      ],
+      [
+        -1472,
+        -1937
+      ],
+      [
+        -1472,
+        -1936
+      ],
+      [
+        -1471,
+        -1941
+      ],
+      [
+        -1471,
+        -1940
+      ],
+      [
+        -1471,
+        -1939
+      ],
+      [
+        -1471,
+        -1938
+      ],
+      [
+        -1471,
+        -1937
+      ],
+      [
+        -1471,
+        -1936
+      ],
+      [
+        -1470,
+        -1941
+      ],
+      [
+        -1470,
+        -1940
+      ],
+      [
+        -1470,
+        -1939
+      ],
+      [
+        -1470,
+        -1938
+      ],
+      [
+        -1470,
+        -1937
+      ],
+      [
+        -1470,
+        -1936
+      ]
+    ],
+    "realm": "articuno"
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}
