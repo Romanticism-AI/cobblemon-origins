@@ -28,6 +28,9 @@ public final class CorrectedWoodlandRuntimeComposition {
   void join(MinecraftServer server,class_3222 player,Token active);
   void leave(MinecraftServer server,class_3222 player,Token active);
   void tick(MinecraftServer server,Token active);
+  /** Independently verified actual unit is fully armed after first synchronous
+   * active tick, while zero clients have entered. A default cannot authorize. */
+  boolean activated(Token active);
   void retire();
  }
  public interface Operator{
@@ -92,7 +95,13 @@ public final class CorrectedWoodlandRuntimeComposition {
    ServerPlayConnectionEvents.DISCONNECT.register((handler,nativeServer)->{if(nativeServer==s&&c.live.get())c.leave(handler.method_32311());});
    ServerTickEvents.END_SERVER_TICK.register(nativeServer->{if(nativeServer==s&&c.live.get())c.tick();});
    if(!c.exactCurrent())throw new IllegalStateException("composition changed before final activation");
-   c.live.set(true);return c;
+   // Same game-thread call: no JOIN or main tick may interleave after token
+   // issue but before every unit has actually completed its first activation.
+   c.live.set(true);c.tick();
+   if(!c.live.get()||s.method_3788()!=0||!c.exactCurrent())throw new IllegalStateException("corrected zero-client first activation failed");
+   for(var k:Kind.values())if(!units.get(k).activated(c.token))throw new IllegalStateException("unit did not arm "+k);
+   if(!c.exactCurrent())throw new IllegalStateException("corrected activation receipt changed");
+   return c;
   }catch(RuntimeException|LinkageError failed){c.retire();return null;}
  }
 }

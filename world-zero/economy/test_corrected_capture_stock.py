@@ -1,0 +1,72 @@
+"""Synthetic signed lifecycle on real SQLite; no actual Cobblemon mutation."""
+from pathlib import Path
+from uuid import UUID
+from tempfile import TemporaryDirectory
+from hmac import digest
+from dataclasses import replace
+import unittest,os,sys
+WORLD=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(WORLD/p) for p in ('','economy','runtime','continental','platform','qa','fishing')]
+import corrected_capture_stock as s
+from corrected_owner_fence import LANES,DOMAIN,WOODLAND,GEOMETRY,PACKSET
+U=lambda n:str(UUID(int=n))
+H=lambda n:format(n,'064x')
+class Host:
+ def __init__(self):self.state=s.Snapshot(U(1),U(2),'Articuno',3,1,1,0,None,(None,)*41,(0,0,0,0))
+ def snapshot(self,*a):return self.state
+ def current_authenticated(self,*a):return True
+ def exclusive_native_freeze(self,*a):return True
+ def independently_durable_lane_commit(self,r):return self.ledger.durable(r.plan)==r
+ def fresh_corrected_stock(self,*a):return True
+ def exact_corrected_nursery_hit(self,*a):return True
+ def exact_corrected_stock_preflight(self,*a):return True
+ def exact_corrected_capture_seat(self,*a):return H(800)
+ def exact_corrected_stock_started(self,*a):return True
+ def actual_corrected_stock_receipt(self,*a):return self.wire
+ def exact_corrected_stock_same_file(self,*a):return True
+class Test(unittest.TestCase):
+ def test_real_sqlite_synthetic_recipe_and_paid_projectile(self):
+  # This construction is exclusively a synthetic test; the public constructor
+  # requires exact geometry and actual provider/JAR bytes.
+  b=object.__new__(s.Book);b.stage=WOODLAND;b.geometry=GEOMETRY[WOODLAND];b.packset=PACKSET;b.identity=H(20)
+  b.nodes={f'n{i}':dict(realm='Articuno',resource=s.APR if i<4 else s.RAW) for i in range(5)}
+  key={k:bytes([100+i])*32 for i,k in enumerate(('registry','hit','native','debit','ball'))}
+  lane={k:bytes([i+1])*32 for i,k in enumerate(sorted(LANES))};host=Host()
+  with TemporaryDirectory() as d:
+   f=s.CorrectedOwnerFenceJournal(Path(d)/'fence',U(2),U(4),b.stage,b.geometry,b.packset,lane,b'Z'*32,host)
+   reg=s.sign(s.REGISTRY,dict(scope=s.mode_scope(f),source=b.identity,units={x:H(i+1) for i,x in enumerate(s.ITEMS)},modeUnit=s.MODE_UNIT),key['registry'])
+   j=s.Journal(Path(d)/'stock',b,f,*reg,key,create=True);host.ledger=j;j.enroll(host,U(1))
+   def apply(action,source,nonce,tick,rev,target=None):
+    nonlocal j
+    o=s.order(b,host.state,nonce,action,source,0,tick,target,j.units)
+    p=s.Plan(b.stage,b.geometry,b.packset,U(2),U(4),U(1),U(3),nonce,'CAPTURE_STOCK',rev,tick,tick+80,s.intent(b,o))
+    j.prepare(host,p,o);seal=digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\0'+s.canonical(p.body()),'sha256');f.reserve(p,seal,tick)
+    if target:
+     raw,tag=j.reservation_wire(p);body=s.auth(raw,tag,key['ball'],s.RESERVATION);self.assertEqual(body['ballReservation'],UUID(nonce).hex)
+     seat=j.bind_original(host,p,UUID(int=500).hex,UUID(int=501).hex)
+    f.start(p,seal,tick);j.start(host,p)
+    if target:
+     raw,tag=s.sign(s.DEBIT,dict(seat,projectile=UUID(int=502).hex,throwTick=tick+1,selected=0,beforeCount=4,afterCount=3),key['debit'])
+     with self.assertRaises(ValueError):j.debit(p,raw,b'x'*32)
+     j.debit(p,raw,tag)
+    r,_=j._row(p);saved=tick+40 if action in ('blacksmith_refine','artisan_assemble') else tick+1
+    fields=j.fields(p,o,r,saved);host.wire=s.sign(s.NATIVE,dict(fields,nativeFileSha=H(1000+rev)),key['native']);host.state=o.after
+    receipt=j.recover(host,p);self.assertEqual(j.recover(host,p),receipt)
+    if target:
+     with self.assertRaises(ValueError):j.paid_use(p)
+    j.close();j=s.Journal(Path(d)/'stock',b,f,*reg,key);host.ledger=j;self.assertEqual(j.durable(p),receipt)
+    f.settle(receipt,digest(lane['CAPTURE_STOCK'],DOMAIN+b'SETTLE\0'+s.canonical(receipt.body()),'sha256'))
+    if target:self.assertEqual(j.paid_use(p)['projectile'],UUID(int=502).hex)
+   for i in range(5):
+    for n in range(3):
+     t=100+i*60+n*6;nonce=U(100+i*3+n);raw,tag=s.sign(s.HIT,dict(scope=s.mode_scope(f),source=b.identity,actor=U(1),session=U(3),event=nonce,node=f'n{i}',marker=U(900+i),tick=t),key['hit']);src=j.nursery_hit(host,raw,tag)
+    apply('harvest_apricorn' if i<4 else 'harvest_raw_copper',src,nonce,t,i+1)
+   self.assertEqual(host.state.credits,(4,1,0,0));apply('blacksmith_refine',H(31),U(200),400,6)
+   apply('artisan_assemble',H(32),U(201),460,7);self.assertEqual(host.state.credits,(0,0,0,4))
+   apply('ball_throw',H(33),U(202),520,8,s.Target('fixture/bed-01',1,s.MODE_UNIT));self.assertEqual(host.state.credits,(0,0,0,3))
+   j.close();f.close()
+ def test_actual_source_if_supplied(self):
+  env=['ORIGINS_CORRECTED_WOODLAND','ORIGINS_CORRECTED_PROVIDER_CONTAINER','ORIGINS_CORRECTED_COBBLEMON']
+  if not all(os.getenv(k) for k in env):self.skipTest('exact source files not supplied')
+  b=s.Book(*(Path(os.environ[k]).read_bytes() for k in env));self.assertEqual(len(b.nodes),15)
+if __name__=='__main__':unittest.main()
