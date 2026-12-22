@@ -23,7 +23,8 @@ class Journal:
    self.pop._gate(now);old=self.pop.j.db.execute('SELECT raw,mac,plan,lane_tag,phase,ack,ack_mac FROM corrected_capture_request WHERE request=?',(v['request'],)).fetchone()
    if old is None:
     last=self.pop.physical.latest_locked(v['slot']);need((last is None and v['generation']==1)or(last is not None and last['state']=='retired' and last['readyAt']<=now and last['generation']+1==v['generation']),'physical slot no longer available')
-    need(not self.pop.j.db.execute("SELECT 1 FROM corrected_capture_generation WHERE state<>'retired' AND json_extract(CAST(prepared AS TEXT),'$[1].actor')=?",(v['actor'],)).fetchone(),'another unresolved native capture')
+    for pr,pt in self.pop.j.db.execute("SELECT prepared,prepared_mac FROM corrected_capture_generation WHERE state<>'retired'"):
+     need(auth(pr,pt,self.pop.keys['prepared'],PREPARED)['actor']!=v['actor'],'another unresolved native capture')
     if self.pop.custody is not None:need(all(x['actor']!=v['actor'] for x in self.pop.custody.pending_locked(now)),'prior actual owned custody clear unresolved')
   if old is not None:
    need(old[:2]==(raw,macstr(tag)),'different actual repeated player request');q=json.loads(old[2]);q.pop('schema');plan=Plan(**q);lane_tag=old[3]
