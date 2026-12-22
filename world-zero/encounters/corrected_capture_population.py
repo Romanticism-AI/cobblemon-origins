@@ -27,6 +27,7 @@ MREMOVED='ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-ORIGINAL-REMOVAL-V1'
 FLUSH='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-SAVE-FLUSH-V1'
 STORE='ORIGINS-STAGE33-CORRECTED-CAPTURE-ONLINE-STORE-SAVE-V1'
 SAVED='ORIGINS-STAGE33-CORRECTED-CAPTURE-SAVED-RETIREMENT-V1'
+PENDING_OWNED='ORIGINS-STAGE33-CORRECTED-CAPTURE-PENDING-OWNED-ROSTER-V1'
 SEAT={'scope','slot','generation','actor','session','entity','pokemon','ballReservation','paidBallProofSha','unitFingerprint','ballItem','witness'}
 SITE={'species','family','realm','level','region','witness','mode','retentionProofSha'}
 BASE={'scope','slot','generation','entity','pokemon','ballReservation','paidBallProofSha','unitFingerprint','ballItem'}|SITE
@@ -97,6 +98,18 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             self.physical.reserve_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),now)
             self.j.db.execute("INSERT INTO corrected_capture_generation(slot,generation,state,stock_plan,prepared,prepared_mac) VALUES(?,?,'prepared',?,?,?)",(v['slot'],v['generation'],canonical(stock_plan.body()),raw,macstr(tag)))
         return digest(raw)
+    def pending_owned_roster(self,now):
+        """Independent durable unresolved target UUID snapshot for native
+        owner release/trade/battle fail-closed across host reconnect/restart."""
+        with self.j.txn():
+            self._gate(now);rows=[]
+            for slot,gen in self.j.db.execute("SELECT slot,generation FROM corrected_capture_generation WHERE state<>'retired' ORDER BY slot,generation"):
+                r,p=self._row(slot,gen);rows.append(dict(slot=slot,generation=gen,actor=p['actor'],pokemon=p['pokemon'],state=r[0],preparedSha=digest(r[2]),boundSha=None if r[5] is None else digest(r[5])))
+            need(len(rows)<=40 and len({r['pokemon'] for r in rows})==len(rows),'ambiguous corrected capture pending custody')
+            return wrap(PENDING_OWNED,dict(scope=self.scope,observed=now,expires=now+20,rows=rows),self.keys['witness'])
+    def pending_owned(self,pokemon,now):
+        hexid(pokemon);raw,tag=self.pending_owned_roster(now);v=auth(raw,tag,self.keys['witness'],PENDING_OWNED)
+        return any(r['pokemon']==pokemon for r in v['rows'])
     def prepared_exact(self,slot,generation,prepared_sha,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation)
