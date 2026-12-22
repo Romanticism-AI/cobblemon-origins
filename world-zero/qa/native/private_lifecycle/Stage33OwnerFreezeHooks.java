@@ -27,6 +27,14 @@ public final class Stage33OwnerFreezeHooks {
         // An unresolved mutation remains quarantined, never silently reopened by adapter retirement.
         if(HOSTS.get(s)==f&&!f.anyFrozen())HOSTS.remove(s);
     }
+    /** Public read-only readiness observation. Cannot create, attach, or
+     * replace a fence; the existing independently reviewed exact runtime must
+     * already have installed this specific server/world/deployment identity. */
+    public static synchronized boolean installedExact(MinecraftServer s,UUID deployment,UUID world,String activeRuntime){
+        if(s==null||!s.method_18854())return false;
+        var f=HOSTS.get(s);var scope=new Stage33RuntimeComposition.Scope(deployment,world,Stage33RuntimeComposition.STAGE,Stage33RuntimeComposition.GEOMETRY,Stage33RuntimeComposition.PACKSET,activeRuntime);
+        return f!=null&&scope.valid()&&f.accepts(s,scope);
+    }
     private static Stage33NativeOwnerFence lookup(class_1657 player){
         if(!(player instanceof class_3222 p)||p.method_37908()==null)return null;
         var s=p.method_37908().method_8503();if(s==null||!s.method_18854())return null;

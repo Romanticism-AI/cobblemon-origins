@@ -159,6 +159,9 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
             host.uncertain(p);return null;
         }
     }
+    void abandon(Prepared p){
+        if(p!=null&&world.method_8503().method_18854()&&pending.remove(p.permit.run(),p)){attempted.add(p.permit.run());host.uncertain(p);}
+    }
     boolean ready(Bound b){try{
         if(closed||b==null||bounds.get(b.prepared.permit.run())!=b||!host.durableBound(b,world.method_8510())||!exactActors(b.prepared.permit,b.prepared.actors,world.method_8510())||!sameSessions(b.prepared)||!raw(b.prepared.selected)||!aliases(b.prepared,true))return false;
         for(int i=0;i<b.entities().size();i++)if(!specimen(world,b.prepared.selected.profiles().get(i),b.entities().get(i),true))return false;

@@ -1,0 +1,132 @@
+{
+  "archive": "654101c2306abc00f32a5e28db9e0a7a43e2f22692ce84063c2eeaa02dd2f907",
+  "base": "ffd3e9faaafc5cabbcdbbc778c01ef3d0257aad78e0055f2718bb33364b1d259",
+  "changes": {
+    "dryMaterialChanged": 900,
+    "solidToAir": 611,
+    "solidToWater": 1159
+  },
+  "pools": [
+    {
+      "center": [
+        -2321,
+        164,
+        -1460
+      ],
+      "depthRange": [
+        1,
+        2
+      ],
+      "outerEcotoneColumns": 80,
+      "pool": "Rimeglass Riffle",
+      "runtimeActivated": false,
+      "shoreColumns": 72,
+      "sourceCells": 324,
+      "staticSourceOnly": true,
+      "surfaceY": 164,
+      "waterBounds": [
+        -2332,
+        -1466,
+        -2312,
+        -1454
+      ],
+      "waterColumns": 194
+    },
+    {
+      "center": [
+        -1551,
+        105,
+        -2611
+      ],
+      "depthRange": [
+        1,
+        3
+      ],
+      "outerEcotoneColumns": 88,
+      "pool": "Hollowice Tarn",
+      "runtimeActivated": false,
+      "shoreColumns": 80,
+      "sourceCells": 493,
+      "staticSourceOnly": true,
+      "surfaceY": 105,
+      "waterBounds": [
+        -1562,
+        -2618,
+        -1540,
+        -2604
+      ],
+      "waterColumns": 250
+    },
+    {
+      "center": [
+        880,
+        72,
+        438
+      ],
+      "depthRange": [
+        1,
+        2
+      ],
+      "outerEcotoneColumns": 88,
+      "pool": "Willowreed Oxbow",
+      "runtimeActivated": false,
+      "shoreColumns": 80,
+      "sourceCells": 342,
+      "staticSourceOnly": true,
+      "surfaceY": 72,
+      "waterBounds": [
+        869,
+        431,
+        891,
+        445
+      ],
+      "waterColumns": 207
+    }
+  ],
+  "regions": {
+    "region/r.-4.-6.mca": {
+      "dryMaterialChanged": 322,
+      "packets": [
+        926,
+        927,
+        958,
+        959
+      ],
+      "solidToAir": 210,
+      "solidToWater": 493,
+      "sourceRegion": "cc5453c20ab3127a9a94ac8a399e6d7a34c69d53db4ef4b49253cebfea20d9c4",
+      "targetRegion": "33c62213b6fa3eb6324565a7f757f2838a9f653a28dd867a34310195e14e7cde"
+    },
+    "region/r.-5.-3.mca": {
+      "dryMaterialChanged": 266,
+      "packets": [
+        142,
+        143,
+        174,
+        175
+      ],
+      "solidToAir": 194,
+      "solidToWater": 324,
+      "sourceRegion": "810d95916a55135a1a6475457bbabf4b08e7014c581fc0812b164e1151be6db7",
+      "targetRegion": "fd3f8ad4ba6928b2e781aa6a4205fd013e8a723784c9499c247a8da93413a41e"
+    },
+    "region/r.1.0.mca": {
+      "dryMaterialChanged": 312,
+      "packets": [
+        854,
+        855,
+        886,
+        887
+      ],
+      "solidToAir": 207,
+      "solidToWater": 342,
+      "sourceRegion": "a1163cb14d6e23c04fc42d8ba90b27b18489db5e9b30f05be8683750eaf86359",
+      "targetRegion": "ee3887938b0d7025d5a310e80531ab1e52224a9fa30d4d5f60ca78a7e0781442"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/macro-habitat-pools/1",
+  "sourceCells": 1159,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

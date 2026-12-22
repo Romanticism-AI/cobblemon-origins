@@ -1,0 +1,24 @@
+"""Synthetic complete stopped export fixtures only, not a native cleanup."""
+from test_selected_guardian_journal import Test as SelectedFixture,uid,key,sign
+from selected_guardian_retirement import *
+from test_saved_absence import root,compound,integer,long,region,ordinary,pokemon
+from uuid import UUID
+import tempfile,gzip,unittest
+class Test(SelectedFixture):
+    def test_complete_absence_and_retirement(self):
+        v=self.prepare('reedglass','solo');now=v['started']+5
+        authority=Retirement(self.j,key(81),key(82),explicit=True)
+        flush=dict(scope=self.scope,run=v['run'],nonce=v['nonce'],permitSha=v['permitSha'],reason='loss',seats=v['seats'],specimens=v['specimens'],removed=now-1,saved=now,boot=uid(900000),safeOriginalSeatsSha='a'*64)
+        raw,tag=sign(FLUSH,flush,key(81))
+        with tempfile.TemporaryDirectory() as t:
+            path=Path(t);path.chmod(0o700);(path/'entities').mkdir();f=path/'entities/r.0.0.mca'
+            level=gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',now))));(path/'level.dat').write_bytes(level)
+            def snap(rows):
+                f.write_bytes(region(rows));m=canonical(dict(schema=SNAPSHOT,scope=self.scope,flushSha=digest(raw),levelSha256=digest(level),entityRegions={'entities/r.0.0.mca':digest(f.read_bytes())}))
+                return m,hmac.digest(key(82),m,'sha256').hex()
+            bad=snap([pokemon(UUID(int=77),UUID(hex=v['specimens'][0][1]))])
+            with self.assertRaises(ValueError):authority.authorize(path,raw,tag,*bad,now)
+            good=snap([ordinary(UUID(int=77))])
+            r,rt=authority.authorize(path,raw,tag,*good,now)
+            self.assertEqual(self.j.retire(r,rt,now),'retired')
+if __name__=='__main__':unittest.main()

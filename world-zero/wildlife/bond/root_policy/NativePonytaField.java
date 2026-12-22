@@ -87,6 +87,8 @@ final class NativePonytaField{
             if(gate!=null&&t%10==0&&lastVisual!=t){lastVisual=t;emit(s,gate.line);}
             return stride.snapshot(server,world,actor,s,t)!=null;
         }catch(RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;connection=null;}}
+    record GateView(NativePonytaField issuer,NativeSouthernDirect.Scope scope,Gate gate,int tick){}
+    GateView gateView(MinecraftServer s,class_3218 w,class_3222 p,NativeSouthernDirect.Scope expected,int t){if(server!=s||world!=w||actor!=p||busy||!live(t)||last!=t||bound==null||!bound.same(expected)||!scope(expected,t)||gate!=null&&(t>=gate.until||!legalLine(expected,gate.line)))return null;return new GateView(this,bound,gate,t);}
     private static Body body(PokemonEntity e){var b=e.method_5829();return new Body(new V(b.field_1323,b.field_1322,b.field_1321),new V(b.field_1320,b.field_1325,b.field_1324));}
     private boolean wild(PokemonEntity e){if(e==null||e.method_37908()!=world||!e.method_5805()||e.method_31481()||world.method_14190(e.method_5667())!=e||e.getBattleId()!=null||e.isBattling()||e.isBattleClone())return false;
         var p=e.getPokemon();return p!=null&&p.getUuid()!=null&&!p.getUuid().equals(new UUID(0,0))&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&!p.isNPCOwned()&&p.getOwnerUUID()==null&&p.getOriginalTrainer()==null&&p.getStoreCoordinates().get()==null&&p.getCurrentHealth()>0;}

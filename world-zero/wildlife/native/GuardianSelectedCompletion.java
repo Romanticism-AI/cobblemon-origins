@@ -91,5 +91,8 @@ final class GuardianSelectedCompletion {
         for(int i=0;i<frozenReturns.length;i++)if(frozenReturns[i]!=null&&!publishedReturns[i])try{if(host.publish(frozenReturns[i].clone(),GuardianMultiReviewReceipt.mac(key,frozenReturns[i]))){publishedReturns[i]=true;changed=true;}}catch(RuntimeException|LinkageError ignored){}
         return changed;
     }
+    boolean belongs(GuardianSelectedBattleSession.Terminal t){return terminal==t;}
+    synchronized boolean hasPending(){if(closed)return false;if(frozenEgg!=null&&!eggPublished)return true;for(int i=0;i<frozenReturns.length;i++)if(frozenReturns[i]!=null&&!publishedReturns[i])return true;return false;}
+    synchronized boolean completePublished(){for(boolean p:publishedReturns)if(!p)return false;return egg==null||eggPublished;}
     synchronized void close(){closed=true;Arrays.fill(key,(byte)0);}
 }

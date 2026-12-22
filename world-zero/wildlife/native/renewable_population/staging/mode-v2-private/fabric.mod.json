@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "origins-mode-v2-private",
+  "version": "0.0.0-off",
+  "name": "ORIGINS Stage33 Mode V2 private candidate (OFF)",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "origins.nativeproof.ModeV2FabricEntrypoint"
+    ]
+  },
+  "mixins": [
+    "origins.mode-v2-private.OFF.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "0.20.1",
+    "minecraft": "1.21.1",
+    "fabric-api": "0.116.19+1.21.1",
+    "cobblemon": "1.8.4+1.21.1",
+    "java": ">=21"
+  }
+}

@@ -15,7 +15,7 @@ class Test(unittest.TestCase):
         self.j=self.open()
     def tearDown(self):self.j.close();self.t.cleanup()
     def open(self):return SelectedJournal(self.path,self.approval,self.mac,key(99),self.keys,self.now,explicit=True)
-    def prepare(self,site='reedglass',mode='solo',offset=0,run_offset=None,start_offset=None):
+    def prepare(self,site='reedglass',mode='solo',offset=0,run_offset=None,start_offset=None,on_admit=None):
         run_offset=offset if run_offset is None else run_offset;start_offset=offset if start_offset is None else start_offset
         start=self.now+1+start_offset;roster=[dict(actor=uid(1+offset),session=uid(2+offset),lead=uid(3+offset),realm='zapdos',level=10,root='F003',species='cobblemon:magikarp',className='Warrior',profileProofSha='5'*64)]
         if mode=='pair':roster.append(dict(actor=uid(4+offset),session=uid(5+offset),lead=uid(6+offset),realm='zapdos',level=10,root='F036',species='cobblemon:bulbasaur',className='Mage',profileProofSha='6'*64))
@@ -23,7 +23,8 @@ class Test(unittest.TestCase):
         p=dict(scope=self.scope,run=uid(100+run_offset),site=site,mode=mode,nonce=uid(101+run_offset),seats=seats,issued=start,expires=start+120)
         raw,tag=sign(PERMIT,p,self.keys['permit'])
         a=dict(scope=self.scope,run=p['run'],site=site,mode=mode,nonce=p['nonce'],roster=roster,observed=start,surveyProofSha='7'*64,nativeAuthProofSha='8'*64,currentPuzzleProofSha='9'*64)
-        self.j.admit(raw,tag,*sign(ADMISSION,a,self.keys['admission']),start)
+        admission,admission_tag=sign(ADMISSION,a,self.keys['admission']);self.j.admit(raw,tag,admission,admission_tag,start)
+        if on_admit is not None:on_admit(p,a,admission,start)
         specimens=[[uid(100000+i*2+run_offset),uid(100001+i*2+run_offset)] for i in range(len(seats))]
         v=dict(scope=self.scope,run=p['run'],site=site,mode=mode,nonce=p['nonce'],permitSha=digest(raw),selection=PAIR if mode=='pair' else SOLO,geometry=GEOS[('reed-' if site=='reedglass' else '')+mode],specimens=specimens,prepared=start+1,observed=start+1)
         self.j.prepared(*sign(PARTS['prepared'],v,self.keys['spawn']),start+1)

@@ -69,6 +69,12 @@ CREATE TABLE IF NOT EXISTS selected_profile_migration(nonce TEXT PRIMARY KEY,act
                 self._gate(now);need(self._row(p)[7]=='reserved','migration already dispatched');self.journal.db.execute('UPDATE selected_profile_migration SET state=\'started\' WHERE nonce=?',(p.nonce,))
         except BaseException:self.shared.quarantine(p);raise
         return token
+    def expire_unstarted(self,p,now):
+        need(self._row(p)[7]=='reserved','dispatched scope migration cannot expire')
+        need(self.shared.expire(p,now) is True,'no independently confirmed common unstarted expiry')
+        with self.journal.txn():
+            self._gate(now);need(self._row(p)[7]=='reserved','migration was dispatched')
+            self.journal.db.execute('DELETE FROM selected_profile_migration WHERE nonce=?',(p.nonce,))
     def _receipt(self,p,raw,tag,now):
         v=signed(raw,tag,self.keys['receipt'],SAVED);row=self._row(p);permit=signed(row[0],row[1],self.keys['permit'],PERMIT);old=signed(row[3],row[4],self.keys['old'],OLD)
         need(set(v)=={'scope','actor','session','nonce','permitSha','oldProfileSha','nativeFileSha','afterProfileSha','xp','level','role','profileRevision','milestones','observed'} and v['scope']==self.next and (v['actor'],v['session'],v['nonce'],v['permitSha'],v['oldProfileSha'])==(permit['actor'],permit['session'],p.nonce,p.intent,permit['oldProfileSha']) and type(v['profileRevision']) is int and v['profileRevision']==old['profileRevision']+1 and (v['xp'],v['level'],v['role'],v['milestones'])==(old['xp'],old['characterLevel'],old['role'],permit['milestones']) and p.observed<=ticks(v['observed'])<=now and v['observed']<permit['expires'],'wrong exact native migration receipt')

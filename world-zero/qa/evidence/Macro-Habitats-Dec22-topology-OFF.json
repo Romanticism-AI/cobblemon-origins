@@ -1,0 +1,71 @@
+{
+  "actualSourceWater": 1159,
+  "archive": "654101c2306abc00f32a5e28db9e0a7a43e2f22692ce84063c2eeaa02dd2f907",
+  "macroAffectedBasinProof": {
+    "articuno6": {
+      "exactMarkerToGateDistances": 66,
+      "originalHomeDistance": 2667,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 322469,
+      "waterDryStancesRemoved": 194
+    },
+    "articuno9": {
+      "exactMarkerToGateDistances": 64,
+      "originalHomeDistance": 4206,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 143545,
+      "waterDryStancesRemoved": 250
+    },
+    "zapdos4": {
+      "exactMarkerToGateDistances": 64,
+      "originalHomeDistance": 239,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 54342,
+      "waterDryStancesRemoved": 207
+    }
+  },
+  "nativeChanges": {
+    "dryMaterialChanged": 900,
+    "solidToAir": 611,
+    "solidToWater": 1159
+  },
+  "poolProof": [
+    {
+      "actualContainmentFaces": 1296,
+      "actualDryShoreStances": 72,
+      "actualSourceCells": 324,
+      "actualSurfaceAirProbes": 776,
+      "actualWaterColumns": 194,
+      "actualWetEdgeFloorSafetyProbes": 162,
+      "basin": 6,
+      "name": "Rimeglass Riffle",
+      "realm": "articuno"
+    },
+    {
+      "actualContainmentFaces": 1972,
+      "actualDryShoreStances": 80,
+      "actualSourceCells": 493,
+      "actualSurfaceAirProbes": 1000,
+      "actualWaterColumns": 250,
+      "actualWetEdgeFloorSafetyProbes": 182,
+      "basin": 9,
+      "name": "Hollowice Tarn",
+      "realm": "articuno"
+    },
+    {
+      "actualContainmentFaces": 1368,
+      "actualDryShoreStances": 80,
+      "actualSourceCells": 342,
+      "actualSurfaceAirProbes": 828,
+      "actualWaterColumns": 207,
+      "actualWetEdgeFloorSafetyProbes": 174,
+      "basin": 4,
+      "name": "Willowreed Oxbow",
+      "realm": "zapdos"
+    }
+  ],
+  "priorSigned42Habitat144Broad18AndMacro32Preserved": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

@@ -1,0 +1,16 @@
+{
+  "atlasSha256": "c05dfc8b64fc4ea7eb560ed4af6262833e566c715b57a546cae667e1667fd3e2",
+  "base": "cbf2eb14ec4f05930c284976fb0a326dc354905f5de7d5e8971f61cf2fdaafe1",
+  "geometry": "ffd3e9faaafc5cabbcdbbc778c01ef3d0257aad78e0055f2718bb33364b1d259",
+  "macroRecoloredActualCaps": 1599696,
+  "nativeCodecProof": "b96275fd45c7ad8b3b2644ed5b8033bfa5f7131be9356864f886e5fdffb2285c",
+  "nativeRawProof": "c4da931d3a8bc1cda830d54336ab5d1b6b40d72baa9d8c4a94bcf5fe3cbb7446",
+  "nativeTopColumns": 13154941,
+  "occupancyChanges": 0,
+  "realChromiumDesktopMobilePass": [
+    "1280 \u00d7 820 PASS real Chromium: 72 native hunt points, realm and level filters, species search, focus, zoom, old/new layers and reserve",
+    "390 \u00d7 844 PASS real Chromium: 72 native hunt points, realm and level filters, species search, focus, zoom, old/new layers and reserve"
+  ],
+  "runtimeActivated": false,
+  "visualApproval": false
+}

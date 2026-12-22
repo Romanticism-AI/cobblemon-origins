@@ -149,6 +149,9 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         private Terminal(GuardianSelectedSpawnHost.Bound b,long t,String d){bound=b;tick=t;digest=d;}
         GuardianSelectedSpawnHost.Bound bound(){return bound;}long tick(){return tick;}String digest(){return digest;}
     }
+    boolean belongs(GuardianSelectedSpawnHost.Bound b){return bound==b;}
+    boolean failedOrExpired(){return phase==Phase.CLOSED&&frozen==null||phase!=Phase.CLOSED&&world.method_8510()>=bound.prepared().permit().expires();}
+    synchronized boolean hasPendingTerminal(){return frozen!=null&&!published;}
     synchronized Terminal publishedTerminal(){return published&&frozen!=null&&terminalTick>=0?new Terminal(bound,terminalTick,Stage33SoloGuardianEventExporter.sha(frozen)):null;}
     @Override public void close(){if(phase==Phase.CLOSED)return;phase=Phase.CLOSED;for(var s:subs)try{s.unsubscribe();}catch(RuntimeException|LinkageError ignored){}subs.clear();for(var c:choices)c.close();if(pair!=null)pair.retire();if(battle!=null)GuardianMultiHpBoundary.detach(battle);if(solo!=null)solo.close();}
 }

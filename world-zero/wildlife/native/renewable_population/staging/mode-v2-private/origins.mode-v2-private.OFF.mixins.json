@@ -1,0 +1,28 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "origins.nativeproof.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "ModeCaptureCatchabilityMixin",
+    "ModeCaptureUseFenceMixin",
+    "ModeCaptureThrowMixin",
+    "ModeCaptureChallengeGuardMixin",
+    "ModeCaptureFailureMixin",
+    "ModeCaptureMissMixin",
+    "ModeCaptureReturnPickupMixin",
+    "ModeOrdinaryFirstEngagementMixin",
+    "ModeOrdinaryWorldFlushMixin",
+    "ModeCaptureOnlineStoreSaveMixin",
+    "ModeCaptureOwnedSendMixin",
+    "ModeCaptureOwnedPartyReleaseMixin",
+    "ModeCaptureOwnedPCReleaseMixin",
+    "ModeCaptureOwnedTradeMixin",
+    "ModeCaptureOwnedTradeManagerMixin",
+    "ModeCaptureOwnedBattleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "plugin": "origins.nativeproof.ModeV2DeploymentMixinPlugin"
+}

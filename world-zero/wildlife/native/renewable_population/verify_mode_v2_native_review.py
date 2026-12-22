@@ -62,15 +62,29 @@ def verify(base,java):
         # All new current V2 sources and their real compiled dependency closure
         # (including exact Stage33 owner-freeze, native store and battle code).
         owner=WORLD/'qa/native/private_lifecycle'
-        v2=sorted(HERE.glob('Mode*.java'))+sorted((HERE/'mixin').glob('Mode*.java'))+[HERE/'offline/ModeCaptureSpawnTransformCheck.java']+sorted((owner/'mixin').glob('Stage33Owner*.java'))+[owner/'offline/Stage33OwnerFreezeTransformCheck.java']
+        v2=sorted(HERE.glob('Mode*.java'))+sorted((HERE/'mixin').glob('Mode*.java'))+[HERE/'offline/ModeCaptureSpawnTransformCheck.java']+[owner/'Stage33OwnerFreezeHooks.java']+sorted((owner/'mixin').glob('Stage33Owner*.java'))+[owner/'offline/Stage33OwnerFreezeTransformCheck.java']
         need(len(v2)>=25,'missing exact V2 native source closure')
         typed_cp=cp(native,root/'kotlin.jar',artifacts['cobblemon'],artifacts['loader'],*sorted(fabric.glob('*.jar')))
         run([*vm,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-sourcepath',str(source),'-cp',typed_cp,'-d',str(classes),*map(str,v2)])
+        staged=HERE/'staging/mode-v2-private';manifest=json.loads((staged/'fabric.mod.json').read_text());runtime_cfg=json.loads((staged/'origins.mode-v2-private.OFF.mixins.json').read_text())
+        need(manifest['version']=='0.0.0-off' and manifest['environment']=='server' and manifest['entrypoints']=={'main':['origins.nativeproof.ModeV2FabricEntrypoint']} and runtime_cfg['plugin']=='origins.nativeproof.ModeV2DeploymentMixinPlugin' and manifest['mixins']==['origins.mode-v2-private.OFF.mixins.json'],'wrong staged private OFF metadata')
         config=HERE/'offline/origins.mode-capture-spawn.offline-test.mixins.json';(classes/config.name).write_bytes(config.read_bytes())
         owner_cfg=owner/'offline/origins.stage33-owner-freeze.offline-test.mixins.json';(classes/owner_cfg.name).write_bytes(owner_cfg.read_bytes())
         fixture_cp=cp(classes,overlay,native,root/'kotlin.jar',artifacts['cobblemon'],artifacts['loader'],*sorted(fabric.glob('*.jar')))
         results={}
-        for name in ('ModeCaptureNativeObserverTest','ModeCaptureMissInventoryTest','ModeV2NativeControlTest','ModeCaptureOnlineStoreWitnessTest'):
+        # Actual code-source JAR gate in fresh detached JVMs. Synthetic
+        # operator keys are test-local; no Fabric entrypoint/server launched.
+        gatejar=root/'candidate-gate-probe.jar'
+        run([*vm,'-m','jdk.jartool/sun.tools.jar.Main','--create','--file',str(gatejar),'-C',str(classes),'.','-C',str(staged),'fabric.mod.json','-C',str(staged),'origins.mode-v2-private.OFF.mixins.json'])
+        deployment=root/'signed-deployment-fixture';deployment.mkdir()
+        run([*vm,'-ea','-cp',fixture_cp,'origins.nativeproof.ModeV2DeploymentPermitTest','emit',str(deployment),str(gatejar)])
+        props=['-Dorigins.modev2.private=true','-Dorigins.modev2.config='+str(deployment/'config'),'-Dorigins.modev2.world='+str(deployment/'world'),'-Dorigins.modev2.operatorKey='+str(deployment/'operator.pub')]
+        command=[*vm,*props,'-ea','-cp',cp(gatejar,overlay,native,root/'kotlin.jar',artifacts['cobblemon'],artifacts['loader'],*sorted(fabric.glob('*.jar'))),'origins.nativeproof.ModeV2DeploymentPermitTest']
+        good=capture([*command,'probe-on']).strip();need('PASS' in good,'actual independently signed candidate JAR gate')
+        sig=deployment/'config/deployment.sig';tampered=bytearray(sig.read_bytes());tampered[0]^=1;sig.write_bytes(tampered)
+        denied=capture([*command,'probe-off']).strip();need('PASS' in denied,'actual candidate JAR gate failed closed')
+        results['deploymentJarGate']=good+'\n'+denied
+        for name in ('ModeCaptureNativeObserverTest','ModeCaptureMissInventoryTest','ModeV2NativeControlTest','ModeCaptureOnlineStoreWitnessTest','ModeV2DeploymentPermitTest'):
             out=capture([*vm,'-ea','-cp',fixture_cp,'origins.nativeproof.'+name]);need('PASS' in out,'exact native detached fixture missing '+name);results[name]=[x for x in out.splitlines() if 'PASS' in x][-1]
         py=HERE.parents[1]/'renewable_population'
         # Output exact cross-language canonical/HMAC structural P/B/ordinary wires.

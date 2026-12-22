@@ -1,0 +1,29 @@
+{
+  "schema": "origins/complete-visual-stock-codec/1",
+  "packSHA256": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+  "combinedDataSHA256": "211ad7d0309997b54c09cc9b4aac9ff2c1976ccc2744fbf9c0e5ccb1aae729e1",
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "sourcesSHA256": {
+    "NativeSignatureCarrierAudit.java": "ff26bbbf82e3364245891b38b68967f4ea8aaab5e7f72f791daf73c66766d0ea",
+    "CompleteInventoryAudit.java": "9c7418a0ff60ebf409d1dae354d20011aadf633b55f4e4da283f85ca94b82b4a",
+    "CombinedWearAtlasAudit.java": "5f88b3054960a8a6992d877805f9c96c9f31a6fddd82e438f42258f3b8cba59e",
+    "CombinedWearRegistryAudit.java": "7d05f5931a7585a117e5c8bf3b54f041bf3a80b24689694f4d27bace013601a1"
+  },
+  "verifiedLibraries": 30,
+  "nativeInventoryRoutes": 376,
+  "globalPairs": 381,
+  "nativeCarriers": 7,
+  "nativeGlobalThresholdCases": 10668,
+  "nativeWearStackProbes": 38,
+  "nativePalettePermutations": 94,
+  "nativeClientStarted": false,
+  "nativeServerStarted": false,
+  "nativeClientVisualVerified": false,
+  "mounted": false,
+  "officialReceipts": {
+    "inventory": "official native model parser: 42 signature 3D, 55 signature flat, 1075 cuboids, 18 tint-safe flat leather, 5 raised shields, 9 held/unallocated, 126 unchanged basic source models, 6 stock carriers, 5472 native threshold and cross-carrier fallback cases; no render or mount\nComplete native 1.21.1 inventory review: 376 exact selected routes (126 basic, 97 signature, 153 drop), 381 disjoint code/fallback reservations, 7 actual carriers, 10,668 native cross-carrier threshold/fallback checks; 153 exact drop ImageIO pixels incl 150x16 and 3x32; no mounted world/client/render",
+    "atlas": "Native 1.21.1 atlas loader merged 3 sources across stock and combined candidate; 504 stock + 94 custom unique sprite IDs, 94 exact palette permutations / 192512 pixels; actual stock palette operator, ImageIO PNG decode; no native texture stitch/GPU/world/client/server",
+    "registry": "[13:11:41] [main/INFO]: [STDOUT]: Native offline frozen trim registry: 18 vanilla plus 11 custom and 10 stock materials, 38 exact validated ItemStack component round trips twice, 76 registered trim sprite path checks, 36 basic and 2 signature title-free model/dye/trim probes, 76 negative unknown pattern controls; no mounted world/server/client/network"
+  }
+}

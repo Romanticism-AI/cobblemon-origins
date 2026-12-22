@@ -1,0 +1,96 @@
+{
+  "archive": "146bde2498a3437c426bf59ad0c3c8bb5b3093f51b2d959a4813e88e089e2306",
+  "base": "630553dfb098f82cb521b12ec4ab51d2207fff45b27f96869a2f6cee7cc18f79",
+  "changes": {
+    "dryMaterialChanged": 585,
+    "solidToAir": 365,
+    "solidToWater": 600
+  },
+  "pools": [
+    {
+      "center": [
+        -971,
+        84,
+        806
+      ],
+      "depthRange": [
+        1,
+        2
+      ],
+      "outerEcotoneColumns": 84,
+      "pool": "Scoria Cistern Runoff",
+      "runtimeActivated": false,
+      "shoreColumns": 76,
+      "sourceCells": 290,
+      "staticSourceOnly": true,
+      "surfaceY": 84,
+      "waterBounds": [
+        -981,
+        799,
+        -961,
+        813
+      ],
+      "waterColumns": 179
+    },
+    {
+      "center": [
+        -1306,
+        114,
+        496
+      ],
+      "depthRange": [
+        1,
+        2
+      ],
+      "outerEcotoneColumns": 78,
+      "pool": "Redwash Mineral Spring",
+      "runtimeActivated": false,
+      "shoreColumns": 70,
+      "sourceCells": 310,
+      "staticSourceOnly": true,
+      "surfaceY": 114,
+      "waterBounds": [
+        -1315,
+        490,
+        -1296,
+        502
+      ],
+      "waterColumns": 186
+    }
+  ],
+  "regions": {
+    "region/r.-2.1.mca": {
+      "dryMaterialChanged": 294,
+      "packets": [
+        547,
+        578,
+        579,
+        580
+      ],
+      "solidToAir": 179,
+      "solidToWater": 290,
+      "sourceRegion": "2efa7b5907e9768a2b973f28221a0f3c7c13398ec088fd180eb28bbdfd71a4fc",
+      "targetRegion": "7e3d59c3cf4d417b0a35df42dc92fb16b4883f22ff469d153bded8e885db334e"
+    },
+    "region/r.-3.0.mca": {
+      "dryMaterialChanged": 291,
+      "packets": [
+        973,
+        974,
+        975,
+        1005,
+        1006,
+        1007
+      ],
+      "solidToAir": 186,
+      "solidToWater": 310,
+      "sourceRegion": "14b02d3c27876f88a67947e51e044954ce58703eae89dc6cabcc78c82ac5de57",
+      "targetRegion": "68087269592e8e21378ddc5fc167c161d467c1d391903211bacf575592209502"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/moltres-cool-pools/1",
+  "sourceCells": 600,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

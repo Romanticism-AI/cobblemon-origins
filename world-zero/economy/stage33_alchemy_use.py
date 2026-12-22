@@ -158,6 +158,8 @@ def private_survey(journal,nodes,host,owner,session,world_tick,leave_count):
  from stage33_gather_node_bridge import Nodes
  need(type(journal) is Journal and type(nodes) is Nodes and nodes.wear.shared is journal.shared and uid(owner) and uid(session) and type(world_tick) is int and 0<=world_tick<=2**63-1201 and type(leave_count) is int and 0<=leave_count<=2147483000,'exact same shared source and survey identity required')
  head=journal.released(owner)
+ if journal.shared.outstanding(owner) is not None:return None
+ current=journal.current(owner);need(current is not None and current[2]==head and current[0]>0 and uid(current[1]),"exact released current Chalk marker required")
  if head.chalk_session!=session or head.chalk_leave!=leave_count or not (0<head.chalk_due_world-world_tick<=1200) or stable(host.exact_private_chalk_view,owner,session,world_tick,leave_count) is not True:return None
  frame=nodes.display_frame(world_tick);pools=frame['pools'];need(set(CHALK_STANDS)<=set(pools),'actual canonical Blackglass node roster missing')
  result={}
@@ -167,4 +169,11 @@ def private_survey(journal,nodes,host,owner,session,world_tick,leave_count):
   # Canonical Chalk HUD ABI: 0 unseen, 1 ready, 2 resting, 3 held.
   state=pools[k]['state'];need(type(state) is int and 0<=state<=3,'unknown actual Blackglass stock state')
   result[k]=(0,1,3,2)[state] if visible else 0
- return dict(owner=owner,session=session,expires=head.chalk_due_world,states=result)
+ return dict(schema="origins/stage33-private-chalk-display/1",stage=STAGE,geometry=GEOMETRY,owner=owner,world=journal.shared.world,deployment=journal.shared.deployment,session=session,tick=world_tick,expires=head.chalk_due_world,leaveCount=leave_count,revision=current[0],nonce=current[1],headSha=h(canonical(asdict(head))),states=result)
+
+CHALK_DISPLAY_DOMAIN=b'origins/stage33-private-chalk-display/1\0'
+def signed_private_survey(journal,nodes,host,owner,session,world_tick,leave_count,key):
+ need(type(key) is bytes and len(key)==32 and any(key) and key not in (journal.key,*journal.shared.keys.values(),journal.shared._coordinator),'independent private Chalk display key required')
+ frame=private_survey(journal,nodes,host,owner,session,world_tick,leave_count)
+ if frame is None:return None
+ raw=canonical(frame);return Wire(raw,digest(key,CHALK_DISPLAY_DOMAIN+raw,'sha256'))

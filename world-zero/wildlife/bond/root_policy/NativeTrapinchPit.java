@@ -45,7 +45,7 @@ final class NativeTrapinchPit{
         Receipt settled(NativeSouthernDirect.Scope s,Permit p,boolean accepted,NativeWildDamageEvidence.Evidence field,Control control,int t);
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final NativeRootBondEligibility eligibility;private final Authority authority;private final SouthernDirectCooldownLedger ledger;private final NativeF023SlowLeaseBank bank;
-    private Pending pending;private Pit pit;private Mark mark;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired;
+    private Pending pending;private Pit pit;private boolean retreatExtended;private Mark mark;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired;
     private final Set<Object> cues=Collections.newSetFromMap(new IdentityHashMap<>()),ops=Collections.newSetFromMap(new IdentityHashMap<>()),movements=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> permits=new HashSet<>(),casts=new HashSet<>(),moves=new HashSet<>();
     private final Map<UUID,Target> entered=new HashMap<>();private final Set<PokemonEntity> enteredObjects=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> enteredPokemon=new HashSet<>();
     private NativeTrapinchPit(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a,SouthernDirectCooldownLedger l,NativeF023SlowLeaseBank b){server=s;world=w;actor=p;eligibility=e;authority=a;ledger=l;bank=b;}
@@ -58,7 +58,7 @@ final class NativeTrapinchPit{
     private boolean scope(NativeSouthernDirect.Scope s,int t){return live(t)&&(!busy||connection==actor.field_13987)&&s!=null&&s.valid()&&s.family()==NativeSouthernDirect.Family.TRAPINCH&&s.same(authority.current(server,world,actor,t))&&authority.exclusive(s,bank,t);}
     private boolean owned(NativeSouthernDirect.Scope s,int t){var e=eligibility.observe(world,actor,t,s.root());return e.role()==PlayerClass.HUNTER&&e.decision().reason()==Reason.BASE_ELIGIBLE&&"F085".equals(e.decision().family())&&e.ownership()!=null&&e.ownership().session()==s.session();}
     private static V v(class_243 p){return new V(p.field_1352,p.field_1351,p.field_1350);}
-    private void clearPit(){pit=null;entered.clear();enteredObjects.clear();enteredPokemon.clear();}
+    private void clearPit(){pit=null;retreatExtended=false;entered.clear();enteredObjects.clear();enteredPokemon.clear();}
     private void clear(){pending=null;clearPit();mark=null;bound=null;boundConnection=null;}
     boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)||t>Integer.MAX_VALUE-360){clear();return false;}busy=true;connection=actor.field_13987;
         try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)){clear();return false;}
@@ -119,6 +119,16 @@ final class NativeTrapinchPit{
     private List<Contact> survey(NativeSouthernDirect.Scope s,V eye,V center,double radius,int t){var b=box(center,center,radius);if(!loaded(s,b))return null;var out=new ArrayList<Contact>();var ids=new HashSet<UUID>();var mons=new HashSet<UUID>();
         for(var any:world.method_8333(actor,b,e->e instanceof PokemonEntity)){var c=contact(s,(PokemonEntity)any,eye,center,radius,t);if(c==null)continue;if(c.kind==Kind.UNKNOWN||out.size()>=128||!ids.add(c.target.entity)||!mons.add(c.target.pokemon))return null;out.add(c);}out.sort(Comparator.comparing(c->c.target.entity));return scope(s,t)?List.copyOf(out):null;}
     private record Prepared(Permit p,Contact c,NativeF023SlowLeaseBank.Target target){}
+    record RetreatView(NativeTrapinchPit issuer,NativeSouthernDirect.Scope scope,Pit exact,boolean extended,int tick){}
+    enum RetreatResult{ABSENT,ALREADY,NOT_VISIBLE,EXTENDED,REFUSED}
+    RetreatView retreatView(MinecraftServer s,class_3218 w,class_3222 p,NativeSouthernDirect.Scope expected,int t){
+        if(server!=s||world!=w||actor!=p||busy||!live(t)||last!=t||bound==null||!bound.same(expected)||!scope(expected,t)||pit!=null&&(t>=pit.until||!legal(expected,pit.point)))return null;
+        return new RetreatView(this,bound,pit,retreatExtended,t);}
+    RetreatResult extendRetreat(RetreatView v,NativeSouthernPaceStep.RetreatMotion motion,int t){
+        if(v==null||v.issuer!=this||v.tick!=t||motion==null||!motion.current(server,world,actor,v.scope,t)||!live(t)||busy||bound==null||!bound.same(v.scope)||!scope(v.scope,t)||pit!=v.exact||retreatExtended!=v.extended)return RetreatResult.REFUSED;
+        if(pit==null)return RetreatResult.ABSENT;if(retreatExtended)return RetreatResult.ALREADY;
+        if(!visible(v.scope,pit.point))return RetreatResult.NOT_VISIBLE;
+        if(pit.until>Integer.MAX_VALUE-20||t>=pit.until)return RetreatResult.REFUSED;pit=new Pit(pit.id,pit.point,pit.armed,pit.until+20);retreatExtended=true;return RetreatResult.EXTENDED;}
     private Result no(State s){return new Result(s,0,pit==null?0:pit.until,mark!=null);}
     Result cast(Object cue,int t,Step step,Skill k){
         if(!live(t)||busy||cue==null||step==null||k==null||t>Integer.MAX_VALUE-360||!advance(t))return no(State.OFF);

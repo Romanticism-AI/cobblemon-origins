@@ -23,7 +23,7 @@ final class GuardianSelectedNativeScope {
         try{
             if(scope==null||!scope.keySet().equals(Set.of("deployment","world","archive","stage","packset","policy","geometryBasis","pairSelection","soloSelection")))return false;
             return !Stage33SoloGuardianEventExporter.uuid(scope.get("deployment")).equals(Stage33SoloGuardianEventExporter.uuid(scope.get("world")))
-                &&scope.get("archive").matches("[0-9a-f]{64}")&&scope.get("stage").matches("[0-9a-f]{64}")&&scope.get("packset").equals(CORRECTED_PACKSET)
+                &&FiftyRegionalAdmission.digest(scope.get("archive"))&&FiftyRegionalAdmission.digest(scope.get("stage"))&&scope.get("packset").equals(CORRECTED_PACKSET)
                 &&scope.get("policy").equals(Stage33NativeEventSpool.POLICY)&&scope.get("geometryBasis").equals(Stage33NativeEventSpool.ARCHIVE)&&scope.get("pairSelection").equals(PAIR)&&scope.get("soloSelection").equals(SOLO);
         }catch(RuntimeException denied){return false;}
     }

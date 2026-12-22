@@ -1,0 +1,53 @@
+{
+  "actualSourceWater": 600,
+  "archive": "146bde2498a3437c426bf59ad0c3c8bb5b3093f51b2d959a4813e88e089e2306",
+  "macroAffectedBasinProof": {
+    "moltres3": {
+      "exactMarkerToGateDistances": 48,
+      "originalHomeDistance": 397,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 753595,
+      "waterDryStancesRemoved": 179
+    },
+    "moltres4": {
+      "exactMarkerToGateDistances": 63,
+      "originalHomeDistance": 560,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 238757,
+      "waterDryStancesRemoved": 186
+    }
+  },
+  "nativeChanges": {
+    "dryMaterialChanged": 585,
+    "solidToAir": 365,
+    "solidToWater": 600
+  },
+  "poolProof": [
+    {
+      "actualContainmentFaces": 1160,
+      "actualDryShoreStances": 76,
+      "actualSourceCells": 290,
+      "actualSurfaceAirProbes": 716,
+      "actualWaterColumns": 179,
+      "actualWetEdgeFloorSafetyProbes": 164,
+      "basin": 3,
+      "name": "Scoria Cistern Runoff",
+      "realm": "moltres"
+    },
+    {
+      "actualContainmentFaces": 1240,
+      "actualDryShoreStances": 70,
+      "actualSourceCells": 310,
+      "actualSurfaceAirProbes": 744,
+      "actualWaterColumns": 186,
+      "actualWetEdgeFloorSafetyProbes": 158,
+      "basin": 4,
+      "name": "Redwash Mineral Spring",
+      "realm": "moltres"
+    }
+  ],
+  "priorSigned42Habitat144Broad18AndMacro32Preserved": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

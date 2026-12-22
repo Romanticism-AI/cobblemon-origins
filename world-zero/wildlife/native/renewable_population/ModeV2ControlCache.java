@@ -46,7 +46,7 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
   }
  }
  private final FiftyRegionalAdmission.Scope scope;private final UUID boot;private final SecretKey epochKey;
- private final AtomicReference<Frame> frame=new AtomicReference<>();private volatile Thread nativeThread;
+ private final AtomicReference<Frame> frame=new AtomicReference<>();private volatile Thread nativeThread;private volatile java.util.function.BooleanSupplier deploymentGate=()->true;private boolean deploymentBound;
  public ModeV2ControlCache(FiftyRegionalAdmission.Scope scope,UUID boot,SecretKey epochKey){
   if(scope==null||!scope.exact()||!FiftyRegionalAdmission.real(boot)||boot.equals(scope.deployment())||boot.equals(scope.world())||!ModeCaptureSpawnProof.key(epochKey))throw new IllegalArgumentException("independently reviewed exact control epoch required");
   this.scope=scope;this.boot=boot;this.epochKey=epochKey;
@@ -69,6 +69,12 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
    frame.set(next);return true;
   }catch(Exception|LinkageError denied){return false;}
  }
+ /** Entry point may bind exactly one independently verified runtime liveness
+  * gate before any native callback. Old detached fixtures retain their manual
+  * source-only path; the candidate entry always supplies the real gate. */
+ synchronized boolean bindDeployment(java.util.function.BooleanSupplier gate){
+  if(gate==null||deploymentBound||nativeThread!=null)return false;deploymentGate=gate;deploymentBound=true;return true;
+ }
  SecretKey epochKey(){return epochKey;}
  synchronized boolean bindNativeThread(){if(nativeThread!=null&&nativeThread!=Thread.currentThread())return false;nativeThread=Thread.currentThread();return true;}
  boolean offNativeThread(){return nativeThread!=Thread.currentThread();}
@@ -77,7 +83,7 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
  public UUID boot(){return boot;}
  private Frame at(long tick){try{var f=frame.get();return f!=null&&f.epoch().exact(scope,boot,tick,epochKey)?f:null;}catch(Exception denied){return null;}}
  public boolean noLegacyOrPilot(MinecraftServer s,class_3218 w){
-  return s!=null&&w!=null&&s.method_18854()&&at(w.method_8510())!=null&&!FiftyFirstEngagementHost.legacyArmed(s)&&!FiftyNativeBattleBridge.legacyArmed(s);
+  return s!=null&&w!=null&&s.method_18854()&&deploymentGate.getAsBoolean()&&at(w.method_8510())!=null&&!FiftyFirstEngagementHost.legacyArmed(s)&&!FiftyNativeBattleBridge.legacyArmed(s);
  }
  public FiftyRegionalAdmission.StageReview stage(long tick){var f=at(tick);return f==null?null:f.stage().value();}
  public byte[] stageTag(FiftyRegionalAdmission.StageReview review){var f=frame.get();return f!=null&&f.stage().value().equals(review)?f.stage().tag():null;}

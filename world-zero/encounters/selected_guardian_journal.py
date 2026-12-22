@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS selected_retire(run TEXT PRIMARY KEY,raw BLOB NOT NUL
 def scope(v):
     need(type(v) is dict and set(v)=={'deployment','world','archive','stage','packset','policy','geometryBasis','pairSelection','soloSelection'},'exact selected deployment scope')
     need(hexid(v['deployment'])!=hexid(v['world']) and v['packset']==PACKSET and v['policy']==POLICY and v['geometryBasis']==GEOMETRY and v['pairSelection']==PAIR and v['soloSelection']==SOLO,'historical or foreign deployment')
-    hashid(v['archive']);hashid(v['stage']);return v
+    need(hashid(v['archive'])!='0'*64 and hashid(v['stage'])!='0'*64,'nonzero exact selected world/stage pin');return v
 def _signed_large(raw,tag,key,domain):
     need(type(raw) is bytes and 0<len(raw)<=262144 and isinstance(tag,str) and hmac.compare_digest(hmac.digest(key,raw,'sha256').hex(),tag),'wrong exact selected terminal signature')
     d=json.loads(raw);need(type(d) is list and len(d)==2 and d[0]==domain and type(d[1]) is dict and canonical(d)==raw,'noncanonical selected terminal')

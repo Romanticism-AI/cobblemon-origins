@@ -426,6 +426,32 @@ public final class PrivateTaillowIncomingHook {
         receipts[mode]=lines[0]
     return {'taillowIncomingOfflineTransforms':receipts,'taillowIncomingDescriptorStubOnly':True,'taillowIncomingNativeDamageObserved':False,'taillowIncomingMounted':False}
 
+def white_seal_transform_review(root,bonds,out,test_cp,java):
+    src=bonds/'root_policy'/'staging'/'white_seal';config='origins.white-seal.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('id')!='origins_white_seal_review' or desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server':
+        raise ValueError('Unexpected White Seal optional staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.partybond.root.mixin','compatibilityLevel':'JAVA_21','server':['WhiteSealApplicationMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected exact White Seal Mixin config')
+    stage=root/'white-seal-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    stub=stage/'PrivateWhiteSealHook.java'
+    stub.write_text("""package origins.partybond.root;
+import net.minecraft.*;
+public final class PrivateWhiteSealHook {
+ public static boolean block(class_1309 target,class_1293 incoming,class_1297 source){return false;}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(bonds/'root_policy'/'mixin'/'WhiteSealApplicationMixin.java'),str(src/'WhiteSealApplicationTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('exact','missing','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.partybond.root.WhiteSealApplicationTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing White Seal transform '+mode)
+        receipts[mode]=lines[0]
+    return {'whiteSealOfflineTransforms':receipts,'whiteSealDescriptorStubOnly':True,'whiteSealNativeApplicationObserved':False,'whiteSealApplicationMounted':False}
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -535,7 +561,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicVisualStackFactory.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicVisualStackFactory.java','Stage33CompleteVisualAuthority.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -1572,6 +1598,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['aronIronBraceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeAronIronBraceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(taillow_incoming_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(white_seal_transform_review(root,bonds,out,test_cp,java))
             warrior_transform['taillowIncomingThresholdOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateTaillowIncomingHookTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(plain_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(workshop_executor_transform_review(root,bonds,out,test_cp,java))
@@ -1643,10 +1670,32 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if 'PrivateCombatInputScheduler.reserveClassAction:' not in shared_class_gate or 'NativeStage33PriestAid.cast:' not in shared_class_gate or 'Stage33GearCombatView$Verified.sameActor:' not in shared_class_gate or 'Stage33ClassProfileView.current:' not in shared_class_gate:
                 raise ValueError('same-owner Bond/class scheduler or exact gear/profile effect composition drift')
             warrior_transform['sharedStage33ClassInputMounted']=False
+            # Exact javap declaration slices: multiple independently verified native paths
+            # must retain their own single-write invariant (not a relaxed class-wide count).
+            def combat_method(bytecode, method):
+                lines=bytecode.splitlines()
+                signatures=[i for i,line in enumerate(lines) if line.startswith('  ') and not line.startswith('   ') and line.endswith(';')]
+                found=[i for i in signatures if f' {method}(' in lines[i]]
+                if len(found)!=1:
+                    raise ValueError(f'expected one exact javap method declaration for {method}, got {len(found)}')
+                start=found[0]
+                stop=next((i for i in signatures if i>start),len(lines))
+                return '\n'.join(lines[start:stop])
+            def combat_native(class_name):
+                return subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                    'origins.partybond.root.'+class_name],text=True,timeout=15)
+            def combat_calls(code, exact, required=(), forbidden=()):
+                return all(code.count(k)==n for k,n in exact.items()) and all(k in code for k in required) and all(k not in code for k in forbidden)
             class_strike=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeStage33ClassStrike'],text=True,timeout=15)
             if class_strike.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in class_strike or 'Stage33GearCombatView$Verified.project:' not in class_strike or 'Stage33ClassCooldownLedger.reserveRecovery:' not in class_strike or 'NativeStage33ClassStrike$Skill' not in shared_class_gate:
                 raise ValueError('exact shared native class strike, power or non-cooldown recovery composition drift')
             warrior_transform['stage33ClassStrikeMounted']=False
+            class_cast=combat_method(class_strike,'cast')
+            class_guard=combat_native('NativeStage33ClassGuardDebit')
+            if not combat_calls(class_cast,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'Stage33ClassGuardBank.install:':1,'NativeStage33ClassRinse.apply:':1,'NativeF023SlowLeaseBank.apply:':1},('Stage33GearCombatView$Verified.project:','Stage33ClassCooldownLedger.reserveRecovery:')) or not combat_calls(combat_method(class_strike,'observeGuard'),{'NativeStage33ClassGuardDebit$Hit.current:':1}) or not combat_calls(combat_method(class_guard,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1,'Stage33ClassGuardBank.finish:':1}) or 'classGuardObserved' not in shared_class_gate:
+                raise ValueError('Stage33 Warrior Front Guard exact mitigation/readback and class route drift')
+            warrior_transform['stage33WarriorFrontMounted']=False
+
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['expandedRehearsalAdmissionOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.ExpandedRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
@@ -1997,8 +2046,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['numelNativePinsClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeNumelPinAreaTest'],cwd=root,text=True,timeout=15).strip()
             numel_area=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
                 'origins.partybond.root.NativeNumelPinArea'],text=True,timeout=15)
-            if numel_area.count('method_5643:')!=1 or numel_area.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeF023SlowLeaseBank.apply:' not in numel_area or 'NumelNativePins.consume:' not in numel_area:
-                raise ValueError('F078 native pin/area/consumption drift')
+            numel_direct=combat_method(numel_area,'cast')
+            numel_pulse=combat_method(numel_area,'pulse')
+            numel_tick=combat_method(numel_area,'advance')
+            if not combat_calls(numel_area,{'method_5643:':2,'NativeWildDamageEvidence.settle:':2}) or not combat_calls(numel_direct,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1,'NumelNativePins.consume:':1},('NativePackCueObservation.directSource:','SouthernDirectCooldownLedger.reserve:')) or not combat_calls(numel_pulse,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'pulseAccepted:':3},('NativePackCueObservation.directSource:','SouthernDirectCooldownLedger.retains:'),('NativeF023SlowLeaseBank.apply:','NumelNativePins.consume:','NumelNativePins.earn:','method_5859:')) or not combat_calls(numel_tick,{'Method pulseDue:':1,'Method pulse:':1},(),('method_5643:',)):
+                raise ValueError('F078 old exact direct pin/area/consume and separate Steam 1-write-per-pulse/callback custody drift')
+            warrior_transform['numelSteamLeakMounted']=False
             warrior_transform['numelNativePinsMounted']=False
             warrior_transform['nacliNativeBrineClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeNacliBrineDrawTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['nacliPurifyPairClock']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NacliPurifyCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
@@ -2073,9 +2126,54 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['parasNativePatchMounted']=False
             warrior_transform['houndourNativePenClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeHoundourPenTest'],cwd=root,text=True,timeout=15).strip()
             houndour_pen=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeHoundourPen'],text=True,timeout=15)
-            if houndour_pen.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in houndour_pen or 'NativeF023SlowLeaseBank.apply:' not in houndour_pen or 'method_14166:' not in houndour_pen:
-                raise ValueError('F075 exact one-entry Fire/slow custody drift')
+            houndour_entry=combat_method(houndour_pen,'entry')
+            houndour_voice=combat_method(houndour_pen,'voice')
+            if not combat_calls(houndour_pen,{'method_5643:':2,'NativeWildDamageEvidence.settle:':2},('method_14166:',)) or not combat_calls(houndour_entry,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1},('NativePackCueObservation.directSource:',),('NativeStage33ClassPaceBank.apply:',)) or not combat_calls(houndour_voice,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeStage33ClassPaceBank.apply:':1,'voiceSettled:':1,'Method clearPen:':1,'retainVoicePace:':3},('SouthernDirectCooldownLedger.reserve:','NativePackCueObservation.directSource:'),('NativeF023SlowLeaseBank.apply:','HoundourPackCueWindow.')) or not combat_calls(combat_method(houndour_pen,'cast'),{'Method voice:':1},(),('method_5643:',)):
+                raise ValueError('F075 original exact Dusk sweep/Fire/slow and separate Gathering Voice/Dark/pace/consume custody drift')
+            warrior_transform['houndourGatheringVoiceMounted']=False
             warrior_transform['houndourNativePenMounted']=False
+            # Independently test all later source-only closed candidates, not a gameplay claim.
+            for key,test in (
+                ('happinyTravelCareClosed','NativeHappinyTravelTest'),
+                ('whiteSealApplicationClosed','NativeWhiteSealBankTest'),
+                ('southernPaceStepClosed','NativeSouthernPaceStepTest'),
+                ('southernOrdinaryBasicWeakenClosed','NativeSouthernWeakenTest'),
+                ('southernDashStrikeGeometryClosed','NativeSouthernDashStrikeTest'),
+            ):
+                warrior_transform[key]=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.'+test],cwd=root,text=True,timeout=15).strip()
+            travel=combat_native('NativeHappinyTravel')
+            if not combat_calls(combat_method(travel,'cast'),{'method_6025:':1,'NativeSeelDivingRescue.exactHeal:':1,'NativeStage33ClassPaceBank.apply:':1},('F074_TRAVEL','SouthernDirectCooldownLedger.reserve:','survey:'),('method_6016:','method_5643:','method_5859:')):
+                raise ValueError('F074 Travel Care exact capped native ally heal/pace drift')
+            healing_cast=combat_method(southern_healing,'cast')
+            if not combat_calls(healing_cast,{'method_6025:':1,'NativeSeelDivingRescue.exactHeal:':1,'method_6016:':1,'NativeStage33ClassPaceBank.apply:':1,'NativeWhiteSealBank.install:':1,'PetililNativeGrainBank.earnHeal:':1},('F079_SPROUT','reserveSprout:','reserveWhiteSeal:'),('method_5643:',)):
+                raise ValueError('F079 Sprout/F077 White Seal exact healing shared pace and separate ward drift')
+            seal=combat_native('NativeWhiteSealBank')
+            hook=combat_native('PrivateWhiteSealHook')
+            seal_mixin=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-v','-p','-c','-classpath',str(out),'origins.partybond.root.mixin.WhiteSealApplicationMixin'],text=True,timeout=15)
+            seal_runtime=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(runtime),'net.minecraft.class_1309'],text=True,timeout=15)
+            seal_stock=combat_method(seal_runtime,'method_37222')
+            if not combat_calls(combat_method(seal,'possible'),{'method_5583:':2,'method_5590:':1},('NativeNacliBrineDraw.hidden:',)) or not combat_calls(combat_method(seal,'block'),{'method_6049:':1,'Method possible:':1,'approveCancel:':1},('method_6112:','Method serialized:'),('method_6016:','method_26082:','method_5643:')) or not combat_calls(seal_stock,{'method_6049:':1,'method_5590:':1},('java/util/Map.put:',)) or 'method_37222(Lnet/minecraft/class_1293;Lnet/minecraft/class_1297;)Z' not in seal_mixin or 'cancellable=true' not in seal_mixin or 'CallbackInfoReturnable.setReturnValue:' not in seal_mixin or 'PrivateWhiteSealHook.block:' not in seal_mixin or 'NativeWhiteSealBank.block:' not in hook:
+                raise ValueError('F077 exact ordinary Slowness possible/native call and OFF cancellable Mixin descriptor drift')
+            pace_step=combat_native('NativeSouthernPaceStep')
+            if not combat_calls(combat_method(pace_step,'finish'),{'method_5859:':1,'method_5784:':1,'NativeTeleportReceipt.issued:':1,'NativeTeleportReceipt.sameIdle:':1,'NativeStage33ClassPaceBank.apply:':1,'NativeTrapinchPit.extendRetreat:':1,'retreatObserved:':1},('NativePiplupTideSlideWriter.arrived:','SouthernDirectCooldownLedger.reserve:','field_6308:'),('method_5643:','method_6025:')) or 'NativeDiglettBurrow.sweep:' not in pace_step or 'F082_DUNE' not in combat_native('NativeSouthernPaceStep$Skill') or 'F088_SLIPSTREAM' not in combat_native('NativeSouthernPaceStep$Skill') or 'F085_RETREAT' not in combat_native('NativeSouthernPaceStep$Skill'):
+                raise ValueError('F082/F088 exact native swept step and F085 stock SELF movement/pace/Pit extension drift')
+            if not combat_calls(combat_method(combat_native('NativeTrapinchPit'),'extendRetreat'),{'NativeSouthernPaceStep$RetreatMotion.current:':1,'Method visible:':1},('bipush        20',),('method_5859:','method_5643:')):
+                raise ValueError('F085 exact one native retreat-visible Pit extension drift')
+            warrior_transform['trapinchRetreatLineMounted']=False
+            weaken_cast=combat_native('NativeSouthernWeakenCast')
+            weaken_debit=combat_native('NativeSouthernWeakenDebit')
+            if not combat_calls(combat_method(weaken_cast,'cast'),{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeSouthernWeakenBank.install:':1},('NativePackCueObservation.directSource:',),('method_6016:','method_5859:')) or not combat_calls(combat_method(weaken_debit,'beforeNativeAbsorption'),{'NativeSouthernWeakenBank.debit:':1}) or not combat_calls(combat_method(weaken_debit,'afterNativeDamage'),{'NativeSouthernWeakenBank.finish:':1,'NativeRaltsWardDebit.boundedReadback:':1}) or 'SOUTH_BASIC_WEAKEN' not in southern_dispatch or 'NativeSouthernWeakenDebit' not in southern_dispatch:
+                raise ValueError('F082/F086 exact native outgoing next-basic weakness/shared mitigation drift')
+            dash=combat_native('NativeSouthernDashStrike')
+            if not combat_calls(combat_method(dash,'finish'),{'method_5859:':1,'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeTeleportReceipt.issued:':1},('NativePackCueObservation.directSource:','NativePiplupTideSlideWriter.arrived:','SouthernDirectCooldownLedger.reserve:'),('NativeTorchicHeat.earn:','NativePonytaStride.gate:')) or not combat_calls(combat_method(dash,'route'),{'NativePonytaField.crosses:':2},('Method feint:','Method contact:','method_8333:')) or not combat_calls(combat_method(dash,'feint'),{'NativeVanilliteIceBeam.contact:':1,'method_8333:':1}) or not combat_calls(combat_method(dash,'contact'),{'SouthernDashGeometry.closest:':1},('NativeBeldumPolarity.nearest:',)) or 'method_8333:' not in combat_method(dash,'end') or 'gateView:' not in dash:
+                raise ValueError('F080/F084/F086 exact swept native dash/alternate Gate and final first ray drift')
+            warrior_transform['happinyTravelCareMounted']=False
+            warrior_transform['petililSproutStepMounted']=False
+            warrior_transform['whiteSealApplicationMounted']=False
+            warrior_transform['southernPaceStepMounted']=False
+            warrior_transform['southernOrdinaryBasicWeakenMounted']=False
+            warrior_transform['southernDashStrikeMounted']=False
+
             warrior_transform['gibleNativeAreaClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGibleAreaTest'],cwd=root,text=True,timeout=15).strip()
             gible_area=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeGibleArea'],text=True,timeout=15)
             if gible_area.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in gible_area or 'NativeGibleFissureLine.still:' not in gible_area or 'NativeF023SlowLeaseBank.apply:' not in gible_area:

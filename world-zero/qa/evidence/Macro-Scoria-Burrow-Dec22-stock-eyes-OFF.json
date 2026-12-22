@@ -1,0 +1,59 @@
+{
+  "archive": "630553dfb098f82cb521b12ec4ab51d2207fff45b27f96869a2f6cee7cc18f79",
+  "images": {
+    "entrance": {
+      "actualFeet": [
+        -1698,
+        97,
+        1905
+      ],
+      "actualStockFaces": 6290,
+      "inspectionLampNotInWorld": false,
+      "sha256": "3bf898f31634ac873b533f36b1cb5c13cfb78ced4295b0b3b52ae2d6ef603075",
+      "textures": {
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "interior": {
+      "actualFeet": [
+        -1705,
+        97,
+        1905
+      ],
+      "actualStockFaces": 6290,
+      "inspectionLampNotInWorld": true,
+      "sha256": "6bfda91ddb9e1204e780d74b6e46d28ab224722d88538bb419cc313cc59ba576",
+      "textures": {
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "retreat": {
+      "actualFeet": [
+        -1710,
+        97,
+        1905
+      ],
+      "actualStockFaces": 6290,
+      "inspectionLampNotInWorld": true,
+      "sha256": "efbb78bd61332eb26e09488d0e5fcddbd76822c7d8acfe2636eb899b2d5eb666",
+      "textures": {
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}
