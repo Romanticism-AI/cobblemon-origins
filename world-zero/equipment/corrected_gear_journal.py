@@ -83,6 +83,7 @@ class CorrectedGearJournal:
         need(isinstance(path,Path) and not path.is_symlink() and common is not None and common.stage==WOODLAND and common.geometry==GEOMETRY[WOODLAND] and common.packset==PACKSET and sh(runtime) and host is not None,"exact corrected Woodland gear deployment")
         need(type(basic_index)is bytes and h(basic_index)==INDEX and type(receipt_key)is bytes and len(receipt_key)==32 and any(receipt_key) and receipt_key not in common.keys.values() and receipt_key!=common._coordinator,"independent corrected receipt key and exact basic index")
         idx=json.loads(basic_index);need(not idx["nativeIssuance"] and len(idx["rows"])==126,"exact inactive basic catalog");self.index={r["identity"]:r for r in idx["rows"]};self.common=common;self.runtime=runtime;self.key=receipt_key;self.host=host
+        self.signature=None;self.signature_required=False
         self.frame_recipes=None
         if recipe_index is not None:
             need(type(recipe_index)is bytes and h(recipe_index)==RECIPES,"exact native basic recipe index for frame debit")
@@ -115,10 +116,14 @@ class CorrectedGearJournal:
                 if pinned:need(pinned==[(RECIPES,)] and self.frame_recipes is not None,"corrected frame debit profile cannot downgrade or change")
                 elif self.frame_recipes is not None:self.db.execute("INSERT INTO corrected_gear_frame_profile_v1 VALUES(?)",(RECIPES,))
                 else:need(self.db.execute("SELECT count(*) FROM corrected_gear_frame_debit_v1").fetchone()==(0,),"orphan frame profile evidence")
+            self.signature_required=self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='corrected_signature_profile_v1'").fetchone() is not None
             fd=os.open(path.parent.resolve(),os.O_RDONLY|os.O_DIRECTORY)
             try:os.fsync(fd)
             finally:os.close(fd)
         except BaseException:self.db.close();raise
+    def attach_signature(self,signature):
+        need(self.signature is None and signature.gear is self and signature.db is self.db,"exact same-file signature journal attachment")
+        self.signature=signature;self.signature_required=True
     def close(self):self.db.close()
     @contextmanager
     def txn(self):
@@ -128,6 +133,7 @@ class CorrectedGearJournal:
             if self.db.in_transaction:self.db.execute("ROLLBACK")
             raise
     def _scope(self,g):
+        need(not self.signature_required or self.signature is not None,"corrected signature profile may not silently downgrade")
         need(type(g)is GearPlan and parse_plan(g.raw)==g and g.runtime==self.runtime and g.owner_plan.world==self.common.world and g.owner_plan.deployment==self.common.deployment,"foreign corrected gear intent")
     def _open(self,g,states):
         p=g.owner_plan;current=self.common.outstanding(p.owner);need(current is not None and current[0]==p and current[1]in states,"exact common owner operation absent")
@@ -138,7 +144,7 @@ class CorrectedGearJournal:
     def _current_title(self,g):
         d=g.body;owner=g.owner_plan.owner;row=self.db.execute("SELECT owner,item,epoch,fingerprint,appearance,grade,slot_kind,role_mask,tier,issued_nonce FROM corrected_gear_title_v1 WHERE serial=?",(g.serial,)).fetchone()
         if g.owner_plan.lane=="GEAR_CRAFT":
-            need(row is None and d["craft"]["item"]in self.index,"serial already issued or absent exact basic item")
+            need(row is None and d["craft"]["item"]in self.index and (self.signature is None or self.signature.no_live_serial(g.serial)),"serial already issued/claimed or absent exact basic item")
         else:
             m=d["move"];need(row is not None and row[0]==owner and row[2]==m["epoch"] and row[3]==g.title_fingerprint and row[6]==SLOTS[m["slot"]] and self.settled_title(g.serial)==row,"no exact settled corrected local title/fingerprint/slot; legacy title requires separate explicit admission")
             genesis=self.settled_receipt(row[-1]);need(genesis is not None and d["loadedVisualProfile"]==genesis.plan.body["loadedVisualProfile"],"loaded visual profile differs from corrected title genesis")
@@ -152,6 +158,7 @@ class CorrectedGearJournal:
             self._open(g,("reserved",));self._current_title(g)
             need(self.host.independently_authorized_corrected_gear_plan(g)is True and self.host.independently_authorized_corrected_gear_plan(g)is True,"no exact corrected paid craft or current title authority")
             need(self.common.outstanding(p.owner)==(p,"reserved",None),"common owner reservation changed")
+            if self.signature is not None:need(self.signature.row_nonce_absent(p.nonce),"signature nonce already used")
             self.db.execute("INSERT INTO corrected_gear_operation_v1(nonce,owner,revision,lane,serial,plan,plan_sha,phase) VALUES(?,?,?,?,?,?,?,'reserved')",(p.nonce,p.owner,p.revision,p.lane,g.serial,g.raw,p.intent))
         return g
     def expire_unstarted(self,raw):
@@ -189,12 +196,14 @@ class CorrectedGearJournal:
                 else:
                     need(prior==(g.serial,move["epoch"],g.title_fingerprint),"stale corrected binding removal")
                     self.db.execute("DELETE FROM corrected_gear_binding_v1 WHERE owner=? AND slot=?",(p.owner,move["slot"]))
+            if self.signature is not None:need(self.signature.receipt_file_absent(r.receipt_sha,r.native_file),"native primary already used for signature")
             if frame is not None:self.db.execute("INSERT INTO corrected_gear_frame_debit_v1 VALUES(?,?,?,?)",(p.nonce,r.receipt_sha,frame_raw,frame_tag))
             self.db.execute("UPDATE corrected_gear_operation_v1 SET phase='committed',receipt=?,receipt_tag=?,receipt_sha=?,native_file=?,committed_tick=? WHERE nonce=?",(r.raw,tag,r.receipt_sha,r.native_file,r.committed_tick,p.nonce))
         return s
     def local_receipt(self,nonce):
         row=self.db.execute("SELECT phase,receipt,receipt_tag,receipt_sha,native_file,committed_tick FROM corrected_gear_operation_v1 WHERE nonce=?",(nonce,)).fetchone()
-        if row is None or row[0]!="committed":return None
+        if row is None:return self.signature.local_receipt(nonce) if self.signature is not None else None
+        if row[0]!="committed":return None
         r=parse_receipt(row[1],row[2],self.key);self._scope(r.plan);self._row(r.plan);need(r.plan.owner_plan.nonce==nonce and (r.receipt_sha,r.native_file,r.committed_tick)==row[3:],"changed local native receipt")
         return r
     def settled_receipt(self,nonce):
@@ -218,6 +227,8 @@ class CorrectedGearJournal:
         if row is None:return None
         r=self.settled_receipt(row[-1])
         if r is None:return None
+        if r.plan.owner_plan.lane=="SIGNATURE_CRAFT":
+            need(self.signature is not None and r.plan.serial==serial and row==self.signature.title_row(r),"corrected signature title differs from exact settled genesis");return row
         d=r.plan.body;catalog=self.index.get(d.get("craft",{}).get("item"));need(catalog is not None and r.plan.serial==serial and r.plan.owner_plan.lane=="GEAR_CRAFT" and row==(r.plan.owner_plan.owner,d["craft"]["item"],1,r.plan.title_fingerprint,d["appearance"],d["craft"]["actualGrade"],catalog["slot"],catalog["roleMask"],catalog["tier"],r.plan.owner_plan.nonce),"corrected title differs from settled native genesis")
         return row
     def settled_binding(self,owner,slot):
