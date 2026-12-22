@@ -37,6 +37,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   default void outcome(Token token){}
   default CorrectedNativeOwnerFence.WriteToken claimNativeThrow(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return null;}
   default boolean retainsNativeThrow(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
+  default void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken token){}
   default void observedPaidDebit(PaidDebitToken token,CorrectedNativeOwnerFence.WriteToken stockClaim){}
   default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
   default boolean retainsNativeReturn(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
@@ -223,10 +224,10 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   try{
    long now=x.world.method_8510();var stack=player.method_5998(hand);int selected=player.method_31548().field_7545;
    if(player!=x.actor||!nativeUse()||x.spent||x.stockClaim!=null||x.launch!=null||x.paid!=null||!x.current()||!x.wild()||!CorrectedCaptureSpawnHost.exactBound(x.server,x.target,x.seat)||!x.selected(hand,stack,now))return true;
-   var claim=x.host.claimNativeThrow(x.seat,player,selected,stack,now);if(claim==null)return true;
-   var plan=claim.plan();var scope=x.seat.scope();if(!"CAPTURE_STOCK".equals(plan.lane())||!x.seat.ballReservation().equals(plan.nonce())||!x.seat.actor().equals(plan.owner())||!x.seat.session().equals(plan.session())||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!x.host.retainsNativeThrow(x.seat,player,claim,now)||!x.current()||!x.selected(hand,stack,now))return true;
-   x.stockClaim=claim;return false;
-  }catch(Exception|LinkageError denied){return true;}
+   var claim=x.host.claimNativeThrow(x.seat,player,selected,stack,now);if(claim==null)return true;x.stockClaim=claim;
+   var plan=claim.plan();var scope=x.seat.scope();if(!"CAPTURE_STOCK".equals(plan.lane())||!x.seat.ballReservation().equals(plan.nonce())||!x.seat.actor().equals(plan.owner())||!x.seat.session().equals(plan.session())||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!x.host.retainsNativeThrow(x.seat,player,claim,now)||!x.current()||!x.selected(hand,stack,now)){x.host.quarantineNativeClaim(claim);return true;}
+   return false;
+  }catch(Exception|LinkageError denied){if(x.stockClaim!=null)try{x.host.quarantineNativeClaim(x.stockClaim);}catch(RuntimeException ignored){}return true;}
  }
  public static void launched(boolean inserted,class_1937 w,class_3222 a,EmptyPokeBallEntity p){
   var x=active(w,a.method_5667());if(x==null||a!=x.actor||!inserted||!nativeUse()||x.stockClaim==null||x.paid!=null||x.launch!=null)return;
@@ -365,10 +366,10 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   * lane once and retain the same token for the native same-file writer. */
  public static boolean claimPaidMissReturnExact(class_1542 item,class_3222 actor){
   if(item==null||actor==null||!pickupPath("origins$denyPickup","method_5694")||!paidMissReturnExact(item,actor))return false;
-  var x=active(item.method_37908(),actor.method_5667());if(x==null||x.returnClaim!=null)return false;try{long t=x.world.method_8510();var claim=x.host.claimNativeReturn(x.seat,actor,item,t);if(claim==null)return false;var p=claim.plan();var sc=x.seat.scope();
-   if(!"CAPTURE_STOCK".equals(p.lane())||x.seat.ballReservation().equals(p.nonce())||!x.seat.actor().equals(p.owner())||!x.seat.session().equals(p.session())||!sc.world().equals(p.world())||!sc.deployment().equals(p.deployment())||!sc.stage().equals(p.stage())||!sc.archive().equals(p.geometry())||!sc.packset().equals(p.packset())||!x.host.retainsNativeReturn(x.seat,actor,claim,t)||!paidMissReturnExact(item,actor))return false;
-   x.returnClaim=claim;return true;
-  }catch(Exception|LinkageError denied){return false;}
+  var x=active(item.method_37908(),actor.method_5667());if(x==null||x.returnClaim!=null)return false;try{long t=x.world.method_8510();var claim=x.host.claimNativeReturn(x.seat,actor,item,t);if(claim==null)return false;x.returnClaim=claim;var p=claim.plan();var sc=x.seat.scope();
+   if(!"CAPTURE_STOCK".equals(p.lane())||x.seat.ballReservation().equals(p.nonce())||!x.seat.actor().equals(p.owner())||!x.seat.session().equals(p.session())||!sc.world().equals(p.world())||!sc.deployment().equals(p.deployment())||!sc.stage().equals(p.stage())||!sc.archive().equals(p.geometry())||!sc.packset().equals(p.packset())||!x.host.retainsNativeReturn(x.seat,actor,claim,t)||!paidMissReturnExact(item,actor)){x.host.quarantineNativeClaim(claim);return false;}
+   return true;
+  }catch(Exception|LinkageError denied){if(x.returnClaim!=null)try{x.host.quarantineNativeClaim(x.returnClaim);}catch(RuntimeException ignored){}return false;}
  }
  public static void beforeMissPickup(class_1542 item,class_1657 who){
   if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$beforeMissPickup","method_5694"))return;
