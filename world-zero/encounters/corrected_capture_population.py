@@ -115,7 +115,12 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
     def prepared_exact(self,slot,generation,prepared_sha,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation)
-            return r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40
+            if digest(r[2])!=prepared_sha or not p['observed']<=now<=p['observed']+40:return False
+            if r[0]=='prepared':return True
+            if r[0]!='inserting':return False
+            permit=self.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+            if permit is None:return False
+            v=auth(permit[0],permit[1],self.keys['witness'],INSERTION);return v['preparedSha']==prepared_sha and v['insertTick']==r[4] and v['issuedTick']<=now<=v['insertTick']
     def bound_exact(self,slot,generation,bound_sha,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation)
