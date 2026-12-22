@@ -18,6 +18,7 @@ import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
 /** Dormant mode-capable V2 native capture custody. No key/default host, spawn, catchability mutation, persistence or item grant. */
 public final class CorrectedCaptureNativeObserver implements AutoCloseable {
+ public static final String RETURN_MARKER="origins_corrected_capture_return_v1";
  private static final String WITNESS="ORIGINS-STAGE33-CORRECTED-CAPTURE-WITNESS-V1";
  private static final String OUTCOME="ORIGINS-STAGE33-CORRECTED-CAPTURE-OUTCOME-V1";
  private static final StackWalker WALK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
@@ -325,6 +326,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
    var unit=item.method_6983();if(unit==null||unit.method_7960()||unit.method_7947()!=1
        ||!x.seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(unit,x.world.method_30349()))
        ||!x.ownedAbsent()||!x.current()||!x.wild())return;
+   if(item.method_5752().contains(RETURN_MARKER)||!item.method_5780(RETURN_MARKER)||!item.method_5752().contains(RETURN_MARKER))return;
    x.returned=new Returned(item,unit.method_7972(),item.method_5667(),x.world.method_8510());
   }catch(Exception|LinkageError denied){/* hold */ }
  }
@@ -350,13 +352,17 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   * True never grants refund/credit or marks pickup. The same native returned
   * object and current exact paid capture seat must still hold; the independent
   * stock lease host must ALSO approve this one physical pickup. */
+ public static synchronized boolean knownMissReturn(class_1542 item){
+  if(item==null)return false;if(item.method_5752().contains(RETURN_MARKER))return true;var w=item.method_37908();var s=w==null?null:w.method_8503();var m=s==null?null:ACTIVE.get(s);
+  return m!=null&&m.values().stream().anyMatch(x->x.returned!=null&&(x.returned.entity()==item||x.returned.id().equals(item.method_5667())));
+ }
  public static boolean paidMissReturnExact(class_1542 item,class_1657 who){
   if(item==null||!(who instanceof class_3222 actor)||item.method_37908()==null)return false;
   var s=item.method_37908().method_8503();if(s==null||!s.method_18854())return false;
   var x=active(item.method_37908(),actor.method_5667());
   if(x==null||x.actor!=actor||x.closed||x.spent||x.returnedContaminated||x.returned==null||x.paid==null||x.hitTick>=0)return false;
   var r=x.returned;
-  try{return r.entity()==item&&r.id().equals(item.method_5667())&&x.world.method_14190(r.id())==item&&!item.method_31481()
+  try{return r.entity()==item&&r.id().equals(item.method_5667())&&item.method_5752().contains(RETURN_MARKER)&&x.world.method_14190(r.id())==item&&!item.method_31481()
       &&ModeCaptureMissInventory.same(r.unit(),item.method_6983())&&CorrectedCaptureSpawnHost.exactBound(s,x.target,x.seat)
       &&x.current()&&x.wild()&&x.seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(item.method_6983(),x.world.method_30349()));}
   catch(Exception|LinkageError denied){return false;}
