@@ -1,0 +1,1083 @@
+{
+  "schema": "origins/regional-tier1-equipment-concepts/1",
+  "conceptOnly": true,
+  "nativeSize": 16,
+  "noReservedIds": true,
+  "palettes": {
+    "Frostpine": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2"
+    },
+    "Reedlock": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c"
+    },
+    "Ashford": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Frostpine",
+      "slot": "head",
+      "concept": "Frostpine Fur Hood",
+      "role": null,
+      "form": "Rounded fleece-lined weather hood with low protective ear flaps, true open face aperture and a pale stitched brow.",
+      "runs": [
+        [
+          5,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "oodmlmmdoo"
+        ],
+        [
+          2,
+          4,
+          "omlmmmlhmdo"
+        ],
+        [
+          1,
+          5,
+          "odmllmmlhlmdo"
+        ],
+        [
+          1,
+          6,
+          "omhhlplhhhmdo"
+        ],
+        [
+          1,
+          7,
+          "omhhoooohhmdo"
+        ],
+        [
+          1,
+          8,
+          "omho.....ohmdo"
+        ],
+        [
+          1,
+          9,
+          "omho.....ohmdo"
+        ],
+        [
+          2,
+          10,
+          "ohlo.....olho"
+        ],
+        [
+          2,
+          11,
+          "ohlo.....olho"
+        ],
+        [
+          3,
+          12,
+          "odo.....odo"
+        ],
+        [
+          3,
+          13,
+          "oo.......oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_fur_hood",
+      "worldRealm": "articuno"
+    },
+    {
+      "realm": "Frostpine",
+      "slot": "chest",
+      "concept": "Frostpine Quilted Vest",
+      "role": null,
+      "form": "Padded sleeveless cold-weather vest with broad fur collar, exposed arm holes, quilted cloth panels and wooden chest clasp.",
+      "runs": [
+        [
+          3,
+          2,
+          "ooo....ooo"
+        ],
+        [
+          2,
+          3,
+          "olhho..ohhlo"
+        ],
+        [
+          2,
+          4,
+          "ohhhloohhhlo"
+        ],
+        [
+          3,
+          5,
+          "omlmoolmldo"
+        ],
+        [
+          3,
+          6,
+          "omlmmmlmddo"
+        ],
+        [
+          3,
+          7,
+          "omldmmdlmo"
+        ],
+        [
+          3,
+          8,
+          "olmdmbmdmo"
+        ],
+        [
+          3,
+          9,
+          "omldmbldmo"
+        ],
+        [
+          3,
+          10,
+          "olmdmbmdmo"
+        ],
+        [
+          3,
+          11,
+          "omldmbldmo"
+        ],
+        [
+          3,
+          12,
+          "osmbbmbbso"
+        ],
+        [
+          4,
+          13,
+          "odmmmddo"
+        ],
+        [
+          5,
+          14,
+          "oooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_quilted_vest",
+      "worldRealm": "articuno"
+    },
+    {
+      "realm": "Frostpine",
+      "slot": "feet",
+      "concept": "Frostpine Mukluks",
+      "role": null,
+      "form": "Pair of chunky insulated pale fur cuff boots, strapped rounded front and dark protective sole.",
+      "runs": [
+        [
+          3,
+          3,
+          "oooo..oooo"
+        ],
+        [
+          2,
+          4,
+          "ohhho.ohhho"
+        ],
+        [
+          2,
+          5,
+          "ohhho.ohhho"
+        ],
+        [
+          2,
+          6,
+          "owbwo.owbwo"
+        ],
+        [
+          2,
+          7,
+          "owbwo.owbwo"
+        ],
+        [
+          2,
+          8,
+          "obwbo.obwbo"
+        ],
+        [
+          2,
+          9,
+          "owbwo.owbwo"
+        ],
+        [
+          1,
+          10,
+          "owwbbo.owwbbo"
+        ],
+        [
+          1,
+          11,
+          "owbwbo.owbwbo"
+        ],
+        [
+          1,
+          12,
+          "osssso.osssso"
+        ],
+        [
+          2,
+          13,
+          "oooo..oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_mukluks",
+      "worldRealm": "articuno"
+    },
+    {
+      "realm": "Frostpine",
+      "slot": "ring",
+      "concept": "Frostpine Inset Band",
+      "role": null,
+      "form": "Carved oval wood ring with a small cold polished inlay, thick open inner aperture and restrained pale wood edge.",
+      "runs": [
+        [
+          6,
+          2,
+          "ooooo"
+        ],
+        [
+          4,
+          3,
+          "oolppmoo"
+        ],
+        [
+          3,
+          4,
+          "oblpplmdo"
+        ],
+        [
+          2,
+          5,
+          "obwoolwddo"
+        ],
+        [
+          2,
+          6,
+          "obwo...wdo"
+        ],
+        [
+          1,
+          7,
+          "obwo...owdo"
+        ],
+        [
+          1,
+          8,
+          "obwo...owdo"
+        ],
+        [
+          2,
+          9,
+          "obwo..owdo"
+        ],
+        [
+          3,
+          10,
+          "obwwbdoo"
+        ],
+        [
+          4,
+          11,
+          "odwwddo"
+        ],
+        [
+          5,
+          12,
+          "ooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_inset_band",
+      "worldRealm": "articuno"
+    },
+    {
+      "realm": "Frostpine",
+      "slot": "weapon",
+      "concept": "Frostpine Runewood Staff",
+      "role": "Mage",
+      "form": "Plain diagonal wood focus, small pale uncut crystal lashed in a forked cold-weather staff head, no ornate halo or signature effect.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooo"
+        ],
+        [
+          8,
+          2,
+          "opplo"
+        ],
+        [
+          7,
+          3,
+          "olppldo"
+        ],
+        [
+          7,
+          4,
+          "owpplwo"
+        ],
+        [
+          7,
+          5,
+          "owpwlwo"
+        ],
+        [
+          6,
+          6,
+          "obblbdo"
+        ],
+        [
+          6,
+          7,
+          "owbdo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_runewood_staff",
+      "worldRealm": "articuno"
+    },
+    {
+      "realm": "Reedlock",
+      "slot": "head",
+      "concept": "Reedlock Brim Hood",
+      "role": null,
+      "form": "Low broad stormcloth cap with a wide sloping reed brim and visible face opening, unlike thick fur hood.",
+      "runs": [
+        [
+          5,
+          3,
+          "oooooo"
+        ],
+        [
+          3,
+          4,
+          "oolhlmdoo"
+        ],
+        [
+          2,
+          5,
+          "olhmlmlddo"
+        ],
+        [
+          1,
+          6,
+          "olhlhmmlddoo"
+        ],
+        [
+          1,
+          7,
+          "ommbbbmddmdoo"
+        ],
+        [
+          1,
+          8,
+          "oooooooooooooo"
+        ],
+        [
+          3,
+          9,
+          "oldo...odlo"
+        ],
+        [
+          3,
+          10,
+          "omdo...odmo"
+        ],
+        [
+          4,
+          11,
+          "odo....odo"
+        ],
+        [
+          4,
+          12,
+          "oo.....oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_brim_hood",
+      "worldRealm": "zapdos"
+    },
+    {
+      "realm": "Reedlock",
+      "slot": "chest",
+      "concept": "Reedlock Lamellar Vest",
+      "role": null,
+      "form": "Asymmetric reed-laced stormcloth vest with one short layered shoulder flap, diagonal woven reinforcement and broad dark fabric body.",
+      "runs": [
+        [
+          2,
+          2,
+          "oooo....ooo"
+        ],
+        [
+          1,
+          3,
+          "olhlo...olmdo"
+        ],
+        [
+          1,
+          4,
+          "olhhlo.olmddo"
+        ],
+        [
+          1,
+          5,
+          "olhlmlmolmddo"
+        ],
+        [
+          1,
+          6,
+          "olhlmmmlmdddo"
+        ],
+        [
+          1,
+          7,
+          "olllmmmmmlmdo"
+        ],
+        [
+          2,
+          8,
+          "ollllllllllo"
+        ],
+        [
+          2,
+          9,
+          "omdmmmmdmmdo"
+        ],
+        [
+          2,
+          10,
+          "ollllllllllo"
+        ],
+        [
+          2,
+          11,
+          "omdmmmdmdddo"
+        ],
+        [
+          3,
+          12,
+          "osmbbbbmdso"
+        ],
+        [
+          4,
+          13,
+          "oooooooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_lamellar_vest",
+      "worldRealm": "zapdos"
+    },
+    {
+      "realm": "Reedlock",
+      "slot": "feet",
+      "concept": "Reedlock High Boots",
+      "role": null,
+      "form": "Long upright narrow waterproof marsh boots with ankle wraps, slim high tops and squared wet soles.",
+      "runs": [
+        [
+          3,
+          2,
+          "oooo..oooo"
+        ],
+        [
+          3,
+          3,
+          "olmo..olmo"
+        ],
+        [
+          3,
+          4,
+          "olmo..olmo"
+        ],
+        [
+          3,
+          5,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          6,
+          "obbo..obbo"
+        ],
+        [
+          3,
+          7,
+          "olmo..olmo"
+        ],
+        [
+          3,
+          8,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          9,
+          "omdo..omdo"
+        ],
+        [
+          2,
+          10,
+          "olmdo.olmdo"
+        ],
+        [
+          2,
+          11,
+          "omddo.omddo"
+        ],
+        [
+          1,
+          12,
+          "osssso.osssso"
+        ],
+        [
+          2,
+          13,
+          "oooo..oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_high_boots",
+      "worldRealm": "zapdos"
+    },
+    {
+      "realm": "Reedlock",
+      "slot": "ring",
+      "concept": "Reedlock Braided Band",
+      "role": null,
+      "form": "Bronze and reed braided band with crossed loop construction, open center and two intertwined diagonal strands rather than inset gem.",
+      "runs": [
+        [
+          4,
+          4,
+          "oooooooo"
+        ],
+        [
+          2,
+          5,
+          "oobmlhmlbwoo"
+        ],
+        [
+          1,
+          6,
+          "obmlooooolwdo"
+        ],
+        [
+          1,
+          7,
+          "omlo.....owdo"
+        ],
+        [
+          1,
+          8,
+          "olbo.....obdo"
+        ],
+        [
+          1,
+          9,
+          "obmlooooolmdo"
+        ],
+        [
+          2,
+          10,
+          "oomlhmbmlboo"
+        ],
+        [
+          4,
+          11,
+          "oooooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_braided_band",
+      "worldRealm": "zapdos"
+    },
+    {
+      "realm": "Reedlock",
+      "slot": "weapon",
+      "concept": "Reedlock Reedbow",
+      "role": "Hunter",
+      "form": "One simple asymmetric curved reedwood shortbow with taut visible string, bound grip and no drawn arrow or signature ornament.",
+      "runs": [
+        [
+          10,
+          2,
+          "ooooo"
+        ],
+        [
+          8,
+          3,
+          "oowbdoo"
+        ],
+        [
+          6,
+          4,
+          "owbbdop"
+        ],
+        [
+          5,
+          5,
+          "owbdo.p"
+        ],
+        [
+          4,
+          6,
+          "owbdo.p"
+        ],
+        [
+          3,
+          7,
+          "owbdo.p"
+        ],
+        [
+          3,
+          8,
+          "owbdop"
+        ],
+        [
+          2,
+          9,
+          "owbdop"
+        ],
+        [
+          2,
+          10,
+          "obwdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "owbo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          3,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_reedbow",
+      "worldRealm": "zapdos"
+    },
+    {
+      "realm": "Ashford",
+      "slot": "head",
+      "concept": "Ashford Forge Helm",
+      "role": null,
+      "form": "Squared iron-scaled forge cap, dark angular brow, small copper-riveted corners and narrow separate nose guard, not a fabric hood.",
+      "runs": [
+        [
+          4,
+          2,
+          "oooooooo"
+        ],
+        [
+          3,
+          3,
+          "olhlhllmdo"
+        ],
+        [
+          2,
+          4,
+          "olhlmmlmldo"
+        ],
+        [
+          2,
+          5,
+          "olmmlmldldo"
+        ],
+        [
+          2,
+          6,
+          "obmmmmmmmbdo"
+        ],
+        [
+          2,
+          7,
+          "olooooooooldo"
+        ],
+        [
+          2,
+          8,
+          "olo..olo..olo"
+        ],
+        [
+          2,
+          9,
+          "olo..olo..olo"
+        ],
+        [
+          2,
+          10,
+          "odo..olo..odo"
+        ],
+        [
+          2,
+          11,
+          "oo...olo...oo"
+        ],
+        [
+          7,
+          12,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_forge_helm",
+      "worldRealm": "moltres"
+    },
+    {
+      "realm": "Ashford",
+      "slot": "chest",
+      "concept": "Ashford Plate Jacket",
+      "role": null,
+      "form": "Soot-leather protective coat with two small vertical steel chest plates, broad copper front seam and cropped split hem, not full ornate armor.",
+      "runs": [
+        [
+          1,
+          2,
+          "ooooo....ooooo"
+        ],
+        [
+          1,
+          3,
+          "olhlo....olhdo"
+        ],
+        [
+          1,
+          4,
+          "olhmlo..olhddo"
+        ],
+        [
+          1,
+          5,
+          "olhlmbooolmldo"
+        ],
+        [
+          1,
+          6,
+          "omlmlbmlmdddoo"
+        ],
+        [
+          2,
+          7,
+          "omlmlbmlmdddo"
+        ],
+        [
+          3,
+          8,
+          "olhlbmhldo"
+        ],
+        [
+          3,
+          9,
+          "olmlbmlmdo"
+        ],
+        [
+          3,
+          10,
+          "omdmbmdmdo"
+        ],
+        [
+          3,
+          11,
+          "owbmbmbwdo"
+        ],
+        [
+          3,
+          12,
+          "osbwbbbwso"
+        ],
+        [
+          3,
+          13,
+          "odddo.odddo"
+        ],
+        [
+          3,
+          14,
+          "oooo..oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_plate_jacket",
+      "worldRealm": "moltres"
+    },
+    {
+      "realm": "Ashford",
+      "slot": "feet",
+      "concept": "Ashford Soot Boots",
+      "role": null,
+      "form": "Low robust forge boots, dark hard squared toe caps, warm ankle strap and thick scoria soles unlike high waders or fleece pair.",
+      "runs": [
+        [
+          3,
+          4,
+          "oooo..oooo"
+        ],
+        [
+          2,
+          5,
+          "omldo.omldo"
+        ],
+        [
+          2,
+          6,
+          "obpbo.obpbo"
+        ],
+        [
+          2,
+          7,
+          "omldo.omldo"
+        ],
+        [
+          1,
+          8,
+          "olmmdo.olmmdo"
+        ],
+        [
+          1,
+          9,
+          "olhlmo.olhlmo"
+        ],
+        [
+          1,
+          10,
+          "odlmdo.odlmdo"
+        ],
+        [
+          1,
+          11,
+          "osssso.osssso"
+        ],
+        [
+          1,
+          12,
+          "osssso.osssso"
+        ],
+        [
+          2,
+          13,
+          "oooo..oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_soot_boots",
+      "worldRealm": "moltres"
+    },
+    {
+      "realm": "Ashford",
+      "slot": "ring",
+      "concept": "Ashford Copper Clasp",
+      "role": null,
+      "form": "Heavy simple copper ring, squared clasp plate on one outer edge and dark inner opening, not jewelled signature equipment.",
+      "runs": [
+        [
+          5,
+          2,
+          "oooooo"
+        ],
+        [
+          4,
+          3,
+          "obpbbwoo"
+        ],
+        [
+          3,
+          4,
+          "obpbwwddo"
+        ],
+        [
+          2,
+          5,
+          "obwooldddo"
+        ],
+        [
+          2,
+          6,
+          "obwo...wdo"
+        ],
+        [
+          2,
+          7,
+          "obwo...wdo"
+        ],
+        [
+          2,
+          8,
+          "obwo...wdo"
+        ],
+        [
+          2,
+          9,
+          "obwo...wdo"
+        ],
+        [
+          2,
+          10,
+          "obwwbbbddo"
+        ],
+        [
+          3,
+          11,
+          "odwwdddoo"
+        ],
+        [
+          4,
+          12,
+          "ooooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_copper_clasp",
+      "worldRealm": "moltres"
+    },
+    {
+      "realm": "Ashford",
+      "slot": "weapon",
+      "concept": "Ashford Headstone Mace",
+      "role": "Warrior",
+      "form": "Compact diagonal haft with a broad squared dark volcanic stone head, beveled local ash/bronze plane and tiny copper collar, no ornate end.",
+      "runs": [
+        [
+          8,
+          1,
+          "oooooo"
+        ],
+        [
+          7,
+          2,
+          "olhlhldo"
+        ],
+        [
+          6,
+          3,
+          "olhlmmdso"
+        ],
+        [
+          6,
+          4,
+          "olhlmmdso"
+        ],
+        [
+          6,
+          5,
+          "omlmdmmdo"
+        ],
+        [
+          7,
+          6,
+          "obbbddo"
+        ],
+        [
+          6,
+          7,
+          "owbdo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_headstone_mace",
+      "worldRealm": "moltres"
+    }
+  ]
+}

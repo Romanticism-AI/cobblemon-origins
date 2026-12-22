@@ -19,9 +19,13 @@ CLASSES={
  'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
  'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
- 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter','Stage33ReturnPathWitness','Stage33ReturnEventExporter','Stage33EggContactWitness','Stage33EggEventExporter',
+ 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter','Stage33ReturnPathWitness','Stage33ReturnEventExporter','Stage33EggContactWitness','Stage33EggEventExporter','Stage33SurveyProgressWitness','GuardianReedglassCurrentPairReview',
 }
 GEOMETRY={
+ 'reedglass-stage33-reed-current-profile-review.json':'1ae6190e737c56d6135de77685550759c3fb5004dbfb7aa3ef36ad18534a38f8',
+ 'stage33-survey-anchor-review.json':'f244f6a02348a0cb5153e71b0964b0841aa50afd4d1fe6fc01d160f18349579e',
+ 'guardian_multi_arenas-full-v3-physical-commercial-stage33.json':'cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d',
+ 'reedglass-optional-pair-31db-stage33.json':'bf9b66ed3b5122c2945f2461b8383ab8bec8a286db79e36c9864eaaafcbb868b',
  'stage33-capstone-contact-geometry.json':'a2e97224d0861abff06e3484732defa088ed88f5e6dcb815185d1ec9fbc1522c',
  'stage33-native-return-geometry.json':'0fd512cc052e3d2961a01a84dd9c51080e6cb60d4319b3739157c1d6c28b45ed',
  'guardian_multi_arenas.json':'12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a',
@@ -64,9 +68,9 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     source_pins['fishing/native/settlement/compile_rebuilt_reference.py']=sha((ROOT/'fishing/native/settlement/compile_rebuilt_reference.py').read_bytes())
     source_pins['generated:GuardianLoadoutSpec.java']=sha(generated.read_bytes())
     source_pins['wildlife/native/late_guardian_stage_review_reader.py']=sha((ROOT/'wildlife/native/late_guardian_stage_review_reader.py').read_bytes())
-    for script in ('native_stage33_scheduler.py','native_stage33_event_spool.py','stage33_return_routes.py','stage33_egg_contacts.py','build_stage33_linked_root_identity.py','stage33-linked-root-identity.json'):
+    for script in ('native_stage33_scheduler.py','native_stage33_event_spool.py','stage33_guardian_evidence.py','stage33_return_routes.py','stage33_egg_contacts.py','build_stage33_linked_root_identity.py','stage33-linked-root-identity.json'):
         source_pins['encounters/'+script]=sha((ROOT/'encounters'/script).read_bytes())
-    for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py','verify_stage33_return_geometry.py','verify_stage33_egg_geometry.py'):
+    for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py','verify_stage33_return_geometry.py','verify_stage33_egg_geometry.py','study_stage33_reedglass_pair_balance.py','audit_stage33_survey_station_anchors.py','study_stage33_reedglass_root_coverage.py'):
         source_pins['encounters/native_pair/'+name]=sha((ROOT/'encounters/native_pair'/name).read_bytes())
 
     geometry_pins={}

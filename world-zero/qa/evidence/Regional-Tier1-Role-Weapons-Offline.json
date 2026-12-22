@@ -1,0 +1,355 @@
+{
+  "all15SameRoleShapeMetrics": [
+    {
+      "a": "Frostpine Rimewood Club",
+      "b": "Reedlock Reedbound Maul",
+      "maximumShiftedJaccard": 0.728395,
+      "role": "Warrior"
+    },
+    {
+      "a": "Frostpine Rimewood Club",
+      "b": "Ashford Headstone Mace",
+      "maximumShiftedJaccard": 0.72093,
+      "role": "Warrior"
+    },
+    {
+      "a": "Reedlock Reedbound Maul",
+      "b": "Ashford Headstone Mace",
+      "maximumShiftedJaccard": 0.835294,
+      "role": "Warrior"
+    },
+    {
+      "a": "Frostpine Needle Knife",
+      "b": "Reedlock Bramble Knives",
+      "maximumShiftedJaccard": 0.333333,
+      "role": "Rogue"
+    },
+    {
+      "a": "Frostpine Needle Knife",
+      "b": "Ashford Flint Knives",
+      "maximumShiftedJaccard": 0.338983,
+      "role": "Rogue"
+    },
+    {
+      "a": "Reedlock Bramble Knives",
+      "b": "Ashford Flint Knives",
+      "maximumShiftedJaccard": 0.816327,
+      "role": "Rogue"
+    },
+    {
+      "a": "Frostpine Winter Bow",
+      "b": "Reedlock Reedbow",
+      "maximumShiftedJaccard": 0.705882,
+      "role": "Hunter"
+    },
+    {
+      "a": "Frostpine Winter Bow",
+      "b": "Ashford Ashwood Bow",
+      "maximumShiftedJaccard": 0.644444,
+      "role": "Hunter"
+    },
+    {
+      "a": "Reedlock Reedbow",
+      "b": "Ashford Ashwood Bow",
+      "maximumShiftedJaccard": 0.616279,
+      "role": "Hunter"
+    },
+    {
+      "a": "Frostpine Runewood Staff",
+      "b": "Reedlock Storm Rod",
+      "maximumShiftedJaccard": 0.746835,
+      "role": "Mage"
+    },
+    {
+      "a": "Frostpine Runewood Staff",
+      "b": "Ashford Ember Rod",
+      "maximumShiftedJaccard": 0.837838,
+      "role": "Mage"
+    },
+    {
+      "a": "Reedlock Storm Rod",
+      "b": "Ashford Ember Rod",
+      "maximumShiftedJaccard": 0.696203,
+      "role": "Mage"
+    },
+    {
+      "a": "Frostpine Hearth Bell",
+      "b": "Reedlock Reed Chime",
+      "maximumShiftedJaccard": 0.576271,
+      "role": "Priest"
+    },
+    {
+      "a": "Frostpine Hearth Bell",
+      "b": "Ashford Forge Bell",
+      "maximumShiftedJaccard": 0.824561,
+      "role": "Priest"
+    },
+    {
+      "a": "Reedlock Reed Chime",
+      "b": "Ashford Forge Bell",
+      "maximumShiftedJaccard": 0.636364,
+      "role": "Priest"
+    }
+  ],
+  "archiveSHA256": "b9d7806b68f74c9a738e07283ef6a4e0a0cef6b95ad9457316cfafc419a6b004",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "2eb7885d2e6d4eb927055aee61f082473852a652dfbda778b6c55f14aeb15a03",
+  "conceptOnly": true,
+  "firstKitSHA256": "66bd1d35dd8699b6c61e78f06909cda236954c8635b8f4cb7546505962437860",
+  "items": {
+    "origins_equipment:articuno/frostpine_hearth_bell": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "48812bf3e24a97b6eda3a32dc71129e277c277f56c30a76fa2aced18d3f49552",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Frostpine Hearth Bell",
+      "nativeArtSize": 16,
+      "opaquePixels": 98,
+      "physicalForm": "Small handbell with dark wood upper grip, broad pale cold-metal bell body warmed by a bronze collar and an actual lower clapper silhouette.",
+      "realm": "articuno",
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_needle_knife": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ec42865e38ca339af9108a7c9be1ea5128e4be76c6bb67372e0594065e44bb3e",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Frostpine Needle Knife",
+      "nativeArtSize": 16,
+      "opaquePixels": 64,
+      "physicalForm": "Long slender unadorned cold steel knife with pointed narrow blade, small forked wood guard and short wrapping grip.",
+      "realm": "articuno",
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_rimewood_club": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "e6fe6a8c42bc9516d5c6f3df4f58e6521c6aa2c0d043dcc8e3b73513bfa390a2",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Frostpine Rimewood Club",
+      "nativeArtSize": 16,
+      "opaquePixels": 66,
+      "physicalForm": "Heavy carved coldwood club with an elongated rounded enlarged wooden head, pale frost-marked wear patches and wrapped light grip.",
+      "realm": "articuno",
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_bow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "3ba2eefd9ecda34fbd67bb2d09ac5c66ed7af5257609e7661e38e69594c73161",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Frostpine Winter Bow",
+      "nativeArtSize": 16,
+      "opaquePixels": 77,
+      "physicalForm": "Low simple recurved ashwood bow with pale cold horn-like tips, generous taut pale string and a wide bound central grip.",
+      "realm": "articuno",
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_ashwood_bow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "7a54fb8436f56e1456523ff529c3fe86735f718b0bb1cb7c1b286bdddb5c2afb",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashford Ashwood Bow",
+      "nativeArtSize": 16,
+      "opaquePixels": 71,
+      "physicalForm": "Short broad ashwood hunting bow with a steeper convex belly, short taut string, wrapped lower horn and copper-colored nock.",
+      "realm": "moltres",
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_ember_rod": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f4781c913f2b0fe374936395e207cb64548d0247957e2c356af03a8d00f01e7b",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashford Ember Rod",
+      "nativeArtSize": 16,
+      "opaquePixels": 66,
+      "physicalForm": "Dark cinder-and-bronze tipped wood rod with squat square cooled-ember focus, copper ferrule, no flame particles or signature aura.",
+      "realm": "moltres",
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_flint_knives": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4343a6e20171c9dac892358ecd462ae660229e4633ba93e88ee4e9edf3d6d482",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Ashford Flint Knives",
+      "nativeArtSize": 16,
+      "opaquePixels": 94,
+      "physicalForm": "Twin darker angular flint blades with exposed gray flaked cutting facets and two tiny rust leather grips; chipped broad blade rather than curved thorn.",
+      "realm": "moltres",
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_forge_bell": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "96af8faa91c1d6bd73fc4316f73bc78e2ed145a335371400b2611266c1c3f835",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashford Forge Bell",
+      "nativeArtSize": 16,
+      "opaquePixels": 110,
+      "physicalForm": "Heavy squat bronze forge handbell with broad low flared lip, square iron handle on top and visible dark clapper, distinct from tall silver Hearth Bell.",
+      "realm": "moltres",
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_bramble_knives": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "591b90ce7db738023acfca0e714fa1bcf571be9b48c7eaf0d6721a05aa26e652",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Reedlock Bramble Knives",
+      "nativeArtSize": 16,
+      "opaquePixels": 84,
+      "physicalForm": "Paired small curved thorn-like forged knives, distinct from a straight blade: hooked green metal edge, dark tiny hafts and separated twin forms.",
+      "realm": "zapdos",
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_chime": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "fb23b2390b8ec5e760bd515175beacead23798294e1f76f11b98f91c18bf3a54",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Reedlock Reed Chime",
+      "nativeArtSize": 16,
+      "opaquePixels": 88,
+      "physicalForm": "Two slim hanging reed chime tubes of different lengths under one horizontal bronze-bound wood crossbar, small physical handle above.",
+      "realm": "zapdos",
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbound_maul": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "012b24e6ce0955d3ccfcdf49f8b5c3723f7f2e1bf920191d6733b0eac27d7b2e",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Reedlock Reedbound Maul",
+      "nativeArtSize": 16,
+      "opaquePixels": 74,
+      "physicalForm": "Horizontal bound hardwood maul with parallel bands, broad square striking face and slender wrapped haft.",
+      "realm": "zapdos",
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_storm_rod": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4d1336e9f1dac349686a055a3c91bb63a518660eb15f10d311c1c8d3c9e5be0e",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Reedlock Storm Rod",
+      "nativeArtSize": 16,
+      "opaquePixels": 68,
+      "physicalForm": "Straight weathered reed staff with a darker forked bronze cap holding a little polished pale gray stormstone; no elemental emission.",
+      "realm": "zapdos",
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 1
+    }
+  },
+  "manualSHA256": "3b98ce1f1cfb1b7037289651398a5743f96b0895704fc146bb3828a854a9d945",
+  "modelCodesAssigned": false,
+  "nativeClientVerified": false,
+  "registeredOrMounted": false,
+  "runtimeOrRecipeChanged": false,
+  "schema": "origins/regional-tier1-role-weapon-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "block/bell_top": {
+      "sha256": "60af336a9ba13e8a1f71323131132d8cfb3d9ce3a82f81b2379cbca6d94dfa0e",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/amethyst_shard": {
+      "sha256": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/bow": {
+      "sha256": "6f62b5a5eac576af20f1ddd79e69df37b19a036691aa26b7523753f995e3dd8d",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/copper_ingot": {
+      "sha256": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/flint": {
+      "sha256": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/iron_ingot": {
+      "sha256": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/mace": {
+      "sha256": "24df4103c5aca3109b55af831878f2c22e804b5d2774b801146beae0bbebafe9",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/stick": {
+      "sha256": "2b5a6b7202fcd3a45663ccf249fe87de076e8c735e0b6ab8a3bf2a812332b4ff",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_axe": {
+      "sha256": "37fb06dccb8e1d49563203d8c67156ac06d58aa6350b037926a8709b0014fba2",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_sword": {
+      "sha256": "24f9533ddf93bf052174f53a4bd2d3ccd1d6f3ca25077f3d0e04063f01128da3",
+      "size": [
+        16,
+        16
+      ]
+    }
+  },
+  "verification": {
+    "clientLaunched": false,
+    "newConcepts": 12,
+    "offlineTests": 3,
+    "tier1ConceptCoverageWithEarlierKits": 42,
+    "visualApproval": false
+  }
+}

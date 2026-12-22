@@ -1,0 +1,288 @@
+{
+  "comparisonBoardSHA256": "f9c5491effe542ca06bb300637d71b561032675015c24441c6bcf31e3f702c8e",
+  "items": {
+    "Currentbright Scale": {
+      "candidatePNG_SHA256": "7478d773c43b0a586cbef087f7f024a260c457743a521d88a86196124aecc490",
+      "category": "rare_signature",
+      "editorialDecision": "Broad copper attachment scale with clear growth ridges and cyan reflection; could still read shell or reflective chip.",
+      "fallback": 642015,
+      "identity": "origins:drop_f003_currentbright_scale",
+      "modelId": 642014,
+      "nameBasis": "new proposal",
+      "origin": "proposal_only",
+      "priorQualityHold": "scale vs reflective chip",
+      "priorRGBA_SHA256": "eb62369b1c04797cf65e8987d4632ca24ffcdd83190b158893d6c5147c40912d",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F003",
+      "visualApproval": false
+    },
+    "Float Sac": {
+      "candidatePNG_SHA256": "f4304172d067fe7fde434ad0771bb6f6f2902cd706c758b90739160e27b15014",
+      "category": "rare_signature",
+      "editorialDecision": "Irregular paired pale gold membrane with visible seam. May still read shell or amber organ, no bottle-style cap.",
+      "fallback": 642039,
+      "identity": "origins:drop_f009_float_sac",
+      "modelId": 642038,
+      "nameBasis": "archived design reference",
+      "origin": "proposal_only",
+      "priorQualityHold": "membrane vs amber flask",
+      "priorRGBA_SHA256": "92e5833b8bb6779368c0f67bc09726df4205e294e60cda6344358c5b7d1ac347",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F009",
+      "visualApproval": false
+    },
+    "Harmonic Filament": {
+      "candidatePNG_SHA256": "3ed44f0723d6148dc762d3f3e0e83db173770e1376092fb653df926992c795e2",
+      "category": "rare_signature",
+      "editorialDecision": "Single loose S-thread with separate golden knots, not generic closed loop. At 1x exact harmonic property is not visually implied.",
+      "fallback": 642011,
+      "identity": "origins:drop_f002_harmonic_filament",
+      "modelId": 642010,
+      "nameBasis": "new proposal",
+      "origin": "proposal_only",
+      "priorQualityHold": "filament vs curled cord",
+      "priorRGBA_SHA256": "ac8fab47929ef6c7c504a72e43ec046db47fbc44bc9dfb30d16faffdfd085fda",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F002",
+      "visualApproval": false
+    },
+    "Nocturne Lens": {
+      "candidatePNG_SHA256": "6e4865282e4791410d34bea5108c43fea0890a33e849feb4b06e61e218ae435d",
+      "category": "rare_signature",
+      "editorialDecision": "Filled violet lens with distinct amber iris and side reflection rather than dark brass ring; could read eye, and approved visor is unchanged.",
+      "fallback": 642055,
+      "identity": "origins:drop_f013_nocturne_lens",
+      "modelId": 642054,
+      "nameBasis": "new proposal",
+      "origin": "proposal_only",
+      "priorQualityHold": "lens vs ring or bead",
+      "priorRGBA_SHA256": "176140e911a3b7eb88414aa3b631c9be0e7297215bf87e0b41699dc14c08fc2a",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F013",
+      "visualApproval": false
+    },
+    "Permafrost Core": {
+      "candidatePNG_SHA256": "c257153053a97ddfeb7702640e1113ff5a944df22b36b83ea198aa168ddd5a29",
+      "category": "rare_signature",
+      "editorialDecision": "Rough squared frost-rind block and cold dark inset, more ice-like than polished gemstone. Generic frozen block remains a possible read.",
+      "fallback": 642035,
+      "identity": "origins:drop_f008_permafrost_core",
+      "modelId": 642034,
+      "nameBasis": "archived design reference",
+      "origin": "proposal_only",
+      "priorQualityHold": "ice vs blue gemstone",
+      "priorRGBA_SHA256": "ac995e672f073f6da5634bc22a4b97cc1e4c408cb94010427b907032661734a6",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F008",
+      "visualApproval": false
+    },
+    "Resonant Orb": {
+      "candidatePNG_SHA256": "bc3ac9462b684956c63413aea463abb14311a25d2adf9cee92c900be989f9985",
+      "category": "rare_signature",
+      "editorialDecision": "Bronze orb with actual dark lower sound slots and pale jade center rather than generic bead. Could read bell or helmet at native size.",
+      "fallback": 642043,
+      "identity": "origins:drop_f010_resonant_orb",
+      "modelId": 642042,
+      "nameBasis": "historical drop note",
+      "origin": "proposal_only",
+      "priorQualityHold": "bell alloy vs generic bead",
+      "priorRGBA_SHA256": "3a3caa79e2efa56e6c57282fdd1b513f3f4da174aff9af9d83d0ece0087852fc",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F010",
+      "visualApproval": false
+    },
+    "Soft Down": {
+      "candidatePNG_SHA256": "6776d343773e8d4a38f4aa90d5727dba9712be0704c56ef38a4f8ba89cc2a325",
+      "category": "common_specific",
+      "editorialDecision": "Cloud-like down tuft with scalloped soft lobes and short shaft. Could still read a pink feather; mask overlap with Currentbright Scale worsens.",
+      "fallback": 642009,
+      "identity": "origins:drop_f002_soft_down",
+      "modelId": 642008,
+      "nameBasis": "new proposal",
+      "origin": "proposal_only",
+      "priorQualityHold": "down vs pink feather",
+      "priorRGBA_SHA256": "7b3157ffd7d272dc54a7fadafbf1fc32b2c2de84008b836051a1e752277d3c1f",
+      "proposalOnly": true,
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F002",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "4e4a77a38e74a504084c5490000e06e2b3f276166317f25d1698bdc28cf49fe8",
+  "metrics": [
+    {
+      "a": "Soft Down",
+      "b": "Harmonic Filament",
+      "newMaximumShiftedJaccard": 0.424528,
+      "oldMaximumShiftedJaccard": 0.648936,
+      "reduced": true
+    },
+    {
+      "a": "Soft Down",
+      "b": "Currentbright Scale",
+      "newMaximumShiftedJaccard": 0.773913,
+      "oldMaximumShiftedJaccard": 0.752577,
+      "reduced": false
+    },
+    {
+      "a": "Soft Down",
+      "b": "Permafrost Core",
+      "newMaximumShiftedJaccard": 0.673759,
+      "oldMaximumShiftedJaccard": 0.816327,
+      "reduced": true
+    },
+    {
+      "a": "Soft Down",
+      "b": "Float Sac",
+      "newMaximumShiftedJaccard": 0.709677,
+      "oldMaximumShiftedJaccard": 0.721154,
+      "reduced": true
+    },
+    {
+      "a": "Soft Down",
+      "b": "Resonant Orb",
+      "newMaximumShiftedJaccard": 0.664234,
+      "oldMaximumShiftedJaccard": 0.773585,
+      "reduced": true
+    },
+    {
+      "a": "Soft Down",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.743802,
+      "oldMaximumShiftedJaccard": 0.773585,
+      "reduced": true
+    },
+    {
+      "a": "Harmonic Filament",
+      "b": "Currentbright Scale",
+      "newMaximumShiftedJaccard": 0.417391,
+      "oldMaximumShiftedJaccard": 0.545455,
+      "reduced": true
+    },
+    {
+      "a": "Harmonic Filament",
+      "b": "Permafrost Core",
+      "newMaximumShiftedJaccard": 0.363636,
+      "oldMaximumShiftedJaccard": 0.548077,
+      "reduced": true
+    },
+    {
+      "a": "Harmonic Filament",
+      "b": "Float Sac",
+      "newMaximumShiftedJaccard": 0.379032,
+      "oldMaximumShiftedJaccard": 0.542857,
+      "reduced": true
+    },
+    {
+      "a": "Harmonic Filament",
+      "b": "Resonant Orb",
+      "newMaximumShiftedJaccard": 0.375,
+      "oldMaximumShiftedJaccard": 0.526786,
+      "reduced": true
+    },
+    {
+      "a": "Harmonic Filament",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.393443,
+      "oldMaximumShiftedJaccard": 0.526786,
+      "reduced": true
+    },
+    {
+      "a": "Currentbright Scale",
+      "b": "Permafrost Core",
+      "newMaximumShiftedJaccard": 0.771429,
+      "oldMaximumShiftedJaccard": 0.852632,
+      "reduced": true
+    },
+    {
+      "a": "Currentbright Scale",
+      "b": "Float Sac",
+      "newMaximumShiftedJaccard": 0.69697,
+      "oldMaximumShiftedJaccard": 0.752475,
+      "reduced": true
+    },
+    {
+      "a": "Currentbright Scale",
+      "b": "Resonant Orb",
+      "newMaximumShiftedJaccard": 0.777778,
+      "oldMaximumShiftedJaccard": 0.823529,
+      "reduced": true
+    },
+    {
+      "a": "Currentbright Scale",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.784,
+      "oldMaximumShiftedJaccard": 0.823529,
+      "reduced": true
+    },
+    {
+      "a": "Permafrost Core",
+      "b": "Float Sac",
+      "newMaximumShiftedJaccard": 0.753425,
+      "oldMaximumShiftedJaccard": 0.813725,
+      "reduced": true
+    },
+    {
+      "a": "Permafrost Core",
+      "b": "Resonant Orb",
+      "newMaximumShiftedJaccard": 0.85034,
+      "oldMaximumShiftedJaccard": 0.901961,
+      "reduced": true
+    },
+    {
+      "a": "Permafrost Core",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.808511,
+      "oldMaximumShiftedJaccard": 0.901961,
+      "reduced": true
+    },
+    {
+      "a": "Float Sac",
+      "b": "Resonant Orb",
+      "newMaximumShiftedJaccard": 0.784173,
+      "oldMaximumShiftedJaccard": 0.82243,
+      "reduced": true
+    },
+    {
+      "a": "Float Sac",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.818898,
+      "oldMaximumShiftedJaccard": 0.82243,
+      "reduced": true
+    },
+    {
+      "a": "Resonant Orb",
+      "b": "Nocturne Lens",
+      "newMaximumShiftedJaccard": 0.82963,
+      "oldMaximumShiftedJaccard": 1.0,
+      "reduced": true
+    }
+  ],
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "priorPackModified": false,
+  "priorPins": {
+    "all153ReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e",
+    "previousManualSHA256": "4afc2ae3f02e41b3640c5a20c7441c41e22667f10154a24fc09f4ac6afd1f9f8"
+  },
+  "reviewArchiveSHA256": "ba329b9575853b07aa6557375b9990ed74693566ceffc3f83baf17a40565f53d",
+  "reviewOnly": true,
+  "schema": "origins/stage33-early-proposal-native-form-off/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "block/ice": "4d158c24f2ec563d52806642ac7f4e20a5bda168af8c2ae528ed8e9ef1a58771",
+    "item/clock_00": "52652043a299f6d27da9229f1ccadd64e94018e6126c0bb2cbdf283bec114d87",
+    "item/copper_ingot": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+    "item/feather": "56513599c70b5da268ebf37e3245ef1f0fc9645a8b654aedd69069ec2f757513",
+    "item/honey_bottle": "c41e02d9398446543c77a4a50678715d6182004e8f170c6b5c12d84578fe5d98",
+    "item/slime_ball": "b6dc3e58310ed184499862f67ed6462cd469c9e3d4655b01758474bd77a478b1",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "targetedTests": 3
+}

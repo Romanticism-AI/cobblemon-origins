@@ -83,6 +83,9 @@ final class GuardianMultiSession {
                 @Override public Optional<GuardianMultiSeatAuthority.Ticket> current(GuardianMultiEvidence.Reservation r){
                     return r==reservation?upstream.current(r):Optional.empty();
                 }
+                @Override public Optional<GuardianMultiArena.Scope> geometryScope(GuardianMultiEvidence.Reservation r){
+                    return r==reservation&&scopeMatches()?Optional.of(arena.scope()):Optional.empty();
+                }
                 @Override public boolean arena(GuardianMultiEvidence.Reservation r,GuardianMultiSeatAuthority.Ticket exact){
                     return r==reservation&&geometry()&&upstream.arena(r,exact);
                 }
@@ -92,7 +95,7 @@ final class GuardianMultiSession {
             };
             authority=GuardianMultiSeatAuthority.reviewedCandidateOnly(true,guarded,reservation).orElse(null);
             if(authority==null)return Optional.empty();
-            roster=new GuardianMultiRoster(authority);
+            roster=new GuardianMultiRoster(authority,arena.scope());
             var plan=roster.prepare(reservation,first,second,optionalCues).orElse(null);
             if(plan==null||!lifecycle.prepare(plan)){close();return Optional.empty();}
             prepared=plan;return Optional.of(plan);
@@ -159,7 +162,7 @@ final class GuardianMultiSession {
         List<GuardianMultiEvidence.DirectChange> changes(){return changes;}
     }
     Optional<Stage33Terminal> verifiedStage33Victory(BattleVictoryEvent event){
-        if(!GuardianMultiArena.STAGE33_PAIR.equals(scope())||prepared==null)return Optional.empty();
+        if(!GuardianMultiArena.stage33PairScope(reservation.site()).equals(scope())||prepared==null)return Optional.empty();
         try{
             var review=victory(event).orElse(null);if(review==null)return Optional.empty();
             var changes=evidence.terminalChanges();if(changes.isEmpty())return Optional.empty();

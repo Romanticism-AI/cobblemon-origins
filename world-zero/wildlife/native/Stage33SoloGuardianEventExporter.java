@@ -30,9 +30,12 @@ final class Stage33SoloGuardianEventExporter implements AutoCloseable {
     private final Stage33NativeEventSpool spool;
     private final Path spoolPath;
     private final byte[] key;
-    private boolean attempted,closed;
+    private boolean attempted,closed,published;
+    private final Thread nativeThread;
+    private record Pending(byte[] evidence,byte[] raw,String event){}
+    private Pending pending;
     private Stage33SoloGuardianEventExporter(Permit p,class_3218 w,WorldAuthority a,Stage33NativeEventSpool spool,Path spoolPath,byte[] key){
-        permit=p;world=w;authority=a;this.spool=spool;this.spoolPath=spoolPath;this.key=key.clone();
+        permit=p;world=w;authority=a;this.spool=spool;this.spoolPath=spoolPath;this.key=key.clone();nativeThread=Thread.currentThread();
     }
     static UUID uuid(String s){if(!Stage33NativeEventSpool.id(s))throw new IllegalArgumentException("noncanonical UUID hex");return UUID.fromString(s.replaceFirst("(.{8})(.{4})(.{4})(.{4})(.{12})","$1-$2-$3-$4-$5"));}
     static String hex(UUID id){return id.toString().replace("-","");}
@@ -77,14 +80,14 @@ final class Stage33SoloGuardianEventExporter implements AutoCloseable {
         return canonical(List.of(Stage33NativeEventSpool.DOMAIN,event));
     }
     static byte[] evidenceEnvelope(byte[] canonical,byte[] key)throws IOException{
-        if(canonical==null||canonical.length<1||canonical.length>4096)throw new IOException("bounded exact native evidence required");
+        if(canonical==null||canonical.length<1||canonical.length>Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE)throw new IOException("bounded exact native evidence required");
         byte[] head=("ORIGINS-STAGE33-SOLO-GUARDIAN-EVIDENCE-SPOOL-1\n"+canonical.length+"\n"+GuardianMultiReviewReceipt.mac(key,canonical)+"\n").getBytes(StandardCharsets.US_ASCII);
         byte[] raw=Arrays.copyOf(head,head.length+canonical.length);System.arraycopy(canonical,0,raw,head.length,canonical.length);return raw;
     }
     /** Only the private native post-close callback plus exact direct HP
      * evidence can reach event signing; no arbitrary source payload is accepted. */
-    boolean export(GuardianEvidence.NativeVictoryObservation v,GuardianSoloDamageEvidence contribution){
-        if(closed||attempted||v==null||contribution==null)return false;
+    synchronized boolean freezeTerminal(GuardianEvidence.NativeVictoryObservation v,GuardianSoloDamageEvidence contribution){
+        if(closed||attempted||Thread.currentThread()!=nativeThread||v==null||contribution==null)return false;
         try{
             var p=permit;var b=v.binding();var proof=v.proof();var seat=v.seats().get(p.player());long tick=v.worldTick();
             if(v.world()!=world||!world.method_8503().method_18854()||world.method_8510()!=tick||tick<p.issued()||tick>=p.expires()||
@@ -103,13 +106,22 @@ final class Stage33SoloGuardianEventExporter implements AutoCloseable {
                 hex(p.player()),hex(p.session()),hex(p.guardianEntity()),hex(p.guardianPokemon()),tick,direct);
             var nativeProof=sha(canonical(nativeData));
             byte[] raw=encode(p,v.battle(),tick,nativeProof,direct);
-            byte[] evidence=evidenceEnvelope(canonical(List.of("ORIGINS-STAGE33-SOLO-GUARDIAN-EVIDENCE-V1",directData,nativeData)),key);
-            if(!authority.current(p,world,player,seat.connection()))return false;
-            GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(spoolPath,eventId(p,v.battle()),evidence);
-            if(!authority.current(p,world,player,seat.connection()))return false;
-            return spool.publish(raw,GuardianMultiReviewReceipt.mac(key,raw));
-        }catch(IOException|RuntimeException|LinkageError denied){return false;}
-        finally{if(attempted)close();}
+            byte[] evidence=canonical(List.of("ORIGINS-STAGE33-SOLO-GUARDIAN-EVIDENCE-V1",directData,nativeData));
+            if(evidence.length>Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE||world.method_8510()!=tick||!authority.current(p,world,player,seat.connection()))return false;
+            pending=new Pending(evidence,raw,eventId(p,v.battle()));return true;
+        }catch(RuntimeException|LinkageError denied){return false;}
+        finally{if(attempted&&pending==null)close();}
     }
-    @Override public void close(){if(closed)return;closed=true;spool.close();Arrays.fill(key,(byte)0);}
+    /** Off-thread durable no-clobber publication. Never inspect world or
+     * player state here; exact observed-tick bytes were privately frozen.
+     * A partial I/O failure permits only the same immutable retry. */
+    synchronized boolean publishPending(){
+        if(closed||published||pending==null||Thread.currentThread()==nativeThread)return false;
+        try{
+            GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(spoolPath,pending.event(),evidenceEnvelope(pending.evidence(),key));
+            spool.publish(pending.raw(),GuardianMultiReviewReceipt.mac(key,pending.raw()));
+            published=true;return true;
+        }catch(IOException|RuntimeException|LinkageError denied){return false;}
+    }
+    @Override public synchronized void close(){if(closed)return;closed=true;pending=null;spool.close();Arrays.fill(key,(byte)0);}
 }

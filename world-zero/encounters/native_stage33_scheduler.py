@@ -32,6 +32,7 @@ CREATE TABLE IF NOT EXISTS native33_runs(run TEXT PRIMARY KEY,admission_event TE
 CREATE TABLE IF NOT EXISTS native33_binding(run TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE,guardian_entity TEXT NOT NULL UNIQUE,guardian_pokemon TEXT NOT NULL UNIQUE,support_entity TEXT UNIQUE,support_pokemon TEXT UNIQUE);
 CREATE TABLE IF NOT EXISTS native33_specimen_burn(id TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_proof_burn(proof_sha TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_guardian_evidence(event TEXT PRIMARY KEY,run TEXT NOT NULL UNIQUE,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_egg_evidence(event TEXT PRIMARY KEY,run TEXT NOT NULL UNIQUE,guardian_event TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_return_evidence(event TEXT PRIMARY KEY,run TEXT NOT NULL,actor TEXT NOT NULL,qualification TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,UNIQUE(run,actor));
 CREATE TABLE IF NOT EXISTS native33_events(event TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL,proof_id TEXT UNIQUE,purpose TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,approval_digest TEXT NOT NULL);
@@ -188,6 +189,13 @@ class NativeStage33Scheduler(Scheduler):
     def _record_event(self,v,raw,mac,purpose,proof_id,result):
         self.db.execute('INSERT INTO native33_proof_burn VALUES(?,?)',(v['nativeProofSha'],v['event']))
         self.db.execute('INSERT INTO native33_events VALUES(?,?,?,?,?,?,?,?,?,?)',(v['event'],v['run'],v['kind'],proof_id,purpose,raw,mac,digest(raw),result,digest(self.approval)))
+    def _guardian_evidence(self,v,raw,mac,now):
+        from stage33_guardian_evidence import verify_guardian_raw
+        return verify_guardian_raw(self,v,now,raw,mac)
+    def _retained_guardian(self,v,now):
+        row=self.db.execute('SELECT run,raw,mac,digest FROM native33_guardian_evidence WHERE event=?',(v['event'],)).fetchone()
+        need(row is not None and row==self._guardian_evidence(v,row[1],row[2],now),'missing or changed durable native guardian terminal evidence')
+        return row
     def _egg_evidence(self,v,raw,mac,now):
         need(isinstance(raw,bytes) and 1<=len(raw)<=4096 and isinstance(mac,str) and re.fullmatch('[a-f0-9]{64}',mac) is not None and
              hmac.compare_digest(hmac.digest(self.event_keys['egg'],raw,'sha256').hex(),mac),'missing exact native egg raw signature')
@@ -217,6 +225,7 @@ class NativeStage33Scheduler(Scheduler):
         need(g['event']==ge and g['run']==run and g['kind']=='guardian' and g['observed']==guardian_tick and
              g['payload']['participants']==[x['actor'] for x in roster] and g['payload']['leads']==[x['lead'] for x in roster] and self._binding_matches(run,g['payload'],roster) and
              self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(g['nativeProofSha'],)).fetchone()==(ge,),'wrong exact native guardian qualification')
+        self._retained_guardian(g,now)
         proof=self._proof_from_event(g,roster)
         need(gpid==proof.event_id and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(gpid,)).fetchone()==(run,digest(repr(proof).encode())),'missing canonical guardian reducer proof')
         return run,guardian_event,raw,mac,digest(raw)
@@ -258,7 +267,9 @@ class NativeStage33Scheduler(Scheduler):
              self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(terminal['nativeProofSha'],)).fetchone()==(q,),'wrong original retained terminal proof')
         proof=self._proof_from_event(terminal,roster)
         need(proof_id==proof.event_id and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(proof_id,)).fetchone()==(run,digest(repr(proof).encode())),'missing canonical terminal reducer proof')
-        if kind=='guardian':need(self._binding_matches(run,terminal['payload'],roster),'lost original native guardian binding')
+        if kind=='guardian':
+            need(self._binding_matches(run,terminal['payload'],roster),'lost original native guardian binding')
+            self._retained_guardian(terminal,now)
         # Egg requires its own original verified guardian immediately in retained
         # canonical lineage; an independent egg receipt alone is insufficient.
         else:
@@ -270,6 +281,7 @@ class NativeStage33Scheduler(Scheduler):
             need(gpurpose=='guardian' and g['kind']=='guardian' and g['event']==ge and g['run']==run and g['observed']<=qualified and
                  g['payload']['participants']==[p['actor'] for p in roster] and self._binding_matches(run,g['payload'],roster) and
                  self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(g['nativeProofSha'],)).fetchone()==(ge,),'lost native guardian before egg')
+            self._retained_guardian(g,now)
             gproof=self._proof_from_event(g,roster)
             need(gp==gproof.event_id and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(gp,)).fetchone()==(run,digest(repr(gproof).encode())),'lost guardian reducer proof')
         return (vpacket['run'],vpacket['actor'],qualification,raw,mac,digest(raw))
@@ -277,12 +289,42 @@ class NativeStage33Scheduler(Scheduler):
         row=self.db.execute('SELECT run,actor,qualification,raw,mac,digest FROM native33_return_evidence WHERE event=?',(v['event'],)).fetchone()
         need(row is not None and row==self._return_evidence(v,row[3],row[4],now),'missing or changed durable native return evidence')
         return row
-    def ingest(self,raw,mac,purpose,now,*,return_evidence=None,egg_evidence=None):
+    def _replace_invalid_clear_pointers(self,run,site,roster,prior,now):
+        # The canonical reducer's base proof check does not know about
+        # stricter Stage33 native receipts. A fresh fully verified clear
+        # may repair the pointer, but never rewrite a still-valid old clear.
+        previous=self.entries[site]['admission']['previousMilestone']
+        for p,old in prior:
+            player=native_id(p['actor'])
+            if old is not None:
+                oldrun,oldtime=old
+                lineage=self._lineage(p['actor'],site,now)
+                pred=self._lineage(p['actor'],previous,now) if previous else None
+                repair=lineage is None or pred is not None and lineage is not None and lineage['completed']<pred['completed']
+                # The base reducer may already have replaced generic damaged
+                # proof linkage. If it did, leave the new exact pointer alone.
+                current=self.db.execute('SELECT run FROM milestone_clears WHERE world=? AND dungeon=? AND player=?',(WORLD,site,player)).fetchone()
+                if current==(oldrun,) and repair:
+                    fresh=self.db.execute("SELECT r.victory_event,w.event,w.observed FROM runs r JOIN return_witness w ON w.run=r.id WHERE r.id=? AND r.status='complete' AND r.dungeon=? AND r.world=? AND w.player=? AND w.settled=1",(run,site,WORLD,player)).fetchone()
+                    need(fresh is not None,'missing fresh settled native clear replacement')
+                    need(self.db.execute('UPDATE milestone_clears SET run=?,native_victory=?,return_event=?,completed_at=? WHERE world=? AND dungeon=? AND player=? AND run=? AND completed_at=?',
+                        (run,*fresh,WORLD,site,player,oldrun,oldtime)).rowcount==1,'native clear replacement conflict')
+            verified=self._lineage(p['actor'],site,now)
+            need(verified is not None,'fresh clear cannot repair exact native lineage')
+            if previous:
+                pred=self._lineage(p['actor'],previous,now)
+                need(pred is not None and verified['completed']>=pred['completed'],'fresh clear lacks current preceding native lineage')
+    def ingest(self,raw,mac,purpose,now,*,return_evidence=None,egg_evidence=None,guardian_evidence=None):
         try:
             with self._verified_transaction():
                 need(self._deployment(now),'expired or changed deployment approval')
                 v=self._parse(raw,mac,purpose,now,historical=True);run=v['run'];payload=v['payload'];kind=v['kind'];t=v['observed']
                 existing=self.db.execute('SELECT run,kind,purpose,raw,mac,digest,result,proof_id,approval_digest FROM native33_events WHERE event=?',(v['event'],)).fetchone()
+                if kind=='guardian':
+                    need(isinstance(guardian_evidence,tuple) and len(guardian_evidence)==2,'native guardian requires signed exact terminal HP evidence')
+                    guardian=self._guardian_evidence(v,*guardian_evidence,now)
+                    if existing:need(guardian==self._retained_guardian(v,now),'changed exact native guardian retry')
+                else:need(guardian_evidence is None,'wrong purpose guardian evidence')
                 if kind=='return':
                     need(isinstance(return_evidence,tuple) and len(return_evidence)==2,'native return requires signed raw path evidence')
                     ret=self._return_evidence(v,*return_evidence,now)
@@ -363,11 +405,15 @@ class NativeStage33Scheduler(Scheduler):
                     need(set(payload)=={'participant'} and payload['participant']==v['actor'],'independent original return only')
                     event='native33:'+v['event'];proof=Proof(event,run,actor,'return','server-spatial',t)
                 else:raise ValueError('unknown canonical phase')
+                prior=[(p,self.db.execute('SELECT run,completed_at FROM milestone_clears WHERE world=? AND dungeon=? AND player=?',(WORLD,state[0],native_id(p['actor']))).fetchone()) for p in roster] if kind=='return' else []
                 result=self._record_locked(proof,WORLD,now)
                 need(result in ('advanced','return-witnessed','complete'),'canonical reducer rejected or conflicting event')
+                if kind=='guardian':self.db.execute('INSERT INTO native33_guardian_evidence VALUES(?,?,?,?,?)',(v['event'],*guardian))
                 if kind=='return':self.db.execute('INSERT INTO native33_return_evidence VALUES(?,?,?,?,?,?,?)',(v['event'],*ret))
                 if kind=='egg':self.db.execute('INSERT INTO native33_egg_evidence VALUES(?,?,?,?,?,?)',(v['event'],*egg))
-                self._record_event(v,raw,mac,purpose,event,result);return result
+                self._record_event(v,raw,mac,purpose,event,result)
+                if kind=='return' and result=='complete':self._replace_invalid_clear_pointers(run,state[0],roster,prior,now)
+                return result
         except (ValueError,KeyError,TypeError,PermissionError,sqlite3.IntegrityError,sqlite3.OperationalError):return 'rejected'
     def _lineage(self,actor,dungeon,now):
         """Verified retained native event digest + canonical committed milestone."""
@@ -383,6 +429,7 @@ class NativeStage33Scheduler(Scheduler):
             for identifier,kind,proof_id,purpose,raw,mac,stored,result,approval_digest in events:
                 v=self._parse(raw,mac,purpose,now,historical=True,approval_digest=approval_digest)
                 need(v['run']==run and v['event']==identifier and v['kind']==kind and digest(raw)==stored and self._participant(v,roster) and self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone()==(identifier,),'damaged native event provenance')
+                if kind=='guardian':self._retained_guardian(v,now)
                 if kind=='return':self._retained_return(v,now)
                 if kind=='egg':self._retained_egg(v,now)
                 if proof_id:
@@ -415,7 +462,10 @@ class NativeStage33Scheduler(Scheduler):
             existing={r[0] for r in self.db.execute('SELECT dungeon FROM milestone_clears WHERE world=? AND player=? AND dungeon IN (?,?)',(WORLD,native_id(actor),sites[3],sites[6]))}
             completed={r[0] for r in self.db.execute("SELECT DISTINCT r.dungeon FROM runs r JOIN roster k ON k.run=r.id WHERE r.world=? AND r.status='complete' AND k.player=? AND k.qualified=1 AND r.dungeon IN (?,?)",(WORLD,native_id(actor),sites[3],sites[6]))}
             need(completed<=existing and (first is not None)==(sites[3] in existing) and (second is not None)==(sites[6] in existing),'damaged native milestone chain')
-            if second:need(second['completed']>=first['completed'],'nonmonotonic native milestones')
+            # A newly repaired L3 pointer cannot authorize an earlier L6
+            # pointer. Keep the independently verified L3 progression while
+            # requiring a fresh L6 clear; never project the stale higher tier.
+            if second and second['completed']<first['completed']:second=None
             level=6 if second else 3 if first else 0
             lineage=[r for r in (first,second) if r]
             payload=[MILESTONE_DOMAIN,self.scope,actor,REALMS[realm],level,lineage]

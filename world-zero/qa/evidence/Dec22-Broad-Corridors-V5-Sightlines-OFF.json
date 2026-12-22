@@ -1,0 +1,89 @@
+{
+  "base": "76582ba2b946f2ea1f1703202e3daa57b1d1d71f556873cd2c3757f789c788ab",
+  "candidate": "41850ef902fabff4d4a7724025c59e44319995e19a267d72e594305cb2cee55a",
+  "realms": {
+    "articuno": {
+      "clearRaysV2": 0,
+      "clearRaysV5": 218,
+      "furthestNewlyClearTarget": {
+        "actualDrySteps": 31,
+        "afterFirstHit": null,
+        "beforeFirstHit": [
+          -2048,
+          96,
+          -1360
+        ],
+        "forwardBlocks": 30,
+        "sideBlocks": -1,
+        "targetFeet": [
+          -2020,
+          100,
+          -1361
+        ]
+      },
+      "nativeReachableTargetsTested": 225,
+      "newlyClearRays": 218,
+      "oldEye": [
+        -2049.5,
+        96.62,
+        -1359.5
+      ]
+    },
+    "moltres": {
+      "clearRaysV2": 21,
+      "clearRaysV5": 168,
+      "furthestNewlyClearTarget": {
+        "actualDrySteps": 33,
+        "afterFirstHit": null,
+        "beforeFirstHit": [
+          -2069,
+          94,
+          1444
+        ],
+        "forwardBlocks": 30,
+        "sideBlocks": 3,
+        "targetFeet": [
+          -2096,
+          89,
+          1447
+        ]
+      },
+      "nativeReachableTargetsTested": 225,
+      "newlyClearRays": 147,
+      "oldEye": [
+        -2065.5,
+        94.62,
+        1444.5
+      ]
+    },
+    "zapdos": {
+      "clearRaysV2": 0,
+      "clearRaysV5": 222,
+      "furthestNewlyClearTarget": {
+        "actualDrySteps": 30,
+        "afterFirstHit": null,
+        "beforeFirstHit": [
+          2279,
+          98,
+          448
+        ],
+        "forwardBlocks": 30,
+        "sideBlocks": 0,
+        "targetFeet": [
+          2255,
+          103,
+          448
+        ]
+      },
+      "nativeReachableTargetsTested": 225,
+      "newlyClearRays": 222,
+      "oldEye": [
+        2285.5,
+        97.62,
+        448.5
+      ]
+    }
+  },
+  "reference": "Full native collision voxel slab rays to actual dry reachable V5 target eyes. Stock client rendering not claimed.",
+  "visualApproval": false
+}

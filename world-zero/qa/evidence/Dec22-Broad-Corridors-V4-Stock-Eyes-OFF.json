@@ -1,0 +1,201 @@
+{
+  "candidate": "16b5ebc1c8595d6b26d3033f5e4f05e0c6e89483b237bf88ea016b8039f03889",
+  "clientTextureArchive": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "images": {
+    "articuno-after.png": {
+      "eye": [
+        -2049.5,
+        96.62,
+        -1359.5
+      ],
+      "feet": [
+        -2050,
+        95,
+        -1360
+      ],
+      "lookAt": [
+        -1990,
+        96,
+        -1360
+      ],
+      "nativeFaces": 81200,
+      "sha256": "a4b11b0ddccde7109159b414f6a0b0ac762f5db3cd498fb68be3a70698ce46f2",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "articuno-before.png": {
+      "eye": [
+        -2049.5,
+        96.62,
+        -1359.5
+      ],
+      "feet": [
+        -2050,
+        95,
+        -1360
+      ],
+      "lookAt": [
+        -1990,
+        96,
+        -1360
+      ],
+      "nativeFaces": 81200,
+      "sha256": "b198eba5d7b5243ab2a0f9d189f0f5902798637c00b5346d0e25c90722c65273",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "moltres-after.png": {
+      "eye": [
+        -2065.5,
+        94.62,
+        1444.5
+      ],
+      "feet": [
+        -2066,
+        93,
+        1444
+      ],
+      "lookAt": [
+        -2145,
+        91,
+        1444
+      ],
+      "nativeFaces": 94339,
+      "sha256": "68ced0c3a078fba8a70a78160a6fc5dcf3e337fe7697732b78a2d82d6cf908d9",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "moltres-before.png": {
+      "eye": [
+        -2065.5,
+        94.62,
+        1444.5
+      ],
+      "feet": [
+        -2066,
+        93,
+        1444
+      ],
+      "lookAt": [
+        -2145,
+        91,
+        1444
+      ],
+      "nativeFaces": 94339,
+      "sha256": "eac1919806cf9c1157db592a4ec545af1b08f0b4a90bfcf7465a58b4b1f9a257",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "zapdos-after.png": {
+      "eye": [
+        2285.5,
+        97.62,
+        448.5
+      ],
+      "feet": [
+        2285,
+        96,
+        448
+      ],
+      "lookAt": [
+        2200,
+        94,
+        448
+      ],
+      "nativeFaces": 80957,
+      "sha256": "fc94574188960ddfa77ba5de5f116331e66f8e0ab98bef44c6f5bcff9824a6e9",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "zapdos-before.png": {
+      "eye": [
+        2285.5,
+        97.62,
+        448.5
+      ],
+      "feet": [
+        2285,
+        96,
+        448
+      ],
+      "lookAt": [
+        2200,
+        94,
+        448
+      ],
+      "nativeFaces": 81371,
+      "sha256": "a95b87cbf74bb37224749519695984d4e89baf2ba52bcfdda9265e342987eaea",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "parent": "2dd379e9e8efa26bdab0bfa9ea1983d0e6e2df56b9a6fa55c7631cee8078b9eb",
+  "visualApproval": false
+}

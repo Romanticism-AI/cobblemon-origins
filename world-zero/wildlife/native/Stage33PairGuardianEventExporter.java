@@ -21,9 +21,12 @@ final class Stage33PairGuardianEventExporter implements AutoCloseable {
     }
     private final Permit permit;private final class_3218 world;private final WorldAuthority authority;
     private final Stage33NativeEventSpool spool;private final Path spoolPath;private final byte[] key;
-    private boolean attempted,closed;
+    private boolean attempted,closed,published;
+    private final Thread nativeThread;
+    private record Pending(byte[] evidence,byte[] raw,String event){}
+    private Pending pending;
     private Stage33PairGuardianEventExporter(Permit p,class_3218 w,WorldAuthority a,Stage33NativeEventSpool spool,Path path,byte[] key){
-        permit=p;world=w;authority=a;this.spool=spool;spoolPath=path;this.key=key.clone();
+        permit=p;world=w;authority=a;this.spool=spool;spoolPath=path;this.key=key.clone();nativeThread=Thread.currentThread();
     }
     static Permit verify(byte[] key,byte[] raw,String mac,Map<String,String> scope,long now){
         try{
@@ -32,7 +35,7 @@ final class Stage33PairGuardianEventExporter implements AutoCloseable {
             var v=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
             if(v.length!=23||!v[0].equals(FORMAT)||!v[1].equals(scope.get("deployment"))||!v[2].equals(scope.get("world"))||
                 !v[3].equals(scope.get("archive"))||!v[4].equals(scope.get("stage"))||!v[5].equals(scope.get("packset"))||!v[6].equals(scope.get("policy"))||
-                GuardianMultiSeatAuthority.site(v[8])==null||!v[9].equals(GuardianMultiArena.STAGE33_PAIR.manifest())||
+                GuardianMultiSeatAuthority.site(v[8],GuardianMultiArena.stage33PairScope(v[8]))==null||!v[9].equals(GuardianMultiArena.stage33PairScope(v[8]).manifest())||
                 !v[20].matches("0|[1-9][0-9]{0,18}")||!v[21].matches("[1-9][0-9]{0,18}")||
                 !v[22].equals("explicit-authenticated-original-pair-terminal-export-no-reward"))return null;
             var ids=new ArrayList<UUID>();for(int i:new int[]{1,2,7,10,11,12,13,14,15,16,17,18,19})ids.add(Stage33SoloGuardianEventExporter.uuid(v[i]));
@@ -85,16 +88,16 @@ final class Stage33PairGuardianEventExporter implements AutoCloseable {
         return canonical(List.of(Stage33NativeEventSpool.DOMAIN,event));
     }
     static byte[] evidenceEnvelope(byte[] canonical,byte[] key)throws IOException{
-        if(canonical==null||canonical.length<1||canonical.length>4096)throw new IOException("bounded exact native pair evidence required");
+        if(canonical==null||canonical.length<1||canonical.length>Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE)throw new IOException("bounded exact native pair evidence required");
         byte[] head=("ORIGINS-STAGE33-PAIR-GUARDIAN-EVIDENCE-SPOOL-1\n"+canonical.length+"\n"+GuardianMultiReviewReceipt.mac(key,canonical)+"\n").getBytes(StandardCharsets.US_ASCII);
         byte[] raw=Arrays.copyOf(head,head.length+canonical.length);System.arraycopy(canonical,0,raw,head.length,canonical.length);return raw;
     }
-    boolean export(GuardianMultiSession.Stage33Terminal terminal){
-        if(closed||attempted||terminal==null)return false;
+    synchronized boolean freezeTerminal(GuardianMultiSession.Stage33Terminal terminal){
+        if(closed||attempted||Thread.currentThread()!=nativeThread||terminal==null)return false;
         try{
             var p=permit;var r=terminal.review();var reserve=terminal.reservation();long tick=terminal.worldTick();
             if(r==null||reserve==null||reserve.world()!=world||!world.method_8503().method_18854()||world.method_8510()!=tick||tick<p.issued()||tick>=p.expires()||
-                !GuardianMultiArena.STAGE33_PAIR.equals(r.scope())||!p.run().equals(r.run())||!p.site().equals(r.site())||
+                !GuardianMultiArena.stage33PairScope(p.site()).equals(r.scope())||!p.run().equals(r.run())||!p.site().equals(r.site())||
                 !p.first().equals(r.first())||!p.second().equals(r.second())||!p.firstLead().equals(terminal.firstLead())||!p.secondLead().equals(terminal.secondLead())||
                 !p.guardianEntity().equals(r.guardianEntity())||!p.guardianPokemon().equals(r.guardian())||!p.supportEntity().equals(r.supportEntity())||
                 !p.supportPokemon().equals(r.support())||r.guardianFaint()<0||r.supportFaint()<0||
@@ -105,18 +108,27 @@ final class Stage33PairGuardianEventExporter implements AutoCloseable {
                 hex(p.secondLead()),hex(p.guardianPokemon()),hex(p.supportPokemon()),r.firstMode(),r.secondMode(),
                 terminal.changes().stream().map(c->List.of(c.kind(),c.actor(),c.target(),c.move(),c.turn(),c.before(),c.after())).toList());
             var direct=Stage33SoloGuardianEventExporter.sha(canonical(directData));
-            var nativeData=List.of("ORIGINS-STAGE33-NATIVE-PAIR-POST-CLOSE-V1",new TreeMap<>(p.scope()),p.run(),p.site(),GuardianMultiArena.STAGE33_PAIR.manifest(),p.approvalSha(),
+            var nativeData=List.of("ORIGINS-STAGE33-NATIVE-PAIR-POST-CLOSE-V1",new TreeMap<>(p.scope()),p.run(),p.site(),GuardianMultiArena.stage33PairScope(p.site()).manifest(),p.approvalSha(),
                 hex(r.battle()),hex(p.first()),hex(p.firstSession()),hex(p.second()),hex(p.secondSession()),hex(p.guardianEntity()),hex(p.guardianPokemon()),
                 hex(p.supportEntity()),hex(p.supportPokemon()),tick,r.guardianFaint(),r.supportFaint(),direct);
             var proof=Stage33SoloGuardianEventExporter.sha(canonical(nativeData));
             byte[] raw=encode(p,r.battle(),tick,proof,direct);
-            byte[] evidence=evidenceEnvelope(canonical(List.of("ORIGINS-STAGE33-PAIR-GUARDIAN-EVIDENCE-V1",directData,nativeData)),key);
-            if(!authority.current(p,reserve))return false;
-            GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(spoolPath,eventId(p,r.battle()),evidence);
-            if(!authority.current(p,reserve))return false;
-            return spool.publish(raw,GuardianMultiReviewReceipt.mac(key,raw));
-        }catch(IOException|RuntimeException|LinkageError denied){return false;}
-        finally{if(attempted)close();}
+            byte[] evidence=canonical(List.of("ORIGINS-STAGE33-PAIR-GUARDIAN-EVIDENCE-V1",directData,nativeData));
+            if(evidence.length>Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE||world.method_8510()!=tick||!authority.current(p,reserve))return false;
+            pending=new Pending(evidence,raw,eventId(p,r.battle()));return true;
+        }catch(RuntimeException|LinkageError denied){return false;}
+        finally{if(attempted&&pending==null)close();}
     }
-    @Override public void close(){if(closed)return;closed=true;spool.close();Arrays.fill(key,(byte)0);}
+    /** Off-thread durable no-clobber publication. Never inspect world or
+     * player state here; exact observed-tick bytes were privately frozen.
+     * A partial I/O failure permits only the same immutable retry. */
+    synchronized boolean publishPending(){
+        if(closed||published||pending==null||Thread.currentThread()==nativeThread)return false;
+        try{
+            GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(spoolPath,pending.event(),evidenceEnvelope(pending.evidence(),key));
+            spool.publish(pending.raw(),GuardianMultiReviewReceipt.mac(key,pending.raw()));
+            published=true;return true;
+        }catch(IOException|RuntimeException|LinkageError denied){return false;}
+    }
+    @Override public synchronized void close(){if(closed)return;closed=true;pending=null;spool.close();Arrays.fill(key,(byte)0);}
 }

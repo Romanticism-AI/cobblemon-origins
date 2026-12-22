@@ -1,0 +1,589 @@
+{
+  "schema": "origins/stage33-early-archived-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Basalt Knuckle",
+      "family": "F001",
+      "category": "rare_signature",
+      "modelId": 642006,
+      "form": "A fractured basalt joint cluster with four coarse uneven raised knuckle planes and a warm cut face, not polished ore.",
+      "palette": {
+        "o": "46413d",
+        "d": "69635a",
+        "m": "918779",
+        "l": "b5a58c",
+        "h": "d3c2a3",
+        "s": "58524e"
+      },
+      "runs": [
+        [
+          2,
+          2,
+          "oo.oo.oo.oo"
+        ],
+        [
+          2,
+          3,
+          "olodlodlodlo"
+        ],
+        [
+          1,
+          4,
+          "olhddhldhldo"
+        ],
+        [
+          1,
+          5,
+          "olhddhldhldo"
+        ],
+        [
+          1,
+          6,
+          "omlddhldhldo"
+        ],
+        [
+          1,
+          7,
+          "omlmmddmldmdo"
+        ],
+        [
+          1,
+          8,
+          "omlmddmmdlmdo"
+        ],
+        [
+          2,
+          9,
+          "omlmddmmdldo"
+        ],
+        [
+          2,
+          10,
+          "odmmddmldddo"
+        ],
+        [
+          3,
+          11,
+          "odddmmlddo"
+        ],
+        [
+          4,
+          12,
+          "odddmddo"
+        ],
+        [
+          6,
+          13,
+          "oooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Magikarp Scale",
+      "family": "F003",
+      "category": "common_specific",
+      "modelId": 642012,
+      "form": "A matte orange common fish-scale: broad rounded scalloped rim, curved growth bands, short taper attachment, no cyan rare reflection or pointed shell geometry.",
+      "palette": {
+        "o": "643e35",
+        "d": "a76542",
+        "m": "ce8650",
+        "l": "e7aa6a",
+        "h": "f4c98a",
+        "s": "b4714b"
+      },
+      "runs": [
+        [
+          4,
+          3,
+          "oooooooo"
+        ],
+        [
+          2,
+          4,
+          "oolhhhllldoo"
+        ],
+        [
+          1,
+          5,
+          "olhhllllmmddo"
+        ],
+        [
+          1,
+          6,
+          "olhllmmmmlddo"
+        ],
+        [
+          1,
+          7,
+          "olhlmmssmlmdo"
+        ],
+        [
+          1,
+          8,
+          "ollmsssmmlddo"
+        ],
+        [
+          2,
+          9,
+          "omlmmmmddldo"
+        ],
+        [
+          3,
+          10,
+          "omlmddmldo"
+        ],
+        [
+          4,
+          11,
+          "omldmddo"
+        ],
+        [
+          5,
+          12,
+          "odmddo"
+        ],
+        [
+          6,
+          13,
+          "oooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Colored Feather",
+      "family": "F004",
+      "category": "rare_signature",
+      "modelId": 642018,
+      "form": "Native 16px feather alternative, broad warm gold vane with reddish lower edge and cool blue tip separated by aligned central shaft.",
+      "palette": {
+        "o": "59454a",
+        "d": "92664d",
+        "m": "cb9a60",
+        "l": "e9c283",
+        "h": "f4ddae",
+        "r": "bb6272",
+        "b": "7e9eb6"
+      },
+      "runs": [
+        [
+          11,
+          1,
+          "oo"
+        ],
+        [
+          10,
+          2,
+          "obbo"
+        ],
+        [
+          8,
+          3,
+          "oolbbo"
+        ],
+        [
+          6,
+          4,
+          "oolhlbro"
+        ],
+        [
+          5,
+          5,
+          "olhlhrro"
+        ],
+        [
+          4,
+          6,
+          "olhlhrrdo"
+        ],
+        [
+          3,
+          7,
+          "olhlhrrdo"
+        ],
+        [
+          3,
+          8,
+          "olhlrddo"
+        ],
+        [
+          3,
+          9,
+          "olhlrdo"
+        ],
+        [
+          3,
+          10,
+          "olhrdo"
+        ],
+        [
+          3,
+          11,
+          "ohdo"
+        ],
+        [
+          3,
+          12,
+          "oho"
+        ],
+        [
+          2,
+          13,
+          "oho"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Psyduck Bill",
+      "family": "F005",
+      "category": "rare_signature",
+      "modelId": 642022,
+      "form": "A side-on broad flattened pale duck bill, rounded spatulate tip, darker nostril and clipped inner jaw/base, not a shoe or sharpened plate.",
+      "palette": {
+        "o": "65563e",
+        "d": "a18c60",
+        "m": "ccb57e",
+        "l": "e7cf98",
+        "h": "fae8b3",
+        "s": "877353"
+      },
+      "runs": [
+        [
+          9,
+          3,
+          "oooo"
+        ],
+        [
+          8,
+          4,
+          "olhhmdo"
+        ],
+        [
+          6,
+          5,
+          "oolhlmsdo"
+        ],
+        [
+          4,
+          6,
+          "oolhlsmldo"
+        ],
+        [
+          2,
+          7,
+          "oolhllmmlmddo"
+        ],
+        [
+          1,
+          8,
+          "olhllmlmmlddo"
+        ],
+        [
+          1,
+          9,
+          "odddddmddsdo"
+        ],
+        [
+          1,
+          10,
+          "omllmmldddo"
+        ],
+        [
+          2,
+          11,
+          "omlmmdddo"
+        ],
+        [
+          4,
+          12,
+          "ooooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Rat Tail",
+      "family": "F006",
+      "category": "common_specific",
+      "modelId": 642024,
+      "form": "Native 16px tapering pink-grey segmented tail alternative, S-shaped flexible organic structure with thicker clipped base and very narrow curled tip.",
+      "palette": {
+        "o": "59404d",
+        "d": "99667a",
+        "m": "c5879d",
+        "l": "e5acb8",
+        "h": "f3c7c4",
+        "s": "9d6c80"
+      },
+      "runs": [
+        [
+          10,
+          1,
+          "ooo"
+        ],
+        [
+          9,
+          2,
+          "olhdo"
+        ],
+        [
+          8,
+          3,
+          "olmdo"
+        ],
+        [
+          7,
+          4,
+          "olhdo"
+        ],
+        [
+          6,
+          5,
+          "olmdo"
+        ],
+        [
+          5,
+          6,
+          "olhdo"
+        ],
+        [
+          4,
+          7,
+          "olmdo"
+        ],
+        [
+          3,
+          8,
+          "olhdo"
+        ],
+        [
+          3,
+          9,
+          "omddo....oo"
+        ],
+        [
+          4,
+          10,
+          "olmdo...odo"
+        ],
+        [
+          5,
+          11,
+          "olmdo.odo"
+        ],
+        [
+          6,
+          12,
+          "olmdodo"
+        ],
+        [
+          7,
+          13,
+          "ooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Chime Tongue",
+      "family": "F010",
+      "category": "common_specific",
+      "modelId": 642040,
+      "form": "Native 16px bell-clapper alternative: broad flat bronze suspension eye with real hole, narrow cast shaft and heavy oblong rounded strike weight, not dagger or key.",
+      "palette": {
+        "o": "5a4234",
+        "d": "9c7146",
+        "m": "c18e52",
+        "l": "e1b76c",
+        "h": "f4d394",
+        "s": "806143"
+      },
+      "runs": [
+        [
+          5,
+          1,
+          "ooooo"
+        ],
+        [
+          4,
+          2,
+          "olhhlo"
+        ],
+        [
+          4,
+          3,
+          "ol..lo"
+        ],
+        [
+          4,
+          4,
+          "ol..lo"
+        ],
+        [
+          5,
+          5,
+          "olddo"
+        ],
+        [
+          6,
+          6,
+          "oldo"
+        ],
+        [
+          6,
+          7,
+          "oldo"
+        ],
+        [
+          6,
+          8,
+          "oldo"
+        ],
+        [
+          5,
+          9,
+          "olhldo"
+        ],
+        [
+          4,
+          10,
+          "olhhmdo"
+        ],
+        [
+          3,
+          11,
+          "olhhmlddo"
+        ],
+        [
+          3,
+          12,
+          "omlmldddo"
+        ],
+        [
+          4,
+          13,
+          "oddmddo"
+        ],
+        [
+          5,
+          14,
+          "ooooo"
+        ]
+      ],
+      "size": 16
+    },
+    {
+      "name": "Psyduck Bill",
+      "family": "F005",
+      "category": "rare_signature",
+      "modelId": 642022,
+      "size": 32,
+      "form": "Original 32px side-on broad flat duck bill with rounded spatulate left tip, two genuine dark nostril indentations across elevated yellow bridge, long closed mouth seam and clipped inner base. Not a footwear silhouette.",
+      "palette": {
+        "o": "68563f",
+        "d": "9b8355",
+        "m": "c8ac73",
+        "l": "e3ca90",
+        "h": "f5e1a5",
+        "p": "f9ebba",
+        "s": "806d4b"
+      },
+      "runs": [
+        [
+          19,
+          6,
+          "oooooo"
+        ],
+        [
+          16,
+          7,
+          "ooolhhmdoo"
+        ],
+        [
+          14,
+          8,
+          "oolhphlmldoo"
+        ],
+        [
+          11,
+          9,
+          "ooolhphllmldsdo"
+        ],
+        [
+          8,
+          10,
+          "ooolhhphllmldssdo"
+        ],
+        [
+          5,
+          11,
+          "ooolhphllhlmldsosddo"
+        ],
+        [
+          3,
+          12,
+          "oolhphllhlmllmdlsmldos"
+        ],
+        [
+          2,
+          13,
+          "olhphllhlmllmllmllmdds"
+        ],
+        [
+          2,
+          14,
+          "olhhllhlmllmllmllmlddo"
+        ],
+        [
+          2,
+          15,
+          "olhlllmllmllmllmllmddo"
+        ],
+        [
+          2,
+          16,
+          "odddddddddmdddddddddo"
+        ],
+        [
+          2,
+          17,
+          "ommmmmmmmmllllllllmdo"
+        ],
+        [
+          3,
+          18,
+          "omllmmllllmlllmmlddo"
+        ],
+        [
+          4,
+          19,
+          "odmlllllmllllmmddo"
+        ],
+        [
+          5,
+          20,
+          "odmllmmmmmmdddo"
+        ],
+        [
+          7,
+          21,
+          "oddmddddddddo"
+        ],
+        [
+          10,
+          22,
+          "oooooooooo"
+        ]
+      ]
+    }
+  ]
+}

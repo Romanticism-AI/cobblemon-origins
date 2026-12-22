@@ -1,0 +1,42 @@
+{
+  "archive": "37f4de90a8145cb937f62a136cf619ef55d912defc7530c80b8e8d9a5c1562b0",
+  "rejected": true,
+  "reason": "Native dry route free-edge graph identified 3 unsupported >3 block diagonal void falls",
+  "unsafe": [
+    [
+      [
+        -2019,
+        110,
+        -1434
+      ],
+      [
+        -2018,
+        -1435
+      ]
+    ],
+    [
+      [
+        -2017,
+        110,
+        -1433
+      ],
+      [
+        -2016,
+        -1434
+      ]
+    ],
+    [
+      [
+        -1977,
+        112,
+        -1434
+      ],
+      [
+        -1978,
+        -1435
+      ]
+    ]
+  ],
+  "visualHold": true,
+  "nativeCodecReadbackWasNotSufficient": true
+}

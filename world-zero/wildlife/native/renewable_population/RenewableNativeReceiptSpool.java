@@ -62,7 +62,15 @@ public final class RenewableNativeReceiptSpool {
     // event and consumed marker. This private transport primitive is exercised with
     // inert test bytes, never with manufactured observations or signatures.
     static void publishExact(Path base,String serial,byte[] raw)throws IOException{
-        if(serial==null||!serial.matches("[a-f0-9]{64}")||raw==null||raw.length<1||raw.length>4096)throw new IOException("invalid retained receipt size");
+        publishBounded(base,serial,raw,4096);
+    }
+    /** Separate reviewed V2 source envelope includes signed paid Ball plus
+     * regional evidence; old 4096-byte ordinary bounds stay unchanged. */
+    static void publishModeV2Exact(Path base,String serial,byte[] raw)throws IOException{
+        publishBounded(base,serial,raw,8192);
+    }
+    private static void publishBounded(Path base,String serial,byte[] raw,int limit)throws IOException{
+        if(serial==null||!serial.matches("[a-f0-9]{64}")||raw==null||raw.length<1||raw.length>limit)throw new IOException("invalid retained receipt size");
         var exact=raw.clone();
         if(base==null||!base.isAbsolute()||!base.equals(base.toRealPath()))throw new IOException("canonical private receipt directory required");
         var d=attributes(base);

@@ -7,6 +7,7 @@ from fifty_regional_projection import *
 from fifty_scope import FiftyScope
 from native_stage33_scheduler import (NativeStage33Scheduler,DEPLOYMENT_DOMAIN,EVENT_DOMAIN,FAMILY,PURPOSE,CATALOG,digest,canonical as schcanonical)
 from scheduler import catalog
+from synthetic_stage33_guardian_fixture import proof as synthetic_guardian
 from stage33_return_routes import CATALOG_SHA,GEOMETRY_PROOF_SHA
 def uid(i):return f'{i:032x}'
 def key(i):return bytes([i])*32
@@ -33,6 +34,9 @@ class Test(unittest.TestCase):
     self.assertIsNone(self.p.join(*self.profile('CLASS',0,1,2,100,scope={**self.s.fields(),'stage':'f'*64})))
  def act(self,k,run,t,payload):
     self.c+=1;v=dict(scope=self.s.fields(),kind=k,run=run,event=uid(self.c),actor=self.actor,session=self.session,observed=t,payload=payload,nativeProofSha=digest(uid(self.c).encode()))
+    if k=='guardian':
+        v,evidence=synthetic_guardian(self.scheduler,v,self.keys['guardian']);raw,tag=sign(EVENT_DOMAIN,v,self.keys['guardian'])
+        return self.scheduler.ingest(raw,tag,'guardian',t,guardian_evidence=evidence)
     if k=='return':
         # Explicit synthetic signed native route wire only; never bypass
         # real Stage33 ingress or derive a qualification from client data.

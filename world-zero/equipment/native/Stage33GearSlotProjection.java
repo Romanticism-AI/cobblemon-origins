@@ -56,9 +56,14 @@ final class Stage33GearSlotProjection {
     private static class_2487 custom(class_1799 s){
         if(s==null||s.method_7960())return null;var d=s.method_57824(class_9334.field_49628);return d==null?null:d.method_57461();
     }
-    private static boolean marked(class_1799 s){var n=custom(s);return n!=null&&n.method_10541().contains("origins_equipment");}
+    static boolean marked(class_1799 s){var n=custom(s);return n!=null&&(n.method_10541().contains("origins_equipment")||n.method_10541().contains("origins_basic_equipment"));}
     static Identity identity(class_1799 s){
-        var d=custom(s);if(d==null||!d.method_10573("origins_equipment",10)||s.method_7947()!=1||s.method_7914()!=1)return null;
+        var d=custom(s);if(d==null||s.method_7947()!=1||s.method_7914()!=1)return null;
+        if(d.method_10541().contains("origins_basic_equipment")){
+            if(d.method_10541().contains("origins_equipment")||!d.method_10573("origins_basic_equipment",10))return null;
+            return basicIdentity(d.method_10562("origins_basic_equipment"));
+        }
+        if(!d.method_10573("origins_equipment",10))return null;
         var m=d.method_10562("origins_equipment");
         if(!m.method_10541().equals(FIELDS)||!m.method_10573("schema",3)||m.method_10550("schema")!=2||
             !m.method_25928("owner")||!m.method_25928("instance")||!m.method_10573("grade",3)||!m.method_10573("custody_epoch",4))return null;
@@ -69,6 +74,18 @@ final class Stage33GearSlotProjection {
             z.family.matches("F00[1-9]|F0[1-8][0-9]|F090")&&z.item.startsWith("origins_signature:"+z.family.toLowerCase(Locale.ROOT)+"/")&&
             z.species.matches("cobblemon:[a-z0-9_]{1,48}")&&z.grade>=1&&z.grade<=3&&z.epoch>=1&&
             Arrays.stream(Slot.values()).anyMatch(k->k.kind.equals(z.kind))?z:null;
+    }
+    private static Identity basicIdentity(class_2487 m){
+        if(!m.method_10541().equals(Set.of("schema","owner","instance","item","slot","grade","custody_epoch","required_level","tier","role_mask","quality_roll"))||
+            !m.method_10573("schema",3)||m.method_10550("schema")!=1||!m.method_25928("owner")||!m.method_25928("instance")||
+            !m.method_10573("item",8)||!m.method_10573("slot",8)||!m.method_10573("custody_epoch",4))return null;
+        for(var k:List.of("grade","required_level","tier","role_mask","quality_roll"))if(!m.method_10573(k,3))return null;
+        int tier=m.method_10550("tier"),grade=m.method_10550("grade"),mask=m.method_10550("role_mask"),quality=m.method_10550("quality_roll");
+        if(tier<1||tier>3||grade<1||grade>3||mask<1||mask>31||m.method_10550("required_level")!=1+(tier-1)*3||
+            !(grade==1&&quality>=70&&quality<=80||grade==2&&quality>=85&&quality<=92||grade==3&&quality>=96&&quality<=100))return null;
+        var id=new Identity(m.method_25926("owner"),m.method_25926("instance"),m.method_10558("item"),m.method_10558("slot"),null,null,grade,m.method_10537("custody_epoch"));
+        return uuid(id.owner)&&uuid(id.instance)&&!id.owner.equals(id.instance)&&id.epoch>=1&&id.item.matches("origins_equipment:(articuno|zapdos|moltres)/[a-z0-9_]{1,64}")&&
+            Arrays.stream(Slot.values()).anyMatch(e->e.kind.equals(id.kind))?id:null;
     }
     private static boolean fits(Slot slot,Identity id,class_1799 stack){
         if(!slot.kind.equals(id.kind))return false;

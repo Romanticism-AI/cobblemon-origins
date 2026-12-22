@@ -1,0 +1,942 @@
+{
+  "schema": "origins/regional-tier1-role-weapon-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2",
+      "a": "d8b47f"
+    },
+    "Zapdos": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c",
+      "a": "a9c1bb"
+    },
+    "Moltres": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385",
+      "a": "d8ae8f"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "role": "Warrior",
+      "label": "Frostpine Rimewood Club",
+      "form": "Heavy carved coldwood club with an elongated rounded enlarged wooden head, pale frost-marked wear patches and wrapped light grip.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooo"
+        ],
+        [
+          8,
+          2,
+          "obwbo"
+        ],
+        [
+          7,
+          3,
+          "obwbbo"
+        ],
+        [
+          7,
+          4,
+          "obhlbo"
+        ],
+        [
+          6,
+          5,
+          "obwlbo"
+        ],
+        [
+          6,
+          6,
+          "owbwdo"
+        ],
+        [
+          5,
+          7,
+          "owbwo"
+        ],
+        [
+          4,
+          8,
+          "owbdo"
+        ],
+        [
+          3,
+          9,
+          "owbdo"
+        ],
+        [
+          2,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "obwdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_rimewood_club"
+    },
+    {
+      "realm": "Articuno",
+      "role": "Rogue",
+      "label": "Frostpine Needle Knife",
+      "form": "Long slender unadorned cold steel knife with pointed narrow blade, small forked wood guard and short wrapping grip.",
+      "runs": [
+        [
+          12,
+          1,
+          "oo"
+        ],
+        [
+          11,
+          2,
+          "opho"
+        ],
+        [
+          10,
+          3,
+          "oplmo"
+        ],
+        [
+          9,
+          4,
+          "oplmdo"
+        ],
+        [
+          8,
+          5,
+          "oplmdo"
+        ],
+        [
+          7,
+          6,
+          "olmdo"
+        ],
+        [
+          6,
+          7,
+          "olmdo"
+        ],
+        [
+          5,
+          8,
+          "omddo"
+        ],
+        [
+          4,
+          9,
+          "oobbooo"
+        ],
+        [
+          3,
+          10,
+          "obwbo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_needle_knife"
+    },
+    {
+      "realm": "Articuno",
+      "role": "Hunter",
+      "label": "Frostpine Winter Bow",
+      "form": "Low simple recurved ashwood bow with pale cold horn-like tips, generous taut pale string and a wide bound central grip.",
+      "runs": [
+        [
+          9,
+          2,
+          "oooooo"
+        ],
+        [
+          7,
+          3,
+          "oowbhho"
+        ],
+        [
+          6,
+          4,
+          "owbbo..po"
+        ],
+        [
+          5,
+          5,
+          "owbbo..po"
+        ],
+        [
+          4,
+          6,
+          "owbbo..po"
+        ],
+        [
+          3,
+          7,
+          "obwbo..po"
+        ],
+        [
+          3,
+          8,
+          "obwbo.po"
+        ],
+        [
+          2,
+          9,
+          "owbdo.po"
+        ],
+        [
+          2,
+          10,
+          "owbdo.po"
+        ],
+        [
+          2,
+          11,
+          "olbopo"
+        ],
+        [
+          2,
+          12,
+          "olbo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          3,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_winter_bow"
+    },
+    {
+      "realm": "Articuno",
+      "role": "Priest",
+      "label": "Frostpine Hearth Bell",
+      "form": "Small handbell with dark wood upper grip, broad pale cold-metal bell body warmed by a bronze collar and an actual lower clapper silhouette.",
+      "runs": [
+        [
+          7,
+          1,
+          "ooo"
+        ],
+        [
+          6,
+          2,
+          "obwbo"
+        ],
+        [
+          6,
+          3,
+          "owbwo"
+        ],
+        [
+          6,
+          4,
+          "owbwo"
+        ],
+        [
+          6,
+          5,
+          "obwbo"
+        ],
+        [
+          5,
+          6,
+          "obbbbo"
+        ],
+        [
+          4,
+          7,
+          "olhhmdo"
+        ],
+        [
+          3,
+          8,
+          "olhhlmdo"
+        ],
+        [
+          3,
+          9,
+          "olhhlmdo"
+        ],
+        [
+          2,
+          10,
+          "olhhlmlddo"
+        ],
+        [
+          1,
+          11,
+          "olhhllllmddo"
+        ],
+        [
+          1,
+          12,
+          "oddddddddddo"
+        ],
+        [
+          3,
+          13,
+          "odsooosddo"
+        ],
+        [
+          7,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_hearth_bell"
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Warrior",
+      "label": "Reedlock Reedbound Maul",
+      "form": "Horizontal bound hardwood maul with parallel bands, broad square striking face and slender wrapped haft.",
+      "runs": [
+        [
+          6,
+          1,
+          "ooooooo"
+        ],
+        [
+          5,
+          2,
+          "obwbwbbo"
+        ],
+        [
+          5,
+          3,
+          "obpbpobo"
+        ],
+        [
+          5,
+          4,
+          "obwbwbdo"
+        ],
+        [
+          5,
+          5,
+          "odbdbdoo"
+        ],
+        [
+          6,
+          6,
+          "owbdo"
+        ],
+        [
+          5,
+          7,
+          "owbdo"
+        ],
+        [
+          5,
+          8,
+          "owdo"
+        ],
+        [
+          4,
+          9,
+          "obdo"
+        ],
+        [
+          3,
+          10,
+          "owdo"
+        ],
+        [
+          2,
+          11,
+          "owdo"
+        ],
+        [
+          2,
+          12,
+          "obdo"
+        ],
+        [
+          1,
+          13,
+          "odo"
+        ],
+        [
+          1,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_reedbound_maul"
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Rogue",
+      "label": "Reedlock Bramble Knives",
+      "form": "Paired small curved thorn-like forged knives, distinct from a straight blade: hooked green metal edge, dark tiny hafts and separated twin forms.",
+      "runs": [
+        [
+          4,
+          1,
+          "oo.....oo"
+        ],
+        [
+          3,
+          2,
+          "ohlo...ohlo"
+        ],
+        [
+          2,
+          3,
+          "ohlmo..ohlmo"
+        ],
+        [
+          2,
+          4,
+          "olmdo.olmdo"
+        ],
+        [
+          2,
+          5,
+          "omddo..omddo"
+        ],
+        [
+          3,
+          6,
+          "olmo....olmo"
+        ],
+        [
+          3,
+          7,
+          "obbo....obbo"
+        ],
+        [
+          3,
+          8,
+          "owbo....owbo"
+        ],
+        [
+          2,
+          9,
+          "owdo...owdo"
+        ],
+        [
+          2,
+          10,
+          "odo....odo"
+        ],
+        [
+          2,
+          11,
+          "oo.....oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_bramble_knives"
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Mage",
+      "label": "Reedlock Storm Rod",
+      "form": "Straight weathered reed staff with a darker forked bronze cap holding a little polished pale gray stormstone; no elemental emission.",
+      "runs": [
+        [
+          8,
+          1,
+          "oo...oo"
+        ],
+        [
+          8,
+          2,
+          "ob...bo"
+        ],
+        [
+          8,
+          3,
+          "ob.o.bo"
+        ],
+        [
+          8,
+          4,
+          "oboaobo"
+        ],
+        [
+          8,
+          5,
+          "obapabo"
+        ],
+        [
+          7,
+          6,
+          "oobbbdo"
+        ],
+        [
+          6,
+          7,
+          "owbdo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_storm_rod"
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Priest",
+      "label": "Reedlock Reed Chime",
+      "form": "Two slim hanging reed chime tubes of different lengths under one horizontal bronze-bound wood crossbar, small physical handle above.",
+      "runs": [
+        [
+          7,
+          1,
+          "ooo"
+        ],
+        [
+          6,
+          2,
+          "obwbo"
+        ],
+        [
+          6,
+          3,
+          "owbwo"
+        ],
+        [
+          6,
+          4,
+          "owbwo"
+        ],
+        [
+          3,
+          5,
+          "oobbbbbboo"
+        ],
+        [
+          2,
+          6,
+          "owbwwbbwwbdo"
+        ],
+        [
+          2,
+          7,
+          "obdoo..odbo"
+        ],
+        [
+          3,
+          8,
+          "olmo...olmo"
+        ],
+        [
+          3,
+          9,
+          "olmo...olmo"
+        ],
+        [
+          3,
+          10,
+          "olmo...olmo"
+        ],
+        [
+          3,
+          11,
+          "olmo...odo"
+        ],
+        [
+          3,
+          12,
+          "omdo...oo"
+        ],
+        [
+          4,
+          13,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_reed_chime"
+    },
+    {
+      "realm": "Moltres",
+      "role": "Rogue",
+      "label": "Ashford Flint Knives",
+      "form": "Twin darker angular flint blades with exposed gray flaked cutting facets and two tiny rust leather grips; chipped broad blade rather than curved thorn.",
+      "runs": [
+        [
+          4,
+          1,
+          "ooo....ooo"
+        ],
+        [
+          3,
+          2,
+          "olhdo..olhdo"
+        ],
+        [
+          2,
+          3,
+          "olmhdo.olmhdo"
+        ],
+        [
+          2,
+          4,
+          "olmdso.olmdso"
+        ],
+        [
+          2,
+          5,
+          "omddso.omddso"
+        ],
+        [
+          3,
+          6,
+          "omdo...omdo"
+        ],
+        [
+          3,
+          7,
+          "obbo...obbo"
+        ],
+        [
+          3,
+          8,
+          "owbo...owbo"
+        ],
+        [
+          2,
+          9,
+          "owdo...owdo"
+        ],
+        [
+          2,
+          10,
+          "odo....odo"
+        ],
+        [
+          2,
+          11,
+          "oo.....oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_flint_knives"
+    },
+    {
+      "realm": "Moltres",
+      "role": "Hunter",
+      "label": "Ashford Ashwood Bow",
+      "form": "Short broad ashwood hunting bow with a steeper convex belly, short taut string, wrapped lower horn and copper-colored nock.",
+      "runs": [
+        [
+          9,
+          1,
+          "oooo"
+        ],
+        [
+          7,
+          2,
+          "obbbbo"
+        ],
+        [
+          5,
+          3,
+          "obwaobpo"
+        ],
+        [
+          4,
+          4,
+          "owboo.po"
+        ],
+        [
+          3,
+          5,
+          "owbo..po"
+        ],
+        [
+          2,
+          6,
+          "owbo..po"
+        ],
+        [
+          1,
+          7,
+          "obwo...po"
+        ],
+        [
+          1,
+          8,
+          "owbo..po"
+        ],
+        [
+          1,
+          9,
+          "owbo.po"
+        ],
+        [
+          2,
+          10,
+          "obwopo"
+        ],
+        [
+          2,
+          11,
+          "obpo"
+        ],
+        [
+          3,
+          12,
+          "opo"
+        ],
+        [
+          3,
+          13,
+          "oo"
+        ],
+        [
+          3,
+          14,
+          "o"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_ashwood_bow"
+    },
+    {
+      "realm": "Moltres",
+      "role": "Mage",
+      "label": "Ashford Ember Rod",
+      "form": "Dark cinder-and-bronze tipped wood rod with squat square cooled-ember focus, copper ferrule, no flame particles or signature aura.",
+      "runs": [
+        [
+          8,
+          1,
+          "ooooo"
+        ],
+        [
+          7,
+          2,
+          "olpmmdo"
+        ],
+        [
+          7,
+          3,
+          "olbpddo"
+        ],
+        [
+          7,
+          4,
+          "omwbddo"
+        ],
+        [
+          7,
+          5,
+          "odddddo"
+        ],
+        [
+          6,
+          6,
+          "obpbo"
+        ],
+        [
+          5,
+          7,
+          "owbo"
+        ],
+        [
+          4,
+          8,
+          "owbo"
+        ],
+        [
+          3,
+          9,
+          "owbo"
+        ],
+        [
+          2,
+          10,
+          "owbo"
+        ],
+        [
+          2,
+          11,
+          "obbo"
+        ],
+        [
+          2,
+          12,
+          "oddo"
+        ],
+        [
+          2,
+          13,
+          "oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_ember_rod"
+    },
+    {
+      "realm": "Moltres",
+      "role": "Priest",
+      "label": "Ashford Forge Bell",
+      "form": "Heavy squat bronze forge handbell with broad low flared lip, square iron handle on top and visible dark clapper, distinct from tall silver Hearth Bell.",
+      "runs": [
+        [
+          6,
+          2,
+          "ooooo"
+        ],
+        [
+          5,
+          3,
+          "omlddo"
+        ],
+        [
+          5,
+          4,
+          "omlddo"
+        ],
+        [
+          6,
+          5,
+          "obbo"
+        ],
+        [
+          4,
+          6,
+          "oobppboo"
+        ],
+        [
+          3,
+          7,
+          "obpplmbdo"
+        ],
+        [
+          2,
+          8,
+          "obpplmbddo"
+        ],
+        [
+          2,
+          9,
+          "obpplmbddo"
+        ],
+        [
+          1,
+          10,
+          "obppllmbdddo"
+        ],
+        [
+          1,
+          11,
+          "obbbbbmbbdddo"
+        ],
+        [
+          1,
+          12,
+          "odddddddddddo"
+        ],
+        [
+          3,
+          13,
+          "odsoooosddo"
+        ],
+        [
+          7,
+          14,
+          "ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_forge_bell"
+    }
+  ]
+}

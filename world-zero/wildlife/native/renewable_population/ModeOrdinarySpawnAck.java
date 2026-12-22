@@ -19,7 +19,7 @@ public final class ModeOrdinarySpawnAck {
         boolean exact(Identity i,String expected,String p,String b,long now){
             return i!=null&&i.valid()&&i.equals(identity)&&expected.equals(phase)&&FiftyRegionalAdmission.digest(p)&&p.equals(preparedSerial)
                 &&Objects.equals(b,boundSerial)&&("PENDING".equals(phase)?b==null:"BOUND".equals(phase)&&FiftyRegionalAdmission.digest(b))
-                &&observed>=0&&observed<=now&&now<=expires&&expires-observed<=20;
+                &&observed>=0&&observed<=now&&now<=expires&&expires-observed<=("PENDING".equals(phase)?24:20);
         }
     }
     public record Seal(Ack ack,byte[] tag){

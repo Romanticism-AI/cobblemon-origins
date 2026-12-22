@@ -1,0 +1,242 @@
+{
+  "addedNewDryCells": 2111,
+  "archive": "41850ef902fabff4d4a7724025c59e44319995e19a267d72e594305cb2cee55a",
+  "base": "16b5ebc1c8595d6b26d3033f5e4f05e0c6e89483b237bf88ea016b8039f03889",
+  "dryBlocks": 52776319,
+  "nativeChunks": 17859,
+  "newRuntimeSites": 0,
+  "oldOriginalCellsEdited": 0,
+  "originalSource": "634e863b772e1933a68f5a5699ff2c46e35365c79398818dcf4c0e770924f601",
+  "realms": {
+    "articuno": {
+      "addedCells": 776,
+      "features": [
+        {
+          "bends": 1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 169,
+            "minecraft:spruce_log": 30
+          },
+          "root": [
+            -2025,
+            102,
+            -1373
+          ],
+          "solidRootedCells": 199,
+          "variantHeight": 15
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 169,
+            "minecraft:spruce_log": 26
+          },
+          "root": [
+            -2018,
+            99,
+            -1347
+          ],
+          "solidRootedCells": 195,
+          "variantHeight": 12
+        },
+        {
+          "bends": 1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 169,
+            "minecraft:spruce_log": 25
+          },
+          "root": [
+            -2011,
+            100,
+            -1375
+          ],
+          "solidRootedCells": 194,
+          "variantHeight": 11
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 160,
+            "minecraft:spruce_log": 28
+          },
+          "root": [
+            -2009,
+            99,
+            -1341
+          ],
+          "solidRootedCells": 188,
+          "variantHeight": 14
+        }
+      ],
+      "nativeMaterials": {
+        "minecraft:spruce_leaves": 667,
+        "minecraft:spruce_log": 109
+      }
+    },
+    "moltres": {
+      "addedCells": 248,
+      "features": [
+        {
+          "nativeMaterials": {
+            "minecraft:basalt": 47,
+            "minecraft:blackstone": 28,
+            "minecraft:smooth_basalt": 5
+          },
+          "pattern": 1,
+          "rootedAddedCells": 80,
+          "site": [
+            -2110,
+            1430
+          ]
+        },
+        {
+          "nativeMaterials": {
+            "minecraft:basalt": 82,
+            "minecraft:smooth_basalt": 9
+          },
+          "pattern": 2,
+          "rootedAddedCells": 91,
+          "site": [
+            -2110,
+            1460
+          ]
+        },
+        {
+          "nativeMaterials": {
+            "minecraft:basalt": 41,
+            "minecraft:blackstone": 29,
+            "minecraft:smooth_basalt": 7
+          },
+          "pattern": 3,
+          "rootedAddedCells": 77,
+          "site": [
+            -2123,
+            1438
+          ]
+        }
+      ],
+      "nativeMaterials": {
+        "minecraft:basalt": 170,
+        "minecraft:blackstone": 57,
+        "minecraft:smooth_basalt": 21
+      }
+    },
+    "zapdos": {
+      "addedCells": 1087,
+      "features": [
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 243,
+            "minecraft:spruce_log": 30
+          },
+          "root": [
+            2250,
+            99,
+            437
+          ],
+          "solidRootedCells": 273,
+          "variantHeight": 15
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 248,
+            "minecraft:spruce_log": 26
+          },
+          "root": [
+            2256,
+            107,
+            461
+          ],
+          "solidRootedCells": 274,
+          "variantHeight": 12
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 233,
+            "minecraft:spruce_log": 28
+          },
+          "root": [
+            2242,
+            98,
+            432
+          ],
+          "solidRootedCells": 261,
+          "variantHeight": 13
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 248,
+            "minecraft:spruce_log": 31
+          },
+          "root": [
+            2238,
+            101,
+            467
+          ],
+          "solidRootedCells": 279,
+          "variantHeight": 16
+        }
+      ],
+      "nativeMaterials": {
+        "minecraft:spruce_leaves": 972,
+        "minecraft:spruce_log": 115
+      }
+    }
+  },
+  "regions": {
+    "region/r.-4.-3.mca": {
+      "addedCells": 776,
+      "changedPackets": [
+        290,
+        321,
+        322,
+        353,
+        354,
+        385,
+        386
+      ],
+      "newRegionSha256": "984529f037754c931ec94abcf36f03bd6b1b2b06e60308f6b4c8e0b921e56401",
+      "oldRawStatesExact": 22,
+      "oldRegionSha256": "7386c080da9f4d19a93796b945544a633dc5580a89f9443417220a26c54e0572"
+    },
+    "region/r.-5.2.mca": {
+      "addedCells": 248,
+      "changedPackets": [
+        827,
+        828,
+        859,
+        891,
+        892
+      ],
+      "newRegionSha256": "94db901cea457ffff8752fe6fc21a66e953cc72be25adbd35a602f9928768de2",
+      "oldRawStatesExact": 0,
+      "oldRegionSha256": "5ba31a8871a5457ba73c4c5a55ece2324bbc627b419be5a90f9f32f3ccf24622"
+    },
+    "region/r.4.0.mca": {
+      "addedCells": 1087,
+      "changedPackets": [
+        843,
+        844,
+        875,
+        876,
+        907,
+        908,
+        909,
+        939,
+        940,
+        941
+      ],
+      "newRegionSha256": "117befb275e7c54b9aca700744f0980ce559e709693f85c568760d4a9c085cc7",
+      "oldRawStatesExact": 1448,
+      "oldRegionSha256": "4668e7df708d7c1edafd8677d4c98a246552d4ab907d9efa4ab10c2aba1b5c0c"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/mid-corridor-silhouette-features/5",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

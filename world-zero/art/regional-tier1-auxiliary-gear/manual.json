@@ -1,0 +1,1055 @@
+{
+  "schema": "origins/regional-tier1-auxiliary-gear-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2",
+      "a": "d8b47f"
+    },
+    "Zapdos": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c",
+      "a": "a9c1bb"
+    },
+    "Moltres": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385",
+      "a": "d8ae8f",
+      "r": "70545a"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "slot": "legs",
+      "label": "Frostpine Wool Trousers",
+      "role": null,
+      "form": "Broad padded wool trousers with lined waist, straight twin legs, quilting seams and narrow ankle cuffs.",
+      "runs": [
+        [
+          3,
+          2,
+          "oooooooooo"
+        ],
+        [
+          2,
+          3,
+          "olhlhhlhlddo"
+        ],
+        [
+          2,
+          4,
+          "obbbbbbbbbso"
+        ],
+        [
+          2,
+          5,
+          "omlmmmlmmldo"
+        ],
+        [
+          2,
+          6,
+          "omlmmmlmmldo"
+        ],
+        [
+          2,
+          7,
+          "omlmdoodmldo"
+        ],
+        [
+          2,
+          8,
+          "omlmo..omldo"
+        ],
+        [
+          2,
+          9,
+          "omlmo..omldo"
+        ],
+        [
+          2,
+          10,
+          "omlmo..omldo"
+        ],
+        [
+          2,
+          11,
+          "omdmo..omddo"
+        ],
+        [
+          2,
+          12,
+          "ohhho..ohhho"
+        ],
+        [
+          3,
+          13,
+          "ooo....ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_wool_trousers"
+    },
+    {
+      "realm": "Articuno",
+      "slot": "necklace",
+      "label": "Frostpine Pinebone Pendant",
+      "role": null,
+      "form": "Thin wood-fibre neck cord with tapered carved pale bone pendant and little dark socket at the top.",
+      "runs": [
+        [
+          3,
+          2,
+          "ooo.....ooo"
+        ],
+        [
+          2,
+          3,
+          "owo.....owo"
+        ],
+        [
+          2,
+          4,
+          "owo.....owo"
+        ],
+        [
+          3,
+          5,
+          "owo...owo"
+        ],
+        [
+          4,
+          6,
+          "owo.owo"
+        ],
+        [
+          5,
+          7,
+          "owbobwo"
+        ],
+        [
+          6,
+          8,
+          "ophhlo"
+        ],
+        [
+          6,
+          9,
+          "ophhlo"
+        ],
+        [
+          7,
+          10,
+          "ohlo"
+        ],
+        [
+          7,
+          11,
+          "ohlo"
+        ],
+        [
+          7,
+          12,
+          "olo"
+        ],
+        [
+          8,
+          13,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_pinebone_pendant"
+    },
+    {
+      "realm": "Articuno",
+      "slot": "ring",
+      "label": "Frostpine Hearth Ring",
+      "role": null,
+      "form": "Thick low wooden ring with broad warm amber hearth inset and carved pale shoulders, distinct from thin upright frosted inset band.",
+      "runs": [
+        [
+          5,
+          3,
+          "oooooo"
+        ],
+        [
+          3,
+          4,
+          "oolabpwoo"
+        ],
+        [
+          2,
+          5,
+          "oblabbwwddo"
+        ],
+        [
+          1,
+          6,
+          "obwoolwldddo"
+        ],
+        [
+          1,
+          7,
+          "obwo....owdo"
+        ],
+        [
+          1,
+          8,
+          "obwo....owdo"
+        ],
+        [
+          2,
+          9,
+          "obwo...owdo"
+        ],
+        [
+          3,
+          10,
+          "obwwbdoo"
+        ],
+        [
+          4,
+          11,
+          "odwwddoo"
+        ],
+        [
+          5,
+          12,
+          "oooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_hearth_ring"
+    },
+    {
+      "realm": "Articuno",
+      "slot": "relic",
+      "label": "Frostpine Winter Charm",
+      "role": null,
+      "form": "Small flat carved blue-green runewood talisman with two blunt crossed wood slats under a pale ice chip; standalone relic, no neck chain.",
+      "runs": [
+        [
+          6,
+          2,
+          "oooo"
+        ],
+        [
+          5,
+          3,
+          "olpbmo"
+        ],
+        [
+          4,
+          4,
+          "oblpbwo"
+        ],
+        [
+          3,
+          5,
+          "obwplwdo"
+        ],
+        [
+          2,
+          6,
+          "olwpppwlmoo"
+        ],
+        [
+          2,
+          7,
+          "obwwppwwbdo"
+        ],
+        [
+          2,
+          8,
+          "obwpppwwbdo"
+        ],
+        [
+          3,
+          9,
+          "obwplwdo"
+        ],
+        [
+          4,
+          10,
+          "oblpbwo"
+        ],
+        [
+          5,
+          11,
+          "olpbmo"
+        ],
+        [
+          6,
+          12,
+          "oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_winter_charm"
+    },
+    {
+      "realm": "Articuno",
+      "slot": "shield",
+      "label": "Frostpine Timber Buckler",
+      "role": "Warrior",
+      "form": "Rounded thick timber buckler with pale frost-metal rim, three broad vertical timber strips and small cold central boss.",
+      "runs": [
+        [
+          5,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "oolhlhlloo"
+        ],
+        [
+          2,
+          4,
+          "olhwbwbhldo"
+        ],
+        [
+          1,
+          5,
+          "olhwbwbbwlddo"
+        ],
+        [
+          1,
+          6,
+          "olhwbmmbbwldo"
+        ],
+        [
+          1,
+          7,
+          "olhwbppbbwldo"
+        ],
+        [
+          1,
+          8,
+          "olhwbmmbbwldo"
+        ],
+        [
+          1,
+          9,
+          "olhwbwbbwlddo"
+        ],
+        [
+          2,
+          10,
+          "olhwbwbhddo"
+        ],
+        [
+          3,
+          11,
+          "odlhlhlddo"
+        ],
+        [
+          5,
+          12,
+          "odddddo"
+        ],
+        [
+          6,
+          13,
+          "ooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:articuno/frostpine_timber_buckler"
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "legs",
+      "label": "Reedlock Reed Legwraps",
+      "role": null,
+      "form": "Light shaped leggings with asymmetric three visible horizontal reed wraps and narrower lower legs, not quilted trousers.",
+      "runs": [
+        [
+          3,
+          2,
+          "oooooooooo"
+        ],
+        [
+          2,
+          3,
+          "olhlmmmldmdo"
+        ],
+        [
+          2,
+          4,
+          "obbbbmbbbbdo"
+        ],
+        [
+          2,
+          5,
+          "olllllmmlddo"
+        ],
+        [
+          2,
+          6,
+          "ommmmmmmmmdo"
+        ],
+        [
+          3,
+          7,
+          "omlodooodlo"
+        ],
+        [
+          3,
+          8,
+          "olmoo..omlo"
+        ],
+        [
+          3,
+          9,
+          "omddo..obbo"
+        ],
+        [
+          3,
+          10,
+          "obboo..omdo"
+        ],
+        [
+          3,
+          11,
+          "omdoo..olmo"
+        ],
+        [
+          3,
+          12,
+          "olmoo..omdo"
+        ],
+        [
+          4,
+          13,
+          "ooo...ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_reed_legwraps"
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "necklace",
+      "label": "Reedlock River Cord",
+      "role": null,
+      "form": "Wide shallow U-shaped woven river cord with two small flat polished green river beads and bronze center knot.",
+      "runs": [
+        [
+          2,
+          3,
+          "ooo......ooo"
+        ],
+        [
+          1,
+          4,
+          "obmo....omdbo"
+        ],
+        [
+          1,
+          5,
+          "omdo....odmbo"
+        ],
+        [
+          2,
+          6,
+          "obmo..omdbo"
+        ],
+        [
+          3,
+          7,
+          "olmo..omlo"
+        ],
+        [
+          4,
+          8,
+          "olaooaloo"
+        ],
+        [
+          4,
+          9,
+          "omaooamdo"
+        ],
+        [
+          5,
+          10,
+          "odmbbdo"
+        ],
+        [
+          6,
+          11,
+          "obdoo"
+        ],
+        [
+          7,
+          12,
+          "ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_river_cord"
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "ring",
+      "label": "Reedlock Storm Ring",
+      "role": null,
+      "form": "Upright thicker dark reed-bronze ring with one vertical storm-clasp knot on its top side, unlike the horizontal braided band.",
+      "runs": [
+        [
+          6,
+          2,
+          "ooooo"
+        ],
+        [
+          5,
+          3,
+          "obmpbwo"
+        ],
+        [
+          4,
+          4,
+          "obmpmwoo"
+        ],
+        [
+          3,
+          5,
+          "oblmoowdo"
+        ],
+        [
+          3,
+          6,
+          "obmo..owdo"
+        ],
+        [
+          3,
+          7,
+          "omdo..oldo"
+        ],
+        [
+          3,
+          8,
+          "omdo..oldo"
+        ],
+        [
+          3,
+          9,
+          "olmo..omdo"
+        ],
+        [
+          4,
+          10,
+          "omlmbdoo"
+        ],
+        [
+          5,
+          11,
+          "odmbdoo"
+        ],
+        [
+          6,
+          12,
+          "oooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_storm_ring"
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "relic",
+      "label": "Reedlock Stormreed Talisman",
+      "role": null,
+      "form": "Short irregular fan of three flat reed sticks in a tight bronze binding; a distinct standalone stormreed talisman rather than ring or weapon.",
+      "runs": [
+        [
+          3,
+          2,
+          "oo..oo..oo"
+        ],
+        [
+          3,
+          3,
+          "olo.olo.olo"
+        ],
+        [
+          4,
+          4,
+          "omo.olo.olo"
+        ],
+        [
+          4,
+          5,
+          "omo.olo.olo"
+        ],
+        [
+          5,
+          6,
+          "olmolmo.lo"
+        ],
+        [
+          5,
+          7,
+          "omoolmoomo"
+        ],
+        [
+          5,
+          8,
+          "olmbpblmdo"
+        ],
+        [
+          5,
+          9,
+          "ombpbbmdo"
+        ],
+        [
+          6,
+          10,
+          "olmmddo"
+        ],
+        [
+          6,
+          11,
+          "omddo"
+        ],
+        [
+          7,
+          12,
+          "odo"
+        ],
+        [
+          7,
+          13,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_stormreed_talisman"
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "shield",
+      "label": "Reedlock Reed Buckler",
+      "role": "Warrior",
+      "form": "Tall shallow oval reed-wood buckler, horizontal interwoven wicker bands, reinforced dark side rails and small bronze boss.",
+      "runs": [
+        [
+          4,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "olhlmldo"
+        ],
+        [
+          2,
+          4,
+          "olhlmmlldo"
+        ],
+        [
+          1,
+          5,
+          "olllmmllmddo"
+        ],
+        [
+          1,
+          6,
+          "odmmmmmdmmdo"
+        ],
+        [
+          1,
+          7,
+          "olmlbbblmddo"
+        ],
+        [
+          1,
+          8,
+          "odmlbbbmlmdo"
+        ],
+        [
+          1,
+          9,
+          "olhllllllhdo"
+        ],
+        [
+          2,
+          10,
+          "odmmmmmmddo"
+        ],
+        [
+          2,
+          11,
+          "olllmldddo"
+        ],
+        [
+          3,
+          12,
+          "ommmddddo"
+        ],
+        [
+          4,
+          13,
+          "odddddo"
+        ],
+        [
+          5,
+          14,
+          "ooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:zapdos/reedlock_reed_buckler"
+    },
+    {
+      "realm": "Moltres",
+      "slot": "legs",
+      "label": "Ashford Tuff Legguards",
+      "role": null,
+      "form": "Soot leather trousers with angular knee/shin plates, visible copper belt/strap and split thick lower guard rather than padded cloth.",
+      "runs": [
+        [
+          2,
+          2,
+          "oooooooooooo"
+        ],
+        [
+          2,
+          3,
+          "olhhmmlmlddo"
+        ],
+        [
+          2,
+          4,
+          "obbbbbbbbbdo"
+        ],
+        [
+          2,
+          5,
+          "omlmmmlmmldo"
+        ],
+        [
+          2,
+          6,
+          "omlmmmlmmldo"
+        ],
+        [
+          2,
+          7,
+          "odlmdoodmldo"
+        ],
+        [
+          2,
+          8,
+          "olhlo..olhlo"
+        ],
+        [
+          2,
+          9,
+          "omldo..omldo"
+        ],
+        [
+          2,
+          10,
+          "obwbo..obwbo"
+        ],
+        [
+          2,
+          11,
+          "olhlo..olhlo"
+        ],
+        [
+          2,
+          12,
+          "omldo..omldo"
+        ],
+        [
+          2,
+          13,
+          "osssso.osssso"
+        ],
+        [
+          3,
+          14,
+          "ooo....ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_tuff_legguards"
+    },
+    {
+      "realm": "Moltres",
+      "slot": "necklace",
+      "label": "Ashford Cinder Pendant",
+      "role": null,
+      "form": "Short dark copper neck chain with a heavier faceted cinder-stone pendant in a bronze edge, no literal flame.",
+      "runs": [
+        [
+          3,
+          2,
+          "ooo.....ooo"
+        ],
+        [
+          2,
+          3,
+          "obo.....obo"
+        ],
+        [
+          2,
+          4,
+          "owo.....owo"
+        ],
+        [
+          2,
+          5,
+          "obo.....obo"
+        ],
+        [
+          3,
+          6,
+          "obo...obo"
+        ],
+        [
+          4,
+          7,
+          "obooo.obo"
+        ],
+        [
+          5,
+          8,
+          "obpmdo"
+        ],
+        [
+          4,
+          9,
+          "obpmmldo"
+        ],
+        [
+          4,
+          10,
+          "obmdsddo"
+        ],
+        [
+          5,
+          11,
+          "obmddo"
+        ],
+        [
+          6,
+          12,
+          "odddo"
+        ],
+        [
+          7,
+          13,
+          "oo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_cinder_pendant"
+    },
+    {
+      "realm": "Moltres",
+      "slot": "ring",
+      "label": "Ashford Ashguard Band",
+      "role": null,
+      "form": "Round heavy dark iron defense ring with two copper reinforcement tabs top and bottom, softer oval form than Copper Clasp.",
+      "runs": [
+        [
+          6,
+          3,
+          "ooooo"
+        ],
+        [
+          4,
+          4,
+          "oolhbmoo"
+        ],
+        [
+          3,
+          5,
+          "olhmmlddo"
+        ],
+        [
+          2,
+          6,
+          "olmoolmddo"
+        ],
+        [
+          1,
+          7,
+          "olmo...omddo"
+        ],
+        [
+          1,
+          8,
+          "omdo...odddo"
+        ],
+        [
+          2,
+          9,
+          "omdo...oddo"
+        ],
+        [
+          3,
+          10,
+          "odmmbmdoo"
+        ],
+        [
+          4,
+          11,
+          "odmmbddo"
+        ],
+        [
+          6,
+          12,
+          "ooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_ashguard_band"
+    },
+    {
+      "realm": "Moltres",
+      "slot": "relic",
+      "label": "Ashford Coalheart Charm",
+      "role": null,
+      "form": "Standalone rough dark cinder shard enclosed by a small asymmetrical copper wire frame and cut hanging tab; no glowing heart aura.",
+      "runs": [
+        [
+          7,
+          2,
+          "ooo"
+        ],
+        [
+          6,
+          3,
+          "obpbo"
+        ],
+        [
+          5,
+          4,
+          "obmsbo"
+        ],
+        [
+          4,
+          5,
+          "obmldbo"
+        ],
+        [
+          3,
+          6,
+          "obmdrdbo"
+        ],
+        [
+          3,
+          7,
+          "obmdsdbo"
+        ],
+        [
+          3,
+          8,
+          "obdsmdbo"
+        ],
+        [
+          4,
+          9,
+          "obdsdbo"
+        ],
+        [
+          5,
+          10,
+          "obssbo"
+        ],
+        [
+          6,
+          11,
+          "obdoo"
+        ],
+        [
+          7,
+          12,
+          "ooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_coalheart_charm"
+    },
+    {
+      "realm": "Moltres",
+      "slot": "shield",
+      "label": "Ashford Forge Buckler",
+      "role": "Warrior",
+      "form": "Squat angular forge buckler, dark steel plate in thick copper octagonal rim, local rivet pairs and reinforced center.",
+      "runs": [
+        [
+          4,
+          3,
+          "oooooooo"
+        ],
+        [
+          2,
+          4,
+          "oobpppbbdoo"
+        ],
+        [
+          1,
+          5,
+          "obpllllmdldo"
+        ],
+        [
+          1,
+          6,
+          "oblmmmbmddddo"
+        ],
+        [
+          1,
+          7,
+          "oblmmhbmddddo"
+        ],
+        [
+          1,
+          8,
+          "oblmmhbmddddo"
+        ],
+        [
+          1,
+          9,
+          "oblmmmbmddddo"
+        ],
+        [
+          2,
+          10,
+          "obpllllmdldo"
+        ],
+        [
+          3,
+          11,
+          "obppbbbddo"
+        ],
+        [
+          5,
+          12,
+          "odddddo"
+        ],
+        [
+          6,
+          13,
+          "ooooo"
+        ]
+      ],
+      "identityDraft": "origins_equipment:moltres/ashford_forge_buckler"
+    }
+  ]
+}

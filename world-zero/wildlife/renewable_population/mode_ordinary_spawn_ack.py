@@ -17,7 +17,7 @@ def signed_ack(pop,slot,generation,phase,observed,expires,key):
     require(type(key) is bytes and len(key)==32 and any(key)
             and key not in (pop.authority._native,pop.authority._regional,pop.authority._ball)
             and (pop.outcomes is None or key not in pop.outcomes.keys),'independent durable ACK key required')
-    _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded ACK window')
+    _tick(observed);_tick(expires);require(observed<=expires<=observed+(24 if phase=='PENDING' else 20),'bounded ACK window')
     with pop._tx() as tx:
         r=pop._slot(tx,slot);g=tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone()
         p=tx.execute('SELECT * FROM capture_preparations WHERE slot=? AND generation=?',(slot,generation)).fetchone()
@@ -38,7 +38,7 @@ def signed_ack(pop,slot,generation,phase,observed,expires,key):
         require(stored is not None and tuple(stored)==('SAFE_NATIVE_SPAWN_PREPARE',pr.context),'actual ordinary P proof row missing')
         br=None
         if phase=='PENDING':
-            require(b is None and g['insert_serial'] is None and observed<=g['planned_tick'],'pending ordinary already bound or late')
+            require(b is None and g['insert_serial'] is None and expires<=g['planned_tick'],'pending ordinary already bound or late')
         else:
             require(b is not None and b['serial']==g['insert_serial'] and observed>=g['planned_tick'],'actual ordinary B absent')
             bv=json.loads(b['fields'])

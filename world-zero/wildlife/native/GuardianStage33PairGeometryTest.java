@@ -24,7 +24,29 @@ final class GuardianStage33PairGeometryTest {
         var old=("ORIGINS-GUARDIAN-OPERATOR-DEPLOYMENT-1\n00000000-0000-0000-0000-000000000001\nminecraft:overworld\n"+
             GuardianMultiArena.STAGE33_PAIR.mapGeometry()+"\n"+GuardianMultiArena.STAGE33_PAIR.manifest()+"\n1100\nexplicit-private-native-review").getBytes(StandardCharsets.US_ASCII);
         need(GuardianMultiApprovalProvider.verifyDeployment(k,old,GuardianMultiReviewReceipt.mac(k,old),GuardianMultiArena.STAGE33_PAIR,now).isEmpty(),"signed old generic operator cannot adopt Stage33");
+        var reedPath=path.resolveSibling("reedglass-optional-pair-31db-stage33.json");
+        var reedRaw=Files.readAllBytes(reedPath);var reedRows=GuardianMultiArena.stage33ReedglassRows(reedRaw);
+        var reed=reedRows.get("reedglass");var rs=GuardianMultiArena.STAGE33_REEDGLASS_PAIR;
+        need(reedRows.size()==1&&reed!=null&&reed.witnesses().size()==225,"separate exact ninth arena");
+        need(reed.first().equals(new GuardianMultiArena.Cell(1505,69,675))&&reed.second().equals(new GuardianMultiArena.Cell(1505,69,671)),"ordered original pair seats");
+        for(var c:reed.witnesses().keySet())need(!GuardianMultiArena.witnesses(reed,x->c.equals(x)?null:reed.witnesses().get(x)),"each ninth missing native cell refused");
+        try{GuardianMultiArena.stage33Rows(reedRaw);throw new AssertionError("ninth scope adopted historical eight");}catch(java.io.IOException expected){n++;}
+        try{GuardianMultiArena.stage33ReedglassRows(raw);throw new AssertionError("eight scope adopted ninth");}catch(java.io.IOException expected){n++;}
+        try{GuardianMultiArena.reviewRows(reedPath,rs);throw new AssertionError("legacy generic scope adopted ninth");}catch(java.io.IOException expected){n++;}
+        var a=UUID.randomUUID();var b=UUID.randomUUID();
+        var ticket=new GuardianMultiSeatAuthority.Ticket("1".repeat(32),"reedglass",a,b,3,3,1,100,200,now.plusSeconds(100));
+        need(!GuardianMultiSeatAuthority.shape(ticket)&&GuardianMultiSeatAuthority.shape(ticket,rs),"separate earned L3 pair only");
+        need(!GuardianMultiSeatAuthority.shape(ticket,GuardianMultiArena.STAGE33_PAIR),"old stage eight refuses ninth");
+        var score=GuardianMultiSeatAuthority.exactScores(ticket,2,rs);
+        need(score.get("ocs_site")==2&&score.get("ocs_role")==2&&score.get("owzp_lv")==3,"exact stage ninth score");
+        need(GuardianMultiSeatAuthority.site("fulgar",rs)==null,"ninth scope refuses other pair");
+        need(GuardianMultiEvidence.supportProfile("reedglass")==null&&"reedglass".equals(GuardianMultiEvidence.supportProfile("reedglass",rs)),"no older pair authority");
+        need(GuardianMultiChoiceAI.choices("reedglass",false,1,16,16,Set.of("watergun"),rs).getFirst().move().equals("watergun"),"exact separate guardian current");
+        need(GuardianMultiChoiceAI.choices("reedglass",true,1,16,16,Set.of("watergun"),rs).getFirst().move().equals("watergun"),"exact separate support current");
+        need(GuardianMultiChoiceAI.choices("reedglass",true,1,16,16,Set.of("bubble"),rs).isEmpty(),"no old solo move reused in pair");
+        need(GuardianMultiChoiceAI.choices("reedglass",true,1,16,16,Set.of("watergun")).isEmpty(),"legacy AI refuses ninth");
         if(args.length>1){
+            need(GuardianMultiArena.readStage33Reedglass(reedPath,Path.of(args[1])).scope().equals(rs),"exact ninth raw archive factory");
             var arena=GuardianMultiArena.readStage33(path,Path.of(args[1]));need(arena.scope().equals(GuardianMultiArena.STAGE33_PAIR),"exact raw stage archive factory");
             need(GuardianMultiSignedDraft.verifyFull(k,old,GuardianMultiReviewReceipt.mac(k,old),now,100,arena).isEmpty(),"old draft domain refused");
         }

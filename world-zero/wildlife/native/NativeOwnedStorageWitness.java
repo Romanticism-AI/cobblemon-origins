@@ -159,6 +159,12 @@ public final class NativeOwnedStorageWitness {
         public NativeCaptureInspection.Location location(){return member.location();}
         private boolean same(Snapshot other){return other!=null&&stores.same(other.stores)&&member.same(other.member);}
     }
+    static boolean exactCaptured(Snapshot s,UUID trainer,int level,String ball){
+        if(s==null||trainer==null||level<1||level>10||!"cobblemon:poke_ball".equals(ball))return false;
+        var p=s.member.pokemon();
+        return trainer.equals(p.getOwnerUUID())&&p.getOriginalTrainerType()==com.cobblemon.mod.common.pokemon.OriginalTrainerType.PLAYER
+            &&trainer.toString().equals(p.getOriginalTrainer())&&p.getLevel()==level&&p.getCaughtBall()!=null&&p.getCaughtBall().getName()!=null&&ball.equals(p.getCaughtBall().getName().toString());
+    }
     public static boolean sameOwned(Object a,Object b){
         return a instanceof Snapshot first&&b instanceof Snapshot second&&first.same(second);
     }

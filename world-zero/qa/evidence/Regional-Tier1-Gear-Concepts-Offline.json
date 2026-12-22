@@ -1,0 +1,519 @@
+{
+  "conceptOnly": true,
+  "draftNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "identityDraftOnly": true,
+  "items": {
+    "origins_equipment:articuno/frostpine_fur_hood": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9d3b4c967ed37ef1d79cdc44f56dd1405685c076dc63f0c33c1b1ad4f76c6802",
+      "customModelData": null,
+      "designPrinciple": "Open rim and protective volume; cold thick fur, broad storm brim, square forge guard, respectively.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_helmet",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        110
+      ],
+      "fourNeighborComponents": [
+        110
+      ],
+      "labelDraft": "Frostpine Fur Hood",
+      "nativeArtSize": 16,
+      "opaquePixels": 110,
+      "physicalForm": "Rounded fleece-lined weather hood with low protective ear flaps, true open face aperture and a pale stitched brow.",
+      "realm": "articuno",
+      "roleDraft": null,
+      "slot": "head",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_inset_band": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "35f5dfb3fd96b6ebe2483664612cd6a7ed91286d45d3f2d44e3dfe4a6be2813e",
+      "customModelData": null,
+      "designPrinciple": "Actual transparent hole; cold inset oval, horizontal braided band and square thicker clasp.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": "ring_offense",
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        83
+      ],
+      "fourNeighborComponents": [
+        83
+      ],
+      "labelDraft": "Frostpine Inset Band",
+      "nativeArtSize": 16,
+      "opaquePixels": 83,
+      "physicalForm": "Carved oval wood ring with a small cold polished inlay, thick open inner aperture and restrained pale wood edge.",
+      "realm": "articuno",
+      "roleDraft": null,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_mukluks": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "186400d02d231ff5d72c3986e3899416c249129d1834fa147dee6706a1d64592",
+      "customModelData": null,
+      "designPrinciple": "Two grounded-looking boot icons; low thick insulated boot, long narrow wader and short hard-soled forge boot.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_boots",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        56,
+        56
+      ],
+      "fourNeighborComponents": [
+        56,
+        56
+      ],
+      "labelDraft": "Frostpine Mukluks",
+      "nativeArtSize": 16,
+      "opaquePixels": 112,
+      "physicalForm": "Pair of chunky insulated pale fur cuff boots, strapped rounded front and dark protective sole.",
+      "realm": "articuno",
+      "roleDraft": null,
+      "slot": "feet",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_quilted_vest": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "7dc5c843afa55c340fe079aae2ca59bb8caabef97cc923b402749f72ce338515",
+      "customModelData": null,
+      "designPrinciple": "Broad torso outline intentionally shared for armor recognition; regional fur collar and padded stitch, horizontal woven lamellae, twin plate/copper closure.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_chestplate",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        124
+      ],
+      "fourNeighborComponents": [
+        124
+      ],
+      "labelDraft": "Frostpine Quilted Vest",
+      "nativeArtSize": 16,
+      "opaquePixels": 124,
+      "physicalForm": "Padded sleeveless cold-weather vest with broad fur collar, exposed arm holes, quilted cloth panels and wooden chest clasp.",
+      "realm": "articuno",
+      "roleDraft": null,
+      "slot": "chest",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_runewood_staff": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a26f6992422677c448b30d3eba295607c4e1a9635f5b004101479dbd30c66d19",
+      "customModelData": null,
+      "designPrinciple": "Three distinct class forms, simple Tier I crystal focus, curved taut-string shortbow and compact stone/metal mace.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 8
+      },
+      "eightNeighborComponents": [
+        70
+      ],
+      "fourNeighborComponents": [
+        70
+      ],
+      "labelDraft": "Frostpine Runewood Staff",
+      "nativeArtSize": 16,
+      "opaquePixels": 70,
+      "physicalForm": "Plain diagonal wood focus, small pale uncut crystal lashed in a forked cold-weather staff head, no ornate halo or signature effect.",
+      "realm": "articuno",
+      "roleDraft": "Mage",
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_copper_clasp": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8a52be30a91558960c7e37930451f210aa6ec05fb2bac1072adbc0d43bae8c9c",
+      "customModelData": null,
+      "designPrinciple": "Actual transparent hole; cold inset oval, horizontal braided band and square thicker clasp.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": "ring_offense",
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        87
+      ],
+      "fourNeighborComponents": [
+        87
+      ],
+      "labelDraft": "Ashford Copper Clasp",
+      "nativeArtSize": 16,
+      "opaquePixels": 87,
+      "physicalForm": "Heavy simple copper ring, squared clasp plate on one outer edge and dark inner opening, not jewelled signature equipment.",
+      "realm": "moltres",
+      "roleDraft": null,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_forge_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f89d987cb4b461790ad72c087fc4b75b7f042776026f602f1aa6bed735506f65",
+      "customModelData": null,
+      "designPrinciple": "Open rim and protective volume; cold thick fur, broad storm brim, square forge guard, respectively.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_helmet",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        101
+      ],
+      "fourNeighborComponents": [
+        101
+      ],
+      "labelDraft": "Ashford Forge Helm",
+      "nativeArtSize": 16,
+      "opaquePixels": 101,
+      "physicalForm": "Squared iron-scaled forge cap, dark angular brow, small copper-riveted corners and narrow separate nose guard, not a fabric hood.",
+      "realm": "moltres",
+      "roleDraft": null,
+      "slot": "head",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_headstone_mace": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "2581d6ffd17440a3a7722370769fb1b551e07b300ed5328fbfe745025ce3da5c",
+      "customModelData": null,
+      "designPrinciple": "Three distinct class forms, simple Tier I crystal focus, curved taut-string shortbow and compact stone/metal mace.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 1
+      },
+      "eightNeighborComponents": [
+        82
+      ],
+      "fourNeighborComponents": [
+        82
+      ],
+      "labelDraft": "Ashford Headstone Mace",
+      "nativeArtSize": 16,
+      "opaquePixels": 82,
+      "physicalForm": "Compact diagonal haft with a broad squared dark volcanic stone head, beveled local ash/bronze plane and tiny copper collar, no ornate end.",
+      "realm": "moltres",
+      "roleDraft": "Warrior",
+      "slot": "weapon",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_plate_jacket": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "6e200045aae0266f7a49eb94b4fb02f0fae800a12ff31d747225ec3afce4ae93",
+      "customModelData": null,
+      "designPrinciple": "Broad torso outline intentionally shared for armor recognition; regional fur collar and padded stitch, horizontal woven lamellae, twin plate/copper closure.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_chestplate",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        141
+      ],
+      "fourNeighborComponents": [
+        141
+      ],
+      "labelDraft": "Ashford Plate Jacket",
+      "nativeArtSize": 16,
+      "opaquePixels": 141,
+      "physicalForm": "Soot-leather protective coat with two small vertical steel chest plates, broad copper front seam and cropped split hem, not full ornate armor.",
+      "realm": "moltres",
+      "roleDraft": null,
+      "slot": "chest",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_soot_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f0064edd515292a8e1e006e45b7644dc6375f16e36c1138fdb903e440cd0a7e7",
+      "customModelData": null,
+      "designPrinciple": "Two grounded-looking boot icons; low thick insulated boot, long narrow wader and short hard-soled forge boot.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_boots",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        53,
+        53
+      ],
+      "fourNeighborComponents": [
+        53,
+        53
+      ],
+      "labelDraft": "Ashford Soot Boots",
+      "nativeArtSize": 16,
+      "opaquePixels": 106,
+      "physicalForm": "Low robust forge boots, dark hard squared toe caps, warm ankle strap and thick scoria soles unlike high waders or fleece pair.",
+      "realm": "moltres",
+      "roleDraft": null,
+      "slot": "feet",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_braided_band": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ae3a289b5308c97053211ee4f4370c0343c64baa12f9276e85220c8526753fcc",
+      "customModelData": null,
+      "designPrinciple": "Actual transparent hole; cold inset oval, horizontal braided band and square thicker clasp.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": "ring_offense",
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        82
+      ],
+      "fourNeighborComponents": [
+        82
+      ],
+      "labelDraft": "Reedlock Braided Band",
+      "nativeArtSize": 16,
+      "opaquePixels": 82,
+      "physicalForm": "Bronze and reed braided band with crossed loop construction, open center and two intertwined diagonal strands rather than inset gem.",
+      "realm": "zapdos",
+      "roleDraft": null,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_brim_hood": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "af642bc20b84524eba431e52b29532fd515cf721b07c2fd49fce92d10e79f17c",
+      "customModelData": null,
+      "designPrinciple": "Open rim and protective volume; cold thick fur, broad storm brim, square forge guard, respectively.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_helmet",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        90
+      ],
+      "fourNeighborComponents": [
+        90
+      ],
+      "labelDraft": "Reedlock Brim Hood",
+      "nativeArtSize": 16,
+      "opaquePixels": 90,
+      "physicalForm": "Low broad stormcloth cap with a wide sloping reed brim and visible face opening, unlike thick fur hood.",
+      "realm": "zapdos",
+      "roleDraft": null,
+      "slot": "head",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_high_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "b57f921411be56ab9a94d4da035bf78f638a3b78eb8bacf675a1e4955a798dc3",
+      "customModelData": null,
+      "designPrinciple": "Two grounded-looking boot icons; low thick insulated boot, long narrow wader and short hard-soled forge boot.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_boots",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        52,
+        52
+      ],
+      "fourNeighborComponents": [
+        52,
+        52
+      ],
+      "labelDraft": "Reedlock High Boots",
+      "nativeArtSize": 16,
+      "opaquePixels": 104,
+      "physicalForm": "Long upright narrow waterproof marsh boots with ankle wraps, slim high tops and squared wet soles.",
+      "realm": "zapdos",
+      "roleDraft": null,
+      "slot": "feet",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_lamellar_vest": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "16d13594a28a0c5e134fd1cc1770910eecc53962b4ab6a4ddf39c932a224292b",
+      "customModelData": null,
+      "designPrinciple": "Broad torso outline intentionally shared for armor recognition; regional fur collar and padded stitch, horizontal woven lamellae, twin plate/copper closure.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:leather_chestplate",
+        "roleMask": 31
+      },
+      "eightNeighborComponents": [
+        137
+      ],
+      "fourNeighborComponents": [
+        137
+      ],
+      "labelDraft": "Reedlock Lamellar Vest",
+      "nativeArtSize": 16,
+      "opaquePixels": 137,
+      "physicalForm": "Asymmetric reed-laced stormcloth vest with one short layered shoulder flap, diagonal woven reinforcement and broad dark fabric body.",
+      "realm": "zapdos",
+      "roleDraft": null,
+      "slot": "chest",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "5c306c75c28f4907ae35b603adf02bf7f61a6afe02bee71b62ed2929436a291a",
+      "customModelData": null,
+      "designPrinciple": "Three distinct class forms, simple Tier I crystal focus, curved taut-string shortbow and compact stone/metal mace.",
+      "draftNativeCarrierProposal": {
+        "affixGroup": null,
+        "carrierProposal": "minecraft:heart_of_the_sea",
+        "roleMask": 4
+      },
+      "eightNeighborComponents": [
+        68
+      ],
+      "fourNeighborComponents": [
+        66,
+        1,
+        1
+      ],
+      "labelDraft": "Reedlock Reedbow",
+      "nativeArtSize": 16,
+      "opaquePixels": 68,
+      "physicalForm": "One simple asymmetric curved reedwood shortbow with taut visible string, bound grip and no drawn arrow or signature ornament.",
+      "realm": "zapdos",
+      "roleDraft": "Hunter",
+      "slot": "weapon",
+      "tierDesign": 1
+    }
+  },
+  "manualSHA256": "66bd1d35dd8699b6c61e78f06909cda236954c8635b8f4cb7546505962437860",
+  "modelCodesAssigned": false,
+  "nativeClientVerified": false,
+  "realmCounts": {
+    "articuno": 5,
+    "moltres": 5,
+    "zapdos": 5
+  },
+  "registeredOrMounted": false,
+  "reviewArchiveSHA256": "045fbdaf780c616384a96e379fdd20b03301dc43a765080d3a354da971f0a318",
+  "roleWeapons": [
+    "Mage",
+    "Hunter",
+    "Warrior"
+  ],
+  "runtimeOrRecipeChanged": false,
+  "sameSlotMaskComparisons": [
+    {
+      "a": "Frostpine",
+      "b": "Reedlock",
+      "maximumShiftedJaccard": 0.724138,
+      "slot": "head"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.661417,
+      "slot": "head"
+    },
+    {
+      "a": "Reedlock",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.66087,
+      "slot": "head"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Reedlock",
+      "maximumShiftedJaccard": 0.8,
+      "slot": "chest"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.790541,
+      "slot": "chest"
+    },
+    {
+      "a": "Reedlock",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.805195,
+      "slot": "chest"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Reedlock",
+      "maximumShiftedJaccard": 0.8,
+      "slot": "feet"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.87931,
+      "slot": "feet"
+    },
+    {
+      "a": "Reedlock",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.721311,
+      "slot": "feet"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Reedlock",
+      "maximumShiftedJaccard": 0.586538,
+      "slot": "ring"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.847826,
+      "slot": "ring"
+    },
+    {
+      "a": "Reedlock",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.550459,
+      "slot": "ring"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Reedlock",
+      "maximumShiftedJaccard": 0.623529,
+      "slot": "weapon"
+    },
+    {
+      "a": "Frostpine",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.831325,
+      "slot": "weapon"
+    },
+    {
+      "a": "Reedlock",
+      "b": "Ashford",
+      "maximumShiftedJaccard": 0.578947,
+      "slot": "weapon"
+    }
+  ],
+  "schema": "origins/regional-tier1-native-inventory-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockFreeBoardSHA256": "2c62b4825c0c95498b6860aa6c508a79dbd8d4bf163701fbfd750fad2b7a96e0",
+  "stockReferenceSHA256": {
+    "item/amethyst_shard": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+    "item/bow": "6f62b5a5eac576af20f1ddd79e69df37b19a036691aa26b7523753f995e3dd8d",
+    "item/chainmail_chestplate": "fa35055fc557527bd4f63d696fef640f505f28073964afd2fcc5757dcef36ccc",
+    "item/copper_ingot": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+    "item/gold_nugget": "73c9c64b35e15a47366802fa899b115fce6380d1f19bda38dd7ef196182029ca",
+    "item/iron_boots": "e4a500c023d7a54a63810b97187de55503960298a225bd64f68e18253e408a14",
+    "item/iron_chestplate": "028d1a738128c5622471a9d1b94f00b49a696e7c4fac3dfccd07272e50021f71",
+    "item/iron_helmet": "db530074cf0a2b1e6d6958f66536625764f47e00e3c1cc9f558586c24a5cf9dc",
+    "item/iron_nugget": "c9647153bb90c1ba20e2405707cc872d32284674a0086e19e8dc82fbccdfc775",
+    "item/leather_boots": "d54ca10f90b72004436fd9a6aa8d136a692f89f505056ae47d8395137b46637c",
+    "item/leather_chestplate": "bf5990a680964167f9e9eb3d1a362750cef1f0bcd115caec88434e23e90cf0b8",
+    "item/leather_helmet": "fb5c1283c5ad8e2d32ad4154e12f759a94d0431f36ecca49b3da84ffc050cd7c",
+    "item/mace": "24df4103c5aca3109b55af831878f2c22e804b5d2774b801146beae0bbebafe9",
+    "item/stick": "2b5a6b7202fcd3a45663ccf249fe87de076e8c735e0b6ab8a3bf2a812332b4ff",
+    "item/wooden_axe": "37fb06dccb8e1d49563203d8c67156ac06d58aa6350b037926a8709b0014fba2"
+  },
+  "targetedTests": 3
+}

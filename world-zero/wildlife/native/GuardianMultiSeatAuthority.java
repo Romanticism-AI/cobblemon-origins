@@ -25,6 +25,10 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
             default -> null;
         };
     }
+    static Site site(String id,GuardianMultiArena.Scope scope){
+        if(GuardianMultiArena.STAGE33_REEDGLASS_PAIR.equals(scope))return "reedglass".equals(id)?new Site(2,2,3):null;
+        return site(id);
+    }
     record Ticket(String run,String site,UUID first,UUID second,int firstLevel,int secondLevel,
                   int nonce,int issuedTick,int expiresTick,Instant expires) {}
     interface Upstream {
@@ -41,29 +45,32 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
     private final Field channel;
     private final GuardianMultiEvidence.Reservation pinned;
     private final Ticket ticket;
-    private GuardianMultiSeatAuthority(Upstream upstream,Field channel,GuardianMultiEvidence.Reservation pinned,Ticket ticket){
-        this.upstream=upstream;this.channel=channel;this.pinned=pinned;this.ticket=ticket;
+    private final GuardianMultiArena.Scope scope;
+    private GuardianMultiSeatAuthority(Upstream upstream,Field channel,GuardianMultiEvidence.Reservation pinned,Ticket ticket,GuardianMultiArena.Scope scope){
+        this.upstream=upstream;this.channel=channel;this.pinned=pinned;this.ticket=ticket;this.scope=scope;
     }
     static Optional<GuardianMultiSeatAuthority> reviewedCandidateOnly(boolean enabled,Upstream upstream,
                                                                GuardianMultiEvidence.Reservation reservation){
         if(!enabled||upstream==null||reservation==null)return Optional.empty();
         try{
             var t=upstream.current(reservation).orElse(null);
-            if(!matches(t,reservation))return Optional.empty();
+            var scope=upstream.geometryScope(reservation).orElse(GuardianMultiArena.ROOM_ONLY);
+            if(!matches(t,reservation,scope))return Optional.empty();
             var f=class_8609.class.getDeclaredField("field_45013");if(!f.trySetAccessible())return Optional.empty();
-            var c=new GuardianMultiSeatAuthority(upstream,f,reservation,t);
+            var c=new GuardianMultiSeatAuthority(upstream,f,reservation,t,scope);
             return c.current(reservation)?Optional.of(c):Optional.empty();
         }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return Optional.empty();}
     }
-    static boolean shape(Ticket t){
+    static boolean shape(Ticket t){return shape(t,GuardianMultiArena.ROOM_ONLY);}
+    static boolean shape(Ticket t,GuardianMultiArena.Scope scope){
         if(t==null||t.run()==null||!t.run().matches("[a-f0-9]{32}")||t.expires()==null||t.first()==null||t.second()==null
             ||t.first().equals(t.second())||t.nonce()<1||t.issuedTick()<0||t.expiresTick()<=t.issuedTick()
             ||t.expiresTick()-t.issuedTick()>12000)return false;
-        var s=site(t.site());
+        var s=site(t.site(),scope);
         return s!=null&&t.firstLevel()>=s.minimum()&&t.firstLevel()<=10&&t.secondLevel()>=s.minimum()&&t.secondLevel()<=10;
     }
-    private static boolean matches(Ticket t,GuardianMultiEvidence.Reservation r){
-        return shape(t)&&r!=null&&t.run().equals(r.run())&&t.site().equals(r.site())&&t.expires().equals(r.expires())
+    private static boolean matches(Ticket t,GuardianMultiEvidence.Reservation r,GuardianMultiArena.Scope scope){
+        return shape(t,scope)&&r!=null&&t.run().equals(r.run())&&t.site().equals(r.site())&&t.expires().equals(r.expires())
             &&r.first()!=null&&r.second()!=null&&r.first().player()!=null&&r.second().player()!=null
             &&r.first().session()!=null&&r.second().session()!=null&&r.first().session()!=r.second().session()
             &&t.first().equals(r.first().player().method_5667())&&t.second().equals(r.second().player().method_5667());
@@ -81,9 +88,10 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
             return c!=null&&c.method_10758()&&!c.method_10756()?c:null;
         }catch(IllegalAccessException|RuntimeException|LinkageError denied){return null;}
     }
-    static Map<String,Integer> exactScores(Ticket ticket,int role){
-        if(!shape(ticket)||(role!=1&&role!=2))return Map.of();
-        var s=site(ticket.site());int n=ticket.nonce();int level=role==1?ticket.firstLevel():ticket.secondLevel();
+    static Map<String,Integer> exactScores(Ticket ticket,int role){return exactScores(ticket,role,GuardianMultiArena.ROOM_ONLY);}
+    static Map<String,Integer> exactScores(Ticket ticket,int role,GuardianMultiArena.Scope scope){
+        if(!shape(ticket,scope)||(role!=1&&role!=2))return Map.of();
+        var s=site(ticket.site(),scope);int n=ticket.nonce();int level=role==1?ticket.firstLevel():ticket.secondLevel();
         return Map.ofEntries(Map.entry("owz_realm",s.realm()),Map.entry("owpa_home",s.realm()),
             Map.entry("owpa_slot1",1),Map.entry("owz_entry_safe",0),Map.entry("owca_death",0),Map.entry("owzp_lv",level),
             Map.entry("ocs_nonce",n),Map.entry("ocs_seen",n),Map.entry("ocs_group",n),Map.entry("ocs_bg",n),
@@ -94,7 +102,9 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
             Map.entry("ocs_stage",4));
     }
     static boolean scoreMatch(Ticket ticket,int role,ToIntFunction<String> read){
-        var exact=exactScores(ticket,role);
+        return scoreMatch(ticket,role,read,GuardianMultiArena.ROOM_ONLY);}
+    static boolean scoreMatch(Ticket ticket,int role,ToIntFunction<String> read,GuardianMultiArena.Scope scope){
+        var exact=exactScores(ticket,role,scope);
         return !exact.isEmpty()&&read!=null&&exact.entrySet().stream().allMatch(e->read.applyAsInt(e.getKey())==e.getValue())
             &&read.applyAsInt("owzp_class")>=1&&read.applyAsInt("owzp_class")<=6
             &&read.applyAsInt("ocs_exit")!=ticket.nonce()&&read.applyAsInt("ocs_deaths")>=0
@@ -103,11 +113,11 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
     private boolean seat(class_3218 w,GuardianMultiEvidence.Seat seat,int role){
         var p=seat.player();
         return connection(p,w)==seat.session()&&w.method_8503().method_3760().method_14602(p.method_5667())==p
-            &&scoreMatch(ticket,role,key->score(w,p,key));
+            &&scoreMatch(ticket,role,key->score(w,p,key),scope);
     }
     @Override public boolean current(GuardianMultiEvidence.Reservation r){
         try{
-            if(r!=pinned||!matches(ticket,r)||!ticket.expires().isAfter(Instant.now())||r.world()==null)return false;
+            if(r!=pinned||!matches(ticket,r,scope)||!scope.equals(upstream.geometryScope(r).orElse(GuardianMultiArena.ROOM_ONLY))||!ticket.expires().isAfter(Instant.now())||r.world()==null)return false;
             var w=r.world();var server=w.method_8503();
             if(!server.method_18854()||!server.method_3860()||!server.method_3828()||server.method_30002()!=w
                 ||!class_1937.field_25179.equals(w.method_27983()))return false;

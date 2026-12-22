@@ -105,6 +105,25 @@ public final class ModeCaptureSpawnProof {
         @Override public byte[] ball(){return copy(ball);}
         @Override public byte[] ballTag(){return copy(ballTag);}
     }
+    public record Retirement(Identity identity,String boundSerial,String terminalSerial,String retireSerial,String reason,long savedTick,long retiredTick,long observed,long expires){
+        public byte[] payload(){
+            var f=new TreeMap<String,Object>(identity.fields());f.put("boundSerial",boundSerial);f.put("terminalSerial",terminalSerial);f.put("retireSerial",retireSerial);f.put("reason",reason);
+            f.put("savedTick",savedTick);f.put("retiredTick",retiredTick);f.put("observed",observed);f.put("expires",expires);
+            return FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CAPTURE-SPAWN-RETIREMENT-ACK-V2",f));
+        }
+        boolean exact(Identity i,String b,String t,String why,long now){
+            return i!=null&&i.valid()&&i.equals(identity)&&FiftyRegionalAdmission.digest(b)&&b.equals(boundSerial)&&FiftyRegionalAdmission.digest(t)&&t.equals(terminalSerial)
+                &&FiftyRegionalAdmission.digest(retireSerial)&&new HashSet<>(List.of(boundSerial,terminalSerial,retireSerial)).size()==3&&why.equals(reason)
+                &&Set.of("NATIVE_CAPTURE","NATIVE_CAPTURE_FAILED").contains(reason)&&savedTick>=0&&savedTick<=retiredTick&&retiredTick<=observed&&window(observed,expires,now,20);
+        }
+    }
+    public record RetirementSeal(Retirement retirement,byte[] tag){
+        public RetirementSeal{if(tag==null)throw new IllegalArgumentException("exact capture retirement tag");tag=tag.clone();}
+        @Override public byte[] tag(){return tag.clone();}
+        boolean exact(Identity i,String b,String t,String reason,long now,SecretKey key)throws GeneralSecurityException{
+            return retirement!=null&&retirement.exact(i,b,t,reason,now)&&authentic(key,retirement.payload(),tag);
+        }
+    }
     public record Ack(Identity identity,String phase,String preparedSerial,String boundSerial,long observed,long expires){
         public byte[] payload(){
             var m=new TreeMap<String,Object>(identity.fields());
@@ -114,7 +133,7 @@ public final class ModeCaptureSpawnProof {
         boolean exact(Identity i,String expectedPhase,String p,String b,long now){
             return i!=null&&i.valid()&&i.equals(identity)&&expectedPhase.equals(phase)&&FiftyRegionalAdmission.digest(p)&&p.equals(preparedSerial)
                 &&Objects.equals(b,boundSerial)&&("PENDING".equals(phase)?b==null:"BOUND".equals(phase)&&FiftyRegionalAdmission.digest(b))
-                &&window(observed,expires,now,20);
+                &&window(observed,expires,now,"PENDING".equals(phase)?24:20);
         }
     }
     public record AckSeal(Ack ack,byte[] tag){

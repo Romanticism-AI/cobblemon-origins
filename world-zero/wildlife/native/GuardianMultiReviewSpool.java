@@ -117,7 +117,7 @@ final class GuardianMultiReviewSpool {
         return publishNamed(base,event,raw,true,"native33-egg-evidence-");
     }
     private static boolean publishNamed(Path base,String run,byte[] raw,boolean review,String prefix)throws IOException{
-        if(run==null||!run.matches("[a-f0-9]{32}")||raw==null||raw.length<1||raw.length>4300
+        if(run==null||!run.matches("[a-f0-9]{32}")||raw==null||raw.length<1||raw.length>("native33-guardian-evidence-".equals(prefix)?Stage33NativeEventSpool.MAX_GUARDIAN_FILE:4300)
             ||base==null||!base.isAbsolute()||!base.equals(base.toRealPath()))throw new IOException("private exact receipt required");
         var exact=raw.clone();var d=attrs(base);
         if(!d.isDirectory()||d.fileKey()==null||!d.permissions().equals(PosixFilePermissions.fromString("rwx------")))

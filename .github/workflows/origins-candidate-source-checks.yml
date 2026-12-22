@@ -15,6 +15,14 @@ on:
       - 'world-zero/wildlife/native/signed_population/**'
       - 'world-zero/wildlife/native/l6_return/**'
       - 'world-zero/runtime/**'
+      - 'world-zero/equipment/stage33_*gear*.py'
+      - 'world-zero/equipment/test_stage33_*gear*.py'
+      - 'world-zero/equipment/stage33_signature_recipe_index.py'
+      - 'world-zero/equipment/test_stage33_signature_recipe_index.py'
+      - 'world-zero/equipment/stage33_signature_native_carriers.json'
+      - 'world-zero/equipment/stage33_basic_native_index.json'
+      - 'world-zero/equipment/stage33_basic_craft*.py'
+      - 'world-zero/equipment/stage33_basic_craft_native_index.json'
       - 'world-zero/equipment/stage33_gear_operation_journal.py'
       - 'world-zero/equipment/test_stage33_gear_operation_journal.py'
       - 'world-zero/economy/capture_stock_proof_bridge.py'
@@ -98,8 +106,11 @@ jobs:
           python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py
           python3 -B world-zero/equipment/test_stage33_gear_operation_journal.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/equipment/test_stage33_signature_recipe_index.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/equipment/test_stage33_basic_gear_catalog.py
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
           python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
+          python3 -B world-zero/runtime/test_stage33_basic_craft_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py
           python3 -B world-zero/economy/test_capture_stock_barter.py
           python3 -B world-zero/economy/test_capture_nursery_native_design.py

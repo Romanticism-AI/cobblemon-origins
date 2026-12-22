@@ -11,7 +11,7 @@ import javax.crypto.SecretKey;
 final class Stage33OwnerPermit {
     static final String SCHEMA="origins/stage33-owner-fence/1";
     static final String STAGE=Stage33RuntimeComposition.STAGE;
-    static final Set<String> LANES=Set.of("GEAR","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","CAPTURE_BARTER","BOND","DUNGEON_REWARD");
+    static final Set<String> LANES=Set.of("GEAR","GEAR_CRAFT","DROP","XP","TALENT","CAPTURE_STOCK","WORKSHOP","HARVEST","FIELD_USE","TITLE_TRANSFER","CAPTURE_BARTER","BOND","DUNGEON_REWARD");
     private static final byte[] DOMAIN=(SCHEMA+"\0PERMIT\0").getBytes(StandardCharsets.US_ASCII);
     private static final Gson GSON=new Gson();
     record Plan(UUID world,UUID deployment,UUID owner,UUID session,UUID nonce,String lane,long revision,long observed,long expires,String intent){

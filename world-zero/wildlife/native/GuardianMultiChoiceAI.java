@@ -13,6 +13,7 @@ final class GuardianMultiChoiceAI implements BattleAI {
     record Cue(String run,UUID battle,String site,boolean support,int turn,String phase,String text,String move,String target) {}
     @FunctionalInterface interface CueSink {boolean offer(Cue cue);}
     private final String site;
+    private final GuardianMultiArena.Scope scope;
     private final boolean helper;
     private final BattleAI stock;
     private final CueSink sink;
@@ -24,16 +25,20 @@ final class GuardianMultiChoiceAI implements BattleAI {
     private boolean busy,retired;
     private static final StackWalker STACK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
     GuardianMultiChoiceAI(String site,boolean support,BattleAI stock,CueSink sink){
-        if(GuardianMultiEvidence.supportProfile(site)==null)throw new IllegalArgumentException("canonical pair site");
-        this.site=site;helper=support;this.stock=Objects.requireNonNull(stock);this.sink=Objects.requireNonNull(sink);
+        this(site,support,stock,sink,GuardianMultiArena.ROOM_ONLY);}
+    GuardianMultiChoiceAI(String site,boolean support,BattleAI stock,CueSink sink,GuardianMultiArena.Scope scope){
+        if(GuardianMultiEvidence.supportProfile(site,scope)==null)throw new IllegalArgumentException("canonical pair site");
+        this.site=site;this.scope=scope;helper=support;this.stock=Objects.requireNonNull(stock);this.sink=Objects.requireNonNull(sink);
     }
     static List<GuardianTactics.Pick> choices(String site,boolean support,int turn,int hp,int maximum,Set<String> legal){
-        if(GuardianMultiEvidence.supportProfile(site)==null)return List.of();
+        return choices(site,support,turn,hp,maximum,legal,GuardianMultiArena.ROOM_ONLY);}
+    static List<GuardianTactics.Pick> choices(String site,boolean support,int turn,int hp,int maximum,Set<String> legal,GuardianMultiArena.Scope scope){
+        if(GuardianMultiEvidence.supportProfile(site,scope)==null)return List.of();
         if(!support)return GuardianTactics.choices(site,turn,hp,maximum,legal);
         // Supporting specimens always use a single-target basic attack from
         // their existing reviewed envelope. No simultaneous support spread,
         // status spam or duplicate enraged phase.
-        var profile=GuardianTactics.profile(GuardianMultiEvidence.supportProfile(site));
+        var profile=GuardianTactics.profile(GuardianMultiEvidence.supportProfile(site,scope));
         return profile!=null&&turn>0&&hp>0&&maximum>=hp&&legal!=null&&legal.contains(profile.basic())
             ?List.of(new GuardianTactics.Pick(profile.basic(),"Support","Covering strike",turn)):List.of();
     }
@@ -63,7 +68,7 @@ final class GuardianMultiChoiceAI implements BattleAI {
             if(move.canBeUsed()&&!move.getDisabled()&&move.getPp()>0)available.put(move.getId(),move);
         }
         var mon=active.getBattlePokemon();
-        for(var pick:choices(site,helper,turn,mon.getHealth(),mon.getMaxHealth(),available.keySet())){
+        for(var pick:choices(site,helper,turn,mon.getHealth(),mon.getMaxHealth(),available.keySet(),scope)){
             var move=available.get(pick.move());var target=move.getTarget();if(target==null)continue;
             String pnx=null;
             if(Set.of(MoveTarget.normal,MoveTarget.any,MoveTarget.adjacentFoe).contains(target)){

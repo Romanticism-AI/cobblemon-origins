@@ -1,0 +1,76 @@
+{
+  "schema": "origins/regional-tier1-weapon-model-review/1",
+  "geometrySHA256": "970196c0de3ed95036a04d93d5c549994737e5d3e428fe655a355413650146ab",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/frostpine_runewood_staff": {
+      "namedCuboids": 17,
+      "files": {
+        "frostpine_runewood_staff.png": "6a8f2cacb6fa87086a291ae3311dbb9f58e30031c0c9620fa5f1b4153bb70266",
+        "frostpine_runewood_staff.json": "e201afb6a4dac9c2917414c150ec85af54fe5421b637949f3c1c793f45aad502",
+        "frostpine_runewood_staff.bbmodel": "8c7a15687a897fd362155186f184a63c817033b0660bc3503409aa86977b684c"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/reedlock_reedbow": {
+      "namedCuboids": 16,
+      "files": {
+        "reedlock_reedbow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c",
+        "reedlock_reedbow.json": "a5da8a7384cc475aa15adf90a69eba76918a1a8356abdb3372eca6f871aa697a",
+        "reedlock_reedbow.bbmodel": "93552926c5207d2bf4d6c3b8b83738189035bd8c29acbe64eebc967a386e6402"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashford_headstone_mace": {
+      "namedCuboids": 14,
+      "files": {
+        "ashford_headstone_mace.png": "e84f940196e7a05c9b2dcc9980d6fcb091a5ecf0f7ee35bb94dc9e54c8dedf95",
+        "ashford_headstone_mace.json": "135840f9b05bb05afe744ffb44a827fb2317a466c5ac3b8175a0e3afd69de677",
+        "ashford_headstone_mace.bbmodel": "4cf11843be84f27f311bd6935b1864fee8fc5e9c23836452e9f9e5ed86599d02"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier1-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/frostpine_runewood_staff": {
+        "modelSHA256": "e201afb6a4dac9c2917414c150ec85af54fe5421b637949f3c1c793f45aad502",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/reedlock_reedbow": {
+        "modelSHA256": "a5da8a7384cc475aa15adf90a69eba76918a1a8356abdb3372eca6f871aa697a",
+        "elements": 16,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_headstone_mace": {
+        "modelSHA256": "135840f9b05bb05afe744ffb44a827fb2317a466c5ac3b8175a0e3afd69de677",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "8487a9df965b592c62432c732b71e53976882584ce7ad059405b90144e78ef3b",
+  "boardSHA256": "fdb1e0c20b6d4b14c32d035b831a4420757b2f1c29385ca2d6c5100cfc71e1b0",
+  "offlineTests": 3,
+  "geometryFaceParity": 282,
+  "visualApproval": false
+}

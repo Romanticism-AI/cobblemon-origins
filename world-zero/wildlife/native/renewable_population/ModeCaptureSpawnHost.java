@@ -56,10 +56,16 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         default ModeCaptureNativeObserver.Seat observedDurableCaptureSeat(ModeCaptureSpawnProof.Identity identity,long tick){return null;}
         default byte[] captureWitnessTag(ModeCaptureNativeObserver.Seat seat){return null;}
         default boolean independentCaptureSeat(ModeCaptureSpawnProof.Identity i,long tick){return false;}
+        /** Legacy callback is not sufficient for exact V2 retirement; retained for source compatibility. */
         default boolean independentlyRetired(ModeCaptureSpawnProof.Identity identity,long tick){return false;}
+        default ModeCaptureSpawnProof.RetirementSeal retiredAck(MinecraftServer s,class_3218 w,Bound b,long tick){return null;}
         default void outcome(ModeCaptureNativeObserver.Token token){}
         default void missedPickup(ModeCaptureNativeObserver.MissToken token){}
+        default ModeCaptureNativeObserver.RemovalPermit failedRemovalPermit(ModeCaptureSpawnProof.Identity id,ModeCaptureNativeObserver.Token token,long tick){return null;}
+        default void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){}
         default void uncertain(Prepared prepared){}
+        /** Notification only after independently proven native exact slot release. */
+        default void retired(Prepared p,Bound b){}
     }
     public static final class Prepared {
         private final ModeCaptureSpawnProof.Identity id;
@@ -96,6 +102,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         private final Prepared p;private final long tick;private byte[] sealed;
         private Bound(Prepared p,long t){this.p=p;tick=t;}
         public ModeCaptureSpawnProof.Identity identity(){return p.id;}
+        String preparedSerial()throws GeneralSecurityException{return p.serial();}
         public Map<String,Object> receiptFields(){
             var f=new TreeMap<>(ModeCaptureSpawnProof.fields(p.id,tick));f.put("family",FiftyStage33Roster.exact(p.id.slot()).family());f.put("event_tick",tick);return Map.copyOf(f);
         }
@@ -329,9 +336,17 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             }
             public void outcome(ModeCaptureNativeObserver.Token token){host.outcome(token);}
             public void missedPickup(ModeCaptureNativeObserver.MissToken token){host.missedPickup(token);}
-            public boolean independentlyRetired(ModeCaptureNativeObserver.Seat v,long tick){return seatMatches(x,v)&&host.independentlyRetired(x.p.id,tick);}
+            public void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){host.observedFailedRemoval(token);}
+            public boolean independentlyRetired(ModeCaptureNativeObserver.Seat v,long tick){return seatMatches(x,v)&&durableRetired(x,tick);}
         });
         if(x.observer==null)x.acknowledged=false;
+    }
+    private boolean durableRetired(Retained x,long t){
+        try{
+            if(x.bound==null||x.observer==null||x.observer.observedTerminal()==null)return false;
+            var terminal=x.observer.observedTerminal();var a=host.retiredAck(server,world,x.bound,t);
+            return a!=null&&a.exact(x.p.id,x.bound.serial(),terminal.terminalSerial(),terminal.success()?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED",t,ledgerKey);
+        }catch(Exception|LinkageError denied){return false;}
     }
     private void pump(){
         if(closed||reading||!server.method_18854())return;reading=true;
@@ -340,12 +355,14 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             for(var e:new ArrayList<>(retained.entrySet())){
                 var x=e.getValue();
                 try{
-                    if(host.independentlyRetired(x.p.id,t)&&aliases(x,false)&&world.method_14190(x.p.id.entity())==null){
+                    if(durableRetired(x,t)&&aliases(x,false)&&world.method_14190(x.p.id.entity())==null){
                         if(x.observer!=null){x.observer.close();if(!x.observer.closed())continue;}
                         if(!Stage33PopulationModeFence.retireV2(server,shared(x.p.id)))continue;
-                        retained.remove(e.getKey());continue;
+                        retained.remove(e.getKey());try{host.retired(x.p,x.bound);}catch(RuntimeException|LinkageError ignored){}continue;
                     }
                     if(x.fenced)continue;
+                    if(x.observer!=null)x.observer.reofferTerminal();
+                    if(x.observer!=null&&x.observer.failedTerminal()!=null){var token=x.observer.failedTerminal();try{x.observer.removeFailed(host.failedRemovalPermit(x.p.id,token,t),ledgerKey);}catch(Exception|LinkageError unavailable){/* exact failed original held until independent evidence */}continue;}
                     if(x.bound==null){
                         if(t<x.p.planned&&actor(x,t,true)&&original(x,false))continue;
                         if(t!=x.p.planned){fence(x);continue;}
@@ -376,6 +393,15 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
     static boolean exactBound(MinecraftServer s,PokemonEntity e,ModeCaptureNativeObserver.Seat q){
         var x=active(s);if(x==null||e==null||q==null||!s.method_18854())return false;
         var r=x.retained.get(q.slot());return r!=null&&x.exactRetained(r,q,e);
+    }
+    static boolean retainedCaptureIdentity(MinecraftServer s,FiftyRegionalAdmission.Scope scope,ModeCaptureNativeSaveBoundary.Pending pending){
+        var x=active(s);if(x==null||pending==null||!s.method_18854()||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;
+        var r=x.retained.get(pending.slot());if(r==null||r.observer==null)return false;
+        var i=r.p.id;return i.generation()==pending.generation()&&i.entity().equals(pending.entity())&&i.pokemon().equals(pending.pokemon())&&i.actor().equals(pending.actor())&&i.session().equals(pending.session())&&i.reservation().equals(pending.reservation());
+    }
+    static boolean retainedSaved(MinecraftServer s,FiftyRegionalAdmission.Scope scope,ModeCaptureNativeSaveBoundary.Pending pending){
+        var x=active(s);if(x==null||pending==null||!s.method_18854()||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;
+        var r=x.retained.get(pending.slot());return r!=null&&r.observer!=null&&r.observer.savedCandidate(pending);
     }
     @Override public void close(){
         if(!server.method_18854())throw new IllegalStateException("server thread required");

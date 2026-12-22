@@ -180,3 +180,85 @@ missing raw proof or mismatched native session. Repeat, capstone
 return, and audited capstone lineage require the same durable original
 egg proof. Source fixtures use explicit synthetic signed transport only;
 no egg entity, loot, XP, faction or other grant is produced.
+
+
+Guardian terminal ingress is now strict for both sole and paired paths.
+The same SQLite transaction that applies the canonical victory must retain
+the independently signed complete direct-HP and native post-close
+receipt; a generic correctly signed event without this separate raw
+evidence refuses. Both replay and downstream egg/return/milestone
+lineage reconstruct and validate that receipt against the original
+ordered signed roster, binding, site, reviewed manifest and exact
+native event scope. A missing or changed retained guardian receipt
+cannot grant or perpetuate milestone qualification. The previous
+historical eight-site paired Stage33 manifest is not interchangeable with
+the separate ninth optional Reedglass arena manifest (bf9b66ed…).
+The latter preserves the independently reviewed distinct two Poliwag L5
+Water Absorb/Water Gun specimens and all 225 physical witnesses, without
+adopting the canonical L3 sole profile. Tested fixed-seed stock simulator
+trials are separate offline balance research, not live boss approval.
+The test-only signed fixture producer is explicitly synthetic and never
+included in a review library. No runtime key or host registration is
+provided; no rewards or faction authority are granted.
+
+
+A separate read-only survey observer candidate now verifies the corrected
+nine-puzzle composition, not the base Stage33 provider set. The exact
+36 station/108 raw block anchor proof f244f6a0… preserves all four
+ordered checkpoints in every dungeon. It separately gates each native
+puzzle-specific done/stamp/leave objective on both original roles and
+requires the reviewed corrected controller and full 43-member packset.
+The off-thread directory verifier only returns its private short-lived
+capability when every actual ZIP hashes to the independent complete
+candidate table; an empty, partial, overlay-only, old base or same-count
+foreign directory cannot qualify. An independently reviewed installed
+world and enabled-provider authority must still confirm that exact
+directory and original native linked lead/profile. Native observation
+is read-only and requires each actual saved tick, exact grounded
+positions/anchor blocks, current original session and native seat
+scores; skips, foreign sessions, wrong roles, missing gates or unequal
+puzzle stamps retire the witness. There is no publisher or scheduler
+admission/phase integration. The corrected full installation remains
+unavailable and unapproved. No active survey or real native callback is
+claimed; the old 33-pack source cannot satisfy this candidate.
+
+Fresh native completion can repair an earlier invalid strict clear pointer
+without deleting or rewriting historical native events. The base reducer's
+generic proof linkage alone was insufficient to detect missing newer raw
+terminal/return/contact evidence. The Stage33 transaction independently
+rechecks the current pointer, swaps only an invalid or chronologically
+stale pointer to the freshly verified canonical clear, and validates
+the replacement before commit. An already valid earlier clear remains
+unchanged. Repairing L3 after a previously completed L6 makes only the
+independently reverified L3 projectable until a fresh L6 clear restores
+chronological lineage. No historical raw evidence is manufactured.
+
+Guardian terminal evidence supports longer real fights without growing
+normal event, return or egg transport limits: only the named guardian
+raw receipt accepts up to 256 KiB, with existing independent count and
+field bounds still enforced. The Java native terminal callback only
+freezes immutable private evidence and exact event bytes on the original
+server thread; a separate worker signs and durably publishes same-byte
+retries without native reads or main-thread file synchronization. No
+worker is registered or invoked by default.
+
+The historical Reedglass L5+5 Water Absorb pair is now explicitly a
+broad-balance HOLD. Initial favorable Grass/Electric representative
+samples overstated admission feasibility. The wider released-engine
+study of all 39 eligible roots against three partner archetypes and both
+seats yielded 629/1824 both-direct winning historical trials. F088
+Poliwag's natural Water-only direct damage could not contribute against
+two Water Absorb specimens; F003's Splash-only natural loadout remains
+separately blocked. Geodude also suffered early 4x Water weakness.
+
+A distinct lower-pressure Reed Current candidate (profile review
+1ae6190e…) keeps the exact 225-cell optional pair geometry, but does not
+adopt its historical profile: L3 Damp Poliwag opens with Water Sport
+then Bubble; a separate L2 Rain Dish Lotad uses Astonish. Broad study
+1680/1824 both-direct wins and independent holdout 3339/3648, all
+tested non-Magikarp orientations positive, no actual native client or
+class effect. This is not universal boss balance approval. Exact source
+native specimen, ability/move/PP and actual dynamic body bounds are
+read-only reviewed; no old scope/solo profile repin or native pair roster
+creation. The future independent operator must explicitly approve any
+new profile before use. No actual Alpha boss assignment or rewards.

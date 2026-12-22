@@ -1,0 +1,546 @@
+{
+  "schema": "origins/stage33-early-proposal-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Soft Down",
+      "family": "F002",
+      "category": "common_specific",
+      "modelId": 642008,
+      "form": "Three overlapping soft pale pink down tufts, scalloped airy rim, short visible pale shaft at a narrow fluffy base. Not long quill.",
+      "palette": {
+        "o": "665064",
+        "d": "a47790",
+        "m": "cf9db0",
+        "l": "edc9d1",
+        "h": "f9e4dd",
+        "p": "fff1e2"
+      },
+      "runs": [
+        [
+          5,
+          3,
+          "oooo"
+        ],
+        [
+          3,
+          4,
+          "oolhloo.oo"
+        ],
+        [
+          2,
+          5,
+          "olhphlhlhlo"
+        ],
+        [
+          1,
+          6,
+          "olhphlhlhphlo"
+        ],
+        [
+          1,
+          7,
+          "olhhllhlhhlmo"
+        ],
+        [
+          1,
+          8,
+          "olllmhlmlmddo"
+        ],
+        [
+          2,
+          9,
+          "omllmlmmddo"
+        ],
+        [
+          4,
+          10,
+          "omlmmddo"
+        ],
+        [
+          5,
+          11,
+          "omddo"
+        ],
+        [
+          4,
+          12,
+          "olmo"
+        ],
+        [
+          3,
+          13,
+          "odo"
+        ],
+        [
+          3,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Harmonic Filament",
+      "family": "F002",
+      "category": "rare_signature",
+      "modelId": 642010,
+      "form": "One loose S-shaped pink filament with two tiny golden physical knots at opposite ends, not a looped generic cord or emitted sound.",
+      "palette": {
+        "o": "624762",
+        "d": "9b688e",
+        "m": "d18fb1",
+        "l": "eab9ce",
+        "h": "f8dfdc",
+        "b": "ddbd79",
+        "p": "f6e5a7"
+      },
+      "runs": [
+        [
+          8,
+          2,
+          "ooo"
+        ],
+        [
+          7,
+          3,
+          "opbo"
+        ],
+        [
+          7,
+          4,
+          "obbo"
+        ],
+        [
+          6,
+          5,
+          "olmo"
+        ],
+        [
+          5,
+          6,
+          "olmo"
+        ],
+        [
+          5,
+          7,
+          "olmoo"
+        ],
+        [
+          6,
+          8,
+          "olmdo"
+        ],
+        [
+          8,
+          9,
+          "olmoo"
+        ],
+        [
+          9,
+          10,
+          "olmo"
+        ],
+        [
+          9,
+          11,
+          "omlo"
+        ],
+        [
+          8,
+          12,
+          "olpbo"
+        ],
+        [
+          7,
+          13,
+          "obpbo"
+        ],
+        [
+          8,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "name": "Currentbright Scale",
+      "family": "F003",
+      "category": "rare_signature",
+      "modelId": 642014,
+      "form": "Broad rounded fish-scale fan, copper-gold enamel ridges radiating down to the narrow attachment point, a blue-green water reflection crossing one ridge.",
+      "palette": {
+        "o": "5c3d3a",
+        "d": "94594a",
+        "m": "c68654",
+        "l": "e8b875",
+        "h": "f6dc9b",
+        "b": "79b7be",
+        "p": "f4edc6"
+      },
+      "runs": [
+        [
+          8,
+          2,
+          "oooo"
+        ],
+        [
+          6,
+          3,
+          "oolhphloo"
+        ],
+        [
+          4,
+          4,
+          "oolhphlmlmo"
+        ],
+        [
+          3,
+          5,
+          "olhhlblmldo"
+        ],
+        [
+          2,
+          6,
+          "olhlbblhmlmdo"
+        ],
+        [
+          2,
+          7,
+          "olhblblmlmddo"
+        ],
+        [
+          2,
+          8,
+          "olbmlblmlddo"
+        ],
+        [
+          2,
+          9,
+          "omlmlmldddo"
+        ],
+        [
+          3,
+          10,
+          "omlmldddo"
+        ],
+        [
+          4,
+          11,
+          "omlmddo"
+        ],
+        [
+          5,
+          12,
+          "odmdo"
+        ],
+        [
+          6,
+          13,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "name": "Permafrost Core",
+      "family": "F008",
+      "category": "rare_signature",
+      "modelId": 642034,
+      "form": "A jagged rough opaque frost-rind ice block with a recessed dark cold-blue core and one visible crack, not a polished gemstone.",
+      "palette": {
+        "o": "3c5361",
+        "d": "577b90",
+        "m": "80b3c5",
+        "l": "aecfd7",
+        "h": "e4f1e7",
+        "b": "386983",
+        "s": "c5dedd"
+      },
+      "runs": [
+        [
+          3,
+          2,
+          "ooooooooo"
+        ],
+        [
+          2,
+          3,
+          "olhshhhllmdo"
+        ],
+        [
+          1,
+          4,
+          "olhshhlmmdodo"
+        ],
+        [
+          1,
+          5,
+          "olhldsbmmddo"
+        ],
+        [
+          1,
+          6,
+          "olhldbbbmmbdo"
+        ],
+        [
+          1,
+          7,
+          "olhlbmmmbmbdo"
+        ],
+        [
+          1,
+          8,
+          "omhlbmmmbmmdo"
+        ],
+        [
+          1,
+          9,
+          "omlbbbbbmmddo"
+        ],
+        [
+          1,
+          10,
+          "omlmmddmmdldo"
+        ],
+        [
+          1,
+          11,
+          "ommdmmddlddo"
+        ],
+        [
+          2,
+          12,
+          "oddddddddo"
+        ],
+        [
+          3,
+          13,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Float Sac",
+      "family": "F009",
+      "category": "rare_signature",
+      "modelId": 642038,
+      "form": "An asymmetric inflatable two-lobed pale-gold organic sac with a soft folded seam and clipped short membrane neck, not a bottle cap.",
+      "palette": {
+        "o": "66493c",
+        "d": "a2784c",
+        "m": "d4a265",
+        "l": "eac17e",
+        "h": "f7dfaa",
+        "p": "fff0cb",
+        "s": "bb915f"
+      },
+      "runs": [
+        [
+          4,
+          3,
+          "ooooo"
+        ],
+        [
+          2,
+          4,
+          "oolhhldoo"
+        ],
+        [
+          1,
+          5,
+          "olhphlssmdoo"
+        ],
+        [
+          1,
+          6,
+          "olhphlsmhlmdoo"
+        ],
+        [
+          1,
+          7,
+          "olhhllsmhlmddo"
+        ],
+        [
+          1,
+          8,
+          "olhlllsmhlmddo"
+        ],
+        [
+          2,
+          9,
+          "omlllssmhlmdo"
+        ],
+        [
+          3,
+          10,
+          "omllmsmmhddo"
+        ],
+        [
+          4,
+          11,
+          "odmldsmhddo"
+        ],
+        [
+          5,
+          12,
+          "oddooddo"
+        ],
+        [
+          6,
+          13,
+          "oo..oo"
+        ]
+      ]
+    },
+    {
+      "name": "Resonant Orb",
+      "family": "F010",
+      "category": "rare_signature",
+      "modelId": 642042,
+      "form": "A cast bronze resonance bell-orb, thick curved upper alloy shell with two dark lower sound slots bridged by a narrow central seam, pale jade inner reflection. No active sound.",
+      "palette": {
+        "o": "544138",
+        "d": "80613e",
+        "m": "b28a4c",
+        "l": "d8b769",
+        "h": "f6dc98",
+        "j": "9eb7a7",
+        "p": "dde9d7"
+      },
+      "runs": [
+        [
+          6,
+          2,
+          "ooooo"
+        ],
+        [
+          4,
+          3,
+          "oolhhlmoo"
+        ],
+        [
+          2,
+          4,
+          "oolhhlmllmdo"
+        ],
+        [
+          1,
+          5,
+          "olhhlmjjllmddo"
+        ],
+        [
+          1,
+          6,
+          "olhlmpjjllmddo"
+        ],
+        [
+          1,
+          7,
+          "olhllmllmlddo"
+        ],
+        [
+          1,
+          8,
+          "omlmmmlmldddo"
+        ],
+        [
+          1,
+          9,
+          "omddoomddoodo"
+        ],
+        [
+          2,
+          10,
+          "odoo..odo.odo"
+        ],
+        [
+          2,
+          11,
+          "omdddmmddddo"
+        ],
+        [
+          3,
+          12,
+          "omldddmddo"
+        ],
+        [
+          5,
+          13,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Nocturne Lens",
+      "family": "F013",
+      "category": "rare_signature",
+      "modelId": 642054,
+      "form": "A thick oblique violet optical lens with dark brass bevel, full filled amber iris and pale lateral reflective arc. Not the approved Nightglass visor nor a bead.",
+      "palette": {
+        "o": "413447",
+        "d": "62576f",
+        "m": "82768b",
+        "l": "a89aae",
+        "h": "ddd0c8",
+        "r": "bc8d58",
+        "p": "f2d28c"
+      },
+      "runs": [
+        [
+          5,
+          3,
+          "ooooooo"
+        ],
+        [
+          3,
+          4,
+          "oolhhlmmoo"
+        ],
+        [
+          2,
+          5,
+          "olhhhmllddoo"
+        ],
+        [
+          1,
+          6,
+          "olhhlrrplmddo"
+        ],
+        [
+          1,
+          7,
+          "olhmlrpdrmddo"
+        ],
+        [
+          1,
+          8,
+          "olhmlrpdrmddo"
+        ],
+        [
+          1,
+          9,
+          "olhllrrplmddo"
+        ],
+        [
+          2,
+          10,
+          "odlllmlmlddo"
+        ],
+        [
+          3,
+          11,
+          "odllmldddo"
+        ],
+        [
+          5,
+          12,
+          "oddddddo"
+        ],
+        [
+          7,
+          13,
+          "oooo"
+        ]
+      ]
+    }
+  ]
+}

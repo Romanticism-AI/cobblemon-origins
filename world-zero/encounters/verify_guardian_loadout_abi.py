@@ -215,6 +215,8 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianStage33PairGeometryTest.java'),str(native/'Stage33PairGuardianEventExporter.java'),str(native/'Stage33PairGuardianEventExporterTest.java'),
                         str(native/'Stage33ReturnPathWitness.java'),str(native/'Stage33ReturnEventExporter.java'),str(native/'Stage33ReturnEventExporterTest.java'),
                         str(native/'Stage33EggContactWitness.java'),str(native/'Stage33EggEventExporter.java'),str(native/'Stage33EggEventExporterTest.java'),
+                        str(native/'Stage33SurveyProgressWitness.java'),str(native/'Stage33SurveyProgressWitnessTest.java'),
+                        str(native/'GuardianReedglassCurrentPairReview.java'),str(native/'GuardianReedglassCurrentPairReviewTest.java'),
                         str(native/'GuardianStage33BalanceDraft.java'),str(native/'GuardianStage33BalanceDraftTest.java'),
                         str(native/'GuardianStage33FixedDamageDraft.java'),str(native/'GuardianStage33FixedDamageDraftTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
@@ -357,6 +359,12 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33EggEventExporterTest',str(stage33spool),str(reedglass/'stage33-capstone-contact-geometry.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33SurveyProgressWitnessTest',str(reedglass/'stage33-survey-anchor-review.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianReedglassCurrentPairReviewTest',str(reedglass/'reedglass-stage33-reed-current-profile-review.json')],text=True,timeout=15)
         print(result.strip())
         pair33args=[str(reedglass/'guardian_multi_arenas-full-v3-physical-commercial-stage33.json')]
         if os.getenv('ORIGINS_STAGE33_GUARDIAN'):pair33args.append(os.environ['ORIGINS_STAGE33_GUARDIAN'])

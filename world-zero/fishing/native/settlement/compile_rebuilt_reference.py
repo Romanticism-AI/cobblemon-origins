@@ -533,7 +533,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicNativeGearTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -1529,6 +1529,23 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             gear_coordinator=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCoordinatorTest'],cwd=root,text=True,timeout=30)
             if 'PASS native gear coordinator canonical intent binding' not in gear_coordinator:raise ValueError('missing gear common fence bridge fixture')
             warrior_transform['stage33GearCoordinatorOffline']=gear_coordinator.strip()
+            signature_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33SignatureNativeFactoryTest',str(HERE.parents[2]/'equipment'/'stage33_signature_native_carriers.json')],cwd=root,text=True,timeout=60)
+            if 'PASS 79 exact detached native signature carriers' not in signature_native:raise ValueError('signature physical carrier fixture missing')
+            warrior_transform['stage33SignatureCarriersOffline']=signature_native.strip()
+            basic_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicNativeGearTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json')],cwd=root,text=True,timeout=60)
+            if 'PASS 384 native ordinary gear' not in basic_native:raise ValueError('ordinary physical gear fixture missing')
+            warrior_transform['stage33BasicGearOffline']=basic_native.strip()
+            basic_index=HERE.parents[2]/'equipment'/'stage33_basic_native_index.json';basic_craft_index=HERE.parents[2]/'equipment'/'stage33_basic_craft_native_index.json'
+            basic_projection=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicCraftProjectionTest',str(basic_craft_index),str(basic_index)],cwd=root,text=True,timeout=60)
+            if 'PASS 633 native ordinary gear exact 126 craft projections' not in basic_projection:raise ValueError('basic paid craft projection missing')
+            warrior_transform['stage33BasicGearCraftProjectionOffline']=basic_projection.strip()
+            basic_receipt=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicCraftReceiptTest',str(basic_craft_index),str(basic_index)],cwd=root,text=True,timeout=60)
+            if 'PASS 12 exact basic craft Fabric same-file native receipt' not in basic_receipt:raise ValueError('basic native craft receipt missing')
+            basic_golden=root/'basic-craft-golden.txt';basic_golden.write_text(basic_receipt)
+            subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'runtime'/'test_stage33_basic_craft_bridge.py')],cwd=root,env={**os.environ,'ORIGINS_BASIC_CRAFT_JAVA_GOLDEN':str(basic_golden)},check=True,timeout=60)
+            warrior_transform['stage33BasicGearCraftReceiptOffline']=basic_receipt.strip()
+
+
             warrior_transform['stage33TenSlotGearMounted']=False
             warrior_transform['equippedProfileNativeReaderCompiled']=True
             warrior_transform['equippedProfileNativeObserved']=False
@@ -1644,6 +1661,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             ordinary_cross=subprocess.check_output([sys.executable,'-B',str(wildlife/'renewable_population'/'verify_mode_ordinary_v2_wire.py'),str(ordinary_wire)],cwd=root,text=True,timeout=30).strip()
             if 'PASS 17 exact Java/Python ordinary V2' not in ordinary_cross:raise ValueError('native ordinary mode canonical wire drift')
             warrior_transform.update(modeOrdinaryV2Offline=ordinary_result,modeOrdinaryV2WireOffline=ordinary_cross,modeOrdinaryV2Mounted=False)
+            mode_worker=subprocess.check_output([sys.executable,'-B',str(wildlife/'renewable_population'/'verify_mode_v2_worker_roundtrip.py'),frostpine_cp],cwd=root,text=True,timeout=60)
+            if 'PASS actual off-thread mixed Java P/B' not in mode_worker:raise ValueError('actual shared mode worker roundtrip missing')
+            warrior_transform['stage33SharedModeWorkerOffline']=mode_worker.strip()
+
 
             owner_permit=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.Stage33OwnerPermitTest'],cwd=root,text=True,timeout=25)
             if 'PASS 16 owner-fence coordinator HMAC' not in owner_permit:raise ValueError('shared owner fence proof missing')
@@ -1947,6 +1968,50 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if ponyta_field.count('method_5643:')!=1 or ponyta_field.count('NativeWildDamageEvidence.settle:')!=1 or 'NativePonytaStride.gate:' not in ponyta_field or 'NativeF023SlowLeaseBank.apply:' not in ponyta_field:
                 raise ValueError('F080 actual field/ground gate custody drift')
             warrior_transform['ponytaNativeFieldMounted']=False
+            warrior_transform['sandileNativeMoxieClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSandileMoxieTest'],cwd=root,text=True,timeout=15).strip()
+            sandile_moxie=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeSandileMoxie'],text=True,timeout=15)
+            if 'method_36454:' not in sandile_moxie or 'SandileFlankWindow.side:' not in sandile_moxie or 'NativeSandileMoxie.settle:' not in southern_writer:
+                raise ValueError('F082 native facing/mark settlement drift')
+            warrior_transform['sandileNativeMoxieMounted']=False
+            warrior_transform['southernChargeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSouthernChargeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['southernChargeAreaClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSouthernChargeAreaTest'],cwd=root,text=True,timeout=15).strip()
+            water_absorb=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativePoliwagWaterAbsorb'],text=True,timeout=15)
+            southern_charge_area=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeSouthernChargeArea'],text=True,timeout=15)
+            if 'NativePoliwagEddy.beginWater:' not in water_absorb or 'NativeRaltsWardDebit.boundedReadback:' not in water_absorb or 'NativeTorchicHeat.earn:' not in southern_writer or 'NativePoliwagEddy.hit:' not in southern_writer:
+                raise ValueError('F084/F088 exact native charge custody drift')
+            if southern_charge_area.count('method_5643:')!=1 or southern_charge_area.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeTorchicHeat.spend:' not in southern_charge_area or 'NativePoliwagEddy.spend:' not in southern_charge_area:
+                raise ValueError('F084/F088 exact native area charge settlement drift')
+            warrior_transform['southernChargeMounted']=False
+            warrior_transform['parasNativeMyceliumClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeParasMyceliumTest'],cwd=root,text=True,timeout=15).strip()
+            paras_mycelium=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeParasMycelium'],text=True,timeout=15)
+            if southern_writer.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in southern_writer or 'NativeParasMycelium.primary:' not in southern_healing or paras_mycelium.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in paras_mycelium:
+                raise ValueError('F087 exact self/ally/delayed native heal receipt drift')
+            warrior_transform['parasNativeMyceliumMounted']=False
+            warrior_transform['trapinchNativePitClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTrapinchPitTest'],cwd=root,text=True,timeout=15).strip()
+            trapinch_pit=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeTrapinchPit'],text=True,timeout=15)
+            if trapinch_pit.count('method_5643:')!=1 or trapinch_pit.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeTrapinchPit.settle:' not in southern_writer or 'NativeF023SlowLeaseBank.apply:' not in trapinch_pit:
+                raise ValueError('F085 exact pit/area/mark custody drift')
+            warrior_transform['trapinchNativePitMounted']=False
+            warrior_transform['vulpixNativeFireClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeVulpixFireTest'],cwd=root,text=True,timeout=15).strip()
+            vulpix_fire=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeVulpixFire','origins.partybond.root.NativeVulpixFireDebit'],text=True,timeout=15)
+            if vulpix_fire.count('method_5643:')!=1 or vulpix_fire.count('NativeWildDamageEvidence.settle:')!=1 or 'method_14166:' not in vulpix_fire or 'NativeVulpixFire.consume:' not in southern_writer or 'NativeRaltsWardDebit.boundedReadback:' not in vulpix_fire:
+                raise ValueError('F086 exact native marker/burst/charge/mitigation custody drift')
+            warrior_transform['vulpixNativeFireMounted']=False
+            warrior_transform['diglettNativeBurrowClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeDiglettBurrowTest'],cwd=root,text=True,timeout=15).strip()
+            diglett_burrow=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeDiglettBurrow'],text=True,timeout=15)
+            if diglett_burrow.count('method_5859:')!=1 or 'NativeTeleportReceipt.issued:' not in diglett_burrow or 'NativeTeleportReceipt.acknowledged:' not in diglett_burrow or 'NativeDiglettBurrow.consume:' not in southern_writer:
+                raise ValueError('F090 exact surface route and one charge custody drift')
+            warrior_transform['diglettNativeBurrowMounted']=False
+            warrior_transform['parasNativePatchClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeParasPatchTest'],cwd=root,text=True,timeout=15).strip()
+            paras_patch=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeParasPatch'],text=True,timeout=15)
+            if paras_patch.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in paras_patch or 'NativeParasPatch$PulseWindow.reserve:' not in paras_patch or 'method_14166:' not in paras_patch:
+                raise ValueError('F087 exact area heal, global pulse lock and visible cue drift')
+            warrior_transform['parasNativePatchMounted']=False
             warrior_transform['fuecocoChorusClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeFuecocoChorusTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['fuecocoChorusCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.FuecocoChorusCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             fuecoco_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

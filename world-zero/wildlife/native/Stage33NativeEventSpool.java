@@ -16,6 +16,8 @@ final class Stage33NativeEventSpool implements AutoCloseable {
     static final String PACKSET="8b2f669ed24847a8bbca32e5d37cd5e191d4d395d93bd3f30924416450839873";
     static final String POLICY="1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296";
     static final String DOMAIN="ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1";
+    static final int MAX_GUARDIAN_EVIDENCE=262144;
+    static final int MAX_GUARDIAN_FILE=MAX_GUARDIAN_EVIDENCE+256;
     static final String HEADER="ORIGINS-NATIVE-STAGE33-EVENT-SPOOL-1";
     static final Map<String,String> PURPOSE=Map.of("admit","admission","prepare","survey","test","survey","combine","survey","bind","binding",
         "guardian","guardian","egg","egg","return","return","leave","presence");

@@ -26,6 +26,11 @@ final class GuardianMultiEvidence {
             case "moraine","iceglass" -> "moraine";
             case "fulgar" -> "reedglass";default -> null;};
     }
+    static String supportProfile(String site,GuardianMultiArena.Scope scope){
+        if(GuardianMultiArena.STAGE33_REEDGLASS_PAIR.equals(scope))return "reedglass".equals(site)?"reedglass":null;
+        return supportProfile(site);
+    }
+    static boolean reedglassPair(GuardianMultiArena.Scope scope){return GuardianMultiArena.STAGE33_REEDGLASS_PAIR.equals(scope);}
     record Seat(class_3222 player, Object session) {}
     record Specimen(PokemonEntity entity,Pokemon pokemon) {}
     record Reservation(String site,String run,Instant expires,class_3218 world,
@@ -112,13 +117,15 @@ final class GuardianMultiEvidence {
             &&reserve.world().method_8503().method_3760().method_14602(reserve.first().player().method_5667())==reserve.first().player()
             &&reserve.world().method_8503().method_3760().method_14602(reserve.second().player().method_5667())==reserve.second().player();
     }
-    static boolean wild(Specimen s,class_3218 world,String profile) {
+    static boolean wild(Specimen s,class_3218 world,String profile) {return wild(s,world,profile,GuardianMultiArena.ROOM_ONLY);}
+    static boolean wild(Specimen s,class_3218 world,String profile,GuardianMultiArena.Scope scope) {
         var e=s.entity();var p=s.pokemon();
         return e!=null&&p!=null&&e.method_37908()==world&&world.method_14190(e.method_5667())==e
             &&e.method_5805()&&e.getPokemon()==p&&e.isUncatchable()&&!e.isBattleClone()
             &&p.getOwnerUUID()==null&&!p.isBattleClone()&&p.getOriginalTrainer()==null
             &&p.getStoreCoordinates().get()==null&&"NONE".equals(p.getOriginalTrainerType().name())
-            &&GuardianLoadoutObservation.inspect(profile,p)==GuardianLoadoutObservation.Result.MATCH;
+            &&GuardianLoadoutObservation.inspect(profile,p)==GuardianLoadoutObservation.Result.MATCH
+            &&(!reedglassPair(scope)||("reedglass".equals(profile)&&"waterabsorb".equals(p.getAbility().getName())));
     }
     private static boolean exactFormat(PokemonBattle b){
         var f=b.getFormat();var type=f.getBattleType();
@@ -148,7 +155,7 @@ final class GuardianMultiEvidence {
         var r=roster.reservation();
         if(r==null)return false;
         try{
-            String profile=supportProfile(r.site());
+            String profile=supportProfile(r.site(),scope);
             if(profile==null||r.run()==null||!r.run().matches("[a-f0-9]{32}")||r.expires()==null
                 ||r.world()==null||r.first()==null||r.second()==null||r.first().session()==null||r.second().session()==null
                 ||r.first().session()==r.second().session()||r.first().player()==r.second().player()
@@ -161,7 +168,7 @@ final class GuardianMultiEvidence {
             if(b==null||b.getEnded()||BattleRegistry.getBattle(b.getBattleId())!=b||!exactFormat(b)
                 ||b.getFormat()!=roster.format()||b.getSide1()!=roster.humans()||b.getSide2()!=roster.wilds()
                 ||!authority.approvedLead(r,roster.first())||!authority.approvedLead(r,roster.second())
-                ||!wild(r.guardian(),r.world(),r.site())||!wild(r.support(),r.world(),profile))return false;
+                ||!wild(r.guardian(),r.world(),r.site(),scope)||!wild(r.support(),r.world(),profile,scope))return false;
             var p=b.getSide1().getActors();var w=b.getSide2().getActors();
             if(p.length!=2||w.length!=2||p[0].getClass()!=PlayerBattleActor.class||p[1].getClass()!=PlayerBattleActor.class
                 ||w[0].getClass()!=PokemonBattleActor.class||w[1].getClass()!=PokemonBattleActor.class)return false;

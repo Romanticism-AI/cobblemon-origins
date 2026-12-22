@@ -10,7 +10,7 @@ from capture_supply_journal import nonce
 from capture_stock_proof_bridge import CaptureStockProofBridge
 from test_capture_stock_proof_bridge import JournalHost
 from capture_stock_barter import (CaptureSupplyWithBarter,Request as BarterRequest,
- projection,pair_plans,Wire,fields,joint_proof,DOMAIN as BARTER_DOMAIN)
+ projection,pair_plans,Wire,fields,joint_proof,credit_head,DOMAIN as BARTER_DOMAIN)
 from stage33_owner_fence import OwnerFenceJournal,LANES,DOMAIN as FENCE_DOMAIN,canonical as fence_canonical
 from capture_ball_throw_journal import ThrowRequest
 
@@ -79,6 +79,8 @@ class BarterTest(unittest.TestCase):
     p=projection(self.reg,req,host.state[id(1)],host.state[id(2)]);self.assertEqual(p.apricorn.after.credits,p.metal.after.credits);self.assertEqual(p.apricorn.after.credits,(4,0,1,0))
     with self.assertRaises(ValueError):projection(self.reg,replace(req,realm='Zapdos'),host.state[id(1)],host.state[id(2)])
     a,b=pair_plans(self.reg,p,f.deployment,1,1);fh.plan=p;fh.pair=(a,b)
+    self.assertNotEqual(credit_head(self.reg,p.apricorn.before),credit_head(self.reg,p.apricorn.after))
+    self.assertNotEqual(credit_head(self.reg,p.apricorn.after),credit_head(self.reg,p.metal.after))
     host.consent=False
     with self.assertRaises(ValueError):j.reserve_barter(host,p,a,self.tag(a),b,self.tag(b),2000)
     host.consent=True

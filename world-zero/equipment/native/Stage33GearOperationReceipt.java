@@ -69,6 +69,18 @@ final class Stage33GearOperationReceipt {
         @Override public synchronized void write(int b){if(count>=LIMIT)throw new IllegalArgumentException("inventory encoding limit");super.write(b);}
         @Override public synchronized void write(byte[] b,int off,int len){if(len<0||len>LIMIT-count)throw new IllegalArgumentException("inventory encoding limit");super.write(b,off,len);}
     }
+    static String itemDigest(class_1799 stack,class_7225.class_7874 registry){
+        var id=Stage33GearSlotProjection.identity(stack);
+        if(id==null||registry==null)return null;
+        try{
+            var bytes=new Bounded();var ops=registry.method_57093(class_2509.field_11560);
+            try(var out=new DataOutputStream(bytes)){
+                out.writeUTF(id.family()==null?"origins/immutable-native-equipment/basic-v1":"origins/immutable-native-equipment/title-v2");
+                nbt(out,class_1799.field_24671.encodeStart(ops,stack).getOrThrow(),0);
+            }
+            return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes.toByteArray()));
+        }catch(IOException|GeneralSecurityException|RuntimeException|LinkageError fail){return null;}
+    }
     static String digest(Stage33GearSlotProjection.Snapshot s,class_7225.class_7874 registry){
         if(s==null||registry==null)return null;
         try{

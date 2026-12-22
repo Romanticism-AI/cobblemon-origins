@@ -1,0 +1,920 @@
+{
+  "actualNativeBattle": false,
+  "actualNativeClient": false,
+  "approved": false,
+  "geometry": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "guardianProfileRetained": "Poliwag L5 Water Absorb Water Gun PP25",
+  "manifest": "bf9b66ed3b5122c2945f2461b8383ab8bec8a286db79e36c9864eaaafcbb868b",
+  "mounted": false,
+  "rawAnvilRegion": "region/r.2.1.mca",
+  "rawAnvilRegionSha256": "6930c963086ad47162882595c6044fdb3554adc3dcb8a79b9d181f31481c0b3b",
+  "rawAnvilWitnesses": 225,
+  "schema": "origins/stage33-reedglass-pair-admission-evidence/1",
+  "soloUntouched": true,
+  "studyBlocks": [
+    {
+      "fileSha256": "30f6e873eb6056a6266c86e620b33f6526545074fb08ca234b3711013a7db09b",
+      "seedStart": 301,
+      "seedsPerOrientation": 32,
+      "variants": {
+        "bubble-current-l3-guardian-l2-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Shinx:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Bulbasaur:Shinx",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Machop:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Bulbasaur:Machop",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Rowlet:Riolu",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Riolu:Rowlet",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "bubble-current-l3-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "historical-poliwag-l5-pair": [
+          {
+            "bothDirectDamageAndWin": 28,
+            "censored": 0,
+            "human": 28,
+            "label": "reedglass:historical-poliwag-l5-pair:Shinx:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 4
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Bulbasaur:Shinx",
+            "medianTurns": 5,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Machop:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Bulbasaur:Machop",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Oddish:Magnemite",
+            "medianTurns": 5,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "lotad-current-l3-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "water-current-l4-guardian-l3-lotad": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Shinx:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Bulbasaur:Shinx",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Machop:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Bulbasaur:Machop",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Oddish:Magnemite",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "water-current-l4-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ]
+      }
+    },
+    {
+      "fileSha256": "914f867b220c33af8c0411b86268c1d31d17f4ba47a31ed062e613deb7d53ff8",
+      "seedStart": 333,
+      "seedsPerOrientation": 32,
+      "variants": {
+        "bubble-current-l3-guardian-l2-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Shinx:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Bulbasaur:Shinx",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Machop:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Bulbasaur:Machop",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Rowlet:Riolu",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Riolu:Rowlet",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l2-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "bubble-current-l3-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:bubble-current-l3-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "historical-poliwag-l5-pair": [
+          {
+            "bothDirectDamageAndWin": 29,
+            "censored": 0,
+            "human": 29,
+            "label": "reedglass:historical-poliwag-l5-pair:Shinx:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 3
+          },
+          {
+            "bothDirectDamageAndWin": 29,
+            "censored": 0,
+            "human": 29,
+            "label": "reedglass:historical-poliwag-l5-pair:Bulbasaur:Shinx",
+            "medianTurns": 5,
+            "tie": 0,
+            "wild": 3
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Machop:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Bulbasaur:Machop",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Oddish:Magnemite",
+            "medianTurns": 5,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:historical-poliwag-l5-pair:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "lotad-current-l3-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:lotad-current-l3-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "water-current-l4-guardian-l3-lotad": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Shinx:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Bulbasaur:Shinx",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Machop:Bulbasaur",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Bulbasaur:Machop",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Oddish:Magnemite",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-lotad:Magnemite:Oddish",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          }
+        ],
+        "water-current-l4-guardian-l3-support": [
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Shinx:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Bulbasaur:Shinx",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Machop:Bulbasaur",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Bulbasaur:Machop",
+            "medianTurns": 3,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Rowlet:Riolu",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Riolu:Rowlet",
+            "medianTurns": 4,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Oddish:Magnemite",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          },
+          {
+            "bothDirectDamageAndWin": 32,
+            "censored": 0,
+            "human": 32,
+            "label": "reedglass:water-current-l4-guardian-l3-support:Magnemite:Oddish",
+            "medianTurns": 2,
+            "tie": 0,
+            "wild": 0
+          }
+        ]
+      }
+    }
+  ],
+  "studyLimitation": "Four representative ordinary realm-root pairs, both orientations, no actual native class effects, special Magikarp environmental path not established; not all eligible roots. High pass rate is not live balance approval.",
+  "supportProfileRetained": "separate Poliwag L5 Water Absorb Water Gun PP25"
+}

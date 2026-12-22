@@ -18,6 +18,8 @@ final class GuardianMultiArena {
     static final String PIN="12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a";
     static final Scope ROOM_ONLY=new Scope("room-only",PIN);
     static final Scope STAGE33_PAIR=new Scope(Stage33NativeEventSpool.ARCHIVE,"cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d");
+    static final Scope STAGE33_REEDGLASS_PAIR=new Scope(Stage33NativeEventSpool.ARCHIVE,"bf9b66ed3b5122c2945f2461b8383ab8bec8a286db79e36c9864eaaafcbb868b");
+    static Scope stage33PairScope(String site){return "reedglass".equals(site)?STAGE33_REEDGLASS_PAIR:STAGE33_PAIR;}
     enum FullMap {
         V1("860dad885aa3fc86202c126d61e4428b0e809362099a6ca259ee3e3daa539a06",
            "203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003",
@@ -70,6 +72,33 @@ final class GuardianMultiArena {
         if(!HexFormat.of().formatHex(digest.digest()).equals(Stage33NativeEventSpool.STAGE))throw new IOException("wrong exact Stage33 archive");
         return new GuardianMultiArena(stage33Rows(Files.readAllBytes(path)),STAGE33_PAIR);
     }
+    static GuardianMultiArena readStage33Reedglass(Path path,Path stagedArchive)throws IOException,NoSuchAlgorithmException{
+        if(!Files.isRegularFile(stagedArchive,LinkOption.NOFOLLOW_LINKS)||Files.size(stagedArchive)>64*1024*1024||
+            !Files.isRegularFile(path,LinkOption.NOFOLLOW_LINKS)||Files.size(path)>65536)throw new IOException("explicit Stage33 Reedglass files required");
+        var digest=MessageDigest.getInstance("SHA-256");
+        try(var in=Files.newInputStream(stagedArchive,LinkOption.NOFOLLOW_LINKS)){var buffer=new byte[65536];for(int n;(n=in.read(buffer))!=-1;)digest.update(buffer,0,n);}
+        if(!HexFormat.of().formatHex(digest.digest()).equals(Stage33NativeEventSpool.STAGE))throw new IOException("wrong exact Stage33 archive");
+        return new GuardianMultiArena(stage33ReedglassRows(Files.readAllBytes(path)),STAGE33_REEDGLASS_PAIR);
+    }
+    static Map<String,Row> stage33ReedglassRows(byte[] raw)throws IOException,NoSuchAlgorithmException{
+        if(raw==null||raw.length>65536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(STAGE33_REEDGLASS_PAIR.manifest()))
+            throw new IOException("wrong separate Stage33 Reedglass pair geometry");
+        var root=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();
+        if(!root.get("schema").getAsString().equals("origins/stage33-separate-guardian-geometry-review/1")||
+            !root.get("scope").getAsString().equals("reedglass-optional-pair-31db.json")||
+            !root.get("mapGeometrySha256").getAsString().equals(STAGE33_REEDGLASS_PAIR.mapGeometry())||
+            !root.get("stageArchiveSha256").getAsString().equals(Stage33NativeEventSpool.STAGE)||
+            !root.get("stagePacksetSha256").getAsString().equals(Stage33NativeEventSpool.PACKSET)||
+            root.get("approval").getAsBoolean()||root.get("activation").getAsBoolean()||root.get("nativeInstalled").getAsBoolean()||
+            root.get("operatorAuthority").getAsBoolean())throw new IOException("nonexact Reedglass stage scope");
+        var rows=root.getAsJsonArray("physicalRows");
+        if(rows.size()!=1)throw new IOException("wrong Reedglass row count");
+        var row=rows.get(0).getAsJsonObject();
+        if(row.has("site")||row.get("draftPartyMinimum").getAsInt()!=2||!row.get("canonicalSoloUnchanged").getAsBoolean()
+            ||row.getAsJsonArray("witnesses").size()!=225)throw new IOException("wrong independent Reedglass pair witness");
+        row.addProperty("site","reedglass");
+        return rows(rows,1);
+    }
     static Map<String,Row> stage33Rows(byte[] raw)throws IOException,NoSuchAlgorithmException{
         if(raw==null||raw.length>65536||!HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)).equals(STAGE33_PAIR.manifest()))
             throw new IOException("wrong separate Stage33 pair geometry");
@@ -106,7 +135,8 @@ final class GuardianMultiArena {
             throw new IOException("31db geometry alone cannot confer stage packset authority");
         return rows(root.getAsJsonArray("rows"));
     }
-    private static Map<String,Row> rows(JsonArray source)throws IOException{
+    private static Map<String,Row> rows(JsonArray source)throws IOException{return rows(source,8);}
+    private static Map<String,Row> rows(JsonArray source,int expected)throws IOException{
         Map<String,Row> rows=new HashMap<>();
         for(var v:source){
             var o=v.getAsJsonObject();var site=o.get("site").getAsString();Map<Cell,String> exact=new HashMap<>();
@@ -118,7 +148,7 @@ final class GuardianMultiArena {
             if(rows.put(site,new Row(site,cell(o,"guardian"),cell(o,"support"),cell(o,"first"),cell(o,"second"),
                     cell(o,"combine"),Map.copyOf(exact)))!=null)throw new IOException("duplicate site");
         }
-        if(rows.size()!=8)throw new IOException("missing native arena proposal");
+        if(rows.size()!=expected)throw new IOException("missing native arena proposal");
         return Map.copyOf(rows);
     }
     Row row(String site){return rows.get(site);}

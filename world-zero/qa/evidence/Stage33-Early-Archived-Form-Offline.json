@@ -1,0 +1,185 @@
+{
+  "bill32BoardSHA256": "334f5b2f2f9856a260fa14e2f4f2172df36e1fd37fe2c77d90e3fb5637847d0c",
+  "comparisonBoardSHA256": "da90e12e07e4a02c093f396231617dbad91c0856c3d246b66dd15a7426a5d51a",
+  "items": {
+    "Basalt Knuckle": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "335bf4a9d54b7283cf500439cd27d4ba0f5c651acca359ddddae32b7c5e5b227",
+          "rgbaSHA256": "2a16b56c4997cb5c4dae9949eda6cbbe49c55486d4a40ef21e3a48f5035d3abd"
+        }
+      },
+      "category": "rare_signature",
+      "editorialDecision": "Retain prior warm contrast and irregular existing knuckle: candidate emphasizes four raised basalt ridges but reads generic rubble.",
+      "fallback": 642007,
+      "family": "F001",
+      "identity": "origins:drop_f001_basalt_knuckle",
+      "modelId": 642006,
+      "origin": "proposal_only",
+      "priorArtSource": "pixel_studio_drops.py",
+      "priorQualityHold": "new dark angular ridge cluster, old native16 retains warm highlight contrast; both HOLD",
+      "priorRetained": true,
+      "priorRgbaSHA256": "b43af14484452fd5d0cfc0e5b0c4a87d279c2cc40096b39c6819f3b559ef7c4b",
+      "priorSize": 16,
+      "visualApproval": false
+    },
+    "Chime Tongue": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "cfc4dd2351d2f17941330456bf3d0e41c748c3722201654896286c39c63feaa4",
+          "rgbaSHA256": "300f49c48ebc5daef06e4c2f743dca4ec172c33c66794709a99b642cff671e13"
+        }
+      },
+      "category": "common_specific",
+      "editorialDecision": "Retain prior 32 weighted bell clapper for proportional socket, shaft and strike head; 16 alternative is simpler and may read pendant.",
+      "fallback": 642041,
+      "family": "F010",
+      "identity": "origins:drop_f010_chime_tongue",
+      "modelId": 642040,
+      "origin": "proposal_only",
+      "priorArtSource": "art/proposal_drop_identity_hand32/manual.json",
+      "priorQualityHold": "new weighted bronze clapper with genuine suspension aperture; old retained",
+      "priorRetained": true,
+      "priorRgbaSHA256": "9c02eab9815c69e13f957fa5bb0126981ef3da1f9c4afe8115903951a83c3cf6",
+      "priorSize": 32,
+      "visualApproval": false
+    },
+    "Colored Feather": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "580f78c19e88a2e56776a1dcd87258477e076b91de2f390930850578c25ef35c",
+          "rgbaSHA256": "670d9e2915741d0db64a790592f48a0aafb0299214d16aa6684fc91e40026b1d"
+        }
+      },
+      "category": "rare_signature",
+      "editorialDecision": "Retain prior independent 32 feather for richer distinct vane/barb detail; true 16 alternative more compact but less expressive.",
+      "fallback": 642019,
+      "family": "F004",
+      "identity": "origins:drop_f004_colored_feather",
+      "modelId": 642018,
+      "origin": "proposal_only",
+      "priorArtSource": "art/proposal_drop_identity_hand32/manual.json",
+      "priorQualityHold": "new tapered quill with clear parted color vane, both retained",
+      "priorRetained": true,
+      "priorRgbaSHA256": "0e1feddda705223efa49abee487f8f13242b9c39409fe3fafa32754508fe64d3",
+      "priorSize": 32,
+      "visualApproval": false
+    },
+    "Magikarp Scale": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "2baa4a35ff78201f825ae06e1910cf2cf5ab62c205af47794e6b262e9277c565",
+          "rgbaSHA256": "a65c19204dac6172e90bd28b8d415a57a37cf2363a748f6313bd56d57be34518"
+        }
+      },
+      "category": "common_specific",
+      "editorialDecision": "Candidate curved growth arcs clearer than plain oval, still shell ambiguity; preserve previous 16 and earlier 32 review.",
+      "fallback": 642013,
+      "family": "F003",
+      "identity": "origins:drop_f003_magikarp_scale",
+      "modelId": 642012,
+      "origin": "proposal_only",
+      "priorArtSource": "archived_water_drop_redraw.py",
+      "priorQualityHold": "new fan edge and growth arcs, may resemble a shell at native16; HOLD",
+      "priorRetained": true,
+      "priorRgbaSHA256": "a45bf865b7e0172a060919f8b22c48e9c75b809b140880cc8e9380799f8961fd",
+      "priorSize": 16,
+      "visualApproval": false
+    },
+    "Psyduck Bill": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "3f4f96466780e34d13b9315683588c64546c2237d5792f468e40b43e00eb406c",
+          "rgbaSHA256": "69d194e74706b97ff3160d0eb7449ad56603788842168be3de1ce3e21c5c52aa"
+        },
+        "32": {
+          "pngSHA256": "096e9ec5db5b9d66856fe434e4aa926082342da0fb920dcc764b1c0f999ebcfb",
+          "rgbaSHA256": "130b331dfe684f0ae457fdc8fe23ef0dca26e33fea42410e773329699a08786d"
+        }
+      },
+      "category": "rare_signature",
+      "editorialDecision": "Retain prior compact side profile as smallest-read preference. New 16 and independently drawn 32 add nostril/mouth seam but can still read shoe-like.",
+      "fallback": 642023,
+      "family": "F005",
+      "identity": "origins:drop_f005_psyduck_bill",
+      "modelId": 642022,
+      "origin": "proposal_only",
+      "priorArtSource": "archived_water_drop_redraw.py",
+      "priorQualityHold": "previous compact angular native16 still clearer at 16; retain prior as small-scale preference, new native32 alternative remains HOLD",
+      "priorRetained": true,
+      "priorRgbaSHA256": "54ded41519b6792dff52006f92cc6bc32d7743713a7682edd7a5d1b226a8151d",
+      "priorSize": 16,
+      "visualApproval": false
+    },
+    "Rat Tail": {
+      "candidateNativeSizes": {
+        "16": {
+          "pngSHA256": "c83ff4d325cab8264a1f0cbe06647fed375f1e6bdcd80231518f20cf252098ad",
+          "rgbaSHA256": "f4fa69e73c8d19ec06c00821ea338dd1ce32e2bd242800ed61a18c8a9bd10410"
+        }
+      },
+      "category": "common_specific",
+      "editorialDecision": "Retain prior curved segmented 32; new 16 taper/curl is clearer than generic cord but thinner muted segmentation.",
+      "fallback": 642025,
+      "family": "F006",
+      "identity": "origins:drop_f006_rat_tail",
+      "modelId": 642024,
+      "origin": "proposal_only",
+      "priorArtSource": "art/proposal_drop_identity_hand32/manual.json",
+      "priorQualityHold": "new continuous tapered segmented curve; old native16 retained",
+      "priorRetained": true,
+      "priorRgbaSHA256": "3a23a4ffa57fa6ea731620b80a6ea7e61145828aaefeda1eab83488a72d8d540",
+      "priorSize": 32,
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "15cc5d4b92b082f07dc05e7431c0f530cd59ebedd3f187ea35c9eb43ad4e9fdc",
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "noCrossSizeMaskClaim": true,
+  "priorPackModified": false,
+  "reviewArchiveSHA256": "a1e45d84d9c7a485947626febba15ffb250151a2ef6f9feb7d4a753a2040f7e7",
+  "reviewOnly": true,
+  "sameNative16PairMetrics": [
+    {
+      "a": "Basalt Knuckle",
+      "b": "Magikarp Scale",
+      "newMaximumShiftedJaccard": 0.819549,
+      "oldMaximumShiftedJaccard": 0.761905,
+      "reduced": false
+    },
+    {
+      "a": "Basalt Knuckle",
+      "b": "Psyduck Bill",
+      "newMaximumShiftedJaccard": 0.630435,
+      "oldMaximumShiftedJaccard": 0.620155,
+      "reduced": false
+    },
+    {
+      "a": "Magikarp Scale",
+      "b": "Psyduck Bill",
+      "newMaximumShiftedJaccard": 0.696721,
+      "oldMaximumShiftedJaccard": 0.741071,
+      "reduced": true
+    }
+  ],
+  "schema": "origins/stage33-early-archived-native-off/1",
+  "sourcePins": {
+    "art/archived_water_drop_redraw.py": "280d263bdbbbe906b904cb2ff677a1a9feccde94337aae3127e36c27fbacf2e4",
+    "art/pixel_studio_drops.py": "93420b27df18ffb64c5a8e6ba59b9f2b76c91378712a03d22b93d0edad17ae86",
+    "art/pixel_studio_seed.py": "ad1cf3527e7a7aa913fb462b7cced1aa7c9f4f728fa355611d33a2bc0613cae5",
+    "art/proposal_drop_identity_hand32/manual.json": "c62b7e0cfd151b1a79384803689612df596c6020df7f1826c6b0b044da357e28",
+    "qa/evidence/Stage33-All153-Drop-Art-Review-Offline.json": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e"
+  },
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferencesSHA256": {
+    "block/basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+    "block/bell_top": "60af336a9ba13e8a1f71323131132d8cfb3d9ce3a82f81b2379cbca6d94dfa0e",
+    "item/bone": "f5f2a37e7466f2983c00550874a2a94d2d006eae52b0e73acb722fadeb9bdb3b",
+    "item/feather": "56513599c70b5da268ebf37e3245ef1f0fc9645a8b654aedd69069ec2f757513",
+    "item/honey_bottle": "c41e02d9398446543c77a4a50678715d6182004e8f170c6b5c12d84578fe5d98",
+    "item/raw_copper": "2cdb294f66fda088faf7e606a8412993d01120e29ea3f440d800111fc9b9313a",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "targetedTests": 3
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "origins/stage33-signature-recipe-index-offline-evidence/1",
+  "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "art": "dfe8694a7358f9040a52c9069f97d3f5835d993f9493808dd48c09e465e2e047",
+  "professionGraph": "e30d1f0082446a826fbb2314b8dd510fd2b7fd17c0e0864df9f6eca1495ac4f6",
+  "physicalCandidate": "f26ca26833cf6191089c6258ec166e6fd78d90f3147c6d339099fcb74a9f8347",
+  "lootPolicy": "1a12f4df7184addc9c548afe416db82bfe2f0c15fce3fee26dc2ac8dc3e515bf",
+  "rootFamilies": 90,
+  "namedPieces": 106,
+  "resolvedSlots": 102,
+  "realmRecipeVariants": 134,
+  "variantsWithPhysicalPrimary": 72,
+  "legacyPilotCountUnchanged": 3,
+  "allSignatureRecipesOptional": true,
+  "activation": false,
+  "generatedTableSha256": "b41211f14c88724d4622f5d5a24cd65e4e02a2b5dd60564264b4f18104b6389c",
+  "sourceSha256": "54cf00afd5af8b9fbced5efd62b70cf6fe19b9cfe168de133cd3ff3c27159028",
+  "nativeCarrierCounts": {
+    "minecraft:shield": 7,
+    "minecraft:heart_of_the_sea": 67,
+    "minecraft:leather_chestplate": 11,
+    "unresolved": 4,
+    "minecraft:leather_helmet": 9,
+    "minecraft:leather_boots": 7,
+    "minecraft:leather_leggings": 1
+  },
+  "expectedVictoryMixedRange": [
+    17.6122,
+    21.0619
+  ],
+  "commonOnlyQuantityRange": [
+    11,
+    16
+  ]
+}

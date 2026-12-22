@@ -82,6 +82,7 @@ public final class ModeOrdinaryNativeBattleBridge implements AutoCloseable {
         private byte[] sealed;
         private Started(Seat seat,FiftyStage33Roster.Site slot,UUID battleId,long tick,byte[] stageKeyDigest){this.seat=seat;this.slot=slot;this.battleId=battleId;this.tick=tick;this.stageKeyDigest=stageKeyDigest.clone();}
         public UUID battle(){return battleId;}
+        String claimSerial(){return seat.durableEngagementSerial();}
         public String slot(){return seat.slot();}
         public long generation(){return seat.generation();}
         public long tick(){return tick;}

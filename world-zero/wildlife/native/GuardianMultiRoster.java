@@ -25,8 +25,10 @@ final class GuardianMultiRoster {
     record Prepared(GuardianMultiEvidence.Reservation reservation,BattleFormat format,
                     BattleSide humans,BattleSide wilds,Lead first,Lead second) {}
     private final Authority host;
+    private final GuardianMultiArena.Scope scope;
     private boolean spent;
-    GuardianMultiRoster(Authority host){this.host=Objects.requireNonNull(host);}
+    GuardianMultiRoster(Authority host){this(host,GuardianMultiArena.ROOM_ONLY);}
+    GuardianMultiRoster(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
     static boolean unique(List<UUID> ids){return ids!=null&&ids.size()==4&&ids.stream().noneMatch(Objects::isNull)
         &&new HashSet<>(ids).size()==4;}
     private static boolean validSeat(class_3222 p,GuardianMultiEvidence.Reservation r){
@@ -57,9 +59,9 @@ final class GuardianMultiRoster {
             ||!r.world().method_8503().method_3860()||!r.world().method_8503().method_3828()
             ||r.world().method_8503().method_30002()!=r.world()
             ||!class_1937.field_25179.equals(r.world().method_27983())||!host.current(r))return false;
-        var support=GuardianMultiEvidence.supportProfile(r.site());
+        var support=GuardianMultiEvidence.supportProfile(r.site(),scope);
         return support!=null&&validLead(r,first,r.first())&&validLead(r,second,r.second())
-            &&GuardianMultiEvidence.wild(r.guardian(),r.world(),r.site())&&GuardianMultiEvidence.wild(r.support(),r.world(),support)
+            &&GuardianMultiEvidence.wild(r.guardian(),r.world(),r.site(),scope)&&GuardianMultiEvidence.wild(r.support(),r.world(),support,scope)
             &&!r.guardian().entity().isBattling()&&!r.support().entity().isBattling()
             &&r.guardian().entity()!=r.support().entity()
             &&unique(List.of(first.mon().getUuid(),second.mon().getUuid(),r.guardian().pokemon().getUuid(),r.support().pokemon().getUuid()))
@@ -83,7 +85,7 @@ final class GuardianMultiRoster {
     Optional<Prepared> prepare(GuardianMultiEvidence.Reservation r,Lead first,Lead second,GuardianMultiChoiceAI.CueSink optional){
         if(spent)return Optional.empty();
         try{
-            if(!ready(r,first,second))return Optional.empty();
+            if((GuardianMultiEvidence.reedglassPair(scope)&&optional==null)||!ready(r,first,second))return Optional.empty();
             spent=true; // no second assembly from this exact reservation adapter
             var std=BattleFormat.Companion.getGEN_9_MULTI();
             var format=std.copy(std.getMod(),std.getBattleType(),new HashSet<>(std.getRuleSet()),std.getGen(),std.getAdjustLevel());
@@ -94,8 +96,8 @@ final class GuardianMultiRoster {
             if(!Float.isFinite(distance)||distance<=0)return Optional.empty();
             BattleAI guardAI=new RandomBattleAI(),supportAI=new RandomBattleAI();
             if(optional!=null){
-                guardAI=new GuardianMultiChoiceAI(r.site(),false,guardAI,optional);
-                supportAI=new GuardianMultiChoiceAI(r.site(),true,supportAI,optional);
+                guardAI=new GuardianMultiChoiceAI(r.site(),false,guardAI,optional,scope);
+                supportAI=new GuardianMultiChoiceAI(r.site(),true,supportAI,optional,scope);
             }
             var g=wild(r.guardian(),distance,guardAI);var s=wild(r.support(),distance,supportAI);
             if(a.getEntity()!=r.first().player()||b.getEntity()!=r.second().player()

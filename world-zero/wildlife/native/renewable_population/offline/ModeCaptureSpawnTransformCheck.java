@@ -48,8 +48,8 @@ final class ModeCaptureSpawnTransformCheck {
                 var matches=result.methods.stream().filter(m->m.name.endsWith("$origins$"+suffix)).toList();
                 if(matches.size()!=1)throw new AssertionError("missing exact native hook "+suffix);
                 var merged=matches.getFirst();int bridge=0,hook=0;
-                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")))bridge++;
-                if(bridge!=1)throw new AssertionError("missing one observer bridge "+suffix);
+                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureNativeSaveBoundary")))bridge++;
+                if(bridge!=(suffix.equals("observeModeV2OrdinaryFlush")?2:1))throw new AssertionError("missing one observer bridge "+suffix);
                 for(var method:result.methods)for(var insn:method.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.name.equals(merged.name)){
                     hook++;new Analyzer<>(new BasicVerifier()).analyze(result.name,method);
                 }
@@ -60,10 +60,10 @@ final class ModeCaptureSpawnTransformCheck {
                 case "entity.pokeball.EmptyPokeBallEntity" -> List.of("CatchabilityMounted","FailureMounted","MissMounted");
                 case "item.PokeBallItem" -> List.of("UseMounted","ThrowMounted");
                 case "net.minecraft.class_1542" -> List.of("PickupMounted");
-                case "net.minecraft.class_3218" -> List.of("SaveMounted");
+                case "net.minecraft.class_3218" -> List.of("SaveMounted","CaptureSaveMounted");
                 default -> List.of("ChallengeMounted","GateMounted");
             };
-            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
+            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":i.equals("CaptureSaveMounted")?"origins/nativeproof/ModeCaptureNativeSaveBoundary$SaveMounted":"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
             if(args.length==1){var path=Path.of(args[0]).resolve(result.name+".class");Files.createDirectories(path.getParent());Files.write(path,output);}
             System.out.println("PASS actual offline transform "+dotted+" "+expected+" "+entry.getValue());
         }

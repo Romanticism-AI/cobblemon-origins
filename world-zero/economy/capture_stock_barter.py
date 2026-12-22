@@ -86,6 +86,10 @@ class JointProof:
  intent:str;apricornReceipt:str;metalReceipt:str;apricornFile:str;metalFile:str;savedTick:int
  def settlements(self,a,b):
   return FenceSettlement(a,self.apricornReceipt,self.apricornFile,self.savedTick),FenceSettlement(b,self.metalReceipt,self.metalFile,self.savedTick)
+def credit_head(reg,s):
+ need(type(s) is Snapshot and s.valid() and s.world==reg.world and s.revision>=1 and u(s.last_nonce),'exact earned stock credit head required')
+ rows=('origins/capture-credit-head/2',s.owner,s.world,s.realm,str(s.revision),s.last_nonce,','.join(map(str,s.credits)),','.join(reg.get(item) for item in ITEMS))
+ return h(('\n'.join(rows)+'\n').encode('ascii'))
 def fields(reg,p,side,fence_plan,tick):
  validate(reg,p);need(side in ('apricorn','metal') and type(tick) is int and p.request.observed<=tick<=MAX,'invalid barter native receipt time')
  s=getattr(p,side);r=p.request
@@ -95,7 +99,7 @@ def fields(reg,p,side,fence_plan,tick):
  return dict(schema=WIRE,stage=STAGE,geometry=GEOMETRY,survey=SURVEY_SHA,recipe=RECIPE,releasedJar=COBBLEMON,
   intent=p.intent(),trade=r.trade,side=side,world=r.world,realm=r.realm,owner=s.before.owner,session=session,nonce=s.after.last_nonce,
   deployment=fence_plan.deployment,sharedRevision=fence_plan.revision,fencePlanSha=h(canon(fence_plan.body())),
-  revision=s.after.revision,tick=tick,beforeInventory=inventory_digest(s.before),afterInventory=inventory_digest(s.after),
+  revision=s.after.revision,tick=tick,priorNonce=s.before.last_nonce,creditHeadBefore=credit_head(reg,s.before),creditHeadAfter=credit_head(reg,s.after),beforeInventory=inventory_digest(s.before),afterInventory=inventory_digest(s.after),
   creditsBefore=list(s.before.credits),creditsAfter=list(s.after.credits),stockDigests=list(p.stockDigests))
 def _receipt(reg,p,side,fence_plan,wire,key,started):
  need(type(wire) is Wire and type(wire.raw) is bytes and 1<=len(wire.raw)<=8192 and type(wire.tag) is bytes and len(wire.tag)==32 and compare_digest(wire.tag,digest(key,DOMAIN+wire.raw,'sha256')),'unverified exact native barter side')
@@ -156,10 +160,13 @@ class CaptureSupplyWithBarter(CaptureSupplyWithThrows):
    self.db.execute("UPDATE capture_barter SET phase='STARTED' WHERE trade=?",(p.request.trade,))
    self.db.execute('UPDATE meta SET tick=?',(now,))
   return permits
+ def _record_pair_native_custody(self,proof,a,b):pass
+ def _check_pair_native_custody(self,proof,a,b):pass
  def recover_barter(self,host,p,a,b,apricorn,metal):
   row=self._row(p,a,b)
   if row[3]=='COMMITTED':
    stored=self._stored_proof(p,a,b,row[4]);need(joint_proof(self.registry,p,a,b,apricorn,metal,self._native_key,stored[1])==stored[0],'changed repeated pair receipt');stored=stored[0]
+   self._check_pair_native_custody(stored,a,b)
    return stored.settlements(a,b)
   need(row[3] in ('RESERVED','STARTED'),'unknown barter phase')
   sa=self.shared.outstanding(a.owner);sb=self.shared.outstanding(b.owner)
@@ -168,6 +175,7 @@ class CaptureSupplyWithBarter(CaptureSupplyWithThrows):
   with self.tx():
    need(self._row(p,a,b)==row and self.matches(p.apricorn.before) and self.matches(p.metal.before),'barter owner revision changed')
    need(self.shared.outstanding(a.owner)==sa and self.shared.outstanding(b.owner)==sb,'shared paired fence changed')
+   self._record_pair_native_custody(proof,a,b)
    for side in (p.apricorn,p.metal):
     self.db.execute('UPDATE owners SET revision=?,last_nonce=?,credits=? WHERE owner=?',(side.after.revision,side.after.last_nonce,canon(side.after.credits),side.after.owner))
    durable=canon(dict(proof=asdict(proof),started=sa[2],apricornRaw=apricorn.raw.hex(),apricornTag=apricorn.tag.hex(),metalRaw=metal.raw.hex(),metalTag=metal.tag.hex()))
@@ -191,4 +199,5 @@ class CaptureSupplyWithBarter(CaptureSupplyWithThrows):
   row=self._row(p,a,b)
   need(row[3]=='COMMITTED','not a durably committed joint stock barter')
   proof,_=self._stored_proof(p,a,b,row[4]);need(proof.intent==p.intent(),'changed durable joint proof')
+  self._check_pair_native_custody(proof,a,b)
   return proof.settlements(a,b)

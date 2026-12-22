@@ -19,6 +19,12 @@ final class Stage33PairGuardianEventExporterTest {
         var p=Stage33PairGuardianEventExporter.verify(permitKey,raw,GuardianMultiReviewReceipt.mac(permitKey,raw),scope,115);
         need(p!=null,"exact separately signed pair fixture permit");
         for(int i=0;i<v.length;i++){var m=v.clone();m[i]="invalid";var b=bytes(m);need(Stage33PairGuardianEventExporter.verify(permitKey,b,GuardianMultiReviewReceipt.mac(permitKey,b),scope,115)==null,"changed permit field");}
+        var reed=v.clone();reed[8]="reedglass";reed[9]=GuardianMultiArena.STAGE33_REEDGLASS_PAIR.manifest();
+        var rr=bytes(reed);need(Stage33PairGuardianEventExporter.verify(permitKey,rr,GuardianMultiReviewReceipt.mac(permitKey,rr),scope,115)!=null,"exact independent ninth permit");
+        reed[9]=GuardianMultiArena.STAGE33_PAIR.manifest();rr=bytes(reed);
+        need(Stage33PairGuardianEventExporter.verify(permitKey,rr,GuardianMultiReviewReceipt.mac(permitKey,rr),scope,115)==null,"legacy eight manifest refused ninth");
+        reed[8]="cinderline";reed[9]=GuardianMultiArena.STAGE33_REEDGLASS_PAIR.manifest();rr=bytes(reed);
+        need(Stage33PairGuardianEventExporter.verify(permitKey,rr,GuardianMultiReviewReceipt.mac(permitKey,rr),scope,115)==null,"ninth manifest refused other site");
         var changes=List.of(new GuardianMultiEvidence.DirectChange("attack","first","guardian","tackle",1,15,8),
             new GuardianMultiEvidence.DirectChange("attack","second","support","scratch",1,16,10),
             new GuardianMultiEvidence.DirectChange("attack","first","guardian","tackle",2,8,0),

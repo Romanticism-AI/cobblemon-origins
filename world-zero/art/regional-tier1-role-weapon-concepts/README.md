@@ -1,0 +1,5 @@
+# Tier I regional role weapons (review only)
+Twelve hand-keyed original 16×16 icons complete the existing three role weapons, producing one concept per role per realm. Exact inactive basic-index identity, role mask and level are checked, not derived from filenames. No model selector assigned; no resource pack, runtime binding, recipe change, 3D weapon model, or native-client approval. The two knife pairs intentionally have two connected 8-neighbour components. All other weapons one. No cropped pixels or partial alpha. Real stock references were inspected for sizing, diagonal grip/readability and material clustering; no stock image is distributed. Same-role silhouettes across the entire fifteen-icon cohort are reported even when close (e.g. two bows or maul/mace). User visual approval remains outstanding.
+
+Run `python build_review.py <exact Java client jar> <exact stage33 basic index> <new zip> <new review png>`.
+Three deterministic tests with ORIGINS_STOCK_CLIENT and ORIGINS_BASIC_INDEX.

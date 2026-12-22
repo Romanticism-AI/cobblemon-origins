@@ -1,0 +1,367 @@
+{
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "conceptOnly": true,
+  "firstTier1KitSourceSHA256": "66bd1d35dd8699b6c61e78f06909cda236954c8635b8f4cb7546505962437860",
+  "items": {
+    "origins_equipment:articuno/frostpine_hearth_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "6459f6cf7dcd15eff782567637285cf26d9768461df1688dc9c1a2d3bf6c409b",
+      "customModelData": null,
+      "labelDraft": "Frostpine Hearth Ring",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 84,
+      "physicalForm": "Thick low wooden ring with broad warm amber hearth inset and carved pale shoulders, distinct from thin upright frosted inset band.",
+      "realm": "articuno",
+      "roleMaskDraft": 31,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_pinebone_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "1384a13e6ba80e0eced2ed7fd559e6a095d7056127449d5cdc44d737445bd08c",
+      "customModelData": null,
+      "labelDraft": "Frostpine Pinebone Pendant",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 62,
+      "physicalForm": "Thin wood-fibre neck cord with tapered carved pale bone pendant and little dark socket at the top.",
+      "realm": "articuno",
+      "roleMaskDraft": 31,
+      "slot": "necklace",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_timber_buckler": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a3771d4b926ecca86e52e1861f59c02c4e6e6d7c47d0aad8c0003492aa3650ae",
+      "customModelData": null,
+      "labelDraft": "Frostpine Timber Buckler",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:shield",
+      "opaquePixels": 125,
+      "physicalForm": "Rounded thick timber buckler with pale frost-metal rim, three broad vertical timber strips and small cold central boss.",
+      "realm": "articuno",
+      "roleMaskDraft": 1,
+      "slot": "shield",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_charm": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4147cf82b2f7da76129866b4529696efe04557a0b01269b7551c8a5af49b1355",
+      "customModelData": null,
+      "labelDraft": "Frostpine Winter Charm",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 83,
+      "physicalForm": "Small flat carved blue-green runewood talisman with two blunt crossed wood slats under a pale ice chip; standalone relic, no neck chain.",
+      "realm": "articuno",
+      "roleMaskDraft": 31,
+      "slot": "relic",
+      "tierDesign": 1
+    },
+    "origins_equipment:articuno/frostpine_wool_trousers": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "866ff0a9257e5f78252df15229a5825164476fca509e97fb407f0266fb3631fa",
+      "customModelData": null,
+      "labelDraft": "Frostpine Wool Trousers",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "opaquePixels": 126,
+      "physicalForm": "Broad padded wool trousers with lined waist, straight twin legs, quilting seams and narrow ankle cuffs.",
+      "realm": "articuno",
+      "roleMaskDraft": 31,
+      "slot": "legs",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_ashguard_band": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8de933e1061fceef7154af2e71d268ac7d1cb853647ccee66fc431fb7102ed12",
+      "customModelData": null,
+      "labelDraft": "Ashford Ashguard Band",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 80,
+      "physicalForm": "Round heavy dark iron defense ring with two copper reinforcement tabs top and bottom, softer oval form than Copper Clasp.",
+      "realm": "moltres",
+      "roleMaskDraft": 31,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_cinder_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "5f81d3c48e298221a8699b430b5989c7b5d36ef4f15edddba8369a240f0bb128",
+      "customModelData": null,
+      "labelDraft": "Ashford Cinder Pendant",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 73,
+      "physicalForm": "Short dark copper neck chain with a heavier faceted cinder-stone pendant in a bronze edge, no literal flame.",
+      "realm": "moltres",
+      "roleMaskDraft": 31,
+      "slot": "necklace",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_coalheart_charm": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f68a16bd23ec1d3812736177980fa360a5620778e54eb979f140599350ea7f24",
+      "customModelData": null,
+      "labelDraft": "Ashford Coalheart Charm",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 66,
+      "physicalForm": "Standalone rough dark cinder shard enclosed by a small asymmetrical copper wire frame and cut hanging tab; no glowing heart aura.",
+      "realm": "moltres",
+      "roleMaskDraft": 31,
+      "slot": "relic",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_forge_buckler": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8d0d17513d6f0fa0b72bd2418041a7cbca22f382855e97da0d6e7f285823e9fa",
+      "customModelData": null,
+      "labelDraft": "Ashford Forge Buckler",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:shield",
+      "opaquePixels": 117,
+      "physicalForm": "Squat angular forge buckler, dark steel plate in thick copper octagonal rim, local rivet pairs and reinforced center.",
+      "realm": "moltres",
+      "roleMaskDraft": 1,
+      "slot": "shield",
+      "tierDesign": 1
+    },
+    "origins_equipment:moltres/ashford_tuff_legguards": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f04ef7d2dacb7beaf9957da2f3fbe4ceeeee025ba74ad533e82d6f2a800c5afa",
+      "customModelData": null,
+      "labelDraft": "Ashford Tuff Legguards",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "opaquePixels": 140,
+      "physicalForm": "Soot leather trousers with angular knee/shin plates, visible copper belt/strap and split thick lower guard rather than padded cloth.",
+      "realm": "moltres",
+      "roleMaskDraft": 31,
+      "slot": "legs",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_buckler": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "e2696ade6f84b29418d01d4cbfcbf327ccd765dcdc589203c8ae3deda76a387b",
+      "customModelData": null,
+      "labelDraft": "Reedlock Reed Buckler",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:shield",
+      "opaquePixels": 126,
+      "physicalForm": "Tall shallow oval reed-wood buckler, horizontal interwoven wicker bands, reinforced dark side rails and small bronze boss.",
+      "realm": "zapdos",
+      "roleMaskDraft": 1,
+      "slot": "shield",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_legwraps": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "80177913a8d93243b99bae2b0266c853f6ede893287e603c1cce9261abd89819",
+      "customModelData": null,
+      "labelDraft": "Reedlock Reed Legwraps",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "opaquePixels": 120,
+      "physicalForm": "Light shaped leggings with asymmetric three visible horizontal reed wraps and narrower lower legs, not quilted trousers.",
+      "realm": "zapdos",
+      "roleMaskDraft": 31,
+      "slot": "legs",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_river_cord": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "91993c966b1ef2e49e55914ecfd4ab18a5f65a4c968494e4019ff970a85abb84",
+      "customModelData": null,
+      "labelDraft": "Reedlock River Cord",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 74,
+      "physicalForm": "Wide shallow U-shaped woven river cord with two small flat polished green river beads and bronze center knot.",
+      "realm": "zapdos",
+      "roleMaskDraft": 31,
+      "slot": "necklace",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_storm_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4abdbd98314d7fb83a605473b4d399c7ab69deac1c056db49c0df92765e53f51",
+      "customModelData": null,
+      "labelDraft": "Reedlock Storm Ring",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 80,
+      "physicalForm": "Upright thicker dark reed-bronze ring with one vertical storm-clasp knot on its top side, unlike the horizontal braided band.",
+      "realm": "zapdos",
+      "roleMaskDraft": 31,
+      "slot": "ring",
+      "tierDesign": 1
+    },
+    "origins_equipment:zapdos/reedlock_stormreed_talisman": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ef98dc039d19143298d30a02544c28a1a07dd3b02a9dda8c032ddf4a96f84e54",
+      "customModelData": null,
+      "labelDraft": "Reedlock Stormreed Talisman",
+      "nativeArtSize": 16,
+      "nativeCarrierProposal": "minecraft:heart_of_the_sea",
+      "opaquePixels": 88,
+      "physicalForm": "Short irregular fan of three flat reed sticks in a tight bronze binding; a distinct standalone stormreed talisman rather than ring or weapon.",
+      "realm": "zapdos",
+      "roleMaskDraft": 31,
+      "slot": "relic",
+      "tierDesign": 1
+    }
+  },
+  "manualSHA256": "0611e3de30ac81ba5d6f4769bc9a323f879bcd96dff5d5ca81ebc42d803e8b71",
+  "modelCodesAssigned": false,
+  "nativeClientVerified": false,
+  "offenseDefenseRingShapeMetrics": [
+    {
+      "defenseIdentityDraft": "origins_equipment:articuno/frostpine_hearth_ring",
+      "maximumShiftedJaccard": 0.776596,
+      "offenseIdentityDraft": "origins_equipment:articuno/frostpine_inset_band",
+      "realm": "Articuno"
+    },
+    {
+      "defenseIdentityDraft": "origins_equipment:zapdos/reedlock_storm_ring",
+      "maximumShiftedJaccard": 0.557692,
+      "offenseIdentityDraft": "origins_equipment:zapdos/reedlock_braided_band",
+      "realm": "Zapdos"
+    },
+    {
+      "defenseIdentityDraft": "origins_equipment:moltres/ashford_ashguard_band",
+      "maximumShiftedJaccard": 0.721649,
+      "offenseIdentityDraft": "origins_equipment:moltres/ashford_copper_clasp",
+      "realm": "Moltres"
+    }
+  ],
+  "registeredOrMounted": false,
+  "reviewArchiveSHA256": "47d840c24a292d1529a984f2eb7400811a7c6df0f00c0e43e76b2026012897ea",
+  "runtimeOrRecipeChanged": false,
+  "sameSlotShapeMetrics": [
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.863636,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.9,
+      "slot": "legs"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.805556,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.658537,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.6875,
+      "slot": "necklace"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.651685,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.726316,
+      "slot": "ring"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.885057,
+      "slot": "ring"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.73913,
+      "slot": "ring"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.660194,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.795181,
+      "slot": "relic"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.54,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.873134,
+      "slot": "shield"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.920635,
+      "slot": "shield"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.827068,
+      "slot": "shield"
+    }
+  ],
+  "schema": "origins/regional-tier1-auxiliary-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockFreeBoardSHA256": "cccbf49aea74704c5066ed80985f466f94a54313501d94e532e0aefce0663720",
+  "stockReferenceSHA256": {
+    "entity/shield_base": "bcaa12353fec79542459ad2161081f61919a358887eb4ffc8b7c021aee869edd",
+    "item/amethyst_shard": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+    "item/bone": "f5f2a37e7466f2983c00550874a2a94d2d006eae52b0e73acb722fadeb9bdb3b",
+    "item/chainmail_leggings": "6836097d33aa0d542b4f1f29874bc09297244a5a6dce4221d68c8a4493202150",
+    "item/charcoal": "8694dbb742b7aeea35fda24643f078a3624e083109a3968431f944ff3c178473",
+    "item/copper_ingot": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+    "item/iron_ingot": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+    "item/iron_leggings": "64fee8e18c943e5131041b6cd560c33e2d512f3a56f99cbc4a1c545479ccba2c",
+    "item/lead": "8970ef231b71a4aec68b56d77d4bab27d69fdeb59e4a5faa6c837c3ccc9f87a5",
+    "item/leather_leggings": "5fe9d39042279e71ed6279e430401f46a571c519768717631c5683d3b6f65536",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "targetedTests": 3
+}

@@ -49,6 +49,21 @@ final class GuardianMultiReviewSpoolTest {
             var fake=d.resolve("guardian-multi-"+"b".repeat(32)+".review");
             Files.createSymbolicLink(fake,review);
             denied(()->GuardianMultiReviewSpool.publishExact(d,"b".repeat(32),raw));
+            byte[] large=new byte[Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE];Arrays.fill(large,(byte)'x');
+            var solo=Stage33SoloGuardianEventExporter.evidenceEnvelope(large,fixtureKey);
+            var pair=Stage33PairGuardianEventExporter.evidenceEnvelope(large,fixtureKey);
+            var longId="c".repeat(32);
+            if(!GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(d,longId,solo)||
+                GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(d,longId,solo))
+                throw new AssertionError("larger exact guardian receipt still no-clobber");
+            if(!Arrays.equals(Files.readAllBytes(d.resolve("native33-guardian-evidence-"+longId+".review")),solo))throw new AssertionError("larger exact guardian bytes");
+            denied(()->GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(d,longId,pair));
+            denied(()->GuardianMultiReviewSpool.publishNativeStage33Exact(d,longId,solo));
+            denied(()->GuardianMultiReviewSpool.publishNativeStage33ReturnEvidence(d,longId,solo));
+            denied(()->GuardianMultiReviewSpool.publishNativeStage33EggEvidence(d,longId,solo));
+            denied(()->GuardianMultiReviewSpool.publishNativeStage33GuardianEvidence(d,"d".repeat(32),new byte[Stage33NativeEventSpool.MAX_GUARDIAN_FILE+1]));
+            denied(()->Stage33SoloGuardianEventExporter.evidenceEnvelope(new byte[Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE+1],fixtureKey));
+            denied(()->Stage33PairGuardianEventExporter.evidenceEnvelope(new byte[Stage33NativeEventSpool.MAX_GUARDIAN_EVIDENCE+1],fixtureKey));
             try(var list=Files.list(d)){if(list.anyMatch(p->p.getFileName().toString().contains("work-")))throw new AssertionError("temporary file leaked");}
             System.out.println("PASS: inert durable no-clobber dispatch burn, exact receipt retry, conflict, private modes and symlink refusal");
         }finally{try(var list=Files.list(d)){for(var p:list.toList())Files.delete(p);}Files.delete(d);}

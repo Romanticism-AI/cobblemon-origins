@@ -42,6 +42,8 @@ public final class ModeOrdinarySpawnHost implements AutoCloseable{
    default ModeOrdinarySpawnAck.RetirementSeal retiredAck(MinecraftServer s,class_3218 w,Bound exact,long tick){return null;}
    /** Does not remove entity/release identity; worker must fence uncertainty. */
    default void uncertain(Prepared exact){}
+   /** Notification only, after independently proven retirement and native exact slot release. */
+   default void retired(Prepared p,Bound b){}
  }
  public record Seal(byte[] nativeTag,byte[] regionalPayload,byte[] regionalTag){
    public Seal{nativeTag=nativeTag.clone();if(regionalPayload!=null)regionalPayload=regionalPayload.clone();if(regionalTag!=null)regionalTag=regionalTag.clone();}
@@ -87,6 +89,7 @@ public final class ModeOrdinarySpawnHost implements AutoCloseable{
    private final Prepared original;private final long tick;private byte[] sealed;
    private Bound(Prepared p,long t){original=p;tick=t;}
    public ModeOrdinarySpawnAck.Identity identity(){return original.identity;}
+   String preparedSerial()throws GeneralSecurityException{return original.serial();}
    public Map<String,Object> receiptScope(){return original.receiptScope();}
    public Map<String,Object> receiptFields(){var m=new TreeMap<>(original.receiptFields());m.remove("day");m.remove("planned");m.put("family",original.site.family());m.put("now",tick);m.put("event_tick",tick);return Collections.unmodifiableMap(m);}
    public byte[] payload(){return ModeOrdinarySpawnAck.payload(BOUND,original.scope,receiptFields(),null);}
@@ -242,7 +245,7 @@ public final class ModeOrdinarySpawnHost implements AutoCloseable{
      if(!p.identity.valid()||!actor(x,t)||!original(x,false)||!landing(x,false)||host.exactNextGeneration(server,world,slot,t)!=gen)return false;
      for(var other:awaiting.values())if(sameAlias(p,other.p))return false;
      for(var other:awaitingB.values())if(sameAlias(p,other.pending.p))return false;
-     if(former!=null){if(!Stage33PopulationModeFence.retireV2(server,former.pending.p.identity.shared()))return false;boundOriginals.remove(slot);}
+     if(former!=null){if(!Stage33PopulationModeFence.retireV2(server,former.pending.p.identity.shared()))return false;boundOriginals.remove(slot);try{host.retired(former.pending.p,former.bound);}catch(RuntimeException|LinkageError ignored){}}
      if(!Stage33PopulationModeFence.reserveV2(server,p.identity.shared()))return false;
      awaiting.put(slot,x);try{host.observedPrepared(p);}catch(RuntimeException|LinkageError refused){awaiting.remove(slot);fence(x);return false;}
      return true;
@@ -290,7 +293,7 @@ public final class ModeOrdinarySpawnHost implements AutoCloseable{
      for(var q:new ArrayList<>(boundOriginals.entrySet())){
        var x=q.getValue();
        if(durableRetired(x,t)&&aliases(x.pending,false)
-           &&Stage33PopulationModeFence.retireV2(server,x.pending.p.identity.shared()))boundOriginals.remove(q.getKey());
+           &&Stage33PopulationModeFence.retireV2(server,x.pending.p.identity.shared())){boundOriginals.remove(q.getKey());try{host.retired(x.pending.p,x.bound);}catch(RuntimeException|LinkageError ignored){}}
      }
      for(var q:new ArrayList<>(awaitingB.entrySet())){
        var x=q.getValue();if(durableBound(x,t)){awaitingB.remove(q.getKey());boundOriginals.put(q.getKey(),x);continue;}
