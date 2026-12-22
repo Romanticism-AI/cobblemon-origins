@@ -68,6 +68,7 @@ final class Stage33CompleteSignatureVisualFactory {
         private final class_6880<class_8056> trackPattern;private final class_6880<class_8054> trackMaterial;
         private Seat(Stage33CompleteSignatureVisualFactory f,UUID owner,UUID session,long revision,class_7225.class_7874 lookup,Stage33CompleteVisualAuthority.Proof proof,Stage33CompleteVisualAuthority.Keys keys,class_6880<class_8056> p,class_6880<class_8054> m){this.factory=f;this.owner=owner;this.session=session;this.revision=revision;this.lookup=lookup;this.proof=proof;this.keys=keys;trackPattern=p;trackMaterial=m;}
         boolean matches(UUID owner,UUID session,class_7225.class_7874 lookup){return this.owner.equals(owner)&&this.session.equals(session)&&this.lookup==lookup;}
+        class_1799 expected(String item,UUID owner,UUID serial,int grade,long epoch){return factory.detached(this,item,owner,serial,grade,epoch);}
     }
     Seat open(UUID owner,UUID session,long revision,class_7225.class_7874 lookup,Stage33CompleteVisualAuthority.Proof proof,Stage33CompleteVisualAuthority.Keys keys){
         if(!uuid(owner)||!uuid(session)||owner.equals(session)||revision<1||lookup==null||proof==null||keys==null||!keys.valid())return null;
