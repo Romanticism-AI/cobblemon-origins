@@ -14,7 +14,13 @@ import net.minecraft.class_7225;
  * from output quality. The writer signs only after exact primary saved-inventory readback. */
 final class CorrectedGearFrameDebit{
  static final String SCHEMA="origins/corrected-woodland-gear-frame-debit/1";
- record Detail(String frame,int frameCount,int q1,int q2,int q3,String common,int commonCount){}
+ static final class Detail{
+  private final String frame,common,planSha;private final int frameCount,q1,q2,q3,commonCount;
+  private Detail(String frame,int frameCount,int q1,int q2,int q3,String common,int commonCount,String planSha){this.frame=frame;this.frameCount=frameCount;this.q1=q1;this.q2=q2;this.q3=q3;this.common=common;this.commonCount=commonCount;this.planSha=planSha;}
+  String frame(){return frame;}int frameCount(){return frameCount;}int q1(){return q1;}int q2(){return q2;}int q3(){return q3;}String common(){return common;}int commonCount(){return commonCount;}
+  @Override public boolean equals(Object o){return o instanceof Detail d&&frame.equals(d.frame)&&common.equals(d.common)&&planSha.equals(d.planSha)&&frameCount==d.frameCount&&q1==d.q1&&q2==d.q2&&q3==d.q3&&commonCount==d.commonCount;}
+  @Override public int hashCode(){return Objects.hash(frame,common,planSha,frameCount,q1,q2,q3,commonCount);}
+ }
  record Signed(byte[] payload,byte[] tag){
   Signed{payload=payload.clone();tag=tag.clone();}
   @Override public byte[] payload(){return payload.clone();}
@@ -33,11 +39,11 @@ final class CorrectedGearFrameDebit{
    for(int q=1;q<=3;q++){var template=index.template(r.frame(),q);int n=count(before,template)-count(after,template);
     if(n<0||n>r.frameCount()||q<d.requestedGrade()&&n!=0)return null;spent[q-1]=n;sum+=n;if(n>0)minimum=Math.min(minimum,q);}
    if(sum!=r.frameCount()||Math.min(minimum,d.rank())!=d.actualGrade()||count(before,index.common(r.common()))-count(after,index.common(r.common()))!=r.commonCount())return null;
-   return new Detail(r.frame(),r.frameCount(),spent[0],spent[1],spent[2],r.common(),r.commonCount());
+   String planSha=CorrectedGearReceipt.planSha(m);return planSha==null?null:new Detail(r.frame(),r.frameCount(),spent[0],spent[1],spent[2],r.common(),r.commonCount(),planSha);
   }catch(RuntimeException|LinkageError refused){return null;}
  }
  static Signed sign(Detail d,CorrectedGearReceipt.Mark m,String file,long tick,byte[] primary,SecretKey key)throws Exception{
-  if(d==null||!CorrectedGearReceipt.valid(m)||!CorrectedGearReceipt.CRAFT.equals(m.lane())||!Arrays.equals(primary,CorrectedGearReceipt.canonical(m,file,tick)))throw new IllegalArgumentException("wrong native gear debit receipt");
+  if(d==null||!CorrectedGearReceipt.valid(m)||!CorrectedGearReceipt.CRAFT.equals(m.lane())||!d.planSha.equals(CorrectedGearReceipt.planSha(m))||!Arrays.equals(primary,CorrectedGearReceipt.canonical(m,file,tick)))throw new IllegalArgumentException("wrong native gear debit receipt");
   var craft=m.craft().get();var fields=new TreeMap<String,Object>();fields.put("schema",SCHEMA);fields.put("planSha",CorrectedGearReceipt.planSha(m));fields.put("gearReceiptSha",HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(primary)));fields.put("nativeFileSha",file);fields.put("committedTick",tick);fields.put("recipeIndex",craft.recipeIndex());fields.put("item",craft.item());fields.put("realm",craft.realm());fields.put("frame",d.frame());fields.put("frameCount",d.frameCount());fields.put("q1",d.q1());fields.put("q2",d.q2());fields.put("q3",d.q3());fields.put("common",d.common());fields.put("commonCount",d.commonCount());
   byte[] raw=new Gson().toJson(fields).getBytes(StandardCharsets.US_ASCII);var mac=Mac.getInstance("HmacSHA256");mac.init(key);mac.update((SCHEMA+"\0").getBytes(StandardCharsets.US_ASCII));return new Signed(raw,mac.doFinal(raw));
  }
