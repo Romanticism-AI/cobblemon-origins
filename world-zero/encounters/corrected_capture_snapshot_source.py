@@ -20,6 +20,7 @@ class Evidence:
     tick:int
     session:str
     profile_sha:str
+    gate_sha:str
     phase:str
     plan:object
 class Authority:
@@ -50,7 +51,7 @@ class Authority:
             need(p is not None and s.last_nonce==p.nonce and s.revision>0 and head is not None and s.revision in (head[1],head[1]+1),'actual claimed native marker differs from durable stock frontier')
         elif head is None:need(v['phase']=='UNLOCKED' and s.revision==0 and s.credits==(0,0,0,0),'new stock account not exact zero native marker')
         else:need(self.stock.matches(s),'native current stock head not exact durable journal')
-        return Evidence(s,v['selected'],v['tick'],v['session'],v['profileSha'],v['phase'],p)
+        return Evidence(s,v['selected'],v['tick'],v['session'],v['profileSha'],v['gateSha'],v['phase'],p)
 
 class Spool:
     """Private latest actual native observations; read-only worker transport.
