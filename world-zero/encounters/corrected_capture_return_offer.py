@@ -78,10 +78,13 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer_expired(nonce TEXT PRI
    p=json.loads(row[1]);p.pop('schema');p=Plan(**p);a=auth(row[3],row[4],self.pop.keys['witness'],ACK)
    need(a['seat']==seat and a['plan']==p.body() and a['dropOfferSha']==row[0] and now<=p.expires,'changed or expired actual missed return reservation')
   self.pop.stock.shared._auth(p,row[2]);return p,a,row[2]
- def start(self,slot,gen,now):
+ def start(self,slot,gen,now,host):
   p,a,tag=self._order(slot,gen,now);s=self.pop.stock;held=s.shared.outstanding(p.owner)
   need(held is not None and held[0]==p and held[1] in ('reserved','started'),'actual native return common reservation missing')
-  return s.shared.start(p,tag,now) if held[1]=='reserved' else s.shared.recovery_permit(p)
+  if held[1]=='reserved':
+   need(stable(host.exact_corrected_stock_reserved,p,now) is True,'actual native return RESERVED install not acknowledged')
+   return s.shared.start(p,tag,now)
+  return s.shared.recovery_permit(p)
  def confirm(self,slot,gen,host,now):
   p,a,tag=self._order(slot,gen,now);r,o,prior=self.pop.returns.row(p);held=self.pop.stock.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'started'),'actual native return STARTED not installed')
   if r[0]=='PREPARED':self.pop.returns.start(host,p)
