@@ -12,7 +12,7 @@ DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
 CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
 THROW_READY='ORIGINS-STAGE33-CORRECTED-CAPTURE-THROW-READY-V1'
-KEY={'REQUEST':'request','PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
+KEY={'REQUEST':'request','PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','DROP_OFFER':'miss-drop','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
  def __init__(self,population,root,host,*,insertion_lead=8,explicit=False):
@@ -29,12 +29,14 @@ class Worker:
   raw=bytes.fromhex(v['raw']);need(digest(raw)==serial,'wrong native serial');key=self.pop.keys.get(KEY[v['kind']]);
   if v['kind']=='REQUEST':
    need(getattr(self.pop,'requests',None) is not None,'actual native capture player request source not attached');key=self.pop.requests.key
+  if v['kind']=='DROP_OFFER':
+   need(getattr(self.pop,'return_offers',None) is not None,'actual native missed return source not attached');key=self.pop.return_offers.key
   if v['kind']=='CUSTODY_CLEAR_STORE':
    need(self.pop.custody is not None,'explicit corrected custody clear source not attached');key=self.pop.custody.store_key
   value=raw_auth(raw,v['tag'],key)
   if v['kind']=='TERMINAL':need(type(value)is list and len(value)==4 and value[0]==OUTCOME,'wrong native terminal wire');fields=value[3]
   elif v['kind'] in ('REMOVAL','STORE','CUSTODY_CLEAR_STORE'):need(type(value)is dict,'wrong native raw object');fields=value
-  else:need(type(value)is list and len(value)==2 and value[0]==dict(REQUEST='ORIGINS-STAGE33-CORRECTED-CAPTURE-PLAYER-REQUEST-V1',PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
+  else:need(type(value)is list and len(value)==2 and value[0]==dict(REQUEST='ORIGINS-STAGE33-CORRECTED-CAPTURE-PLAYER-REQUEST-V1',PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,DROP_OFFER='ORIGINS-STAGE33-CORRECTED-MISSED-NATIVE-DROP-OFFER-V1',MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
   need(type(fields)is dict and fields['scope']==self.pop.scope and type(fields['generation'])is int and fields['generation']>0 and fields['slot'] in self.pop.sites,'wrong corrected event scope')
   return v['kind'],raw,v['tag'],fields
  def _plan(self,fields):
@@ -77,6 +79,8 @@ class Worker:
    else:need((stockrow[8],macstr(stockrow[9]))==(raw,tag),'different independently retained native debit')
    self.pop.paid_debit(raw,tag,now)
   elif k=='TERMINAL':self.pop.terminal(raw,tag,now)
+  elif k=='DROP_OFFER':
+   need(getattr(self.pop,'return_offers',None) is not None,'actual native missed return offer authority unavailable');self.pop.return_offers.prepare(raw,tag,self.host,now)
   elif k=='MISS':self.pop.missed(raw,tag,now)
   elif k=='REMOVAL':self.pop.removed(raw,tag,now)
   elif k=='STORE':self.pop.storage(raw,tag,now)
