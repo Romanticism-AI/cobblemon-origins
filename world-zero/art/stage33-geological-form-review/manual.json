@@ -1,0 +1,372 @@
+{
+  "schema": "origins/stage33-geological-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Grainstone",
+      "family": "F085",
+      "category": "common_shared",
+      "modelId": 640014,
+      "form": "A long low split sandstone pebble, three broad visible sedimentary layers, one coarse grit streak.",
+      "palette": {
+        "o": "534d40",
+        "d": "817764",
+        "m": "b6a889",
+        "l": "d2c4a2",
+        "h": "eee1c0",
+        "g": "948771"
+      },
+      "runs": [
+        [
+          4,
+          5,
+          "oooooooo"
+        ],
+        [
+          2,
+          6,
+          "oolhllhllloo"
+        ],
+        [
+          1,
+          7,
+          "olhhlhloolhmdo"
+        ],
+        [
+          1,
+          8,
+          "odddgllmdddddo"
+        ],
+        [
+          1,
+          9,
+          "omlmggggmmlldo"
+        ],
+        [
+          1,
+          10,
+          "oddddggddddddo"
+        ],
+        [
+          3,
+          11,
+          "ooooooooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Rock Fragment",
+      "family": "F081",
+      "category": "common_shared",
+      "modelId": 640024,
+      "form": "A single chunky fractured bedrock piece. Asymmetric broad sharp upper face, offset dark cleavage plane, cold gray mineral masses.",
+      "palette": {
+        "o": "44484a",
+        "d": "62676b",
+        "m": "868c8b",
+        "l": "a9aaa5",
+        "h": "c7c9ba",
+        "s": "55595d"
+      },
+      "runs": [
+        [
+          5,
+          2,
+          "ooooo"
+        ],
+        [
+          3,
+          3,
+          "oolhlmdo"
+        ],
+        [
+          2,
+          4,
+          "olhlhmmdoo"
+        ],
+        [
+          1,
+          5,
+          "olhhmllmdsdo"
+        ],
+        [
+          1,
+          6,
+          "olhllmdsmmddo"
+        ],
+        [
+          1,
+          7,
+          "olllmdsmmdddo"
+        ],
+        [
+          1,
+          8,
+          "omlmddsmmdldo"
+        ],
+        [
+          1,
+          9,
+          "omddssmmlmddo"
+        ],
+        [
+          2,
+          10,
+          "oddsmmlmdmdo"
+        ],
+        [
+          3,
+          11,
+          "odssmmddmdo"
+        ],
+        [
+          4,
+          12,
+          "oddmdddo"
+        ],
+        [
+          6,
+          13,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Scree Chip",
+      "family": "F069",
+      "category": "common_specific",
+      "modelId": 641276,
+      "form": "A sharply pointed thin sliver of buff shale. Long oblique axis with narrow angular ridge; no rounded clump.",
+      "palette": {
+        "o": "514a3d",
+        "d": "8f7e5e",
+        "m": "bea77b",
+        "l": "dfc895",
+        "h": "f2e5bd",
+        "s": "a5916a"
+      },
+      "runs": [
+        [
+          11,
+          1,
+          "oo"
+        ],
+        [
+          10,
+          2,
+          "ohlo"
+        ],
+        [
+          9,
+          3,
+          "ohlmo"
+        ],
+        [
+          8,
+          4,
+          "olhlmo"
+        ],
+        [
+          7,
+          5,
+          "olhlmso"
+        ],
+        [
+          6,
+          6,
+          "olllmdso"
+        ],
+        [
+          5,
+          7,
+          "ollmmdso"
+        ],
+        [
+          4,
+          8,
+          "olmmmdso"
+        ],
+        [
+          3,
+          9,
+          "ommmddso"
+        ],
+        [
+          2,
+          10,
+          "ommdssso"
+        ],
+        [
+          2,
+          11,
+          "oddssoo"
+        ],
+        [
+          2,
+          12,
+          "oossoo"
+        ],
+        [
+          3,
+          13,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "name": "Keystone Nodule",
+      "family": "F069",
+      "category": "rare_signature",
+      "modelId": 641278,
+      "form": "Dense naturally keystone-shaped chock: irregular wide shoulders across top, strongly tapered lower point and contrasting fracture plane.",
+      "palette": {
+        "o": "47403d",
+        "d": "76665a",
+        "m": "a28c75",
+        "l": "c4af8c",
+        "h": "e3d2ad",
+        "s": "645b55"
+      },
+      "runs": [
+        [
+          4,
+          2,
+          "oooooooo"
+        ],
+        [
+          2,
+          3,
+          "oolhlhllmdoo"
+        ],
+        [
+          1,
+          4,
+          "olhhlllmdmdodo"
+        ],
+        [
+          2,
+          5,
+          "olllmmdsmmdo"
+        ],
+        [
+          3,
+          6,
+          "olmdsmmddo"
+        ],
+        [
+          4,
+          7,
+          "omdsmddo"
+        ],
+        [
+          4,
+          8,
+          "omdsmddo"
+        ],
+        [
+          5,
+          9,
+          "odsmdo"
+        ],
+        [
+          5,
+          10,
+          "odsmdo"
+        ],
+        [
+          6,
+          11,
+          "oddo"
+        ],
+        [
+          6,
+          12,
+          "odmo"
+        ],
+        [
+          7,
+          13,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Magma Nodule",
+      "family": "F078",
+      "category": "rare_signature",
+      "modelId": 641314,
+      "form": "Porous clinker with broken hollow edge and two narrow orange fissures separating cooled basalt planes. No large glowing gemstone or ordinary coal.",
+      "palette": {
+        "o": "403039",
+        "d": "5b3f45",
+        "m": "755453",
+        "s": "8f685a",
+        "r": "ad5447",
+        "h": "ee9558",
+        "p": "ffcf7d"
+      },
+      "runs": [
+        [
+          5,
+          2,
+          "ooo...oo"
+        ],
+        [
+          3,
+          3,
+          "ooddoooddoo"
+        ],
+        [
+          2,
+          4,
+          "odmmddddmmsdo"
+        ],
+        [
+          2,
+          5,
+          "odmmdr..odmdo"
+        ],
+        [
+          1,
+          6,
+          "odmmdhp..dmddo"
+        ],
+        [
+          1,
+          7,
+          "odmmddhr.ddmdo"
+        ],
+        [
+          1,
+          8,
+          "odmmdhprhrdddo"
+        ],
+        [
+          2,
+          9,
+          "odmddhrdhrddo"
+        ],
+        [
+          2,
+          10,
+          "odddsrdhrddo"
+        ],
+        [
+          3,
+          11,
+          "osdmddrddo"
+        ],
+        [
+          4,
+          12,
+          "odmdddoo"
+        ],
+        [
+          6,
+          13,
+          "ooooo"
+        ]
+      ]
+    }
+  ]
+}

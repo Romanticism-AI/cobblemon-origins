@@ -1614,6 +1614,29 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
             for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest'),('fiftyNativeBattleClosed','origins.nativeproof.FiftyNativeBattleBridgeTest'),('fiftyManagedSpawnClosed','origins.nativeproof.FiftyManagedSpawnHostTest'),('fiftyFirstEngagementClosed','origins.nativeproof.FiftyFirstEngagementHostTest'),('fiftySpawnReceiptWorkerClosed','origins.nativeproof.FiftySpawnReceiptWorkerTest'),('fiftyStageDiskWitnessClosed','origins.nativeproof.FiftyStage33FileWitnessTest'),('fiftyOriginProfileClosed','origins.nativeproof.FiftyOriginProfileTest'),('fiftyTemperamentClosed','origins.nativeproof.FiftyTemperamentHostTest'),('stage33CompositionClosed','origins.qa.lifecycle.Stage33RuntimeCompositionTest'),('fiftyNativeXpClosed','origins.huntxp.FiftyHuntXpNativeTest'),('starterServiceClosed','origins.workshop.FinalStarterServiceReceiptTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,klass],cwd=root,text=True,timeout=20).strip()
+            mode_proofs=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.ModeCaptureSpawnProofTest'],cwd=root,text=True,timeout=30).strip()
+            mode_observer=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.ModeCaptureNativeObserverTest'],cwd=root,text=True,timeout=30).strip()
+            mode_wire=root/'capture-mode-wire.txt'
+            mode_wire.write_text(subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.ModeCaptureSpawnProofTest','--wire'],cwd=root,text=True,timeout=30))
+            mode_wire_review=subprocess.check_output([sys.executable,'-B',str(wildlife/'renewable_population'/'verify_mode_capture_spawn_wire.py'),str(mode_wire)],cwd=root,text=True,timeout=30).strip()
+            if 'PASS all 8 Java/Python wire' not in mode_wire_review:raise ValueError('native capture P/B wire drift')
+            mode_scope=wildlife/'native'/'renewable_population'/'offline'
+            mode_out=root/'mode-capture-transform-check';mode_out.mkdir()
+            mode_classes=root/'mode-capture-transformed';mode_classes.mkdir()
+            subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',test_cp,'-d',str(mode_out),str(mode_scope/'ModeCaptureSpawnTransformCheck.java')],cwd=root,check=True,timeout=60)
+            (mode_out/'origins.mode-capture-spawn.offline-test.mixins.json').write_bytes((mode_scope/'origins.mode-capture-spawn.offline-test.mixins.json').read_bytes())
+            transform_report=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(mode_out),test_cp)),'ModeCaptureSpawnTransformCheck',str(mode_classes)],cwd=root,text=True,timeout=90)
+            if transform_report.count('PASS actual offline transform')!=4:raise ValueError('missing exact native capture transformed targets')
+            mode_bci=subprocess.check_output([sys.executable,'-B',str(mode_scope/'verify_mode_capture_spawn_transform.py'),str(mode_classes),'--java',java],cwd=root,text=True,timeout=60).strip()
+            if 'PASS transformed collision' not in mode_bci:raise ValueError('native capture callback BCI drift')
+            warrior_transform.update(modeCaptureSpawnOffline=mode_proofs,modeCaptureObserverOffline=mode_observer,modeCaptureWireOffline=mode_wire_review,modeCaptureMixinTransformOffline=mode_bci,modeCaptureMounted=False)
+            miss_result=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.nativeproof.ModeCaptureMissInventoryTest'],cwd=root,text=True,timeout=60)
+            if 'PASS 24 native inventory conservation' not in miss_result:raise ValueError('missed ball exact inventory proof missing')
+            warrior_transform['modeCaptureMissInventoryOffline']=miss_result.strip()
+            owner_permit=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.Stage33OwnerPermitTest'],cwd=root,text=True,timeout=25)
+            if 'PASS 16 owner-fence coordinator HMAC' not in owner_permit:raise ValueError('shared owner fence proof missing')
+            warrior_transform['stage33OwnerPermitOffline']=owner_permit.strip()
+            warrior_transform['stage33OwnerFenceMounted']=False
             warrior_transform['meltwaterNativePaceClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterSpawnPaceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterOutstandingClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterOutstandingFenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['meltwaterPacedWorkerClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.MeltwaterPacedWorkerTest'],cwd=root,text=True,timeout=15).strip()
@@ -1838,6 +1861,36 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if larvitar_writer.count('method_5643:')!=1 or larvitar_writer.count('NativeWildDamageEvidence.settle:')!=1 or 'LarvitarBraceBank.install:' not in larvitar_writer or 'NativeRaltsWardDebit.boundedReadback:' not in larvitar_debit:
                 raise ValueError('F076 native brace/maul/readback drift')
             warrior_transform['larvitarNativeBraceMounted']=False
+            warrior_transform['gibleNativeFissureClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGibleFissureLineTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['gibleReflectionTypeOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGibleReflectionTypeTest'],cwd=root,text=True,timeout=15).strip()
+            gible_fixture=root/'gible-reflection-private-off.zip'
+            gible_fixture_receipt=subprocess.check_output([sys.executable,str(bonds/'root_policy'/'build_private_gible_reflection_fixture.py'),str(gible_fixture)],cwd=root,text=True,timeout=15).strip()
+            if gible_fixture_receipt!='67d4a83c5f15fe3e61145e442224f8e20075d218c6f2991b576f80fb0f25a0dc' or hashlib.sha256(gible_fixture.read_bytes()).hexdigest()!=gible_fixture_receipt:
+                raise ValueError('F072 zero-tag reflection fixture drift')
+            gible_host=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeGibleFissureLine$HostImpl'],text=True,timeout=15)
+            if gible_host.count('method_5643:')!=1 or gible_host.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeGibleReflectionType.reflection:' not in gible_host or 'method_14166:' not in gible_host:
+                raise ValueError('F072 native reflection/private cue drift')
+            warrior_transform['gibleReflectionFixtureSHA']=gible_fixture_receipt
+            warrior_transform['gibleNativeFissureMounted']=False
+            warrior_transform['growlitheNativeKeenNoseClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGrowlitheKeenNoseTest'],cwd=root,text=True,timeout=15).strip()
+            growlithe_sight=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeGrowlitheKeenNose'],text=True,timeout=15)
+            if 'method_14166:' not in growlithe_sight or 'method_5829:' not in growlithe_sight or 'method_17742:' not in growlithe_sight or 'method_5643:' in growlithe_sight:
+                raise ValueError('F073 native private bearing/collider drift')
+            warrior_transform['growlitheNativeKeenNoseMounted']=False
+            warrior_transform['growlitheNativeAreaClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGrowlitheAreaTest'],cwd=root,text=True,timeout=15).strip()
+            growlithe_area=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeGrowlitheArea'],text=True,timeout=15)
+            if growlithe_area.count('method_5643:')!=1 or growlithe_area.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeSouthernDirect.refreshScent:' not in growlithe_area or 'DreepyLaneContact.growlitheVolleyContact:' not in growlithe_area:
+                raise ValueError('F073 native area/shared mark drift')
+            warrior_transform['growlitheNativeAreaMounted']=False
+            warrior_transform['southernHealingClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSouthernHealingTest'],cwd=root,text=True,timeout=15).strip()
+            southern_healing=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeSouthernHealing'],text=True,timeout=15)
+            if southern_healing.count('method_6025:')!=1 or southern_healing.count('NativeSeelDivingRescue.exactHeal:')!=1 or 'PetililNativeGrainBank.earnHeal:' not in southern_healing or 'PetililNativeGrainBank.earnField:' not in southern_writer:
+                raise ValueError('F077/F079 native heal/Grain evidence drift')
+            warrior_transform['southernHealingMounted']=False
             warrior_transform['fuecocoChorusClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeFuecocoChorusTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['fuecocoChorusCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.FuecocoChorusCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             fuecoco_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

@@ -1,0 +1,69 @@
+import java.lang.reflect.Proxy;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.*;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.impl.launch.FabricLauncher;
+import net.fabricmc.loader.impl.launch.FabricLauncherBase;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.tree.*;
+import org.objectweb.asm.tree.analysis.Analyzer;
+import org.objectweb.asm.tree.analysis.BasicVerifier;
+import org.spongepowered.asm.launch.MixinBootstrap;
+import org.spongepowered.asm.mixin.MixinEnvironment;
+import org.spongepowered.asm.mixin.Mixins;
+import org.spongepowered.asm.mixin.transformer.IMixinTransformer;
+/** Test-only exact released Mixin transform. No target class loading or server. */
+final class ModeCaptureSpawnTransformCheck {
+    private static final String ROOT="com.cobblemon.mod.common.";
+    private static byte[] bytes(ClassLoader l,String dotted)throws Exception{
+        try(var in=l.getResourceAsStream(dotted.replace('.','/')+".class")){return in==null?null:in.readAllBytes();}
+    }
+    public static void main(String[] args)throws Exception{
+        var loader=ModeCaptureSpawnTransformCheck.class.getClassLoader();
+        var properties=FabricLauncherBase.class.getDeclaredMethod("setProperties",Map.class);
+        properties.setAccessible(true);properties.invoke(null,new HashMap<>());
+        FabricLauncherBase.setLauncher((FabricLauncher)Proxy.newProxyInstance(loader,new Class<?>[]{FabricLauncher.class},
+            (self,method,p)->switch(method.getName()){
+                case "getEnvironmentType" -> EnvType.SERVER;
+                case "getTargetClassLoader" -> loader;
+                case "isDevelopment","isClassLoaded" -> false;
+                case "getResourceAsStream" -> loader.getResourceAsStream((String)p[0]);
+                case "getClassByteArray" -> bytes(loader,(String)p[0]);
+                default -> throw new UnsupportedOperationException(method.getName());
+            }));
+        MixinBootstrap.init();var env=MixinEnvironment.getDefaultEnvironment().setSide(MixinEnvironment.Side.SERVER);
+        Mixins.addConfiguration("origins.mode-capture-spawn.offline-test.mixins.json");
+        var finish=FabricLauncherBase.class.getDeclaredMethod("finishMixinBootstrapping");finish.setAccessible(true);finish.invoke(null);
+        var transform=(IMixinTransformer)env.getActiveTransformer();
+        for(var entry:Map.of(
+                "entity.pokeball.EmptyPokeBallEntity",List.of("stockCatchability","failedRoll","released","missDrop"),
+                "item.PokeBallItem",List.of("denyWrongPaidHand","witnessLaunch","witnessDebit"),
+                "net.serverhandling.ChallengeHandler",List.of("denyManagedCaptureChallenge"),
+                "net.minecraft.class_1542",List.of("beforeMissPickup","afterMissPickup","missMerge","missReplacement")).entrySet()){
+            String dotted=entry.getKey().startsWith("net.minecraft.")?entry.getKey():ROOT+entry.getKey();byte[] output=transform.transformClass(env,dotted,bytes(loader,dotted));
+            var result=new ClassNode();new ClassReader(output).accept(result,0);
+            for(String suffix:entry.getValue()){
+                var matches=result.methods.stream().filter(m->m.name.endsWith("$origins$"+suffix)).toList();
+                if(matches.size()!=1)throw new AssertionError("missing exact native hook "+suffix);
+                var merged=matches.getFirst();int bridge=0,hook=0;
+                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver"))bridge++;
+                if(bridge!=1)throw new AssertionError("missing one observer bridge "+suffix);
+                for(var method:result.methods)for(var insn:method.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.name.equals(merged.name)){
+                    hook++;new Analyzer<>(new BasicVerifier()).analyze(result.name,method);
+                }
+                if(hook!=(suffix.equals("afterMissPickup")?2:1))throw new AssertionError("wrong native call census "+suffix+" "+hook);
+                new Analyzer<>(new BasicVerifier()).analyze(result.name,merged);
+            }
+            var expected=switch(entry.getKey()){
+                case "entity.pokeball.EmptyPokeBallEntity" -> List.of("CatchabilityMounted","FailureMounted","MissMounted");
+                case "item.PokeBallItem" -> List.of("UseMounted","ThrowMounted");
+                case "net.minecraft.class_1542" -> List.of("PickupMounted");
+                default -> List.of("ChallengeMounted");
+            };
+            for(var i:expected)if(!result.interfaces.contains("origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
+            if(args.length==1){var path=Path.of(args[0]).resolve(result.name+".class");Files.createDirectories(path.getParent());Files.write(path,output);}
+            System.out.println("PASS actual offline transform "+dotted+" "+expected+" "+entry.getValue());
+        }
+    }
+}

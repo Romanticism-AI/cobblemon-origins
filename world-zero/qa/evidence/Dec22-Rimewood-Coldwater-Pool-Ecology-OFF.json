@@ -1,0 +1,227 @@
+{
+  "all90NativePlayable": false,
+  "alternateRows": [
+    {
+      "approval": "agent_reviewed",
+      "bodyDryAirCells": 18,
+      "bodySnowSupportCells": 9,
+      "bodySolidBottomCells": 9,
+      "bodyWaterCells": 18,
+      "canonicalPlacement": {
+        "district": "Hangingwater Cirque",
+        "family": "F017",
+        "level": "4",
+        "niche": "Shallow coldwater pebble bank",
+        "realm": "Articuno",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "ecologicalReview": "cold shallow mineral-rim pool; signed bank is snowy, not literal pebble beach",
+      "family": "F017",
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        },
+        "walk": {
+          "walkSpeed": 0.25
+        }
+      },
+      "nativeSpawnApproved": false,
+      "species": "Piplup",
+      "standardModelBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.05,
+        "conservativeWidth": 0.65,
+        "fixed": false,
+        "modelHeight": 0.735,
+        "modelWidth": 0.45499999999999996,
+        "rawHeight": 1.05,
+        "rawWidth": 0.65
+      }
+    },
+    {
+      "approval": "agent_reviewed",
+      "bodyDryAirCells": 18,
+      "bodySnowSupportCells": 9,
+      "bodySolidBottomCells": 9,
+      "bodyWaterCells": 18,
+      "canonicalPlacement": {
+        "district": "Hangingwater Cirque",
+        "family": "F025",
+        "level": "5",
+        "niche": "Gently sloping snowy lake margin",
+        "realm": "Articuno",
+        "source": "proposal",
+        "temperament": "passive"
+      },
+      "ecologicalReview": "snow margin with actual graded two-block descent over 12 dry edges to source edge; no swim/roll exit proof",
+      "family": "F025",
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        }
+      },
+      "nativeSpawnApproved": false,
+      "species": "Spheal",
+      "standardModelBody": {
+        "baseScale": 0.8,
+        "conservativeHeight": 0.9,
+        "conservativeWidth": 0.9,
+        "fixed": false,
+        "modelHeight": 0.7200000000000001,
+        "modelWidth": 0.7200000000000001,
+        "rawHeight": 0.9,
+        "rawWidth": 0.9
+      }
+    },
+    {
+      "approval": "agent_reviewed",
+      "bodyDryAirCells": 18,
+      "bodySnowSupportCells": 9,
+      "bodySolidBottomCells": 9,
+      "bodyWaterCells": 18,
+      "canonicalPlacement": {
+        "district": "Hangingwater Cirque",
+        "family": "F026",
+        "level": "4",
+        "niche": "Dry bank beside slow pool",
+        "realm": "Articuno",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "ecologicalReview": "slow still source pool with independent dry snow bank; no live amphibious navigation proof",
+      "family": "F026",
+      "nativeBehaviorApproved": false,
+      "nativeDeclaredMoving": {
+        "swim": {
+          "canBreatheUnderwater": true,
+          "swimSpeed": "0.2"
+        },
+        "walk": {
+          "walkSpeed": 0.26
+        }
+      },
+      "nativeSpawnApproved": false,
+      "species": "Squirtle",
+      "standardModelBody": {
+        "baseScale": 0.7,
+        "conservativeHeight": 1.2,
+        "conservativeWidth": 0.7,
+        "fixed": false,
+        "modelHeight": 0.84,
+        "modelWidth": 0.48999999999999994,
+        "rawHeight": 1.2,
+        "rawWidth": 0.7
+      }
+    }
+  ],
+  "archive": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "base": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "buizelF009StillHeld": "canonical fast flowing riffle, not actual still source pool",
+  "gradedDryBankPath": [
+    [
+      -1677,
+      98,
+      -1529
+    ],
+    [
+      -1676,
+      98,
+      -1529
+    ],
+    [
+      -1676,
+      98,
+      -1528
+    ],
+    [
+      -1676,
+      98,
+      -1527
+    ],
+    [
+      -1676,
+      98,
+      -1526
+    ],
+    [
+      -1675,
+      98,
+      -1526
+    ],
+    [
+      -1675,
+      98,
+      -1525
+    ],
+    [
+      -1674,
+      97,
+      -1525
+    ],
+    [
+      -1673,
+      97,
+      -1525
+    ],
+    [
+      -1673,
+      97,
+      -1524
+    ],
+    [
+      -1672,
+      97,
+      -1524
+    ],
+    [
+      -1671,
+      97,
+      -1524
+    ],
+    [
+      -1670,
+      96,
+      -1524
+    ]
+  ],
+  "groundedShore": [
+    -1677,
+    98,
+    -1529
+  ],
+  "lowDryBankAdjacentSourceWater": [
+    -1670,
+    96,
+    -1524
+  ],
+  "mutualExclusionRequired": true,
+  "nativeModSha": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "nativeScaleABI": {
+    "effectiveScaleMethodSha256": "3385e020822343f81d98276af45d9ee6b6c15eddfe44133681c9588940cbf85b",
+    "entityDimensionsMethodSha256": "4f7f9dc03a536a6ff1661c421bdb872b3bb979717ff9988bcfa3bb07953d7a02",
+    "freshScaleModifierDefault": 1.0,
+    "model": "non-alpha standard adult unshrunk, scale modifier 1 and entity scale 1, conservative max(raw hitbox, raw*baseScale) for static fit only; real entity bbox mandatory, not upper bound"
+  },
+  "newSimultaneousSlots": 0,
+  "observer": [
+    -1663,
+    99,
+    -1528
+  ],
+  "primarySite": "hangingwater-rimewood-togepi",
+  "runtimeActivated": false,
+  "sourceHeldRoster": "9a80624560badcc794f7a912c0cf2d554f13103c5d931717a87025bfee65ccb0",
+  "stage33AuthorityRepinned": false,
+  "staticGroundWaterCandidateCount": 3,
+  "submergedModelCenter": [
+    -1671,
+    94,
+    -1528
+  ],
+  "visualApproval": false
+}

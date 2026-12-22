@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 @Mixin(value=PokeBallItem.class,remap=false)
-public abstract class ModeCaptureThrowMixin {
+public abstract class ModeCaptureThrowMixin implements origins.nativeproof.ModeCaptureSpawnHost.ThrowMounted {
     @Redirect(method="throwPokeBall(Lnet/minecraft/class_1937;Lnet/minecraft/class_3222;)V",
         at=@At(value="INVOKE",target="Lnet/minecraft/class_1937;method_8649(Lnet/minecraft/class_1297;)Z",remap=false),
         require=1,expect=1,allow=1,remap=false)

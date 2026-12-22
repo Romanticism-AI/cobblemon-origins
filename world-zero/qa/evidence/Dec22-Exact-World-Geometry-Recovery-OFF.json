@@ -1,0 +1,210 @@
+{
+  "nativeServerLaunched": false,
+  "recoveredSteps": 39,
+  "retainedMaskArtifact": 17462549330,
+  "retainedV3Artifact": 17467341584,
+  "rows": [
+    {
+      "bytes": 13362037,
+      "geometry": "v3-nook-seven",
+      "sha256": "9156a68b7133113ccc68bb548d53e836d6101477a2b811a6d490c987aca3c10b"
+    },
+    {
+      "bytes": 13391518,
+      "geometry": "leegrass-physical",
+      "sha256": "a15f9af3e6057a825393a6b7847829b346c21881a5ae8fd90dfa29741b640301"
+    },
+    {
+      "bytes": 13392925,
+      "geometry": "split-weir",
+      "sha256": "eacc6d94645c2933a56fef3f3b5e7d17bf8eb099a72238f7676aeb9a8084ff2c"
+    },
+    {
+      "bytes": 13398572,
+      "geometry": "physical-starters",
+      "sha256": "02c5871b97f3ed2107f1b5fc9e4115e2f94f210614da975a702d91e8277920b7"
+    },
+    {
+      "bytes": 13404917,
+      "geometry": "quarry",
+      "sha256": "9764d7ed7df2bd201c7c012c21eed23cf6515a9ffcb76f291f035f1922533bcc"
+    },
+    {
+      "bytes": 13406732,
+      "geometry": "bagon",
+      "sha256": "02ae1411fbd560395d763241790973cac28e28560cdf3b2e9bd986392c18b979"
+    },
+    {
+      "bytes": 13408236,
+      "geometry": "seep",
+      "sha256": "9b3f74f904ce5b8b214d896c21bc734259c7708675cc3c64fc84d76878723abc"
+    },
+    {
+      "bytes": 13414944,
+      "geometry": "terrace",
+      "sha256": "264547f886991524bc74709b55372c2c9decde4daca1deaf92c3b19b5c10ff9d"
+    },
+    {
+      "bytes": 13392428,
+      "geometry": "commercial",
+      "sha256": "31dbad4ed5bfd9f01ccc409dd5007daa5de333a2185319f3c26e9dcf1cbd63f9"
+    },
+    {
+      "bytes": 13392620,
+      "geometry": "blackglass",
+      "sha256": "1c77236516106a3e133dcaeb1b2d43532e69c120d937e58e17c4d63cbabb10c4"
+    },
+    {
+      "bytes": 13392807,
+      "geometry": "gather",
+      "sha256": "9d39fbb442129ec0829861d006e0329a11ac340e0e317cf54637848ee925569a"
+    },
+    {
+      "bytes": 13419485,
+      "geometry": "stormbird",
+      "sha256": "bf3098f07afcc9bbb907220af7b1f77bb073725096a6c1583677c28da2b02b4c"
+    },
+    {
+      "bytes": 13421058,
+      "geometry": "stormbird-context",
+      "sha256": "57983821226b464980baa80af97886327d7f9cf308b37cc00ebd014dc989351e"
+    },
+    {
+      "bytes": 13424322,
+      "geometry": "flamebird",
+      "sha256": "b4b96dfab951287ed2c6e4c68cd1a9d0e243102967c6bafe33b51ac81813e35b"
+    },
+    {
+      "bytes": 13427720,
+      "geometry": "rimebird",
+      "sha256": "4f14249ad37f16290b6871271f674c1b8540bbedb966e59f3a50ce34d43c18b8"
+    },
+    {
+      "bytes": 13465937,
+      "geometry": "starter",
+      "sha256": "056d809995c00fcaee8ac32b305ee009255639e3af69a48b84d49e502faa57af"
+    },
+    {
+      "bytes": 13466760,
+      "geometry": "acreage",
+      "sha256": "c2cf4ef840e5237a5b2b1c259c78d7635363b51a285a9329c5924042c03203dc"
+    },
+    {
+      "bytes": 13467617,
+      "geometry": "envelope",
+      "sha256": "ac0923d79a4c1f5af1019da5c9eaa17c25b360495bae960803ae9f9122048787"
+    },
+    {
+      "bytes": 13393040,
+      "geometry": "meltwater",
+      "sha256": "8946297f5d1d348ba708e866f9e6314e3ad6fc128cba5726bc8bdd486bbee994"
+    },
+    {
+      "bytes": 13468056,
+      "geometry": "wet-envelope",
+      "sha256": "ff1045fb959a24defacbd2a8f0eecdb484b4aef0d8f0f9dc5e8ac326edb124a4"
+    },
+    {
+      "bytes": 13533409,
+      "geometry": "mid",
+      "sha256": "6b8338a06a30753c0ad74610ad7afe3e2839d79b03b6d24e013ec9bc77c69b44"
+    },
+    {
+      "bytes": 13534048,
+      "geometry": "wet-mid",
+      "sha256": "e5058df14d43bfac22fe8a80359e12ae334547c23943db8b54af2d1c97027364"
+    },
+    {
+      "bytes": 13538109,
+      "geometry": "late",
+      "sha256": "3c8d901c3c45a84b3dc85eed9d75e48393153c425db2da2b8d1e697e6a7806c0"
+    },
+    {
+      "bytes": 13538876,
+      "geometry": "wet-stage33",
+      "sha256": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e"
+    },
+    {
+      "bytes": 13544877,
+      "geometry": "dike",
+      "sha256": "613659cac24bfb29fca4ce9f4bb6f4a657c3262ef5c1d9a634e54e83378a2861"
+    },
+    {
+      "bytes": 13545736,
+      "geometry": "dike-weathered",
+      "sha256": "40aa6f0c74f862fc140764db1f1c6b3a636c8398a0af2eff63b093b89c39efe0"
+    },
+    {
+      "bytes": 13548145,
+      "geometry": "capacity",
+      "sha256": "4518276a81a15d1e2618e22c081e871df8308c04a77d02eef5c419d86f4c819d"
+    },
+    {
+      "bytes": 13549133,
+      "geometry": "wet-capacity",
+      "sha256": "050782df22c3d157785c9c7565f1fea55e44c08cdedfcc57039760c89f26cb0a"
+    },
+    {
+      "bytes": 13592162,
+      "geometry": "fans",
+      "sha256": "c5414de1da6ee1f592832a7eb12ab9644e2281ba3ce154ad669d86e8a363059a"
+    },
+    {
+      "bytes": 13593271,
+      "geometry": "wet-fans",
+      "sha256": "68cd2e4596de86fe3f2771a898f971aa4be11f64450424f68a9cbb364b4b636a"
+    },
+    {
+      "bytes": 13592986,
+      "geometry": "arch",
+      "sha256": "fb52b37d5b21b121152659f6c3cf43ba709c641b93fd59542c7dbb0523245c61"
+    },
+    {
+      "bytes": 13594248,
+      "geometry": "wet-arch",
+      "sha256": "299b147cc79ccc688ad8a3191629c80b9e25c311483c7774561cff343fccd402"
+    },
+    {
+      "bytes": 13593363,
+      "geometry": "arch-weathered",
+      "sha256": "aef4e56268c8f4f69efea344d9f6562f51b7ef74510653d90a05e51145749bdf"
+    },
+    {
+      "bytes": 13593608,
+      "geometry": "arch-masonry",
+      "sha256": "02acea13379500fa410723395612c7a6c5821934a539be1f0ff545863c0bc164"
+    },
+    {
+      "bytes": 13594193,
+      "geometry": "windwatch",
+      "sha256": "d74cc9b7a4d3c887e4f405fd212c48881b62ce4e683fb1dcc8ea68a105df01b9"
+    },
+    {
+      "bytes": 13594454,
+      "geometry": "windwatch-weathered",
+      "sha256": "08a47654bb63699debce617d0a4af98f7221d3bc0a919d3f983239a31cf49310"
+    },
+    {
+      "bytes": 13609914,
+      "geometry": "moraine",
+      "sha256": "97956364de151b92baf91f6f20320037b8b2b6fa3756aa96215650f7de36a318"
+    },
+    {
+      "bytes": 13611241,
+      "geometry": "articuno-late",
+      "sha256": "7d4ba033750fbd9d198822331eadbead54bad024e8c07849b6ac8548d8784756"
+    },
+    {
+      "bytes": 13612560,
+      "geometry": "wet72",
+      "sha256": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba"
+    }
+  ],
+  "runtimeActivated": false,
+  "runtimePacksRecovered": false,
+  "schema": "origins/geometry-only-recovery/1",
+  "sourceRun": 50850936345,
+  "stage33Geometry": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "stagedSaveRecovered": false,
+  "wet72Geometry": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba"
+}

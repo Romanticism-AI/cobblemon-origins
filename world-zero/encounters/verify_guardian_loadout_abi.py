@@ -214,6 +214,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'Stage33SoloGuardianEventExporter.java'),str(native/'Stage33SoloGuardianEventExporterTest.java'),
                         str(native/'GuardianStage33PairGeometryTest.java'),str(native/'Stage33PairGuardianEventExporter.java'),str(native/'Stage33PairGuardianEventExporterTest.java'),
                         str(native/'Stage33ReturnPathWitness.java'),str(native/'Stage33ReturnEventExporter.java'),str(native/'Stage33ReturnEventExporterTest.java'),
+                        str(native/'Stage33EggContactWitness.java'),str(native/'Stage33EggEventExporter.java'),str(native/'Stage33EggEventExporterTest.java'),
                         str(native/'GuardianStage33BalanceDraft.java'),str(native/'GuardianStage33BalanceDraftTest.java'),
                         str(native/'GuardianStage33FixedDamageDraft.java'),str(native/'GuardianStage33FixedDamageDraftTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
@@ -339,6 +340,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(reedglass/'test_level36_solo_fallback_scope.py')],check=True,timeout=30)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_guardian_witnesses.py')],check=True,timeout=30)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_return_geometry.py')],check=True,timeout=120)
+        subprocess.run([sys.executable,str(reedglass/'test_stage33_egg_geometry.py')],check=True,timeout=30)
         stage33spool=w/'native33-spool-fixture'
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33NativeEventSpoolTest',str(stage33spool)],text=True,timeout=10)
@@ -351,6 +353,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33ReturnEventExporterTest',str(stage33spool),str(reedglass/'stage33-native-return-geometry.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33EggEventExporterTest',str(stage33spool),str(reedglass/'stage33-capstone-contact-geometry.json')],text=True,timeout=15)
         print(result.strip())
         pair33args=[str(reedglass/'guardian_multi_arenas-full-v3-physical-commercial-stage33.json')]
         if os.getenv('ORIGINS_STAGE33_GUARDIAN'):pair33args.append(os.environ['ORIGINS_STAGE33_GUARDIAN'])

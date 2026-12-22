@@ -93,6 +93,12 @@ def read_return_evidence(base,event):
     need(header==b'ORIGINS-STAGE33-RETURN-EVIDENCE-SPOOL-1' and re.fullmatch(b'[1-9][0-9]{0,3}',size) is not None and int(size)==len(raw)<=4096 and
          re.fullmatch(b'[a-f0-9]{64}',mac) is not None,'wrong exact native return evidence envelope')
     return raw,mac.decode('ascii')
+def read_egg_evidence(base,event):
+    data=_read_named(base,f'native33-egg-evidence-{event}.review')
+    header,size,mac,raw=data.split(b'\n',3)
+    need(header==b'ORIGINS-STAGE33-EGG-EVIDENCE-SPOOL-1' and re.fullmatch(b'[1-9][0-9]{0,3}',size) is not None and int(size)==len(raw)<=4096 and
+         re.fullmatch(b'[a-f0-9]{64}',mac) is not None,'wrong exact native egg evidence envelope')
+    return raw,mac.decode('ascii')
 def ingest_exact(scheduler,base,event,now):
     if not isinstance(scheduler,NativeStage33Scheduler) or scheduler.fixture is not False:raise PermissionError('exact nonfixture native scheduler only')
     try:
@@ -100,6 +106,7 @@ def ingest_exact(scheduler,base,event,now):
         if packet.get('kind')=='guardian':
             if len(packet['payload']['participants'])==1:verify_solo_guardian_evidence(scheduler,base,event,packet)
             else:verify_pair_guardian_evidence(scheduler,base,event,packet,now)
+        elif packet.get('kind')=='egg':return scheduler.ingest(raw,mac,purpose,now,egg_evidence=read_egg_evidence(base,event))
         elif packet.get('kind')=='return':return scheduler.ingest(raw,mac,purpose,now,return_evidence=read_return_evidence(base,event))
         return scheduler.ingest(raw,mac,purpose,now)
     except (ValueError,KeyError,TypeError,UnicodeError,OSError):return 'rejected'

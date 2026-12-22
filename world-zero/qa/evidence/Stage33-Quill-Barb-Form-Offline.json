@@ -1,0 +1,114 @@
+{
+  "comparisonBoardSHA256": "cdf1873fc0181b32585bdf06d6560bda4121c30bfaa915cb5d35b5fda361d9f3",
+  "existingPackModified": false,
+  "items": {
+    "Crimson Barb": {
+      "candidatePNG_SHA256": "ef6afae728bcd8f4c76c69fdb471728f7d7e54b26349de22fc6050f815f5f117",
+      "candidateRgbaSHA256": "bbc94a54169e87c67464a4195b5813dfdae4da2cafdff57035e5a68fc2064724",
+      "category": "rare_signature",
+      "editorialDecision": "New reversed curved dark crimson hook with broader clipped base; first-read may be claw/talon. No automatic replacement.",
+      "fallback": 641243,
+      "family": "F060",
+      "identity": "origins:drop_f060_crimson_barb",
+      "modelId": 641242,
+      "priorQualityHold": "Rose thorn and Fork Quill share a color family; tail difference is subtle at native size.",
+      "priorRgbaSHA256": "4a6bc3359e5ba07be531f9eb892df82c92510af703e58b9e291c0b79726f728c",
+      "visualApproval": false
+    },
+    "Fork Quill": {
+      "candidatePNG_SHA256": "ec37eedf6158f236f000066373f31e4f784c1a29140cd5f882d3fce762f2c695",
+      "candidateRgbaSHA256": "4d2b0436e53f3bbec6a07d1e68f943b5486a2088558296d7ac32276aa3f0d906",
+      "category": "common_specific",
+      "editorialDecision": "New real V-shaped fork with long separated vanes; precise feather type remains ambiguous at 1x.",
+      "fallback": 641241,
+      "family": "F060",
+      "identity": "origins:drop_f060_fork_quill",
+      "modelId": 641240,
+      "priorQualityHold": "Split tips are clearer enlarged than at native size; Crimson Barb still confusable.",
+      "priorRgbaSHA256": "829a05c1f5d531a512dc8261235ea52f03e453c46d8abf0199a9aebcc1d3967c",
+      "visualApproval": false
+    },
+    "Scree Quill": {
+      "candidatePNG_SHA256": "0ddbb9bdde0b7d77b6b79706e1dc2857736ab99d09d7061b5c06f23dff16e61e",
+      "candidateRgbaSHA256": "04cc0ce77113901234f5f3ad6b022d983bfe4eaf63f20a9ffa9c3a5cd3a07518",
+      "category": "common_specific",
+      "editorialDecision": "New broad feather with exposed shaft distinct from rigid spur; silhouette relation improved; exact source bird remains tooltip-level.",
+      "fallback": 641237,
+      "family": "F059",
+      "identity": "origins:drop_f059_scree_quill",
+      "modelId": 641236,
+      "priorQualityHold": "Native shape remains too similar to Serrate Barb, despite alternating barbs.",
+      "priorRgbaSHA256": "74ffb6058b51a55d24a558ce91b60ba013b28666b2f87f5af01cd1f30e42f722",
+      "visualApproval": false
+    },
+    "Serrate Barb": {
+      "candidatePNG_SHA256": "c618b1bce0bb38200dc4842bb9a41d2d0f4831ff506d55cf832d8d134f33167f",
+      "candidateRgbaSHA256": "5290a0bf0fb5a6c595de5c5f6918575a144c7ff18170d3f45259e38b1d3057a6",
+      "category": "rare_signature",
+      "editorialDecision": "New upright rigid serrated bone spur with visible outward teeth; may still read as miniature saw at native size.",
+      "fallback": 641239,
+      "family": "F059",
+      "identity": "origins:drop_f059_serrate_barb",
+      "modelId": 641238,
+      "priorQualityHold": "Tan serrated spine and Scree Quill are close at 1\u00d7, even with different edge shapes.",
+      "priorRgbaSHA256": "b2a8c87f437edf3e2976a317dce5cac8d6fdc5f50e94a12afe7efe8e49e797a0",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "5a6e737a311fbe177a663a33e1056d5ec54e0fcc9f3b7f7a89eaf3156b4063da",
+  "materialIdentityApproved": false,
+  "nativeClientVerified": false,
+  "noNewSelector": true,
+  "priorPINS": {
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480",
+    "stage33ArtReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e"
+  },
+  "reviewArchiveSHA256": "f189c3c06ba9a024e438452cba427607398c0da4a3dfaa11d2afc5011248d317",
+  "reviewOnly": true,
+  "schema": "origins/stage33-quill-barb-visual-candidate-review/1",
+  "shapePairwiseMetrics": [
+    {
+      "a": "Scree Quill",
+      "b": "Serrate Barb",
+      "newMaximumShiftedJaccard": 0.482759,
+      "oldMaximumShiftedJaccard": 0.695122
+    },
+    {
+      "a": "Scree Quill",
+      "b": "Fork Quill",
+      "newMaximumShiftedJaccard": 0.504505,
+      "oldMaximumShiftedJaccard": 0.674699
+    },
+    {
+      "a": "Scree Quill",
+      "b": "Crimson Barb",
+      "newMaximumShiftedJaccard": 0.466667,
+      "oldMaximumShiftedJaccard": 0.75641
+    },
+    {
+      "a": "Serrate Barb",
+      "b": "Fork Quill",
+      "newMaximumShiftedJaccard": 0.528926,
+      "oldMaximumShiftedJaccard": 0.681818
+    },
+    {
+      "a": "Serrate Barb",
+      "b": "Crimson Barb",
+      "newMaximumShiftedJaccard": 0.564516,
+      "oldMaximumShiftedJaccard": 0.825
+    },
+    {
+      "a": "Fork Quill",
+      "b": "Crimson Barb",
+      "newMaximumShiftedJaccard": 0.561983,
+      "oldMaximumShiftedJaccard": 0.697674
+    }
+  ],
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "item/bone": "f5f2a37e7466f2983c00550874a2a94d2d006eae52b0e73acb722fadeb9bdb3b",
+    "item/feather": "56513599c70b5da268ebf37e3245ef1f0fc9645a8b654aedd69069ec2f757513",
+    "item/flint": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0"
+  },
+  "targetedTests": 3
+}

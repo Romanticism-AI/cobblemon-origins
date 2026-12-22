@@ -75,7 +75,7 @@ public final class NativeOwnedStorageWitness {
     }
     /** Physical slot rows and the backup list must agree twice. A backup copy is
      * a conflict, not an ordinary PC capture. No index or owner string suffices. */
-    private static Match sample(Stores stored,UUID account,UUID specimen,String species,Pokemon callback){
+    private static Match sample(Stores stored,UUID account,UUID specimen,String species,Pokemon callback,boolean flagged){
         var party=stored.party();var pc=stored.pc();
         if(party.toGappyList().size()!=PARTY_SLOTS)return null;
         var boxes=pc.getBoxes();
@@ -95,7 +95,7 @@ public final class NativeOwnedStorageWitness {
                 if(mon!=null)observed.add(new Occupied(mon,pc,new PCPosition(b,i),NativeCaptureInspection.Location.PC));
             }
         }
-        var found=unique(observed,row->row.pokemon().getUuid(),specimen,row->validMember(row,account,species,callback));
+        var found=unique(observed,row->row.pokemon().getUuid(),specimen,row->validMember(row,account,species,callback,flagged));
         return found==null?null:new Match(found.pokemon(),found.store(),found.position(),found.location());
     }
     static <T> T unique(Iterable<T> rows,Function<T,UUID> identity,UUID specimen,Predicate<T> valid){
@@ -114,9 +114,9 @@ public final class NativeOwnedStorageWitness {
         for(T row:rows){if(row==null)return false;UUID uuid=identity.apply(row);if(!id(uuid)||specimen.equals(uuid))return false;}
         return true;
     }
-    private static boolean validMember(Occupied row,UUID account,String species,Pokemon callback){
+    private static boolean validMember(Occupied row,UUID account,String species,Pokemon callback,boolean flagged){
         Pokemon p=row.pokemon();
-        if(p.getClass()!=Pokemon.class||callback!=null&&p!=callback||p.isUncatchable()
+        if(p.getClass()!=Pokemon.class||callback!=null&&p!=callback||p.isUncatchable()!=flagged
             ||p.isBattleClone()||!account.equals(p.getOwnerUUID())||p.getSpecies()==null
             ||p.getForm()!=p.getSpecies().getStandardForm()
             ||p.getSpecies().getResourceIdentifier()==null
@@ -166,6 +166,17 @@ public final class NativeOwnedStorageWitness {
      * actual currently online native objects from the pinned ordinary cache work. */
     public static Optional<Snapshot> inspectOwned(Object manager,Object player,Object originalCallback,
             UUID account,UUID specimen,String species){
+        return inspect(manager,player,originalCallback,account,specimen,species,false);
+    }
+    /** Package-only read of the exact just-captured flagged original. Ordinary
+     * public inspection still rejects Uncatchable. Provides no mutation or
+     * entitlement and requires an exact callback object rather than UUID alone. */
+    static Optional<Snapshot> inspectFlaggedCapture(PokemonStoreManager manager,class_3222 actor,Pokemon original,
+            UUID account,UUID specimen,String species){
+        return original==null?Optional.empty():inspect(manager,actor,original,account,specimen,species,true);
+    }
+    private static Optional<Snapshot> inspect(Object manager,Object player,Object originalCallback,
+            UUID account,UUID specimen,String species,boolean flagged){
         if(!(manager instanceof PokemonStoreManager nativeManager)||!(player instanceof class_3222 a)
             ||a.getClass()!=class_3222.class||!id(account)||!id(specimen)||account.equals(specimen)
             ||species==null||!species.matches("cobblemon:[a-z][a-z0-9_]{0,63}")
@@ -179,9 +190,9 @@ public final class NativeOwnedStorageWitness {
             Pokemon callback=(Pokemon)originalCallback;
             var first=cached(nativeManager,account);
             if(first==null)return Optional.empty();
-            var member=sample(first,account,specimen,species,callback);
+            var member=sample(first,account,specimen,species,callback,flagged);
             var second=cached(nativeManager,account);
-            if(member==null||!first.same(second)||!member.same(sample(second,account,specimen,species,callback))
+            if(member==null||!first.same(second)||!member.same(sample(second,account,specimen,species,callback,flagged))
                 ||!second.same(cached(nativeManager,account))||server.method_3780()!=tick||a.method_37908()!=world
                 ||server.method_3760().method_14602(account)!=a||nativeManager!=Cobblemon.INSTANCE.getStorage()||!secureNativePlayer(a,account))return Optional.empty();
             return Optional.of(new Snapshot(first,member));

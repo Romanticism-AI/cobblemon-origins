@@ -35,6 +35,7 @@ final class DreepyLaneContact{
     }
     static V contact(Lane lane,V minimum,V maximum){return contact(lane,minimum,maximum,.625);}
     static V fuecocoChorusContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.25?contact(lane,minimum,maximum,1.25):null;}
+    static V growlitheVolleyContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.5?contact(lane,minimum,maximum,1.5):null;}
     static V charmanderFirelineContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1?contact(lane,minimum,maximum,1):null;}
     static V weedleSilkContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.75?contact(lane,minimum,maximum,.75):null;}
     static V turtwigRazorLeafContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.7?contact(lane,minimum,maximum,.7):null;}

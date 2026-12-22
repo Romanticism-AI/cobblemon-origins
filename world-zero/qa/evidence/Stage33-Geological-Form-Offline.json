@@ -1,0 +1,163 @@
+{
+  "comparisonBoardSHA256": "906ec414c807b289a5b676dc9586f4ae0c3e8840f01ae084b69ba1805b187371",
+  "items": {
+    "Grainstone": {
+      "candidatePNG_SHA256": "182e6e13277f5f19d3e326abca21093adbbc5c505ab8f083915aff451ae08f49",
+      "category": "common_shared",
+      "editorialDecision": "Long low stratified tablet; may still read layered slab rather than a precise rock type.",
+      "fallback": 640015,
+      "identity": "origins:drop_shared_grainstone",
+      "modelId": 640014,
+      "priorQualityHold": "Layered sandy pebble is distinct enlarged, but fine band is subtle at native size.",
+      "priorRGBA_SHA256": "d3ce069eee627992395b9b84a34d42d69d86fed3b93ae33d85a1fe947df2d399",
+      "sharedFamilyNotExclusive": true,
+      "sourceDrawingFamily": "F085",
+      "visualApproval": false
+    },
+    "Keystone Nodule": {
+      "candidatePNG_SHA256": "2f44e96dbe63cfc41ea5947803d2f8a8daafccf96f42173e1d407c4476a5f33b",
+      "category": "rare_signature",
+      "editorialDecision": "Strong inverted keystone chock outline; at native size may resemble a worked component.",
+      "fallback": 641279,
+      "identity": "origins:drop_f069_keystone_nodule",
+      "modelId": 641278,
+      "priorQualityHold": "Generic stone nodular silhouette remains weak at 1\u00d7.",
+      "priorRGBA_SHA256": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F069",
+      "visualApproval": false
+    },
+    "Magma Nodule": {
+      "candidatePNG_SHA256": "9ee328dcb1cc7d4c6d05c8f6d40a02697006705ab2c6b92daa2c60e9d2a0fe96",
+      "category": "rare_signature",
+      "editorialDecision": "Vesicular dark clinker with small transparent cavity and narrow warm fissure. Shape overlap with Rock Fragment worsens slightly; cooled-rind color/void carries the distinction.",
+      "fallback": 641315,
+      "identity": "origins:drop_f078_magma_nodule",
+      "modelId": 641314,
+      "priorQualityHold": "Still too close to dark coal/glowing ore materials; do not treat color-only change as approval.",
+      "priorRGBA_SHA256": "8c6f04af4fbe1d14a1a913b6492259720a4b67f39ec610ce1db8af6b80712b49",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F078",
+      "visualApproval": false
+    },
+    "Rock Fragment": {
+      "candidatePNG_SHA256": "2a242ae703e1bd409bd6f6cd6b75b8c4a83acfc9b07dc00aef343df1e1851f41",
+      "category": "common_shared",
+      "editorialDecision": "Three coarse gray fracture planes; generic rubble is intentional, still confusable in silhouette with Magma Nodule.",
+      "fallback": 640025,
+      "identity": "origins:drop_shared_rock_fragment",
+      "modelId": 640024,
+      "priorQualityHold": "Generic gray rubble silhouette, likely confusable with other low-value rocky materials.",
+      "priorRGBA_SHA256": "28b9c086e011d48dc5054d2cf528f00a3259594692060196ad848e48f69d8cc2",
+      "sharedFamilyNotExclusive": true,
+      "sourceDrawingFamily": "F081",
+      "visualApproval": false
+    },
+    "Scree Chip": {
+      "candidatePNG_SHA256": "b890614e2fd7cf940d431ddb20dc26a049fe7bd9f0c167e3fdcf503042790c55",
+      "category": "common_specific",
+      "editorialDecision": "Oblique thin angular flake with sharpened upper point; native material class still ambiguous.",
+      "fallback": 641277,
+      "identity": "origins:drop_f069_scree_chip",
+      "modelId": 641276,
+      "priorQualityHold": "Generic light stone shape; distinguishes by size and broken plane more than a unique motif.",
+      "priorRGBA_SHA256": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4",
+      "sharedFamilyNotExclusive": false,
+      "sourceDrawingFamily": "F069",
+      "visualApproval": false
+    }
+  },
+  "manualSHA256": "96fd57d24ce04cf668310ee781db472f8a6e6222c8bf07ef1ad2a3ebf09338e9",
+  "metrics": [
+    {
+      "a": "Grainstone",
+      "b": "Rock Fragment",
+      "newMaximumShiftedJaccard": 0.653543,
+      "oldMaximumShiftedJaccard": 0.881188,
+      "reduced": true
+    },
+    {
+      "a": "Grainstone",
+      "b": "Scree Chip",
+      "newMaximumShiftedJaccard": 0.435897,
+      "oldMaximumShiftedJaccard": 0.928571,
+      "reduced": true
+    },
+    {
+      "a": "Grainstone",
+      "b": "Keystone Nodule",
+      "newMaximumShiftedJaccard": 0.66055,
+      "oldMaximumShiftedJaccard": 0.742574,
+      "reduced": true
+    },
+    {
+      "a": "Grainstone",
+      "b": "Magma Nodule",
+      "newMaximumShiftedJaccard": 0.609023,
+      "oldMaximumShiftedJaccard": 0.815789,
+      "reduced": true
+    },
+    {
+      "a": "Rock Fragment",
+      "b": "Scree Chip",
+      "newMaximumShiftedJaccard": 0.457143,
+      "oldMaximumShiftedJaccard": 0.886598,
+      "reduced": true
+    },
+    {
+      "a": "Rock Fragment",
+      "b": "Keystone Nodule",
+      "newMaximumShiftedJaccard": 0.669231,
+      "oldMaximumShiftedJaccard": 0.752577,
+      "reduced": true
+    },
+    {
+      "a": "Rock Fragment",
+      "b": "Magma Nodule",
+      "newMaximumShiftedJaccard": 0.824818,
+      "oldMaximumShiftedJaccard": 0.794643,
+      "reduced": false
+    },
+    {
+      "a": "Scree Chip",
+      "b": "Keystone Nodule",
+      "newMaximumShiftedJaccard": 0.508621,
+      "oldMaximumShiftedJaccard": 0.778947,
+      "reduced": true
+    },
+    {
+      "a": "Scree Chip",
+      "b": "Magma Nodule",
+      "newMaximumShiftedJaccard": 0.485714,
+      "oldMaximumShiftedJaccard": 0.818182,
+      "reduced": true
+    },
+    {
+      "a": "Keystone Nodule",
+      "b": "Magma Nodule",
+      "newMaximumShiftedJaccard": 0.637037,
+      "oldMaximumShiftedJaccard": 0.715596,
+      "reduced": true
+    }
+  ],
+  "nativeClientVerified": false,
+  "newSelectorAllocated": false,
+  "priorPackModified": false,
+  "priorPins": {
+    "all153ReportSHA256": "52ccd291e0279a7ebc75957aa5a4f9378f3a69168bbfc4b6de10feee7501fd8e",
+    "previousManualSHA256": "3e1faae0cf153c66a0bbd4fc362e68d673b3dba7669708b078915307f84b8480"
+  },
+  "reviewArchiveSHA256": "d185867ecf825bd0bd2d605b98f37caf631e2a10abd7fd931b682f18c46fa409",
+  "reviewOnly": true,
+  "schema": "origins/stage33-geology-native-form-off/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferenceSHA256": {
+    "block/cobblestone": "bcda95fdf5afa91747657aa198fc0b69ebf44141de30a718075f74045e9a5def",
+    "block/magma": "94d559da1a3229eb012789f2e1adff24de1d4b17523eed94ed5d690f2a9909ad",
+    "block/sandstone": "532e1da119576e3ca8a0983c173040fb3e932a935aba29aff79deb4c8a26fb1c",
+    "block/stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+    "item/coal": "31a5bf332d28c65e0e83368d4008b31c471023ae391e4533f80cd80ad13f54e0",
+    "item/flint": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0"
+  },
+  "targetedTests": 3
+}

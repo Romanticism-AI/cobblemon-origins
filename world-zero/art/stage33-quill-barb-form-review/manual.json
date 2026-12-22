@@ -1,0 +1,349 @@
+{
+  "schema": "origins/stage33-quill-barb-native-form-review/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "name": "Scree Quill",
+      "family": "F059",
+      "category": "common_specific",
+      "modelId": 641236,
+      "form": "Broad unbroken sand-brown feather with central rachis, stepped vanes and long exposed shaft.",
+      "palette": {
+        "o": "4a3b37",
+        "d": "765b49",
+        "m": "a28265",
+        "l": "c0a181",
+        "h": "e2c8a2",
+        "r": "8d7057"
+      },
+      "runs": [
+        [
+          11,
+          1,
+          "ooo"
+        ],
+        [
+          9,
+          2,
+          "oollho"
+        ],
+        [
+          8,
+          3,
+          "olhhlmo"
+        ],
+        [
+          7,
+          4,
+          "olhhlrmo"
+        ],
+        [
+          6,
+          5,
+          "olhhlrdo"
+        ],
+        [
+          7,
+          6,
+          "olhrmdo"
+        ],
+        [
+          5,
+          7,
+          "oolrmoo"
+        ],
+        [
+          4,
+          8,
+          "olhrrdo"
+        ],
+        [
+          4,
+          9,
+          "olrmddo"
+        ],
+        [
+          5,
+          10,
+          "omrd"
+        ],
+        [
+          4,
+          11,
+          "ordo"
+        ],
+        [
+          3,
+          12,
+          "ordo"
+        ],
+        [
+          2,
+          13,
+          "oro"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Serrate Barb",
+      "family": "F059",
+      "category": "rare_signature",
+      "modelId": 641238,
+      "form": "Short stout upright cut bone spur. Three pronounced rigid backward teeth on its right edge, flattened basal socket.",
+      "palette": {
+        "o": "513d39",
+        "d": "80604b",
+        "m": "b08b64",
+        "l": "d0b28a",
+        "h": "f2d6ab",
+        "s": "9d7857"
+      },
+      "runs": [
+        [
+          6,
+          1,
+          "ooo"
+        ],
+        [
+          5,
+          2,
+          "ohlmo"
+        ],
+        [
+          5,
+          3,
+          "ohlmdo"
+        ],
+        [
+          5,
+          4,
+          "ohlmdsdoo"
+        ],
+        [
+          5,
+          5,
+          "ohlmdoo"
+        ],
+        [
+          5,
+          6,
+          "ohlmdo"
+        ],
+        [
+          5,
+          7,
+          "ohlmdsdooo"
+        ],
+        [
+          5,
+          8,
+          "omlmddoo"
+        ],
+        [
+          5,
+          9,
+          "ohlmdo"
+        ],
+        [
+          5,
+          10,
+          "omlmddooo"
+        ],
+        [
+          5,
+          11,
+          "omlmdoo"
+        ],
+        [
+          4,
+          12,
+          "odmmsdo"
+        ],
+        [
+          4,
+          13,
+          "oossddo"
+        ],
+        [
+          5,
+          14,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "name": "Fork Quill",
+      "family": "F060",
+      "category": "common_specific",
+      "modelId": 641240,
+      "form": "Two long thin asymmetrical vane lobes with a large real V-gap and common narrow feather base; cool pale rose.",
+      "palette": {
+        "o": "443b4b",
+        "d": "7c5968",
+        "m": "a67588",
+        "l": "d2a1a8",
+        "h": "f1d4c6",
+        "s": "af8995"
+      },
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          3,
+          2,
+          "ohlo....ohlo"
+        ],
+        [
+          4,
+          3,
+          "ohlo..olhlo"
+        ],
+        [
+          4,
+          4,
+          "olmo..olhlo"
+        ],
+        [
+          5,
+          5,
+          "olmo.olhlo"
+        ],
+        [
+          5,
+          6,
+          "ommo.olhlo"
+        ],
+        [
+          6,
+          7,
+          "ommoohlmo"
+        ],
+        [
+          6,
+          8,
+          "olmmlhmo"
+        ],
+        [
+          7,
+          9,
+          "olhmmdo"
+        ],
+        [
+          7,
+          10,
+          "ommmdo"
+        ],
+        [
+          7,
+          11,
+          "omdo"
+        ],
+        [
+          7,
+          12,
+          "odo"
+        ],
+        [
+          7,
+          13,
+          "odo"
+        ],
+        [
+          7,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "name": "Crimson Barb",
+      "family": "F060",
+      "category": "rare_signature",
+      "modelId": 641242,
+      "form": "Thick recurved crimson hooked thorn with a sharply projecting left tip and wide clipped dark root.",
+      "palette": {
+        "o": "4c3440",
+        "d": "713944",
+        "m": "a74852",
+        "l": "ca6872",
+        "h": "ed9c8b",
+        "s": "9f4e56"
+      },
+      "runs": [
+        [
+          4,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "ohhllmdoo"
+        ],
+        [
+          2,
+          4,
+          "ohlmmmdddoo"
+        ],
+        [
+          2,
+          5,
+          "ohmdoo..oddo"
+        ],
+        [
+          2,
+          6,
+          "oloo....omddo"
+        ],
+        [
+          3,
+          7,
+          "oo....olmddo"
+        ],
+        [
+          9,
+          8,
+          "olmmdo"
+        ],
+        [
+          8,
+          9,
+          "olmmddo"
+        ],
+        [
+          7,
+          10,
+          "olmmmdo"
+        ],
+        [
+          6,
+          11,
+          "olmmddo"
+        ],
+        [
+          5,
+          12,
+          "omsmddo"
+        ],
+        [
+          4,
+          13,
+          "odmmdoo"
+        ],
+        [
+          5,
+          14,
+          "ooooo"
+        ]
+      ]
+    }
+  ]
+}

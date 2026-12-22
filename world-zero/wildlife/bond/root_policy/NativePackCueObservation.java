@@ -37,10 +37,11 @@ final class NativePackCueObservation{
           &&!source.method_48789(class_8103.field_42969)&&!source.method_48789(class_8103.field_42241)&&!source.method_48789(class_8103.field_42242)&&!source.method_48789(class_8103.field_42243)&&!source.method_48789(class_8103.field_42244)&&!source.method_48789(class_8103.field_42245)&&!source.method_48789(class_8103.field_43116);}
     /** Private actual damage-head ingress; returns no native authority and never changes HP. */
     boolean begin(Object event,class_3222 a,PokemonEntity target,class_1282 source,float amount,int t){
-        if(!present(a,t)||event==null||target==null||!directSource(source,a)||!Float.isFinite(amount)||amount<=0)return false;
+        if(server==null||!server.method_18854()||target==null)return false;
+        if(pending.containsKey(target)){pending.remove(target);blocked.put(target,t);return false;} // all nested damage callbacks void original attribution
+        if(!present(a,t)||event==null||!directSource(source,a)||!Float.isFinite(amount)||amount<=0)return false;
         try{
             if(blocked.containsKey(target)&&blocked.get(target)==t)return false;
-            if(pending.containsKey(target)){pending.remove(target);blocked.put(target,t);return false;} // nested or ambiguous, invalidate earlier witness
             if(events.size()>=65536||actions.size()>=65536){stopped=true;pending.clear();return false;}
             var session=authority.admission(server,world,a,t);var action=authority.exactManualAction(a,target,source,t);
             if(session==null||action==null||action==event||action==source||actions.contains(action)||events.contains(event)||!authority.sameAction(action,a,target,source,t))return false;

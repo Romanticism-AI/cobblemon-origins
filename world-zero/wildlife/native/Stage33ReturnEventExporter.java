@@ -121,11 +121,11 @@ final class Stage33ReturnEventExporter implements AutoCloseable {
             return seen.equals(Stage33ReturnPathWitness.ROUTES.keySet());
         }catch(RuntimeException|LinkageError denied){return false;}
     }
-    private static boolean context(class_3218 w){
+    static boolean context(class_3218 w){
         if(w==null)return false;var s=w.method_8503();
         return s.method_18854()&&s.method_3860()&&s.method_3828()&&s.method_30002()==w&&class_1937.field_25179.equals(w.method_27983());
     }
-    private static Stage33ReturnPathWitness.Session session(class_3218 w,class_3222 p,Field f)throws IllegalAccessException{
+    static Stage33ReturnPathWitness.Session session(class_3218 w,class_3222 p,Field f)throws IllegalAccessException{
         if(!context(w)||p==null||p.method_37908()!=w||!p.method_5805()||p.method_7325()||p.method_7337()||p.method_5765()||p.method_6128()||p.method_31549().field_7479||
             p.field_13974.method_14257().method_8379()!=2||p.field_13987==null||p.field_13987.method_32311()!=p||
             w.method_8503().method_3760().method_14602(p.method_5667())!=p)return null;

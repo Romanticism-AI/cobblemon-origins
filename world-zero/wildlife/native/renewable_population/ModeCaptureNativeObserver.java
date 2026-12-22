@@ -33,7 +33,9 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   default FiftyRegionalAdmission.StageReview stageReview(long tick){return null;}
   default byte[] stageTag(FiftyRegionalAdmission.StageReview review){return null;}
   default boolean exactRetainedBoundObject(Seat q,PokemonEntity p){return false;}
+  default boolean selectedPaidBall(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return false;}
   default void outcome(Token token){}
+  default void missedPickup(MissToken token){}
   default boolean independentlyRetired(Seat q,long savedTick){return false;}
  }
  static Map<String,Object> modeScope(FiftyRegionalAdmission.Scope s){var m=new TreeMap<>(s.fields());m.put("modeSchema","ordinary-and-capture-v2");return Map.copyOf(m);}
@@ -48,27 +50,222 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   public byte[] terminalPayload(){var site=FiftyStage33Roster.exact((String)evidence.get("slot"));var e=new TreeMap<String,Object>();for(String k:List.of("slot","generation","entity","pokemon","actor","session","paidBallProofSha"))e.put(k,evidence.get(k));e.put("now",evidence.get("eventTick"));e.put("event_tick",evidence.get("eventTick"));e.put("family",site.family());e.put("species",site.species());e.put("realm",site.realm());e.put("level",site.level());e.put("region",site.region());e.put("witness",site.witness());e.put("mode","CAPTURE_ONLY");e.put("capture_actor",evidence.get("actor"));e.put("capture_session",evidence.get("session"));e.put("ball_reservation",evidence.get("ballReservation"));e.put("reason",success?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED");if(success)e.put("captureCallbackProofSha",digest);else{e.put("actualFailureProofSha",digest);e.put("releasedOriginalIdleProof",idleDigest);}return FiftyRegionalAdmission.canonical(List.of(OUTCOME,success?"EXACT_NATIVE_CAPTURE_TERMINAL":"EXACT_NATIVE_CAPTURE_FAILED",evidence.get("scope"),e));}
   public byte[] seal(SecretKey key)throws Exception{if(key==null||key.getEncoded()==null||MessageDigest.isEqual(stageKey,key.getEncoded())||MessageDigest.isEqual(witnessKey,key.getEncoded()))throw new GeneralSecurityException("independent outcome key");return mac(key,terminalPayload());}
  }
- private record Launch(EmptyPokeBallEntity projectile,class_1799 stack,class_1268 hand,int count,long tick){}
+ /** Proof only: this is physical return of the same stock native ball to
+  * same actor, not a stock refund/credit, native defeat or retry permit. */
+ public static final class MissToken {
+  private final Map<String,Object> evidence;
+  private final String digest;
+  private final byte[] stagePin,witnessPin;
+  private MissToken(Seat q,UUID projectile,UUID returned,long throwTick,long dropTick,long pickupTick,
+      int selected,int receivedSlot,String before,String after,SecretKey sk,SecretKey wk)throws Exception{
+   var e=new TreeMap<>(q.fields());e.put("projectile",hex(projectile));e.put("returnedItemEntity",hex(returned));e.put("throwTick",throwTick);
+   e.put("dropTick",dropTick);e.put("pickupTick",pickupTick);e.put("selected",selected);e.put("receivedSlot",receivedSlot);
+   e.put("beforeInventory",before);e.put("afterInventory",after);e.put("outcome","MISSED_NATIVE_RETURN_PICKUP");
+   evidence=Map.copyOf(e);digest=sha(payload());stagePin=sk.getEncoded().clone();witnessPin=wk.getEncoded().clone();
+  }
+  public Map<String,Object> evidence(){return evidence;}
+  public String proofSha(){return digest;}
+  public byte[] payload(){return FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-MISSED-NATIVE-RETURN-PICKUP-V1",evidence));}
+  public byte[] seal(SecretKey key)throws Exception{
+   if(!ModeCaptureSpawnProof.key(key)||MessageDigest.isEqual(stagePin,key.getEncoded())||MessageDigest.isEqual(witnessPin,key.getEncoded()))
+       throw new GeneralSecurityException("separate missed pickup witness key");
+   return mac(key,payload());
+  }
+ }
+ private record Returned(class_1542 entity,class_1799 unit,UUID id,long tick){}
+ private record Pickup(Returned returned,class_1799[] before,int selected,long tick){}
+ private record Launch(EmptyPokeBallEntity projectile,class_1799 stack,class_1268 hand,int selected,int count,long tick){}
  private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final PokemonEntity target;private final Pokemon original;private final Seat seat;private final SecretKey stageKey,witnessKey;private final FiftyStage33NativeInventory.Witness files;private final Host host;private final class_7822 session;private final class_2535 connection;
- private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private long hitTick=-1;private boolean closed,spent,failedRoll;
+ private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private Returned returned;private Pickup pickup;private long hitTick=-1;private boolean closed,spent,failedRoll,returnedContaminated;
  private ModeCaptureNativeObserver(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,FiftyStage33NativeInventory.Witness fs,Host h,class_2535 c){server=s;world=w;actor=a;target=p;original=p.getPokemon();seat=q;stageKey=sk;witnessKey=wk;files=fs;host=h;session=a.method_45163();connection=c;}
  public static synchronized ModeCaptureNativeObserver arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,FiftyStage33NativeInventory.Witness files,Host h){try{if(!requested||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||a==null||p==null||q==null||h==null||sk==null||wk==null||Arrays.equals(sk.getEncoded(),wk.getEncoded()))return null;var f=class_8609.class.getDeclaredField("field_45013");if(!f.trySetAccessible())return null;var c=(class_2535)f.get(a.field_13987);var existing=ACTIVE.get(s);if(existing!=null&&(existing.size()>=50||existing.values().stream().anyMatch(y->!distinct(y.seat,q))))return null;var x=new ModeCaptureNativeObserver(s,w,a,p,q,sk,wk,files,h,c);if(!x.current()||!x.wild())return null;x.hitSub=CobblemonEvents.THROWN_POKEBALL_HIT.subscribe((Consumer<ThrownPokeballHitEvent>)x::hit);try{x.capturedSub=CobblemonEvents.POKEMON_CAPTURED.subscribe((Consumer<PokemonCapturedEvent>)x::captured);}catch(RuntimeException|LinkageError ex){CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(x.hitSub);throw ex;}ACTIVE.computeIfAbsent(s,k->new HashMap<>()).put(q.actor(),x);return x;}catch(Exception|LinkageError denied){return null;}}
  private boolean current()throws Exception{long now=world.method_8510();var f=class_8609.class.getDeclaredField("field_45013");if(closed||!server.method_18854()||!FiftyRegionalAdmission.runtime(server,world)||!f.trySetAccessible()||f.get(actor.field_13987)!=connection||!FiftyRegionalAdmission.actorIdentity(server,world,actor,session,connection)||!seat.actor().equals(actor.method_5667())||!seat.session().equals(session.comp_1085())||!seat.entity().equals(target.method_5667())||!seat.pokemon().equals(original.getUuid())||target.getPokemon()!=original||target.method_37908()!=world||!host.exactRetainedBoundObject(seat,target)||!host.independentModeScope(server,world,seat,now))return false;var q=host.currentPaidSeat(server,world,actor,target,now);var r=host.stageReview(now);return seat.equals(q)&&witness(q,host.witnessTag(q),witnessKey)&&FiftyRegionalAdmission.trustedStage(server,world,seat.scope(),r,host.stageTag(r),stageKey,files,now);}
- private boolean wild(){var s=FiftyStage33Roster.exact(seat.slot());return target.method_5805()&&!target.method_31481()&&world.method_14190(seat.entity())==target&&!target.isBattleClone()&&!original.isBattleClone()&&original.getOwnerUUID()==null&&original.getOriginalTrainer()==null&&original.getOriginalTrainerType()==OriginalTrainerType.NONE&&original.getStoreCoordinates()!=null&&original.getStoreCoordinates().get()==null&&original.getSpecies()!=null&&s.species().equals(original.getSpecies().getResourceIdentifier().toString())&&original.getForm()==original.getSpecies().getStandardForm()&&original.getLevel()==s.level()&&target.getBattleId()==null;}
+ private boolean wild(){var s=FiftyStage33Roster.exact(seat.slot());return target.method_5805()&&!target.method_31481()&&world.method_14190(seat.entity())==target&&!target.isBattleClone()&&!original.isBattleClone()&&original.getOwnerUUID()==null&&original.getOriginalTrainer()==null&&original.getOriginalTrainerType()==OriginalTrainerType.NONE&&original.getStoreCoordinates()!=null&&original.getStoreCoordinates().get()==null&&original.getSpecies()!=null&&s.species().equals(original.getSpecies().getResourceIdentifier().toString())&&original.getForm()==original.getSpecies().getStandardForm()&&original.getLevel()==s.level()&&target.getBattleId()==null&&!target.isBattling()&&original.isUncatchable()&&original.getCurrentHealth()>0
+      &&Math.abs(target.method_23317()-s.bx()-.5)<=8&&Math.abs(target.method_23318()-s.by())<=8&&Math.abs(target.method_23321()-s.bz()-.5)<=8
+      &&actor.method_5858(target)<=400;}
  private boolean projectile(EmptyPokeBallEntity p){return p!=null&&FiftyRegionalAdmission.real(p.method_5667())&&p.method_37908()==world&&p.method_24921()==actor;}
  private static synchronized ModeCaptureNativeObserver active(class_1937 w,UUID actor){if(w==null||actor==null)return null;var m=ACTIVE.get(w.method_8503());return m==null?null:m.get(actor);}
  private static ModeCaptureNativeObserver active(EmptyPokeBallEntity p){return p==null||!(p.method_24921() instanceof class_3222 a)?null:active(p.method_37908(),a.method_5667());}
- public static synchronized boolean withholdChallenge(com.cobblemon.mod.common.net.messages.server.BattleChallengePacket packet,MinecraftServer s,class_3222 actor){if(packet==null||s==null||actor==null||!s.method_18854()||!FiftyPreChallengeIngress.nativeStack())return false;var m=ACTIVE.get(s);if(m==null)return false;var raw=actor.method_37908().method_8469(packet.getTargetedEntityId());if(!(raw instanceof PokemonEntity e))return false;return m.values().stream().anyMatch(x->!x.closed&&x.target==e&&x.seat.entity().equals(e.method_5667()));}
+ public static synchronized boolean withholdChallenge(com.cobblemon.mod.common.net.messages.server.BattleChallengePacket packet,MinecraftServer s,class_3222 actor){
+  if(packet==null||s==null||actor==null||!s.method_18854())return false;
+  var raw=actor.method_37908().method_8469(packet.getTargetedEntityId());if(!(raw instanceof PokemonEntity e))return false;
+  if(ModeCaptureSpawnHost.knownNative(s,e))return true; // pending, fenced, retained, or persistent marker
+  if(!FiftyPreChallengeIngress.nativeStack())return false;
+  var m=ACTIVE.get(s);return m!=null&&m.values().stream().anyMatch(x->!x.closed&&x.target==e&&x.seat.entity().equals(e.method_5667()));
+ }
  private static boolean nativeFrame(Class<?> type,String method,int bci){return WALK.walk(s->s.limit(20).anyMatch(f->f.getDeclaringClass()==type&&method.equals(f.getMethodName())&&f.getByteCodeIndex()==bci));}
  private static boolean nativeUse(){return nativeFrame(class_3244.class,"method_12065",141)&&nativeFrame(class_3225.class,"method_14256",49)&&nativeFrame(class_1799.class,"method_7913",7);}
- public static void launched(boolean inserted,class_1937 w,class_3222 a,EmptyPokeBallEntity p){var x=active(w,a.method_5667());if(x==null||a!=x.actor||!inserted||!nativeUse()||x.paid!=null||x.launch!=null)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||x.world.method_14190(p.method_5667())!=p)return;class_1799 stack=null;class_1268 hand=null;for(var v:class_1268.values()){var i=a.method_5998(v);if(i!=null&&!i.method_7960()&&i.method_7909() instanceof PokeBallItem b&&b.getPokeBall()==p.getPokeBall()&&x.seat.unitFingerprint().equals(ModeCaptureBallFingerprint.fingerprint(i,x.world.method_30349()))){if(stack!=null)return;stack=i;hand=v;}}if(stack!=null)x.launch=new Launch(p,stack,hand,stack.method_7947(),x.world.method_8510());}catch(Exception|LinkageError denied){x.launch=null;}}
- public static void debited(class_1937 w,class_1657 a,class_1268 hand,class_1799 i,int before,int amount){var x=active(w,a.method_5667());if(x==null||a!=x.actor||!nativeUse())return;var l=x.launch;x.launch=null;try{if(l!=null&&x.paid==null&&l.tick()==x.world.method_8510()&&l.stack()==i&&l.hand()==hand&&a.method_5998(hand)==i&&before==l.count()&&amount==1&&before>0&&i.method_7947()==before-1&&x.current()&&x.projectile(l.projectile()))x.paid=l;}catch(Exception|LinkageError denied){/* no proof */}}
- private void hit(ThrownPokeballHitEvent e){if(closed||!nativeFrame(EmptyPokeBallEntity.class,"method_7454",1081))return;if(e.getPokemon()!=target){if(paid!=null&&e.getPokeBall()==paid.projectile())e.cancel();return;}try{if(spent||paid==null||e.getPokeBall()!=paid.projectile()||e.isCanceled()||!current()||!wild()||!projectile(e.getPokeBall())||e.getPokeBall().getCapturingPokemon()!=target||hitTick>=0){e.cancel();return;}hitTick=world.method_8510();}catch(Exception|LinkageError denied){e.cancel();}}
- private void captured(PokemonCapturedEvent e){if(closed||spent||paid==null||hitTick<0||!nativeFrame(EmptyPokeBallEntity.class,"shakeBall$lambda$0",263)||e.getPlayer()!=actor||e.getPokemon()!=original||e.getPokeBallEntity()!=paid.projectile())return;try{if(!current()||!projectile(paid.projectile())||paid.projectile().getCapturingPokemon()!=target||!seat.actor().equals(original.getOwnerUUID()))return;var manager=Cobblemon.INSTANCE.getStorage();var a=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),FiftyStage33Roster.exact(seat.slot()).species()).orElse(null);if(a==null||!current())return;var b=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),FiftyStage33Roster.exact(seat.slot()).species()).orElse(null);if(!NativeOwnedStorageWitness.sameOwned(a,b))return;var t=new Token(seat,paid.projectile().method_5667(),paid.tick(),hitTick,world.method_8510(),a.location().name(),true,stageKey,witnessKey);spent=true;host.outcome(t);}catch(Exception|LinkageError denied){/* never fabricate proof */}}
+ private boolean selected(class_1268 hand,class_1799 stack,long t)throws Exception{
+  var inventory=actor.method_31548();int index=inventory.field_7545;
+  return hand==class_1268.field_5808&&index>=0&&index<=8&&inventory.method_5438(index)==stack&&actor.method_5998(hand)==stack
+      &&!stack.method_7960()&&stack.method_7909() instanceof PokeBallItem
+      &&seat.unitFingerprint().equals(ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349()))
+      &&host.selectedPaidBall(seat,actor,index,stack,t)&&inventory.field_7545==index&&inventory.method_5438(index)==stack;
+ }
+ /** Actual server-side stock use boundary. An active capture seat cannot
+  * spend an offhand, foreign stock or second unreserved ball. */
+ public static boolean withholdUse(class_1937 w,class_1657 a,class_1268 hand){
+  if(!(a instanceof class_3222 player)||w==null)return false;
+  var x=active(w,player.method_5667());
+  if(x==null)return ModeCaptureSpawnHost.knownActor(w.method_8503(),player);
+  try{return player!=x.actor||!nativeUse()||x.spent||x.launch!=null||x.paid!=null||!x.current()||!x.wild()
+      ||!ModeCaptureSpawnHost.exactBound(x.server,x.target,x.seat)||!x.selected(hand,player.method_5998(hand),x.world.method_8510());}
+  catch(Exception|LinkageError denied){return true;}
+ }
+ public static void launched(boolean inserted,class_1937 w,class_3222 a,EmptyPokeBallEntity p){
+  var x=active(w,a.method_5667());if(x==null||a!=x.actor||!inserted||!nativeUse()||x.paid!=null||x.launch!=null)return;
+  try{
+   if(!x.current()||!x.wild()||!ModeCaptureSpawnHost.exactBound(x.server,x.target,x.seat)||!x.projectile(p)||x.world.method_14190(p.method_5667())!=p)return;
+   var hand=class_1268.field_5808;var stack=a.method_5998(hand);long now=x.world.method_8510();
+   if(x.selected(hand,stack,now)&&stack.method_7909() instanceof PokeBallItem b&&b.getPokeBall()==p.getPokeBall())
+       x.launch=new Launch(p,stack,hand,a.method_31548().field_7545,stack.method_7947(),now);
+  }catch(Exception|LinkageError denied){x.launch=null;}
+ }
+ public static void debited(class_1937 w,class_1657 a,class_1268 hand,class_1799 i,int before,int amount){
+  var x=active(w,a.method_5667());if(x==null||a!=x.actor||!nativeUse())return;var l=x.launch;x.launch=null;
+  try{
+   if(l!=null&&x.paid==null&&l.tick()==x.world.method_8510()&&l.stack()==i&&l.hand()==hand&&hand==class_1268.field_5808
+       &&a.method_31548().field_7545==l.selected()&&a.method_31548().method_5438(l.selected())==i&&a.method_5998(hand)==i
+       &&before==l.count()&&amount==1&&before>0&&i.method_7947()==before-1&&x.current()&&x.projectile(l.projectile()))x.paid=l;
+  }catch(Exception|LinkageError denied){/* no proof */}
+ }
+ /** Only the exact native collision that already debited the authorized
+  * selected ball may override stock Uncatchable; no flag is removed. */
+ public static boolean stockCatchability(boolean stock,PokemonEntity target,EmptyPokeBallEntity p){
+  if(target==null||p==null)return stock;
+  var s=target.method_37908().method_8503();
+  if(!ModeCaptureSpawnHost.knownNative(s,target))return stock;
+  var x=active(p);
+  try{return !stock&&x!=null&&!x.closed&&!x.spent&&p.getCaptureState()==EmptyPokeBallEntity.CaptureState.NOT
+      &&target==x.target&&target.getPokemon().isUncatchable()&&x.paid!=null&&x.paid.projectile()==p&&x.hitTick<0
+      &&mixinPath("origins$stockCatchability","method_7454")&&ModeCaptureSpawnHost.exactBound(s,target,x.seat)
+      &&x.current()&&x.wild()&&x.projectile(p)&&x.world.method_14190(p.method_5667())==p;
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ private void hit(ThrownPokeballHitEvent e){
+  if(closed)return;
+  // Optional native stock catchability redirect adds nine bytes at BCI153.
+  // The actual exact transformed release emits at 1090, otherwise cancel
+  // a managed target/paid projectile rather than allow an unobserved capture.
+  if(!nativeFrame(EmptyPokeBallEntity.class,"method_7454",1090)){
+   if(e.getPokemon()==target||paid!=null&&e.getPokeBall()==paid.projectile())e.cancel();return;
+  }if(e.getPokemon()!=target){if(paid!=null&&e.getPokeBall()==paid.projectile())e.cancel();return;}try{if(spent||paid==null||e.getPokeBall()!=paid.projectile()||e.isCanceled()||!ModeCaptureSpawnHost.exactBound(server,target,seat)||!current()||!wild()||!projectile(e.getPokeBall())||e.getPokeBall().getCapturingPokemon()!=target||hitTick>=0){e.cancel();return;}hitTick=world.method_8510();}catch(Exception|LinkageError denied){e.cancel();}}
+ private void captured(PokemonCapturedEvent e){
+  if(closed||spent||paid==null||hitTick<0||!nativeFrame(EmptyPokeBallEntity.class,"shakeBall$lambda$0",263)
+      ||e.getPlayer()!=actor||e.getPokemon()!=original||e.getPokeBallEntity()!=paid.projectile())return;
+  try{
+   if(!current()||!ModeCaptureSpawnHost.exactBound(server,target,seat)||!projectile(paid.projectile())||paid.projectile().getCapturingPokemon()!=target
+       ||!target.method_31481()||!paid.projectile().method_31481()||world.method_14190(seat.entity())!=null
+       ||!seat.actor().equals(original.getOwnerUUID())||!original.isUncatchable())return;
+   var manager=Cobblemon.INSTANCE.getStorage();var species=FiftyStage33Roster.exact(seat.slot()).species();
+   // Stock has already discarded entity/projectile and added the exact
+   // original to Party/PC. Only here remove its own one uncatchable flag;
+   // no wild or failed original is ever altered. This is not a saved receipt.
+   var flagged=NativeOwnedStorageWitness.inspectFlaggedCapture(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
+   if(flagged==null||!current()||!soleOwnUncatchableFlag(original))return;
+   var same=NativeOwnedStorageWitness.inspectFlaggedCapture(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
+   if(!NativeOwnedStorageWitness.sameOwned(flagged,same)||!current())return;
+   com.cobblemon.mod.common.pokemon.properties.UncatchableProperty.INSTANCE.catchable().apply(original);
+   if(original.isUncatchable())return;
+   var a=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
+   if(!NativeOwnedStorageWitness.sameOwned(flagged,a)||!current())return;
+   var b=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
+   if(!NativeOwnedStorageWitness.sameOwned(a,b))return;
+   var t=new Token(seat,paid.projectile().method_5667(),paid.tick(),hitTick,world.method_8510(),a.location().name(),true,stageKey,witnessKey);
+   spent=true;host.outcome(t);
+  }catch(Exception|LinkageError denied){/* never fabricate proof */}
+ }
+ private static boolean soleOwnUncatchableFlag(Pokemon p){
+  int count=0;
+  for(var prop:p.getCustomProperties())if(prop instanceof com.cobblemon.mod.common.pokemon.properties.FlagProperty f&&"uncatchable".equals(f.getKey())){
+      if(f.getRemove()||++count!=1)return false;
+  }
+  return count==1&&p.isUncatchable();
+ }
  private static boolean mixinPath(String hook,String origin){return WALK.walk(s->{var f=s.limit(15).toList();for(int i=0;i+1<f.size();i++)if(f.get(i).getDeclaringClass()==EmptyPokeBallEntity.class&&f.get(i).getMethodName().contains(hook)&&f.get(i+1).getDeclaringClass()==EmptyPokeBallEntity.class&&f.get(i+1).getMethodName().equals(origin))return true;return false;});}
  public static void failedRoll(EmptyPokeBallEntity p,CaptureContext context){if(p==null||!mixinPath("origins$failedRoll","shakeBall"))return;var x=active(p);if(x==null||x.spent||x.paid==null||x.paid.projectile()!=p||x.hitTick<0||context==null||context.isSuccessfulCapture())return;try{if(x.current()&&x.wild()&&x.projectile(p)&&p.getCapturingPokemon()==x.target)x.failedRoll=true;}catch(Exception|LinkageError denied){/* no failure proof */}}
+ /** Released stock drop() calls actual Entity.dropItem and returns its
+  * spawned ItemEntity after projectile discard. A failed shake is NOT a miss. */
+ public static void missedDrop(EmptyPokeBallEntity p,class_1542 item){
+  if(p==null||item==null||!mixinPath("origins$missDrop","drop"))return;
+  var x=active(p);if(x==null||x.closed||x.spent||x.paid==null||x.paid.projectile()!=p||x.hitTick>=0||x.returned!=null||x.failedRoll)return;
+  try{
+   if(!x.current()||!x.wild()||!x.projectile(p)||!p.method_31481()||x.world.method_14190(p.method_5667())!=null
+       ||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.NOT||p.getCapturingPokemon()!=null
+       ||item.method_37908()!=x.world||item.method_31481()||!FiftyRegionalAdmission.real(item.method_5667())
+       ||List.of(x.seat.entity(),x.seat.pokemon(),x.seat.actor(),x.seat.session(),x.seat.ballReservation(),p.method_5667()).contains(item.method_5667())
+       ||x.world.method_14190(item.method_5667())!=item)return;
+   var unit=item.method_6983();if(unit==null||unit.method_7960()||unit.method_7947()!=1
+       ||!x.seat.unitFingerprint().equals(ModeCaptureBallFingerprint.fingerprint(unit,x.world.method_30349()))
+       ||!x.ownedAbsent()||!x.current()||!x.wild())return;
+   x.returned=new Returned(item,unit.method_7972(),item.method_5667(),x.world.method_8510());
+  }catch(Exception|LinkageError denied){/* hold */ }
+ }
+ private static boolean pickupPath(String hook,String origin){
+  return WALK.walk(s->{var f=s.limit(12).toList();for(int i=0;i+1<f.size();i++)
+   if(f.get(i).getDeclaringClass()==class_1542.class&&f.get(i).getMethodName().contains(hook)
+       &&f.get(i+1).getDeclaringClass()==class_1542.class&&f.get(i+1).getMethodName().equals(origin))return true;return false;});
+ }
+ /** Native merge or stack replacement irrevocably destroys exact
+  * one-unit provenance even if the returned entity later has count one. */
+ public static synchronized void contaminateMissReturn(class_1542 item,class_1542 other,boolean merge){
+  if(item==null||!pickupPath(merge?"origins$missMerge":"origins$missReplacement",merge?"method_18006":"method_6979"))return;
+  var server=item.method_37908().method_8503();if(server==null||!server.method_18854())return;
+  var m=ACTIVE.get(server);if(m==null)return;
+  for(var x:m.values()){
+   var r=x.returned;if(r!=null&&(r.entity()==item||r.id().equals(item.method_5667())
+       ||other!=null&&(r.entity()==other||r.id().equals(other.method_5667())))){
+    x.returnedContaminated=true;x.pickup=null;
+   }
+  }
+ }
+ public static void beforeMissPickup(class_1542 item,class_1657 who){
+  if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$beforeMissPickup","method_5694"))return;
+  var x=active(item.method_37908(),actor.method_5667());
+  if(x==null||x.closed||x.spent||x.returnedContaminated||x.pickup!=null||x.returned==null||x.returned.entity()!=item||actor!=x.actor)return;
+  try{
+   long now=x.world.method_8510();var r=x.returned;var inv=actor.method_31548();int selected=inv.field_7545;
+   if(now<r.tick()||!r.id().equals(item.method_5667())||x.world.method_14190(r.id())!=item||item.method_31481()
+       ||!ModeCaptureMissInventory.same(r.unit(),item.method_6983())||selected<0||selected>8||!x.current()||!x.wild())return;
+   var snapshot=ModeCaptureMissInventory.snapshot(actor);
+   if(snapshot==null||!ModeCaptureMissInventory.same(snapshot,ModeCaptureMissInventory.snapshot(actor))||inv.field_7545!=selected)return;
+   x.pickup=new Pickup(r,snapshot,selected,now);
+  }catch(Exception|LinkageError denied){x.pickup=null;}
+ }
+ public static void afterMissPickup(class_1542 item,class_1657 who){
+  if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$afterMissPickup","method_5694"))return;
+  var x=active(item.method_37908(),actor.method_5667());if(x==null||x.pickup==null||actor!=x.actor)return;
+  var p=x.pickup;x.pickup=null;var r=p.returned();
+  try{
+   if(x.closed||x.spent||x.returnedContaminated||x.returned!=r||r.entity()!=item||!r.id().equals(item.method_5667())||p.tick()!=x.world.method_8510()
+       ||!item.method_31481()||x.world.method_14190(r.id())!=null||!ModeCaptureMissInventory.same(r.unit(),item.method_6983())
+       ||actor.method_31548().field_7545!=p.selected()||!x.current()||!x.wild()||!x.ownedAbsent())return;
+   var after=ModeCaptureMissInventory.snapshot(actor);int index=ModeCaptureMissInventory.singleReturn(p.before(),after,r.unit());
+   if(index<0||!ModeCaptureMissInventory.same(after,ModeCaptureMissInventory.snapshot(actor))||actor.method_31548().field_7545!=p.selected())return;
+   var registry=x.world.method_30349();var beforeSha=ModeCaptureMissInventory.digest(p.before(),p.selected(),registry);
+   var afterSha=ModeCaptureMissInventory.digest(after,p.selected(),registry);
+   if(beforeSha==null||afterSha==null||beforeSha.equals(afterSha)||!x.current()||!x.wild())return;
+   var token=new MissToken(x.seat,x.paid.projectile().method_5667(),r.id(),x.paid.tick(),r.tick(),p.tick(),p.selected(),index,beforeSha,afterSha,x.stageKey,x.witnessKey);
+   // No native credit/refund/second ball. Hold the same slot and deny further
+   // throws until new independently reviewed miss-retirement authority exists.
+   x.spent=true;x.host.missedPickup(token);
+  }catch(Exception|LinkageError denied){/* no fabricated refund */}
+ }
  private boolean ownedAbsent()throws Exception{var manager=Cobblemon.INSTANCE.getStorage();var a=NativeOwnedStorageWitness.cached(manager,seat.actor());if(a==null||!absent(a))return false;var b=NativeOwnedStorageWitness.cached(manager,seat.actor());return a.same(b)&&absent(b)&&b.same(NativeOwnedStorageWitness.cached(manager,seat.actor()));}
  private boolean absent(NativeOwnedStorageWitness.Stores q){var party=q.party();var pc=q.pc();if(party.toGappyList().size()!=NativeOwnedStorageWitness.PARTY_SLOTS||pc.getBoxes().isEmpty()||pc.getBoxes().size()>NativeOwnedStorageWitness.MAX_PC_BOXES||pc.getBackupStore()==null||pc.getBackupStore().getPokemon().size()>NativeOwnedStorageWitness.MAX_BACKUP||!NativeOwnedStorageWitness.backupClear(pc.getBackupStore().getPokemon(),Pokemon::getUuid,seat.pokemon()))return false;for(int i=0;i<NativeOwnedStorageWitness.PARTY_SLOTS;i++){var p=party.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}int b=0;for(var box:pc.getBoxes()){if(box==null||box.getPc()!=pc||box.getBoxNumber()!=b++)return false;for(int i=0;i<NativeOwnedStorageWitness.PC_BOX_SLOTS;i++){var p=box.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}}return true;}
  public static void released(PokemonEntity target,EmptyPokeBallEntity p){if(p==null||!mixinPath("origins$released","breakFree$lambda$5"))return;var x=active(p);if(x==null||x.spent||!x.failedRoll||x.paid==null||x.paid.projectile()!=p||target!=x.target)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||p.getCapturingPokemon()!=target||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.BROKEN_FREE||target.getBusyLocks().contains(p)||target.getBeamMode()!=0||!target.getBusyLocks().isEmpty()||!x.ownedAbsent()||!x.current()||!x.wild())return;var t=new Token(x.seat,p.method_5667(),x.paid.tick(),x.hitTick,x.world.method_8510(),"WILD_RELEASED",false,x.stageKey,x.witnessKey);x.spent=true;x.host.outcome(t);}catch(Exception|LinkageError ignored){}}
- @Override public synchronized void close(){if(closed)return;try{if(!server.method_18854()||world.method_14190(seat.entity())!=null||!host.independentlyRetired(seat,world.method_8510()))return;}catch(RuntimeException|LinkageError refused){return;}closed=true;synchronized(ModeCaptureNativeObserver.class){var m=ACTIVE.get(server);if(m!=null){m.remove(seat.actor(),this);if(m.isEmpty())ACTIVE.remove(server);}}if(hitSub!=null)CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(hitSub);if(capturedSub!=null)CobblemonEvents.POKEMON_CAPTURED.unsubscribe(capturedSub);}
+ boolean closed(){return closed;}
+ @Override public synchronized void close(){
+  if(closed)return;try{if(!server.method_18854()||world.method_14190(seat.entity())!=null||!host.independentlyRetired(seat,world.method_8510()))return;}
+  catch(RuntimeException|LinkageError refused){return;}unsubscribe();
+ }
+ // Called only by exact retained spawn host during server-stop hook.
+ // Unsubscribe without representing retirement or changing the native flag.
+ synchronized void stopFence(){if(server.method_18854()&&!closed)unsubscribe();}
+ private void unsubscribe(){
+  closed=true;
+  synchronized(ModeCaptureNativeObserver.class){var m=ACTIVE.get(server);if(m!=null){m.remove(seat.actor(),this);if(m.isEmpty())ACTIVE.remove(server);}}
+  if(hitSub!=null)CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(hitSub);
+  if(capturedSub!=null)CobblemonEvents.POKEMON_CAPTURED.unsubscribe(capturedSub);
+ }
 }

@@ -1,0 +1,166 @@
+{
+  "candidate": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "clientTextureArchive": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "images": {
+    "east-bank-after.png": {
+      "eye": [
+        -1662.5,
+        100.62,
+        -1527.5
+      ],
+      "feet": [
+        -1663,
+        99,
+        -1528
+      ],
+      "lookAt": [
+        -1671,
+        95.9,
+        -1528
+      ],
+      "nativeFaces": 12223,
+      "sha256": "b25a834f83d492cd53f4c96792011cafa0c025b569fa8f6ae29b141cda171efc",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      },
+      "waterReview": {
+        "actualVisibleSourceColumns": 54,
+        "animationMetadataSha256": "e9b8025fde1b09b0a4d2a38427b04f98f28a593045be6d177eb2b29164c872b0",
+        "firstStaticFrameOnly": true,
+        "referencePlainsTintRGB": [
+          63,
+          118,
+          228
+        ],
+        "sourceTextureSha256": "5843e8826507c484dfc15d5d255843d041804bcaa2036ed137320610d7fb9af7"
+      }
+    },
+    "east-bank-before.png": {
+      "eye": [
+        -1662.5,
+        100.62,
+        -1527.5
+      ],
+      "feet": [
+        -1663,
+        99,
+        -1528
+      ],
+      "lookAt": [
+        -1671,
+        95.9,
+        -1528
+      ],
+      "nativeFaces": 12123,
+      "sha256": "79ab540e44aacc51c193354c42f68031d6b7fee1a31365724f2ccf81adcf59e5",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      },
+      "waterReview": null
+    },
+    "snow-landing-after.png": {
+      "eye": [
+        -1676.5,
+        99.62,
+        -1528.5
+      ],
+      "feet": [
+        -1677,
+        98,
+        -1529
+      ],
+      "lookAt": [
+        -1669,
+        95.9,
+        -1528
+      ],
+      "nativeFaces": 12223,
+      "sha256": "b5c68b3601ba7e67ccb331aa8ff3fe6278d10b5c267249effc876f9ac3e2a464",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      },
+      "waterReview": {
+        "actualVisibleSourceColumns": 54,
+        "animationMetadataSha256": "e9b8025fde1b09b0a4d2a38427b04f98f28a593045be6d177eb2b29164c872b0",
+        "firstStaticFrameOnly": true,
+        "referencePlainsTintRGB": [
+          63,
+          118,
+          228
+        ],
+        "sourceTextureSha256": "5843e8826507c484dfc15d5d255843d041804bcaa2036ed137320610d7fb9af7"
+      }
+    },
+    "snow-landing-before.png": {
+      "eye": [
+        -1676.5,
+        99.62,
+        -1528.5
+      ],
+      "feet": [
+        -1677,
+        98,
+        -1529
+      ],
+      "lookAt": [
+        -1669,
+        95.9,
+        -1528
+      ],
+      "nativeFaces": 12123,
+      "sha256": "62f79761d1a432892e69068f1f8fb9bd2c1f2919e2947dd82fcc41e763922110",
+      "stockTextures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      },
+      "waterReview": null
+    }
+  },
+  "nativeClient": false,
+  "parent": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "staticWaterSurfaceOnly": true,
+  "visualApproval": false
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "origins/stage33-shared-owner-fence-proof/1",
+  "source": {
+    "world-zero/runtime/stage33_owner_fence.py": "bdeb4579f47753149566580641013693d742c81374da076d3271541f8de5e6d6",
+    "world-zero/runtime/test_stage33_owner_fence.py": "658840773cd3fd432dacd1918ffcafc7ed93c0546cce47d123f5cab737ba6b8d",
+    "world-zero/qa/native/private_lifecycle/Stage33OwnerPermitTest.java": "1af197b68a90eba9f91c3673ec1335c4cf4b641161272bf56e1329d1ffc77240",
+    "world-zero/qa/native/private_lifecycle/Stage33OwnerPermit.java": "517daf28a433a2483729240c04a5f181a29957784c48245b3e328ea09230e774",
+    "world-zero/qa/native/private_lifecycle/Stage33NativeOwnerFence.java": "ee31094c68915a3614a0bc981515f6c4573e9a3c4529219589de54d66d8b5d12"
+  },
+  "pythonJournalTests": 5,
+  "nativePermitCases": 16,
+  "crossLanguageStartSha256": "983fe6c23a9165d6b836b9948aa8e90075f7a3efb6a2f2c68ff254a2ebd6bb4a",
+  "pairedTradeLocks": true,
+  "durableQuarantineAcrossRestart": true,
+  "actualNativePlayerObserved": false,
+  "nativeFreezeHooksMounted": false
+}

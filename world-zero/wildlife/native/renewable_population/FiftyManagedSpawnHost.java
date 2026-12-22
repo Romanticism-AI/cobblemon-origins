@@ -87,6 +87,8 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
  private static synchronized FiftyManagedSpawnHost active(MinecraftServer s){return ACTIVE.get(s);}
  public static synchronized FiftyManagedSpawnHost arm(boolean requested,MinecraftServer s,class_3218 w,Host h,SecretKey stageKey,FiftyStage33NativeInventory.Witness files){
    if(!requested||h==null||stageKey==null||files==null||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)return null;
+   if(!Stage33PopulationModeFence.claim(s,Stage33PopulationModeFence.Mode.ORDINARY_V1))return null;
+   boolean armed=false;
    try{
      var scope=h.independentlyReviewedScope(s,w);if(scope==null||!scope.exact()||!nativeJar())return null;
      var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
@@ -99,8 +101,8 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
        ServerLifecycleEvents.SERVER_STOPPING.register(server->{var live=active(server);if(live!=null)live.close();});
        hooks=Hooks.INSTALLED;
      }
-     ACTIVE.put(s,x);return x;
-   }catch(Exception|LinkageError refused){return null;}
+     ACTIVE.put(s,x);armed=true;return x;
+   }catch(Exception|LinkageError refused){return null;}finally{if(!armed)Stage33PopulationModeFence.release(s,Stage33PopulationModeFence.Mode.ORDINARY_V1);}
  }
  private static boolean nativeJar()throws Exception{
    var path=java.nio.file.Path.of(PokemonProperties.class.getProtectionDomain().getCodeSource().getLocation().toURI()).toRealPath();
@@ -240,7 +242,7 @@ public final class FiftyManagedSpawnHost implements AutoCloseable{
      }
    }catch(RuntimeException|LinkageError unavailable){/* pending remains held */}finally{reading=false;}
  }
- @Override public void close(){if(!server.method_18854())throw new IllegalStateException("server thread required");if(closed)return;closed=true;synchronized(FiftyManagedSpawnHost.class){if(ACTIVE.get(server)==this)ACTIVE.remove(server);}
+ @Override public void close(){if(!server.method_18854())throw new IllegalStateException("server thread required");if(closed)return;closed=true;synchronized(FiftyManagedSpawnHost.class){if(ACTIVE.get(server)==this){ACTIVE.remove(server);Stage33PopulationModeFence.release(server,Stage33PopulationModeFence.Mode.ORDINARY_V1);}}
    for(var x:awaiting.values())host.uncertain(x.p);for(var x:awaitingB.values())host.uncertain(x.pending.p);awaiting.clear();awaitingB.clear();boundOriginals.clear();
  }
 }

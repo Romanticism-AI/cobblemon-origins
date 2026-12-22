@@ -1,0 +1,37 @@
+{
+  "modeColumns": {
+    "old": 1069315,
+    "new": 3739471
+  },
+  "regionTiles": 55,
+  "waypoints": 21,
+  "accessMarkers": 96,
+  "maxTileColumns": 243642,
+  "nativeVisualApproval": false,
+  "geometry": "6dfe3fce93b0a29e39cdff04049b9223f3463d0dbb255a720923a0099f0609ba",
+  "realmCounts": {
+    "articuno": 1286659,
+    "zapdos": 1194276,
+    "moltres": 1240590,
+    "neutral": 17946
+  },
+  "physicalHunts": 72,
+  "rootSpecies": 43,
+  "sourceWater": 5,
+  "nativeClient": false,
+  "visualApproval": false,
+  "browserChecks": {
+    "desktop": [
+      1280,
+      820
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "actualChromium": true,
+    "realmLevelSpeciesSearchFocusZoomAndReserve": true,
+    "pageErrors": 0
+  },
+  "artifactSha256": "28d6e45d3d9645cf9cb6a087dd71123458621ab4238fbf2817ea7e4360b39419"
+}

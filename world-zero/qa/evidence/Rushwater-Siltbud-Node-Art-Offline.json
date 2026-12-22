@@ -1,0 +1,169 @@
+{
+  "actualHostOcclusionClaimed": false,
+  "actualWorldContextRendered": false,
+  "geometryOrCollisionChanged": false,
+  "helperSHA256": "1f99771a383517215e82cf7030119eb2fd3a0c4b3da222e711819077c65a7513",
+  "identity": {
+    "bedBlock": "minecraft:moss_block",
+    "carrier": "minecraft:fern",
+    "cooldownTicks": 700,
+    "grades": [
+      1,
+      2
+    ],
+    "host": [
+      945,
+      69,
+      596
+    ],
+    "hostBlock": "minecraft:fern",
+    "marker": "origins_rushwater:{siltbud:1b,quality:q}",
+    "name": "Rushwater Siltbud",
+    "realm": "Zapdos",
+    "stand": [
+      946,
+      69,
+      596
+    ]
+  },
+  "manualSHA256": "8749e830a76d9913868e2a934fb2c2e28f01feb9789ccd54261891b43ba80c9d",
+  "nativeClientVerified": false,
+  "nativeCodec": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "clientStarted": false,
+    "invalidAngleAndExtentRefusals": 4,
+    "items": [
+      {
+        "elements": 25,
+        "modelSHA256": "656a83613b6fdda2f50784256ded486b2db94d477ec785923c018e2bf5df20a0",
+        "receipt": "Official 1.21.1 client model parser: 25 elements, angle and extent negatives; no GPU or client opened"
+      },
+      {
+        "elements": 9,
+        "modelSHA256": "f68eea5811b294b03e4b63db864a551db06c4503fb73eaf8a1cbfd87c57c416f",
+        "receipt": "Official 1.21.1 client model parser: 9 elements, angle and extent negatives; no GPU or client opened"
+      }
+    ],
+    "modelCount": 2,
+    "mounted": false,
+    "parsedElements": 34,
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "schema": "origins/siltbud-node-stock-model-codec-off/1",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "serverStarted": false,
+    "verifiedLibraries": 30
+  },
+  "nativeSourceContract": {
+    "bed": "minecraft:moss_block",
+    "cooldownTicks": 700,
+    "host": "minecraft:fern",
+    "leaseTicks": 80,
+    "nativeAnvilRecheckedHere": false,
+    "sourceHost": [
+      945,
+      69,
+      596
+    ],
+    "sourceStand": [
+      946,
+      69,
+      596
+    ],
+    "sourceWitnessOnly": true,
+    "stockPerSuccess": 1
+  },
+  "nodeIssuedOrMounted": false,
+  "renderSHA256": {
+    "available-reverse.png": "123464452abbe98bfe610798086dd64af32c04328f4b497d40718d6a0d7720a1",
+    "available-source_facing.png": "4551b4fc0031a298d558f65ad3f18f9f6a33aba75e5edcc2d45fb803c0297f12",
+    "available-threequarter.png": "9b338192266cf5febf2e3be9429679bcceff6ce1b9eaf1e01edbf3e79947c90b",
+    "recovering-reverse.png": "a4f92d69050f7e4da22104a911fc861bd6f6476f6b75408ecccc9200031e0ccb",
+    "recovering-source_facing.png": "90fff0ed4e646fb2b7f1a9cfbf474e9608ec67054a56484fd54e1d15a220413f",
+    "recovering-threequarter.png": "eba3e5546c38f68a479837884174aa6ba37b2c19ad35ac1d1682e7ebd823ff8b"
+  },
+  "reviewArchiveSHA256": "8d1c6f85333af46ba62c686621097557b0ccd2f5576b2ab3328207ca37085402",
+  "reviewOnly": true,
+  "schema": "origins/rushwater-siltbud-node-review-proof/1",
+  "sourceSHA256": "cac3481f4cddf21fb3a40149c513399ba22814bb76dc3a92553062337aa2fdda",
+  "states": [
+    {
+      "atlasSHA256": "f87a8e7ca8cd8e6ca73fba6cf4ac6dbaf2fc35b62bc6d576ab5321c95aa85f8f",
+      "boundsXYZ": [
+        [
+          2.220824,
+          13.950475
+        ],
+        [
+          0.0,
+          13.3
+        ],
+        [
+          4.323935,
+          13.233467
+        ]
+      ],
+      "cuboids": 25,
+      "faces": 150,
+      "modelSHA256": "656a83613b6fdda2f50784256ded486b2db94d477ec785923c018e2bf5df20a0",
+      "nativeBlockUnits": [
+        [
+          0.138801,
+          0.871905
+        ],
+        [
+          0.0,
+          0.83125
+        ],
+        [
+          0.270246,
+          0.827092
+        ]
+      ],
+      "physicalComponents": [
+        25
+      ],
+      "state": "available"
+    },
+    {
+      "atlasSHA256": "f87a8e7ca8cd8e6ca73fba6cf4ac6dbaf2fc35b62bc6d576ab5321c95aa85f8f",
+      "boundsXYZ": [
+        [
+          4.845406,
+          11.636916
+        ],
+        [
+          0.0,
+          3.353021
+        ],
+        [
+          6.45,
+          10.483883
+        ]
+      ],
+      "cuboids": 9,
+      "faces": 54,
+      "modelSHA256": "f68eea5811b294b03e4b63db864a551db06c4503fb73eaf8a1cbfd87c57c416f",
+      "nativeBlockUnits": [
+        [
+          0.302838,
+          0.727307
+        ],
+        [
+          0.0,
+          0.209564
+        ],
+        [
+          0.403125,
+          0.655243
+        ]
+      ],
+      "physicalComponents": [
+        9
+      ],
+      "state": "recovering"
+    }
+  ],
+  "studioBoardSHA256": "14ab8d7f4cbf70771f766ff2fb80c9a3df381c6765318319d4ed32b8fb797247",
+  "targetedTests": 3,
+  "witnessSourceSHA256": "10741f2a743025edbf4d7269c7a2466557c15fc4c295fc763252a54656ea8862"
+}

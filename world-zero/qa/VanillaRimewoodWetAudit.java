@@ -1,0 +1,103 @@
+import com.google.gson.JsonParser;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.DynamicOps;
+import java.io.DataInput;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.regex.Pattern;
+
+/** Pinned Minecraft 1.21.1 reader/registry round-trip. Never boots a level. */
+public class VanillaRimewoodWetAudit {
+    @SuppressWarnings("unchecked")
+    public static void main(String[] args) throws Exception {
+        Path folder = Path.of(args[0]);
+        Class.forName("ab").getMethod("a").invoke(null);
+        Class.forName("akt").getMethod("a").invoke(null);
+        var regionType = Class.forName("dwp");
+        var chunkPos = Class.forName("dcd");
+        var storageType = Class.forName("dws");
+        var keyType = Class.forName("akq");
+        Object overworld = Class.forName("dcw").getField("h").get(null);
+        Object storage = storageType.getConstructor(String.class,keyType,String.class)
+            .newInstance("offline-copy",overworld,"chunk");
+        var coordinates = chunkPos.getConstructor(int.class,int.class);
+        var input = regionType.getMethod("a",chunkPos);
+        var hasChunk = regionType.getMethod("e",chunkPos);
+        var read = Class.forName("uo").getMethod("a",DataInput.class);
+        var compound = Class.forName("ub");
+        var tagInt = compound.getMethod("h",String.class);
+        var tagString = compound.getMethod("l",String.class);
+        var tagCompound = compound.getMethod("p",String.class);
+        var tagList = compound.getMethod("c",String.class,int.class);
+        var sectionCodec = Class.forName("dwi").getDeclaredField("h");
+        sectionCodec.setAccessible(true);
+        var codec = (Codec<Object>) sectionCodec.get(null);
+        var ops = (DynamicOps<Object>) Class.forName("up").getField("a").get(null);
+        var getBlock = Class.forName("dvq").getMethod("a",int.class,int.class,int.class);
+        var isAir = Class.forName("dtc").getMethod("i");
+        var m = Pattern.compile("r[.](-?\\d+)[.](-?\\d+)[.]mca");
+        var receipt = JsonParser.parseString(Files.readString(folder.resolve("geometry-receipt.json"))).getAsJsonObject();
+        int count = 0, sections = 0;
+        long blocks = 0L, waters = 0L;
+        var expectedWater=new java.util.HashSet<String>();
+        // Independently enumerated native source rows for the Rimewood
+        // habitat. Old five-cell fishing scope remains a separate reader.
+        int[][] shore={{-1531,-1673,-1669},{-1530,-1675,-1667},{-1529,-1675,-1666},
+                       {-1528,-1675,-1666},{-1527,-1675,-1666},{-1526,-1674,-1668},
+                       {-1525,-1672,-1670}};
+        for (int[] row : shore) for (int x=row[1]; x<=row[2]; x++)
+            for (int y=94; y<=95; y++) expectedWater.add(x+","+y+","+row[0]);
+        if(expectedWater.size()!=108)throw new IllegalStateException("Wrong Rimewood scope");
+        boolean full=args.length==2&&args[1].equals("full");
+        if(full) expectedWater.addAll(java.util.Set.of("-1288,104,-442","-1287,104,-442","-1288,104,-441","-1287,104,-441","-1286,104,-441"));
+        var foundWater=new java.util.HashSet<String>();
+        for (var e : receipt.getAsJsonObject("regions").entrySet()) {
+            Path region = folder.resolve(e.getKey());
+            var match = m.matcher(region.getFileName().toString());
+            if (!match.matches()) throw new IllegalStateException("Malformed region name");
+            int rx = Integer.parseInt(match.group(1)), rz = Integer.parseInt(match.group(2));
+            int localCount = 0;
+            long localBlocks = 0L, localWater = 0L;
+            try (var file = (AutoCloseable)regionType.getConstructor(storageType,Path.class,Path.class,boolean.class)
+                     .newInstance(storage,region,region.getParent(),false)) {
+                for (int z=rz*32; z<rz*32+32; z++) for (int x=rx*32; x<rx*32+32; x++) {
+                    Object pos = coordinates.newInstance(x,z);
+                    if (!(boolean) hasChunk.invoke(file,pos)) continue;
+                    try (var stream = (java.io.DataInputStream) input.invoke(file,pos)) {
+                        Object chunk = read.invoke(null,stream);
+                        if ((int) tagInt.invoke(chunk,"xPos")!=x || (int) tagInt.invoke(chunk,"zPos")!=z ||
+                            (int) tagInt.invoke(chunk,"DataVersion")!=3955 ||
+                            !tagString.invoke(chunk,"Status").equals("minecraft:full"))
+                            throw new IllegalStateException("Chunk identity/version differs");
+                        for (Object section : (List<?>) tagList.invoke(chunk,"sections",10)) {
+                            Object box = codec.parse(ops,tagCompound.invoke(section,"block_states")).getOrThrow();
+                            int sy=(int)tagInt.invoke(section,"Y");
+                            for (int by=0;by<16;by++) for (int bz=0;bz<16;bz++) for (int bx=0;bx<16;bx++){
+                                Object state=getBlock.invoke(box,bx,by,bz);
+                                if (!(boolean)isAir.invoke(state)){
+                                    String desc=state.toString();
+                                    if(desc.startsWith("Block{minecraft:water}")){
+                                        String waterPos=(x*16+bx)+","+(sy*16+by)+","+(z*16+bz);
+                                        if(!desc.equals("Block{minecraft:water}[level=0]")||!expectedWater.contains(waterPos)||!foundWater.add(waterPos))throw new IllegalStateException("Unexpected native source water: "+waterPos+" "+desc);
+                                        localWater++;
+                                    }else{if(desc.contains("waterlogged=true")||desc.startsWith("Block{minecraft:lava}"))throw new IllegalStateException("Unreviewed fluid state "+desc);localBlocks++;}
+                                }
+                            }
+                            sections++;
+                        }
+                        localCount++;
+                    }
+                }
+            }
+            var expected=e.getValue().getAsJsonObject();
+            if (localCount!=expected.get("chunks").getAsInt() || localBlocks!=expected.get("dry_blocks").getAsLong() || localWater!=(expected.has("source_water")?expected.get("source_water").getAsLong():0))
+                throw new IllegalStateException("Region count differs: "+region);
+            count+=localCount;
+            blocks+=localBlocks;waters+=localWater;
+        }
+        if (count!=receipt.get("terrain_chunks").getAsInt() || blocks!=receipt.get("dry_blocks").getAsLong()|| waters!=expectedWater.size()||!foundWater.equals(expectedWater))
+            throw new IllegalStateException("Whole-preview count differs");
+        System.out.printf("Mojang 1.21.1 RegionFile NBT and block-state codec decoded %,d chunks, %,d sections, %,d dry blocks, %d exact source-level water cells.%n",count,sections,blocks,waters);
+    }
+}

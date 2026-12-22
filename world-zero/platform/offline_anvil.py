@@ -34,6 +34,14 @@ COOK_SOILS={'minecraft:podzol'}
 COMMERCIAL_SHELF={'minecraft:smithing_table','minecraft:copper_ore','minecraft:iron_ore'}
 STORMFERN_HOSTS={'minecraft:dirt'}
 MELTWATER_SOURCES=frozenset((x,104,z) for x,z in ((-1288,-442),(-1287,-442),(-1288,-441),(-1287,-441),(-1286,-441)))
+# Separate prospective Rimewood pool. This flag is deliberately not implied
+# by the five-cell Meltwater fishing codec; both exact scopes stay distinct.
+RIMEWOOD_POOL_ROWS=((-1531,-1673,-1669),(-1530,-1675,-1667),(-1529,-1675,-1666),
+                    (-1528,-1675,-1666),(-1527,-1675,-1666),(-1526,-1674,-1668),
+                    (-1525,-1672,-1670))
+RIMEWOOD_POOL_SOURCES=frozenset((x,y,z) for z,a,b in RIMEWOOD_POOL_ROWS for x in range(a,b+1) for y in (94,95))
+def reviewed_source_water(meltwater_sources=False,rimewood_pool_sources=False):
+    return (MELTWATER_SOURCES if meltwater_sources else frozenset())|(RIMEWOOD_POOL_SOURCES if rimewood_pool_sources else frozenset())
 HEIGHTS=('MOTION_BLOCKING','MOTION_BLOCKING_NO_LEAVES','OCEAN_FLOOR','WORLD_SURFACE')
 NEUTRAL_MASK='origins.world-zero.neutral-mask.v1'
 NEUTRAL_JOB='origins.world-zero.neutral-job.v1'
@@ -90,15 +98,16 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
     solid_height=[0]*256
     blocking_height=[0]*256
     ocean_height=[0]*256
     for (x,y,z),material in cells.items():
-        if material=="minecraft:water" and (not meltwater_sources or (cx*16+x,y,cz*16+z) not in MELTWATER_SOURCES):
-            raise ValueError("Only exact reviewed Meltwater source cells allowed")
+        if material=="minecraft:water" and (cx*16+x,y,cz*16+z) not in water_cells:
+            raise ValueError("Only independently reviewed source water cells allowed")
         if material in STORMFERN_HOSTS and not stormfern_hosts:
             raise ValueError('Stormfern physical host requires explicit candidate codec')
         if material in COMMERCIAL_SHELF and not commercial_shelf:
@@ -120,7 +129,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         indices={b:i for i,b in enumerate(palette)}
         def entry(v):
             props=[]
-            if v=='minecraft:water' and meltwater_sources:
+            if v=='minecraft:water' and wet_mode:
                 props=[field(10,'Properties',compound([field(8,'level',string('0'))]))]
             if v=='minecraft:podzol' and cook_plants:
                 props=[field(10,'Properties',compound([field(8,'snowy',string('false'))]))]
@@ -137,8 +146,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         biome=compound([field(9,'palette',tag_list(8,[string('minecraft:plains')]))])
         encoded.append(compound([field(1,'Y',struct.pack('>b',sy)),field(10,'block_states',states),field(10,'biomes',biome)]))
     hm=tag_array(padded_words(height,9))
-    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce or wetland_plants or cook_plants or meltwater_sources else hm
-    blocking=tag_array(padded_words(blocking_height,9)) if wetland_plants or cook_plants or meltwater_sources else hm
+    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce or wetland_plants or cook_plants or wet_mode else hm
+    blocking=tag_array(padded_words(blocking_height,9)) if wetland_plants or cook_plants or wet_mode else hm
     return root([
         field(3,'DataVersion',i32(VERSION)),field(3,'xPos',i32(cx)),field(3,'zPos',i32(cz)),
         field(3,'yPos',i32(-4)),field(8,'Status',string('minecraft:full')),
@@ -147,7 +156,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         field(9,'block_entities',tag_list(10,[])),field(9,'block_ticks',tag_list(10,[])),
         field(9,'fluid_ticks',tag_list(10,[])),
         field(9,'PostProcessing',tag_list(9,[tag_list(2,[]) for _ in range(24)])),
-        field(10,'Heightmaps',compound([field(12,n,below_leaves if n=='MOTION_BLOCKING_NO_LEAVES' else hm if n=='WORLD_SURFACE' else tag_array(padded_words(ocean_height,9)) if meltwater_sources and n=='OCEAN_FLOOR' else blocking) for n in HEIGHTS])),
+        field(10,'Heightmaps',compound([field(12,n,below_leaves if n=='MOTION_BLOCKING_NO_LEAVES' else hm if n=='WORLD_SURFACE' else tag_array(padded_words(ocean_height,9)) if wet_mode and n=='OCEAN_FLOOR' else blocking) for n in HEIGHTS])),
         field(10,'structures',compound([field(10,'starts',b'\0'),field(10,'References',b'\0')])),
     ])
 
@@ -160,7 +169,8 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False):
+    water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
     extra=frozenset(extra_dry)
@@ -171,7 +181,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         allowed=allowed|{v.removeprefix('minecraft:') for v in WETLAND_PLANTS}
     if cook_plants:
         allowed=allowed|{v.removeprefix('minecraft:') for v in COOK_PLANTS|COOK_SOILS}
-    if meltwater_sources:allowed=allowed|{'water'}
+    if wet_mode:allowed=allowed|{'water'}
     if stormfern_hosts:
         allowed=allowed|{v.removeprefix('minecraft:') for v in STORMFERN_HOSTS}
     if commercial_shelf:
@@ -190,7 +200,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
         for entry in p['palette']:
-            if entry['Name']=='minecraft:water' and (not meltwater_sources or entry.get('Properties')!={'level':'0'}):
+            if entry['Name']=='minecraft:water' and (not wet_mode or entry.get('Properties')!={'level':'0'}):
                 raise ValueError('Exact reviewed source water only')
             if entry['Name'] in STORMFERN_HOSTS and (not stormfern_hosts or entry.get('Properties',{})!={}):
                 raise ValueError('Stormfern host soil must be exact propertyless dry dirt')
@@ -213,7 +223,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
             m=pal[v]
             if m!=AIR:
                 x=i&15;z=(i>>4)&15;y=sy*16+(i>>8)
-                if m=='minecraft:water' and (cx*16+x,y,cz*16+z) not in MELTWATER_SOURCES:raise ValueError('Unreviewed source water cell')
+                if m=='minecraft:water' and (cx*16+x,y,cz*16+z) not in water_cells:raise ValueError('Unreviewed source water cell')
                 cells[x,y,z]=m
     heights=[0]*256
     solid_heights=[0]*256
@@ -229,7 +239,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
     if set(c['Heightmaps'])!=set(HEIGHTS):
         raise ValueError('Incomplete heightmaps')
     for name,raw_height in c['Heightmaps'].items():
-        expected=solid_heights if name=='MOTION_BLOCKING_NO_LEAVES' else heights if name=='WORLD_SURFACE' else ocean_heights if meltwater_sources and name=='OCEAN_FLOOR' else blocking_heights
+        expected=solid_heights if name=='MOTION_BLOCKING_NO_LEAVES' else heights if name=='WORLD_SURFACE' else ocean_heights if wet_mode and name=='OCEAN_FLOOR' else blocking_heights
         if decode_words(raw_height,9,256)!=expected:raise ValueError('Heightmap differs from authored solids')
     return cells
 

@@ -149,3 +149,34 @@ clocks retain their full nonnegative signed 64-bit range in Java and
 SQLite, without truncating to a process-local or 32-bit integer. The cross-language test uses synthetic events and pure
 synthetic path samples only, not authenticated native observations. No
 rewards, inventory, faction boons or automatic clear are supplied.
+
+The separate three-capstone dual contact draft now requires actual
+original-player server-side first-block raycast evidence, rather than
+a signed generic participant list. Existing Stage33 architectural
+symbols remain distinct: Whiteout's hanging packed-ice crest,
+Thunderhead's copper record instrument, and Ashen's calcite dais.
+These are **not the eventual egg models**. The native source geometry
+proof a2e97224… checks six distinct grounded role pads, 162 positive
+rational offset-eye centre-ray crossings, exact neighboring contact
+materials, loaded source ray envelopes and reciprocal dry paths to
+each published separate return start (8/6, 8/6 and 11/13 edges).
+The exact proof hash and independent contact catalog are mandatory.
+
+The dormant native callback accepts only the original two authenticated
+native player/listener/channel/world/death references with both players
+grounded on their own reviewed pads, main hands empty, genuine native
+look ray first-block and identical packet face; the two contacts must
+occur within 100 saved ticks with no missing or invalid native tick
+between them. The roles may click in either order but cannot substitute,
+repeat to refresh, or complete alone. Every callback remains read-only.
+The separate private off-thread transport writes immutable signed
+raw contact evidence before its event; no host, mount or keys exist.
+
+The non-fixture ingress atomically retains the exact independently
+signed raw egg evidence, verifies the original exact guardian terminal,
+original ordered roster and site geometry, and refuses a generic
+signed egg event, duplicate contact, changed source, foreign role,
+missing raw proof or mismatched native session. Repeat, capstone
+return, and audited capstone lineage require the same durable original
+egg proof. Source fixtures use explicit synthetic signed transport only;
+no egg entity, loot, XP, faction or other grant is produced.

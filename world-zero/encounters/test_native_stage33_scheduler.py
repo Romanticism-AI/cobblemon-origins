@@ -45,10 +45,27 @@ class Native(unittest.TestCase):
         evidence_mac=hmac.digest(self.keys['return'],evidence,'sha256').hex()
         v=dict(scope=scope,kind='return',run=run,event=event,actor=actor,session=session,observed=t,payload=payload,nativeProofSha=digest(evidence))
         return (*sign(EVENT_DOMAIN,v,self.keys['return']),'return'),(evidence,evidence_mac)
+    def egg_packet(self,run,t,payload,*,actor=None,session=None,scope=None):
+        # Explicit synthetic only. No genuine native interaction minted.
+        actor=actor or self.actor;session=session or self.session;scope=scope or self.scope
+        site=self.s.db.execute('SELECT dungeon FROM runs WHERE id=?',(run,)).fetchone()[0]
+        terminal=self.s.db.execute("SELECT raw FROM native33_events WHERE run=? AND kind='guardian'",(run,)).fetchone()
+        if terminal is None or site not in CONTACTS:return self.pkt('egg',run,t,payload,actor=actor,session=session,scope=scope),None
+        g=json.loads(terminal[0])[1];roster=self.s._roster(run,t);wire=[[x['actor'],x['session'],x['lead']] for x in roster]
+        event=uuid.UUID(bytes=md5(('ORIGINS-STAGE33-NATIVE-EGG-V1\n'+run+'\n'+g['event']).encode('ascii'),usedforsecurity=False).digest(),version=3).hex
+        target,_,pads=CONTACTS[site]
+        contacts=[[*seat,t-i,list(pad),list(target),'UP'] for i,(seat,pad) in enumerate(zip(wire,pads,strict=True))]
+        evidence=canonical(['ORIGINS-STAGE33-NATIVE-EGG-CONTACTS-V1',scope,run,site,CONTACTS_SHA,CONTACT_GEOMETRY_SHA,
+            digest((run+'synthetic-capstone-permit').encode()),g['event'],g['observed'],wire,contacts,2])
+        v=dict(scope=scope,kind='egg',run=run,event=event,actor=actor,session=session,observed=t,payload=payload,nativeProofSha=digest(evidence))
+        return (*sign(EVENT_DOMAIN,v,self.keys['egg']),'egg'),(evidence,hmac.digest(self.keys['egg'],evidence,'sha256').hex())
     def act(self,kind,run,t,payload,**kw):
         if kind=='return':
             pkt,evidence=self.return_packet(run,t,payload,**kw)
             return self.s.ingest(*pkt,t,return_evidence=evidence)
+        if kind=='egg':
+            pkt,evidence=self.egg_packet(run,t,payload,**kw)
+            return self.s.ingest(*pkt,t,egg_evidence=evidence)
         return self.s.ingest(*self.pkt(kind,run,t,payload,**kw),t)
     def clear(self,run,dungeon,start,guardian,mon,battle):
         self.assertEqual(self.act('admit',run,start,dict(dungeon=dungeon,roster=self.roster,expires=start+100)),'native-admitted')
@@ -172,8 +189,18 @@ class Native(unittest.TestCase):
             self.assertEqual(self.act('guardian',run,start+5,p),'advanced')
             if egg:
                 self.assertEqual(self.act('return',run,start+6,dict(participant=self.actor)),'rejected')
-                self.assertEqual(self.act('egg',run,start+6,dict(participants=[self.actor])),'rejected')
-                self.assertEqual(self.act('egg',run,start+6,dict(participants=members)),'advanced')
+                self.assertEqual(self.s.ingest(*self.pkt('egg',run,start+20,dict(participants=members)),start+20),'rejected')
+                self.assertEqual(self.act('egg',run,start+20,dict(participants=[self.actor])),'rejected')
+                packet,evidence=self.egg_packet(run,start+20,dict(participants=members));raw,mac=evidence
+                altered=json.loads(raw);altered[10][1]=list(altered[10][0]);proof=canonical(altered)
+                event=json.loads(packet[0])[1];event['nativeProofSha']=digest(proof)
+                self.assertEqual(self.s.ingest(*sign(EVENT_DOMAIN,event,self.keys['egg']),'egg',start+20,
+                    egg_evidence=(proof,hmac.digest(self.keys['egg'],proof,'sha256').hex())),'rejected') # one actor twice
+                altered=json.loads(raw);altered[5]='f'*64;proof=canonical(altered);event['nativeProofSha']=digest(proof)
+                self.assertEqual(self.s.ingest(*sign(EVENT_DOMAIN,event,self.keys['egg']),'egg',start+20,
+                    egg_evidence=(proof,hmac.digest(self.keys['egg'],proof,'sha256').hex())),'rejected') # changed source geometry
+
+                self.assertEqual(self.act('egg',run,start+20,dict(participants=members)),'advanced')
             finish=start+(100 if egg else 25)
             self.assertEqual(self.act('return',run,finish,dict(participant=self.actor)),'return-witnessed')
             self.assertEqual(self.act('return',run,finish+1,dict(participant=uid(7)),actor=uid(7),session=uid(8)),'complete')
@@ -186,6 +213,11 @@ class Native(unittest.TestCase):
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM realm_ownership').fetchone(),(0,))
         self.assertEqual(self.s.milestone(self.actor,'zapdos',291)['regionalMilestoneLevel'],6)
+        event,raw,mac=self.s.db.execute("SELECT event,raw,mac FROM native33_events WHERE run=? AND kind='return' ORDER BY rowid LIMIT 1",(uid(222),)).fetchone()
+        proof=self.s.db.execute('SELECT raw,mac FROM native33_return_evidence WHERE event=?',(event,)).fetchone()
+        self.assertEqual(self.s.ingest(raw,mac,'return',292,return_evidence=proof),'repeat')
+        self.s.db.execute('DELETE FROM native33_egg_evidence WHERE run=?',(uid(222),));self.s.db.commit()
+        self.assertEqual(self.s.ingest(raw,mac,'return',293,return_evidence=proof),'rejected')
     def test_exact_private_event_spool(self):
         raw,mac,purpose=self.pkt('admit',uid(210),110,dict(dungeon='reedglass',roster=self.roster,expires=200))
         event=json.loads(raw)[1]['event'];root=self.root/'spool';root.mkdir(mode=0o700)
@@ -271,6 +303,40 @@ class Native(unittest.TestCase):
         for actor in members:self.assertEqual(self.s.milestone(actor,'moltres',118)['regionalMilestoneLevel'],3)
         self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
 
+    @unittest.skipUnless(os.getenv('ORIGINS_NATIVE33_SPOOL_FIXTURE'),'exact compiled Java synthetic contact transport not supplied')
+    def test_compiled_java_egg_dual_contact_transport(self):
+        fixture=Path(os.environ['ORIGINS_NATIVE33_SPOOL_FIXTURE']).resolve()
+        files=list(fixture.glob('native33-egg-evidence-*.review'));self.assertEqual(len(files),1)
+        source=files[0];event=source.name.removeprefix('native33-egg-evidence-').removesuffix('.review')
+        self.roster=[dict(self.roster[0],level=10),dict(actor=uid(7),session=uid(8),realm='zapdos',level=10,profileProofSha='6'*64,lead=uid(9),root='F036',species='cobblemon:bulbasaur',className='Mage')]
+        members=[self.actor,uid(7)]
+        def qualify(run,dungeon,start,base,finish):
+            self.assertEqual(self.act('admit',run,start,dict(dungeon=dungeon,roster=self.roster,expires=start+300)),'native-admitted')
+            for i,k in enumerate(('prepare','test','combine'),1):self.assertEqual(self.act(k,run,start+i,dict(participants=members)),'advanced')
+            self.assertEqual(self.act('bind',run,start+4,dict(guardianEntity=uid(base),guardianPokemon=uid(base+1),supportEntity=uid(base+100),supportPokemon=uid(base+101))),'native-bound')
+            p=dict(guardianEntity=uid(base),guardianPokemon=uid(base+1),supportEntity=uid(base+100),supportPokemon=uid(base+101),battle=uid(base+2),participants=members,directContributionProofSha='2'*64,leads=[x['lead'] for x in self.roster])
+            if finish:
+                self.assertEqual(self.act('guardian',run,start+5,p),'advanced')
+                self.assertEqual(self.act('return',run,finish,dict(participant=self.actor)),'return-witnessed')
+                self.assertEqual(self.act('return',run,finish+1,dict(participant=uid(7)),actor=uid(7),session=uid(8)),'complete')
+            else:
+                packet=json.loads(self.pkt('guardian',run,start+5,p)[0])[1];packet['event']=uid(4242)
+                self.assertEqual(self.s.ingest(*sign(EVENT_DOMAIN,packet,self.keys['guardian']),'guardian',start+5),'advanced')
+        qualify(uid(240),'reedglass',110,520,135)
+        qualify(uid(241),'fulgar',150,523,175)
+        run=uid(242);qualify(run,'thunderhead',190,526,None)
+        local=self.root/'egg-spool';local.mkdir(mode=0o700)
+        packet=fixture/f'native33-event-{event}.review';(local/packet.name).write_bytes(packet.read_bytes());(local/packet.name).chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,206),'rejected')
+        evidence=local/source.name;evidence.write_bytes(source.read_bytes()+b'x');evidence.chmod(0o600)
+        self.assertEqual(ingest_exact(self.s,local,event,206),'rejected')
+        evidence.write_bytes(source.read_bytes())
+        self.assertEqual(ingest_exact(self.s,local,event,206),'advanced')
+        self.assertEqual(ingest_exact(self.s,local,event,207),'repeat')
+        self.assertEqual(self.act('return',run,290,dict(participant=self.actor)),'return-witnessed')
+        self.assertEqual(self.act('return',run,291,dict(participant=uid(7)),actor=uid(7),session=uid(8)),'complete')
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM native33_egg_evidence').fetchone(),(1,))
+        self.assertEqual(self.s.db.execute('SELECT count(*) FROM outbox').fetchone(),(0,))
     def test_signed_presence_departure_original_pair(self):
         self.roster.append(dict(actor=uid(7),session=uid(8),realm='zapdos',level=6,profileProofSha='6'*64,lead=uid(9),root='F036',species='cobblemon:bulbasaur',className='Mage'))
         members=[self.actor,uid(7)]
