@@ -38,7 +38,9 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   default CorrectedNativeOwnerFence.WriteToken claimNativeThrow(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return null;}
   default boolean retainsNativeThrow(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void observedPaidDebit(PaidDebitToken token,CorrectedNativeOwnerFence.WriteToken stockClaim){}
-  default void missedPickup(MissToken token){}
+  default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
+  default boolean retainsNativeReturn(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
+  default void missedPickup(MissToken token,CorrectedNativeOwnerFence.WriteToken returnClaim){}
   default boolean independentlyRetired(Seat q,long savedTick){return false;}
   default void observedFailedRemoval(RemovalToken token){}
   default void observedMissRemoval(MissRemovalToken token){}
@@ -168,7 +170,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
  private record Pickup(Returned returned,class_1799[] before,int selected,long tick){}
  private record Launch(EmptyPokeBallEntity projectile,class_1799 stack,class_1268 hand,int selected,int count,long tick){}
  private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final PokemonEntity target;private final Pokemon original;private final Seat seat;private final SecretKey stageKey,witnessKey;private final CorrectedOrdinarySiteCatalog.Site site;private final Host host;private final class_7822 session;private final class_2535 connection;
- private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private Returned returned;private Pickup pickup;private long hitTick=-1;private boolean closed,spent,failedRoll,returnedContaminated,removalAttempt;private Token terminalToken;private RemovalToken removalToken;private PaidDebitToken debitToken;private MissToken missedToken;private MissRemovalToken missedRemoval;private String missedTerminalSerial;private CorrectedNativeOwnerFence.WriteToken stockClaim;
+ private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private Returned returned;private Pickup pickup;private long hitTick=-1;private boolean closed,spent,failedRoll,returnedContaminated,removalAttempt;private Token terminalToken;private RemovalToken removalToken;private PaidDebitToken debitToken;private MissToken missedToken;private MissRemovalToken missedRemoval;private String missedTerminalSerial;private CorrectedNativeOwnerFence.WriteToken stockClaim,returnClaim;
  private CorrectedCaptureNativeObserver(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,CorrectedOrdinarySiteCatalog.Site site,Host h,class_2535 c){server=s;world=w;actor=a;target=p;original=p.getPokemon();seat=q;stageKey=sk;witnessKey=wk;this.site=site;host=h;session=a.method_45163();connection=c;}
  public static synchronized CorrectedCaptureNativeObserver arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,CorrectedOrdinarySiteCatalog.Site site,Host h){try{if(!requested||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||a==null||p==null||q==null||site==null||!q.slot().equals(site.slot())||h==null||sk==null||wk==null||Arrays.equals(sk.getEncoded(),wk.getEncoded()))return null;var f=class_8609.class.getDeclaredField("field_45013");if(!f.trySetAccessible())return null;var c=(class_2535)f.get(a.field_13987);var existing=ACTIVE.get(s);if(existing!=null&&(existing.size()>=50||existing.values().stream().anyMatch(y->!distinct(y.seat,q))))return null;var x=new CorrectedCaptureNativeObserver(s,w,a,p,q,sk,wk,site,h,c);if(!x.current()||!x.wild())return null;x.hitSub=CobblemonEvents.THROWN_POKEBALL_HIT.subscribe((Consumer<ThrownPokeballHitEvent>)x::hit);try{x.capturedSub=CobblemonEvents.POKEMON_CAPTURED.subscribe((Consumer<PokemonCapturedEvent>)x::captured);}catch(RuntimeException|LinkageError ex){CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(x.hitSub);throw ex;}ACTIVE.computeIfAbsent(s,k->new HashMap<>()).put(q.actor(),x);return x;}catch(Exception|LinkageError denied){return null;}}
  private boolean current()throws Exception{long now=world.method_8510();var f=class_8609.class.getDeclaredField("field_45013");if(closed||!server.method_18854()||!FiftyRegionalAdmission.runtime(server,world)||!f.trySetAccessible()||f.get(actor.field_13987)!=connection||!FiftyRegionalAdmission.actorIdentity(server,world,actor,session,connection)||!seat.actor().equals(actor.method_5667())||!seat.session().equals(session.comp_1085())||!seat.entity().equals(target.method_5667())||!seat.pokemon().equals(original.getUuid())||target.getPokemon()!=original||target.method_37908()!=world||!host.exactRetainedBoundObject(seat,target)||!host.independentModeScope(server,world,seat,now))return false;var q=host.currentPaidSeat(server,world,actor,target,now);return seat.equals(q)&&witness(q,host.witnessTag(q),witnessKey)&&host.exactCorrectedRuntime(server,world,seat.scope(),now);}
@@ -358,10 +360,20 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
       &&x.current()&&x.wild()&&x.seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(item.method_6983(),x.world.method_30349()));}
   catch(Exception|LinkageError denied){return false;}
  }
+ /** Actual root native owner-freeze HEAD guard, before stock ItemEntity insert.
+  * Read-only admission alone never authorizes a pickup; claim exact return
+  * lane once and retain the same token for the native same-file writer. */
+ public static boolean claimPaidMissReturnExact(class_1542 item,class_3222 actor){
+  if(item==null||actor==null||!pickupPath("origins$denyPickup","method_5694")||!paidMissReturnExact(item,actor))return false;
+  var x=active(item.method_37908(),actor.method_5667());if(x==null||x.returnClaim!=null)return false;try{long t=x.world.method_8510();var claim=x.host.claimNativeReturn(x.seat,actor,item,t);if(claim==null)return false;var p=claim.plan();var sc=x.seat.scope();
+   if(!"CAPTURE_STOCK".equals(p.lane())||x.seat.ballReservation().equals(p.nonce())||!x.seat.actor().equals(p.owner())||!x.seat.session().equals(p.session())||!sc.world().equals(p.world())||!sc.deployment().equals(p.deployment())||!sc.stage().equals(p.stage())||!sc.archive().equals(p.geometry())||!sc.packset().equals(p.packset())||!x.host.retainsNativeReturn(x.seat,actor,claim,t)||!paidMissReturnExact(item,actor))return false;
+   x.returnClaim=claim;return true;
+  }catch(Exception|LinkageError denied){return false;}
+ }
  public static void beforeMissPickup(class_1542 item,class_1657 who){
   if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$beforeMissPickup","method_5694"))return;
   var x=active(item.method_37908(),actor.method_5667());
-  if(x==null||x.closed||x.spent||x.returnedContaminated||x.pickup!=null||x.returned==null||x.returned.entity()!=item||actor!=x.actor)return;
+  if(x==null||x.closed||x.spent||x.returnClaim==null||x.returnedContaminated||x.pickup!=null||x.returned==null||x.returned.entity()!=item||actor!=x.actor||!x.host.retainsNativeReturn(x.seat,actor,x.returnClaim,x.world.method_8510()))return;
   try{
    long now=x.world.method_8510();var r=x.returned;var inv=actor.method_31548();int selected=inv.field_7545;
    if(now<r.tick()||!r.id().equals(item.method_5667())||x.world.method_14190(r.id())!=item||item.method_31481()
@@ -376,7 +388,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   var x=active(item.method_37908(),actor.method_5667());if(x==null||x.pickup==null||actor!=x.actor)return;
   var p=x.pickup;x.pickup=null;var r=p.returned();
   try{
-   if(x.closed||x.spent||x.returnedContaminated||x.returned!=r||r.entity()!=item||!r.id().equals(item.method_5667())||p.tick()!=x.world.method_8510()
+   if(x.closed||x.spent||x.returnClaim==null||!x.host.retainsNativeReturn(x.seat,actor,x.returnClaim,x.world.method_8510())||x.returnedContaminated||x.returned!=r||r.entity()!=item||!r.id().equals(item.method_5667())||p.tick()!=x.world.method_8510()
        ||!item.method_31481()||x.world.method_14190(r.id())!=null||!ModeCaptureMissInventory.same(r.unit(),item.method_6983())
        ||actor.method_31548().field_7545!=p.selected()||!x.current()||!x.wild()||!x.ownedAbsent())return;
    var after=ModeCaptureMissInventory.snapshot(actor);int index=ModeCaptureMissInventory.singleReturn(p.before(),after,r.unit());
@@ -387,7 +399,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
    var token=new MissToken(x.seat,x.site,x.paid.projectile().method_5667(),r.id(),x.paid.tick(),r.tick(),p.tick(),p.selected(),index,beforeSha,afterSha,x.debitToken.proofSha(),x.stageKey,x.witnessKey);
    // No native credit/refund/second ball. Hold the same slot and deny further
    // throws until new independently reviewed miss-retirement authority exists.
-   x.spent=true;x.missedToken=token;x.host.missedPickup(token);
+   x.spent=true;x.missedToken=token;x.host.missedPickup(token,x.returnClaim);
   }catch(Exception|LinkageError denied){/* no fabricated refund */}
  }
  private boolean ownedAbsent()throws Exception{var manager=Cobblemon.INSTANCE.getStorage();var a=NativeOwnedStorageWitness.cached(manager,seat.actor());if(a==null||!absent(a))return false;var b=NativeOwnedStorageWitness.cached(manager,seat.actor());return a.same(b)&&absent(b)&&b.same(NativeOwnedStorageWitness.cached(manager,seat.actor()));}
@@ -397,7 +409,7 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
  MissRemovalToken missedRemoval(){return missedRemoval;}
  String terminalSerial()throws Exception{return terminalToken!=null?terminalToken.terminalSerial():missedTerminalSerial;}
  String terminalReason(){return terminalToken!=null?(terminalToken.success()?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED"):missedTerminalSerial!=null?"NATIVE_CAPTURE_MISSED_RETURN":null;}
- void reofferMiss(){if(missedToken!=null)try{host.missedPickup(missedToken);}catch(RuntimeException|LinkageError unavailable){/* same proof held */}}
+ void reofferMiss(){if(missedToken!=null)try{host.missedPickup(missedToken,returnClaim);}catch(RuntimeException|LinkageError unavailable){/* same proof held */}}
  void removeMiss(MissRemovalPermit permit,SecretKey ledger)throws Exception{
   if(missedRemoval!=null){try{host.observedMissRemoval(missedRemoval);}catch(RuntimeException|LinkageError unavailable){/* same proof retained */}return;}
   if(closed||removalAttempt||!spent||failedRoll||terminalToken!=null||missedToken==null||permit==null||paid==null||returned==null||hitTick>=0||!server.method_18854())return;
