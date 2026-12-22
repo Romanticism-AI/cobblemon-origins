@@ -31,7 +31,7 @@ class Journal:
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent exact clear marker proof keys')
         self.pop,self.artifact,self.permit_key,self.store_key,self.saved_key=pop,artifact,permit_key,store_key,saved_key
         pop.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear(slot TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL,retirement_sha TEXT NOT NULL,permit BLOB,permit_mac TEXT,saved BLOB,saved_mac TEXT,PRIMARY KEY(slot,generation));
-CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,permit_sha TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,store));""")
+CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,permit_sha TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,permit_sha,store));""")
     def register_locked(self,slot,gen,retirement,now):
         """Call inside capture's same retirement transaction after the actual
         artifact review proved captured original marked. No release race."""
@@ -53,7 +53,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
             need(old is None or old['expires']+100<now,'prior native clear save still uncertain')
             v=dict(seat=seat,preparedSha=digest(r[2]),terminalSerial=r[13],retirementSha=c[1],currentSession=current_session,nonce=nonce,species=p['species'],level=p['level'],observed=now,expires=now+20,recoverAbsent=old is not None)
             raw,tag=wrap(CLEAR_PERMIT,v,self.permit_key)
-            self.pop.j.db.execute("UPDATE corrected_capture_custody_clear SET state='requested',permit=?,permit_mac=? WHERE slot=? AND generation=?",(raw,tag,slot,gen));self.pop.j.db.execute('DELETE FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=?',(slot,gen));return raw,tag
+            self.pop.j.db.execute("UPDATE corrected_capture_custody_clear SET state='requested',permit=?,permit_mac=? WHERE slot=? AND generation=?",(raw,tag,slot,gen));return raw,tag
     def store(self,raw,tag,now):
         v=raw_auth(raw,tag,self.store_key);need(type(v)is dict and set(v)=={'schema','scope','slot','generation','actor','entity','pokemon','session','nonce','permitSha','clearTick','location','store','presence','serializedPrimarySha'} and v['schema']==CLEAR_STORE and v['scope']==self.pop.scope,'wrong actual native marker-free store proof')
         with self.pop.j.txn():
@@ -61,7 +61,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
             need(c is not None and c[0]=='requested','no actual custody clear request')
             q=auth(c[1],c[2],self.permit_key,CLEAR_PERMIT)
             need(v['permitSha']==digest(c[1]) and all(v[k]==q['seat'][k] for k in ('actor','entity','pokemon')) and (v['session'],v['nonce'])==(q['currentSession'],q['nonce']) and q['observed']<=ticks(v['clearTick'])<=min(q['expires'],now) and v['location'] in ('PARTY','PC') and v['store'] in ('PARTY','PC') and v['presence']==('PRESENT_CLEARED' if v['location']==v['store'] else 'ABSENT') and hashid(v['serializedPrimarySha']),'wrong actual cleared storage callback')
-            old=self.pop.j.db.execute('SELECT permit_sha,raw,mac FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=? AND store=?',(v['slot'],v['generation'],v['store'])).fetchone()
+            old=self.pop.j.db.execute('SELECT permit_sha,raw,mac FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=? AND permit_sha=? AND store=?',(v['slot'],v['generation'],digest(c[1]),v['store'])).fetchone()
             if old is not None:need(old==(digest(c[1]),raw,macstr(tag)),'different actual clear storage completion');return digest(raw)
             self.pop.j.db.execute('INSERT INTO corrected_capture_custody_clear_storage VALUES(?,?,?,?,?,?)',(v['slot'],v['generation'],v['store'],digest(c[1]),raw,macstr(tag)))
         return digest(raw)
@@ -72,10 +72,10 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
             self.pop._gate(now);r,p=self.pop._row(slot,gen);c=self.pop.j.db.execute('SELECT state,retirement_sha,permit,permit_mac,saved,saved_mac FROM corrected_capture_custody_clear WHERE slot=? AND generation=?',(slot,gen)).fetchone()
             need(c is not None and c[0] in ('requested','cleared') and c[1]==digest(r[22]),'actual retired clear custody missing')
             if c[0]=='cleared':return auth(c[4],c[5],self.saved_key,CLEAR_SAVED)
-            q=auth(c[2],c[3],self.permit_key,CLEAR_PERMIT);rows=self.pop.j.db.execute('SELECT store,permit_sha,raw,mac FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=? ORDER BY store',(slot,gen)).fetchall()
+            q=auth(c[2],c[3],self.permit_key,CLEAR_PERMIT);rows=self.pop.j.db.execute('SELECT store,permit_sha,raw,mac FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=? AND permit_sha=? ORDER BY store',(slot,gen,digest(c[2]))).fetchall()
             need({x[0] for x in rows}=={'PARTY','PC'} and all(x[1]==digest(c[2]) for x in rows),'both actual native clear storage callbacks required')
             proofs=[raw_auth(x[2],x[3],self.store_key) for x in rows];need(len({(x['clearTick'],x['location']) for x in proofs})==1,'different native clear save batch')
-        s=auth(stage_raw,stage_tag,self.artifact.stage_key,STAGE);need(s['scope']==self.pop.scope and ticks(s['issuedTick'])<=now<=ticks(s['expiresTick'])<=s['issuedTick']+1200,'actual current corrected live stage')
+        s=auth(stage_raw,stage_tag,self.artifact.stage_key,STAGE);need(set(s)=={'scope','boot','policySha','rootPathSha','rootDevice','rootInode','issuedTick','expiresTick','nativeInstallationProofSha'} and s['scope']==self.pop.scope and s['policySha']==self.pop.a['policySha'] and hashid(s['nativeInstallationProofSha']) and hexid(s['boot']) and ticks(s['issuedTick'])<=now<=ticks(s['expiresTick'])<=s['issuedTick']+1200,'actual current corrected live stage')
         need(type(live)is type(Path()) and live.is_absolute() and live.resolve(strict=True)==live and type(output)is type(Path()) and output.is_absolute() and not output.exists() and output.parent.resolve(strict=True)==output.parent and live not in output.parents,'separate private actual clear export')
         st=live.stat();need(st.st_uid==os.geteuid() and str(st.st_dev)==s['rootDevice'] and str(st.st_ino)==s['rootInode'] and digest(str(live).encode())==s['rootPathSha'],'wrong actual live clear root')
         regions,dirs=entity_roster(live);storage=storage_roster(live);actor=q['seat']['actor'];need(all((actor,k) in storage for k in ('playerpartystore','pcstore')),'actual native owner storage absent')
