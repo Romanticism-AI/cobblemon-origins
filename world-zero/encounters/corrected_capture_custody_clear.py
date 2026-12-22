@@ -43,8 +43,12 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
         self.pop.j.db.execute("INSERT INTO corrected_capture_custody_clear VALUES(?,?,'held',?,NULL,NULL,NULL,NULL)",(slot,gen,digest(retirement)))
     def pending_locked(self,now):
         self.pop._gate(now);result=[]
-        for slot,gen in self.pop.j.db.execute("SELECT slot,generation FROM corrected_capture_custody_clear WHERE state<>'cleared' ORDER BY slot,generation"):
-            r,p=self.pop._row(slot,gen);need(r[0]=='retired' and r[15]=='NATIVE_CAPTURE','foreign captured clear custody')
+        for slot,gen,state,retirement,permit,permit_mac,saved,saved_mac in self.pop.j.db.execute("SELECT * FROM corrected_capture_custody_clear ORDER BY slot,generation"):
+            r,p=self.pop._row(slot,gen);need(r[0]=='retired' and r[15]=='NATIVE_CAPTURE' and retirement==digest(r[22]) and state in ('held','requested','cleared'),'foreign captured clear custody')
+            if state=='cleared':
+                q=auth(permit,permit_mac,self.permit_key,CLEAR_PERMIT);v=auth(saved,saved_mac,self.saved_key,CLEAR_SAVED)
+                need(v['scope']==self.pop.scope and v['slot']==slot and v['generation']==gen and v['pokemon']==p['pokemon'] and v['retirementSha']==retirement and v['permitSha']==digest(permit) and q['seat']['pokemon']==p['pokemon'] and v['outcome']=='ACTUAL_MARKER_FREE_NATIVE_OWNED_DURABLE','damaged actual clear durable authority');continue
+            if state=='requested':auth(permit,permit_mac,self.permit_key,CLEAR_PERMIT)
             result.append(dict(slot=slot,generation=gen,actor=p['actor'],pokemon=p['pokemon'],state='clearing',preparedSha=digest(r[2]),boundSha=digest(r[5])))
         return result
     def permit(self,slot,gen,current_session,nonce,host,now):
