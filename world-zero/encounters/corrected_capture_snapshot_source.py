@@ -51,3 +51,47 @@ class Authority:
         elif head is None:need(v['phase']=='UNLOCKED' and s.revision==0 and s.credits==(0,0,0,0),'new stock account not exact zero native marker')
         else:need(self.stock.matches(s),'native current stock head not exact durable journal')
         return Evidence(s,v['selected'],v['tick'],v['session'],v['profileSha'],v['phase'],p)
+
+class Spool:
+    """Private latest actual native observations; read-only worker transport.
+    No synthetic inventory, role or native phase. Authenticated prior active
+    gate is recovered by exact digest from the issued worker source table."""
+    def __init__(self,authority,root,*,explicit=False):
+        from pathlib import Path
+        import os,stat
+        need(explicit is True and type(authority)is Authority and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'explicit private corrected stock snapshot source')
+        st=root.stat();need(st.st_uid==os.geteuid() and stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700,'private native stock snapshot root')
+        self.authority,self.root,self.pin=authority,root,(st.st_dev,st.st_ino)
+    def _root(self):
+        import os,stat
+        st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino)==self.pin and st.st_uid==os.geteuid() and stat.S_IMODE(st.st_mode)==0o700,'changed private native snapshot root')
+    def read(self,owner,now):
+        import os,stat,json
+        from corrected_capture_population import canonical
+        need(type(owner)is str and str(UUID(owner))==owner,'exact native stock owner');self._root();path=self.root/(owner+'.snapshot')
+        fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+        try:
+            before=os.fstat(fd);need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_uid==os.geteuid() and stat.S_IMODE(before.st_mode)==0o600 and 0<before.st_size<=66000,'private bounded native stock snapshot file')
+            with os.fdopen(os.dup(fd),'rb') as f:data=f.read(66001)
+            after=os.fstat(fd);current=path.stat(follow_symlinks=False)
+            ident=lambda s:(s.st_dev,s.st_ino,s.st_size,s.st_mtime_ns,s.st_ctime_ns)
+            need(len(data)==before.st_size and ident(before)==ident(after)==ident(current),'changed actual native stock snapshot read')
+        finally:os.close(fd)
+        self._root();x=json.loads(data);need(type(x)is list and len(x)==2 and x[0]=='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-SNAPSHOT-FILE-V1' and canonical(x)==data and set(x[1])=={'raw','tag'},'wrong actual native stock snapshot envelope')
+        raw=bytes.fromhex(x[1]['raw']);tag=bytes.fromhex(x[1]['tag']);need(raw.hex()==x[1]['raw'] and tag.hex()==x[1]['tag'],'noncanonical native snapshot wire')
+        v=auth(raw,tag,self.authority.key,DOMAIN);need(v['owner']==owner and hashid(v['gateSha']),'foreign native stock owner/gate')
+        gate=self.authority.actor.pop.j.db.execute('SELECT actor,expires,raw,mac FROM corrected_capture_actor_gate_issued WHERE sha=?',(v['gateSha'],)).fetchone()
+        need(gate is not None and gate[0]==UUID(owner).hex and gate[1]>=now,'actual native actor gate no longer current')
+        return self.authority.verify(raw,tag,gate[2],gate[3],now)
+    def exact_reserved(self,plan,now):
+        try:
+            v=self.read(plan.owner,now);return v.phase=='RESERVED' and v.plan==plan
+        except (ValueError,TypeError,KeyError,OSError):return False
+    def exact_started(self,plan,now):
+        try:
+            v=self.read(plan.owner,now);return v.phase=='STARTED' and v.plan==plan
+        except (ValueError,TypeError,KeyError,OSError):return False
+    def exact_claimed(self,plan,now):
+        try:
+            v=self.read(plan.owner,now);return v.phase=='CLAIMED' and v.plan==plan
+        except (ValueError,TypeError,KeyError,OSError):return False
