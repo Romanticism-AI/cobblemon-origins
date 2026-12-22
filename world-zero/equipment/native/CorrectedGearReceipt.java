@@ -52,7 +52,7 @@ final class CorrectedGearReceipt{
   }
   var d=m.move.get();var k=slot(m);if(d.selected()!=before.selected()||titles==null||visuals!=null)return null;var source=d.equip()?before.stack(d.bag()):before.slot(k);var id=Stage33GearSlotProjection.identity(source);
   if(id==null||!id.instance().equals(d.instance())||id.epoch()!=d.epoch()||!m.titleFingerprint.equals(Stage33GearOperationReceipt.itemDigest(source,registry))||requiresLoadedVisual(source)&&NONE.equals(m.loadedVisualProfile))return null;
-  var s=CorrectedGearSlotProjection.move(before,k,d.bag(),d.equip(),titles);return s!=null&&after(m).equals(CorrectedGearSavedProjection.digest(s,registry))?new Projection(s,source,d.equip()?k.physical(d.selected()):d.bag(),!CorrectedGearTitle.correctedOrdinary(source)):null;
+  var s=CorrectedGearSlotProjection.move(before,k,d.bag(),d.equip(),titles);return s!=null&&after(m).equals(CorrectedGearSavedProjection.digest(s,registry))?new Projection(s,source,d.equip()?k.physical(d.selected()):d.bag(),!CorrectedGearTitle.correctedAny(source)):null;
  }
  static Mark read(class_2487 root,class_7225.class_7874 reg){
   if(root==null||reg==null||!root.method_10573("fabric:attachments",10))return null;var holder=root.method_10562("fabric:attachments");if(!CorrectedGearSavedProjection.legacyAbsent(holder)||!holder.method_10573(ID,10))return null;var record=holder.method_10562(ID);var keys=new HashSet<>(Set.of("scope","lane","appearance","loaded_visual_profile","title_fingerprint"));boolean craft=record.method_10573("craft",10),move=record.method_10573("move",10);if(craft==move)return null;keys.add(craft?"craft":"move");if(!record.method_10541().equals(keys)||!record.method_10573("scope",10))return null;

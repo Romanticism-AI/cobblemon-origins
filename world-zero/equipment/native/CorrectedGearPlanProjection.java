@@ -30,7 +30,7 @@ final class CorrectedGearPlanProjection{
  }
  static Proposal move(CorrectedGearScope scope,Stage33GearSlotProjection.Snapshot before,Stage33GearSlotProjection.Slot slot,int bag,boolean equip,Stage33GearSlotProjection.Authority titles,class_7225.class_7874 lookup,String loadedProfile){
   if(scope==null||!scope.valid()||before==null||!scope.owner().equals(before.owner())||slot==null||bag<0||bag>=36||titles==null||lookup==null)return null;
-  var item=equip?before.stack(bag):before.slot(slot);var id=Stage33GearSlotProjection.identity(item);if(id==null||!CorrectedGearTitle.correctedOrdinary(item))return null;
+  var item=equip?before.stack(bag):before.slot(slot);var id=Stage33GearSlotProjection.identity(item);if(id==null||!CorrectedGearTitle.correctedAny(item))return null;
   boolean visual=CorrectedGearReceipt.requiresLoadedVisual(item);if(visual?(!CorrectedGearReceipt.hash(loadedProfile)||scope.packset().equals(loadedProfile)):!CorrectedGearReceipt.NONE.equals(loadedProfile))return null;
   var after=CorrectedGearSlotProjection.move(before,slot,bag,equip,titles);if(after==null)return null;
   String fp=CorrectedGearSlotProjection.fingerprint(item,lookup),a=CorrectedGearSavedProjection.digest(before,lookup),b=CorrectedGearSavedProjection.digest(after,lookup);

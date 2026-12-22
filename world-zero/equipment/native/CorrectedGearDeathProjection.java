@@ -14,7 +14,7 @@ final class CorrectedGearDeathProjection{
  static Plan plan(Stage33GearSlotProjection.Snapshot before,CorrectedGearReconnectProjection.Envelope prior,class_7225.class_7874 reg){
   if(before==null||!CorrectedGearReconnectProjection.reconcileCustody(before,prior,reg))return null;
   var cells=new class_1799[41];var marked=new TreeSet<Integer>();
-  for(int i=0;i<41;i++){var item=before.stack(i);if(CorrectedGearTitle.correctedOrdinary(item)){marked.add(i);cells[i]=item;}else cells[i]=class_1799.field_8037;}
+  for(int i=0;i<41;i++){var item=before.stack(i);if(CorrectedGearTitle.correctedAny(item)){marked.add(i);cells[i]=item;}else cells[i]=class_1799.field_8037;}
   if(marked.isEmpty()&&before.virtual().isEmpty())return null;
   var retained=new Stage33GearSlotProjection.Snapshot(before.owner(),before.selected(),cells,before.virtual());
   return CorrectedGearReconnectProjection.reconcileCustody(retained,prior,reg)?new Plan(before,retained,marked,prior):null;
