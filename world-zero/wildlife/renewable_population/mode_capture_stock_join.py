@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from uuid import UUID
-import json,sys,sqlite3
+import json,sys,sqlite3,hmac
 from cadence import require,Refused
 from fifty_scope import canonical,validhex
 CALLBACK='ORIGINS-STAGE33-NATIVE-CAPTURE-CALLBACK-V2'

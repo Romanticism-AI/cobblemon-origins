@@ -51,6 +51,7 @@ final class Stage33BasicNativeGear {
             if(out.size()!=126)throw new IllegalArgumentException("incomplete basic native roster");rows=Map.copyOf(out);
         }
         Set<String> identities(){return rows.keySet();}
+        boolean exactCarrier(String item,String carrier,String slot,int tier){var d=rows.get(item);return d!=null&&d.tier==tier&&d.carrier.equals(carrier)&&d.slot.equals(slot);}
         boolean previewCarrier(String item,String carrier){var d=rows.get(item);return d!=null&&d.tier==1&&d.carrier.equals(carrier);}
     }
     private static int lo(int grade){return switch(grade){case 1->70;case 2->85;case 3->96;default->0;};}
@@ -84,6 +85,14 @@ final class Stage33BasicNativeGear {
         return Stage33GearSlotProjection.identity(stack)==null?null:stack;
     }
     static Map<String,Integer> project(Index book,Stage33GearSlotProjection.Snapshot s,Stage33GearSlotProjection.Authority titles,String role,int level,SecretKey key){
+        return projectInternal(book,s,titles,role,level,key,null);
+    }
+    /** Explicit visual-only counterpart. Legacy projection never accepts visual components; no implicit title migration. */
+    static Map<String,Integer> projectVisual(Index book,Stage33GearSlotProjection.Snapshot s,Stage33GearSlotProjection.Authority titles,String role,int level,SecretKey key,Stage33BasicVisualStackFactory.Seat visuals){
+        if(visuals==null||!visuals.accepts(book))return null;
+        return projectInternal(book,s,titles,role,level,key,visuals);
+    }
+    private static Map<String,Integer> projectInternal(Index book,Stage33GearSlotProjection.Snapshot s,Stage33GearSlotProjection.Authority titles,String role,int level,SecretKey key,Stage33BasicVisualStackFactory.Seat visuals){
         if(book==null||s==null||!ROLES.contains(role)||level<1||level>10)return null;
         var view=Stage33GearSlotProjection.view(s,titles);if(view==null)return null;
         var result=new TreeMap<String,Integer>();CAPS.keySet().forEach(k->result.put(k,0));
@@ -92,7 +101,7 @@ final class Stage33BasicNativeGear {
         for(var v:view){
             if(!v.identity().item().startsWith("origins_equipment:")||!v.eligible())continue;var d=book.rows.get(v.identity().item());
             if(d==null||level<d.level||(d.mask&(1<<ROLES.indexOf(role)))==0)return null;
-            var stack=s.slot(v.slot());var expected=detached(book,d.item,s.owner(),v.identity().instance(),v.identity().grade(),v.identity().epoch(),key);
+            var stack=s.slot(v.slot());var expected=visuals==null?detached(book,d.item,s.owner(),v.identity().instance(),v.identity().grade(),v.identity().epoch(),key):visuals.expected(book,d.item,s.owner(),v.identity().instance(),v.identity().grade(),v.identity().epoch(),key);
             if(expected==null||!class_1799.method_31577(expected,stack))return null;
             int roll=quality(v.identity().instance(),d.item,v.identity().grade(),key);
             var stats=new TreeMap<String,Integer>();d.stats.forEach((k,n)->stats.put(k,n*roll/100));

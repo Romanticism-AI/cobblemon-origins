@@ -147,8 +147,8 @@ class Stage33GearOperationJournal(IssuanceSlots):
     def settle_move(self,raw,tag):
         need(type(raw) is bytes and 0<len(raw)<=4096 and type(tag) is bytes and len(tag)==32,"unverified native gear receipt")
         need(compare_digest(tag,mac(self._key,DOMAIN+raw,"sha256")),"unverified native gear receipt")
-        body=strict(raw);need(set(body)==MARK|{"nativeFileSha"} and hash_ok(body["nativeFileSha"]),"missing native file evidence")
-        m=dict(body);file=m.pop("nativeFileSha");owner,_,_,_,nonce,serial=mark(m,self.world,self.deployment)
+        body=strict(raw);need(set(body)==MARK|{"nativeFileSha","committedTick"} and hash_ok(body["nativeFileSha"]),"missing native file evidence")
+        m=dict(body);file=m.pop("nativeFileSha");committed=m.pop("committedTick");need(sane(committed,m["tick"],min(MAX,m["tick"]+40)),"invalid actual native gear commit clock");owner,_,_,_,nonce,serial=mark(m,self.world,self.deployment)
         with self._txn():
             state=self._state(m)
             if state[1]=="settled":
@@ -165,7 +165,7 @@ class Stage33GearOperationJournal(IssuanceSlots):
             else:
                 result=self._db.execute("DELETE FROM stage33_gear_bindings WHERE owner=? AND slot=? AND serial=? AND epoch=?",(owner.hex,m["slot"],serial.hex,epoch))
                 need(result.rowcount==1,"wrong generation for native unequip")
-            self._db.execute("UPDATE stage33_gear_owners SET revision=?,tick=? WHERE owner=?",(m["revision"],m["tick"],owner.hex))
+            self._db.execute("UPDATE stage33_gear_owners SET revision=?,tick=? WHERE owner=?",(m["revision"],committed,owner.hex))
             self._db.execute("UPDATE stage33_gear_ops SET phase='settled',receipt=?,tag=?,file_sha=? WHERE nonce=?",(raw,tag,file,nonce.hex))
         return "settled"
 

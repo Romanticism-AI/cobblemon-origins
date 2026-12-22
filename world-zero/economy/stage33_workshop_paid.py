@@ -35,10 +35,13 @@ def json_plan(raw):
 
 class Book:
  def __init__(self,stage,graph):
-  need(type(stage) is bytes and h(stage)==STAGE and type(graph) is bytes and h(graph)==w.GRAPH,'exact final physical Stage33 + canonical recipe graph required')
-  with ZipFile(BytesIO(stage)) as z:
-   need(len(z.namelist())==len(set(z.namelist())),'duplicate stage archive member')
-   workshop=z.read('ORIGINS-Staged-Physical-33-OFF/datapacks/ORIGINS-Canonical-Workshops-OFF.zip')
+  need(type(stage) is bytes and h(stage) in (STAGE,PACKSET,w.WORKSHOP) and type(graph) is bytes and h(graph)==w.GRAPH,'exact final Stage33 archive, exact provider set or independently signed canonical Workshop member + recipe graph required')
+  if h(stage)==w.WORKSHOP:workshop=stage
+  else:
+   prefix='ORIGINS-Staged-Physical-33-OFF/datapacks/' if h(stage)==STAGE else 'REVIEW_ONLY/'
+   with ZipFile(BytesIO(stage)) as z:
+    need(len(z.namelist())==len(set(z.namelist())),'duplicate stage archive member')
+    workshop=z.read(prefix+'ORIGINS-Canonical-Workshops-OFF.zip')
   source=w.Book(graph,workshop) # read-only source parser; NEW stage namespace below
   self.stage=GEOMETRY;self.workshop=w.WORKSHOP;self.graph=w.GRAPH;self.recipes={k:r for k,r in source.recipes.items() if r.key in SUPPORTED};self.catalog=source.catalog
   files=w.read(workshop,w.WORKSHOP);self.xp_sources={}

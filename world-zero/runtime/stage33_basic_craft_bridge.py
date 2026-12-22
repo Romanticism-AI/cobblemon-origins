@@ -37,11 +37,12 @@ class BasicCraftBridge:
         return permit
     @staticmethod
     def _settlement(p,body,raw,tag):
-        return Settlement(p,sha256(b'origins/stage33-common-basic-craft/1\0'+raw+tag).hexdigest(),body['nativeFileSha'],body['tick'])
+        return Settlement(p,sha256(b'origins/stage33-common-basic-craft/1\0'+raw+tag).hexdigest(),body['nativeFileSha'],body['committedTick'])
     def _raw(self,p,raw,tag):
         need(type(tag) is bytes and len(tag)==32 and type(raw) is bytes and 0<len(raw)<=4096 and compare_digest(tag,digest(self.journal._key,CRAFT_DOMAIN+raw,'sha256')),"unverified exact native basic craft proof")
         body=strict(raw);need('nativeFileSha' in body,"missing native save")
-        m=dict(body);m.pop('nativeFileSha');self._plan(p,m);return m,body,self._settlement(p,body,raw,tag)
+        m=dict(body);m.pop('nativeFileSha');committed=m.pop('committedTick',None);self._plan(p,m)
+        need(type(committed) is int and m['tick']<=committed<=min(m['tick']+40,p.expires),'invalid actual native craft commit tick');return m,body,self._settlement(p,body,raw,tag)
     def durable_matches(self,s):
         try:
             if type(s) is not Settlement or not s.valid() or s.plan.lane!='GEAR_CRAFT':return False
@@ -56,7 +57,7 @@ class BasicCraftBridge:
     def accept(self,p,raw,tag):
         m,_,s=self._raw(p,raw,tag)
         state=self.shared.outstanding(p.owner)
-        if state is not None:need(state[0]==p and state[1] in ('started','quarantined') and state[2]<=m['tick'],"no common native craft STARTED")
+        if state is not None:need(state[0]==p and state[1] in ('started','quarantined') and state[2]<=s.settled_tick,"no common native craft STARTED")
         else:need(self.durable_matches(s),"no exact settled craft for replay")
         local=self.journal.settle_basic(raw,tag)
         need(self.durable_matches(s),"native title and paid XP intent not durably retained")

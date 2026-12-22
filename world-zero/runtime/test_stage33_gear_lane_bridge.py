@@ -32,14 +32,28 @@ class BridgeTest(unittest.TestCase):
         self.s=OwnerFenceJournal(self.root/'owner.db',str(u(1)),str(u(2)),KEYS,COORD,self.h)
         self.b=GearBridge(self.s,self.g,KEYS["GEAR"]);self.h.bridge=self.b
     def tearDown(self):self.s.close();self.g.close();self.temp.cleanup()
-    def plan(self):
+    def plan(self,delay=0):
         now=2**33+5
         m=dict(schema=GSCHEMA,owner=str(u(3)),session=str(u(4)),world=str(u(1)),deployment=str(u(2)),nonce=str(u(6)),stage=GSTAGE,geometry=GEOMETRY,
             slot="RING_1",bag=10,selected=0,equip=True,instance=str(u(5)),epoch=1,revision=1,tick=now,before="a"*64,after="b"*64)
         self.h.plans[u(6)]=m
         p=Plan(str(u(1)),str(u(2)),str(u(3)),str(u(4)),str(u(6)),"GEAR",1,now,now+80,self.b.intent(m))
-        raw=canonical(dict(m,nativeFileSha="c"*64));tag=mac(GEAR,GDOMAIN+raw,"sha256")
+        raw=canonical(dict(m,nativeFileSha="c"*64,committedTick=m["tick"]+delay));tag=mac(GEAR,GDOMAIN+raw,"sha256")
         return p,m,raw,tag
+    def test_bound_receipt_not_carried_title(self):
+        from stage33_equipped_combat_binding import exact_binding
+        p,m,raw,tag=self.plan()
+        with self.assertRaises(Refused):exact_binding(self.b,p.owner,"RING_1",m["instance"],1)
+        self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed);self.h.durable=False
+        with self.assertRaises(Refused):self.b.accept(p,raw,tag)
+        with self.assertRaises(Refused):exact_binding(self.b,p.owner,"RING_1",m["instance"],1)
+        self.h.durable=True;self.b.accept(p,raw,tag)
+        body,proof=exact_binding(self.b,p.owner,"RING_1",m["instance"],1)
+        self.assertEqual(body['item'],'origins_signature:f007/rift_ring')
+        self.assertEqual((body,proof),exact_binding(self.b,p.owner,"RING_1",m["instance"],1))
+        with self.assertRaises(Refused):exact_binding(self.b,p.owner,"RING_2",m["instance"],1)
+        self.s.db.execute("UPDATE owner_operation SET tag=? WHERE nonce=?",(b'e'*32,p.nonce))
+        with self.assertRaises(Refused):exact_binding(self.b,p.owner,"RING_1",m["instance"],1)
     def test_joint_order_and_lost_ack(self):
         p,m,raw,tag=self.plan();self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed)
         self.h.durable=False
@@ -49,6 +63,12 @@ class BridgeTest(unittest.TestCase):
         self.h.durable=True;a,b,permit=self.b.accept(p,raw,tag)
         self.assertEqual((a,b),("replay","settled"));self.assertIsNotNone(permit)
         self.assertEqual(self.b.accept(p,raw,tag)[:2],("replay","replay"))
+    def test_delayed_dispatch_uses_actual_signed_tick(self):
+        p,m,raw,tag=self.plan(7);self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed+4)
+        old=canonical(dict(m,nativeFileSha="c"*64));oldtag=mac(GEAR,GDOMAIN+old,"sha256")
+        with self.assertRaises(Refused):self.b.accept(p,old,oldtag)
+        self.assertEqual(self.b.accept(p,raw,tag)[:2],("settled","settled"))
+        self.assertEqual(self.g._db.execute("SELECT tick FROM stage33_gear_owners").fetchone()[0],p.observed+7)
     def test_unstarted_and_bad_intent(self):
         p,m,raw,tag=self.plan()
         with self.assertRaises(Refused):self.b.accept(p,raw,tag)

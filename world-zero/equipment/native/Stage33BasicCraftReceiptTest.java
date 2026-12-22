@@ -49,6 +49,7 @@ final class Stage33BasicCraftReceiptTest{
         var plan=Stage33BasicCraftReceipt.planSha(mark);need(Stage33GearOperationReceipt.hash(plan));
         System.out.println("Basic craft golden plan="+plan+" output="+fingerprint+" receipt="+java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Stage33BasicCraftReceipt.canonical(mark,"e".repeat(64)))));
         System.out.println("Basic craft golden body="+new String(Stage33BasicCraftReceipt.canonical(mark,"e".repeat(64)),java.nio.charset.StandardCharsets.US_ASCII));
+        System.out.println("Basic craft committed body="+new String(Stage33BasicCraftReceipt.committedCanonical(mark,"e".repeat(64),mark.detail().tick()+7),java.nio.charset.StandardCharsets.US_ASCII));
         need(Stage33BasicCraftWriter.candidate(false,null,null,null,null,null,null,null,null,null)==null);
         try{Stage33BasicCraftWriter.candidate(true,"a".repeat(64),null,null,virtual,receipt,recipes,gear,key,key);throw new AssertionError("unreviewed basic writer mounted");}catch(IllegalStateException expectedRefused){n++;}
         System.out.println("PASS "+n+" exact basic craft Fabric same-file native receipt, output identity and 64-bit tick; native writer OFF");

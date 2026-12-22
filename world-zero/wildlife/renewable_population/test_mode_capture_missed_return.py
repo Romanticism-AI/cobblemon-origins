@@ -1,6 +1,6 @@
 """Actual v9 paid debit + v8 shared returned stock settlement -> distinct V2
 wildlife missed terminal and saved absence. All native artifact bytes fixtures."""
-import gzip,hmac,json,tempfile,sys,unittest
+import gzip,hmac,json,tempfile,sys,unittest,os,subprocess
 from pathlib import Path
 from uuid import UUID
 from hashlib import sha256
@@ -33,10 +33,12 @@ def sign(sc,kind,e,g=None,b=None):
     return ModeEnvelope(hmac.digest(N,raw,'sha256'),rg,hmac.digest(R,rg,'sha256') if rg else None,bg,hmac.digest(K,bg,'sha256') if bg else None)
 @unittest.skipUnless(SCHEMA=='origins/capture-supply-ledger/9/cb094-v2-paid-native-debit','exact v9 native stock fixture optional')
 class Cases(unittest.TestCase):
-    def exercise(self,stock,prior,raw,tag):
+    def exercise(self,stock,prior,raw,tag,online=False):
         sc=CaptureStageScope(UUID(prior.deployment),UUID(prior.world));authority=CaptureModeAuthority(fx.F,N,R,K);f=json.loads(raw)[1];site=authority.slots[f['slot']]
         v=CaptureStockTerminalVerifier(stock,stock._debit_authority);saved=ModeCaptureSavedAbsenceAuthority(*SAVED)
-        oo=ModeOutcomeAuthority(*OUT,capture_stock=v,capture_saved=saved)
+        from mode_capture_online_saved import ModeCaptureOnlineSavedAuthority
+        online_authority=ModeCaptureOnlineSavedAuthority(saved,b'X'*32,b'Y'*32) if online else None
+        oo=ModeOutcomeAuthority(*OUT,capture_stock=v,capture_saved=saved,capture_online=online_authority)
         with tempfile.TemporaryDirectory() as temp:
             base=Path(temp);db=base/'db';db.mkdir(mode=0o700);spool=base/'spool';spool.mkdir(mode=0o700);world=base/'world';world.mkdir(mode=0o700);(world/'entities').mkdir()
             ns=dict(slots=sorted(authority.slots),candidateRates=POLICY,namespace=NAME)
@@ -75,8 +77,23 @@ class Cases(unittest.TestCase):
                 manifest=snapshot_json(dict(schema=MANIFEST,scope=sc.fields(),flush=fs,fields=fields,levelSha256=sha256(lvl).hexdigest(),entityRegions={'entities/r.0.0.mca':sha256(ep.read_bytes()).hexdigest()},storagePrimaries=pins));mt=hmac.digest(SAVED[1],manifest,'sha256')
                 follow=dict(schema=REMOVAL,scope=sc.fields(),slot=site.slot,generation=1,entity=entity.hex,pokemon=mon.hex,actor=actor.hex,terminalSerial=terminal,session=session.hex,observedTick=tick+1,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha='a'*64)
                 rr=canonical(follow);rs=sha256(rr).hexdigest();rt=hmac.digest(SAVED[3],rr,'sha256')
-                put('EXACT_MISSED_ORIGINAL_REMOVAL',follow,rt,rs)
-                self.assertGreater(retire_from_spool(pop,site.slot,1,world,spool,manifest,mt,fs,rs,OUT[2]),st)
+                native_cp=os.getenv('ORIGINS_MISSED_NATIVE_CP')
+                if native_cp:
+                    # Actual Java detached opaque native missed token/permit
+                    # signed wire and worker publications, against real v9 row.
+                    fixture=base/'missed-wire.json';fixture.write_bytes(canonical(dict(evidence=f,missProof=serial,missTag=tag.hex(),permitPayload=permit.payload.hex(),permitTag=permit.tag.hex())))
+                    source=base/'native-source';source.mkdir(mode=0o700)
+                    result=subprocess.check_output(['java','-ea','-cp',native_cp,'origins.nativeproof.ModeCaptureMissedNativeWireTest',str(fixture),str(source),str(spool)],text=True,timeout=20)
+                    out=dict(line.split('=',1) for line in result.splitlines() if line.startswith(('removal=','flush=')))
+                    self.assertEqual(out['flush'],fs);rs=out['removal']
+                    self.assertTrue((spool/(rs+'.receipt')).is_file())
+                else:put('EXACT_MISSED_ORIGINAL_REMOVAL',follow,rt,rs)
+                if online:
+                    from mode_capture_online_saved import export_live,retire_online_from_spool,STAGE
+                    stat=world.stat();stage=canonical([STAGE,dict(scope={k:v for k,v in sc.fields().items() if k!='modeSchema'},rootPathSha=sha256(str(world).encode()).hexdigest(),rootDevice=str(stat.st_dev),rootInode=str(stat.st_ino),orderedEnabled=['vanilla'],issuedTick=st-1,expiresTick=st+5)])
+                    export=base/'online';sk=b'Z'*32;manifest,mt=export_live(online_authority,sc,world,export,spool,fs,stage,hmac.digest(sk,stage,'sha256'),sk,st)
+                    self.assertGreater(retire_online_from_spool(pop,site.slot,1,export,spool,manifest,mt,fs,(rs,),OUT[2]),st)
+                else:self.assertGreater(retire_from_spool(pop,site.slot,1,world,spool,manifest,mt,fs,rs,OUT[2]),st)
                 self.assertEqual(pop.snapshot(site.slot)['state'],'COOLDOWN')
                 from mode_capture_spawn_ack import signed_capture_retirement
                 bs=pop.db.execute('SELECT insert_serial FROM generations').fetchone()[0]
@@ -99,7 +116,7 @@ class Cases(unittest.TestCase):
                 with patch.object(f,'settle',gated):
                     super().after_first_throw(f,j,host,prior,rev,tag,settle_tag)
                 row=j.db.execute('SELECT proof FROM missed_returns WHERE prior_throw=?',(prior.nonce,)).fetchone();d=json.loads(row[0])
-                outer.exercise(j,prior,bytes.fromhex(d['miss']),bytes.fromhex(d['missTag']));seen.append(True)
+                outer.exercise(j,prior,bytes.fromhex(d['miss']),bytes.fromhex(d['missTag']));outer.exercise(j,prior,bytes.fromhex(d['miss']),bytes.fromhex(d['missTag']),online=True);seen.append(True)
         def seat(slot,generation,scope,fingerprint,paid,witness):
             sites,_=read_policy(fx.F);return Seat(slot,1,scope,fingerprint,paid,sites[slot].witness)
         orig=CaptureSupplySignedDebit.bind_paid_throw_target;seen_binding=set()

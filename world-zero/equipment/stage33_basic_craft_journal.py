@@ -96,8 +96,8 @@ class BasicCraftJournal(IssuanceSlots):
         need(row is not None,"unknown basic craft");m=strict(row[0]);self._check(m);return m,row[1]
     def settle_basic(self,raw,tag):
         need(type(raw) is bytes and 0<len(raw)<=4096 and type(tag) is bytes and len(tag)==32 and compare_digest(tag,mac(self._key,DOMAIN+raw,'sha256')),"unverified basic native craft receipt")
-        body=strict(raw);need(set(body)==FIELDS|{'nativeFileSha'} and hash_ok(body['nativeFileSha']),"missing exact native saved file")
-        m=dict(body);file=m.pop('nativeFileSha');item=self._check(m);owner,serial=item.owner.hex,item.instance.hex;n=uuid(m['nonce']).hex
+        body=strict(raw);need(set(body)==FIELDS|{'nativeFileSha','committedTick'} and hash_ok(body['nativeFileSha']),"missing exact native saved file")
+        m=dict(body);file=m.pop('nativeFileSha');committed=m.pop('committedTick');need(sane(committed,m['tick'],min(2**63-1,m['tick']+40)),'invalid actual native basic commit clock');item=self._check(m);owner,serial=item.owner.hex,item.instance.hex;n=uuid(m['nonce']).hex
         with self._txn():
             row=self._row(m)
             if row[1]=='settled':
@@ -113,7 +113,7 @@ class BasicCraftJournal(IssuanceSlots):
             self._db.execute("UPDATE basic_craft_orders SET state='settled',native_file=?,receipt=?,tag=? WHERE nonce=?",(file,raw,tag,n))
             self._db.execute('INSERT INTO gear_title VALUES(?,?,?,?,?,NULL)',(serial,owner,1,item.identity_evidence,title_canonical(item).decode()))
             self._db.execute('INSERT INTO gear_title_history VALUES(?,?,?,?,?)',(serial,1,owner,item.identity_evidence,file))
-            self._db.execute('UPDATE basic_craft_revision SET revision=?,tick=? WHERE owner=?',(m['revision'],m['tick'],owner))
+            self._db.execute('UPDATE basic_craft_revision SET revision=?,tick=? WHERE owner=?',(m['revision'],committed,owner))
             self._db.execute("INSERT INTO basic_craft_paid_xp VALUES(?,?,?,?,?,?,'HELD')",(n,owner,m['item'],m['profession'],amount,int(first)))
         return 'settled'
     def held_xp(self,owner):

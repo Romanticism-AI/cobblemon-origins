@@ -30,12 +30,12 @@ class Test(unittest.TestCase):
         self.s=OwnerFenceJournal(root/'owner.db',str(u(1)),str(u(2)),KEYS,b'z'*32,self.h)
         self.b=BasicCraftBridge(self.s,self.j,KEYS['GEAR_CRAFT']);self.h.bridge=self.b
     def tearDown(self):self.s.close();self.j.close();self.temp.cleanup()
-    def plan(self,nonce=5,serial=6,revision=1,tick=2**33+3,file='e',fingerprint='f'):
+    def plan(self,nonce=5,serial=6,revision=1,tick=2**33+3,file='e',fingerprint='f',delay=0):
         m=dict(schema=CS,owner=str(u(3)),session=str(u(4)),world=str(u(1)),deployment=str(u(2)),nonce=str(u(nonce)),stage=GSTAGE,geometry=GEOMETRY,
             item='origins_equipment:articuno/frostpine_fur_hood',realm='Articuno',profession='Artisan',rank=2,requestedGrade=2,actualGrade=2,outputSlot=0,
             serial=str(u(serial)),tick=tick,revision=revision,before='a'*64,after='b'*64,recipeIndex=RECIPE_INDEX,outputFingerprint=fingerprint*64)
         p=Plan(str(u(1)),str(u(2)),str(u(3)),str(u(4)),str(u(nonce)),'GEAR_CRAFT',revision,tick,tick+80,self.b.intent(m))
-        raw=canonical(dict(m,nativeFileSha=file*64));return p,m,raw,digest(NATIVE,CD+raw,'sha256')
+        raw=canonical(dict(m,nativeFileSha=file*64,committedTick=m["tick"]+delay));return p,m,raw,digest(NATIVE,CD+raw,'sha256')
     def test_actual_java_golden_if_supplied(self):
         rawpath=os.getenv('ORIGINS_BASIC_CRAFT_JAVA_GOLDEN')
         if not rawpath:self.skipTest('actual detached Java receipt not supplied')
@@ -44,6 +44,8 @@ class Test(unittest.TestCase):
         m=json.loads(raw);m.pop('nativeFileSha')
         self.assertEqual(sha256(canonical(m)).hexdigest(),'68a073eee3a627d590dc7b2c1ab4030da6b4ee2f999f677bd4afbe0ca29a931f')
         item=self.j.book.check(m,u(3),u(4));self.assertEqual(item.identity_evidence,'0327b8704151714909f0c8300080281033411990d98abc5e270af6b83ff85d58')
+        committed=next(r.split('Basic craft committed body=',1)[1] for r in Path(rawpath).read_text().splitlines() if 'Basic craft committed body=' in r).encode('ascii')
+        self.assertEqual(committed,canonical(dict(m,nativeFileSha='e'*64,committedTick=m['tick']+7)))
     def test_exact_title_xp_once_and_recovery(self):
         p,m,raw,tag=self.plan();self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed)
         self.h.durable=False
@@ -73,6 +75,14 @@ class Test(unittest.TestCase):
         self.j._db.execute("UPDATE basic_craft_paid_xp SET amount=3 WHERE nonce=?",(u(7).hex,))
         self.s.db.execute("UPDATE owner_operation SET tag=? WHERE nonce=?",(b'a'*32,str(u(7))))
         with self.assertRaises(Refused):project(self.b,p.owner)
+    def test_delayed_craft_actual_native_commit(self):
+        p,m,raw,tag=self.plan(delay=8);self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed+4)
+        old=canonical(dict(m,nativeFileSha="e"*64));oldtag=digest(NATIVE,CD+old,"sha256")
+        with self.assertRaises(Refused):self.b.accept(p,old,oldtag)
+        self.assertEqual(self.b.accept(p,raw,tag)[:2],("settled","settled"))
+        from stage33_basic_profession_progress import project
+        self.assertEqual(project(self.b,p.owner).xp,(6,0,0))
+        self.assertEqual(self.j._db.execute("SELECT tick FROM basic_craft_revision").fetchone()[0],p.observed+8)
     def test_refuses_wrong_owner_and_file_reuse(self):
         p,m,raw,tag=self.plan();self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed)
         with self.assertRaises(Refused):self.b.accept(p,raw,b'k'*32)

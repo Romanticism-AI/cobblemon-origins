@@ -112,6 +112,8 @@ jobs:
           python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
           python3 -B world-zero/runtime/test_stage33_basic_craft_bridge.py
           python3 -B world-zero/runtime/test_stage33_nine_talent_bridge.py
+          python3 -B world-zero/runtime/test_stage33_basic_rank_authority.py
+          python3 -B world-zero/encounters/test_native_stage33_rewards.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_drop_lane_bridge.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_hunt_xp_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py

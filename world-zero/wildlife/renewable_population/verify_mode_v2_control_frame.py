@@ -18,7 +18,7 @@ def main():
         row=t.x.db.execute("SELECT ball_payload,ball_tag FROM capture_preparations WHERE slot=?",(t.other.slot,)).fetchone();paid=Ack(row[0],row[1]);p=json.loads(row[0])
         selection=canonical([SELECTION,p,2,'RESERVED',110,130]);selection=Ack(selection,hmac.digest(b'k'*32,selection,'sha256'))
         proj=canonical(['ORIGINS-STAGE33-DURABLE-REGIONAL-PROJECTION-V1',dict(scope=sc,actor=uid(40).hex,session=uid(41).hex,realm='Zapdos',characterLevel=7,regionalMilestoneLevel=6,observed=110,nativeRegionalProofSha='a'*64)])
-        records=dict(projections=[Ack(proj,hmac.digest(b'h'*32,proj,'sha256'))],slots=[signed_slot_view(t.x,t.slot.slot,ORDINARY,'BOUND',110,130,6000,b'd'*32),signed_slot_view(t.x,t.other.slot,CAPTURE,'BOUND',110,130,6000,b'd'*32)],paid=[paid],stock=[selection],captureWitnesses=[witness],ordinaryRetired=[],captureRetired=[],failedRemoval=[],missedRemoval=[])
+        records=dict(projections=[Ack(proj,hmac.digest(b'h'*32,proj,'sha256'))],slots=[signed_slot_view(t.x,t.slot.slot,ORDINARY,'BOUND',110,130,6000,b'd'*32),signed_slot_view(t.x,t.other.slot,CAPTURE,'BOUND',110,130,6000,b'd'*32)],paid=[paid],stock=[selection],stockPreviews=[],captureWitnesses=[witness],ordinaryRetired=[],captureRetired=[],failedRemoval=[],missedRemoval=[])
         root=t.path/'frames';root.mkdir(mode=0o700);good=publish_control_frame(t.x,root,epoch,st,records,b'x'*32,b'e'*32)
         assert good==publish_control_frame(t.x,root,epoch,st,records,b'x'*32,b'e'*32)
         badroot=t.path/'badframes';badroot.mkdir(mode=0o700);bad=badroot/good.name;data=json.loads(good.read_bytes());data['tag']='0'*64;bad.write_bytes(canonical(data));bad.chmod(0o600)

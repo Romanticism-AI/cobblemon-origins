@@ -20,13 +20,13 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     static final String P="SAFE_NATIVE_SPAWN_PREPARE",CP="SAFE_NATIVE_CAPTURE_PREPARE",B="EXACT_NATIVE_ADD_AND_LOAD",
         CLAIM="FIRST_NATIVE_ENGAGEMENT",START="ACTUAL_NATIVE_BATTLE_ACCEPTED",TERM="EXACT_NATIVE_TERMINAL",
         IDLE="NATIVE_ORIGINAL_STILL_ALIVE_IDLE",CAPTURED="EXACT_NATIVE_CAPTURE_TERMINAL",FAILED="EXACT_NATIVE_CAPTURE_FAILED",
-        MISS="MISSED_NATIVE_RETURN_PICKUP",FLUSH="NATIVE_SAVE_FLUSH",CAPTURE_FLUSH="NATIVE_CAPTURE_SAVE_FLUSH",REMOVAL="EXACT_RELEASED_ORIGINAL_REMOVAL",RESTART="EXACT_CAPTURE_RESTART_READBACK",PAID_DEBIT="EXACT_NATIVE_PAID_DEBIT",MISS_REMOVAL="EXACT_MISSED_ORIGINAL_REMOVAL";
+        MISS="MISSED_NATIVE_RETURN_PICKUP",FLUSH="NATIVE_SAVE_FLUSH",CAPTURE_FLUSH="NATIVE_CAPTURE_SAVE_FLUSH",REMOVAL="EXACT_RELEASED_ORIGINAL_REMOVAL",RESTART="EXACT_CAPTURE_RESTART_READBACK",PAID_DEBIT="EXACT_NATIVE_PAID_DEBIT",MISS_REMOVAL="EXACT_MISSED_ORIGINAL_REMOVAL",PAID_PREVIEW="EXACT_NATIVE_PAID_PREVIEW",ONLINE_STORE="NATIVE_CAPTURE_ONLINE_STORE_SAVE";
     static final String ACK="ORIGINS-STAGE33-MODE-V2-WORKER-ACK-V1";
     private record Work(String kind,Object token){}
     private record Pending(Work work,String serial,String context,Map<String,Object> scope,Map<String,Object> fields){}
     private record Accepted(ModeOrdinarySpawnAck.Seal ordinary,ModeCaptureSpawnProof.AckSeal capture){}
     private final Path dir,evidence;private final FiftyRegionalAdmission.Scope scope;
-    private final SecretKey nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,captureFlushKey,removalKey,restartKey,debitKey;
+    private final SecretKey nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey,onlineStoreKey;
     private final ArrayBlockingQueue<Work> queue=new ArrayBlockingQueue<>(300);
     private final ConcurrentMap<Object,Boolean> submitted=new ConcurrentHashMap<>();
     private final ConcurrentMap<Object,Accepted> durable=new ConcurrentHashMap<>();
@@ -34,29 +34,43 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     private final Set<Object> claimedStarts=ConcurrentHashMap.newKeySet(),completedStarts=ConcurrentHashMap.newKeySet();
     private final AtomicBoolean closed=new AtomicBoolean(),poisoned=new AtomicBoolean();
     private final Thread thread;
-    private ModeV2ReceiptWorker(Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,SecretKey n,SecretKey r,SecretKey o,SecretKey c,SecretKey a,SecretKey l,SecretKey m,SecretKey f,SecretKey cf,SecretKey remove,SecretKey restart,SecretKey debit){
-        this.dir=dir;this.evidence=evidence;this.scope=scope;nativeKey=n;regionalKey=r;ordinaryOutcome=o;captureOutcome=c;lifecycleAck=a;ledgerAck=l;missKey=m;flushKey=f;captureFlushKey=cf;removalKey=remove;restartKey=restart;debitKey=debit;
+    private ModeV2ReceiptWorker(Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,SecretKey n,SecretKey r,SecretKey o,SecretKey c,SecretKey a,SecretKey l,SecretKey m,SecretKey f,SecretKey cf,SecretKey remove,SecretKey restart,SecretKey debit,SecretKey preview,SecretKey onlineStore){
+        this.dir=dir;this.evidence=evidence;this.scope=scope;nativeKey=n;regionalKey=r;ordinaryOutcome=o;captureOutcome=c;lifecycleAck=a;ledgerAck=l;missKey=m;flushKey=f;captureFlushKey=cf;removalKey=remove;restartKey=restart;debitKey=debit;previewKey=preview;onlineStoreKey=onlineStore;
         thread=new Thread(this::run,"origins-stage33-mode-v2-proof-worker");thread.setDaemon(true);
     }
     public static ModeV2ReceiptWorker open(boolean independentlyReviewed,Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,
             SecretKey nativeKey,SecretKey regionalKey,SecretKey ordinaryOutcome,SecretKey captureOutcome,SecretKey lifecycleAck,SecretKey ledgerAck,SecretKey missKey,SecretKey flushKey)throws IOException{
         if(!independentlyReviewed||scope==null||!scope.exact()||!ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey)
             ||!safeDirectory(dir)||!safeDirectory(evidence)||dir.equals(evidence))return null;
-        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,null,null,null,null);
+        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,null,null,null,null,null,null);
         out.thread.start();return out;
     }
     public static ModeV2ReceiptWorker openCaptureSave(boolean independentlyReviewed,Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,
             SecretKey nativeKey,SecretKey regionalKey,SecretKey ordinaryOutcome,SecretKey captureOutcome,SecretKey lifecycleAck,SecretKey ledgerAck,SecretKey missKey,SecretKey ordinaryFlushKey,SecretKey captureFlushKey,SecretKey removalKey,SecretKey restartKey)throws IOException{
         if(!independentlyReviewed||scope==null||!scope.exact()||!ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey)
             ||!safeDirectory(dir)||!safeDirectory(evidence)||dir.equals(evidence))return null;
-        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,null);
+        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,null,null,null);
         out.thread.start();return out;
     }
     public static ModeV2ReceiptWorker openCaptureStock(boolean independentlyReviewed,Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,
             SecretKey nativeKey,SecretKey regionalKey,SecretKey ordinaryOutcome,SecretKey captureOutcome,SecretKey lifecycleAck,SecretKey ledgerAck,SecretKey missKey,SecretKey ordinaryFlushKey,SecretKey captureFlushKey,SecretKey removalKey,SecretKey restartKey,SecretKey debitKey)throws IOException{
         if(!independentlyReviewed||scope==null||!scope.exact()||!ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey)
             ||!safeDirectory(dir)||!safeDirectory(evidence)||dir.equals(evidence))return null;
-        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey);
+        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey,null,null);
+        out.thread.start();return out;
+    }
+    public static ModeV2ReceiptWorker openCaptureRuntime(boolean independentlyReviewed,Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,
+            SecretKey nativeKey,SecretKey regionalKey,SecretKey ordinaryOutcome,SecretKey captureOutcome,SecretKey lifecycleAck,SecretKey ledgerAck,SecretKey missKey,SecretKey ordinaryFlushKey,SecretKey captureFlushKey,SecretKey removalKey,SecretKey restartKey,SecretKey debitKey,SecretKey previewKey)throws IOException{
+        if(!independentlyReviewed||scope==null||!scope.exact()||!ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey)
+            ||!safeDirectory(dir)||!safeDirectory(evidence)||dir.equals(evidence))return null;
+        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey,null);
+        out.thread.start();return out;
+    }
+    public static ModeV2ReceiptWorker openCaptureOnlineRuntime(boolean independentlyReviewed,Path dir,Path evidence,FiftyRegionalAdmission.Scope scope,
+            SecretKey nativeKey,SecretKey regionalKey,SecretKey ordinaryOutcome,SecretKey captureOutcome,SecretKey lifecycleAck,SecretKey ledgerAck,SecretKey missKey,SecretKey ordinaryFlushKey,SecretKey captureFlushKey,SecretKey removalKey,SecretKey restartKey,SecretKey debitKey,SecretKey previewKey,SecretKey onlineStoreKey)throws IOException{
+        if(!independentlyReviewed||scope==null||!scope.exact()||!ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey,onlineStoreKey)
+            ||!safeDirectory(dir)||!safeDirectory(evidence)||dir.equals(evidence))return null;
+        var out=new ModeV2ReceiptWorker(dir,evidence,scope,nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,ordinaryFlushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey,onlineStoreKey);
         out.thread.start();return out;
     }
     private static boolean safeDirectory(Path dir)throws IOException{
@@ -66,7 +80,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     boolean exactScope(FiftyRegionalAdmission.Scope s){return scope.equals(s)&&!closed.get()&&!poisoned.get()&&ModeCaptureSpawnProof.key(debitKey);}
     boolean independentNativeHostKeys(SecretKey stage,SecretKey scheduler,SecretKey ball,SecretKey ledger,SecretKey witness,SecretKey epoch){
         return ModeCaptureSpawnProof.key(ledger)&&MessageDigest.isEqual(ledgerAck.getEncoded(),ledger.getEncoded())
-            &&ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,captureFlushKey,removalKey,restartKey,debitKey,stage,scheduler,ball,witness,epoch);
+            &&ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,captureFlushKey,removalKey,restartKey,debitKey,previewKey,onlineStoreKey,stage,scheduler,ball,witness,epoch);
     }
     private Map<String,Object> scopeFields(){return ModeCaptureNativeObserver.modeScope(scope);}
     public boolean submitPrepared(ModeOrdinarySpawnHost.Prepared p){return p!=null&&scopeFields().equals(p.receiptScope())&&submit(new Work(P,p));}
@@ -81,6 +95,8 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     public boolean submitCapture(ModeCaptureNativeObserver.Token x){return x!=null&&scopeFields().equals(x.receiptScope())&&submit(new Work(x.receiptKind(),x));}
     public boolean submitMiss(ModeCaptureNativeObserver.MissToken x){return x!=null&&scopeFields().equals(x.evidence().get("scope"))&&submit(new Work(MISS,x));}
     public boolean submitFlush(ModeOrdinaryNativeSaveBoundary.FlushToken x){return x!=null&&scopeFields().equals(x.receiptScope())&&submit(new Work(FLUSH,x));}
+    public boolean submitOnlineStore(ModeCaptureOnlineStoreWitness.Token x){return ModeCaptureSpawnProof.key(onlineStoreKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(ONLINE_STORE,x));}
+    public boolean submitPaidPreview(ModeCapturePaidPreview.Token x){return ModeCaptureSpawnProof.key(previewKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(PAID_PREVIEW,x));}
     public boolean submitPaidDebit(ModeCaptureNativeObserver.PaidDebitToken x){return ModeCaptureSpawnProof.key(debitKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(PAID_DEBIT,x));}
     public boolean submitMissRemoval(ModeCaptureNativeObserver.MissRemovalToken x){return ModeCaptureSpawnProof.key(removalKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(MISS_REMOVAL,x));}
     public boolean submitRemoval(ModeCaptureNativeObserver.RemovalToken x){return ModeCaptureSpawnProof.key(removalKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(REMOVAL,x));}
@@ -140,6 +156,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
         if(x instanceof ModeCaptureNativeObserver.Token p)return p.receiptFields();
         if(x instanceof ModeCaptureNativeObserver.MissToken p)return p.evidence();
         if(x instanceof ModeCaptureNativeObserver.RemovalToken p)return p.fields();
+        if(x instanceof ModeCaptureOnlineStoreWitness.Token p)return p.fields();
         if(x instanceof ModeCaptureNativeObserver.MissRemovalToken p)return p.fields();
         if(x instanceof ModeCaptureNativeObserver.PaidDebitToken p)return p.fields();
         if(x instanceof ModeCaptureNativeSaveBoundary.FlushToken p)return p.receiptFields();
@@ -190,6 +207,16 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
             if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("miss evidence scope unavailable");
             RenewableNativeReceiptSpool.publishModeV2Exact(evidence,x.proofSha(),envelope(MISS,sc,f,n,null,null,null,null));
             return null; // no mode-ledger ACK, no refund/retirement
+        }else if(w.token instanceof ModeCaptureOnlineStoreWitness.Token x){
+            sc=scopeFields();f=x.fields();n=x.seal(onlineStoreKey);
+            if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("online native store completion scope unavailable");
+            RenewableNativeReceiptSpool.publishModeV2Exact(evidence,x.proofSha(),envelope(ONLINE_STORE,sc,f,n,null,null,null,null));
+            return null;
+        }else if(w.token instanceof ModeCapturePaidPreview.Token x){
+            sc=scopeFields();f=x.fields();n=x.seal(previewKey);
+            if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("capture native paid preview scope unavailable");
+            RenewableNativeReceiptSpool.publishModeV2Exact(evidence,x.proofSha(),envelope(PAID_PREVIEW,sc,f,n,null,null,null,null));
+            return null;
         }else if(w.token instanceof ModeCaptureNativeObserver.PaidDebitToken x){
             sc=scopeFields();f=x.fields();n=x.seal(debitKey);
             if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("capture actual paid debit evidence scope unavailable");

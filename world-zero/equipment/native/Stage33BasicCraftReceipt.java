@@ -42,9 +42,18 @@ final class Stage33BasicCraftReceipt {
             !prior.scope.nonce().equals(next.scope.nonce())&&!prior.detail.serial.equals(next.detail.serial)&&prior.detail.revision<Long.MAX_VALUE&&prior.detail.revision+1==next.detail.revision&&prior.detail.tick<=next.detail.tick;
     }
     static Projection project(Mark m,Stage33GearSlotProjection.Snapshot before,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,class_7225.class_7874 registry,SecretKey quality){
+        return projectInternal(m,before,recipes,gear,registry,quality,null);
+    }
+    /** Explicit separate projection only; legacy writer continues calling plain project. Native title fingerprint must
+     * match issued visual output (including trim/CMD), not a plain output or an unrelated visual profile. */
+    static Projection projectVisual(Mark m,Stage33GearSlotProjection.Snapshot before,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,class_7225.class_7874 registry,SecretKey quality,Stage33BasicVisualStackFactory.Seat visuals){
+        if(!valid(m)||visuals==null||!visuals.accepts(gear)||!visuals.matches(m.scope.owner(),m.scope.session(),registry))return null;
+        return projectInternal(m,before,recipes,gear,registry,quality,visuals);
+    }
+    private static Projection projectInternal(Mark m,Stage33GearSlotProjection.Snapshot before,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,class_7225.class_7874 registry,SecretKey quality,Stage33BasicVisualStackFactory.Seat visuals){
         if(!valid(m)||before==null||!m.scope.owner().equals(before.owner())||!m.detail.before.equals(Stage33GearOperationReceipt.digest(before,registry)))return null;
         var d=m.detail;var q=new Stage33BasicCraftProjection.Request(m.scope.owner(),d.serial,d.item,d.realm,d.profession,d.rank,d.requestedGrade);
-        var p=Stage33BasicCraftProjection.project(recipes,gear,q,before,quality);
+        var p=visuals==null?Stage33BasicCraftProjection.project(recipes,gear,q,before,quality):Stage33BasicCraftProjection.projectVisual(recipes,gear,q,before,quality,visuals);
         if(p==null||p.outputSlot()!=d.outputSlot||p.grade()!=d.actualGrade||!d.outputFingerprint.equals(Stage33GearOperationReceipt.itemDigest(p.output(),registry)))return null;
         var expected=new Stage33GearSlotProjection.Snapshot(before.owner(),before.selected(),p.inventory(),before.virtual());
         return d.after.equals(Stage33GearOperationReceipt.digest(expected,registry))?new Projection(expected,p.output(),p.outputSlot(),p.grade()):null;
@@ -75,6 +84,12 @@ final class Stage33BasicCraftReceipt {
         fields.put("stage",s.stage());fields.put("geometry",s.geometry());fields.put("item",d.item);fields.put("realm",d.realm);fields.put("profession",d.profession);fields.put("rank",d.rank);fields.put("requestedGrade",d.requestedGrade);
         fields.put("actualGrade",d.actualGrade);fields.put("outputSlot",d.outputSlot);fields.put("serial",d.serial.toString());fields.put("tick",d.tick);fields.put("revision",d.revision);fields.put("before",d.before);fields.put("after",d.after);fields.put("recipeIndex",d.recipeIndex);fields.put("outputFingerprint",d.outputFingerprint);
         if(fileSha!=null)fields.put("nativeFileSha",fileSha);return new Gson().toJson(fields).getBytes(StandardCharsets.US_ASCII);
+    }
+    static byte[] committedCanonical(Mark m,String fileSha,long committedTick){
+        if(!Stage33GearOperationReceipt.hash(fileSha)||committedTick<m.detail.tick||committedTick-m.detail.tick>40)throw new IllegalArgumentException("invalid actual basic craft commit clock");
+        var raw=new String(canonical(m,fileSha),StandardCharsets.US_ASCII);
+        var json=com.google.gson.JsonParser.parseString(raw).getAsJsonObject();json.addProperty("committedTick",committedTick);
+        var sorted=new TreeMap<String,com.google.gson.JsonElement>();json.entrySet().forEach(e->sorted.put(e.getKey(),e.getValue()));return new Gson().toJson(sorted).getBytes(StandardCharsets.US_ASCII);
     }
     static String planSha(Mark m){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical(m,null)));}catch(Exception e){return null;}}
     private Stage33BasicCraftReceipt(){}

@@ -47,7 +47,8 @@ public final class BasicAllNativeModelAudit {
     need(occupied.add(code)&&occupied.add(code+1)&&r.get("fallback").getAsInt()==code+1,"exact pair codes");
     String path=str(r,"modelFile"),tex=str(r,"textureFile");need(sha(bytes(pack,path)).equals(str(r,"modelSHA256"))&&sha(bytes(pack,tex)).equals(str(r,"textureSHA256")),"exact file hashes");
     var ob=parse.invoke(null,text(pack,path));int n=((List<?>)elems.invoke(ob)).size();need(n==r.get("cuboids").getAsInt()&&overrides(ob,type).isEmpty(),"native model shape");
-    var model=JsonParser.parseString(text(pack,path)).getAsJsonObject();String texRef=tex.substring(7,tex.indexOf("/textures/"))+":"+tex.substring(tex.indexOf("/textures/")+10,tex.length()-4);
+    var model=JsonParser.parseString(text(pack,path)).getAsJsonObject();
+    if(!r.get("blockingPose").isJsonNull()){var block=r.getAsJsonObject("blockingPose");String file=str(block,"file");need(sha(bytes(pack,file)).equals(str(block,"sha256")),"exact shield raised file");var b=parse.invoke(null,text(pack,file));need(((List<?>)elems.invoke(b)).size()==n&&overrides(b,type).isEmpty(),"exact native shield raised cuboids");var raised=JsonParser.parseString(text(pack,file)).getAsJsonObject();need(model.get("elements").equals(raised.get("elements"))&&model.get("textures").equals(raised.get("textures"))&&!model.get("display").equals(raised.get("display")),"shield geometry preserved, different pose");}String texRef=tex.substring(7,tex.indexOf("/textures/"))+":"+tex.substring(tex.indexOf("/textures/")+10,tex.length()-4);
     for(String k:model.getAsJsonObject("textures").keySet())need(resolve(ob,type,k).equals(texRef),"actual resolved texture");
     var image=ImageIO.read(pack.getInputStream(pack.getEntry(tex)));need(image!=null&&(n>0||image.getColorModel().hasAlpha()),"texture native alpha");
     String reference=str(r,"referenceIconFile");byte[] original=bytes(pack,reference);need(sha(original).equals(str(r,"sourceOriginalInventoryPNG")),"original inventory reference PNG");
@@ -62,7 +63,7 @@ public final class BasicAllNativeModelAudit {
     }else{need(str(r,"mode").equals("model"),"3D model");models++;cubes+=n;}
     byCarrier.computeIfAbsent(str(r,"carrier").substring(10),k->new ArrayList<>()).add(r);
    }
-   need(models==45&&flat==81&&cubes==703&&byCarrier.size()==6,"roster counts");
+   need(models==54&&flat==72&&cubes==891&&byCarrier.size()==6,"roster counts");
    for(var e:byCarrier.entrySet()){
     String c=e.getKey(),path="assets/minecraft/models/item/"+c+".json";var receipt=doc.getAsJsonObject("carrierReceipts").getAsJsonObject(c);
     need(sha(bytes(stock,path)).equals(str(receipt,"stockSHA256"))&&sha(bytes(pack,str(receipt,"fallbackFile"))).equals(str(receipt,"fallbackSHA256")),"stock/fallback hashes");
@@ -77,7 +78,7 @@ public final class BasicAllNativeModelAudit {
      String defaultModel="origins_basic_all_review:item/fallback/"+c;
      String expect=select(stockOverrides,property,defaultModel);
      for(var r:e.getValue()){int code=r.get("code").getAsInt();var input=new HashMap<>(property);
-      input.put("minecraft:custom_model_data",(float)code);need(select(all,input,defaultModel).equals(str(r,"model")),"exact native selected candidate");
+      input.put("minecraft:custom_model_data",(float)code);String dest=str(r,"model");if(!r.get("blockingPose").isJsonNull()&&input.getOrDefault("minecraft:blocking",0f)>=1f)dest=str(r.getAsJsonObject("blockingPose"),"model");need(select(all,input,defaultModel).equals(dest),"exact native selected candidate");
       input.put("minecraft:custom_model_data",(float)(code+1));need(select(all,input,defaultModel).equals(expect),"exact native guarded fallback");tests+=2;
      }
     }

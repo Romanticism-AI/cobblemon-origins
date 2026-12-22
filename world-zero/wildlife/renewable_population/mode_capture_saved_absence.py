@@ -78,12 +78,12 @@ class ModeCaptureSavedAbsenceAuthority:
         if type(scope) is not CaptureStageScope or kind not in (SUCCESS,FAILURE,MISSED_SAVE) or type(x) is not CaptureSnapshot:return None
         try:return self._verify(kind,scope,e,x)
         except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError,zlib.error,struct.error):return None
-    def _verify(self,kind,scope,e,x,*,permit_only=False):
+    def _verify(self,kind,scope,e,x,*,permit_only=False,online=False,manifest_schema=MANIFEST):
         success=kind==SUCCESS;missed=kind==MISSED_SAVE;reason='NATIVE_CAPTURE' if success else MISSED_REASON if missed else 'NATIVE_CAPTURE_FAILED';sc=scope.fields()
         need(e['mode']=='CAPTURE_ONLY' and e['reason']==reason,'wrong capture mode/terminal')
         need(type(x.manifest) is bytes and 0<len(x.manifest)<4_000_000 and type(x.tag) is bytes and hmac.compare_digest(hmac.digest(self.keys[1],x.manifest,'sha256'),x.tag),'wrong independent stopped export seal')
-        m=json.loads(x.manifest);need(canonical(m)==x.manifest and set(m)=={'schema','scope','flush','fields','levelSha256','entityRegions','storagePrimaries'},'wrong capture stopped manifest')
-        need(m['schema']==MANIFEST and m['scope']==sc and hex64(m['levelSha256']),'wrong exact capture export scope')
+        m=json.loads(x.manifest);need(canonical(m)==x.manifest and set(m)==({'schema','scope','flush','fields','levelSha256','entityRegions','storagePrimaries'}|({'liveSource'} if online else set())),'wrong capture stopped manifest')
+        need(m['schema']==manifest_schema and m['scope']==sc and hex64(m['levelSha256']),'wrong exact capture export scope')
         f=m['fields'];ids=('slot','generation','entity','pokemon','terminal_serial','reason','saved_tick','capture_actor','capture_session','ball_reservation')
         need(set(f)==set(ids)|{'terminal_tick','boot'} and all(f[k]==e[k] for k in ids),'wrong capture original/terminal identity')
         need(all(hex32(f[k]) for k in ('entity','pokemon','boot','capture_actor','capture_session','ball_reservation')) and hex64(f['terminal_serial']) and type(f['terminal_tick']) is int and type(f['saved_tick']) is int and 0<=f['terminal_tick']<f['saved_tick']<=e['now'],'wrong capture saved clock')
@@ -113,13 +113,13 @@ class ModeCaptureSavedAbsenceAuthority:
                 need(len(seen)<=300_000,'unbounded storage members')
         need(len(matched)==(1 if success else 0),'native saved capture presence differs')
         where=matched[0] if success else 'ABSENT'
-        storage_proof=sha256(canonical([MANIFEST,sc,{k:f[k] for k in ids},pins,where])).hexdigest()
+        storage_proof=sha256(canonical([manifest_schema,sc,{k:f[k] for k in ids},pins,where])).hexdigest()
         manifest_sha=sha256(x.manifest).hexdigest();absence=sha256(x.manifest+x.tag).hexdigest()
         need(e['savedAbsenceProof']==absence and e['ownedStorageProof' if success else 'noOwnedStorageProof']==storage_proof,'wrong computed independent storage/absence digest')
         def stable():
             need(roster(root)==files and storage_roster(root)==primaries and all(_finger((root/n).stat())==pin for n,pin in fingerprints.items()) and _finger(root.stat())==_finger(before),'changed private stopped export')
         if permit_only:
-            need(success,'restart permission only for saved successful capture')
+            need(success or online,'restart permission only for saved successful capture')
             stable();return f,where,manifest_sha
 
         need(type(x.followup) is bytes and 0<len(x.followup)<8192 and type(x.followup_tag) is bytes and hmac.compare_digest(hmac.digest(self.keys[2 if success else 3],x.followup,'sha256'),x.followup_tag),'wrong independent actual restart/removal seal')

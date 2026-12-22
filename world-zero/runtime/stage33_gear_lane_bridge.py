@@ -47,11 +47,12 @@ class GearBridge:
     @staticmethod
     def _settlement(p,raw,tag,body):
         proof=sha256(b"origins/stage33-shared-gear-receipt/1\0"+raw+tag).hexdigest()
-        return Settlement(p,proof,body["nativeFileSha"],body["tick"])
+        return Settlement(p,proof,body["nativeFileSha"],body["committedTick"])
     def _receipt_binding(self,p,raw,tag):
         body=gear_strict(raw)
         need("nativeFileSha" in body and type(tag) is bytes and len(tag)==32,"missing signed gear saved receipt")
-        m=dict(body);m.pop("nativeFileSha");self._bind(p,m)
+        m=dict(body);m.pop("nativeFileSha");committed=m.pop("committedTick",None);self._bind(p,m)
+        need(type(committed) is int and m["tick"]<=committed<=min(m["tick"]+40,p.expires),"invalid actual native gear commit tick")
         return m,body,self._settlement(p,raw,tag,body)
     def durable_matches(self,s):
         """Independent host can use already-settled exact gear row to authorize shared release."""
@@ -68,7 +69,7 @@ class GearBridge:
         m,body,settlement=self._receipt_binding(p,raw,tag)
         # Verify and commit native equipment journal before asking the independent common fence to release.
         state=self.shared.outstanding(p.owner)
-        if state is not None:need(state[0]==p and state[1] in ("started","quarantined") and state[2]<=m["tick"],"common owner write not started")
+        if state is not None:need(state[0]==p and state[1] in ("started","quarantined") and state[2]<=settlement.settled_tick,"common owner write not started")
         else:
             # Lost acknowledgement can replay exactly after settlement, but not authorize a new move.
             need(self.durable_matches(settlement),"missing common started owner operation")

@@ -47,7 +47,7 @@ class Service:
 class Transition:
  before:Head;after:Head;gather:Mark|None;service:Service|None
  def nonce(self):return self.after.last_event
- def lane(self):return 'HARVEST' if self.gather else 'WORKSHOP' if self.service.kind=='ISSUE_STARTER' else 'FIELD_USE'
+ def lane(self):return 'HARVEST' if self.gather else 'TOOL_ISSUE' if self.service.kind=='ISSUE_STARTER' else 'FIELD_USE'
  def tick(self):return self.gather.paid.tick if self.gather else self.service.tick
 
 def gather_plan(book,before,paid):
@@ -101,7 +101,7 @@ def verify(t,scope,tick,wire,key):
 class Journal:
  def __init__(self,path,book,shared,gather_key,service_key,*,create=False):
   need(type(book) is Book and type(shared) is OwnerFenceJournal and all(type(k) is bytes and len(k)==32 and any(k) for k in (gather_key,service_key)) and len(set((gather_key,service_key,*shared.keys.values(),shared._coordinator)))==len(shared.keys)+3,'exact final gather source and distinct native receipt keys required')
-  self.book=book;self.shared=shared;self._keys={'HARVEST':gather_key,'WORKSHOP':service_key,'FIELD_USE':service_key};p=Path(path).absolute();need(not p.is_symlink(),'no journal symlink')
+  self.book=book;self.shared=shared;self._keys={'HARVEST':gather_key,'TOOL_ISSUE':service_key,'FIELD_USE':service_key};p=Path(path).absolute();need(not p.is_symlink(),'no journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private exact gathering ledger required')
   self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)

@@ -59,6 +59,8 @@ def snap(d):return Snapshot(progress_doc(d['progress']),tuple(Wear(**v) for v in
 def intent(raw):
  d=json.loads(raw);p=d['paid'];p['wear_before_vector']=tuple(Wear(**v) for v in p['wear_before_vector']);p['wear_after_vector']=tuple(Wear(**v) for v in p['wear_after_vector']);return Intent(Hit(**d['hit']),snap(d['before']),tuple(None if v is None else Cell(**v) for v in d['afterCells']),PaidGather(**p))
 class Coordinator:
+ _schema=SCHEMA
+ def _extra_init(self):pass
  def __init__(self,path,world,book,*,create=False):
   need(uid(world) and type(book) is Book,'exact final world and source required');self.world=world;self.book=book;p=Path(path).absolute();need(not p.is_symlink(),'no final ledger symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
@@ -67,11 +69,11 @@ class Coordinator:
    self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
    if create:
     with self.tx():
-     self.db.execute('CREATE TABLE meta(schema TEXT,world TEXT,last_tick INTEGER)');self.db.execute('INSERT INTO meta VALUES(?,?,0)',(SCHEMA,world));self.db.execute('CREATE TABLE owners(owner TEXT PRIMARY KEY,progress BLOB,wear BLOB)');self.db.execute('CREATE TABLE nodes(pool TEXT PRIMARY KEY,due INTEGER,holder TEXT,session TEXT,serial TEXT,marker TEXT,origin INTEGER,leaves INTEGER,hits INTEGER,last_tick INTEGER,quality INTEGER)');self.db.executemany('INSERT INTO nodes VALUES(?,0,NULL,NULL,NULL,NULL,0,0,0,0,1)',[(k,) for k in sorted({v.pool for v in book.sites.values()})]);self.db.execute('CREATE TABLE strikes(event TEXT PRIMARY KEY)');self.db.execute('CREATE TABLE cadence(owner TEXT,wear TEXT,next_tick INTEGER,PRIMARY KEY(owner,wear))');self.db.execute('CREATE TABLE orders(event TEXT PRIMARY KEY,owner TEXT,pool TEXT,phase TEXT,intent BLOB,mark BLOB,file_sha TEXT)');self.db.execute('CREATE UNIQUE INDEX unresolved_owner ON orders(owner) WHERE phase!="COMMITTED"');self.db.execute('CREATE UNIQUE INDEX unresolved_pool ON orders(pool) WHERE phase!="COMMITTED"')
+     self.db.execute('CREATE TABLE meta(schema TEXT,world TEXT,last_tick INTEGER)');self.db.execute('INSERT INTO meta VALUES(?,?,0)',(self._schema,world));self.db.execute('CREATE TABLE owners(owner TEXT PRIMARY KEY,progress BLOB,wear BLOB)');self.db.execute('CREATE TABLE nodes(pool TEXT PRIMARY KEY,due INTEGER,holder TEXT,session TEXT,serial TEXT,marker TEXT,origin INTEGER,leaves INTEGER,hits INTEGER,last_tick INTEGER,quality INTEGER)');self.db.executemany('INSERT INTO nodes VALUES(?,0,NULL,NULL,NULL,NULL,0,0,0,0,1)',[(k,) for k in sorted({v.pool for v in book.sites.values()})]);self.db.execute('CREATE TABLE strikes(event TEXT PRIMARY KEY)');self.db.execute('CREATE TABLE cadence(owner TEXT,wear TEXT,next_tick INTEGER,PRIMARY KEY(owner,wear))');self.db.execute('CREATE TABLE orders(event TEXT PRIMARY KEY,owner TEXT,pool TEXT,phase TEXT,intent BLOB,mark BLOB,file_sha TEXT)');self.db.execute('CREATE UNIQUE INDEX unresolved_owner ON orders(owner) WHERE phase!="COMMITTED"');self.db.execute('CREATE UNIQUE INDEX unresolved_pool ON orders(pool) WHERE phase!="COMMITTED"');self._extra_init()
     fd=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY)
     try:os.fsync(fd)
     finally:os.close(fd)
-   need(self.db.execute('SELECT schema,world FROM meta').fetchall()==[(SCHEMA,world)],'wrong final ledger scope')
+   need(self.db.execute('SELECT schema,world FROM meta').fetchall()==[(self._schema,world)],'wrong final ledger scope')
   except BaseException:self.db.close();raise
  @contextmanager
  def tx(self):

@@ -66,6 +66,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         default void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){}
         default ModeCaptureNativeObserver.MissRemovalPermit missedRemovalPermit(ModeCaptureSpawnProof.Identity id,ModeCaptureNativeObserver.MissToken token,long tick){return null;}
         default void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){}
+        default void observedOnlineStore(ModeCaptureOnlineStoreWitness.Token token){}
         default void uncertain(Prepared prepared){}
         /** Notification only after independently proven native exact slot release. */
         default void retired(Prepared p,Bound b){}
@@ -354,6 +355,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             public void missedPickup(ModeCaptureNativeObserver.MissToken token){host.missedPickup(token);}
             public void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){host.observedFailedRemoval(token);}
             public void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){host.observedMissRemoval(token);}
+            public void observedOnlineStore(ModeCaptureOnlineStoreWitness.Token token){host.observedOnlineStore(token);}
             public boolean independentlyRetired(ModeCaptureNativeObserver.Seat v,long tick){return seatMatches(x,v)&&durableRetired(x,tick);}
         });
         if(x.observer==null)x.acknowledged=false;
@@ -416,6 +418,10 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         var x=active(s);if(x==null||pending==null||!s.method_18854()||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;
         var r=x.retained.get(pending.slot());if(r==null||r.observer==null)return false;
         var i=r.p.id;return i.generation()==pending.generation()&&i.entity().equals(pending.entity())&&i.pokemon().equals(pending.pokemon())&&i.actor().equals(pending.actor())&&i.session().equals(pending.session())&&i.reservation().equals(pending.reservation());
+    }
+    static boolean queueOnlineOwnedSave(MinecraftServer s,FiftyRegionalAdmission.Scope scope,ModeCaptureNativeSaveBoundary.Pending pending){
+        var x=active(s);if(x==null||pending==null||!s.method_18854()||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;
+        var r=x.retained.get(pending.slot());return r!=null&&r.observer!=null&&r.observer.queueOnlineOwnedSave(pending);
     }
     static boolean retainedSaved(MinecraftServer s,FiftyRegionalAdmission.Scope scope,ModeCaptureNativeSaveBoundary.Pending pending){
         var x=active(s);if(x==null||pending==null||!s.method_18854()||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;

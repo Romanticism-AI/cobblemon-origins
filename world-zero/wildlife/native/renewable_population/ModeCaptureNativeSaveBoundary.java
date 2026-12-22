@@ -43,6 +43,8 @@ public final class ModeCaptureNativeSaveBoundary implements AutoCloseable {
     public interface Host {
         default FiftyRegionalAdmission.Scope independentlyReviewedScope(MinecraftServer s,class_3218 w){return null;}
         default UUID independentlyReviewedServerBoot(MinecraftServer s,class_3218 w){return null;}
+        default FiftyRegionalAdmission.StageReview currentStageReview(MinecraftServer s,class_3218 w,long tick){return null;}
+        default byte[] stageReviewTag(FiftyRegionalAdmission.StageReview review){return null;}
         /** Exact actual durable terminal generations from separately reviewed ledger. */
         default List<Pending> pendingNativeTerminals(MinecraftServer s,class_3218 w,long savedTick){return List.of();}
         /** Off-thread worker must read and verify complete immutable saved-world artifact, not only seal. */
@@ -95,8 +97,15 @@ public final class ModeCaptureNativeSaveBoundary implements AutoCloseable {
         var x=active(w.method_8503());if(x!=null&&x.world==w)x.observe();
     }
     private boolean scopeCurrent(){
-        try{return !closed&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&boot.equals(host.independentlyReviewedServerBoot(server,world))
-            &&FiftyRegionalAdmission.trustedStage(server,world,scope,stageReview,stageTag,stageKey,files,world.method_8510());
+        try{
+            long tick=world.method_8510();var current=host.currentStageReview(server,world,tick);
+            // Historical manual fixture may retain its exact initial short
+            // review, while concrete mode runtime provides a fresh separately
+            // signed current stage view. Never extend an expired old review.
+            var review=current==null?stageReview:current;byte[] tag=current==null?stageTag:host.stageReviewTag(review);
+            return !closed&&active(server)==this&&runtime(server,world)&&scope.equals(host.independentlyReviewedScope(server,world))&&boot.equals(host.independentlyReviewedServerBoot(server,world))
+                &&FiftyRegionalAdmission.trustedStage(server,world,scope,review,tag,stageKey,files,tick)
+                &&(current==null?host.currentStageReview(server,world,tick)==null:current.equals(host.currentStageReview(server,world,tick)))&&world.method_8510()==tick;
         }catch(Exception|LinkageError denied){return false;}
     }
     private void observe(){

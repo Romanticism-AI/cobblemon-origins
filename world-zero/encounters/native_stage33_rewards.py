@@ -1,6 +1,9 @@
 """Private development reward authority. No runtime host, key or game grant installed."""
 from native_stage33_scheduler import (NativeStage33Scheduler,canonical,digest,need,hexid,
     hashid,ticks,signed,native_id,REALMS)
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"runtime"))
 from stage33_owner_fence import Plan,Settlement,DOMAIN,canonical as fence_canonical
 import hmac,json
 
@@ -9,6 +12,7 @@ BIND='ORIGINS-STAGE33-FACTION-ADMISSION-V1'
 MEMBER='ORIGINS-STAGE33-FACTION-MEMBER-V1'
 PROFILE='ORIGINS-STAGE33-DUNGEON-REWARD-PROFILE-V1'
 RECEIPT='ORIGINS-STAGE33-DUNGEON-REWARD-SAVED-V1'
+FACTION_EFFECT='ORIGINS-STAGE33-FACTION-HEALTH-LEASE-V1'
 XP=(0,1,3,6,10,15,21,28,36,45)
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS native33_reward_policy(singleton INTEGER PRIMARY KEY CHECK(singleton=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
@@ -18,15 +22,16 @@ CREATE TABLE IF NOT EXISTS native33_reward_faction(realm TEXT PRIMARY KEY,run TE
 CREATE TABLE IF NOT EXISTS native33_reward_operation(nonce TEXT PRIMARY KEY,claim TEXT NOT NULL UNIQUE,plan BLOB NOT NULL,marker BLOB NOT NULL,profile BLOB NOT NULL,profile_mac TEXT NOT NULL,phase TEXT NOT NULL,receipt BLOB,receipt_mac TEXT);
 """
 class Rewards:
-    def __init__(self,scheduler,shared,policy,policy_mac,policy_key,keys,now):
+    def __init__(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key=None):
         need(type(scheduler) is NativeStage33Scheduler and set(keys)=={'binding','member','profile','receipt'},'exact private authority')
         self.s,self.shared,self.keys=scheduler,shared,dict(keys)
         self.lane=shared.keys['DUNGEON_REWARD']
-        all_keys=[policy_key,scheduler.deployment_key,*scheduler.event_keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]
+        self.effect_key=effect_key
+        all_keys=[policy_key,scheduler.deployment_key,*scheduler.event_keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]+([] if effect_key is None else [effect_key])
         need(all(type(k) is bytes and len(k)==32 and any(k) for k in all_keys) and len(set(all_keys))==len(all_keys),'independent keys')
         need((native_id(scheduler.scope['world']),native_id(scheduler.scope['deployment']))==(shared.world,shared.deployment),'shared scope')
         body=signed(policy,policy_mac,policy_key,REWARD)
-        need(body==dict(scope=scheduler.scope,review='explicit-dungeon-reward-native-saved-no-item-grant',
+        need(body==dict(**({} if effect_key is None else {'effectKey':digest(effect_key)}),scope=scheduler.scope,review='explicit-dungeon-reward-native-saved-no-item-grant',
           keys={k:digest(v) for k,v in keys.items()},lane=digest(self.lane),personalXp={'3':1,'6':2,'10':0},factionHealthBasisPoints=200),'wrong reward policy')
         self.s.db.executescript(SCHEMA)
         with self.s._verified_transaction():
@@ -47,7 +52,12 @@ class Rewards:
         row=self.s.db.execute('SELECT id,actor,site,run,lineage FROM native33_reward_claim WHERE actor=? AND site=?',(actor,site)).fetchone()
         wanted=(ident,actor,site,line['run'],canonical(line))
         if row:
-            need(row[0:3]==wanted[0:3] and canonical(self.s._exact_run_lineage(actor,site,row[3],now))==row[4],'damaged earlier first clear')
+            need(row[0:3]==wanted[0:3],'wrong first-clear identity')
+            if canonical(self.s._exact_run_lineage(actor,site,row[3],now))!=row[4]:
+                # A read-only quote is not a grant; repair its pointer only if
+                # no shared operation has ever been reserved/started/settled.
+                need(not self.s.db.execute('SELECT 1 FROM native33_reward_operation WHERE claim=?',(ident,)).fetchone(),'damaged earlier first clear with reserved reward')
+                self.s.db.execute('UPDATE native33_reward_claim SET run=?,lineage=? WHERE id=?',(wanted[3],wanted[4],ident))
         else:self.s.db.execute('INSERT INTO native33_reward_claim VALUES(?,?,?,?,?)',wanted)
         return ident,e
     def bind_faction(self,raw,tag,now):
@@ -82,23 +92,39 @@ class Rewards:
             self.s.db.execute('INSERT OR IGNORE INTO native33_reward_faction VALUES(?,?,?,?)',(m['realm'],run,faction,lines))
             need(self.s.db.execute('SELECT run,faction,lineage FROM native33_reward_faction WHERE realm=?',(m['realm'],)).fetchone()==(run,faction,lines),'changed first faction lineage')
             need(faction==m['faction'],'not winning faction')
-            return dict(realm=m['realm'],faction=faction,actor=m['actor'],session=m['session'],maxHealthBasisPoints=200,expires=m['expires'],credentialProofSha=digest(lines))
+            return dict(scope=self.s.scope,realm=m['realm'],faction=faction,actor=m['actor'],session=m['session'],maxHealthBasisPoints=200,observed=m['observed'],expires=m['expires'],credentialProofSha=digest(lines))
+    def faction_effect_wire(self,raw,tag,now):
+        need(self.effect_key is not None,'native faction effect signer OFF')
+        lease=self.faction_entitlement(raw,tag,now)
+        wire=canonical([FACTION_EFFECT,lease])
+        return wire,hmac.digest(self.effect_key,wire,'sha256').hex()
     @staticmethod
     def _level(xp):return max(i+1 for i,x in enumerate(XP) if x<=xp)
     def _profile(self,raw,tag,now):
         v=self._envelope(raw,tag,'profile',PROFILE,now)
-        need(set(v)=={'scope','actor','session','realm','xp','level','points','talents','revision','observed','nativeFileSha','nativeProfileSha'},'exact native profile')
+        fields={'scope','actor','session','realm','role','xp','level','points','talents','milestones','revision','observed','nativeFileSha','nativeProfileSha'}
+        need(set(v)==fields or set(v)==fields|{'originRevision'},'exact native profile')
+        if 'originRevision' in v:need(v['originRevision']==5 and type(v['originRevision']) is int and v['revision']==0 and v['xp']==3 and v['level']==3 and v['milestones']==0,'exact PAID origin migration')
+        else:need(type(v['revision']) is int and v['revision']>0,'positive existing shared profile revision')
         for k in ('actor','session'):hexid(v[k])
         for k in ('nativeFileSha','nativeProfileSha'):hashid(v[k])
-        need(v['realm'] in REALMS and type(v['xp']) is int and 0<=v['xp']<=45 and v['level']==self._level(v['xp']) and type(v['points']) is int and v['points']>=0 and type(v['talents']) is list and len(v['talents'])<=v['level']-1 and all(type(x) is str and x for x in v['talents']) and len(set(v['talents']))==len(v['talents']) and v['points']+len(v['talents'])==v['level']-1,'native XP/points invalid')
+        need(v['realm'] in REALMS and type(v['xp']) is int and 0<=v['xp']<=45 and v['level']==self._level(v['xp']) and type(v['points']) is int and v['points']>=0 and type(v['role']) is int and 1<=v['role']<=6 and type(v['milestones']) is int and 0<=v['milestones']<=3 and (v['level']<4 or v['milestones']>=1) and (v['level']<7 or v['milestones']>=2) and (v['milestones']!=3 or v['level']==10) and type(v['talents']) is list and len(v['talents'])==4 and all(type(x) is int and 0<=x<=2 and (x==0 or v['level']>=unlock) for x,unlock in zip(v['talents'],(2,4,7,10))) and v['points']+sum(x!=0 for x in v['talents'])==v['level']-1,'native XP/points invalid')
         ticks(v['revision']);return v
     def quote(self,site,raw,tag,now):
         with self.s._verified_transaction():
             self._gate(now);p=self._profile(raw,tag,now);claim,e=self._claim(p['actor'],site,now)
             need(e['realm']==p['realm'] and p['level']>=e['level'],'realm/earned floor mismatch')
             need(not self.s.db.execute('SELECT 1 FROM native33_reward_operation WHERE claim=?',(claim,)).fetchone(),'reward already reserved')
+            sites={x['level']:x['id'] for x in self.s.entries.values() if x['realm']==e['realm']};qual=0;last=-1
+            for floor in (3,6,10):
+                line=self.s._lineage(p['actor'],sites[floor],now)
+                if line is None or line['completed']<last:break
+                qual+=1;last=line['completed']
+            need(qual>=max(p['milestones'],{3:1,6:2,10:3}[e['level']]),'exact ordered regional milestone lineage required')
             xp=min(45,p['xp']+{3:1,6:2,10:0}[e['level']]);level=self._level(xp)
-            return dict(claim=claim,site=site,actor=p['actor'],session=p['session'],beforeProfileSha=p['nativeProfileSha'],beforeFileSha=p['nativeFileSha'],beforeRevision=p['revision'],afterRevision=p['revision']+1,xp=xp,level=level,points=p['points']+level-p['level'],talents=p['talents'],eggAttunement=(e['level']==10))
+            need((level<4 or qual>=1) and (level<7 or qual>=2),'XP crosses unmet milestone')
+            lineage=self.s.db.execute('SELECT lineage FROM native33_reward_claim WHERE id=?',(claim,)).fetchone()[0]
+            return dict(**({'originRevision':p['originRevision']} if 'originRevision' in p else {}),claim=claim,terminal=digest(lineage),site=site,actor=p['actor'],session=p['session'],beforeProfileSha=p['nativeProfileSha'],beforeFileSha=p['nativeFileSha'],beforeRevision=p['revision'],beforeXp=p['xp'],beforeLevel=p['level'],beforePoints=p['points'],realm=p['realm'],afterRevision=p['revision']+1,xp=xp,level=level,points=p['points']+level-p['level'],role=p['role'],milestones=qual,talents=p['talents'],eggAttunement=(e['level']==10))
     def _plan_tag(self,p):return hmac.digest(self.lane,DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
     def prepare(self,p,site,raw,tag,now):
         marker=self.quote(site,raw,tag,now)
@@ -135,13 +161,32 @@ class Rewards:
         v=self._envelope(raw,tag,'receipt',RECEIPT,now,False);row=self._row(p)
         need(set(v)=={'scope','claim','nonce','actor','session','markerSha','nativeFileSha','afterProfileSha','after','observed'} and (v['nonce'],v['actor'],v['session'],v['claim'],v['markerSha'])==(p.nonce,json.loads(row[1])['actor'],json.loads(row[1])['session'],json.loads(row[1])['claim'],p.intent),'wrong saved reward receipt')
         hashid(v['nativeFileSha']);hashid(v['afterProfileSha'])
-        m=json.loads(row[1]);need(v['after']=={k:m[k] for k in ('afterRevision','xp','level','points','talents','eggAttunement')},'saved native character projection differs')
+        m=json.loads(row[1]);need(v['after']=={k:m[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','eggAttunement')},'saved native character projection differs')
         need(v['nativeFileSha']!=json.loads(row[1])['beforeFileSha'] and v['afterProfileSha']!=json.loads(row[1])['beforeProfileSha'],'no native saved change')
         return Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
     def durable_matches(self,s):
         try:
             row=self._row(s.plan)
             return row[2]=='settled' and self._settlement(s.plan,row[3],row[4],s.settled_tick)==s
+        except (ValueError,TypeError,KeyError,AttributeError):return False
+    def current_profile_matches(self,v):
+        """Join an independently authenticated current native profile to its exact
+        first-clear receipt and released owner fence. Current file may contain
+        later unrelated attachment changes; signed current profile hash must match."""
+        try:
+            now=ticks(v['observed'])
+            with self.s._verified_transaction():
+                self._gate(now)
+                if v['scope']!=self.s.scope or v['phase']!='DUNGEON_REWARD':return False
+                for nonce,praw,mraw,receipt,tag in self.s.db.execute('SELECT nonce,plan,marker,receipt,receipt_mac FROM native33_reward_operation WHERE phase="settled"'):
+                    m=json.loads(mraw)
+                    if (m['actor'],m['afterRevision'])!=(v['actor'],v['profileRevision']):continue
+                    body=json.loads(praw);body.pop('schema');body.pop('stage');p=Plan(**body)
+                    s=self._settlement(p,receipt,tag,now);r=json.loads(receipt)[1]
+                    if r['afterProfileSha']!=v['nativeProfileSha'] or (m['xp'],m['level'],m['role'],m['realm'])!=(v['xp'],v['characterLevel'],v['role'],v['realm'].lower()):continue
+                    c=self.s.db.execute('SELECT run,lineage FROM native33_reward_claim WHERE id=?',(m['claim'],)).fetchone()
+                    if c and canonical(self.s._exact_run_lineage(m['actor'],m['site'],c[0],now))==c[1] and self.shared.release_permit(p) is not None and s.valid():return True
+                return False
         except (ValueError,TypeError,KeyError,AttributeError):return False
     def accept(self,p,raw,tag,now):
         s=self._settlement(p,raw,tag,now);state=self.shared.outstanding(p.owner)

@@ -73,10 +73,11 @@ final class Stage33NineTalentSave {
   if(!s.method_18854()||!s.method_3828()||!s.method_43500()||s.method_3724()||p.method_37908()!=w||!p.method_5805()||p.method_31481()||s.method_3760().method_14602(p.method_5667())!=p)return null;
   var session=p.method_45163();if(session==null||session.method_51466()||!mark.scope().session().equals(session.comp_1085())||w.method_8510()<mark.choice().tick()||w.method_8510()-mark.choice().tick()>40)return null;
   var actor=(AttachmentTarget)p;var base=actor.getAttached(profileType);var before=actor.getAttached(type);
-  if(!Stage33NineTalentBudget.previous(before,mark)||!Stage33NineTalentBudget.base(mark,base,Stage33NineTalentBudget.profileSha(base),host.legacyTalentWriterOff(w,p),book)||!host.priorSettled(w,p,before)||!host.exactFrozenStarted(w,p,mark,base,ACTIVE_RUNTIME))return null;
+  if(!Stage33NineTalentBudget.previous(before,mark)||!Stage33NineTalentBudget.base(mark,base,Stage33NineTalentBudget.profileSha(base),host.legacyTalentWriterOff(w,p),book)||!host.priorSettled(w,p,before))return null;
   var witness=host.witness(w,p);var d=host.playerdata(w);if(witness==null||d==null||!FiftyHuntXpNativeSave.ownAndInventory(witness,base,witness))return null;
   var ticket=new Ticket(mark,base,witness,d,w.method_30349(),Thread.currentThread(),w.method_8510());
-  if(!host.stillFrozen(ticket)||!host.legacyTalentWriterOff(w,p)||!base.equals(actor.getAttached(profileType))||!Objects.equals(before,actor.getAttached(type)))return null;
+  if(!host.exactFrozenStarted(w,p,mark,base,ACTIVE_RUNTIME))return null;
+  if(!host.stillFrozen(ticket)||!host.legacyTalentWriterOff(w,p)||!base.equals(actor.getAttached(profileType))||!Objects.equals(before,actor.getAttached(type))){host.quarantine(w,p,mark);return null;}
   try{actor.setAttached(type,mark);if(!mark.equals(actor.getAttached(type))||!base.equals(actor.getAttached(profileType))||!host.stillFrozen(ticket))throw new IllegalStateException("uncertain native talent attachment");save.invoke(s.method_3760(),p);return ticket;}
   catch(Exception|LinkageError uncertain){host.quarantine(w,p,mark);throw uncertain;}
  }

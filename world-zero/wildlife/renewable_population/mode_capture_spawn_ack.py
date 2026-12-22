@@ -58,7 +58,7 @@ def signed_ack(pop,slot,generation,phase,observed,expires,key):
             and key not in (pop.authority._native,pop.authority._regional,pop.authority._ball)
             and (pop.outcomes is None or key not in pop.outcomes.keys),'independent durable ACK key required')
     if pop.outcomes is not None:
-        extra=(() if pop.outcomes.capture_stock is None else pop.outcomes.capture_stock.keys)+(() if pop.outcomes.capture_saved is None else pop.outcomes.capture_saved.keys)+(() if pop.outcomes.ordinary_saved is None else pop.outcomes.ordinary_saved.keys)
+        extra=(() if pop.outcomes.capture_online is None else pop.outcomes.capture_online.independent_keys)+(() if pop.outcomes.capture_stock is None else pop.outcomes.capture_stock.keys)+(() if pop.outcomes.capture_saved is None else pop.outcomes.capture_saved.keys)+(() if pop.outcomes.ordinary_saved is None else pop.outcomes.ordinary_saved.keys)
         require(key not in extra,'independent capture ACK vs stock/saved keys')
     _tick(observed);_tick(expires)
     require(observed<=expires<=observed+(24 if phase=='PENDING' else 20),'bounded ACK window required')
@@ -81,6 +81,7 @@ def signed_failed_removal(pop,slot,generation,observed,expires,key):
     require(type(pop) is ModePopulation and pop.outcomes is not None and type(generation) is int and generation>0,'exact failed capture ledger required')
     keys=pop.outcomes.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.capture_saved is not None:keys+=pop.outcomes.capture_saved.keys
+    if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
     if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent durable removal permit key')
@@ -111,6 +112,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
     keys=pop.outcomes.keys+pop.outcomes.capture_saved.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
     if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
+    if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent capture retirement ACK key')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded retirement permit')
     e,p0=_uuid(entity),_uuid(pokemon)
@@ -131,8 +133,11 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
         br=pop.authority.review('EXACT_NATIVE_ADD_AND_LOAD',pop.scope,bv,ModeEnvelope(b['native_tag']))
         require(pr is not None and pr.serial==p['serial'] and br is not None and br.serial==bound_serial,'retained exact P/B signatures missing')
         success=g['terminal_kind']=='NATIVE_CAPTURE';missed=g['terminal_kind']=='NATIVE_CAPTURE_MISSED_RETURN';tk='EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_MISSED_RETURN' if missed else 'EXACT_NATIVE_CAPTURE_FAILED';rk='NATIVE_CAPTURE_SAVE_ABSENCE' if success else 'NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE' if missed else 'NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'
+        if rv.get('settlement')=='ONLINE':
+            from mode_capture_online_saved import REASONS
+            require(pop.outcomes.capture_online is not None,'online retirement authority unavailable');rk=REASONS[g['terminal_kind']]
         require(tv['reason']==rv['reason']==g['terminal_kind'] and tv['event_tick']==g['terminal_tick'] and rv['now']==g['retired_tick'] and rv['saved_tick']==g['retire_saved_tick'] and rv['terminal_serial']==g['terminal_serial']
-          and validhex(rv['savedAbsenceProof'],64) and all(validhex(rv[k],64) for k in (('ownedStorageProof','nativeRestartProof') if success else ('noOwnedStorageProof','actualNativeRemovalProof'))),
+          and validhex(rv['savedAbsenceProof'],64) and all(validhex(rv[k],64) for k in (('ownedStorageProof','onlineStoreProof' if rv.get('settlement')=='ONLINE' else 'nativeRestartProof') if success else ('noOwnedStorageProof','actualNativeRemovalProof'))),
           'actual exact retirement source context changed')
         contexts={pr.serial:('SAFE_NATIVE_CAPTURE_PREPARE',pr.context),br.serial:('EXACT_NATIVE_ADD_AND_LOAD',br.context),
           g['terminal_serial']:(tk,_digest([tk,pop.scope_fields,tv])),g['retire_serial']:(rk,_digest([rk,pop.scope_fields,rv]))}

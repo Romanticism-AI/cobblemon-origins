@@ -1,0 +1,1145 @@
+{
+  "archive": "3a2d1b8e4192121a1d121a8d27169aef06af604a35e7d5f43096cc4795ab7434",
+  "base": "26c2773e3a4fa7be5825e8bdd3032dbea3249d426052eaef13268988c0d14d1a",
+  "dryBlocks": 56370328,
+  "nativeChunks": 18815,
+  "netNewDryCells": 1812,
+  "newRuntimeSites": 0,
+  "nurseryChangedPackets": 0,
+  "previousOccupiedColumnsEdited": 0,
+  "priorOriginal": "41850ef902fabff4d4a7724025c59e44319995e19a267d72e594305cb2cee55a",
+  "realms": {
+    "articuno": {
+      "cutInteriorSeamTeeth": [
+        [
+          -1536,
+          84,
+          -605,
+          81
+        ],
+        [
+          -1529,
+          83,
+          -605,
+          79
+        ],
+        [
+          -1524,
+          82,
+          -604,
+          79
+        ],
+        [
+          -1521,
+          82,
+          -603,
+          79
+        ],
+        [
+          -1518,
+          82,
+          -602,
+          79
+        ],
+        [
+          -1517,
+          82,
+          -601,
+          79
+        ]
+      ],
+      "editedNewColumns": 764,
+      "featureMaterials": {
+        "minecraft:blue_ice": 3,
+        "minecraft:calcite": 27,
+        "minecraft:diorite": 4,
+        "minecraft:packed_ice": 10,
+        "minecraft:snow_block": 9,
+        "minecraft:spruce_leaves": 330,
+        "minecraft:spruce_log": 54
+      },
+      "individualStrata": [
+        {
+          "material": "snow_block",
+          "name": "Snow drift verge",
+          "nativeTopCells": 167,
+          "polygon": [
+            [
+              -1545,
+              -612
+            ],
+            [
+              -1536,
+              -615
+            ],
+            [
+              -1537,
+              -623
+            ],
+            [
+              -1545,
+              -631
+            ],
+            [
+              -1550,
+              -625
+            ],
+            [
+              -1549,
+              -618
+            ]
+          ]
+        },
+        {
+          "material": "calcite",
+          "name": "Exposed calcite fan",
+          "nativeTopCells": 109,
+          "polygon": [
+            [
+              -1541,
+              -619
+            ],
+            [
+              -1535,
+              -620
+            ],
+            [
+              -1533,
+              -626
+            ],
+            [
+              -1538,
+              -634
+            ],
+            [
+              -1544,
+              -632
+            ]
+          ]
+        },
+        {
+          "material": "packed_ice",
+          "name": "Packed glacial mineral lens",
+          "nativeTopCells": 162,
+          "polygon": [
+            [
+              -1520,
+              -634
+            ],
+            [
+              -1516,
+              -638
+            ],
+            [
+              -1513,
+              -648
+            ],
+            [
+              -1519,
+              -656
+            ],
+            [
+              -1524,
+              -647
+            ],
+            [
+              -1526,
+              -639
+            ]
+          ]
+        },
+        {
+          "material": "blue_ice",
+          "name": "Blue ice narrow core",
+          "nativeTopCells": 28,
+          "polygon": [
+            [
+              -1521,
+              -640
+            ],
+            [
+              -1519,
+              -641
+            ],
+            [
+              -1518,
+              -648
+            ],
+            [
+              -1520,
+              -651
+            ],
+            [
+              -1522,
+              -645
+            ]
+          ]
+        },
+        {
+          "material": "snow_block",
+          "name": "Snow on rocky east shoulder",
+          "nativeTopCells": 204,
+          "polygon": [
+            [
+              -1512,
+              -615
+            ],
+            [
+              -1506,
+              -622
+            ],
+            [
+              -1503,
+              -635
+            ],
+            [
+              -1508,
+              -643
+            ],
+            [
+              -1514,
+              -636
+            ],
+            [
+              -1515,
+              -627
+            ]
+          ]
+        },
+        {
+          "material": "andesite",
+          "name": "Dark moraine chips",
+          "nativeTopCells": 49,
+          "polygon": [
+            [
+              -1532,
+              -615
+            ],
+            [
+              -1529,
+              -616
+            ],
+            [
+              -1526,
+              -623
+            ],
+            [
+              -1527,
+              -630
+            ],
+            [
+              -1530,
+              -627
+            ]
+          ]
+        },
+        {
+          "material": "calcite",
+          "name": "Calcite scoured edge",
+          "nativeTopCells": 68,
+          "polygon": [
+            [
+              -1518,
+              -615
+            ],
+            [
+              -1514,
+              -618
+            ],
+            [
+              -1513,
+              -625
+            ],
+            [
+              -1518,
+              -629
+            ],
+            [
+              -1521,
+              -625
+            ]
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "bends": 1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 161,
+            "minecraft:spruce_log": 28
+          },
+          "root": [
+            -1534,
+            82,
+            -625
+          ],
+          "solidRootedCells": 189,
+          "type": "wind-shaped rooted tree",
+          "variantHeight": 14
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 169,
+            "minecraft:spruce_log": 26
+          },
+          "root": [
+            -1510,
+            78,
+            -638
+          ],
+          "solidRootedCells": 195,
+          "type": "wind-shaped rooted tree",
+          "variantHeight": 12
+        },
+        {
+          "anchor": [
+            -1512,
+            78,
+            -623
+          ],
+          "handProfileColumns": 16,
+          "type": "Frostpine glacial erratic"
+        }
+      ],
+      "physicalRootContacts": 19,
+      "rootedAddedCells": 437
+    },
+    "moltres": {
+      "cutInteriorSeamTeeth": [],
+      "editedNewColumns": 1671,
+      "featureMaterials": {
+        "minecraft:basalt": 503,
+        "minecraft:blackstone": 192,
+        "minecraft:smooth_basalt": 40,
+        "minecraft:tuff": 41
+      },
+      "individualStrata": [
+        {
+          "material": "smooth_basalt",
+          "name": "Cinder wash dark bed",
+          "nativeTopCells": 271,
+          "polygon": [
+            [
+              -1748,
+              1043
+            ],
+            [
+              -1743,
+              1041
+            ],
+            [
+              -1737,
+              1046
+            ],
+            [
+              -1736,
+              1054
+            ],
+            [
+              -1738,
+              1062
+            ],
+            [
+              -1734,
+              1068
+            ],
+            [
+              -1737,
+              1074
+            ],
+            [
+              -1744,
+              1067
+            ],
+            [
+              -1746,
+              1057
+            ]
+          ]
+        },
+        {
+          "material": "blackstone",
+          "name": "Black lava fragments",
+          "nativeTopCells": 225,
+          "polygon": [
+            [
+              -1755,
+              1049
+            ],
+            [
+              -1749,
+              1047
+            ],
+            [
+              -1744,
+              1051
+            ],
+            [
+              -1742,
+              1059
+            ],
+            [
+              -1748,
+              1066
+            ],
+            [
+              -1756,
+              1063
+            ],
+            [
+              -1760,
+              1056
+            ]
+          ]
+        },
+        {
+          "material": "tuff",
+          "name": "Tuff ash transition",
+          "nativeTopCells": 220,
+          "polygon": [
+            [
+              -1734,
+              1046
+            ],
+            [
+              -1728,
+              1043
+            ],
+            [
+              -1722,
+              1049
+            ],
+            [
+              -1720,
+              1058
+            ],
+            [
+              -1724,
+              1065
+            ],
+            [
+              -1731,
+              1065
+            ],
+            [
+              -1733,
+              1056
+            ]
+          ]
+        },
+        {
+          "material": "basalt",
+          "name": "Scoured basalt flank",
+          "nativeTopCells": 193,
+          "polygon": [
+            [
+              -1728,
+              1066
+            ],
+            [
+              -1718,
+              1061
+            ],
+            [
+              -1714,
+              1066
+            ],
+            [
+              -1717,
+              1073
+            ],
+            [
+              -1725,
+              1080
+            ],
+            [
+              -1732,
+              1076
+            ]
+          ]
+        },
+        {
+          "material": "blackstone",
+          "name": "Lower volcanic clinker bed",
+          "nativeTopCells": 399,
+          "polygon": [
+            [
+              -1759,
+              1068
+            ],
+            [
+              -1751,
+              1063
+            ],
+            [
+              -1743,
+              1068
+            ],
+            [
+              -1737,
+              1074
+            ],
+            [
+              -1739,
+              1083
+            ],
+            [
+              -1752,
+              1088
+            ],
+            [
+              -1761,
+              1080
+            ]
+          ]
+        },
+        {
+          "material": "tuff",
+          "name": "Grey ash dust shelf",
+          "nativeTopCells": 180,
+          "polygon": [
+            [
+              -1758,
+              1080
+            ],
+            [
+              -1752,
+              1075
+            ],
+            [
+              -1746,
+              1078
+            ],
+            [
+              -1744,
+              1087
+            ],
+            [
+              -1751,
+              1092
+            ],
+            [
+              -1759,
+              1090
+            ]
+          ]
+        },
+        {
+          "material": "basalt",
+          "name": "Layered basalt exposure",
+          "nativeTopCells": 350,
+          "polygon": [
+            [
+              -1739,
+              1080
+            ],
+            [
+              -1729,
+              1076
+            ],
+            [
+              -1720,
+              1080
+            ],
+            [
+              -1713,
+              1087
+            ],
+            [
+              -1716,
+              1093
+            ],
+            [
+              -1726,
+              1091
+            ],
+            [
+              -1735,
+              1095
+            ],
+            [
+              -1742,
+              1088
+            ]
+          ]
+        },
+        {
+          "material": "smooth_basalt",
+          "name": "Broken cooled seam",
+          "nativeTopCells": 85,
+          "polygon": [
+            [
+              -1738,
+              1081
+            ],
+            [
+              -1733,
+              1082
+            ],
+            [
+              -1727,
+              1080
+            ],
+            [
+              -1721,
+              1084
+            ],
+            [
+              -1724,
+              1088
+            ],
+            [
+              -1730,
+              1086
+            ],
+            [
+              -1735,
+              1088
+            ]
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "anchor": [
+            -1750,
+            72,
+            1055
+          ],
+          "chipProfiles": [
+            [
+              -7,
+              -2,
+              2
+            ],
+            [
+              -6,
+              -4,
+              1
+            ],
+            [
+              -6,
+              1,
+              2
+            ],
+            [
+              -5,
+              3,
+              1
+            ],
+            [
+              -4,
+              5,
+              2
+            ],
+            [
+              2,
+              -6,
+              1
+            ],
+            [
+              4,
+              -4,
+              2
+            ],
+            [
+              5,
+              -2,
+              1
+            ],
+            [
+              6,
+              0,
+              2
+            ],
+            [
+              6,
+              3,
+              1
+            ],
+            [
+              4,
+              6,
+              2
+            ],
+            [
+              2,
+              8,
+              1
+            ]
+          ],
+          "handProfileColumns": 90,
+          "rowProfiles": {
+            "-5": [
+              -2,
+              0,
+              5
+            ],
+            "-4": [
+              -4,
+              1,
+              7
+            ],
+            "-3": [
+              -5,
+              2,
+              9
+            ],
+            "-2": [
+              -5,
+              3,
+              10
+            ],
+            "-1": [
+              -5,
+              3,
+              11
+            ],
+            "0": [
+              -4,
+              4,
+              10
+            ],
+            "1": [
+              -4,
+              5,
+              9
+            ],
+            "2": [
+              -3,
+              5,
+              9
+            ],
+            "3": [
+              -3,
+              4,
+              8
+            ],
+            "4": [
+              -2,
+              4,
+              7
+            ],
+            "5": [
+              -2,
+              3,
+              6
+            ],
+            "6": [
+              -1,
+              2,
+              5
+            ],
+            "7": [
+              0,
+              1,
+              4
+            ]
+          },
+          "type": "Ashford fractured basalt dike, rooted jagged crest and talus"
+        },
+        {
+          "anchor": [
+            -1721,
+            75,
+            1060
+          ],
+          "handProfileColumns": 13,
+          "type": "Lower scoured clinker shelf"
+        }
+      ],
+      "physicalRootContacts": 115,
+      "rootedAddedCells": 776
+    },
+    "zapdos": {
+      "cutInteriorSeamTeeth": [],
+      "editedNewColumns": 1256,
+      "featureMaterials": {
+        "minecraft:copper_block": 2,
+        "minecraft:fern": 10,
+        "minecraft:moss_block": 1,
+        "minecraft:polished_tuff": 3,
+        "minecraft:short_grass": 2,
+        "minecraft:spruce_leaves": 481,
+        "minecraft:spruce_log": 59,
+        "minecraft:stone_bricks": 43,
+        "minecraft:tuff_bricks": 17
+      },
+      "individualStrata": [
+        {
+          "material": "moss_block",
+          "name": "Bank sedge soil",
+          "nativeTopCells": 307,
+          "polygon": [
+            [
+              1168,
+              518
+            ],
+            [
+              1179,
+              513
+            ],
+            [
+              1189,
+              518
+            ],
+            [
+              1192,
+              526
+            ],
+            [
+              1183,
+              533
+            ],
+            [
+              1176,
+              530
+            ],
+            [
+              1170,
+              526
+            ]
+          ]
+        },
+        {
+          "material": "clay",
+          "name": "Rain runnel clay",
+          "nativeTopCells": 222,
+          "polygon": [
+            [
+              1169,
+              533
+            ],
+            [
+              1175,
+              530
+            ],
+            [
+              1184,
+              534
+            ],
+            [
+              1192,
+              530
+            ],
+            [
+              1198,
+              535
+            ],
+            [
+              1193,
+              541
+            ],
+            [
+              1181,
+              542
+            ],
+            [
+              1175,
+              539
+            ]
+          ]
+        },
+        {
+          "material": "andesite",
+          "name": "Scoured pebble runnel",
+          "nativeTopCells": 51,
+          "polygon": [
+            [
+              1173,
+              534
+            ],
+            [
+              1181,
+              535
+            ],
+            [
+              1188,
+              534
+            ],
+            [
+              1193,
+              536
+            ],
+            [
+              1187,
+              538
+            ],
+            [
+              1178,
+              538
+            ]
+          ]
+        },
+        {
+          "material": "moss_block",
+          "name": "Moss bank below ruined gauge",
+          "nativeTopCells": 386,
+          "polygon": [
+            [
+              1170,
+              545
+            ],
+            [
+              1176,
+              543
+            ],
+            [
+              1188,
+              544
+            ],
+            [
+              1196,
+              548
+            ],
+            [
+              1200,
+              558
+            ],
+            [
+              1191,
+              565
+            ],
+            [
+              1179,
+              558
+            ],
+            [
+              1174,
+              551
+            ]
+          ]
+        },
+        {
+          "material": "tuff",
+          "name": "Exposed wet tuff bar",
+          "nativeTopCells": 69,
+          "polygon": [
+            [
+              1184,
+              542
+            ],
+            [
+              1190,
+              543
+            ],
+            [
+              1193,
+              547
+            ],
+            [
+              1189,
+              552
+            ],
+            [
+              1182,
+              548
+            ]
+          ]
+        },
+        {
+          "material": "podzol",
+          "name": "Rooted dark low soil",
+          "nativeTopCells": 98,
+          "polygon": [
+            [
+              1191,
+              550
+            ],
+            [
+              1197,
+              551
+            ],
+            [
+              1204,
+              549
+            ],
+            [
+              1207,
+              556
+            ],
+            [
+              1200,
+              560
+            ],
+            [
+              1193,
+              556
+            ]
+          ]
+        },
+        {
+          "material": "moss_block",
+          "name": "Second green shoulder",
+          "nativeTopCells": 183,
+          "polygon": [
+            [
+              1195,
+              518
+            ],
+            [
+              1201,
+              516
+            ],
+            [
+              1208,
+              520
+            ],
+            [
+              1213,
+              527
+            ],
+            [
+              1210,
+              533
+            ],
+            [
+              1204,
+              532
+            ],
+            [
+              1198,
+              526
+            ]
+          ]
+        }
+      ],
+      "landmarks": [
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 248,
+            "minecraft:spruce_log": 31
+          },
+          "root": [
+            1192,
+            66,
+            523
+          ],
+          "solidRootedCells": 279,
+          "type": "wind-shaped rooted tree",
+          "variantHeight": 16
+        },
+        {
+          "bends": -1,
+          "nativeMaterials": {
+            "minecraft:spruce_leaves": 233,
+            "minecraft:spruce_log": 28
+          },
+          "root": [
+            1202,
+            62,
+            546
+          ],
+          "solidRootedCells": 261,
+          "type": "wind-shaped rooted tree",
+          "variantHeight": 14
+        },
+        {
+          "anchor": [
+            1184,
+            67,
+            550
+          ],
+          "nativeCopperDecorative": true,
+          "notAResourceNode": true,
+          "type": "Broken Reedwater rain-gauge/sluice masonry"
+        }
+      ],
+      "physicalRootContacts": 29,
+      "rootedAddedCells": 618
+    }
+  },
+  "regions": {
+    "region/r.-3.-2.mca": {
+      "addedCells": 437,
+      "candidateRegionSha256": "0bd1874ce3e77eef26a3bf1ecb8c889f9e4fd99131515ebc4efa7cba7d21afb1",
+      "changedPackets": [
+        736,
+        737,
+        768,
+        769,
+        770,
+        800,
+        801,
+        832,
+        833
+      ],
+      "materialChanges": 454,
+      "netDryDelta": 418,
+      "noOpSourcePackets": [],
+      "oldRawExact": 2441,
+      "removedCells": 19,
+      "sourceRegionSha256": "03543bb8364d4aacbc2b4538cb87f08c628936e664220c5efd618867bd7e7dd8"
+    },
+    "region/r.-4.-2.mca": {
+      "addedCells": 0,
+      "candidateRegionSha256": "3299b863eb512c1a782ca349b79902910820a49f3ea35128b6850cfa90377954",
+      "changedPackets": [
+        799,
+        831
+      ],
+      "materialChanges": 228,
+      "netDryDelta": 0,
+      "noOpSourcePackets": [],
+      "oldRawExact": 0,
+      "removedCells": 0,
+      "sourceRegionSha256": "35a6c57807d6fd18f1b58336dd081964b9ece3de8f9e6894443bbdca1c93aa36"
+    },
+    "region/r.-4.2.mca": {
+      "addedCells": 776,
+      "candidateRegionSha256": "e6b5b271352b01bbd5548a2fb931f4b2f76139631871dded0f5b830221015066",
+      "changedPackets": [
+        50,
+        51,
+        52,
+        82,
+        83,
+        84,
+        113,
+        114,
+        115,
+        116,
+        147,
+        148
+      ],
+      "materialChanges": 2473,
+      "netDryDelta": 776,
+      "noOpSourcePackets": [
+        146
+      ],
+      "oldRawExact": 0,
+      "removedCells": 0,
+      "sourceRegionSha256": "811b1c36d73111b35397abc6c1b6eb9b4b7b365b3101065dcaabcb7a47e42d51"
+    },
+    "region/r.2.1.mca": {
+      "addedCells": 618,
+      "candidateRegionSha256": "091bc6961319291cbdfb9b35485a58a5955523d10efacade835a1c62de257e8d",
+      "changedPackets": [
+        9,
+        10,
+        11,
+        41,
+        42,
+        43,
+        73,
+        74,
+        75,
+        105,
+        106
+      ],
+      "materialChanges": 774,
+      "netDryDelta": 618,
+      "noOpSourcePackets": [],
+      "oldRawExact": 0,
+      "removedCells": 0,
+      "sourceRegionSha256": "997083cfec4d57dbe7fd3225f17f0c0b20205801ae45e51b350bcc6ce9da8f58"
+    }
+  },
+  "resourceCreditAuthorized": false,
+  "runtimeActivated": false,
+  "schema": "origins/early-gate-landmark-composition/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

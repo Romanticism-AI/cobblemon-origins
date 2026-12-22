@@ -21,10 +21,10 @@ public final class ModeV2NativeControlTest{
   var signedEpoch=new ModeV2ControlCache.Epoch(s,boot,1,100,120,ModeCaptureSpawnProof.mac(k('e'),epoch.payload()));
   var review=new FiftyRegionalAdmission.StageReview(s,"a".repeat(64),"1","2",List.of("vanilla"),90,120);
   var stage=new ModeV2ControlCache.Stage(review,new byte[32]);
-  var frame=new ModeV2ControlCache.Frame(signedEpoch,stage,Map.of(),Map.of(new ModeV2ControlCache.SlotKey(slot,"ORDINARY_PVW","NEXT"),signed),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),List.of(),List.of());
+  var frame=new ModeV2ControlCache.Frame(signedEpoch,stage,Map.of(),Map.of(new ModeV2ControlCache.SlotKey(slot,"ORDINARY_PVW","NEXT"),signed),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),List.of(),List.of());
   var cache=new ModeV2ControlCache(s,boot,k('e'));yes(cache.slot(slot,"ORDINARY_PVW","NEXT",100)==null&&cache.install(frame));
   yes(cache.slot(slot,"ORDINARY_PVW","NEXT",100)==signed&&cache.slot(slot,"ORDINARY_PVW","NEXT",121)==null&&!cache.install(frame));
-  var forged=new ModeV2ControlCache.Epoch(s,boot,2,100,120,new byte[32]);var bad=new ModeV2ControlCache.Frame(forged,stage,Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),List.of(),List.of());
+  var forged=new ModeV2ControlCache.Epoch(s,boot,2,100,120,new byte[32]);var bad=new ModeV2ControlCache.Frame(forged,stage,Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),Map.of(),List.of(),List.of());
   yes(!cache.install(bad)&&cache.slot(slot,"ORDINARY_PVW","NEXT",100)==signed);
   System.out.println("epoch="+HexFormat.of().formatHex(epoch.payload()));System.out.println("epochTag="+HexFormat.of().formatHex(signedEpoch.tag()));
 

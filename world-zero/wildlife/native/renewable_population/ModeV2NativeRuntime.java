@@ -40,6 +40,7 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
   SlotView slot(String slot,String mode,String phase,long tick);
   ModeCaptureSpawnProof.PaidSeal paid(class_3222 actor,String slot,long generation,long tick);
   StockSelection stockSelection(ModeCaptureSpawnProof.Paid paid,long tick);
+  ModeCapturePaidPreview.Permit stockPreview(UUID reservation,long tick);
   ModeCaptureNativeObserver.Seat captureSeat(ModeCaptureSpawnProof.Identity identity,long tick);byte[] captureWitnessTag(ModeCaptureNativeObserver.Seat seat);
   ModeOrdinarySpawnAck.RetirementSeal ordinaryRetirement(ModeOrdinarySpawnHost.Bound exact,long tick);
   ModeCaptureSpawnProof.RetirementSeal captureRetirement(ModeCaptureSpawnHost.Bound exact,long tick);
@@ -52,7 +53,8 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
  private final FiftyRegionalAdmission.Scope scope;private final SecretKey stageKey,schedulerKey,ballKey,ledgerKey,witnessKey;private final FiftyStage33NativeInventory.Witness files;
  private ModeOrdinarySpawnHost ordinary;private ModeCaptureSpawnHost capture;private ModeOrdinaryFirstEngagementHost engagement;private ModeOrdinaryNativeBattleBridge battle;
  private ModeOrdinaryNativeSaveBoundary ordinarySave;private ModeCaptureNativeSaveBoundary captureSave;
- private boolean closed;
+ private static final IdentityHashMap<MinecraftServer,ModeV2NativeRuntime> SCHEDULED=new IdentityHashMap<>();private static boolean schedulerInstalled,schedulerPoisoned;
+ private boolean closed;private long lastReviewedFlush=-1;private final Map<UUID,ModeCapturePaidPreview.Token> previews=new HashMap<>();
  private ModeV2NativeRuntime(MinecraftServer s,class_3218 w,Control c,ModeV2ReceiptWorker worker,SecretKey stage,SecretKey scheduler,SecretKey ball,SecretKey ledger,SecretKey witness,FiftyStage33NativeInventory.Witness files){
    server=s;world=w;control=c;scope=c.scope();this.worker=worker;stageKey=stage;schedulerKey=scheduler;ballKey=ball;ledgerKey=ledger;witnessKey=witness;this.files=files;
  }
@@ -60,7 +62,7 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
    if(!requested||!(c instanceof ModeV2ControlCache cache)||worker==null||files==null||!worker.independentNativeHostKeys(stage,scheduler,ball,ledger,witness,cache.epochKey())||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions())return null;
    ModeV2NativeRuntime x=null;
    try{
-    if(c.scope()==null||!c.scope().exact()||!worker.exactScope(c.scope())||!FiftyRegionalAdmission.real(c.boot())||!cache.bindNativeThread())return null;
+    if(!ModeCaptureOnlineStoreWitness.transformed()||c.scope()==null||!c.scope().exact()||!worker.exactScope(c.scope())||!FiftyRegionalAdmission.real(c.boot())||!cache.bindNativeThread())return null;
     x=new ModeV2NativeRuntime(s,w,c,worker,stage,scheduler,ball,ledger,witness,files);long now=w.method_8510();if(!x.current(s,w,now))return null;
     x.ordinary=ModeOrdinarySpawnHost.arm(true,s,w,x.new OrdinaryHost(),stage,ledger,files);if(x.ordinary==null)throw new IllegalStateException("ordinary exact host unavailable");
     x.capture=ModeCaptureSpawnHost.arm(true,s,w,x.new CaptureHost(),stage,scheduler,ball,ledger,witness,files);if(x.capture==null)throw new IllegalStateException("capture exact host unavailable");
@@ -72,6 +74,51 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
     if(x.ordinarySave==null||x.captureSave==null||!x.current(s,w,now))throw new IllegalStateException("exact shared capture/ordinary save boundary unavailable");
     return x;
    }catch(Exception|LinkageError denied){if(x!=null)x.close();return null;}
+ }
+ /** Optional explicit native demand registration. Existing private arm
+  * remains manual. Never registers unless complete exact composition armed. */
+ public static ModeV2NativeRuntime armScheduledPrivate(boolean requested,MinecraftServer s,class_3218 w,Control c,ModeV2ReceiptWorker worker,SecretKey stage,SecretKey scheduler,SecretKey ball,SecretKey ledger,SecretKey witness,FiftyStage33NativeInventory.Witness files){
+  if(!requested)return null;
+  var x=armPrivate(true,s,w,c,worker,stage,scheduler,ball,ledger,witness,files);if(x==null)return null;
+  synchronized(ModeV2NativeRuntime.class){
+   try{
+    if(SCHEDULED.containsKey(s)||schedulerPoisoned)throw new IllegalStateException("duplicate or poisoned native demand scheduler");
+    if(!schedulerInstalled){
+     schedulerPoisoned=true;net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents.END_WORLD_TICK.register(actual->{ModeV2NativeRuntime r;synchronized(ModeV2NativeRuntime.class){r=SCHEDULED.get(actual.method_8503());}if(r!=null&&r.world==actual)r.demandTick();});
+     net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents.SERVER_STOPPING.register(actual->{ModeV2NativeRuntime r;synchronized(ModeV2NativeRuntime.class){r=SCHEDULED.remove(actual);}if(r!=null)r.close();});
+     schedulerInstalled=true;schedulerPoisoned=false;
+    }
+    SCHEDULED.put(s,x);return x;
+   }catch(RuntimeException|LinkageError denied){x.close();return null;}
+  }
+ }
+ private void demandTick(){
+  long t=world.method_8510();if(!current(server,world,t)||t%4!=0)return;
+  // The explicitly armed demand scheduler has independently signed current
+  // terminal rows; routine persistence need not await a user/manual request.
+  if(t%100==0&&!control.captureTerminals(t).isEmpty())requestReviewedTerminalFlush(true);
+  var actors=List.copyOf(server.method_3760().method_14571());if(actors.size()>50)return;
+  for(var a:actors){
+   try{
+    if(a.method_37908()!=world||a.field_13987==null||a.method_45163()==null)continue;
+    boolean paid=false;
+    if(control instanceof ModeV2ControlCache cache){
+     for(var p:cache.paidFor(a.method_5667(),a.method_45163().comp_1085(),t)){
+      if(!FiftyRegionalAdmission.onSite(world,a,FiftyStage33Roster.exact(p.slot())))continue;
+      paid=true;prepareCapture(a,p.slot(),12);break;
+     }
+     if(!paid)for(var p:cache.previewsFor(a.method_5667(),a.method_45163().comp_1085(),t)){
+      if(!FiftyRegionalAdmission.onSite(world,a,FiftyStage33Roster.exact(p.slot())))continue;
+      paid=true;
+      if(previews.containsKey(p.reservation()))prepareCapture(a,p.slot(),12);
+      else observePaidPreview(a,p.slot(),p.reservation());
+      break;
+     }
+    }
+    if(paid||origins.qa.lifecycle.Stage33OwnerFreezeHooks.frozen(a)||ModeCaptureSpawnHost.knownActor(server,a)||ModeOrdinaryFirstEngagementHost.busyActor(server,a))continue;
+    for(var site:FiftyStage33Roster.SITES)if(FiftyRegionalAdmission.onSite(world,a,site)&&view(site.slot(),"ORDINARY_PVW","NEXT",t)!=null){prepareOrdinary(a,site.slot(),12);break;}
+   }catch(RuntimeException|LinkageError denied){/* exact current demand held */}
+  }
  }
  private boolean current(MinecraftServer s,class_3218 w,long t){
   try{var review=control.stage(t);return !closed&&s==server&&w==world&&scope.equals(control.scope())&&worker.exactScope(scope)&&FiftyRegionalAdmission.runtime(s,w)&&control.noLegacyOrPilot(s,w)&&review!=null
@@ -95,8 +142,52 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
   });
  }
  public boolean prepareOrdinary(class_3222 actor,String slot,int delay){return current(server,world,world.method_8510())&&ordinary!=null&&ordinary.prepare(actor,slot,delay);}
+ /** Read-only actual authenticated selected native stack preview after
+  * independent stock RESERVED permit; no stock decrement or spawn. */
+ public boolean observePaidPreview(class_3222 actor,String slot,UUID reservation){
+  try{
+   long now=world.method_8510();if(actor==null||reservation==null||!current(server,world,now))return false;
+   var site=FiftyStage33Roster.exact(slot);var v=view(slot,"CAPTURE_ONLY","NEXT",now);var session=actor.method_45163();var p=control.stockPreview(reservation,now);
+   if(site==null||v==null||session==null||p==null||!p.exact(scope,slot,v.generation(),actor.method_5667(),session.comp_1085(),reservation,now,ballKey))return false;
+   var field=class_8609.class.getDeclaredField("field_45013");if(!field.trySetAccessible()||actor.field_13987==null)return false;var channel=(class_2535)field.get(actor.field_13987);
+   if(!FiftyRegionalAdmission.actor(server,world,actor,session,channel)||!FiftyRegionalAdmission.onSite(world,actor,site))return false;
+   var inv=actor.method_31548();int selected=inv.field_7545;var stack=inv.method_5438(selected);
+   if(selected!=p.selected()||stack!=actor.method_5998(class_1268.field_5808)||stack.method_7947()!=p.count())return false;
+   String fp=ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349());
+   if(fp==null||!fp.equals(ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349()))||!current(server,world,now)||inv.field_7545!=selected||inv.method_5438(selected)!=stack||stack.method_7947()!=p.count()
+      ||!FiftyRegionalAdmission.actor(server,world,actor,session,channel)||!p.exact(scope,slot,v.generation(),actor.method_5667(),session.comp_1085(),reservation,now,ballKey))return false;
+   for(var it=previews.entrySet().iterator();it.hasNext();){var old=it.next();Object expires=old.getValue().fields().get("expires");if(expires instanceof Long limit&&now>limit){worker.forget(old.getValue());it.remove();}}
+   var old=previews.get(reservation);if(old!=null)return old.fields().get("previewPermitSha").equals(ModeCaptureSpawnProof.serial(p.payload()))&&old.fields().get("modeUnitFingerprint").equals(fp)&&worker.submitPaidPreview(old);
+   if(previews.size()>=50)return false;var token=ModeCapturePaidPreview.Token.observed(p,fp,now,stageKey,ballKey);
+   if(!worker.submitPaidPreview(token))return false;previews.put(reservation,token);return true;
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ /** Explicit reviewed private terminal flush request. Actual stock server
+  * save(flush=true), no direct chunk or storage mutation. An actual passive
+  * flush token may be emitted but is NOT a stopped export/retirement. */
+ public boolean requestReviewedTerminalFlush(boolean independentlyRequested){
+  if(!independentlyRequested||closed||ordinarySave==null||captureSave==null)return false;
+  try{
+   long now=world.method_8510();if(!current(server,world,now)||lastReviewedFlush>=0&&(now<lastReviewedFlush||now-lastReviewedFlush<100))return false;
+   var a=List.copyOf(control.ordinaryTerminals(now));var b=List.copyOf(control.captureTerminals(now));
+   if(a.size()+b.size()==0||a.size()+b.size()>50||!a.equals(control.ordinaryTerminals(now))||!b.equals(control.captureTerminals(now)))return false;
+   boolean eligible=a.stream().anyMatch(p->p!=null&&p.exact()&&p.terminalTick()<now&&ModeOrdinarySpawnHost.retainedIdentity(server,scope,p.slot(),p.generation(),p.entity(),p.pokemon()))
+       ||b.stream().anyMatch(p->p!=null&&p.exact()&&p.terminalTick()<now&&ModeCaptureSpawnHost.retainedSaved(server,scope,p));
+   if(!eligible||!current(server,world,now))return false;
+   for(var p:b)if(p!=null&&"NATIVE_CAPTURE".equals(p.reason()))ModeCaptureSpawnHost.queueOnlineOwnedSave(server,scope,p);
+   lastReviewedFlush=now;return server.method_3723(false,true,false)&&world.method_8510()==now;
+  }catch(Exception|LinkageError denied){return false;}
+ }
  public ModeCaptureSpawnHost.Prepared projectedPaidTarget(class_3222 actor,String slot,UUID reservation){return capture!=null&&current(server,world,world.method_8510())?capture.projectedPaidTarget(actor,slot,reservation,world.method_8510()):null;}
- public boolean prepareCapture(class_3222 actor,String slot,int delay){return current(server,world,world.method_8510())&&capture!=null&&capture.prepare(actor,slot,delay);}
+ public boolean prepareCapture(class_3222 actor,String slot,int delay){
+  try{long now=world.method_8510();var v=view(slot,"CAPTURE_ONLY","NEXT",now);if(actor==null||v==null||capture==null)return false;
+   var p=control.paid(actor,slot,v.generation(),now);if(p==null||p.paid()==null)return false;
+   var tok=previews.get(p.paid().reservation());if(tok==null||!worker.evidencePublished(tok)||!p.paid().unitFingerprint().equals(tok.fields().get("modeUnitFingerprint")))return false;
+   var paid=p.paid();String proof=ModeCaptureSpawnProof.serial(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-MODE-CAPTURE-PAID-RESERVATION-V2",tok.proofSha(),ModeCaptureNativeObserver.modeScope(scope),paid.slot(),paid.generation(),FiftyRegionalAdmission.hex(paid.actor()),FiftyRegionalAdmission.hex(paid.session()),FiftyRegionalAdmission.hex(paid.reservation()))));
+   if(!proof.equals(paid.paidBallProofSha())||!capture.prepare(actor,slot,delay))return false;
+   previews.remove(p.paid().reservation());worker.forget(tok);return true;
+  }catch(Exception|LinkageError denied){return false;}
+ }
  private final class OrdinaryHost extends ModeV2WorkerHosts.OrdinarySpawn{
   OrdinaryHost(){super(ModeV2NativeRuntime.this.worker);}
   public FiftyRegionalAdmission.Scope independentlyReviewedScope(MinecraftServer s,class_3218 w){return s==server&&w==world?scope:null;}
@@ -153,16 +244,21 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
   OrdinarySaveHost(){super(ModeV2NativeRuntime.this.worker);}
   public FiftyRegionalAdmission.Scope independentlyReviewedScope(MinecraftServer s,class_3218 w){return s==server&&w==world?scope:null;}
   public UUID independentlyReviewedServerBoot(MinecraftServer s,class_3218 w){return control.boot();}
+  public FiftyRegionalAdmission.StageReview currentStageReview(MinecraftServer s,class_3218 w,long t){return control.stage(t);}
+  public byte[] stageReviewTag(FiftyRegionalAdmission.StageReview r){return control.stageTag(r);}
   public List<ModeOrdinaryNativeSaveBoundary.Pending> pendingNativeTerminals(MinecraftServer s,class_3218 w,long t){return current(s,w,t)?List.copyOf(control.ordinaryTerminals(t)):List.of();}
  }
  private final class CaptureSaveHost extends ModeV2WorkerHosts.CaptureSave{
   CaptureSaveHost(){super(ModeV2NativeRuntime.this.worker);}
   public FiftyRegionalAdmission.Scope independentlyReviewedScope(MinecraftServer s,class_3218 w){return s==server&&w==world?scope:null;}
   public UUID independentlyReviewedServerBoot(MinecraftServer s,class_3218 w){return control.boot();}
+  public FiftyRegionalAdmission.StageReview currentStageReview(MinecraftServer s,class_3218 w,long t){return control.stage(t);}
+  public byte[] stageReviewTag(FiftyRegionalAdmission.StageReview r){return control.stageTag(r);}
   public List<ModeCaptureNativeSaveBoundary.Pending> pendingNativeTerminals(MinecraftServer s,class_3218 w,long t){return current(s,w,t)?List.copyOf(control.captureTerminals(t)):List.of();}
  }
  @Override public void close(){
   if(closed)return;closed=true;
+  synchronized(ModeV2NativeRuntime.class){SCHEDULED.remove(server,this);}
   if(captureSave!=null)try{captureSave.close();}catch(RuntimeException|LinkageError ignored){}
   if(ordinarySave!=null)try{ordinarySave.close();}catch(RuntimeException|LinkageError ignored){}
   if(engagement!=null)try{engagement.close();}catch(RuntimeException|LinkageError ignored){}

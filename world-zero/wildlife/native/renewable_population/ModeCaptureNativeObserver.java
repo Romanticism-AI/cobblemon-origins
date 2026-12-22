@@ -40,6 +40,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   default boolean independentlyRetired(Seat q,long savedTick){return false;}
   default void observedFailedRemoval(RemovalToken token){}
   default void observedMissRemoval(MissRemovalToken token){}
+  default void observedOnlineStore(ModeCaptureOnlineStoreWitness.Token token){}
  }
  static Map<String,Object> modeScope(FiftyRegionalAdmission.Scope s){var m=new TreeMap<>(s.fields());m.put("modeSchema","ordinary-and-capture-v2");return Map.copyOf(m);}
  private static String hex(UUID u){return FiftyRegionalAdmission.hex(u);}
@@ -151,7 +152,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   public Map<String,Object> evidence(){return evidence;}
   public String proofSha(){return digest;}
   String missTerminalSerial(MissRemovalPermit permit)throws Exception{
-   var site=FiftyStage33Roster.exact((String)evidence.get("slot"));var e=new TreeMap<String,Object>();for(String k:List.of("slot","generation","entity","pokemon","actor","session","paidBallProofSha","paidDebitProofSha"))e.put(k,evidence.get(k));
+   var site=FiftyStage33Roster.exact((String)evidence.get("slot"));var e=new TreeMap<String,Object>();for(String k:List.of("slot","generation","entity","pokemon","actor","session","paidBallProofSha"))e.put(k,evidence.get(k));e.put("nativeDebitProofSha",evidence.get("paidDebitProofSha"));
    e.put("now",evidence.get("pickupTick"));e.put("event_tick",evidence.get("pickupTick"));e.put("family",site.family());e.put("species",site.species());e.put("realm",site.realm());e.put("level",site.level());e.put("region",site.region());e.put("witness",site.witness());e.put("mode","CAPTURE_ONLY");
    e.put("capture_actor",evidence.get("actor"));e.put("capture_session",evidence.get("session"));e.put("ball_reservation",evidence.get("ballReservation"));e.put("reason","NATIVE_CAPTURE_MISSED_RETURN");
    e.put("missProofSha",digest);e.put("returnStockReceiptSha",permit.returnStockReceiptSha());e.put("returnNativeFileSha",permit.returnNativeFileSha());e.put("returnReservation",permit.returnReservation());e.put("returnedItemEntity",permit.returnedItemEntity());
@@ -286,6 +287,13 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
    if(!NativeOwnedStorageWitness.sameOwned(a,b))return;
    var t=new Token(seat,paid.projectile().method_5667(),paid.tick(),hitTick,world.method_8510(),a.location().name(),true,debitToken.proofSha(),stageKey,witnessKey);
    spent=true;terminalToken=t;host.outcome(t);
+   // Native callback already witnessed the exact owned original, after its
+   // one capture-only flag removal. Queue stock owner saves immediately
+   // while the real cache/session exists, even if the actor disconnects
+   // before the independent durable stock/terminal worker settles.
+   var stores=NativeOwnedStorageWitness.cached(manager,seat.actor());
+   if(stores!=null&&stores.same(NativeOwnedStorageWitness.cached(manager,seat.actor())))
+       ModeCaptureOnlineStoreWitness.request(seat,t.terminalSerial(),world.method_8510(),world.method_8510(),a.location().name(),stores,world.method_30349(),stageKey,witnessKey,host::observedOnlineStore);
   }catch(Exception|LinkageError denied){/* never fabricate proof */}
  }
  private static boolean soleOwnUncatchableFlag(Pokemon p){
@@ -435,14 +443,42 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   }
   return true;
  }
+ boolean queueOnlineOwnedSave(ModeCaptureNativeSaveBoundary.Pending p){
+  try{
+   if(p==null||!"NATIVE_CAPTURE".equals(p.reason())||!savedCandidate(p))return false;
+   if(!activeTerminalActor())return ModeCaptureOnlineStoreWitness.completedPair(seat,p.terminalSerial());
+   var manager=Cobblemon.INSTANCE.getStorage();var stores=NativeOwnedStorageWitness.cached(manager,seat.actor());
+   if(stores==null||!stores.same(NativeOwnedStorageWitness.cached(manager,seat.actor())))return false;
+   var owned=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),FiftyStage33Roster.exact(seat.slot()).species()).orElse(null);
+   if(!NativeOwnedStorageWitness.exactCaptured(owned,seat.actor(),FiftyStage33Roster.exact(seat.slot()).level(),seat.ballItem())||!savedCandidate(p))return false;
+   return ModeCaptureOnlineStoreWitness.request(seat,p.terminalSerial(),p.terminalTick(),world.method_8510(),owned.location().name(),stores,world.method_30349(),stageKey,witnessKey,host::observedOnlineStore);
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ /** Read-only retained terminal custody. No actor gameplay admission is
+  * derived here: only a live originally authenticated terminal token plus
+  * independently revalidated P/B and current stage may request persistence. */
+ private boolean activeTerminalActor(){try{return current();}catch(Exception|LinkageError denied){return false;}}
+ private boolean terminalCurrent(){
+  try{
+   long now=world.method_8510();if(closed||!server.method_18854()||!FiftyRegionalAdmission.runtime(server,world)
+      ||target.getPokemon()!=original||!seat.entity().equals(target.method_5667())||!seat.pokemon().equals(original.getUuid())||target.method_37908()!=world
+      ||!host.exactRetainedBoundObject(seat,target)||!host.independentModeScope(server,world,seat,now))return false;
+   var q=host.currentPaidSeat(server,world,actor,target,now);var r=host.stageReview(now);
+   return seat.equals(q)&&witness(q,host.witnessTag(q),witnessKey)&&FiftyRegionalAdmission.trustedStage(server,world,seat.scope(),r,host.stageTag(r),stageKey,files,now);
+  }catch(Exception|LinkageError denied){return false;}
+ }
  boolean savedCandidate(ModeCaptureNativeSaveBoundary.Pending p){
   try{
    if(closed||p==null||!p.exact()||!p.slot().equals(seat.slot())||p.generation()!=seat.generation()||!p.entity().equals(seat.entity())||!p.pokemon().equals(seat.pokemon())
       ||!p.actor().equals(seat.actor())||!p.session().equals(seat.session())||!p.reservation().equals(seat.ballReservation())
-      ||!p.terminalSerial().equals(terminalSerial())||!p.reason().equals(terminalReason())||!target.method_31481()||!current()||!loadedAliasAbsent())return false;
-   if(missedTerminalSerial!=null)return missedRemoval!=null&&p.terminalTick()==((Number)missedToken.evidence().get("pickupTick")).longValue()&&ownedAbsent()&&loadedAliasAbsent()&&current()&&ownedAbsent();
+      ||!p.terminalSerial().equals(terminalSerial())||!p.reason().equals(terminalReason())||!target.method_31481()||!terminalCurrent()||!loadedAliasAbsent())return false;
+   if(missedTerminalSerial!=null)return missedRemoval!=null&&p.terminalTick()==((Number)missedToken.evidence().get("pickupTick")).longValue()&&loadedAliasAbsent()&&terminalCurrent()&&(!activeTerminalActor()||ownedAbsent());
    if(terminalToken==null||p.terminalTick()!=((Number)terminalToken.evidence().get("eventTick")).longValue())return false;
-   if(!terminalToken.success())return removalToken!=null&&ownedAbsent()&&loadedAliasAbsent()&&current()&&ownedAbsent();
+   if(!terminalToken.success())return removalToken!=null&&loadedAliasAbsent()&&terminalCurrent()&&(!activeTerminalActor()||ownedAbsent());
+   // Exact complete real async owner store saves may outlive the original
+   // logged-in actor. The external exporter still independently verifies both
+   // primary bytes and all entity/storage aliases, not merely this memory.
+   if(!activeTerminalActor())return seat.actor().equals(original.getOwnerUUID())&&!original.isUncatchable()&&!original.isBattleClone()&&ModeCaptureOnlineStoreWitness.completedPair(seat,p.terminalSerial())&&terminalCurrent()&&loadedAliasAbsent();
    var manager=Cobblemon.INSTANCE.getStorage();var species=FiftyStage33Roster.exact(seat.slot()).species();
    var a=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
    var b=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
@@ -458,7 +494,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  // Unsubscribe without representing retirement or changing the native flag.
  synchronized void stopFence(){if(server.method_18854()&&!closed)unsubscribe();}
  private void unsubscribe(){
-  closed=true;
+  closed=true;ModeCaptureOnlineStoreWitness.forget(seat);
   synchronized(ModeCaptureNativeObserver.class){var m=ACTIVE.get(server);if(m!=null){m.remove(seat.actor(),this);if(m.isEmpty())ACTIVE.remove(server);}}
   if(hitSub!=null)CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(hitSub);
   if(capturedSub!=null)CobblemonEvents.POKEMON_CAPTURED.unsubscribe(capturedSub);

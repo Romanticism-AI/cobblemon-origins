@@ -29,9 +29,9 @@ def valid(m):
     a,b=m['before'],m['after']
     return all(tick(m[k]) and m[k]>0 for k in ('revision','profileRevision')) and tick(m['tick']) and sh(m['profileSha']) and vec(a,lv) and vec(b,lv) and count(a)<lv-1 and a[node-2]==0 and b==[branch if i==node-2 else x for i,x in enumerate(a)] and (node not in PRE or a[PRE[node]-2]!=0)
 class TalentBridge:
-    def __init__(self,path,shared,native_key,profile_key,legacy_host,tree):
+    def __init__(self,path,shared,native_key,profile_key,legacy_host,tree,reward_authority=None):
         need(type(shared) is OwnerFenceJournal and type(native_key) is bytes and type(profile_key) is bytes and len(native_key)==len(profile_key)==32 and any(native_key) and any(profile_key) and len({native_key,profile_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+3 and legacy_host is not None and sha256(tree).hexdigest()==TREE,'independent exact nine talent sources')
-        self.shared,self.native_key,self.profile_key,self.host=shared,native_key,profile_key,legacy_host;self.key=shared.keys['TALENT'];self.db=sqlite3.connect(path,isolation_level=None)
+        self.shared,self.native_key,self.profile_key,self.host=shared,native_key,profile_key,legacy_host;self.key=shared.keys['TALENT'];self.reward_authority=reward_authority;self.db=sqlite3.connect(path,isolation_level=None)
         self.db.execute('PRAGMA synchronous=EXTRA')
         with self.txn():
             self.db.execute('CREATE TABLE IF NOT EXISTS talent_scope(world TEXT,deployment TEXT,tree TEXT)')
@@ -61,7 +61,7 @@ class TalentBridge:
              set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and
              scope=={'deployment':UUID(m['deployment']).hex,'world':UUID(m['world']).hex,'archive':GEOMETRY,'policy':POLICY,'stage':STAGE,'packset':PACKSET} and
              (v['actor'],v['session'],v['role'],v['characterLevel'],v['xp'],v['profileRevision'],v['nativeProfileSha'])==(UUID(m['owner']).hex,UUID(m['session']).hex,m['role'],m['level'],m['xp'],m['profileRevision'],m['profileSha']) and
-             v['phase']=='HUNT_XP' and v['realm'] in ('Articuno','Zapdos','Moltres') and sh(v['playerFileSha']) and tick(v['observed']) and v['observed']<=now<=v['observed']+40 and self.host.legacy_talent_writer_off(m) is True,'current exact signed earned profile and legacy writer OFF required')
+             (v['phase']=='HUNT_XP' or v['phase']=='DUNGEON_REWARD' and self.reward_authority is not None and self.reward_authority.shared is self.shared and self.reward_authority.current_profile_matches(v) is True) and v['realm'] in ('Articuno','Zapdos','Moltres') and sh(v['playerFileSha']) and tick(v['observed']) and v['observed']<=now<=v['observed']+40 and self.host.legacy_talent_writer_off(m) is True,'current exact signed earned profile and legacy writer OFF required')
     def _head(self,m):
         row=self.db.execute("SELECT plan FROM talent_order WHERE owner=? AND state='SETTLED' ORDER BY revision DESC LIMIT 1",(m['owner'],)).fetchone()
         if row is None:return m['revision']==1 and m['before']==[0]*9

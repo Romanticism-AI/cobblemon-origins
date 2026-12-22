@@ -35,12 +35,12 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
   @Override public byte[] tag(){return tag==null?null:tag.clone();}
  }
  public record Frame(Epoch epoch,Stage stage,Map<UUID,Projection> projections,Map<SlotKey,ModeV2NativeRuntime.SlotView> slots,
-    Map<OwnerSite,ModeCaptureSpawnProof.PaidSeal> paid,Map<UUID,ModeV2NativeRuntime.StockSelection> stock,
+    Map<OwnerSite,ModeCaptureSpawnProof.PaidSeal> paid,Map<UUID,ModeV2NativeRuntime.StockSelection> stock,Map<UUID,ModeCapturePaidPreview.Permit> stockPreviews,
     Map<SiteGeneration,CaptureWitness> captureWitnesses,Map<SiteGeneration,ModeOrdinarySpawnAck.RetirementSeal> ordinaryRetired,
     Map<SiteGeneration,ModeCaptureSpawnProof.RetirementSeal> captureRetired,Map<SiteGeneration,ModeCaptureNativeObserver.RemovalPermit> failedRemoval,
     Map<SiteGeneration,ModeCaptureNativeObserver.MissRemovalPermit> missedRemoval,List<ModeOrdinaryNativeSaveBoundary.Pending> ordinaryTerminals,List<ModeCaptureNativeSaveBoundary.Pending> captureTerminals){
   public Frame{
-   projections=Map.copyOf(projections);slots=Map.copyOf(slots);paid=Map.copyOf(paid);stock=Map.copyOf(stock);captureWitnesses=Map.copyOf(captureWitnesses);
+   projections=Map.copyOf(projections);slots=Map.copyOf(slots);paid=Map.copyOf(paid);stock=Map.copyOf(stock);stockPreviews=Map.copyOf(stockPreviews);captureWitnesses=Map.copyOf(captureWitnesses);
    ordinaryRetired=Map.copyOf(ordinaryRetired);captureRetired=Map.copyOf(captureRetired);failedRemoval=Map.copyOf(failedRemoval);missedRemoval=Map.copyOf(missedRemoval);
    ordinaryTerminals=List.copyOf(ordinaryTerminals);captureTerminals=List.copyOf(captureTerminals);
   }
@@ -57,13 +57,14 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
  public synchronized boolean install(Frame next){
   try{
    if(next==null||next.epoch()==null||next.stage()==null||!next.epoch().exact(scope,boot,next.epoch().observed(),epochKey)||next.stage().value()==null
-      ||!scope.equals(next.stage().value().scope())||next.projections().size()>50||next.slots().size()>200||next.paid().size()>50||next.stock().size()>50||next.captureWitnesses().size()>50
+      ||!scope.equals(next.stage().value().scope())||next.projections().size()>50||next.slots().size()>200||next.paid().size()>50||next.stock().size()>50||next.stockPreviews().size()>50||next.captureWitnesses().size()>50
       ||next.ordinaryRetired().size()>50||next.captureRetired().size()>50||next.failedRemoval().size()>50||next.missedRemoval().size()>50||next.ordinaryTerminals().size()>50||next.captureTerminals().size()>50)return false;
    var old=frame.get();if(old!=null&&(next.epoch().revision()<=old.epoch().revision()||next.epoch().observed()<old.epoch().observed()))return false;
    for(var e:next.projections().entrySet())if(!e.getKey().equals(e.getValue().value().actor())||!scope.equals(e.getValue().value().scope()))return false;
    for(var e:next.slots().entrySet()){var q=e.getKey();var v=e.getValue();if(!scope.equals(v.scope())||!q.slot().equals(v.slot())||!q.mode().equals(v.mode())||!q.phase().equals(v.phase()))return false;}
    for(var e:next.paid().entrySet()){var q=e.getKey();var p=e.getValue().paid();if(p==null||!scope.equals(p.scope())||!q.actor().equals(p.actor())||!q.session().equals(p.session())||!q.slot().equals(p.slot())||q.generation()!=p.generation())return false;}
    for(var e:next.stock().entrySet())if(e.getValue().paid()==null||!e.getKey().equals(e.getValue().paid().reservation())||!scope.equals(e.getValue().paid().scope()))return false;
+   for(var e:next.stockPreviews().entrySet())if(!e.getKey().equals(e.getValue().reservation())||!scope.equals(e.getValue().scope()))return false;
    for(var e:next.captureWitnesses().entrySet()){var q=e.getKey();var v=e.getValue().value();if(v==null||!scope.equals(v.scope())||!q.slot().equals(v.slot())||q.generation()!=v.generation())return false;}
    frame.set(next);return true;
   }catch(Exception|LinkageError denied){return false;}
@@ -71,6 +72,7 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
  SecretKey epochKey(){return epochKey;}
  synchronized boolean bindNativeThread(){if(nativeThread!=null&&nativeThread!=Thread.currentThread())return false;nativeThread=Thread.currentThread();return true;}
  boolean offNativeThread(){return nativeThread!=Thread.currentThread();}
+ long latestRevision(){var f=frame.get();return f==null?0:f.epoch().revision();}
  public FiftyRegionalAdmission.Scope scope(){return scope;}
  public UUID boot(){return boot;}
  private Frame at(long tick){try{var f=frame.get();return f!=null&&f.epoch().exact(scope,boot,tick,epochKey)?f:null;}catch(Exception denied){return null;}}
@@ -87,6 +89,15 @@ public final class ModeV2ControlCache implements ModeV2NativeRuntime.Control {
  }
  public ModeV2NativeRuntime.SlotView slot(String slot,String mode,String phase,long t){var f=at(t);return f==null?null:f.slots().get(new SlotKey(slot,mode,phase));}
  public ModeCaptureSpawnProof.PaidSeal paid(class_3222 a,String slot,long generation,long t){var f=at(t);return f==null||a==null||a.method_45163()==null?null:f.paid().get(new OwnerSite(a.method_5667(),a.method_45163().comp_1085(),slot,generation));}
+ List<ModeCaptureSpawnProof.Paid> paidFor(UUID actor,UUID session,long t){
+   var f=at(t);if(f==null)return List.of();
+   return f.paid().values().stream().map(ModeCaptureSpawnProof.PaidSeal::paid).filter(p->actor.equals(p.actor())&&session.equals(p.session())&&FiftyStage33Roster.exact(p.slot())!=null).sorted(Comparator.comparing(ModeCaptureSpawnProof.Paid::slot)).toList();
+ }
+ List<ModeCapturePaidPreview.Permit> previewsFor(UUID actor,UUID session,long t){
+   var f=at(t);if(f==null)return List.of();
+   return f.stockPreviews().values().stream().filter(p->actor.equals(p.actor())&&session.equals(p.session())&&FiftyStage33Roster.exact(p.slot())!=null).sorted(Comparator.comparing(ModeCapturePaidPreview.Permit::slot)).toList();
+ }
+ public ModeCapturePaidPreview.Permit stockPreview(UUID reservation,long t){var f=at(t);return f==null?null:f.stockPreviews().get(reservation);}
  public ModeV2NativeRuntime.StockSelection stockSelection(ModeCaptureSpawnProof.Paid p,long t){var f=at(t);return f==null||p==null?null:f.stock().get(p.reservation());}
  public ModeCaptureNativeObserver.Seat captureSeat(ModeCaptureSpawnProof.Identity i,long t){var f=at(t);if(f==null||i==null)return null;var q=f.captureWitnesses().get(new SiteGeneration(i.slot(),i.generation()));return q==null?null:q.value();}
  public byte[] captureWitnessTag(ModeCaptureNativeObserver.Seat q){var f=frame.get();if(f==null||q==null)return null;var c=f.captureWitnesses().get(new SiteGeneration(q.slot(),q.generation()));return c!=null&&q.equals(c.value())?c.tag():null;}

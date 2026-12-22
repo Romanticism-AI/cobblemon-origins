@@ -22,6 +22,7 @@ public final class FiftyOriginNativeSave{
    default Path playerdata(class_3218 w){return null;}
    default class_2487 exactInventoryNbt(class_3218 w,class_3222 a){return null;}
    default boolean stillFrozen(Ticket t){return false;}
+   default boolean noEarnedHuntProfile(class_3218 w,class_3222 a,DurableProof proof){return false;}
    default boolean exactCurrentDurableProfile(class_3218 w,class_3222 a,DurableProof proof,long t){return false;}
  }
  public static final class Ticket{
@@ -30,8 +31,9 @@ public final class FiftyOriginNativeSave{
    public FiftyOriginMarker marker(){return marker;}
  }
  public static final class DurableProof{
-   private final FiftyOriginMarker marker;private final String fileSha;
-   private DurableProof(FiftyOriginMarker m,String file){marker=m;fileSha=file;}
+   private final FiftyOriginMarker marker;private final String fileSha;private final class_2487 originWitness;
+   private DurableProof(FiftyOriginMarker m,String file,class_2487 o){marker=m;fileSha=file;originWitness=o.method_10553();}
+   public class_2487 originWitness(){return originWitness.method_10553();}
    public FiftyOriginMarker marker(){return marker;}public String fileSha(){return fileSha;}
    /** External projection reviewer must independently verify exact actual saved
     * marker provenance; only typed private-constructor proof may sign. */
@@ -62,6 +64,19 @@ public final class FiftyOriginNativeSave{
      Map<String,Object> v=new TreeMap<>();v.put("scope",scope.fields());v.put("actor",FiftyRegionalAdmission.hex(m.owner()));v.put("session",FiftyRegionalAdmission.hex(session.comp_1085()));v.put("realm",List.of("Articuno","Zapdos","Moltres").get(m.realm()-1));v.put("role",m.role());v.put("characterLevel",m.level());v.put("xp",m.xp());v.put("profileRevision",m.revision());v.put("phase",m.phase());v.put("observed",t);v.put("nativeProfileSha",m.digest());v.put("playerFileSha",proof.fileSha);
      return new CurrentProof(v);
    }catch(Exception|LinkageError denied){return null;}
+ }
+ public record RewardProfileWire(byte[] raw,String mac){public RewardProfileWire{raw=raw.clone();}@Override public byte[] raw(){return raw.clone();}}
+ /** First-service PAID is the only exact origin permitted to seed reward revision one.
+  * Requires actual current authenticated origin, durable same-file proof and independent absence of earned attachment. */
+ public RewardProfileWire rewardFirstServiceProfile(class_3218 w,class_3222 a,DurableProof proof,SecretKey key)throws GeneralSecurityException{
+   if(key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return null;
+   var current=currentRead(w,a,proof);if(current==null||!proof.marker().phase().equals("PAID")||!host.noEarnedHuntProfile(w,a,proof))return null;
+   var m=proof.marker();var fields=new TreeMap<String,Object>();
+   for(String k:List.of("scope","actor","session","role","xp","observed","nativeProfileSha"))fields.put(k,current.fields().get(k));
+   fields.put("realm",List.of("articuno","zapdos","moltres").get(m.realm()-1));fields.put("level",m.level());fields.put("points",m.points());fields.put("talents",m.talents());fields.put("milestones",0);fields.put("revision",0);fields.put("originRevision",m.revision());fields.put("nativeFileSha",proof.fileSha());
+   var raw=FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-DUNGEON-REWARD-PROFILE-V1",fields));var mac=Mac.getInstance("HmacSHA256");mac.init(key);
+   if(currentRead(w,a,proof)==null||!host.noEarnedHuntProfile(w,a,proof))return null;
+   return new RewardProfileWire(raw,HexFormat.of().formatHex(mac.doFinal(raw)));
  }
  private final Host host;private final AttachmentType<FiftyOriginMarker> type;private final Method save;
  private FiftyOriginNativeSave(Host host,AttachmentType<FiftyOriginMarker> type,Method save){this.host=host;this.type=type;this.save=save;}
@@ -104,6 +119,6 @@ public final class FiftyOriginNativeSave{
    var after=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(!before.fileKey().equals(after.fileKey())||before.size()!=after.size()||!before.lastModifiedTime().equals(after.lastModifiedTime())||!Arrays.equals(raw,Files.readAllBytes(p)))return null;
    var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(MAX));
    if(!exactSaved(root,ticket.marker,ticket.inventory)||!ticket.marker.equals(extract(root,type,ticket.registry))||!host.stillFrozen(ticket))return null;
-   return new DurableProof(ticket.marker,FiftyStage33NativeInventory.sha(raw));
+   return new DurableProof(ticket.marker,FiftyStage33NativeInventory.sha(raw),root.method_10562("fabric:attachments").method_10562(FiftyOriginMarker.ID));
  }
 }

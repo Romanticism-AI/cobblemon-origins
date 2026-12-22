@@ -41,3 +41,42 @@ and another harvest to 7. 35 Herbalist XP, Lv2, seven gathering XP events,
 wrong replacement/serial/signature/freeze refused, exact close/reopen
 before shared settlement. No live tool grant, native server or progression
 activation.
+
+A distinct persistent typed current native attachment
+`origins:stage33_gather_wear_continuity_v1` records exact latest combined
+wear/XP head for every issuance, service or gather. No v2 historical
+attachment import. The first onboarding service joins its exact existing
+native first-service typed marker in the same native save; it consumes the
+part only once and preserves the character progression proof separately.
+Later native gathering and repairs preserve that prior service marker.
+The closed native writer verifies exact full-inventory projection (first
+free actual canonical named tool output, one paid offhand service part,
+one exact gathered material), prior current head, independently shared
+STARTED, exact actor/runtime and old writers disabled, then performs one
+native inventory mutation + marker + file save. Independent off-thread
+force/readback verifies full native inventory and both typed markers.
+A ten-step detached actual Vanilla ItemStack and Fabric attachment
+fixture exercises all transitions above and Java→Python exact canonical
+native HMAC wires and wear-head digests. No actual player save, native
+runtime or host activation; source provider remains unavailable.
+
+The separate nine-pool `stage33_gather_node_bridge.Nodes` now replaces
+the historical local owner wear/XP mirror with read-only authority from
+the single current wear journal. Native first-hit ownership, shared aliases,
+three-hit quality/cadence, capacity and exact cooldown stay with the
+independent node source. Its final paid projection is bound before the
+shared HARVEST STARTED transition. Native mutation remains one receipt,
+then wear/XP and node stock settle separately while the owner stays held.
+The shared host **must** use `Nodes.durable_join(scope)` for HARVEST
+instead of directly accepting the wear receipt; exact native file/receipt
+and cooldown must be committed in both ledgers. Crash after the first
+settlement cannot release either source or reissue a node. Old direct
+start/recover and owner enrollment paths are explicitly refused.
+
+Real SQLite fixture joins both actual transactional ledgers, rejects
+premature shared release after only wear/XP commit, closes/reopens node
+DB before same-file cooldown commit, repeats exact durable proof, and
+demonstrates legitimate first service changes current wear 3→11 without
+stale node mirror, next native harvest 11→8 and exact global XP. No
+duplicated owner row in node DB. This source fixture still depends on
+independent actual Stage33 node-provider bytes/runtime for any activation.

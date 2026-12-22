@@ -29,13 +29,23 @@ import net.minecraft.class_7225;
 final class FiftyHuntXpNativeSave {
     static final String ID="origins:fifty_hunt_xp_profile";
     static final int LIMIT=8*1024*1024;
-    record Ticket(FiftyHuntXpPersistentProfile mark,Path playerdata,class_7225.class_7874 registry,Thread gameThread,class_2487 inventoryWitness){
-        Ticket{inventoryWitness=inventoryWitness.method_10553();}
+    record FirstService(java.util.UUID owner,java.util.UUID world,java.util.UUID deployment,java.util.UUID session,int realm,int role,int points,java.util.List<Integer> talents,String profileSha,String fileSha,long originRevision,class_2487 originWitness){
+        FirstService{talents=java.util.List.copyOf(talents);originWitness=originWitness.method_10553();}
+        @Override public class_2487 originWitness(){return originWitness.method_10553();}
+        boolean exact(FiftyHuntXpPersistentProfile p){
+            return p!=null&&p.valid()&&p.dungeonReward()&&p.revision()==1&&p.previousXp()==3&&p.previousLevel()==3&&p.previousPoints()==points&&p.xp()==4&&p.milestones()==1&&p.owner().equals(owner)&&p.world().equals(world)&&p.deployment().equals(deployment)&&p.session().equals(session)&&p.realm()==realm&&p.role()==role&&p.talents().equals(talents)&&originRevision==5&&FiftyHuntXpPersistentProfile.hex(profileSha)&&FiftyHuntXpPersistentProfile.hex(fileSha)&&!profileSha.equals(fileSha);
+        }
+    }
+    record Ticket(FiftyHuntXpPersistentProfile mark,Path playerdata,class_7225.class_7874 registry,Thread gameThread,class_2487 inventoryWitness,class_2487 originWitness){
+        Ticket{inventoryWitness=inventoryWitness.method_10553();if(originWitness!=null)originWitness=originWitness.method_10553();}
+        Ticket(FiftyHuntXpPersistentProfile mark,Path path,class_7225.class_7874 reg,Thread thread,class_2487 inv){this(mark,path,reg,thread,inv,null);}
         @Override public class_2487 inventoryWitness(){return inventoryWitness.method_10553();}
+        @Override public class_2487 originWitness(){return originWitness==null?null:originWitness.method_10553();}
     }
     static final class DurableProof{
-        private final FiftyHuntXpPersistentProfile mark;private final String playerFileSha;
-        private DurableProof(FiftyHuntXpPersistentProfile m,String h){mark=m;playerFileSha=h;}
+        private final FiftyHuntXpPersistentProfile mark;private final String playerFileSha;private final class_2487 originWitness;
+        private DurableProof(FiftyHuntXpPersistentProfile m,String h,class_2487 o){mark=m;playerFileSha=h;originWitness=o==null?null:o.method_10553();}
+        boolean exactOrigin(FirstService first){return first!=null&&originWitness!=null&&originWitness.equals(first.originWitness());}
         FiftyHuntXpPersistentProfile mark(){return mark;}
         String playerFileSha(){return playerFileSha;}
     }
@@ -43,6 +53,8 @@ final class FiftyHuntXpNativeSave {
     // Use a typed actor parameter, never a client-supplied inventory.
     interface NativeHost{
         boolean exactNativeVictoryAndFrozenProfile(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after);
+        default boolean exactDungeonRewardFirstServiceAndFrozenProfile(class_3218 world,class_3222 player,FirstService first,FiftyHuntXpPersistentProfile after){return false;}
+        default boolean exactDungeonRewardAndFrozenProfile(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after){return false;}
         boolean freshFirstServiceEnrollment(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile after);
         Path playerdata(class_3218 world);
         class_2487 exactNativeInventoryWitness(class_3218 world,class_3222 player);
@@ -90,11 +102,11 @@ final class FiftyHuntXpNativeSave {
     }
     static boolean next(FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after){
         if(after==null||!after.valid())return false;
-        if(before==null)return after.revision()==1&&after.previousXp()==3&&after.previousLevel()==3;
+        if(before==null)return !after.dungeonReward()&&after.revision()==1&&after.previousXp()==3&&after.previousLevel()==3;
         return before.valid()&&before.owner().equals(after.owner())&&before.world().equals(after.world())
             &&before.stage().equals(after.stage())&&before.deployment().equals(after.deployment())&&before.packset().equals(after.packset())&&before.policy().equals(after.policy())&&before.realm()==after.realm()&&before.role()==after.role()&&before.revision()+1==after.revision()
             &&before.xp()==after.previousXp()&&before.level()==after.previousLevel()
-            &&after.previousPoints()<=before.points()&&after.milestones()>=before.milestones()
+            &&after.previousPoints()<=before.points()&&(!after.dungeonReward()||(after.previousPoints()==before.points()&&after.talents().equals(before.talents())))&&after.milestones()>=before.milestones()
             &&!before.claim().equals(after.claim())&&!before.terminal().equals(after.terminal())&&(!before.slot().equals(after.slot())||before.generation()<after.generation());
     }
     private static boolean safe(Path p)throws IOException{
@@ -102,7 +114,8 @@ final class FiftyHuntXpNativeSave {
             &&p.toRealPath().equals(p)&&Files.isDirectory(p,LinkOption.NOFOLLOW_LINKS);
     }
     static DurableProof readback(Path directory,FiftyHuntXpPersistentProfile expected,class_2487 witness,
-            AttachmentType<FiftyHuntXpPersistentProfile> t,class_7225.class_7874 reg)throws Exception{
+            AttachmentType<FiftyHuntXpPersistentProfile> t,class_7225.class_7874 reg)throws Exception{return readback(directory,expected,witness,t,reg,null);}
+    static DurableProof readback(Path directory,FiftyHuntXpPersistentProfile expected,class_2487 witness,AttachmentType<FiftyHuntXpPersistentProfile> t,class_7225.class_7874 reg,class_2487 originWitness)throws Exception{
         if(!safe(directory)||expected==null||!expected.valid()||!descriptor(t))return null;
         Path p=directory.resolve(expected.owner()+".dat");
         if(!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)||!p.toRealPath().equals(p)
@@ -120,23 +133,38 @@ final class FiftyHuntXpNativeSave {
         if(!pre.fileKey().equals(post.fileKey())||pre.size()!=post.size()||!pre.lastModifiedTime().equals(post.lastModifiedTime())
             ||!java.util.Arrays.equals(raw,Files.readAllBytes(p)))return null;
         var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(LIMIT));
-        if(!ownAndInventory(root,expected,witness)||!expected.equals(extract(root,t,reg)))return null;
-        return new DurableProof(expected,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)));
+        if(!ownAndInventory(root,expected,witness)||!expected.equals(extract(root,t,reg))||originWitness!=null&&(!root.method_10573("fabric:attachments",10)||!originWitness.equals(root.method_10562("fabric:attachments").method_10580("origins:fifty_origin_profile"))))return null;
+        return new DurableProof(expected,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)),originWitness);
     }
     /** Native write only under independently frozen and authenticated profile,
      * no XP scoreboard change, no automatic retry of uncertain outcomes. */
     Ticket beginNativeSave(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile expected)throws Exception{
-        if(host==null||world==null||player==null||expected==null||!player.method_5667().equals(expected.owner()))return null;
+        return begin(world,player,expected,false,null);
+    }
+    Ticket beginDungeonRewardSave(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile expected)throws Exception{
+        return begin(world,player,expected,true,null);
+    }
+    Ticket beginDungeonRewardFirstServiceSave(class_3218 world,class_3222 player,FirstService first,FiftyHuntXpPersistentProfile expected)throws Exception{
+        if(first==null)return null;return begin(world,player,expected,true,first);
+    }
+    private Ticket begin(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile expected,boolean reward,FirstService first)throws Exception{
+        if(host==null||world==null||player==null||expected==null||expected.dungeonReward()!=reward||!player.method_5667().equals(expected.owner()))return null;
         var server=world.method_8503();
         if(!server.method_18854()||!server.method_3828()||!server.method_43500()||server.method_3724()||player.method_37908()!=world
             ||server.method_3760().method_14602(player.method_5667())!=player||!player.method_5805())return null;
         var actor=(AttachmentTarget)player;var before=actor.getAttached(type);
-        if(!next(before,expected)||before==null&&!host.freshFirstServiceEnrollment(world,player,expected)
-            ||!host.exactNativeVictoryAndFrozenProfile(world,player,before,expected))return null;
+        if(first!=null){
+            if(!reward||before!=null||!first.exact(expected)||!host.exactDungeonRewardFirstServiceAndFrozenProfile(world,player,first,expected))return null;
+        }else{
+            if(!next(before,expected)||before==null&&(reward||!host.freshFirstServiceEnrollment(world,player,expected)))return null;
+            if(reward){
+                if(before==null||before.points()!=expected.previousPoints()||!before.talents().equals(expected.talents())||!host.exactDungeonRewardAndFrozenProfile(world,player,before,expected))return null;
+            }else if(!host.exactNativeVictoryAndFrozenProfile(world,player,before,expected))return null;
+        }
         Path dir=host.playerdata(world);var witness=host.exactNativeInventoryWitness(world,player);
         if(!safe(dir)||witness==null||!witness.method_10573("Inventory",9)||!witness.method_10573("SelectedItemSlot",3))return null;
-        var ticket=new Ticket(expected,dir,world.method_30349(),Thread.currentThread(),witness.method_10553());
-        if(!host.stillFrozen(ticket))return null;
+        var ticket=new Ticket(expected,dir,world.method_30349(),Thread.currentThread(),witness.method_10553(),first==null?null:first.originWitness());
+        if(!host.stillFrozen(ticket)||first!=null&&!host.exactDungeonRewardFirstServiceAndFrozenProfile(world,player,first,expected))return null;
         actor.setAttached(type,expected);
         if(!expected.equals(actor.getAttached(type))||!host.stillFrozen(ticket))throw new IllegalStateException("uncertain XP attachment write; keep held");
         save.invoke(server.method_3760(),player);
@@ -144,7 +172,7 @@ final class FiftyHuntXpNativeSave {
     }
     DurableProof verifyOffThread(Ticket ticket)throws Exception{
         if(host==null||ticket==null||Thread.currentThread()==ticket.gameThread||!host.stillFrozen(ticket))return null;
-        var p=readback(ticket.playerdata,ticket.mark,ticket.inventoryWitness,type,ticket.registry);
+        var p=readback(ticket.playerdata,ticket.mark,ticket.inventoryWitness,type,ticket.registry,ticket.originWitness);
         return host.stillFrozen(ticket)?p:null;
     }
 }

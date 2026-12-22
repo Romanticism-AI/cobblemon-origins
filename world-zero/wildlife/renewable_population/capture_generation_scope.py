@@ -93,7 +93,7 @@ class OutcomeEnvelope:
 class ModeOutcomeAuthority:
     """Three independent externally supplied event keys. No signer, host or
     actual native player is created by this consumer."""
-    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None,capture_stock=None):
+    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None,capture_stock=None,capture_online=None):
         keys=(ordinary,capture,retirement);require(all(type(k) is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==3,'three distinct outcome keys');self.keys=keys
         if ordinary_saved is not None:
             from mode_ordinary_saved_absence import ModeOrdinarySavedAbsenceAuthority
@@ -109,7 +109,12 @@ class ModeOutcomeAuthority:
             require(type(capture_stock) is CaptureStockTerminalVerifier,'actual exact durable capture stock join required')
             allkeys=keys+capture_stock.keys+(() if ordinary_saved is None else ordinary_saved.keys)+(() if capture_saved is None else capture_saved.keys)
             require(len(set(allkeys))==len(allkeys),'independent capture stock, native outcome and saved evidence keys')
-        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock
+        if capture_online is not None:
+            from mode_capture_online_saved import ModeCaptureOnlineSavedAuthority
+            require(type(capture_online) is ModeCaptureOnlineSavedAuthority and capture_online.stopped is capture_saved and capture_stock is not None,'exact stock plus stopped authority for distinct online evidence')
+            allkeys=keys+capture_online.independent_keys+capture_saved.keys+capture_stock.keys+(() if ordinary_saved is None else ordinary_saved.keys)
+            require(len(set(allkeys))==len(allkeys),'independent online capture keys')
+        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock;self.capture_online=capture_online
     def review(self,kind,scope,e,opaque):
         if type(scope) is not CaptureStageScope:return None
         if kind=='EXACT_NATIVE_CAPTURE_MISSED_RETURN':
@@ -132,6 +137,12 @@ class ModeOutcomeAuthority:
             saved=self.capture_saved.review(kind,scope,e,opaque.snapshot)
             if type(saved) is not Receipt:return None
             opaque=opaque.outcome
+        from mode_capture_online_saved import KINDS,OnlineRetirement
+        if kind in KINDS:
+            if self.capture_online is None or type(opaque) is not OnlineRetirement:return None
+            saved=self.capture_online.review(kind,scope,e,opaque.snapshot)
+            if type(saved) is not Receipt:return None
+            opaque=opaque.outcome
         if type(opaque) is not OutcomeEnvelope or type(opaque.native_tag) is not bytes:return None
         try:
             if kind=='EXACT_NATIVE_TERMINAL' and e.get('mode')==ORDINARY and e.get('reason')=='NATIVE_PVW_DEFEAT':key=self.keys[0]
@@ -141,6 +152,7 @@ class ModeOutcomeAuthority:
             elif kind=='NATIVE_CAPTURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE' and all(validhex(e[k],64) for k in ('ownedStorageProof','nativeRestartProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_MISSED_RETURN' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_FAILED' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
+            elif kind in KINDS and saved is not None:key=self.keys[2]
             else:return None
             raw=canonical([OUTCOME,kind,scope.fields(),e]);context=_digest([kind,scope.fields(),e])
             if not hmac.compare_digest(hmac.digest(key,raw,'sha256'),opaque.native_tag):return None
@@ -167,9 +179,13 @@ class ModePopulation(RenewablePopulation):
             keys=outcomes.keys+outcomes.capture_stock.keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.ordinary_saved is None else outcomes.ordinary_saved.keys)+(() if outcomes.capture_saved is None else outcomes.capture_saved.keys)
             require(len(set(keys))==len(keys),'capture stock authority must also be independent of native spawn, regional and Ball keys')
         require(type(authority) is CaptureModeAuthority,'exact separate mode-capable native authority required')
+        if outcomes is not None and outcomes.capture_online is not None:
+            keys=outcomes.keys+outcomes.capture_stock.keys+outcomes.capture_saved.keys+outcomes.capture_online.independent_keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.ordinary_saved is None else outcomes.ordinary_saved.keys)
+            require(len(set(keys))==len(keys),'online capture keys independent of native spawn')
         super().__init__(directory,scope,policy_path,authority,fresh=fresh,review=review)
     def _receipt(self,kind,fields,opaque):
-        if kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_MISSED_RETURN','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
+        from mode_capture_online_saved import KINDS
+        if kind not in KINDS and kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_MISSED_RETURN','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
         require(self.outcomes is not None,'separate outcome authority unavailable')
         r=self.outcomes.review(kind,self.scope,fields,opaque);require(type(r) is Receipt and r.context==_digest([kind,self.scope_fields,dict(fields)]),'independent exact outcome refused');return r
     def _persist_stock_join(self,tx,kind,fields,opaque,ack):
@@ -322,4 +338,17 @@ class ModePopulation(RenewablePopulation):
             self._require_retained_stock(tx,tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone())
             fields=self._context(r,now,saved_tick=saved_tick,reason='NATIVE_CAPTURE_FAILED',terminal_serial=r['terminal_serial'],noOwnedStorageProof=no_owned,actualNativeRemovalProof=actual_removal,savedAbsenceProof=saved_absence)
             ack=self._receipt('NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE',fields,opaque);self._spend(tx,ack,'NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE');tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
+            tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due
+
+    def confirm_online_capture_absence(self,slot,generation,entity,pokemon,now,saved_tick,storage,proof,absence,opaque):
+        from mode_capture_online_saved import REASONS
+        self.capture_mode_witness(slot,generation)
+        require(self.outcomes is not None and self.outcomes.capture_online is not None and all(validhex(v,64) for v in (storage,proof,absence)),'exact online capture retirement authority')
+        with self._tx() as tx:
+            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            require(r['state']=='TERMINAL' and r['mode']==CAPTURE and r['terminal_kind'] in REASONS and r['terminal_tick']<saved_tick<=now,'no exact current online terminal')
+            self._require_retained_stock(tx,tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone())
+            reason=r['terminal_kind'];kind=REASONS[reason];success=reason=='NATIVE_CAPTURE'
+            fields=self._context(r,now,saved_tick=saved_tick,reason=reason,terminal_serial=r['terminal_serial'],settlement='ONLINE',savedAbsenceProof=absence,**({'ownedStorageProof':storage,'onlineStoreProof':proof} if success else {'noOwnedStorageProof':storage,'actualNativeRemovalProof':proof}))
+            ack=self._receipt(kind,fields,opaque);self._spend(tx,ack,kind);tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
             tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due

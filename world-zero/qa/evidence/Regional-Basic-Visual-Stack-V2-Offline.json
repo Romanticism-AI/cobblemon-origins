@@ -1,0 +1,44 @@
+{
+  "actualClientAcceptedPackVerified": false,
+  "all126CodeIdentityChecks": 126,
+  "existingWriterChanged": false,
+  "historicalCraftGolden": {
+    "output": "0327b8704151714909f0c8300080281033411990d98abc5e270af6b83ff85d58",
+    "plan": "68a073eee3a627d590dc7b2c1ab4030da6b4ee2f999f677bd4afbe0ca29a931f",
+    "receipt": "9ed7049db905f562fab23c6f1dccdbf17057f9a014b91149f24fb40c7bd2811a"
+  },
+  "historicalNativeAssertions": {
+    "Stage33BasicCraftProjectionTest": 633,
+    "Stage33BasicCraftReceiptTest": 12,
+    "Stage33BasicNativeGearTest": 384
+  },
+  "mounted": false,
+  "nativeClientItemModelTintProof": "Actual registered color provider 36x tintIndex0=dye, tintIndex1=-1; actual parser layer0/1/particle IDs; no generated sprite bake",
+  "nativeClientModelParserLayerChecks": 36,
+  "nativeClientStarted": false,
+  "nativeClientTintProviderChecks": 36,
+  "nativeIssuance": false,
+  "nativeServerStarted": false,
+  "nativeVisualStackIndexSHA256": "601f5b636d2ca7e01432b31f5675c71e67d5096d90da38ed42140e6e0ca86e7e",
+  "pythonDeterministicTests": 2,
+  "reviewArtifacts": {
+    "ORIGINS-All126-Untinted-Armor-Items-OFF.zip": "c7f274938fd3aa415310aa92d66f08516b3349ccaf2adbefde101f792770e4c8",
+    "ORIGINS-Wearable-Data-OFF.zip": "2d6d3a18a11e72f668b741191c9820fc6a50866343b69ebc7dbc2351eac72fad",
+    "ORIGINS-Wearable-Resources-OFF.zip": "c836abe3109029455fef7456f993102927879ce8e58e605f8a37e2b15a206991",
+    "stage33_basic_visual_stack_index.json": "601f5b636d2ca7e01432b31f5675c71e67d5096d90da38ed42140e6e0ca86e7e"
+  },
+  "schema": "origins/stage33-basic-visual-stack-v2-offline/1",
+  "sourceSHA256": {
+    "world-zero/equipment/build_stage33_basic_visual_stack_index.py": "b9f4bfc6e81ecc3bb910d64fbfaa6360c700a6b0dc00856009616b330c1f532d",
+    "world-zero/equipment/native/Stage33BasicCraftProjection.java": "4caad33c55fe2d22d7237dcb8c2b33d0c363774d58e9196a3161d5a0608fd5e4",
+    "world-zero/equipment/native/Stage33BasicCraftReceipt.java": "8efc94f505a5ad55eccd6b23fdaa34a373b3341dc361d99ba0b69c50508088d9",
+    "world-zero/equipment/native/Stage33BasicNativeGear.java": "b75e48798e1ad8aadb3d71a8e37f7f325344a4dbebb6ba37195b7af2ee23872d",
+    "world-zero/equipment/native/Stage33BasicVisualStackFactory.java": "5c1b757ff99577bbb5903672a210858313cf88dcff9b783e50122a72505d55f3",
+    "world-zero/equipment/native/Stage33BasicVisualStackFactoryTest.java": "32b0a93ee530f41f7b03bd9b67c2165a52856f67ab795fac3b23175d58bdd52d",
+    "world-zero/equipment/native/VanillaArmorIconTintAudit.java": "0d51392444dd2ff2d7af9556763819a528335b922e1dd56f5e3c3e7b7a044989"
+  },
+  "targetedNativeAssertions": 7032,
+  "visualCraftProjectionCount": 126,
+  "visualProjectionExplicitOnly": true,
+  "wearableArmorStacks": 36
+}

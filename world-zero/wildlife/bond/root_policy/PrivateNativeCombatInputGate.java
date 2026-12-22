@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import net.minecraft.class_3218;
 import net.minecraft.class_3222;
 import net.minecraft.server.MinecraftServer;
+import origins.huntxp.Stage33ClassProfileView;
+import java.util.UUID;
 import static origins.partybond.root.PrivateCombatInputScheduler.*;
 import static origins.partybond.root.RootBondPolicy.*;
 
@@ -22,6 +24,28 @@ final class PrivateNativeCombatInputGate {
         /** Existing trusted exclusive gate lease; only one gate identity may be current for a native connection/session. */
         boolean exclusiveGate(Scope scope,Object gateIdentity,int tick);
     }
+    /** Distinct class action scope: no invented Bond specimen, same admitted native owner/gate and earned class revision. */
+    record ClassScope(Object session,Object life,Object profile,Object room,Stage33ClassProfileView talents){
+        boolean same(ClassScope b){return b!=null&&session!=null&&session==b.session&&life!=null&&life==b.life&&profile!=null&&profile==b.profile&&room!=null&&room==b.room&&talents!=null&&talents.sameLoadout(b.talents);}
+    }
+    enum ClassSkill{PRIEST_AID(5,null),ROGUE_INCISION(2,NativeStage33ClassStrike.Skill.INCISION),HUNTER_AIM(3,NativeStage33ClassStrike.Skill.AIM),MAGE_BURST(4,NativeStage33ClassStrike.Skill.BURST);
+        final int role;final NativeStage33ClassStrike.Skill strike;ClassSkill(int r,NativeStage33ClassStrike.Skill k){role=r;strike=k;}}
+    record ClassRequest(UUID id,Object nativeEvent,ClassSkill skill){
+        boolean valid(){return id!=null&&!id.equals(new UUID(0,0))&&nativeEvent!=null&&skill!=null;}
+        boolean same(ClassRequest r){return r!=null&&valid()&&r.valid()&&id.equals(r.id)&&nativeEvent==r.nativeEvent&&skill==r.skill;}
+    }
+    interface ClassAuthority{
+        ClassScope current(MinecraftServer s,class_3218 w,class_3222 p,int t);
+        ClassRequest accepted(ClassScope s,Object originalNativeEvent,int t);
+        boolean stillAccepted(ClassScope s,ClassRequest r,Phase phase,int t);
+        boolean exclusiveGate(ClassScope s,Object gateIdentity,int t);
+    }
+    static final class ClassCue{
+        private final ClassScope scope;private final ClassRequest request;private final int start,due;
+        private ClassCue(ClassScope s,ClassRequest r,int t,int windup){scope=s;request=r;start=t;due=t+windup;}
+        ClassScope scope(){return scope;}ClassRequest request(){return request;}int due(){return due;}
+    }
+    record ClassStage(State state,ClassCue cue){}
     private interface Binding{boolean current(MinecraftServer s,class_3218 w,class_3222 a);}
     private interface Execute{Effect run(Cue cue,Phase phase,int tick);}
     private interface Tick{boolean run(int t);}
@@ -867,6 +891,8 @@ final class PrivateNativeCombatInputGate {
     private boolean busy,retired;private Scope dispatchScope,backgroundScope;
     private static final class Background{final BoundHandler handler;int last=-1;boolean ready;Background(BoundHandler h){handler=h;}}
     private final java.util.ArrayList<Background> background=new java.util.ArrayList<>();
+    private ClassAuthority classAuthority;private NativeStage33PriestAid classAid;private NativeStage33ClassStrike classStrike;private ClassSkill retainedClassSkill;private ClassScope retainedClass;private ClassCue classPending,classDispatch;
+    private Phase classPhase;private int classLast=-1,classDispatchTick=-1;private boolean classStarted,classReady;
     private PrivateNativeCombatInputGate(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility o,Authority h,NativeEarnedTalentLedger profiles){
         server=s;world=w;actor=a;ownership=o;authority=h;this.profiles=profiles;scheduler=new PrivateCombatInputScheduler(s!=null);
     }
@@ -910,6 +936,68 @@ final class PrivateNativeCombatInputGate {
     boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
     /** The same authenticated native earned revision that selectable-role scope providers must return. */
     NativeEarnedTalentLedger.Revision profileRevision(int tick){return live(tick)?profiles.current(tick):null;}
+    private ClassScope classScope(int t){
+        if(!live(t)||classAuthority==null||retainedClassSkill==null)return null;var s=classAuthority.current(server,world,actor,t);
+        if(s==null||s.talents==null||s.talents.role()!=retainedClassSkill.role||!s.talents.account().equals(actor.method_5667())||!s.talents.current(server,world,actor,s.session,s.life,s.profile,s.room,t)||!classAuthority.exclusiveGate(s,gateIdentity,t))return null;
+        var profile=profiles.current(t);
+        if(profile==null||s.profile!=profile||profile.session()!=s.session||profile.profile().role().ordinal()+1!=retainedClassSkill.role||profile.profile().level()!=s.talents.level()||profile.profile().xp()!=s.talents.xp()||!s.same(classAuthority.current(server,world,actor,t)))return null;
+        return s;
+    }
+    boolean retainClassAid(ClassAuthority h,NativeStage33PriestAid aid,int t){
+        if(!live(t)||busy||h==null||aid==null||!aid.boundTo(server,world,actor)||classAid!=null||classStrike!=null)return false;
+        busy=true;try{classAuthority=h;retainedClassSkill=ClassSkill.PRIEST_AID;var s=classScope(t);if(s==null){classAuthority=null;retainedClassSkill=null;return false;}
+            classAid=aid;retainedClass=s;classLast=-1;classReady=false;return true;
+        }catch(RuntimeException|LinkageError ex){retireClass();return false;}finally{busy=false;}
+    }
+    boolean retainClassStrike(ClassAuthority h,NativeStage33ClassStrike strike,ClassSkill skill,int t){
+        if(!live(t)||busy||h==null||strike==null||skill==null||skill.strike==null||!strike.boundTo(server,world,actor)||classAid!=null||classStrike!=null)return false;
+        busy=true;try{classAuthority=h;retainedClassSkill=skill;var s=classScope(t);if(s==null){classAuthority=null;retainedClassSkill=null;return false;}
+            classStrike=strike;retainedClass=s;classLast=-1;classReady=false;return true;
+        }catch(RuntimeException|LinkageError ex){retireClass();return false;}finally{busy=false;}
+    }
+    private boolean classRecovery(int t){return classAid!=null&&classAid.recovering(t)||classStrike!=null&&classStrike.recovering(t);}
+    private void retireClass(){
+        var aid=classAid;var strike=classStrike;classAid=null;classStrike=null;classAuthority=null;retainedClassSkill=null;retainedClass=null;classPending=null;classDispatch=null;classPhase=null;classStarted=false;classReady=false;classLast=-1;
+        if(aid!=null)aid.revoke();if(strike!=null)strike.revoke();
+    }
+    private boolean advanceClass(int t){
+        if(classAid==null&&classStrike==null)return false;var s=classScope(t);
+        if(s==null||retainedClass==null||!retainedClass.same(s)||classAid!=null&&!classAid.boundTo(server,world,actor)||classStrike!=null&&!classStrike.boundTo(server,world,actor)||classLast>=0&&(t<classLast||t>classLast+1)||classPending!=null&&t>(classStarted?classPending.due:classPending.start)){retireClass();return false;}
+        if(t==classLast)return classReady;classLast=t;classReady=classAid!=null?classAid.advance(t):classStrike.advance(t);return classReady;
+    }
+    ClassStage stageClassAid(Object nativeEvent,int t){return stageClassSkill(nativeEvent,t);}
+    ClassStage stageClassSkill(Object nativeEvent,int t){
+        if(!live(t))return new ClassStage(State.OFF,null);if(busy)return new ClassStage(State.BUSY,null);if(nativeEvent==null)return new ClassStage(State.INVALID,null);
+        busy=true;try{if(!advanceClass(t))return new ClassStage(State.STALE,null);if(classPending!=null||classRecovery(t))return new ClassStage(State.BUSY,null);
+            var s=classScope(t);var r=s==null?null:classAuthority.accepted(s,nativeEvent,t);
+            if(r==null||!r.valid()||r.nativeEvent!=nativeEvent||r.skill!=retainedClassSkill||!s.same(classScope(t))||!classAuthority.stillAccepted(s,r,Phase.START,t))return new ClassStage(State.INVALID,null);
+            int windup=classAid!=null?NativeStage33PriestAid.CAST:classStrike.previewWindup(retainedClassSkill.strike,t);if(windup<3)return new ClassStage(State.STALE,null);
+            State reserved=scheduler.reserveClassAction(r.id,r.nativeEvent,t);if(reserved!=State.STAGED)return new ClassStage(reserved,null);
+            classPending=new ClassCue(s,r,t,windup);classStarted=false;return new ClassStage(State.STAGED,classPending);
+        }catch(RuntimeException|LinkageError ex){retireClass();return new ClassStage(State.UNKNOWN,null);}finally{busy=false;}
+    }
+    State dispatchClassAid(ClassCue cue,Phase p,int t){return dispatchClassSkill(cue,p,t);}
+    State dispatchClassSkill(ClassCue cue,Phase p,int t){
+        if(!live(t))return State.OFF;if(busy)return State.BUSY;if(cue==null||p==null||p!=Phase.START&&p!=Phase.FINISH)return State.INVALID;
+        if(cue!=classPending)return State.REPLAY;busy=true;
+        try{if(!advanceClass(t)||cue!=classPending)return State.STALE;var s=classScope(t);
+            if(s==null||!cue.scope.same(s)){retireClass();return State.STALE;}
+            if(p==Phase.START&&(classStarted||t!=cue.start)||p==Phase.FINISH&&!classStarted)return State.REPLAY;
+            if(p==Phase.FINISH&&t<cue.due)return State.WAIT;
+            if(p==Phase.FINISH&&t!=cue.due){retireClass();return State.EXPIRED;}
+            var r=classAuthority.accepted(s,cue.request.nativeEvent,t);
+            if(r==null||!r.same(cue.request)||!classAuthority.stillAccepted(s,r,p,t)||!s.same(classScope(t))){retireClass();return State.STALE;}
+            classDispatch=cue;classPhase=p;classDispatchTick=t;
+            String nativeResult=classAid!=null?classAid.cast(cue,t,p==Phase.START?NativeStage33PriestAid.Step.AIM:NativeStage33PriestAid.Step.FINISH).state().name():classStrike.cast(cue,retainedClassSkill.strike,t,p==Phase.START?NativeStage33ClassStrike.Step.AIM:NativeStage33ClassStrike.Step.FINISH).state().name();
+            if(p==Phase.START&&"WINDUP".equals(nativeResult)&&(classAid!=null?classAid.due(cue):classStrike.due(cue))==cue.due){classStarted=true;return State.STARTED;}
+            if(p==Phase.FINISH&&("HEALED".equals(nativeResult)||"HIT".equals(nativeResult)||"CONSUMED".equals(nativeResult))){classPending=null;classStarted=false;return "CONSUMED".equals(nativeResult)?State.CONSUMED:State.APPLIED;}
+            if("REFUSED".equals(nativeResult)){classPending=null;classStarted=false;return State.REFUSED;}
+            retireClass();return State.UNKNOWN;
+        }catch(RuntimeException|LinkageError ex){retireClass();return State.UNKNOWN;}finally{classDispatch=null;classPhase=null;classDispatchTick=-1;busy=false;}
+    }
+    boolean classDispatchWitness(Object cue,ClassSkill skill,Phase phase,int tick){
+        return busy&&live(tick)&&classDispatch!=null&&classDispatch==cue&&classDispatch.request.skill==skill&&classPhase==phase&&classDispatchTick==tick&&classAuthority!=null&&classDispatch.scope.same(classScope(tick));
+    }
     /** Host retains only concrete typed controller families, never packet-supplied generic tick callbacks. */
     boolean retainSouthernBackground(Handler h,int t){
         if(!live(t)||busy||!(h instanceof BoundHandler b)||!b.skill.southern()||b.tick==null||!b.bound(server,world,actor))return false;
@@ -943,6 +1031,7 @@ final class PrivateNativeCombatInputGate {
         if(nativeEvent==null||!(handler instanceof BoundHandler bound)||!bound.bound(server,world,actor))return new Stage(State.INVALID,null);
         busy=true;
         try{
+            if(classPending!=null){advanceClass(t);if(classPending!=null)return new Stage(State.BUSY,null);}if(classRecovery(t))return new Stage(State.BUSY,null);
             var s=scope(t);if(s==null){scheduler.advance(t,null);retireBackground();return new Stage(State.STALE,null);}
             if(bound.skill.southern()&&(!advanceBackground(s,t)||!backgroundReady(bound,t)))return new Stage(State.STALE,null);
             var r=authority.accepted(s,nativeEvent,t);
@@ -956,7 +1045,7 @@ final class PrivateNativeCombatInputGate {
         if(server==null||!server.method_18854())return State.OFF;
         if(busy)return State.BUSY;
         if(!live(t)){if(!retired)close();return State.OFF;}
-        if(cue==null||phase==null)return State.INVALID;
+        if(cue==null||phase==null)return State.INVALID;if(classPending!=null)return State.BUSY;
         busy=true;
         try{
             var s=scope(t);
@@ -988,7 +1077,7 @@ final class PrivateNativeCombatInputGate {
     void advance(int t){
         if(server==null||!server.method_18854()||busy)return;
         if(!live(t)){close();return;}
-        busy=true;try{var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
+        busy=true;try{var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);if(classAid!=null||classStrike!=null)advanceClass(t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
     }
-    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();retireBackground();profiles.revoke();}}
+    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();retireBackground();retireClass();profiles.revoke();}}
 }

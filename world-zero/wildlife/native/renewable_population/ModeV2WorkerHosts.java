@@ -30,6 +30,7 @@ public final class ModeV2WorkerHosts {
   @Override public final void missedPickup(ModeCaptureNativeObserver.MissToken token){offered(worker.submitMiss(token));}
   @Override public final void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){offered(worker.submitRemoval(token));}
   @Override public final void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){offered(worker.submitMissRemoval(token));}
+  @Override public final void observedOnlineStore(ModeCaptureOnlineStoreWitness.Token token){offered(worker.submitOnlineStore(token));}
   @Override public final void retired(ModeCaptureSpawnHost.Prepared p,ModeCaptureSpawnHost.Bound b){worker.retiredGeneration(p.receiptFields());}
  }
  public abstract static class CaptureStockSpawn extends CaptureSpawn {

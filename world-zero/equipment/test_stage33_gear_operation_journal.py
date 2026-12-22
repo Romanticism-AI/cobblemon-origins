@@ -36,10 +36,10 @@ class Gear(unittest.TestCase):
                slot=slot,bag=10,selected=0,equip=equip,instance=str(self.serial),epoch=1,revision=revision,tick=tick,before=before*64,after=after*64)
         self.host.plan[u(nonce)]=m;return m
     def receipt(self,m,file="c"):
-        payload=canonical(dict(m,nativeFileSha=file*64));return payload,mac(KEY,DOMAIN+payload,"sha256")
+        payload=canonical(dict(m,nativeFileSha=file*64,committedTick=m["tick"]));return payload,mac(KEY,DOMAIN+payload,"sha256")
     def test_java_wire_golden(self):
         a=self.plan()
-        self.assertEqual(sha256(self.receipt(a)[0]).hexdigest(),"f6c23b007fe71114c937ddb0437ec725de1e884d081c9bb999540031c690817e")
+        self.assertEqual(sha256(self.receipt(a)[0]).hexdigest(),"fb2a85af79510299098b59a2ce566481916f0f9672a4a23df9ffba0cefeb0772")
     def test_native_roundtrip_restart_exact_replay(self):
         a=self.plan();self.assertEqual(self.j.reserve_move(u(6)),a);self.assertEqual(self.j.dispatch_move_once(a),a)
         self.assertEqual(self.j.settle_move(*self.receipt(a)),"settled")

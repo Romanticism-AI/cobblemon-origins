@@ -1,0 +1,54 @@
+"""Synthetic native receipt + actual private SQLite restart; OFF source-only."""
+from stage33_cook_paid import *
+from stage33_owner_fence import LANES,DOMAIN as FENCE
+from uuid import UUID
+from tempfile import TemporaryDirectory
+import unittest
+U=lambda i:str(UUID(int=i))
+class FenceHost:
+ ledger=None
+ def current_authenticated(self,*a):return True
+ def exclusive_native_freeze(self,*a):return True
+ def no_native_dispatch(self,*a):return True
+ def independently_durable_lane_commit(self,s):return self.ledger.durable(s.plan)==s
+class Host:
+ frozen=True
+ def snapshot(self,*a):return self.b
+ def fresh_enrollment_authorized(self,*a):return True
+ def exact_current_cook_gate(self,*a):return True
+ def exact_cook_frozen(self,*a):return self.frozen
+ def native_cook_tick(self,*a):return self.tick
+ def native_cook_wire(self,*a):return self.wire
+ def exact_cook_same_file_frozen(self,*a):return self.frozen
+class Test(unittest.TestCase):
+ def test_full_inventory_exact_food_first_paid_and_restart(self):
+  book=object.__new__(Book);book.recipes=recipes()
+  with self.assertRaises(ValueError):Book(b'')
+  o,w,s,d=map(U,(1,2,3,4));host=Host();fh=FenceHost();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32;other=Cell('a'*64,1,None,None)
+  host.b=Snapshot(o,w,s,0,None,4,(other,)*41,Progress())
+  with TemporaryDirectory() as tmp:
+   f=OwnerFenceJournal(Path(tmp)/'f',w,d,keys,b'v'*32,fh);p=Path(tmp)/'cook';j=Journal(p,book,f,key,create=True);fh.ledger=j
+   try:
+    j.enroll(host,o)
+    for i,(realm,q) in enumerate([(1,1),(2,1),(2,2),(3,1),(3,2),(3,3),(3,3)],1):
+     r=Request(o,w,s,U(10+i),i*100,realm,q);g=Gate(r,'b'*64,'c'*64,'d'*64,True,True,True);v=book.recipes[realm,q];cells=list(host.b.cells);cells[2]=Cell(v.raw,v.cost+1,None,None);cells[17]=Cell(v.raw,v.cost,None,None);cells[25]=Cell(v.raw,v.cost,None,None);cells[40]=Cell(v.raw,v.cost,None,None)
+     host.b=replace(host.b,cells=tuple(cells));t=project(book,r,host.b,g);self.assertEqual(t.slot,17);self.assertEqual(t.after.cells[:17],t.before.cells[:17]);self.assertEqual(t.after.cells[18:],t.before.cells[18:]);self.assertEqual(t.after.cells[17],Cell(v.food,1,None,None))
+     scope=SharedPlan(w,d,o,s,r.nonce,'COOK',i,r.tick,r.tick+60,h(payload(t)));j.prepare(host,r,scope,g);tag=digest(keys['COOK'],FENCE+b'PLAN\0'+canonical(scope.body()),'sha256');f.reserve(scope,tag,r.tick);f.start(scope,tag,r.tick);j.start(host,scope)
+     old=j.level(o);host.b=t.after;host.tick=r.tick+1;m=fields(t,scope,host.tick);m['nativeFileSha']=h(payload(t)+b'synthetic fixture');raw=canonical(m);host.wire=Wire(raw,digest(key,DOMAIN+raw,'sha256'));good=host.wire
+     if i==1:
+      host.wire=replace(good,tag=b'X'*32)
+      with self.assertRaises(ValueError):j.recover(host,scope)
+      host.wire=good;host.frozen=False
+      with self.assertRaises(ValueError):j.recover(host,scope)
+      host.frozen=True
+     settle=j.recover(host,scope);self.assertEqual(j.level(o),old);j.close();j=Journal(p,book,f,key);fh.ledger=j;self.assertEqual(j.recover(host,scope),settle)
+     settle_tag=digest(keys['COOK'],FENCE+b'SETTLE\0'+canonical(settle.body()),'sha256');self.assertEqual(f.settle(settle,settle_tag),'settled')
+    self.assertEqual(j.level(o),(86,4,(1,2,3)))
+   finally:j.close();f.close()
+ def test_reject_wrong_quality_and_offhand_and_unauth(self):
+  book=object.__new__(Book);book.recipes=recipes();o,w,s=map(U,(1,2,3));r=Request(o,w,s,U(9),100,3,3);g=Gate(r,'b'*64,'c'*64,'d'*64,True,True,True);v=book.recipes[3,3];cells=[None]*41;cells[0]=Cell(book.recipes[3,2].raw,3,None,None);cells[40]=Cell(v.raw,3,None,None);b=Snapshot(o,w,s,0,None,0,tuple(cells),Progress())
+  with self.assertRaises(ValueError):project(book,r,b,g)
+  cells[0]=Cell(v.raw,3,None,None);b=replace(b,cells=tuple(cells))
+  with self.assertRaises(ValueError):project(book,r,b,replace(g,earned_native_source=False))
+  with self.assertRaises(ValueError):project(book,replace(r,realm=2),b,g)
+if __name__=='__main__':unittest.main()

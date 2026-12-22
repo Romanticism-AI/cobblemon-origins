@@ -128,6 +128,15 @@ final class PrivateCombatInputScheduler {
         if(t>(began?(pulseOrdinal>0?nextPulseTick:pending.due):pending.start)){release(true);return true;}
         return false;
     }
+    /** Shares the same replay/owner slot with a separately authenticated no-Bond class action.
+     * This reserves only a native accepted event, never authorizes or executes a class effect. */
+    State reserveClassAction(UUID id,Object event,int t){
+        if(!current(t))return State.OFF;if(busy)return State.BUSY;
+        clock=t;expire(t);expireDeferred(t);if(closed)return State.OFF;
+        if(pending!=null||deferred!=null)return State.BUSY;
+        if(!real(id)||event==null)return State.INVALID;if(ids.contains(id)||events.containsKey(event))return State.REPLAY;
+        if(ids.size()>=65536){close();return State.OFF;}ids.add(id);events.put(event,Boolean.TRUE);return State.STAGED;
+    }
     Stage stage(Scope s,Request r,Handler h,int t){
         if(!current(t))return no(State.OFF);
         if(busy)return no(State.BUSY);

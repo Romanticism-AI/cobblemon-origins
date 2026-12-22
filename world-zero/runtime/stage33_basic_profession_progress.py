@@ -40,7 +40,8 @@ def project(bridge,owner):
             need(xowner==who and state=='HELD' and type(raw) is bytes and type(tag) is bytes and
                  compare_digest(digest(self._key,CRAFT_DOMAIN+raw,'sha256'),tag),'unverified exact native XP source')
             m=strict(mark);body=strict(raw);item=self.book.check(m,self.world,self.deployment)
-            need(body==dict(m,nativeFileSha=file) and item.owner.hex==who and item.instance.hex==serial and UUID(m['nonce']).hex==nonce and m['revision']==rev and item.item_key==xitem and m['profession']==profession and profession in PROFESSIONS,'native recipe/XP mismatch')
+            committed=body.get("committedTick")
+            need(type(committed) is int and m["tick"]<=committed<=m["tick"]+40 and body==dict(m,nativeFileSha=file,committedTick=committed) and item.owner.hex==who and item.instance.hex==serial and UUID(m['nonce']).hex==nonce and m['revision']==rev and item.item_key==xitem and m['profession']==profession and profession in PROFESSIONS,'native recipe/XP mismatch')
             recipe=self.book.recipes[xitem];expected_first=int(xitem not in first);first.add(xitem)
             need(type(amount) is int and bonus==expected_first and amount==3*recipe['tier']*(2 if bonus else 1),'invalid first-paid or XP amount')
             initial=self._db.execute('SELECT owner,proof,native_save FROM gear_title_history WHERE serial=? AND epoch=1',(serial,)).fetchone()

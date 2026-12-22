@@ -1,0 +1,571 @@
+{
+  "activation": false,
+  "approval": false,
+  "capstonesSolo": false,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "cobblemonSha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "geometrySha256": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "notes": [
+    "Separate juvenile/scout solo challenge; pair guardians retain full combat difficulty.",
+    "F003 Magikarp and F007 Abra finite scenario clone remains separately reviewed and not activated.",
+    "Native stock solo data excludes MMO class effects and actual client/server."
+  ],
+  "rows": [
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "tackle",
+        "opening": "odorsleuth",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "tackle"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 3,
+      "name": "Rime Scout",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 8,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F007": 0,
+          "F008": 8,
+          "F009": 8,
+          "F010": 8,
+          "F011": 8,
+          "F012": 8,
+          "F013": 8,
+          "F014": 8,
+          "F015": 8,
+          "F016": 8,
+          "F017": 8,
+          "F018": 8,
+          "F019": 8,
+          "F020": 8,
+          "F021": 8,
+          "F022": 8,
+          "F023": 8,
+          "F024": 8,
+          "F025": 8,
+          "F026": 8,
+          "F027": 8,
+          "F028": 8,
+          "F029": 7,
+          "F030": 8,
+          "F031": 8,
+          "F032": 8,
+          "F087": 8,
+          "F088": 8,
+          "F089": 8
+        },
+        "qualified": 263,
+        "rawReportSha256": "b8f887c7dd8fc9b8ca954bbbd2206e7eefea18ae829d965f0a34b47e68d13ff4",
+        "seedStart": 2301,
+        "seeds": 8,
+        "trials": 280,
+        "zeroRoots": [
+          "F003",
+          "F007"
+        ]
+      },
+      "profile": {
+        "ability": "oblivious",
+        "level": 2,
+        "moves": [
+          [
+            "tackle",
+            35
+          ],
+          [
+            "odorsleuth",
+            40
+          ]
+        ],
+        "root": "F028",
+        "seat": [
+          -1772,
+          81,
+          -1056
+        ],
+        "sourceSpeciesSha256": "b8d3f024d3cc40b359687789262f76e749f18d3538180bca30031a57803d9bee",
+        "species": "cobblemon:swinub"
+      },
+      "rawWitnesses": 417,
+      "realm": "articuno",
+      "requiresSeparateNativeScope": true,
+      "site": "moraine",
+      "soloGeometryManifest": "level36-stock-solo-fallback-31db-stage33.json",
+      "soloGeometryManifestSha256": "db3a992fc9eb2036a45e9414816ff66fde8cfda6f21e1c55b97b0bd18e0544c3"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "bubble",
+        "opening": "watersport",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "bubble"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 3,
+      "name": "Reedling Current",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 7,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F033": 3,
+          "F034": 8,
+          "F035": 8,
+          "F036": 8,
+          "F037": 8,
+          "F038": 8,
+          "F039": 8,
+          "F040": 8,
+          "F041": 8,
+          "F042": 8,
+          "F043": 8,
+          "F044": 8,
+          "F045": 8,
+          "F046": 8,
+          "F047": 8,
+          "F048": 8,
+          "F049": 8,
+          "F050": 8,
+          "F051": 8,
+          "F052": 8,
+          "F053": 8,
+          "F054": 8,
+          "F055": 8,
+          "F056": 8,
+          "F057": 8,
+          "F058": 8,
+          "F059": 8,
+          "F060": 8,
+          "F061": 8,
+          "F062": 8,
+          "F087": 8,
+          "F088": 8,
+          "F090": 8
+        },
+        "qualified": 298,
+        "rawReportSha256": "b8f887c7dd8fc9b8ca954bbbd2206e7eefea18ae829d965f0a34b47e68d13ff4",
+        "seedStart": 2301,
+        "seeds": 8,
+        "trials": 312,
+        "zeroRoots": [
+          "F003"
+        ]
+      },
+      "profile": {
+        "ability": "damp",
+        "level": 2,
+        "moves": [
+          [
+            "bubble",
+            30
+          ],
+          [
+            "watersport",
+            15
+          ]
+        ],
+        "root": "F088",
+        "seat": [
+          1499,
+          69,
+          673
+        ],
+        "sourceSpeciesSha256": "500f4fb942bb1d1aee96bfcfb04d63892a860cd5ab596c28884ce8c44f43250d",
+        "species": "cobblemon:poliwag"
+      },
+      "rawWitnesses": 176,
+      "realm": "zapdos",
+      "requiresSeparateNativeScope": true,
+      "site": "reedglass",
+      "soloGeometryManifest": "reedglass-canonical-solo-31db-stage33.json",
+      "soloGeometryManifestSha256": "de02eab6d7ef39d49552aac3a0bfcef01fe82feaffbb6a40be8721f6580f1016"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "tackle",
+        "opening": "growl",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "tackle"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 3,
+      "name": "Warm Ash Calf",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 8,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F063": 8,
+          "F064": 8,
+          "F065": 8,
+          "F066": 8,
+          "F067": 8,
+          "F068": 8,
+          "F069": 8,
+          "F070": 8,
+          "F071": 8,
+          "F072": 8,
+          "F073": 8,
+          "F074": 8,
+          "F075": 8,
+          "F076": 8,
+          "F077": 8,
+          "F078": 8,
+          "F079": 8,
+          "F080": 8,
+          "F081": 8,
+          "F082": 8,
+          "F083": 8,
+          "F084": 8,
+          "F085": 8,
+          "F086": 8,
+          "F089": 8,
+          "F090": 8
+        },
+        "qualified": 248,
+        "rawReportSha256": "1c4233965a355791e2619b3c17dca209f000a9c1732fafff1d743a47e9256b2b",
+        "seedStart": 2801,
+        "seeds": 8,
+        "trials": 256,
+        "zeroRoots": [
+          "F003"
+        ]
+      },
+      "profile": {
+        "ability": "oblivious",
+        "level": 2,
+        "moves": [
+          [
+            "tackle",
+            35
+          ],
+          [
+            "growl",
+            40
+          ]
+        ],
+        "root": "F078",
+        "seat": [
+          -1695,
+          95,
+          1248
+        ],
+        "sourceSpeciesSha256": "bfe8f67c781a5ac766309aeed144964c9fab384e57882d75a48072d97f1723a6",
+        "species": "cobblemon:numel"
+      },
+      "rawWitnesses": 542,
+      "realm": "moltres",
+      "requiresSeparateNativeScope": true,
+      "site": "cinderline",
+      "soloGeometryManifest": "level36-stock-solo-fallback-31db-stage33.json",
+      "soloGeometryManifestSha256": "db3a992fc9eb2036a45e9414816ff66fde8cfda6f21e1c55b97b0bd18e0544c3"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "astonish",
+        "opening": null,
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "powdersnow"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 6,
+      "name": "Relay Scout",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 7,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F007": 0,
+          "F008": 8,
+          "F009": 8,
+          "F010": 7,
+          "F011": 7,
+          "F012": 8,
+          "F013": 8,
+          "F014": 8,
+          "F015": 8,
+          "F016": 8,
+          "F017": 8,
+          "F018": 8,
+          "F019": 8,
+          "F020": 8,
+          "F021": 8,
+          "F022": 8,
+          "F023": 8,
+          "F024": 8,
+          "F025": 8,
+          "F026": 8,
+          "F027": 8,
+          "F028": 8,
+          "F029": 7,
+          "F030": 8,
+          "F031": 8,
+          "F032": 8,
+          "F087": 8,
+          "F088": 8,
+          "F089": 8
+        },
+        "qualified": 260,
+        "rawReportSha256": "92751a44473b758da7286e0caa3a701aaaf066e7e58c984dbf3added762e3893",
+        "seedStart": 2601,
+        "seeds": 8,
+        "trials": 280,
+        "zeroRoots": [
+          "F003",
+          "F007"
+        ]
+      },
+      "profile": {
+        "ability": "innerfocus",
+        "level": 4,
+        "moves": [
+          [
+            "astonish",
+            15
+          ],
+          [
+            "powdersnow",
+            25
+          ]
+        ],
+        "root": "F024",
+        "seat": [
+          -1437,
+          125,
+          -1874
+        ],
+        "sourceSpeciesSha256": "ed44a0b3d3073d349a730e76f9eaa553c9f458b6ad4584e8424923816fbed464",
+        "species": "cobblemon:snorunt"
+      },
+      "rawWitnesses": 371,
+      "realm": "articuno",
+      "requiresSeparateNativeScope": true,
+      "site": "iceglass",
+      "soloGeometryManifest": "level36-stock-solo-fallback-31db-stage33.json",
+      "soloGeometryManifestSha256": "db3a992fc9eb2036a45e9414816ff66fde8cfda6f21e1c55b97b0bd18e0544c3"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "tackle",
+        "opening": "leer",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "thundershock"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 6,
+      "name": "Fulgar Field Sentinel",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 8,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F033": 8,
+          "F034": 8,
+          "F035": 8,
+          "F036": 8,
+          "F037": 8,
+          "F038": 8,
+          "F039": 8,
+          "F040": 8,
+          "F041": 8,
+          "F042": 8,
+          "F043": 8,
+          "F044": 8,
+          "F045": 8,
+          "F046": 8,
+          "F047": 8,
+          "F048": 8,
+          "F049": 8,
+          "F050": 4,
+          "F051": 8,
+          "F052": 4,
+          "F053": 8,
+          "F054": 8,
+          "F055": 8,
+          "F056": 8,
+          "F057": 8,
+          "F058": 8,
+          "F059": 5,
+          "F060": 5,
+          "F061": 8,
+          "F062": 7,
+          "F087": 8,
+          "F088": 8,
+          "F090": 8
+        },
+        "qualified": 289,
+        "rawReportSha256": "7205c2db09fbf80b21eb2c4fd7bbe10210ebced5df1bc44698c32c480bac5207",
+        "seedStart": 3101,
+        "seeds": 8,
+        "trials": 312,
+        "zeroRoots": [
+          "F003"
+        ]
+      },
+      "profile": {
+        "ability": "rivalry",
+        "level": 4,
+        "moves": [
+          [
+            "tackle",
+            35
+          ],
+          [
+            "thundershock",
+            30
+          ],
+          [
+            "leer",
+            30
+          ]
+        ],
+        "root": "F056",
+        "seat": [
+          2426,
+          113,
+          227
+        ],
+        "sourceSpeciesSha256": "ce46d496b6eb02e6589f2afb8b2b65dba384b9a3fac8c802abf0bae2683d660a",
+        "species": "cobblemon:shinx"
+      },
+      "rawWitnesses": 132,
+      "realm": "zapdos",
+      "requiresSeparateNativeScope": true,
+      "site": "fulgar",
+      "soloGeometryManifest": "level36-stock-solo-fallback-31db-stage33.json",
+      "soloGeometryManifestSha256": "db3a992fc9eb2036a45e9414816ff66fde8cfda6f21e1c55b97b0bd18e0544c3"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "choice": {
+        "basic": "tackle",
+        "opening": "tailwhip",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "tackle"
+      },
+      "developmentSelected": true,
+      "minimumPlayerLevel": 6,
+      "name": "Hoist Watcher",
+      "nativeBattle": false,
+      "offlineCoverage": {
+        "perRoot": {
+          "F001": 8,
+          "F002": 8,
+          "F003": 0,
+          "F004": 8,
+          "F005": 8,
+          "F006": 8,
+          "F063": 8,
+          "F064": 8,
+          "F065": 8,
+          "F066": 8,
+          "F067": 8,
+          "F068": 8,
+          "F069": 8,
+          "F070": 8,
+          "F071": 8,
+          "F072": 8,
+          "F073": 8,
+          "F074": 8,
+          "F075": 8,
+          "F076": 8,
+          "F077": 8,
+          "F078": 8,
+          "F079": 8,
+          "F080": 8,
+          "F081": 8,
+          "F082": 8,
+          "F083": 8,
+          "F084": 8,
+          "F085": 8,
+          "F086": 8,
+          "F089": 8,
+          "F090": 8
+        },
+        "qualified": 248,
+        "rawReportSha256": "1c4233965a355791e2619b3c17dca209f000a9c1732fafff1d743a47e9256b2b",
+        "seedStart": 2801,
+        "seeds": 8,
+        "trials": 256,
+        "zeroRoots": [
+          "F003"
+        ]
+      },
+      "profile": {
+        "ability": "lightningrod",
+        "level": 2,
+        "moves": [
+          [
+            "tackle",
+            35
+          ],
+          [
+            "tailwhip",
+            30
+          ]
+        ],
+        "root": "F081",
+        "seat": [
+          -1195,
+          92,
+          1990
+        ],
+        "sourceSpeciesSha256": "ef4ee6000b63510edd261a5a8f61cfcc7728fa8654e45e34b94ee3282deebd6c",
+        "species": "cobblemon:rhyhorn"
+      },
+      "rawWitnesses": 553,
+      "realm": "moltres",
+      "requiresSeparateNativeScope": true,
+      "site": "blackglass",
+      "soloGeometryManifest": "level36-stock-solo-fallback-31db-stage33.json",
+      "soloGeometryManifestSha256": "db3a992fc9eb2036a45e9414816ff66fde8cfda6f21e1c55b97b0bd18e0544c3"
+    }
+  ],
+  "schema": "origins/stage33-six-accessible-solo-development-selection/1",
+  "showdownSha256": "19fd277e25b32f23d58c00341e8608c77929ba989a273fb82f9815b2153036d1"
+}

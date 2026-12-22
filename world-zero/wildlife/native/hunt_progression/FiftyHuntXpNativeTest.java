@@ -32,6 +32,25 @@ final class FiftyHuntXpNativeTest{
         var folder=Files.createTempDirectory("origins-fifty-xp-");var directory=Files.createDirectory(folder.resolve("playerdata")).toRealPath();var file=directory.resolve(u(1)+".dat");
         try{try(var out=Files.newOutputStream(file)){class_2507.method_10634(sealed,out);}need(FiftyHuntXpNativeSave.readback(directory,unlocked,root,type,reg)!=null);need(FiftyHuntXpNativeSave.readback(directory,gated,root,type,reg)==null);
             var wrong=sealed.method_10553();wrong.method_10569("SelectedItemSlot",1);try(var out=Files.newOutputStream(file)){class_2507.method_10634(wrong,out);}need(FiftyHuntXpNativeSave.readback(directory,unlocked,root,type,reg)==null);
+            var reward=mark(4,6,5,1,"DUNGEON_REWARD","dungeon/moraine",1,1,FiftyHuntXpPersistentProfile.STAGE);
+            var later=m(5,7,6,1,"EARNED");
+            need(reward.valid()&&FiftyHuntXpNativeSave.next(gated,reward)&&FiftyHuntXpNativeSave.next(reward,later)&&!FiftyHuntXpNativeSave.next(null,reward));
+            need(!mark(4,7,5,1,"DUNGEON_REWARD","dungeon/moraine",1,1,FiftyHuntXpPersistentProfile.STAGE).valid());
+            need(!mark(4,6,5,1,"DUNGEON_REWARD","dungeon/reedglass",1,1,FiftyHuntXpPersistentProfile.STAGE).valid());
+            need(!mark(4,6,5,1,"DUNGEON_REWARD","dungeon/moraine",1,2,FiftyHuntXpPersistentProfile.STAGE).valid());
+            try(var out=Files.newOutputStream(file)){class_2507.method_10634(FiftyHuntXpNativeSave.fixtureRoot(root,gated,type,reg),out);}
+            var previous=FiftyHuntXpNativeSave.readback(directory,gated,root,type,reg);need(previous!=null);
+            try(var out=Files.newOutputStream(file)){class_2507.method_10634(FiftyHuntXpNativeSave.fixtureRoot(root,reward,type,reg),out);}
+            var after=FiftyHuntXpNativeSave.readback(directory,reward,root,type,reg);need(after!=null&&FiftyHuntXpNativeSave.readback(directory,gated,root,type,reg)==null);
+            var marker=DungeonRewardCommitWire.canonical(DungeonRewardCommitWire.marker(gated,reward,previous.playerFileSha()));var rewardKey=new byte[32];java.util.Arrays.fill(rewardKey,(byte)77);
+            var receipt=DungeonRewardCommitWire.saved(previous,after,marker,u(21),300,rewardKey);need(receipt!=null&&new String(receipt.raw(),java.nio.charset.StandardCharsets.US_ASCII).contains("ORIGINS-STAGE33-DUNGEON-REWARD-SAVED-V1"));
+            if(args.length==1){
+                var fixture=java.nio.file.Path.of(args[0]);Files.createDirectories(fixture);
+                Files.write(fixture.resolve("marker.json"),marker);Files.write(fixture.resolve("receipt.json"),receipt.raw());Files.writeString(fixture.resolve("receipt.hmac"),receipt.mac());
+            }
+            need(DungeonRewardCommitWire.saved(previous,after,new byte[]{1},u(21),300,rewardKey)==null);need(DungeonRewardCommitWire.saved(previous,after,marker,u(1),300,rewardKey)==null);
+            boolean wrongWire=false;try{FiftyHuntXpCommitWire.payload(reward,"f".repeat(64));}catch(IllegalArgumentException e){wrongWire=true;}need(wrongWire);
+            need(FiftyHuntXpNativeSave.candidateOnly(false,null,null).beginDungeonRewardSave(null,null,null)==null);
             need(FiftyHuntXpNativeSave.candidateOnly(false,null,null).beginNativeSave(null,null,null)==null);
         }finally{Files.deleteIfExists(file);Files.deleteIfExists(directory);Files.deleteIfExists(folder);}
         String wire=FiftyHuntXpCommitWire.payload(first,"f".repeat(64));need(wire.split("\\|").length==26&&wire.contains(FiftyHuntXpPersistentProfile.STAGE));

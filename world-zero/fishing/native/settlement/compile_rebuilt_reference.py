@@ -520,7 +520,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((wildlife/'native'/'renewable_population'/'mixin').glob('*.java'))
             physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
             sources += sorted(physical_workshops.glob('*.java'))
+            sources += sorted((physical_workshops/'bridge').glob('*.java'))
             sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
+            sources += sorted((wildlife/'native'/'dungeon_reward').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population'/'mixin').glob('*.java'))
@@ -533,7 +535,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicNativeGearTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -1524,7 +1526,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if 'PASS 31 vanilla Brigadier gear command routes' not in gear_command:raise ValueError('missing exact gear command grammar')
             warrior_transform['stage33GearCommandOffline']=gear_command.strip()
             gear_wire=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearOperationWireTest'],cwd=root,text=True,timeout=30)
-            if 'f6c23b007fe71114c937ddb0437ec725de1e884d081c9bb999540031c690817e' not in gear_wire:raise ValueError('native gear wire differs from Python')
+            if 'fb2a85af79510299098b59a2ce566481916f0f9672a4a23df9ffba0cefeb0772' not in gear_wire:raise ValueError('native gear wire differs from Python')
             warrior_transform['stage33GearWireOffline']=gear_wire.strip()
             gear_coordinator=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCoordinatorTest'],cwd=root,text=True,timeout=30)
             if 'PASS native gear coordinator canonical intent binding' not in gear_coordinator:raise ValueError('missing gear common fence bridge fixture')
@@ -1535,6 +1537,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             basic_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicNativeGearTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json')],cwd=root,text=True,timeout=60)
             if 'PASS 384 native ordinary gear' not in basic_native:raise ValueError('ordinary physical gear fixture missing')
             warrior_transform['stage33BasicGearOffline']=basic_native.strip()
+            gear_combat=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCombatViewTest'],cwd=root,text=True,timeout=30)
+            if 'PASS 17 ordinary gear bounded native stat projection' not in gear_combat:raise ValueError('exact basic gear combat stat projection failed')
+            warrior_transform['stage33GearCombatViewOffline']=gear_combat.strip()
+
             visual_index=HERE.parents[2]/'equipment'/'stage33_basic_visual_index.json'
             basic_visual=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicVisualIndexTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json'),str(visual_index)],cwd=root,text=True,timeout=60)
             if 'PASS 254 exact optional preview item codec' not in basic_visual:raise ValueError('exact optional visual selector fixture missing')
@@ -1549,6 +1555,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             basic_golden=root/'basic-craft-golden.txt';basic_golden.write_text(basic_receipt)
             subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'runtime'/'test_stage33_basic_craft_bridge.py')],cwd=root,env={**os.environ,'ORIGINS_BASIC_CRAFT_JAVA_GOLDEN':str(basic_golden)},check=True,timeout=60)
             warrior_transform['stage33BasicGearCraftReceiptOffline']=basic_receipt.strip()
+            rank_golden=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33BasicCraftRankProofTest'],cwd=root,text=True,timeout=30)
+            if 'PASS 8 exact signed earned rank/level/receipt scope and clock' not in rank_golden:raise ValueError('native basic profession rank proof failed')
+            basic_rank_file=root/'basic-rank-golden.txt';basic_rank_file.write_text(rank_golden)
+            subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'runtime'/'test_stage33_basic_rank_authority.py')],cwd=root,env={**os.environ,'ORIGINS_BASIC_RANK_JAVA_GOLDEN':str(basic_rank_file)},check=True,timeout=60)
+            warrior_transform['stage33BasicGearEarnedRankOffline']=rank_golden.strip()
+
 
 
             warrior_transform['stage33TenSlotGearMounted']=False
@@ -1619,6 +1631,22 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if 'PrivateCombatInputScheduler.stage:' not in southern_dispatch or 'PrivateCombatInputScheduler.dispatch:' not in southern_dispatch or 'advanceBackground:' not in southern_dispatch or 'ServerTickEvents$EndTick' not in southern_dispatch or 'PrivateNativeCombatInputGate.advance:' not in southern_dispatch or 'NativeVulpixFireDebit' not in southern_dispatch:
                 raise ValueError('southern exact input/background/current lifecycle/mitigation composition drift')
             warrior_transform['southernTypedDispatchMounted']=False
+            exact_talent_tree=HERE.parents[2]/'combat'/'stage33_nine_talent_native_tree.json'
+            warrior_transform['nineTalentCombatViewClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.Stage33NineTalentCombatViewTest',str(exact_talent_tree)],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['nineClassTalentPlannerClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.Stage33ClassTalentPlannerTest',str(exact_talent_tree)],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['nineClassNativeEffectsClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.Stage33NativeClassEffectsTest'],cwd=root,text=True,timeout=15).strip()
+            class_aid=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeStage33PriestAid','origins.partybond.root.NativeStage33ClassRinse','origins.partybond.root.NativeStage33ClassPace'],text=True,timeout=15)
+            if class_aid.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in class_aid or 'method_26082:' not in class_aid or 'method_26835:' not in class_aid or 'Stage33ClassGuardBank.install:' not in class_aid or 'Stage33ClassTalentPlanner.selected:' not in class_aid:
+                raise ValueError('native class skill/talent effect write or exact readback drift')
+            warrior_transform['nineClassTalentEffectsMounted']=False
+            shared_class_gate=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.PrivateNativeCombatInputGate','origins.partybond.root.NativeStage33PriestAid'],text=True,timeout=15)
+            if 'PrivateCombatInputScheduler.reserveClassAction:' not in shared_class_gate or 'NativeStage33PriestAid.cast:' not in shared_class_gate or 'Stage33GearCombatView$Verified.sameActor:' not in shared_class_gate or 'Stage33ClassProfileView.current:' not in shared_class_gate:
+                raise ValueError('same-owner Bond/class scheduler or exact gear/profile effect composition drift')
+            warrior_transform['sharedStage33ClassInputMounted']=False
+            class_strike=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeStage33ClassStrike'],text=True,timeout=15)
+            if class_strike.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in class_strike or 'Stage33GearCombatView$Verified.project:' not in class_strike or 'Stage33ClassCooldownLedger.reserveRecovery:' not in class_strike or 'NativeStage33ClassStrike$Skill' not in shared_class_gate:
+                raise ValueError('exact shared native class strike, power or non-cooldown recovery composition drift')
+            warrior_transform['stage33ClassStrikeMounted']=False
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['expandedRehearsalAdmissionOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.ExpandedRehearsalAdmissionTest'],cwd=root,text=True,timeout=15).strip()
@@ -1644,6 +1672,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['renewableNativeSaveBoundaryClosed']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.RenewableNativeSaveBoundaryTest'],cwd=root,text=True,timeout=15).strip()
             for name,klass in (('fiftyRegionalAdmissionClosed','origins.nativeproof.FiftyRegionalAdmissionTest'),('fiftyNativeSaveBoundaryClosed','origins.nativeproof.FiftyNativeSaveBoundaryTest'),('renewableNativeReceiptSpoolClosed','origins.nativeproof.RenewableNativeReceiptSpoolTest'),('finalPhysicalStageScopeClosed','origins.workshop.FinalPhysicalStageScopeTest'),('fiftyNativeBattleClosed','origins.nativeproof.FiftyNativeBattleBridgeTest'),('fiftyManagedSpawnClosed','origins.nativeproof.FiftyManagedSpawnHostTest'),('fiftyFirstEngagementClosed','origins.nativeproof.FiftyFirstEngagementHostTest'),('fiftySpawnReceiptWorkerClosed','origins.nativeproof.FiftySpawnReceiptWorkerTest'),('fiftyStageDiskWitnessClosed','origins.nativeproof.FiftyStage33FileWitnessTest'),('fiftyOriginProfileClosed','origins.nativeproof.FiftyOriginProfileTest'),('fiftyTemperamentClosed','origins.nativeproof.FiftyTemperamentHostTest'),('stage33CompositionClosed','origins.qa.lifecycle.Stage33RuntimeCompositionTest'),('fiftyNativeXpClosed','origins.huntxp.FiftyHuntXpNativeTest'),('starterServiceClosed','origins.workshop.FinalStarterServiceReceiptTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,klass],cwd=root,text=True,timeout=20).strip()
+            reward_fixture=root/'dungeon-reward-golden'
+            reward_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.huntxp.FiftyHuntXpNativeTest',str(reward_fixture)],cwd=root,text=True,timeout=60)
+            subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'encounters'/'test_native_stage33_rewards.py')],cwd=root,env={**os.environ,'ORIGINS_DUNGEON_REWARD_WIRE_FIXTURE':str(reward_fixture)},check=True,timeout=90)
+            warrior_transform['stage33DungeonRewardSameProfileOffline']=reward_native.strip()
+            migration=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.huntxp.DungeonRewardFirstServiceProofTest'],cwd=root,text=True,timeout=60)
+            warrior_transform['stage33FirstServiceDungeonRewardOffline']=migration.strip()
+            faction=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.nativeproof.FactionHealthNativeLeaseTest'],cwd=root,text=True,timeout=60)
+            warrior_transform['stage33FactionHealthLeaseOffline']=faction.strip()
+
             tree_path=HERE.parents[2]/'combat'/'stage33_nine_talent_native_tree.json'
             nine_talents=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.huntxp.Stage33NineTalentBudgetTest',str(tree_path)],cwd=root,text=True,timeout=60)
             if 'PASS 294 native nine-talent exact choices' not in nine_talents:raise ValueError('native alternate nine-node budget/receipt failure')

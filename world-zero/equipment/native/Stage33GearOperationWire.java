@@ -25,8 +25,12 @@ final class Stage33GearOperationWire {
         if(!Stage33GearOperationReceipt.hash(file))throw new IllegalArgumentException("invalid gear proof");
         var f=fields(m);f.put("nativeFileSha",file);return GSON.toJson(f).getBytes(StandardCharsets.US_ASCII);
     }
+    static byte[] committedFixture(Stage33GearOperationReceipt.Mark m,String file,long committedTick){
+        if(!Stage33GearOperationReceipt.hash(file)||committedTick<m.move().tick()||committedTick-m.move().tick()>40)throw new IllegalArgumentException("invalid actual gear commit clock");
+        var f=fields(m);f.put("nativeFileSha",file);f.put("committedTick",committedTick);return GSON.toJson(f).getBytes(StandardCharsets.US_ASCII);
+    }
     static byte[] payload(Stage33GearNativeWriter.Proof proof){
-        if(proof==null)throw new IllegalArgumentException("actual native file proof required");return fixture(proof.mark(),proof.fileSha());
+        if(proof==null)throw new IllegalArgumentException("actual native file proof required");return committedFixture(proof.mark(),proof.fileSha(),proof.committedTick());
     }
     static byte[] seal(Stage33GearNativeWriter.Proof proof,SecretKey key)throws Exception{
         if(key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32)throw new IllegalArgumentException("independent gear receipt key required");

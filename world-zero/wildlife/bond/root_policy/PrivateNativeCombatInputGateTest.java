@@ -4,7 +4,7 @@ public final class PrivateNativeCombatInputGateTest{
     public static void main(String[] ignored)throws Exception{
         var c=PrivateNativeCombatInputGate.candidateOnly(false,null,null,null,null,null,null);
         if(c.stage(new Object(),null,0).state()!=State.OFF||c.dispatch(null,Phase.START,0)!=State.OFF
-            ||c.dispatchWitness(new Object(),Skill.SHELL_GUARD,Phase.START,0)||c.profileRevision(0)!=null||c.retainSouthernBackground(null,0))throw new AssertionError();
+            ||c.dispatchWitness(new Object(),Skill.SHELL_GUARD,Phase.START,0)||c.profileRevision(0)!=null||c.retainSouthernBackground(null,0)||c.retainClassAid(null,null,0)||c.retainClassStrike(null,null,null,0)||c.stageClassAid(null,0).state()!=State.OFF||c.dispatchClassAid(null,Phase.START,0)!=State.OFF||c.classDispatchWitness(new Object(),PrivateNativeCombatInputGate.ClassSkill.PRIEST_AID,Phase.START,0))throw new AssertionError();
         var mapped=new java.util.HashSet<Skill>();
         for(var k:NativeSouthernDirect.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
         for(var k:NativeGibleArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}

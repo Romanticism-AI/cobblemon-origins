@@ -77,6 +77,14 @@ final class Stage33BasicCraftProjection {
     }
     private static int count(class_1799[] inv,class_1799 template){int n=0;for(int i=0;i<36;i++)if(unit(inv[i],template))n+=inv[i].method_7947();return n;}
     static Result project(Index index,Stage33BasicNativeGear.Index gear,Request q,Stage33GearSlotProjection.Snapshot before,SecretKey qualityKey){
+        return projectInternal(index,gear,q,before,qualityKey,null);
+    }
+    /** Separate visual-only projection: same debit and reserve conservation, exact new title appearance proof. */
+    static Result projectVisual(Index index,Stage33BasicNativeGear.Index gear,Request q,Stage33GearSlotProjection.Snapshot before,SecretKey qualityKey,Stage33BasicVisualStackFactory.Seat visuals){
+        if(visuals==null||!visuals.accepts(gear))return null;
+        return projectInternal(index,gear,q,before,qualityKey,visuals);
+    }
+    private static Result projectInternal(Index index,Stage33BasicNativeGear.Index gear,Request q,Stage33GearSlotProjection.Snapshot before,SecretKey qualityKey,Stage33BasicVisualStackFactory.Seat visuals){
         if(index==null||gear==null||q==null||before==null||q.owner==null||q.instance==null||!q.owner.equals(before.owner())||q.owner.equals(q.instance)||q.rank<1||q.rank>3||q.requestedGrade<1||q.requestedGrade>q.rank)return null;
         try{
             var r=index.recipes.get(q.id);if(r==null||!r.realm.equals(q.realm)||!r.profession.equals(q.profession)||q.rank<r.tier||q.requestedGrade<r.tier)return null;
@@ -105,7 +113,7 @@ final class Stage33BasicCraftProjection {
             }
             int destination=-1;for(int i=0;i<36;i++)if(result[i].method_7960()){destination=i;break;}
             if(destination<0)return null;
-            var output=Stage33BasicNativeGear.detached(gear,r.id,q.owner,q.instance,grade,1,qualityKey);if(output==null)return null;
+            var output=visuals==null?Stage33BasicNativeGear.detached(gear,r.id,q.owner,q.instance,grade,1,qualityKey):visuals.expected(gear,r.id,q.owner,q.instance,grade,1,qualityKey);if(output==null)return null;
             result[destination]=output;
             return new Result(result,destination,grade,output);
         }catch(RuntimeException|LinkageError refusal){return null;}

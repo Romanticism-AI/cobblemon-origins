@@ -1,0 +1,204 @@
+{
+  "schema": "origins/regional-shield-model-review/1",
+  "geometrySHA256": "c91fbe08bf49daf557fe12cc31443b37ff3de69d0643a2d543e1bbd693b95507",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/frostpine_timber_buckler": {
+      "namedCuboids": 16,
+      "files": {
+        "frostpine_timber_buckler.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "frostpine_timber_buckler.json": "cc2852109e6a4179f1b58d75ca8ba4e6d758a95cb01bcfb1e830f343573777c3",
+        "frostpine_timber_buckler.bbmodel": "88b31460601d8e68db454ac656ee7d3ec143765d29ac95b8930f5fe44377ba0f"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:zapdos/reedlock_reed_buckler": {
+      "namedCuboids": 18,
+      "files": {
+        "reedlock_reed_buckler.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "reedlock_reed_buckler.json": "c20cecf781889a4bfd3a1d42fa181ef33565e9972e95406d9b61e1a9171a31f4",
+        "reedlock_reed_buckler.bbmodel": "addbd4f6119da0da0afc2d4cd4f60ad66aeeda004450354e4c529eedbca423f0"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:moltres/ashford_forge_buckler": {
+      "namedCuboids": 16,
+      "files": {
+        "ashford_forge_buckler.png": "22c78507a3feb0c56eeefd2f0bd2b874a49f0d2f9cedc4da6d56e90110350161",
+        "ashford_forge_buckler.json": "d64f0e4b73bb56985cfef40c5f688563a50192b247c75bae456be66d1567501e",
+        "ashford_forge_buckler.bbmodel": "4782c7675b9cec31ad697571187a587a6674a8f83a3f2aeb5eab21544bc7af75"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:articuno/moraine_trail_guard": {
+      "namedCuboids": 20,
+      "files": {
+        "moraine_trail_guard.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "moraine_trail_guard.json": "300394e3e58027fef666dd0beb4d0b42b391853bfa2360cda930301a31b55999",
+        "moraine_trail_guard.bbmodel": "63a7dae27a33d1515a9f14b5242a006f48023dc25088d5bdb54f7c3368233c46"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:zapdos/fulgar_trail_guard": {
+      "namedCuboids": 21,
+      "files": {
+        "fulgar_trail_guard.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "fulgar_trail_guard.json": "e77bd18a9df04fee6990ba34f99e657827dc2984a71155f96a7c2ff579527a85",
+        "fulgar_trail_guard.bbmodel": "fdadc8c44f89f514c014e00ca06bdc4fa3019d696a100b8069a88ddc22f9a930"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:moltres/blackglass_trail_guard": {
+      "namedCuboids": 20,
+      "files": {
+        "blackglass_trail_guard.png": "22c78507a3feb0c56eeefd2f0bd2b874a49f0d2f9cedc4da6d56e90110350161",
+        "blackglass_trail_guard.json": "41b1548c8dbc56276f4b58619ac4d55b69b89ee6341242ae53322877c9adae3e",
+        "blackglass_trail_guard.bbmodel": "ec3409ea5944e9040e08e28706cb7f73c83b5bc19be7f9e34c08cf16c8051812"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:articuno/iceglass_warden_shield": {
+      "namedCuboids": 25,
+      "files": {
+        "iceglass_warden_shield.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "iceglass_warden_shield.json": "8217110378cd594ab25750940e9b2c853e92c5c7ec040129435fa7f22b50a7fd",
+        "iceglass_warden_shield.bbmodel": "c84d50254bd12cd8525045c0a5e1ce1eeec3c9c29ddf1983ecfb160db5e1ead7"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:zapdos/thunderhead_warden_shield": {
+      "namedCuboids": 26,
+      "files": {
+        "thunderhead_warden_shield.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "thunderhead_warden_shield.json": "86edcf6b6d525b5abbfc36730f983d2a9c3ec0a388b62e5919a2886d79b9956b",
+        "thunderhead_warden_shield.bbmodel": "25a146fe86f23c8d60f9fa349e02d1d58e602c581a2d8348fdceab584be121ce"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    },
+    "origins_equipment:moltres/ashen_warden_shield": {
+      "namedCuboids": 26,
+      "files": {
+        "ashen_warden_shield.png": "22c78507a3feb0c56eeefd2f0bd2b874a49f0d2f9cedc4da6d56e90110350161",
+        "ashen_warden_shield.json": "bc5f89d298782f69d3d6164bbd6bdac173ff66f4e54f798fa7eb5120b2d3800a",
+        "ashen_warden_shield.bbmodel": "afe37dbdd0149b973fa377997d97540f88dbf9d05429bb8b4281d4679822d40a"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "standalone blocked-shape mesh, not registered native shield behavior"
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-shield-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/frostpine_timber_buckler": {
+        "modelSHA256": "cc2852109e6a4179f1b58d75ca8ba4e6d758a95cb01bcfb1e830f343573777c3",
+        "elements": 16,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/reedlock_reed_buckler": {
+        "modelSHA256": "c20cecf781889a4bfd3a1d42fa181ef33565e9972e95406d9b61e1a9171a31f4",
+        "elements": 18,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_forge_buckler": {
+        "modelSHA256": "d64f0e4b73bb56985cfef40c5f688563a50192b247c75bae456be66d1567501e",
+        "elements": 16,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/moraine_trail_guard": {
+        "modelSHA256": "300394e3e58027fef666dd0beb4d0b42b391853bfa2360cda930301a31b55999",
+        "elements": 20,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_trail_guard": {
+        "modelSHA256": "e77bd18a9df04fee6990ba34f99e657827dc2984a71155f96a7c2ff579527a85",
+        "elements": 21,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 21 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_trail_guard": {
+        "modelSHA256": "41b1548c8dbc56276f4b58619ac4d55b69b89ee6341242ae53322877c9adae3e",
+        "elements": 20,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/iceglass_warden_shield": {
+        "modelSHA256": "8217110378cd594ab25750940e9b2c853e92c5c7ec040129435fa7f22b50a7fd",
+        "elements": 25,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 25 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_warden_shield": {
+        "modelSHA256": "86edcf6b6d525b5abbfc36730f983d2a9c3ec0a388b62e5919a2886d79b9956b",
+        "elements": 26,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 26 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_warden_shield": {
+        "modelSHA256": "bc5f89d298782f69d3d6164bbd6bdac173ff66f4e54f798fa7eb5120b2d3800a",
+        "elements": 26,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 26 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "stockShieldReference": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "stockModels": {
+      "shield": {
+        "sha256": "619a4d34e2ebea521f300ead8b961aa4a275a291949823af8371da1d92eed13e",
+        "parent": "builtin/entity",
+        "overrides": [
+          {
+            "predicate": {
+              "blocking": 1
+            },
+            "model": "item/shield_blocking"
+          }
+        ]
+      },
+      "shield_blocking": {
+        "sha256": "ee7c16fef9e7f8de4b85a54d4b31c1e72c94a2c26b7e6e61652513ec19c5dba7",
+        "parent": "builtin/entity",
+        "overrides": []
+      }
+    },
+    "note": "Standalone generated block meshes do not establish native builtin/entity shield rendering, blocking pose, dynamic pattern or actual equip."
+  },
+  "archiveSHA256": "98d32d6da0861c9582f13129327ceb100a1be209af0e3c5a1e7e6b393c7a0467",
+  "boardSHA256": "c20aba96592f384d5998faa3f3097061d4ddb86b18d1087e8c24aee32210c11b",
+  "offlineTests": 3,
+  "geometryFaceParity": 1128,
+  "visualApproval": false
+}

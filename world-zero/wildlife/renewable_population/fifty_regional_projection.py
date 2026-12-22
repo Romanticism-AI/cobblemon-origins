@@ -11,10 +11,10 @@ PROFILE='ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1'
 PROJECTION='ORIGINS-STAGE33-DURABLE-REGIONAL-PROJECTION-V1'
 XP=(0,1,3,6,10,15,21,28,36,45)
 class ProjectionIssuer:
-    def __init__(self,scope,scheduler,profile_key,projection_key):
+    def __init__(self,scope,scheduler,profile_key,projection_key,reward_authority=None):
         require(type(scope) is FiftyScope and type(scheduler) is NativeStage33Scheduler and scheduler.scope==scope.fields(),'exact actual Stage33 scheduler scope')
         require(all(type(k) is bytes and len(k)==32 for k in (profile_key,projection_key)) and profile_key!=projection_key and all(k not in [scheduler.deployment_key,*scheduler.event_keys.values()] for k in (profile_key,projection_key)),'independent native profile and regional projection keys')
-        self.scope=scope;self.scheduler=scheduler;self._profile=profile_key;self._projection=projection_key
+        self.scope=scope;self.scheduler=scheduler;self._profile=profile_key;self._projection=projection_key;self.reward_authority=reward_authority
     def join(self,profile_wire,tag):
         """Actual current native actor-signed observation plus committed scheduler
         reducer lineage. Returns only exact scoped projection; no grant or mutation."""
@@ -31,6 +31,8 @@ class ProjectionIssuer:
                 if (p['xp'],p['characterLevel'],p['profileRevision'])!=initial[p['phase']]:return None
             elif p['phase']=='HUNT_XP':
                 if p['xp']<3:return None
+            elif p['phase']=='DUNGEON_REWARD':
+                if p['xp']<3 or self.reward_authority is None or self.reward_authority.s is not self.scheduler or self.reward_authority.current_profile_matches(p) is not True:return None
             else:return None
             m=self.scheduler.milestone(p['actor'],p['realm'].lower(),p['observed'])
             if m is None or (m['scope'],m['actor'],m['realm'],m['observed'])!=(p['scope'],p['actor'],p['realm'],p['observed']) or m['regionalMilestoneLevel'] not in (0,3,6) or not validhex(m['schedulerMilestoneProofSha'],64):return None

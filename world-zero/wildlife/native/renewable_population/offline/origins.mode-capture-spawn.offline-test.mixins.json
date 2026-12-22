@@ -12,7 +12,10 @@
     "ModeCaptureMissMixin",
     "ModeCaptureReturnPickupMixin",
     "ModeOrdinaryFirstEngagementMixin",
-    "ModeOrdinaryWorldFlushMixin"
+    "ModeOrdinaryWorldFlushMixin",
+    "ModeCaptureOnlineStoreSaveMixin"
   ],
-  "injectors": { "defaultRequire": 1 }
+  "injectors": {
+    "defaultRequire": 1
+  }
 }

@@ -1,0 +1,760 @@
+{
+  "armorComponentProposals": {
+    "origins_equipment:articuno/frostpine_fur_hood": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7637915,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:iron",
+        "pattern": "origins_wear:frostpine_felt_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/frostpine_mukluks": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7637915,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:iron",
+        "pattern": "origins_wear:frostpine_felt_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/frostpine_quilted_vest": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7637915,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:iron",
+        "pattern": "origins_wear:frostpine_felt_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/frostpine_wool_trousers": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7637915,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:iron",
+        "pattern": "origins_wear:frostpine_felt_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/iceglass_summit_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4154750,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:quartz",
+        "pattern": "origins_wear:iceglass_warden_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/iceglass_warden_coat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4154750,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:quartz",
+        "pattern": "origins_wear:iceglass_warden_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/iceglass_warden_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4154750,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:quartz",
+        "pattern": "origins_wear:iceglass_warden_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/iceglass_warden_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4154750,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:quartz",
+        "pattern": "origins_wear:iceglass_warden_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/moraine_field_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6783639,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:diamond",
+        "pattern": "origins_wear:moraine_crest_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/moraine_fieldcoat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6783639,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:diamond",
+        "pattern": "origins_wear:moraine_crest_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/moraine_trail_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6783639,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:diamond",
+        "pattern": "origins_wear:moraine_crest_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:articuno/moraine_trail_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6783639,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:diamond",
+        "pattern": "origins_wear:moraine_crest_stitch",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashen_summit_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5260110,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashen_warden_rivets",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashen_warden_coat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5260110,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashen_warden_rivets",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashen_warden_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5260110,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashen_warden_rivets",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashen_warden_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5260110,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashen_warden_rivets",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashford_forge_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7627608,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashford_copper_rivet",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashford_plate_jacket": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7627608,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashford_copper_rivet",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashford_soot_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7627608,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashford_copper_rivet",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/ashford_tuff_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 7627608,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:ashford_copper_rivet",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/blackglass_field_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5786185,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:blackglass_copperwork",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/blackglass_fieldcoat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5786185,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:blackglass_copperwork",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/blackglass_trail_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5786185,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:blackglass_copperwork",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:moltres/blackglass_trail_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5786185,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:blackglass_copperwork",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/fulgar_field_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6844996,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:fulgar_rainweave",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/fulgar_fieldcoat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6844996,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:fulgar_rainweave",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/fulgar_trail_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6844996,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:fulgar_rainweave",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/fulgar_trail_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 6844996,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:fulgar_rainweave",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/reedlock_brim_hood": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5598284,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:reedlock_woven_seam",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/reedlock_high_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5598284,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:reedlock_woven_seam",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/reedlock_lamellar_vest": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5598284,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:reedlock_woven_seam",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/reedlock_reed_legwraps": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 5598284,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:copper",
+        "pattern": "origins_wear:reedlock_woven_seam",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/thunderhead_summit_boots": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4155216,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_boots",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:thunderhead_storm_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/thunderhead_warden_coat": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4155216,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_chestplate",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:thunderhead_storm_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/thunderhead_warden_helm": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4155216,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_helmet",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:thunderhead_storm_crest",
+        "show_in_tooltip": false
+      }
+    },
+    "origins_equipment:zapdos/thunderhead_warden_legguards": {
+      "approvedForIssue": false,
+      "dyed_color": {
+        "rgb": 4155216,
+        "show_in_tooltip": false
+      },
+      "nativeCarrierProposal": "minecraft:leather_leggings",
+      "trim": {
+        "material": "minecraft:gold",
+        "pattern": "origins_wear:thunderhead_storm_crest",
+        "show_in_tooltip": false
+      }
+    }
+  },
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "customModelDataAssigned": false,
+  "files": {
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/ashen_warden_rivets.json": "c21b46b2eb47109c597dcafa7faccc6c7020862f412c894c34e41abea661c0db",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/ashford_copper_rivet.json": "d99c8ad0c9ae1ca9e2f7a1be766ef854339187ee07ec8efe37dd0a52d8e2036d",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/blackglass_copperwork.json": "c47be37762c7f2b907f4aa28e669de5f089e78be04f3c458b16956aee71eeee7",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/frostpine_felt_stitch.json": "a92ba0f314d39d9746269622dad136eb3a0ce4cf6aadca78a165bec9edfe2185",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/fulgar_rainweave.json": "5da8ed6499c4ddf7cb91a4804bde912ed8d1e20398be76d4e4a044ed56c89257",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/iceglass_warden_crest.json": "4fb76822bb6c9770a5e140b5ba9319580c97a5f32cc2dc0626466dd1771aabbc",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/moraine_crest_stitch.json": "0091595f690410dab087923382da7a68710a4ebec17fdaccafdfe1ade47e2e34",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/reedlock_woven_seam.json": "d7a47b029aaaeb4b120a46fb845f76980f9ec889333d54f05959741e1a699a4f",
+    "OPTIONAL_DATA_REVIEW/data/origins_wear/trim_pattern/thunderhead_storm_crest.json": "0682f8e14bbd8d1a29560c4445daddb88d9389d56251008d1af60287d0277a7e",
+    "OPTIONAL_DATA_REVIEW/pack.mcmeta": "50f324a644f89c26b1c89335c1b7e25b43153f30ba40cad28f0d72ca912d3ebe",
+    "OPTIONAL_RESOURCE_REVIEW/assets/minecraft/atlases/armor_trims.json": "6c45ae13c31910fbc1b2c76d23db0efc0387a285a2c441029627027d9244175b",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/lang/en_us.json": "4ae8fd43adfdd0f6e1c0ec0829222a42e6b48ea02b3b69b87509eaf092d8331f",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/ashen_warden_rivets.png": "d3595f0739b93e5a2bd1b3a61c7ad90f613e5d59a1b5c182302b9ab305548d2b",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/ashen_warden_rivets_leggings.png": "f7892381df538824ee389494f0d6ae1e4e2d75c84406e16b2fbf3ea5a535cec4",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/ashford_copper_rivet.png": "91dd2bfe17410532ab94ab8a68f338738cb1d1194b78d0e23c1c07f8527e93d5",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/ashford_copper_rivet_leggings.png": "87a55b2ce3e489ba464e7d42ff78b0bde7dadb81b73469fc41aac57e6139b93c",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/blackglass_copperwork.png": "7b36d793c7f55a25b1441741cdb4cbcffa380cae7e02611ad8baafd314b84a35",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/blackglass_copperwork_leggings.png": "d57903628ae00e5f7613abfcaced0dbd3a222ab0a93748daa19d381937fd36d8",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/frostpine_felt_stitch.png": "c53f730e0c1688029a83fa6f33a69897ed84c9f9defc511a6c71beb027d05ff2",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/frostpine_felt_stitch_leggings.png": "4f938c887df1606e041b13561947b54d7d37c01f57d3ac035046569c367a2655",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/fulgar_rainweave.png": "20aadbc935f9d6b2b93979fff2c1d92d987d851021847487d8b4f0255eb00723",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/fulgar_rainweave_leggings.png": "05b7febd76149e89c164ae431a237c71854b8ff9bf62b770fda30f7da400c3a8",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/iceglass_warden_crest.png": "c00faafad88a5a413b7729e9d48ff49f19d9b280568508aad0225a5c888a354f",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/iceglass_warden_crest_leggings.png": "c445af6cc5d0b2dc6a697f636f4d0c883f8d9c3dcf6406fea465885bc767592e",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/moraine_crest_stitch.png": "33108e7fb14fcaad3aeb35dce9be9ec60265b40cd6a6e605287f269bf4659014",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/moraine_crest_stitch_leggings.png": "6ffe635b66bc2af7019ecc2f5f91a8b8e09487132423c75c3b605803ac5a73f7",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/reedlock_woven_seam.png": "a0043a1e65507d99546c0a47cb1dfe99e03cc966b6896098d03cb881ae46f90e",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/reedlock_woven_seam_leggings.png": "7e8e437de55043a7575bc0b075b0423a91f8e3d304aca06a8fbcbe87d3a6c042",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/thunderhead_storm_crest.png": "b6ddf43f8632eda5d4e131cbc43a9a3e212a42fb8d410ea1750eb023200211fa",
+    "OPTIONAL_RESOURCE_REVIEW/assets/origins_wear/textures/trims/models/armor/thunderhead_storm_crest_leggings.png": "ef4799b4539b0164871e747aacea80d91ad8348531f518c0d7605eb522301eef",
+    "OPTIONAL_RESOURCE_REVIEW/pack.mcmeta": "2f5ec1585bea050a95f8ae4de7478b9c19f6958957bf20ccce1b4cfa5ea55b39"
+  },
+  "manualSHA256": "87f4a57d0af1290b39f5e3e319776f881a17c57acbbd285ecf49ac3d0b73451f",
+  "materialReferences": {
+    "copper": {
+      "assetName": "copper",
+      "jsonSHA256": "c6690f245eedad4942e28952aa50a53dd915dc39832bea1bef55b756d9e3701d",
+      "paletteSHA256": "6d9f3d7094fa0927eec0a4546dd7d35041bcdaaa6d3a434292f074093cf1aebf"
+    },
+    "diamond": {
+      "assetName": "diamond",
+      "jsonSHA256": "8ea2c52ebbcc55ddcf133db8b1abf03256cc8f87d4da412005e463d038aa178f",
+      "paletteSHA256": "52b8485c8c067bc20dc35f11c80e98d9c218c9f8279645bd0dcda6cc8710df0a"
+    },
+    "gold": {
+      "assetName": "gold",
+      "jsonSHA256": "e89ea27b8da4c526abb79ea2a2c4193f2df78de6fba74795008a07a56da8ecf6",
+      "paletteSHA256": "4884563e3b40c1c3ad39817a7d4a04ec581b921be88089ac4808cbd5bebba2f6"
+    },
+    "iron": {
+      "assetName": "iron",
+      "jsonSHA256": "babe06755d3817e6297f9bbb2168e5206f1ee31fc04a6c92603c377b782deb28",
+      "paletteSHA256": "140d2856e61face91c3089de460aec6c521fbbdf828cf8eef60a129e5048864a"
+    },
+    "quartz": {
+      "assetName": "quartz",
+      "jsonSHA256": "936bed3378fa7ad6f7eaf87f4996e08e34f09a7e42129cfc871eb8f8876a11cc",
+      "paletteSHA256": "db0d983a5f091b2db7574fcac21709372ca8efa62a7d02f9638014bb6559fd98"
+    }
+  },
+  "nativeClientObserved": false,
+  "nativeCodecProof": {
+    "GPUOpened": false,
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "nativeAtlasSourceCodecsParsed": 2,
+    "nativeClientStarted": false,
+    "nativeClientVisualVerified": false,
+    "nativeDyedColorCodecRoundTrips": 36,
+    "nativePatternCodecParsed": 9,
+    "nativeRegistryBootstrapOnly": true,
+    "nativeServerStarted": false,
+    "nativeTrimSpritePaths": 18,
+    "negativeControls": 10,
+    "officialReceipt": "[12:43:58] [main/INFO]: [STDOUT]: OFF native registry JSON codec 9 pattern records, 36 dyed_color records, 18 exact custom namespace sprite paths, 10 negative controls, additive atlas source codec; no world/server/client/GPU",
+    "registryWorldMounted": false,
+    "reviewZipSHA256": "be38ea678a412c08cd105bdea0cc569c57c58ade98fc5ecc99cf8782be01eea4",
+    "schema": "origins/regional-wearable-trim-native-codec/1",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "sourceSHA256": "4bc2f38bed4eff21ae531ccab685bffa8756fe2aa64a7de21362e3c59f89776d",
+    "stockBytecodeDisassemblySHA256": {
+      "cwx": "ddc27056a8faa0dfbe8c78ef3a70d11d968ac10384d12c780a27fbeb02fbc7c0",
+      "cxa": "651b9fe5334c37757c55e1319045b91a4d83307eb25e862d09564a0fbdf5f41c",
+      "cxk": "3d5db57ccac2cfedf77e26cd3497b25ec6bb51d8689e931e139f369d23291c82",
+      "gol": "d76bf0350ccde500f7935a378d085aea33601aa81f92af7451b44666a4279329",
+      "gqq": "765ff71e399d1940425d9f8f2e5b8b1542f06f927e049cdbb89c5421a09236c6"
+    },
+    "verifiedLibraries": 30
+  },
+  "nativeSpriteCandidates": 90,
+  "offlineTests": 3,
+  "originalPNGCount": 18,
+  "packFormatData": 48,
+  "packFormatResource": 34,
+  "patterns": {
+    "origins_wear:ashen_warden_rivets": {
+      "description": "Ashen Warden Rivets",
+      "dyeHex": "50434e",
+      "material": "minecraft:copper",
+      "realm": "moltres",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 3
+    },
+    "origins_wear:ashford_copper_rivet": {
+      "description": "Ashford Copper Rivet",
+      "dyeHex": "746358",
+      "material": "minecraft:copper",
+      "realm": "moltres",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 1
+    },
+    "origins_wear:blackglass_copperwork": {
+      "description": "Blackglass Copperwork",
+      "dyeHex": "584a49",
+      "material": "minecraft:copper",
+      "realm": "moltres",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 2
+    },
+    "origins_wear:frostpine_felt_stitch": {
+      "description": "Frostpine Felt Stitch",
+      "dyeHex": "748b9b",
+      "material": "minecraft:iron",
+      "realm": "articuno",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 1
+    },
+    "origins_wear:fulgar_rainweave": {
+      "description": "Fulgar Rainweave",
+      "dyeHex": "687244",
+      "material": "minecraft:gold",
+      "realm": "zapdos",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 2
+    },
+    "origins_wear:iceglass_warden_crest": {
+      "description": "Iceglass Warden Crest",
+      "dyeHex": "3f657e",
+      "material": "minecraft:quartz",
+      "realm": "articuno",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 3
+    },
+    "origins_wear:moraine_crest_stitch": {
+      "description": "Moraine Crest Stitch",
+      "dyeHex": "678297",
+      "material": "minecraft:diamond",
+      "realm": "articuno",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 2
+    },
+    "origins_wear:reedlock_woven_seam": {
+      "description": "Reedlock Woven Seam",
+      "dyeHex": "556c4c",
+      "material": "minecraft:copper",
+      "realm": "zapdos",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 1
+    },
+    "origins_wear:thunderhead_storm_crest": {
+      "description": "Thunderhead Storm Crest",
+      "dyeHex": "3f6750",
+      "material": "minecraft:gold",
+      "realm": "zapdos",
+      "templatePlaceholder": "minecraft:structure_void",
+      "tier": 3
+    }
+  },
+  "previewSHA256": "e5efd8549ccd97b184640f15afda65d9fcac4b539a299bb409cd2e033abec3d2",
+  "proposedArmorCount": 36,
+  "registeredOrMounted": false,
+  "registryPatternCount": 9,
+  "reviewArchiveSHA256": "be38ea678a412c08cd105bdea0cc569c57c58ade98fc5ecc99cf8782be01eea4",
+  "schema": "origins/regional-native-wearable-trim-review/1",
+  "stockMaterialPermutations": 5,
+  "stockReferenceSHA256": {
+    "atlas": "e360ccfd6e1df849cdd838d876291fa23086976ee62b9279b4d0cdbb53731350",
+    "cwx.class": "c60664c18879213cc3f0be27c7a4c51e536faa2c379cd0790b2446b1e2824441",
+    "cwy.class": "a39b3943e579f3a7cfc951864333faba8be6ad5fd1317062193fdecbae091300",
+    "cxa.class": "1fddabf9e5266b41ea878b37d0aeee387ad09614119912974b96ef79346c865f",
+    "cxk.class": "a0cf5de9fdbf13a3bea023cedc5e8efc23679489f8d6418640d25c3f9c962c60",
+    "gol.class": "50cb1119d3606a4d0c4ee7141d3a28bab9599da0cca174b69eeefe47f8ae94f1",
+    "gqq.class": "4ee392e25fe9071be17e9edeab10afc72c108e6afa0e88140115eae2a645b85c",
+    "gqs.class": "f3faf2777d5fa82ab8930bd10cf812311a92a6146a2a9384b5baf64d86559000",
+    "models/armor/leather_layer_1": "6c96099472fc44dc11b5823a81c57ec7c207203050cd088a15d2358b3df6b5e7",
+    "models/armor/leather_layer_1_overlay": "45f68c68cf1106e35d34cd2a35fc5f46d685ec6a10331b50b3bab47c7db6304c",
+    "models/armor/leather_layer_2": "72e7df28fae9ee52cff987967f4a61996827271045d99bed3dd364a9ba41f839",
+    "models/armor/leather_layer_2_overlay": "965703d1efd6fa8245ae0d288383d41194813db8259b3a4c01ad215b9e44385a",
+    "trim_templates": "0edbf39eddae703f0667b5887d3cbf46a3ea04f050f3740883c40c6102c8f6ef"
+  },
+  "templateAcquisitionImplemented": false,
+  "trimSources": {
+    "origins_wear:trims/models/armor/ashen_warden_rivets": {
+      "opaquePixels": 272,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/ashen_warden_rivets_copper",
+      "sha256": "d3595f0739b93e5a2bd1b3a61c7ad90f613e5d59a1b5c182302b9ab305548d2b"
+    },
+    "origins_wear:trims/models/armor/ashen_warden_rivets_leggings": {
+      "opaquePixels": 96,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/ashen_warden_rivets_leggings_copper",
+      "sha256": "f7892381df538824ee389494f0d6ae1e4e2d75c84406e16b2fbf3ea5a535cec4"
+    },
+    "origins_wear:trims/models/armor/ashford_copper_rivet": {
+      "opaquePixels": 74,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/ashford_copper_rivet_copper",
+      "sha256": "91dd2bfe17410532ab94ab8a68f338738cb1d1194b78d0e23c1c07f8527e93d5"
+    },
+    "origins_wear:trims/models/armor/ashford_copper_rivet_leggings": {
+      "opaquePixels": 24,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/ashford_copper_rivet_leggings_copper",
+      "sha256": "87a55b2ce3e489ba464e7d42ff78b0bde7dadb81b73469fc41aac57e6139b93c"
+    },
+    "origins_wear:trims/models/armor/blackglass_copperwork": {
+      "opaquePixels": 198,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/blackglass_copperwork_copper",
+      "sha256": "7b36d793c7f55a25b1441741cdb4cbcffa380cae7e02611ad8baafd314b84a35"
+    },
+    "origins_wear:trims/models/armor/blackglass_copperwork_leggings": {
+      "opaquePixels": 80,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/blackglass_copperwork_leggings_copper",
+      "sha256": "d57903628ae00e5f7613abfcaced0dbd3a222ab0a93748daa19d381937fd36d8"
+    },
+    "origins_wear:trims/models/armor/frostpine_felt_stitch": {
+      "opaquePixels": 62,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/frostpine_felt_stitch_iron",
+      "sha256": "c53f730e0c1688029a83fa6f33a69897ed84c9f9defc511a6c71beb027d05ff2"
+    },
+    "origins_wear:trims/models/armor/frostpine_felt_stitch_leggings": {
+      "opaquePixels": 32,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/frostpine_felt_stitch_leggings_iron",
+      "sha256": "4f938c887df1606e041b13561947b54d7d37c01f57d3ac035046569c367a2655"
+    },
+    "origins_wear:trims/models/armor/fulgar_rainweave": {
+      "opaquePixels": 144,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/fulgar_rainweave_gold",
+      "sha256": "20aadbc935f9d6b2b93979fff2c1d92d987d851021847487d8b4f0255eb00723"
+    },
+    "origins_wear:trims/models/armor/fulgar_rainweave_leggings": {
+      "opaquePixels": 66,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/fulgar_rainweave_leggings_gold",
+      "sha256": "05b7febd76149e89c164ae431a237c71854b8ff9bf62b770fda30f7da400c3a8"
+    },
+    "origins_wear:trims/models/armor/iceglass_warden_crest": {
+      "opaquePixels": 226,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/iceglass_warden_crest_quartz",
+      "sha256": "c00faafad88a5a413b7729e9d48ff49f19d9b280568508aad0225a5c888a354f"
+    },
+    "origins_wear:trims/models/armor/iceglass_warden_crest_leggings": {
+      "opaquePixels": 80,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/iceglass_warden_crest_leggings_quartz",
+      "sha256": "c445af6cc5d0b2dc6a697f636f4d0c883f8d9c3dcf6406fea465885bc767592e"
+    },
+    "origins_wear:trims/models/armor/moraine_crest_stitch": {
+      "opaquePixels": 142,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/moraine_crest_stitch_diamond",
+      "sha256": "33108e7fb14fcaad3aeb35dce9be9ec60265b40cd6a6e605287f269bf4659014"
+    },
+    "origins_wear:trims/models/armor/moraine_crest_stitch_leggings": {
+      "opaquePixels": 44,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/moraine_crest_stitch_leggings_diamond",
+      "sha256": "6ffe635b66bc2af7019ecc2f5f91a8b8e09487132423c75c3b605803ac5a73f7"
+    },
+    "origins_wear:trims/models/armor/reedlock_woven_seam": {
+      "opaquePixels": 92,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/reedlock_woven_seam_copper",
+      "sha256": "a0043a1e65507d99546c0a47cb1dfe99e03cc966b6896098d03cb881ae46f90e"
+    },
+    "origins_wear:trims/models/armor/reedlock_woven_seam_leggings": {
+      "opaquePixels": 36,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/reedlock_woven_seam_leggings_copper",
+      "sha256": "7e8e437de55043a7575bc0b075b0423a91f8e3d304aca06a8fbcbe87d3a6c042"
+    },
+    "origins_wear:trims/models/armor/thunderhead_storm_crest": {
+      "opaquePixels": 203,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/thunderhead_storm_crest_gold",
+      "sha256": "b6ddf43f8632eda5d4e131cbc43a9a3e212a42fb8d410ea1750eb023200211fa"
+    },
+    "origins_wear:trims/models/armor/thunderhead_storm_crest_leggings": {
+      "opaquePixels": 80,
+      "selectedAtlasSprite": "origins_wear:trims/models/armor/thunderhead_storm_crest_leggings_gold",
+      "sha256": "ef4799b4539b0164871e747aacea80d91ad8348531f518c0d7605eb522301eef"
+    }
+  },
+  "visualApproval": false,
+  "wornClientAcceptance": false
+}

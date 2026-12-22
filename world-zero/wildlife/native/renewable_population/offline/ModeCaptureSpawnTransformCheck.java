@@ -41,14 +41,15 @@ final class ModeCaptureSpawnTransformCheck {
                 "item.PokeBallItem",List.of("denyWrongPaidHand","witnessLaunch","witnessDebit"),
                 "net.serverhandling.ChallengeHandler",List.of("denyManagedCaptureChallenge","withholdV2OrdinaryFirstPacket","observeV2OrdinaryRejection"),
                 "net.minecraft.class_1542",List.of("beforeMissPickup","afterMissPickup","missMerge","missReplacement"),
-                "net.minecraft.class_3218",List.of("observeModeV2OrdinaryFlush")).entrySet()){
+                "net.minecraft.class_3218",List.of("observeModeV2OrdinaryFlush"),
+                "api.storage.adapter.flatfile.OneToOneFileStoreAdapter",List.of("observeOnlineStore")).entrySet()){
             String dotted=entry.getKey().startsWith("net.minecraft.")?entry.getKey():ROOT+entry.getKey();byte[] output=transform.transformClass(env,dotted,bytes(loader,dotted));
             var result=new ClassNode();new ClassReader(output).accept(result,0);
             for(String suffix:entry.getValue()){
                 var matches=result.methods.stream().filter(m->m.name.endsWith("$origins$"+suffix)).toList();
                 if(matches.size()!=1)throw new AssertionError("missing exact native hook "+suffix);
                 var merged=matches.getFirst();int bridge=0,hook=0;
-                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureNativeSaveBoundary")))bridge++;
+                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureOnlineStoreWitness")))bridge++;
                 if(bridge!=(suffix.equals("observeModeV2OrdinaryFlush")?2:1))throw new AssertionError("missing one observer bridge "+suffix);
                 for(var method:result.methods)for(var insn:method.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.name.equals(merged.name)){
                     hook++;new Analyzer<>(new BasicVerifier()).analyze(result.name,method);
@@ -61,9 +62,10 @@ final class ModeCaptureSpawnTransformCheck {
                 case "item.PokeBallItem" -> List.of("UseMounted","ThrowMounted");
                 case "net.minecraft.class_1542" -> List.of("PickupMounted");
                 case "net.minecraft.class_3218" -> List.of("SaveMounted","CaptureSaveMounted");
+                case "api.storage.adapter.flatfile.OneToOneFileStoreAdapter" -> List.of("OnlineStoreMounted");
                 default -> List.of("ChallengeMounted","GateMounted");
             };
-            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":i.equals("CaptureSaveMounted")?"origins/nativeproof/ModeCaptureNativeSaveBoundary$SaveMounted":"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
+            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":i.equals("CaptureSaveMounted")?"origins/nativeproof/ModeCaptureNativeSaveBoundary$SaveMounted":i.equals("OnlineStoreMounted")?"origins/nativeproof/ModeCaptureOnlineStoreWitness$Mounted":"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
             if(args.length==1){var path=Path.of(args[0]).resolve(result.name+".class");Files.createDirectories(path.getParent());Files.write(path,output);}
             System.out.println("PASS actual offline transform "+dotted+" "+expected+" "+entry.getValue());
         }

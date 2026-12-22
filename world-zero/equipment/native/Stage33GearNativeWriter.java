@@ -31,11 +31,11 @@ final class Stage33GearNativeWriter {
         boolean stillFrozen(Ticket t);
         void quarantine(class_3218 w,class_3222 p,Stage33GearOperationReceipt.Mark m);
     }
-    record Ticket(Stage33GearOperationReceipt.Mark mark,Stage33GearSlotProjection.Snapshot expected,Path directory,class_7225.class_7874 registry,Thread nativeThread){}
+    record Ticket(Stage33GearOperationReceipt.Mark mark,Stage33GearSlotProjection.Snapshot expected,Path directory,class_7225.class_7874 registry,Thread nativeThread,long committedTick){}
     static final class Proof {
-        private final Stage33GearOperationReceipt.Mark mark;private final String fileSha;
-        private Proof(Stage33GearOperationReceipt.Mark m,String f){mark=m;fileSha=f;}
-        Stage33GearOperationReceipt.Mark mark(){return mark;}String fileSha(){return fileSha;}
+        private final Stage33GearOperationReceipt.Mark mark;private final String fileSha;private final long committedTick;
+        private Proof(Stage33GearOperationReceipt.Mark m,String f,long tick){mark=m;fileSha=f;committedTick=tick;}
+        Stage33GearOperationReceipt.Mark mark(){return mark;}String fileSha(){return fileSha;}long committedTick(){return committedTick;}
     }
     private final Host host;private final AttachmentType<Map<String,class_1799>> gear;private final AttachmentType<Stage33GearOperationReceipt.Mark> operation;private final Method save;
     private Stage33GearNativeWriter(Host h,AttachmentType<Map<String,class_1799>> g,AttachmentType<Stage33GearOperationReceipt.Mark> o,Method s){host=h;gear=g;operation=o;save=s;}
@@ -70,7 +70,7 @@ final class Stage33GearNativeWriter {
         var server=world.method_8503();
         if(!server.method_18854()||!server.method_3828()||!server.method_43500()||server.method_3724()||p.method_37908()!=world||
             server.method_3760().method_14602(p.method_5667())!=p||!p.method_5805()||p.method_45163()==null||
-            !mark.scope().session().equals(p.method_45163().comp_1085())||world.method_8510()!=mark.move().tick()||
+            !mark.scope().session().equals(p.method_45163().comp_1085())||world.method_8510()<mark.move().tick()||world.method_8510()-mark.move().tick()>40||
             !host.exactFrozenStarted(world,p,mark,ACTIVE_RUNTIME))return null;
         var actor=(AttachmentTarget)p;var previous=actor.getAttached(operation);
         if(!Stage33GearOperationReceipt.follows(previous,mark)||!host.priorSettled(world,p,previous,mark))return null;
@@ -81,7 +81,7 @@ final class Stage33GearNativeWriter {
         var next=Stage33GearOperationReceipt.project(mark,before,titles,world.method_30349());
         Path dir=host.playerdata(world);
         if(next==null||dir==null||!host.exactFrozenStarted(world,p,mark,ACTIVE_RUNTIME))return null;
-        var ticket=new Ticket(mark,next,dir,world.method_30349(),Thread.currentThread());
+        var ticket=new Ticket(mark,next,dir,world.method_30349(),Thread.currentThread(),world.method_8510());
         if(!host.stillFrozen(ticket)||!Stage33GearSavedProjection.same(before,capture(p,fresh)))return null;
         try {
             var inv=p.method_31548();var slot=Stage33GearOperationReceipt.slot(mark);int bag=mark.move().bag();
@@ -102,7 +102,7 @@ final class Stage33GearNativeWriter {
         }catch(Exception|LinkageError fail){host.quarantine(world,p,mark);throw fail;}
     }
     Proof verify(Ticket t)throws Exception{
-        if(host==null||t==null||Thread.currentThread()==t.nativeThread||!Stage33GearOperationReceipt.valid(t.mark)||!host.stillFrozen(t))return null;
+        if(host==null||t==null||Thread.currentThread()==t.nativeThread||!Stage33GearOperationReceipt.valid(t.mark)||t.committedTick<t.mark.move().tick()||t.committedTick-t.mark.move().tick()>40||!host.stillFrozen(t))return null;
         Path dir=t.directory;
         if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||
             !dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
@@ -120,6 +120,6 @@ final class Stage33GearNativeWriter {
         if(!prior.fileKey().equals(after.fileKey())||prior.size()!=after.size()||!prior.lastModifiedTime().equals(after.lastModifiedTime())||!Arrays.equals(raw,Files.readAllBytes(p))||!host.stillFrozen(t))return null;
         var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(8*1024*1024));
         return Stage33GearOperationReceipt.readback(t.mark,root,t.expected,t.registry)&&host.stillFrozen(t)?
-            new Proof(t.mark,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw))):null;
+            new Proof(t.mark,HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw)),t.committedTick):null;
     }
 }

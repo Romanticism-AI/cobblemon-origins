@@ -4,11 +4,11 @@ async function run(browser,size,shot){
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
  await page.goto(pathToFileURL(path.resolve(process.argv[2])).href);
  await page.waitForFunction(()=>typeof DATA!=='undefined'&&images.size&&[...images.values()].every(i=>i.complete&&i.naturalWidth));
- assert.equal(await page.evaluate(()=>DATA.tiles.length),56);
+ assert.equal(await page.evaluate(()=>DATA.tiles.length),process.env.EXPECT_MACRO==='1'?84:56);
  assert.equal(await page.evaluate(()=>DATA.waypoints.length),21);
  assert.equal(await page.evaluate(()=>DATA.access.filter(p=>p.slot).length),72);
  assert.equal(await page.evaluate(()=>DATA.access.filter(p=>p.slot&&p.realm==='articuno').length),24);
- assert.match(await page.locator('#coverage').textContent(),/4\.216\.0[0-9]{2}/);
+ assert.match(await page.locator('#coverage').textContent(),process.env.EXPECT_MACRO==='1'?/12\.720\.209/:/4\.216\.0[0-9]{2}/);
  assert.equal(await page.evaluate(()=>DATA.newWalkDestinations),18);
  assert.equal(await page.evaluate(()=>DATA.geometrySourceWater),228);
  assert.match(await page.locator('#visible').textContent(),/72 hunt beds/);

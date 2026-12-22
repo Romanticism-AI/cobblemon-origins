@@ -1,0 +1,50 @@
+name: ORIGINS mode V2 native source review
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/wildlife/native/renewable_population/**'
+      - 'world-zero/wildlife/native/NativeOwnedStorageWitness.java'
+      - 'world-zero/wildlife/renewable_population/**'
+      - 'world-zero/wildlife/native/frostpine_defense/offline/FrostpineOfflineAccess.java'
+      - 'world-zero/qa/native/private_lifecycle/**'
+      - 'world-zero/economy/capture_stock*.py'
+      - 'world-zero/economy/test_capture_stock*.py'
+      - 'world-zero/runtime/stage33_owner_fence.py'
+      - 'world-zero/fishing/native/settlement/stage_rebuilt_reference.py'
+      - 'world-zero/fishing/native/settlement/compile_rebuilt_reference.py'
+      - '.github/workflows/origins-mode-v2-native.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-mode-v2-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-offline-native:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Pinned native source, real offline Mixin and independent actual durable wire reviews
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/origins-mode-v2-inputs"
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$base"
+          python3 -B world-zero/wildlife/native/renewable_population/verify_mode_v2_native_review.py "$base" \
+            | tee "$RUNNER_TEMP/Mode-V2-Native-Source-Review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mode-V2-native-source-review-no-runtime
+          path: ${{ runner.temp }}/Mode-V2-Native-Source-Review.json
+          retention-days: 14
+          if-no-files-found: error

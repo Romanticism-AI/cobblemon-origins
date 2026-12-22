@@ -33,6 +33,14 @@ public final class PrivateCombatInputSchedulerTest{
         var falseArm=Skill.SOUTH_CHOMP;var falsescope=scope(falseArm);var falser=req(falseArm);var falseSink=new Sink(falseArm);var falseEngine=new PrivateCombatInputScheduler(true);
         var falseCue=falseEngine.stage(falsescope,falser,falseSink,1).cue();ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.START,1)==State.STARTED);
         falseSink.last=Effect.ARMED_BACKGROUND;ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.FINISH,falseCue.due())==State.UNKNOWN);
+        var shared=new PrivateCombatInputScheduler(true);var qScope=scope(Skill.SOUTH_CHOMP);var bond=req(Skill.SOUTH_CHOMP);var bh=new Sink(Skill.SOUTH_CHOMP);
+        var qCue=shared.stage(qScope,bond,bh,1).cue();ok(shared.reserveClassAction(UUID.randomUUID(),new Object(),1)==State.BUSY);
+        ok(shared.dispatch(qCue,qScope,bond,Phase.START,1)==State.STARTED&&shared.reserveClassAction(UUID.randomUUID(),new Object(),2)==State.BUSY);
+        ok(shared.dispatch(qCue,qScope,bond,Phase.FINISH,qCue.due())==State.APPLIED);
+        var classId=UUID.randomUUID();var event=new Object();ok(shared.reserveClassAction(classId,event,7)==State.STAGED);
+        ok(shared.reserveClassAction(classId,new Object(),7)==State.REPLAY&&shared.reserveClassAction(UUID.randomUUID(),event,7)==State.REPLAY);
+        ok(shared.stage(qScope,new Request(classId,new Object(),Skill.SOUTH_CHOMP,Direction.NONE),bh,7).state()==State.REPLAY);
+        ok(shared.stage(qScope,new Request(UUID.randomUUID(),event,Skill.SOUTH_CHOMP,Direction.NONE),bh,7).state()==State.REPLAY);
         var s=scope(Skill.TIDE_SLIDE);var r=req(Skill.TIDE_SLIDE);var h=new Sink(Skill.TIDE_SLIDE);var q=new PrivateCombatInputScheduler(true);
         ok(new PrivateCombatInputScheduler(false).stage(s,r,h,0).state()==State.OFF);
         var stage=q.stage(s,r,h,10);var c=stage.cue();ok(stage.state()==State.STAGED&&c.start()==10&&c.due()==17);

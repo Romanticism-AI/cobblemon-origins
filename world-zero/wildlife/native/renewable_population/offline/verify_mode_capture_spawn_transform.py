@@ -50,6 +50,11 @@ def verify(out,java='java'):
     save=world.split(' method_14176(',1)[1].split('\n  private ',1)[0]
     for offset,token in ((15,'origins$observeModeV2OrdinaryFlush'),(69,'method_31836:()V'),(87,'origins$observeModeV2OrdinaryFlush')):
         unique(save,offset,token)
+    adapter=disassemble(out,'com.cobblemon.mod.common.api.storage.adapter.flatfile.OneToOneFileStoreAdapter',java)
+    save=adapter.split(' void save(java.lang.Class',1)[1].split('\n  public ',1)[0]
+    for offset,token in ((68,'save:(Ljava/io/File;Ljava/lang/Object;)'),(99,'FilesKt.copyTo'),(105,'File.delete'),(114,'origins$observeOnlineStore')):
+        unique(save,offset,token)
+    print('PASS exact native online storage original serialize68/copy99/delete105 and observer114')
     print('PASS transformed collision 162/1090, caught 263, pre-use 18, debit 102, launch 159; drop/pickup/merge guards; challenge 18/48/245/276; flush 15/69/87; no game class loading')
 
 if __name__=='__main__':
