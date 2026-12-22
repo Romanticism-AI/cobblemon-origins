@@ -12,6 +12,7 @@ public final class CorrectedCaptureActorGate {
  public record Profile(Stage33ClassProfileView nativeProfile,Object admittedSession,Object life,Object combatProfile,Object room){}
  private final CorrectedOriginScope scope;private final UUID actor,session;private final String realm,profileSha,authSha,regionalSha;private final int level,milestone;private final long observed,expires;
  private CorrectedCaptureActorGate(CorrectedOriginScope scope,UUID actor,UUID session,String realm,int level,int milestone,String profile,String auth,String regional,long observed,long expires){this.scope=scope;this.actor=actor;this.session=session;this.realm=realm;this.level=level;this.milestone=milestone;profileSha=profile;authSha=auth;regionalSha=regional;this.observed=observed;this.expires=expires;}
+ public UUID actor(){return actor;}public UUID session(){return session;}
  public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,class_3222 p,Profile profile,long now){
   try{if(!scope.equals(sc)||now<observed||now>expires||w.method_8503()!=s||w.method_8510()!=now||p==null||p.method_45163()==null||!actor.equals(p.method_5667())||!session.equals(p.method_45163().comp_1085())||profile==null||profile.nativeProfile()==null)return false;
    var v=profile.nativeProfile();return v.correctedSelected()&&actor.equals(v.account())&&v.level()==level&&profileSha.equals(v.nativeProfileSha())&&realm.equals(v.fields().get("realm"))&&v.current(s,w,p,profile.admittedSession(),profile.life(),profile.combatProfile(),profile.room(),s.method_3780());
