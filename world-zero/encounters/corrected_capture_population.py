@@ -174,6 +174,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generati
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p)
             need(r[0]=='terminal' and r[15] in ('NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_MISSED_RETURN') and (v['schema']==FREMOVED)==(r[15]=='NATIVE_CAPTURE_FAILED') and all(v[k]==seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')) and v['terminalSerial']==r[13] and r[14]<=ticks(v['observedTick'])<=now and v['removed']=='ORIGINAL_DISCARDED' and hashid(v['noOwnedReadbackSha']),'wrong released native original')
+            domain="ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1" if v["schema"]==FREMOVED else "ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1"
+            need(v["noOwnedReadbackSha"]==digest(canonical([domain,seat,v["terminalSerial"],v["observedTick"],"PARTY_PC_BACKUP_ABSENT","ORIGINAL_DISCARDED","LOADED_ALIAS_ABSENT"])),"wrong actual native removed/owned absence digest")
             self.j.db.execute("UPDATE corrected_capture_generation SET state='removed',removed=?,removed_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
         return digest(raw)
     def storage(self,raw,tag,now):
@@ -196,7 +198,11 @@ CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generati
         need(set(v)=={'scope','slot','generation','entity','pokemon','terminalSerial','reason','flushSha','worldExportSha','ownedStorageSha','observed','readyAt','outcome'} and v['scope']==self.scope and ticks(v['observed'])==now and hashid(v['worldExportSha'])!=hashid(v['ownedStorageSha']) and v['outcome']=='EXACT_NATIVE_SAVED_ABSENCE_AND_OWNED_CUSTODY','wrong native saved retirement')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);need(r[20] is not None and (v['entity'],v['pokemon'],v['terminalSerial'],v['reason'],v['flushSha'])==(p['entity'],p['pokemon'],r[13],r[15],digest(r[20])),'wrong retained native flush/terminal')
-            f=auth(r[20],r[21],self.keys['flush'],FLUSH);need(f['flushTick']<=now and stable(host.exact_verified_capture_saved_artifact,v,f,now) is True,'actual Anvil and owner storage immutable readback required')
+            f=auth(r[20],r[21],self.keys['flush'],FLUSH);need(f['flushTick']<=now,'wrong actual native flush tick')
+        # Actual immutable disk scan is worker-only and never nests SQLite transactions.
+        need(stable(host.exact_verified_capture_saved_artifact,v,f,now) is True,'actual Anvil and owner storage immutable readback required')
+        with self.j.txn():
+            self._gate(now);r2,p2=self._row(v['slot'],v['generation']);need(r2==r and p2==p,'changed retained capture during saved artifact review')
             if r[15]=='NATIVE_CAPTURE':
                 stores=self.j.db.execute('SELECT store,raw,mac FROM corrected_capture_storage WHERE slot=? AND generation=?',(v['slot'],v['generation'])).fetchall();need({s[0] for s in stores}=={'PARTY','PC'} and all(raw_auth(s[1],s[2],self.keys['store'])['terminalSerial']==r[13] for s in stores),'missing actual native complete Party/PC storage save')
             else:need(r[18] is not None,'missing actual failed/missed original removal')
