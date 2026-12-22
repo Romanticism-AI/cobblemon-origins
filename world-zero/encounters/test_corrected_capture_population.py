@@ -42,6 +42,7 @@ class Host:
  def current_native_custody_clear_actor(self,*a):return True
  def current_capture_request(self,*a):return True
  def current_native_return_drop(self,*a):return True
+ def no_native_dispatch(self,*a):return True
  def exact_corrected_miss_projected(self,*a):return True
  def exact_corrected_miss_pickup_started(self,*a):return True
  def actual_corrected_return_save(self,*a):return self.return_wire
@@ -50,7 +51,8 @@ class Test(unittest.TestCase):
  def test_failure_actual_debit_to_physical_retirement(self):self.exercise(False)
  def test_success_actual_custody_marker_clear(self):self.exercise(True)
  def test_true_native_missed_drop_return_and_retire(self):self.exercise(False,True)
- def exercise(self,success,missed=False):
+ def test_exact_unstarted_missed_return_expiry_retains_stock(self):self.exercise(False,True,True)
+ def exercise(self,success,missed=False,expired=False):
   with tempfile.TemporaryDirectory() as d:
    d=Path(d);host=Host();lane={k:K(i+1) for i,k in enumerate(sorted(LANES))}
    sk={k:K(100+i) for i,k in enumerate(('registry','hit','native','debit','ball'))}
@@ -122,15 +124,20 @@ class Test(unittest.TestCase):
     with self.assertRaises(ValueError):receipt('DROP_OFFER',dropr,dropt,531)
     finish(p,o,k,524,started=True);receipt('DROP_OFFER',dropr,dropt,531)
     reserved,rt=return_offers.pending_acks(531)[0];rr=auth(reserved,rt,keys['witness'],RETURN_ACK);pb=dict(rr['plan']);pb.pop('schema');return_plan=stock.Plan(**pb)
-    self.assertEqual(json.loads(return_offers.start(slot,1,532).payload)['phase'],'STARTED');ready=auth(*return_offers.confirm(slot,1,host,532),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
+    startTick=532
+    if expired:
+     old=return_plan;ex=return_offers.cancel_expired(slot,1,612);self.assertEqual(json.loads(ex.payload)['phase'],'EXPIRED');self.assertEqual(host.state.credits,(0,0,0,3));self.assertEqual(return_offers.expired_ack(old.nonce,612),ex)
+     drop['observed']=612;dropr,dropt=wrap(DROP,drop,K(188));receipt('DROP_OFFER',dropr,dropt,612)
+     reserved,rt=return_offers.pending_acks(612)[0];rr=auth(reserved,rt,keys['witness'],RETURN_ACK);pb=dict(rr['plan']);pb.pop('schema');return_plan=stock.Plan(**pb);self.assertNotEqual(old.nonce,return_plan.nonce);startTick=613
+    self.assertEqual(json.loads(return_offers.start(slot,1,startTick).payload)['phase'],'STARTED');ready=auth(*return_offers.confirm(slot,1,host,startTick),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
     mr={k:drop[k] for k in SEAT|{'species','family','realm','level','region','populationWitness','projectile','returnedItemEntity','paidDebitProofSha','throwTick','dropTick','selected','receivedSlot'}}
-    mr.update(pickupTick=533,beforeInventory=drop['modeBefore'],afterInventory=drop['modeAfter'],outcome='MISSED_NATIVE_RETURN_PICKUP');mraw,mt=wrap(MISS,mr,keys['miss'])
+    mr.update(pickupTick=startTick+1,beforeInventory=drop['modeBefore'],afterInventory=drop['modeAfter'],outcome='MISSED_NATIVE_RETURN_PICKUP');mraw,mt=wrap(MISS,mr,keys['miss'])
     row,ro,_=returns.row(return_plan);host.state=ro.after
-    save=returns.save_fields(return_plan,ro,digest(mraw),533,534);host.return_wire=stock.sign(RETURN_SAVE,dict(save,nativeFileSha=H(1200)),K(187));receipt('MISS',mraw,mt,534)
-    pr,pt=capture.miss_permit(slot,1,534);pv=auth(pr,pt,keys['permit'],MREMOVE)
-    terminalSerial=pv['terminalSerial'];terminalTick=533;flushTick=536;reviewTick=537
-    removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=MREMOVED,terminalSerial=terminalSerial,observedTick=535,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1',seat,terminalSerial,535,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
-    raw=canonical(removed);receipt('REMOVAL',raw,hmac.digest(keys['removal'],raw,'sha256'),535)
+    save=returns.save_fields(return_plan,ro,digest(mraw),startTick+1,startTick+2);host.return_wire=stock.sign(RETURN_SAVE,dict(save,nativeFileSha=H(1200)),K(187));receipt('MISS',mraw,mt,startTick+2)
+    pr,pt=capture.miss_permit(slot,1,startTick+2);pv=auth(pr,pt,keys['permit'],MREMOVE)
+    terminalSerial=pv['terminalSerial'];terminalTick=startTick+1;flushTick=startTick+4;reviewTick=startTick+5
+    removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=MREMOVED,terminalSerial=terminalSerial,observedTick=startTick+3,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1',seat,terminalSerial,startTick+3,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
+    raw=canonical(removed);receipt('REMOVAL',raw,hmac.digest(keys['removal'],raw,'sha256'),startTick+3)
    else:
     evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=525,hitTick=526,eventTick=530,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
     tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
@@ -154,7 +161,7 @@ class Test(unittest.TestCase):
     path=live/'pokemon'/kind/U(1)[:2]/(U(1)+'.dat');path.parent.mkdir(parents=True);path.write_bytes(data)
     if success:
      sv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};sv.update(schema=STORE,terminalSerial=digest(tr),terminalTick=530,queuedTick=531,location='PARTY',store='PARTY' if kind=='playerpartystore' else 'PC',presence='PRESENT' if kind=='playerpartystore' else 'ABSENT',serializedPrimarySha=digest(data));sr=canonical(sv);receipt('STORE',sr,hmac.digest(keys['store'],sr,'sha256'),532)
-   st=live.stat();stageRaw,stageTag=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=532,expiresTick=550,nativeInstallationProofSha=H(999)),K(180))
+   st=live.stat();stageRaw,stageTag=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=532,expiresTick=max(550,reviewTick+20),nativeInstallationProofSha=H(999)),K(180))
    snap=worker.export(live,d/'export',fr,ft,stageRaw,stageTag,reviewTick)
    view=worker.review(snap,reviewTick);self.assertEqual(view['terminalSerial'],terminalSerial)
    saved=snap.root/'entities/r.0.0.mca';before=saved.read_bytes();saved.write_bytes(region([ordinary(UUID(int=500))]))
