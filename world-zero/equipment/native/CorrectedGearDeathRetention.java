@@ -34,6 +34,8 @@ public final class CorrectedGearDeathRetention{
   boolean nativeDeathHold(UUID nonce,class_3222 oldActor,long revision);
   /** Worker-safe immutable durable hold; no native actor access here. */
   boolean durableDeathHold(UUID nonce,UUID owner,UUID session,long revision);
+  /** Main-thread cached exact durable hold projection, including restart hydration. Unknown means held. */
+  boolean ownerDeathHeld(UUID owner);
   void quarantine(UUID owner,UUID nonce);
   void enqueueReadback(Work work);
   boolean commitDeath(Proof proof);
@@ -54,7 +56,7 @@ public final class CorrectedGearDeathRetention{
   synchronized boolean begin(){if(attempted)return false;attempted=true;return true;}
  }
  private final MinecraftServer server;private final CorrectedNativeOwnerFence fence;private final Host host;private final AttachmentType<Map<String,class_1799>> virtual;private final AttachmentType<CorrectedGearReceipt.Mark> receipt;private final SecretKey reconnectKey,deathKey;private final java.lang.reflect.Method save;
- private final Map<UUID,Seat> seats=new HashMap<>();
+ private final Map<UUID,Seat> seats=new java.util.concurrent.ConcurrentHashMap<>();
  private CorrectedGearDeathRetention(MinecraftServer s,CorrectedNativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,SecretKey reconnect,SecretKey death,java.lang.reflect.Method save){server=s;fence=f;host=h;virtual=v;receipt=r;reconnectKey=reconnect;deathKey=death;this.save=save;}
  static synchronized CorrectedGearDeathRetention install(boolean requested,MinecraftServer s,CorrectedNativeOwnerFence f,Full43RuntimeCodeWitness.Witness code,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,SecretKey reconnect,SecretKey death)throws ReflectiveOperationException{
   if(!requested)return null;
@@ -62,6 +64,10 @@ public final class CorrectedGearDeathRetention{
   var save=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!save.trySetAccessible()||save.getReturnType()!=Void.TYPE)return null;var g=new CorrectedGearDeathRetention(s,f,h,v,r,reconnect,death,save);INSTALLED.put(s,g);return g;
  }
  private static CorrectedGearDeathRetention gate(class_1657 p){if(!(p instanceof class_3222)||!(p.method_37908() instanceof class_3218 w))return null;synchronized(CorrectedGearDeathRetention.class){return INSTALLED.get(w.method_8503());}}
+ static synchronized boolean installedExact(MinecraftServer server,CorrectedGearDeathRetention g){return g!=null&&INSTALLED.get(server)==g;}
+ private boolean heldOwner(UUID owner){var s=seats.get(owner);if(s!=null&&!s.settled)return true;try{return host.ownerDeathHeld(owner);}catch(RuntimeException|LinkageError unknown){return true;}}
+ public static boolean frozen(class_1657 player){var g=gate(player);return g!=null&&g.heldOwner(player.method_5667());}
+ public static void externalMutation(class_3222 player){var g=gate(player);if(g==null||!g.heldOwner(player.method_5667()))return;var s=g.seats.get(player.method_5667());if(s!=null&&!s.settled)g.deny(s);else try{g.host.quarantine(player.method_5667(),null);}catch(RuntimeException|LinkageError unknown){/* host remains held */}}
  private Stage33GearSlotProjection.Snapshot capture(class_3222 p){
   try{var m=((AttachmentTarget)p).getAttached(virtual);var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(m!=null)m.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var a=new class_1799[41];for(int i=0;i<41;i++)a[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,a,v);}catch(RuntimeException|LinkageError refused){return null;}
  }
@@ -94,7 +100,7 @@ public final class CorrectedGearDeathRetention{
  public static void dropReturn(class_1661 inv){var g=gate(inv.field_7546);if(g==null)return;var s=g.seats.get(inv.field_7546.method_5667());if(s==null)return;s.dropExited=true;if(!s.pending.isEmpty()||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(s.old),false))g.deny(s);}
  public static void deathReturn(class_1657 p){var g=gate(p);if(g==null)return;var s=g.seats.get(p.method_5667());if(s==null)return;s.ended=true;s.stockKeep=!s.dropEntered;if(s.dropEntered&&!s.dropExited||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(s.old),s.stockKeep))g.deny(s);}
  /** Primary respawn packet and direct PlayerManager replacement must deny unresolved old custody. */
- public static boolean denyRespawn(class_3222 old){var g=gate(old);if(g==null)return false;var s=g.seats.get(old.method_5667());if(s==null)return g.anyMarked(old);return s.old!=old||!s.ended||s.copied||!g.exactOld(s)||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(old),s.stockKeep);}
+ public static boolean denyRespawn(class_3222 old){var g=gate(old);if(g==null)return false;var s=g.seats.get(old.method_5667());if(s==null)return g.heldOwner(old.method_5667())||g.anyMarked(old);return s.old!=old||!s.ended||s.copied||!g.exactOld(s)||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(old),s.stockKeep);}
  /** Native copyFrom RETURN, original references only; Fabric virtual attachment is checked later. */
  public static void copyReturn(class_3222 replacement,class_3222 old,boolean alive){
   if(alive)return;var g=gate(old);if(g==null)return;var s=g.seats.get(old.method_5667());if(s==null)return;
@@ -118,7 +124,7 @@ public final class CorrectedGearDeathRetention{
   * save is called. Old dead retained state itself may be saved; prior valid title file is never
   * overwritten by an empty/ambiguous replacement. */
  public static boolean denySave(class_3222 p){
-  var g=gate(p);if(g==null)return false;var s=g.seats.get(p.method_5667());if(s==null||s.settled)return false;
+  var g=gate(p);if(g==null)return false;var s=g.seats.get(p.method_5667());if(s==null)return g.heldOwner(p.method_5667());if(s.settled)return g.heldOwner(p.method_5667());
   if(p==s.old)return !s.ended||s.plan==null||!CorrectedGearDeathProjection.oldAfter(s.plan,g.capture(p),s.stockKeep);
   return p!=s.replacement||!s.saving||!s.copied||s.expected==null||!CorrectedGearSavedProjection.same(s.expected,g.capture(p));
  }
