@@ -22,6 +22,12 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
   boolean independentlyFreshNoGear(class_3218 w,class_3222 actor,long revision,long observed);
   void quarantineReconnect(class_3218 w,class_3222 actor);
   default boolean commandReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope){return false;}
+  default boolean craftCommandReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope){return false;}
+  default String currentGearCraftHomeRealm(class_3218 w,class_3222 p){return null;}
+  default CorrectedGearCraftIngress.Offer previewGearCraftOffer(class_3218 w,class_3222 p,Stage33BasicCraftProjection.Recipe recipe,int minimumGrade){return null;}
+  default CorrectedGearAdmissionProof.Signed previewGearCraftRank(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
+  default CorrectedGearAdmissionProof.Signed previewGearCraftVisual(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
+  default Stage33GearCommand.Result enqueueExactCraft(class_3218 w,class_3222 p,CorrectedGearPlanProjection.Proposal proposal,CorrectedGearFrameDebit.Detail materials){return Stage33GearCommand.Result.DENIED;}
   default boolean directAuthenticatedGearCommand(class_2168 source,class_3222 actor){return false;}
   default Stage33GearSlotProjection.Authority planningTitles(class_3218 w,class_3222 actor){return null;}
   default CorrectedGearScope nextMoveScope(class_3218 w,class_3222 actor,Stage33GearSlotProjection.Slot slot,int bag,boolean equip){return null;}
@@ -37,13 +43,13 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
  private final Stage33BasicCraftProjection.Index recipes;private final Stage33BasicNativeGear.Index gear;private final CorrectedGearRolePolicy roles;
  private final SecretKey quality,receiptKey,rankKey,titleKey,visualKey,physicalKey,reconnectKey,roleKey;
  private MinecraftServer server;private class_3218 world;private CorrectedNativeOwnerFence.Scope scope;private CorrectedNativeOwnerFence fence;private CorrectedWoodlandRuntimeComposition.Token token;private CorrectedWoodlandRuntimeComposition.Prepared prepared;
- private com.mojang.brigadier.tree.CommandNode<class_2168> commandNode;private CorrectedGearNativeWriter writer;private CorrectedGearCombatView combat;private CorrectedEquipmentInteractionGate carriers;private CorrectedPhysicalGearCustodyGate physical;
+ private com.mojang.brigadier.tree.CommandNode<class_2168> commandNode,craftNode,recipesNode;private CorrectedGearNativeWriter writer;private CorrectedGearCombatView combat;private CorrectedEquipmentInteractionGate carriers;private CorrectedPhysicalGearCustodyGate physical;
  private final Map<UUID,Ready> actors=new HashMap<>();private final Map<UUID,Long> checked=new HashMap<>();private volatile boolean retired;
  CorrectedEquipmentCompositionUnit(Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,String adapter,Admission adm,AttachmentType<Map<String,class_1799>> virtual,AttachmentType<CorrectedGearReceipt.Mark> receipt,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,CorrectedGearRolePolicy roles,SecretKey quality,SecretKey receiptKey,SecretKey rankKey,SecretKey titleKey,SecretKey visualKey,SecretKey physicalKey,SecretKey reconnectKey,SecretKey roleKey){this.permit=permit;this.files=files;this.code=code;this.adapter=adapter;this.adm=adm;this.virtual=virtual;this.receipt=receipt;this.recipes=recipes;this.gear=gear;this.roles=roles;this.quality=quality;this.receiptKey=receiptKey;this.rankKey=rankKey;this.titleKey=titleKey;this.visualKey=visualKey;this.physicalKey=physicalKey;this.reconnectKey=reconnectKey;this.roleKey=roleKey;}
  private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> pins&&adapter!=null&&adapter.equals(pins.get("EQUIPMENT"));}
  private boolean keys(){var keys=new ArrayList<SecretKey>(Arrays.asList(quality,receiptKey,rankKey,titleKey,physicalKey,reconnectKey,roleKey));if(visualKey!=null)keys.add(visualKey);var set=new HashSet<String>();for(var k:keys)if(!CorrectedGearAdmissionProof.key(k)||!set.add(HexFormat.of().formatHex(k.getEncoded())))return false;return true;}
  public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedNativeOwnerFence f){
-  if(retired||prepared!=null||s==null||w==null||exact==null||f==null||!f.accepts(s,exact)||adm==null||permit==null||files==null||roles==null||recipes==null||gear==null||!pin()||!code.matches(permit)||!keys()||!CorrectedGearNativeWriter.virtualDescriptor(virtual)||!CorrectedGearNativeWriter.receiptDescriptor(receipt)||s.method_3734().method_9235().getRoot().getChild("originsgear")!=null||!adm.commandReady(s,w,exact)||!CorrectedEquipmentInteractionGate.transformed()||!CorrectedPhysicalGearCustodyGate.transformed()||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null)return null;
+  if(retired||prepared!=null||s==null||w==null||exact==null||f==null||!f.accepts(s,exact)||adm==null||permit==null||files==null||roles==null||recipes==null||gear==null||!pin()||!code.matches(permit)||!keys()||!CorrectedGearNativeWriter.virtualDescriptor(virtual)||!CorrectedGearNativeWriter.receiptDescriptor(receipt)||s.method_3734().method_9235().getRoot().getChild("originsgear")!=null||!adm.commandReady(s,w,exact)||!adm.craftCommandReady(s,w,exact)||!adm.exactFrameDebitJournal(exact,Stage33BasicCraftProjection.INDEX,CorrectedGearFrameDebit.SCHEMA)||!CorrectedEquipmentInteractionGate.transformed()||!CorrectedPhysicalGearCustodyGate.transformed()||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null)return null;
   var p=permit.scope();if(!p.exact()||!exact.world().equals(p.world())||!exact.deployment().equals(p.deployment())||!exact.stage().equals(p.reviewStage())||!exact.geometry().equals(p.geometry())||!exact.packset().equals(p.providerPackset())||!exact.runtime().equals(permit.candidateRuntimeSha())||!adm.readOnlyReady(s,w,exact,adapter))return null;
   server=s;world=w;scope=exact;fence=f;prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.EQUIPMENT,scope,adapter,new PreparedProof(adapter,Stage33BasicNativeGear.INDEX,CorrectedGearRolePolicy.INDEX),f);return prepared;
  }
@@ -103,20 +109,43 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
   var status=adm.enqueueExactMove(world,p,proposed);return status==null?Stage33GearCommand.Result.DENIED:status;
  }
  private boolean installCommand(){
-  if(!current()||!adm.commandReady(server,world,scope))return false;var dispatcher=server.method_3734().method_9235();if(dispatcher.getRoot().getChild("originsgear")!=null)return false;
+  if(!current()||!adm.commandReady(server,world,scope)||!adm.craftCommandReady(server,world,scope))return false;var dispatcher=server.method_3734().method_9235();if(dispatcher.getRoot().getChild("originsgear")!=null)return false;
   Stage33GearCommand.installTree(dispatcher,new Stage33GearCommand.Access<class_2168>(){
    private class_3222 exact(class_2168 s){if(s==null||s.method_9211()!=server||s.method_9225()!=world)return null;var p=s.method_44023();return ready(p)&&adm.directAuthenticatedGearCommand(s,p)?p:null;}
    public boolean available(class_2168 s){return exact(s)!=null;}
    public List<Stage33GearCommand.Row> read(class_2168 s){var p=exact(s);return p==null?null:gearRows(p);}
    public Stage33GearCommand.Result request(class_2168 s,Stage33GearSlotProjection.Slot slot,int bag,boolean equip){var p=exact(s);return p==null?Stage33GearCommand.Result.DENIED:requestMove(p,slot,bag,equip);}
    public void feedback(class_2168 s,String message){if(exact(s)!=null)s.method_9226(()->class_2561.method_43470(message),false);}
-  });commandNode=dispatcher.getRoot().getChild("originsgear");return commandNode!=null;
+  });commandNode=dispatcher.getRoot().getChild("originsgear");if(commandNode==null)return false;
+  var ingress=new CorrectedGearCraftIngress(fence,recipes,gear,new CorrectedGearCraftIngress.Access(){
+   public boolean ready(class_3218 w,class_3222 p){return w==world&&CorrectedEquipmentCompositionUnit.this.ready(p);}
+   public long settledOwnerRevision(class_3218 w,class_3222 p){return ready(w,p)?adm.settledOwnerRevision(w,p):-1;}
+   public String currentHomeRealm(class_3218 w,class_3222 p){return ready(w,p)?adm.currentGearCraftHomeRealm(w,p):null;}
+   public Stage33GearSlotProjection.Snapshot snapshot(class_3218 w,class_3222 p){return ready(w,p)?capture(p,((AttachmentTarget)p).getAttached(virtual)==null):null;}
+   public CorrectedGearCraftIngress.Offer offer(class_3218 w,class_3222 p,Stage33BasicCraftProjection.Recipe r,int q){return ready(w,p)?adm.previewGearCraftOffer(w,p,r,q):null;}
+   public boolean exactFrameDebitJournal(CorrectedNativeOwnerFence.Scope x,String index,String schema){return scope.equals(x)&&adm.exactFrameDebitJournal(x,index,schema);}
+   public CorrectedGearAdmissionProof.Signed previewEarnedRank(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(w,p)?adm.previewGearCraftRank(w,p,m):null;}
+   public CorrectedGearAdmissionProof.Signed previewLoadedVisualProof(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(w,p)?adm.previewGearCraftVisual(w,p,m):null;}
+   public String reviewedLoadedVisualProfile(CorrectedNativeOwnerFence.Scope x){return scope.equals(x)?adm.reviewedLoadedVisualProfile(x):null;}
+   public boolean exactCreditedFrameDebit(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearFrameDebit.Detail d){return ready(w,p)&&adm.exactCreditedFrameDebit(w,p,m,d);}
+   public Stage33GearCommand.Result enqueueExactCraft(class_3218 w,class_3222 p,CorrectedGearPlanProjection.Proposal proposal,CorrectedGearFrameDebit.Detail d){return ready(w,p)?adm.enqueueExactCraft(w,p,proposal,d):Stage33GearCommand.Result.DENIED;}
+  },quality,rankKey,visualKey);
+  CorrectedGearCraftCommand.add(commandNode,new CorrectedGearCraftCommand.Access<class_2168>(){
+   private class_3222 exact(class_2168 s){if(s==null||s.method_9211()!=server||s.method_9225()!=world)return null;var p=s.method_44023();return ready(p)&&adm.directAuthenticatedGearCommand(s,p)?p:null;}
+   public boolean atCourt(class_2168 s){var p=exact(s);return p!=null&&ingress.atCourt(world,p)!=null;}
+   public List<CorrectedGearCraftCommand.Recipe> recipes(class_2168 s){var p=exact(s);return p==null?null:ingress.recipes(world,p);}
+   public Stage33GearCommand.Result request(class_2168 s,String item,int q){var p=exact(s);return p==null?Stage33GearCommand.Result.DENIED:ingress.request(world,p,item,q);}
+   public void feedback(class_2168 s,String message){if(exact(s)!=null)s.method_9226(()->class_2561.method_43470(message),false);}
+  });
+  craftNode=commandNode.getChild("craft");recipesNode=commandNode.getChild("recipes");return craftNode!=null&&recipesNode!=null;
  }
  private void activate(){
   if(writer!=null&&combat!=null&&carriers!=null&&physical!=null)return;if(!current()||server.method_3788()!=0)throw new IllegalStateException("corrected EQUIPMENT zero-client activation refused");
   try{
    writer=CorrectedGearNativeWriter.candidate(true,fence,new CorrectedGearNativeWriter.Host(){
     public boolean exactWriterDeployment(CorrectedNativeOwnerFence.Scope x,Full43RuntimeCodeWitness.Witness c){return current()&&scope.equals(x)&&adm.exactWriterDeployment(x,c);}
+    public boolean exactFrameDebitJournal(CorrectedNativeOwnerFence.Scope x,String index,String schema){return worker()&&scope.equals(x)&&adm.exactFrameDebitJournal(x,index,schema);}
+    public boolean exactCreditedFrameDebit(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearFrameDebit.Detail d){return ready(p)&&w==world&&adm.exactCreditedFrameDebit(w,p,m,d);}
     public boolean exactCorrectedRequest(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,String i){return ready(p)&&w==world&&adm.exactCorrectedRequest(w,p,m,i);}
     public boolean legacyMetadataAbsent(class_3218 w,class_3222 p){return ready(p)&&adm.legacyMetadataAbsent(w,p);}
     public boolean priorSettled(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark a,CorrectedGearReceipt.Mark b){return ready(p)&&adm.priorSettled(w,p,a,b);}
@@ -146,7 +175,7 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
    if(writer==null||combat==null||carriers==null||physical==null||!CorrectedEquipmentInteractionGate.install(carriers)||!CorrectedPhysicalGearCustodyGate.install(physical)||!installCommand())throw new IllegalStateException("corrected EQUIPMENT native gate arm failed");
   }catch(Exception|LinkageError ex){throw new IllegalStateException("corrected EQUIPMENT source arm",ex);}
  }
- public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&writer!=null&&combat!=null&&CorrectedEquipmentInteractionGate.installedExact(server,carriers)&&CorrectedPhysicalGearCustodyGate.installedExact(server,physical)&&commandNode!=null&&server.method_3734().method_9235().getRoot().getChild("originsgear")==commandNode&&adm.commandReady(server,world,scope);}
+ public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&writer!=null&&combat!=null&&CorrectedEquipmentInteractionGate.installedExact(server,carriers)&&CorrectedPhysicalGearCustodyGate.installedExact(server,physical)&&commandNode!=null&&server.method_3734().method_9235().getRoot().getChild("originsgear")==commandNode&&craftNode!=null&&recipesNode!=null&&commandNode.getChild("craft")==craftNode&&commandNode.getChild("recipes")==recipesNode&&adm.commandReady(server,world,scope)&&adm.craftCommandReady(server,world,scope)&&adm.exactFrameDebitJournal(scope,Stage33BasicCraftProjection.INDEX,CorrectedGearFrameDebit.SCHEMA);}
  public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("incorrect active EQUIPMENT token");activate();for(var p:List.copyOf(server.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);adm.pump(s,this,token);}
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("EQUIPMENT not armed before join");checked.remove(p.method_5667());inspect(p);}
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||p==null)return;Ready a=actors.remove(p.method_5667());checked.remove(p.method_5667());if(a!=null&&a.actor()==p&&activated(active))adm.left(s,p,this,token);}
