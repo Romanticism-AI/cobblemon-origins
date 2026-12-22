@@ -10,6 +10,7 @@ import corrected_capture_stock as stock
 DROP='ORIGINS-STAGE33-CORRECTED-MISSED-NATIVE-DROP-OFFER-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-MISSED-RETURN-RESERVED-V1'
 READY='ORIGINS-STAGE33-CORRECTED-MISSED-RETURN-READY-V1'
+EXPIRED='ORIGINS-STAGE33-CORRECTED-MISSED-RETURN-OFFER-EXPIRED-V1'
 EXTRA={'species','family','realm','level','region','populationWitness','projectile','returnedItemEntity','throwTick','dropTick','observed','selected','receivedSlot','modeBefore','modeAfter','paidDebitProofSha','outcome'}
 class Journal:
  def __init__(self,pop,drop_key,*,explicit=False):
@@ -18,7 +19,8 @@ class Journal:
   need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent native returned item drop signer')
   self.pop,self.key=pop,drop_key;pop.return_offers=self
   pop.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_drop_offer(serial TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,generation INTEGER NOT NULL,offer_sha TEXT NOT NULL,plan BLOB NOT NULL,lane_tag BLOB NOT NULL,ack BLOB,ack_mac TEXT,PRIMARY KEY(slot,generation));""")
+CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,generation INTEGER NOT NULL,offer_sha TEXT NOT NULL,plan BLOB NOT NULL,lane_tag BLOB NOT NULL,ack BLOB,ack_mac TEXT,PRIMARY KEY(slot,generation));
+CREATE TABLE IF NOT EXISTS corrected_capture_return_offer_expired(nonce TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);""")
  def _offer(self,raw,tag,now):
   v=auth(raw,tag,self.key,DROP);need(set(v)==SEAT|EXTRA and v['scope']==self.pop.scope and v['outcome']=='NATIVE_MISSED_RETURN_AVAILABLE' and ticks(v['throwTick'])<=ticks(v['dropTick'])<=ticks(v['observed'])<=now<=v['observed']+40 and v['observed']-v['throwTick']<=1200 and type(v['selected'])is int and 0<=v['selected']<=8 and type(v['receivedSlot'])is int and 0<=v['receivedSlot']<36 and hashid(v['modeBefore'])!=hashid(v['modeAfter']),'actual exact native missed item offer')
   with self.pop.j.txn():
@@ -37,6 +39,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,gen
    else:need(found==(raw,macstr(tag)),'different exact native drop offer')
   if old is not None:
    p=json.loads(old[1]);p.pop('schema');p=Plan(**p);lane_tag=old[2]
+   if now>p.expires:
+    self.cancel_expired(slot,gen,now);raise ValueError('prior true missed return unstarted expiry archived; native owner release must reconcile before new offer')
    original=self.pop.j.db.execute('SELECT raw,mac FROM corrected_capture_drop_offer WHERE serial=?',(old[0],)).fetchone();origin=auth(*original,self.key,DROP)
    need(all(origin[k]==v[k] for k in SEAT|EXTRA-{'observed'}),'changed actual pending returned item projection')
    if old[3] is not None:return old[3:]
@@ -44,7 +48,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,gen
   else:
    need(s.shared.outstanding(prior.owner) is None,'prior actual stock debit common release missing')
    before=stable(host.snapshot,prior.owner);head=s.shared.db.execute('SELECT revision,tick FROM owner_head WHERE owner=?',(prior.owner,)).fetchone();need(head is not None,'durable owner stock head missing')
-   nonce=str(uuid5(UUID(prior.nonce),'origins-corrected-return/'+v['returnedItemEntity']));request=Request(prior.nonce,v['returnedItemEntity'],v['projectile'],v['dropTick'],v['observed'],v['selected'],v['receivedSlot'],v['modeBefore'],v['modeAfter'],v['populationWitness'],v['species'],v['family'],v['realm'],v['level'],v['region'])
+   nonce=str(uuid5(UUID(prior.nonce),'origins-corrected-return/'+v['returnedItemEntity']+'/'+digest(raw)));request=Request(prior.nonce,v['returnedItemEntity'],v['projectile'],v['dropTick'],v['observed'],v['selected'],v['receivedSlot'],v['modeBefore'],v['modeAfter'],v['populationWitness'],v['species'],v['family'],v['realm'],v['level'],v['region'])
    provisional=Plan(prior.stage,prior.geometry,prior.packset,prior.world,prior.deployment,prior.owner,prior.session,nonce,'CAPTURE_STOCK',head[0]+1,v['observed'],v['observed']+80,'1'*64)
    o=project(s,request,provisional,before,paid);p=replace(provisional,intent=intent(s,o))
    lane_tag=stable(host.authorize_capture_return_plan,p,o,raw);s.shared._auth(p,lane_tag)
@@ -112,3 +116,24 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,gen
    lane_tag=stable(host.authorize_capture_return_settlement,receipt);shared.settle(receipt,lane_tag);release=shared.release_permit(p)
   need(release is not None and shared.release_permit(p)==release,'actual returned stock common release missing')
   return release,self.pop.miss_permit(slot,gen,p,now)
+
+ def cancel_expired(self,slot,gen,now):
+  from corrected_capture_return_expiry import cancel_unstarted
+  with self.pop.j.txn():
+   self.pop._gate(now);r,pop=self.pop._row(slot,gen);row=self.pop.j.db.execute('SELECT offer_sha,plan,lane_tag,ack,ack_mac FROM corrected_capture_return_offer WHERE slot=? AND generation=?',(slot,gen)).fetchone();need(row is not None and r[0]=='debited','no undispatched actual returned item offer')
+   p=json.loads(row[1]);p.pop('schema');p=Plan(**p)
+  shared=self.pop.stock.shared;shared._auth(p,row[2]);need(now>p.expires,'actual native return reservation still current')
+  release=shared.release_permit(p)
+  if release is None:need(shared.expire(p,now),'actual returned item native no-dispatch expiry not independently proved');release=shared.release_permit(p)
+  release2=cancel_unstarted(self.pop.returns,p,now);need(release==release2,'changed exact returned stock expiry permit')
+  v=dict(scope=self.pop.scope,slot=slot,generation=gen,offerSha=row[0],plan=p.body(),laneTag=row[2].hex(),ack=None if row[3] is None else dict(raw=row[3].hex(),tag=row[4]),expiryPermit=dict(raw=release.payload.hex(),tag=release.tag.hex()),observed=now)
+  raw,tag=wrap(EXPIRED,v,self.pop.keys['witness'])
+  with self.pop.j.txn():
+   self.pop._gate(now);need(self.pop._row(slot,gen)==(r,pop) and self.pop.j.db.execute('SELECT offer_sha,plan,lane_tag,ack,ack_mac FROM corrected_capture_return_offer WHERE slot=? AND generation=?',(slot,gen)).fetchone()==row,'changed exact genuine missed return expiry')
+   self.pop.j.db.execute('INSERT INTO corrected_capture_return_offer_expired VALUES(?,?,?,?,?)',(p.nonce,slot,gen,raw,tag));self.pop.j.db.execute('DELETE FROM corrected_capture_return_offer WHERE slot=? AND generation=?',(slot,gen))
+  return release
+ def expired_ack(self,nonce,now):
+  with self.pop.j.txn():
+   self.pop._gate(now);row=self.pop.j.db.execute('SELECT raw,mac FROM corrected_capture_return_offer_expired WHERE nonce=?',(nonce,)).fetchone();need(row is not None,'no independently expired return offer archive')
+   v=auth(row[0],row[1],self.pop.keys['witness'],EXPIRED);p=dict(v['plan']);p.pop('schema');p=Plan(**p)
+  release=self.pop.stock.shared.release_permit(p);need(release is not None and v['expiryPermit']==dict(raw=release.payload.hex(),tag=release.tag.hex()),'changed actual common no-dispatch expiry');return release
