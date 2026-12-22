@@ -18,6 +18,7 @@ class Bundle:
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private native worker control root')
   self.worker,self.pop,self.artifact,self.root=worker,worker.pop,artifact,root;self.pin=(st.st_dev,st.st_ino);self.cursor=None;self.actor_gate=actor_gate
   self.pop.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_bundle_sequence(boot TEXT PRIMARY KEY,sequence INTEGER NOT NULL,tick INTEGER NOT NULL)')
+  self.pop.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_actor_gate_issued(sha TEXT PRIMARY KEY,actor TEXT NOT NULL,expires INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL)')
  def _root(self):
   s=self.root.stat();need(self.root.resolve(strict=True)==self.root and (s.st_dev,s.st_ino)==self.pin and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.geteuid(),'changed private native worker control root')
  def step(self,stage_raw,stage_tag,now,limit=8):
@@ -75,10 +76,14 @@ class Bundle:
   for raw,tag,kind in source:
    try:
     gr,gt=self.actor_gate.issue(raw,tag,kind,now);g=auth(gr,gt,self.actor_gate.gate_key,'ORIGINS-STAGE33-CORRECTED-CAPTURE-ACTOR-GATE-V1');need(g['actor'] not in seen,'ambiguous native actor gate');seen.add(g['actor']);actor_gates.append(wire(gr,gt))
+    with self.pop.j.txn():
+     self.pop._gate(now);old=self.pop.j.db.execute('SELECT actor,expires,raw,mac FROM corrected_capture_actor_gate_issued WHERE sha=?',(digest(gr),)).fetchone();entry=(g['actor'],g['expires'],gr,macstr(gt))
+     if old is None:self.pop.j.db.execute('INSERT INTO corrected_capture_actor_gate_issued VALUES(?,?,?,?,?)',(digest(gr),*entry))
+     else:need(old==entry,'changed exact issued actor gate')
    except (ValueError,TypeError,KeyError):continue
   need(len(actions)<=128,'bounded actual native command bundle')
   with self.pop.j.txn():
-   self.pop._gate(now);old=self.pop.j.db.execute('SELECT sequence,tick FROM corrected_capture_bundle_sequence WHERE boot=?',(s['boot'],)).fetchone();need(old is None or now>=old[1],'native worker saved tick regressed')
+   self.pop._gate(now);self.pop.j.db.execute('DELETE FROM corrected_capture_actor_gate_issued WHERE expires<?',(max(0,now-1200),));old=self.pop.j.db.execute('SELECT sequence,tick FROM corrected_capture_bundle_sequence WHERE boot=?',(s['boot'],)).fetchone();need(old is None or now>=old[1],'native worker saved tick regressed')
    seq=1 if old is None else old[0]+1;self.pop.j.db.execute('INSERT INTO corrected_capture_bundle_sequence VALUES(?,?,?) ON CONFLICT(boot) DO UPDATE SET sequence=excluded.sequence,tick=excluded.tick',(s['boot'],seq,now))
   body=dict(scope=self.pop.scope,boot=s['boot'],sequence=seq,observed=now,expires=min(now+20,s['expiresTick']),frame=frame,roster=roster,actorGates=actor_gates,pending=list(pending),actions=actions)
   raw,tag=wrap(BUNDLE,body,self.pop.keys['witness']);need(len(raw)<=1_000_000,'actual native worker control bundle size')
