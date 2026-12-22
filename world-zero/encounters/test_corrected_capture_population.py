@@ -13,7 +13,7 @@ from corrected_physical_mode_fence import CorrectedPhysicalModeFence,APPROVAL as
 from selected_ordinary_population import POLICY_PATH,POLICY_PIN
 from corrected_capture_population import *
 from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact,STAGE
-from corrected_capture_worker import Worker,DOMAIN as TRANSPORT,ACK as TRANSPORT_ACK,CONTROL as TRANSPORT_CONTROL
+from corrected_capture_worker import Worker,DOMAIN as TRANSPORT,ACK as TRANSPORT_ACK,CONTROL as TRANSPORT_CONTROL,THROW_READY
 sys.path.insert(0,str(WORLD/'wildlife/native'))
 from test_saved_absence import root,compound,integer,long,region,ordinary
 from test_capture_save_artifact import party,pc,member,field as nfield,num,string as nstring,compound as ncompound
@@ -91,7 +91,9 @@ class Test(unittest.TestCase):
    with self.assertRaises(ValueError):capture.insertion_permit(slot,1,ps,523,host,521)
    b={x:v[x] for x in BASE};b.update(observed=523,preparedSha=ps,insertedTick=522,insertionProofSha=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',ps,522,523,v['entity'],v['pokemon']])))
    raw,tag=wrap(GEN,b,keys['generation']);ack=receipt('BOUND',raw,tag,523);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'seated');seatraw,seattag=capture.seat_wire(slot,1,523);seat=auth(seatraw,seattag,keys['witness'],WITNESS)
-   shared.start(p,k,524);ledger.start(host,p);dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=525,selected=0,beforeCount=4,afterCount=3),sk['debit']);receipt('DEBIT',dr,dt,525)
+   host.retained_capture_stock_plan_tag=lambda plan:k if plan==p else b''
+   start=transport.start_throw(slot,1,524);self.assertEqual(json.loads(start.payload)['phase'],'STARTED');ready=transport.confirm_throw(slot,1,524);self.assertEqual(auth(*ready,keys['witness'],THROW_READY)['plan'],p.body())
+   dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=525,selected=0,beforeCount=4,afterCount=3),sk['debit']);receipt('DEBIT',dr,dt,525)
    evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=525,hitTick=526,eventTick=530,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
    tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
    with self.assertRaises(ValueError):receipt('TERMINAL',tr,tt,530)
