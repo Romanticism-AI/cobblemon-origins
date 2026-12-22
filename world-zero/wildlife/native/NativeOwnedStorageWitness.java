@@ -159,6 +159,7 @@ public final class NativeOwnedStorageWitness {
         public NativeCaptureInspection.Location location(){return member.location();}
         private boolean same(Snapshot other){return other!=null&&stores.same(other.stores)&&member.same(other.member);}
     }
+    static Pokemon exactPokemon(Snapshot s){return s==null?null:s.member.pokemon();}
     static boolean exactCaptured(Snapshot s,UUID trainer,int level,String ball){
         if(s==null||trainer==null||level<1||level>10||!"cobblemon:poke_ball".equals(ball))return false;
         var p=s.member.pokemon();
