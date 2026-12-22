@@ -10,6 +10,7 @@ from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact
 from saved_absence import read
 DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
+CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
 KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
@@ -73,6 +74,29 @@ class Worker:
   with self.pop.j.txn():
    self.pop._gate(now);self.pop.j.db.execute('INSERT INTO corrected_capture_transport VALUES(?,?,?,?,?,?,?)',(serial,k,raw,tag,now,ack,mac))
   return ack,mac
+ def control(self,now):
+  """Exact signed worker snapshot; native reads only in-memory immutable
+  verified frame, no synchronous SQLite or future-tick mutation from polling."""
+  with self.pop.j.txn():
+   self.pop._gate(now);rows=[];available=[]
+   for slot in sorted(self.pop.sites):
+    physical=self.pop.physical.latest_locked(slot)
+    if physical is None:available.append(dict(slot=slot,generation=1))
+    elif physical['state']=='retired' and physical['readyAt']<=now:available.append(dict(slot=slot,generation=physical['generation']+1))
+    found=self.pop.j.db.execute('SELECT generation FROM corrected_capture_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
+    if found is None:continue
+    gen=found[0];r,p=self.pop._row(slot,gen);row=dict(slot=slot,generation=gen,state=r[0],entity=p['entity'],pokemon=p['pokemon'],actor=p['actor'],session=p['session'],preparedSha=digest(r[2]),boundSha=None if r[5] is None else digest(r[5]),retirementSha=None if r[22] is None else digest(r[22]),insertion=None,seat=None)
+    ip=self.pop.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(slot,gen)).fetchone()
+    if r[0]=='inserting' and ip is not None:
+     v=auth(ip[0],ip[1],self.pop.keys['witness'],INSERTION)
+     if now<=v['insertTick']:row['insertion']=dict(raw=ip[0].hex(),tag=ip[1])
+    if r[7] is not None and r[0]!='retired':
+     self.pop._seat(r,p);row['seat']=dict(raw=r[7].hex(),tag=r[8])
+    rows.append(row)
+  return wrap(CONTROL,dict(scope=self.pop.scope,observed=now,expires=now+20,available=available,rows=rows),self.pop.keys['witness'])
+ def schedule_insertion(self,slot,generation,prepared_sha,now,lead=8):
+  need(type(lead)is int and 2<=lead<=20,'bounded independent native insertion lead')
+  return self.pop.insertion_permit(slot,generation,prepared_sha,now+lead,self.host,now)
  def drain(self,now,*,limit=16):
   need(type(limit)is int and 1<=limit<=64,'bounded corrected native worker');self._root();candidates=[]
   for p in sorted(self.root.iterdir()):
