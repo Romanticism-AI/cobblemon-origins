@@ -81,7 +81,9 @@ class Worker:
   elif k=='TERMINAL':self.pop.terminal(raw,tag,now)
   elif k=='DROP_OFFER':
    need(getattr(self.pop,'return_offers',None) is not None,'actual native missed return offer authority unavailable');self.pop.return_offers.prepare(raw,tag,self.host,now)
-  elif k=='MISS':self.pop.missed(raw,tag,now)
+  elif k=='MISS':
+   self.pop.missed(raw,tag,now)
+   if getattr(self.pop,'return_offers',None) is not None:self.pop.return_offers.settle_pickup(raw,tag,self.host,now)
   elif k=='REMOVAL':self.pop.removed(raw,tag,now)
   elif k=='STORE':self.pop.storage(raw,tag,now)
   elif k=='CUSTODY_CLEAR_STORE':
