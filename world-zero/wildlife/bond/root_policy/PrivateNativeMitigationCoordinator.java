@@ -62,6 +62,9 @@ final class PrivateNativeMitigationCoordinator {
         if(c==null)throw new IllegalArgumentException("missing Water Absorb");
         return checked(Root.F088_WATER_ABSORB,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
     }
+    static Writer southernBasicWeaken(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernWeakenDebit c){
+        if(c==null)throw new IllegalArgumentException("missing exact ordinary basic weakness");return checked(Root.SOUTH_BASIC_WEAKEN,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
+    }
     static Writer classGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeStage33ClassGuardDebit c){
         if(c==null)throw new IllegalArgumentException("missing exact class talent Guard");
         return checked(Root.STAGE33_CLASS_GUARD,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);

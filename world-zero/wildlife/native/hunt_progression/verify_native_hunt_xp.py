@@ -39,6 +39,8 @@ def verify(base,java):
         need('exact native HMAC wire/opaque mirror/default-key cases' in wire,'missing current HMAC fixture')
         fifty=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.FiftyHuntXpNativeTest'],cwd=root,text=True,timeout=70)
         need('native stage33 separate attachment' in fifty,'missing independent stage33 native fixture')
-        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in HERE.glob('*.java')},'test':result.strip(),'mirrorTest':mirror.strip(),'wireTest':wire.strip(),'fiftyTest':fifty.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
+        selected=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.SelectedScopeMigrationTest'],cwd=root,text=True,timeout=70)
+        need('same sole earned attachment' in selected,'missing independent selected same-file migration fixture')
+        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in HERE.glob('*.java')},'test':result.strip(),'mirrorTest':mirror.strip(),'wireTest':wire.strip(),'fiftyTest':fifty.strip(),'selectedScopeMigrationTest':selected.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');a=p.parse_args();print(json.dumps(verify(a.inputs.resolve(),a.java),indent=2))

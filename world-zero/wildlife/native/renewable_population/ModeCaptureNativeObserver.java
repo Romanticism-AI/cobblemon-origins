@@ -485,6 +485,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
    return NativeOwnedStorageWitness.sameOwned(a,b)&&NativeOwnedStorageWitness.exactCaptured(a,seat.actor(),FiftyStage33Roster.exact(seat.slot()).level(),seat.ballItem())&&NativeOwnedStorageWitness.exactCaptured(b,seat.actor(),FiftyStage33Roster.exact(seat.slot()).level(),seat.ballItem())&&!original.isUncatchable()&&!original.isBattleClone()&&current()&&loadedAliasAbsent();
   }catch(Exception|LinkageError denied){return false;}
  }
+ boolean pendingOwned(){return !closed&&terminalToken!=null&&terminalToken.success();}
  boolean closed(){return closed;}
  @Override public synchronized void close(){
   if(closed)return;try{if(!server.method_18854()||world.method_14190(seat.entity())!=null||!host.independentlyRetired(seat,world.method_8510()))return;}

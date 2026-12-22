@@ -1,0 +1,30 @@
+{
+  "actualNeutralAddedTopRaster": "b7d94c7e22b8afd57773963888a2ff0a664669d90588ad7e2b9a1b2cf0eef162",
+  "actualNeutralMaterialCoverage": {
+    "andesite": 133992,
+    "calcite": 6305,
+    "moss_block": 22895,
+    "stone": 130026,
+    "tuff": 141514
+  },
+  "actualNewDryCells": 4789222,
+  "actualNewNeutralColumns": 434732,
+  "actualNewPackets": 1644,
+  "archive": "7ee536b0ff8fe94d273e48ae435f5ea23c2a14d45275ec71f8116007dd840a2f",
+  "base": "44766ea14b1a948dbd8378a1b73028ccaa632ffc033fb3b8ce38fda576958d39",
+  "nurseryChangedPackets": 0,
+  "oldRawStatesExact": 180782,
+  "partialOldPackets": 180,
+  "rasterOrigin": [
+    -650,
+    -620
+  ],
+  "rasterShape": [
+    1180,
+    1050
+  ],
+  "runtimeActivated": false,
+  "signedRealmOverlapColumns": 0,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

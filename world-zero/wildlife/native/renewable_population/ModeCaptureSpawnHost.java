@@ -407,6 +407,21 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         if(e.method_5752().contains(MARKER))return true;
         var x=active(s);return x!=null&&x.retained.values().stream().anyMatch(r->matches(r,e));
     }
+    /** Deny-only custody until actual independent historical retirement ACK.
+     * Native stock ownership is not changed. Same UUID aliases remain held. */
+    public static boolean pendingOwned(MinecraftServer s,UUID actor,UUID pokemon){
+        var host=active(s);if(host==null||actor==null||pokemon==null||!s.method_18854())return false;
+        for(var r:host.retained.values())if(r.observer!=null&&r.observer.pendingOwned()&&r.p.id.actor().equals(actor)&&r.p.id.pokemon().equals(pokemon))return true;
+        return false;
+    }
+    public static synchronized boolean pendingOwned(Pokemon p){
+        if(p==null||p.getUuid()==null)return false;
+        for(var entry:ACTIVE.entrySet()){
+            if(!entry.getKey().method_18854())continue;
+            for(var r:entry.getValue().retained.values())if(r.observer!=null&&r.observer.pendingOwned()&&(r.pokemon==p||r.p.id.pokemon().equals(p.getUuid())))return true;
+        }
+        return false;
+    }
     static boolean knownActor(MinecraftServer s,class_3222 a){
         var x=active(s);return x!=null&&a!=null&&s.method_18854()&&x.retained.values().stream().anyMatch(r->r.actor==a||r.p.id.actor().equals(a.method_5667()));
     }

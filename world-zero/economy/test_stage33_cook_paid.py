@@ -5,6 +5,12 @@ from uuid import UUID
 from tempfile import TemporaryDirectory
 import unittest
 U=lambda i:str(UUID(int=i))
+def source_book():
+ path=os.getenv('ORIGINS_STAGE33_REGIONAL_OFF_MEMBERS')
+ if path:
+  with ZipFile(path) as z:return Book({v[0]:z.read('REVIEW_ONLY/'+v[0]) for v in PINS.values()})
+ b=object.__new__(Book);b.recipes=recipes();return b
+
 class FenceHost:
  ledger=None
  def current_authenticated(self,*a):return True
@@ -22,7 +28,7 @@ class Host:
  def exact_cook_same_file_frozen(self,*a):return self.frozen
 class Test(unittest.TestCase):
  def test_full_inventory_exact_food_first_paid_and_restart(self):
-  book=object.__new__(Book);book.recipes=recipes()
+  book=source_book()
   with self.assertRaises(ValueError):Book(b'')
   o,w,s,d=map(U,(1,2,3,4));host=Host();fh=FenceHost();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32;other=Cell('a'*64,1,None,None)
   host.b=Snapshot(o,w,s,0,None,4,(other,)*41,Progress())
@@ -46,7 +52,7 @@ class Test(unittest.TestCase):
     self.assertEqual(j.level(o),(86,4,(1,2,3)))
    finally:j.close();f.close()
  def test_reject_wrong_quality_and_offhand_and_unauth(self):
-  book=object.__new__(Book);book.recipes=recipes();o,w,s=map(U,(1,2,3));r=Request(o,w,s,U(9),100,3,3);g=Gate(r,'b'*64,'c'*64,'d'*64,True,True,True);v=book.recipes[3,3];cells=[None]*41;cells[0]=Cell(book.recipes[3,2].raw,3,None,None);cells[40]=Cell(v.raw,3,None,None);b=Snapshot(o,w,s,0,None,0,tuple(cells),Progress())
+  book=source_book();o,w,s=map(U,(1,2,3));r=Request(o,w,s,U(9),100,3,3);g=Gate(r,'b'*64,'c'*64,'d'*64,True,True,True);v=book.recipes[3,3];cells=[None]*41;cells[0]=Cell(book.recipes[3,2].raw,3,None,None);cells[40]=Cell(v.raw,3,None,None);b=Snapshot(o,w,s,0,None,0,tuple(cells),Progress())
   with self.assertRaises(ValueError):project(book,r,b,g)
   cells[0]=Cell(v.raw,3,None,None);b=replace(b,cells=tuple(cells))
   with self.assertRaises(ValueError):project(book,r,b,replace(g,earned_native_source=False))

@@ -16,7 +16,7 @@ final class DungeonRewardCommitWire {
     static byte[] canonical(Object value){return JSON.toJson(value).getBytes(StandardCharsets.US_ASCII);}
     static String hex(UUID value){return value.toString().replace("-","");}
     static Map<String,Object> scope(FiftyHuntXpPersistentProfile p){
-        var m=new TreeMap<String,Object>();m.put("deployment",hex(p.deployment()));m.put("world",hex(p.world()));m.put("archive",p.geometry());m.put("policy",p.policy());m.put("stage",p.stage());m.put("packset",p.packset());return m;
+        var m=new TreeMap<String,Object>();m.put("deployment",hex(p.deployment()));m.put("world",hex(p.world()));m.put("archive",p.geometry());m.put("policy",p.policy());m.put("stage",p.stage());m.put("packset",p.packset());if(p.selected()){m.put("geometryBasis",FiftyHuntXpPersistentProfile.GEOMETRY);m.put("pairSelection",FiftyHuntXpPersistentProfile.SELECTED_PAIR);m.put("soloSelection",FiftyHuntXpPersistentProfile.SELECTED_SOLO);}return m;
     }
     static String profileSha(FiftyHuntXpPersistentProfile p)throws java.security.GeneralSecurityException{
         var m=new TreeMap<String,Object>(scope(p));m.put("owner",hex(p.owner()));m.put("session",hex(p.session()));m.put("claim",p.claim());m.put("terminal",p.terminal());m.put("slot",p.slot());m.put("generation",p.generation());m.put("realm",p.realm());m.put("role",p.role());m.put("xp",p.xp());m.put("level",p.level());m.put("points",p.points());m.put("talents",p.talents());m.put("milestones",p.milestones());m.put("revision",p.revision());m.put("previousXp",p.previousXp());m.put("previousLevel",p.previousLevel());m.put("previousPoints",p.previousPoints());m.put("outcome",p.outcome());return sha(canonical(m));

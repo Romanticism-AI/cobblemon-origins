@@ -20,7 +20,7 @@ STAGE='591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a'
 PACKSET='27f7a1e54471d5f8c13b428e946c6a40fc538e920029bba175592ddf6af1f4bc'
 SCHEMA='origins/stage33-cook-paid/1';WIRE='origins/stage33-native-cook-paid/1';DOMAIN=(WIRE+'\0').encode()
 CURVE=(0,16,40,80,132,196,272,360,460,576)
-PINS={1:('Shore-Field-Cook-Scoped-XP-OFF.zip','f5a9c5857db1089647a04881b5f137f1cd2e02ad3a4a885aa04692427b7404da',2,(1,)),2:('ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip','0e5049291985ea536d7cba8b67f4085de83f05b96764e1e425917c',2,(1,2)),3:('ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip','3d0ccf723ef4b0d0f450910ee369727bd4cbb214d535628154743491c8a01886',3,(1,2,3))}
+PINS={1:('Shore-Field-Cook-Scoped-XP-OFF.zip','f5a9c5857db1089647a04881b5f137f1cd2e02ad3a4a885aa04692427b7404da',2,(1,)),2:('ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip','0e5049291985ea536d7cba8b67f4085de88ec6fe50386f05b96764e1e425917c',2,(1,2)),3:('ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip','3d0ccf723ef4b0d0f450910ee369727bd4cbb214d535628154743491c8a01886',3,(1,2,3))}
 def h(raw):return sha256(raw).hexdigest()
 def sh(x):return type(x) is str and len(x)==64 and x!='0'*64 and all(c in '0123456789abcdef' for c in x)
 def fingerprint(s):return h(b'origins/iceglass-native-unit/1\n'+s.encode())

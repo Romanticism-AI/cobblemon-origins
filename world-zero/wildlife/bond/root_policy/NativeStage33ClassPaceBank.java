@@ -3,7 +3,7 @@ import java.util.*;
 import net.minecraft.*;
 /** OFF shared strongest-only 30t class movement benefit, exact native attribute and recipient consent/life. */
 final class NativeStage33ClassPaceBank{
- enum Source{CLASS(30),F079_SPROUT(60),F074_TRAVEL(40);final int duration;Source(int t){duration=t;}boolean allows(int p){return this==CLASS?allowed(p):this==F079_SPROUT?(p==8||p==12):p==12;}}
+ enum Source{CLASS(30),F079_SPROUT(60),F074_TRAVEL(40),F082_DUNE(30),F088_SLIPSTREAM(30),F075_VOICE(40);final int duration;Source(int t){duration=t;}boolean allows(int p){return this==CLASS?allowed(p):this==F079_SPROUT?(p==8||p==12):this==F088_SLIPSTREAM||this==F075_VOICE?p==10:p==12;}}
  enum Result{OFF,REFUSED,APPLIED,KEPT,UNKNOWN}
  record Seat(class_3218 world,class_3222 donor,class_3222 recipient,Object donorSession,Object donorLife,Object donorProfile,Object recipientSession,Object recipientLife,Object party,Object revision,Object consent,Object room,class_1324 attribute){
   boolean valid(){return world!=null&&donor!=null&&recipient!=null&&donorSession!=null&&donorLife!=null&&donorProfile!=null&&recipientSession!=null&&recipientLife!=null&&room!=null&&attribute!=null&&(donor==recipient?donorSession==recipientSession&&donorLife==recipientLife:party!=null&&revision!=null&&consent!=null);}

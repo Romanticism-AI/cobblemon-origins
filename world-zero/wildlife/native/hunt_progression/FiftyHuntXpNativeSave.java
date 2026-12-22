@@ -53,6 +53,8 @@ final class FiftyHuntXpNativeSave {
     // Use a typed actor parameter, never a client-supplied inventory.
     interface NativeHost{
         boolean exactNativeVictoryAndFrozenProfile(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after);
+        default boolean exactSelectedScopeCurrent(class_3218 w,class_3222 player,FiftyHuntXpPersistentProfile profile){return false;}
+        default boolean exactSelectedScopeMigrationAndFrozenProfile(class_3218 w,class_3222 player,FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after,SelectedScopeMigration.Permit permit){return false;}
         default boolean exactDungeonRewardFirstServiceAndFrozenProfile(class_3218 world,class_3222 player,FirstService first,FiftyHuntXpPersistentProfile after){return false;}
         default boolean exactDungeonRewardAndFrozenProfile(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after){return false;}
         boolean freshFirstServiceEnrollment(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile after);
@@ -101,7 +103,7 @@ final class FiftyHuntXpNativeSave {
             &&root.method_10550("SelectedItemSlot")==witness.method_10550("SelectedItemSlot");
     }
     static boolean next(FiftyHuntXpPersistentProfile before,FiftyHuntXpPersistentProfile after){
-        if(after==null||!after.valid())return false;
+        if(after==null||!after.valid()||after.migration())return false;
         if(before==null)return !after.dungeonReward()&&after.revision()==1&&after.previousXp()==3&&after.previousLevel()==3;
         return before.valid()&&before.owner().equals(after.owner())&&before.world().equals(after.world())
             &&before.stage().equals(after.stage())&&before.deployment().equals(after.deployment())&&before.packset().equals(after.packset())&&before.policy().equals(after.policy())&&before.realm()==after.realm()&&before.role()==after.role()&&before.revision()+1==after.revision()
@@ -148,11 +150,12 @@ final class FiftyHuntXpNativeSave {
         if(first==null)return null;return begin(world,player,expected,true,first);
     }
     private Ticket begin(class_3218 world,class_3222 player,FiftyHuntXpPersistentProfile expected,boolean reward,FirstService first)throws Exception{
-        if(host==null||world==null||player==null||expected==null||expected.dungeonReward()!=reward||!player.method_5667().equals(expected.owner()))return null;
+        if(host==null||world==null||player==null||expected==null||expected.migration()||expected.dungeonReward()!=reward||!player.method_5667().equals(expected.owner()))return null;
         var server=world.method_8503();
         if(!server.method_18854()||!server.method_3828()||!server.method_43500()||server.method_3724()||player.method_37908()!=world
             ||server.method_3760().method_14602(player.method_5667())!=player||!player.method_5805())return null;
         var actor=(AttachmentTarget)player;var before=actor.getAttached(type);
+        if(expected.selected()&&!host.exactSelectedScopeCurrent(world,player,expected))return null;
         if(first!=null){
             if(!reward||before!=null||!first.exact(expected)||!host.exactDungeonRewardFirstServiceAndFrozenProfile(world,player,first,expected))return null;
         }else{
@@ -169,6 +172,17 @@ final class FiftyHuntXpNativeSave {
         if(!expected.equals(actor.getAttached(type))||!host.stillFrozen(ticket))throw new IllegalStateException("uncertain XP attachment write; keep held");
         save.invoke(server.method_3760(),player);
         return ticket;
+    }
+    Ticket beginSelectedScopeMigration(class_3218 world,class_3222 player,DurableProof previous,FiftyHuntXpPersistentProfile expected,SelectedScopeMigration.Permit permit)throws Exception{
+        if(host==null||world==null||player==null||previous==null||expected==null||!SelectedScopeMigration.exact(previous,expected,permit,world.method_8510())||!player.method_5667().equals(expected.owner()))return null;
+        var server=world.method_8503();if(!server.method_18854()||!server.method_3828()||!server.method_43500()||server.method_3724()||player.method_37908()!=world||server.method_3760().method_14602(player.method_5667())!=player||!player.method_5805()||player.method_45163()==null||!expected.session().equals(player.method_45163().comp_1085()))return null;
+        var actor=(AttachmentTarget)player;var before=actor.getAttached(type);
+        if(!previous.mark().equals(before)||!host.exactSelectedScopeCurrent(world,player,expected)||!host.exactSelectedScopeMigrationAndFrozenProfile(world,player,before,expected,permit))return null;
+        Path dir=host.playerdata(world);var witness=host.exactNativeInventoryWitness(world,player);if(!safe(dir)||witness==null||!witness.method_10573("Inventory",9)||!witness.method_10573("SelectedItemSlot",3))return null;
+        var ticket=new Ticket(expected,dir,world.method_30349(),Thread.currentThread(),witness);
+        if(!host.stillFrozen(ticket)||!host.exactSelectedScopeMigrationAndFrozenProfile(world,player,before,expected,permit))return null;
+        actor.setAttached(type,expected);if(!expected.equals(actor.getAttached(type))||!host.stillFrozen(ticket))throw new IllegalStateException("uncertain selected scope migration; keep held");
+        save.invoke(server.method_3760(),player);return ticket;
     }
     DurableProof verifyOffThread(Ticket ticket)throws Exception{
         if(host==null||ticket==null||Thread.currentThread()==ticket.gameThread||!host.stillFrozen(ticket))return null;

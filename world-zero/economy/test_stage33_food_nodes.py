@@ -5,6 +5,13 @@ from tempfile import TemporaryDirectory
 from uuid import UUID
 import unittest
 U=lambda i:str(UUID(int=i))
+def source_book():
+ path=os.getenv('ORIGINS_STAGE33_REGIONAL_OFF_MEMBERS')
+ if path:
+  names=[v[0] for v in COOK_PINS.values()]+['ORIGINS-Regional-Cook-Expansion-OFF.zip']
+  with ZipFile(path) as z:return Book({n:z.read('REVIEW_ONLY/'+n) for n in names})
+ b=object.__new__(Book);b.sites=sites();return b
+
 class FH:
  ledger=None
  def current_authenticated(self,*a):return True
@@ -39,7 +46,7 @@ class Test(unittest.TestCase):
    with self.assertRaises(ValueError):transition(site,n,q,(Cell('f'*64,1,None,None),)*41,0)
    result=transition(site,n,q,(None,)*41,0);self.assertEqual(result.grade,site.realm);self.assertEqual(result.after.due,q.tick+site.regrow);self.assertEqual(result.inventory_after[0],Cell(fingerprint(texts(site.realm,site.realm)[0]),1,None,None))
  def test_durable_shared_food_restart_and_release(self):
-  book=object.__new__(Book);book.sites=sites();o,w,s,m,d=map(U,(1,2,3,4,5));host=Host();fh=FH();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32
+  book=source_book();o,w,s,m,d=map(U,(1,2,3,4,5));host=Host();fh=FH();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32
   with TemporaryDirectory() as tmp:
    f=OwnerFenceJournal(Path(tmp)/'f',w,d,keys,b'v'*32,fh);p=Path(tmp)/'food';j=Journal(p,book,f,key,b"h"*32,create=True);fh.ledger=j;site=book.sites['ashfold']
    try:

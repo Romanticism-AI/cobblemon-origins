@@ -4,7 +4,7 @@ import java.util.stream.Collectors;
 final class FiftyHuntXpCommitWire {
     static String id(java.util.UUID u){return u.toString().replace("-","");}
     static String payload(FiftyHuntXpPersistentProfile p,String fileSha){
-        if(p==null||!p.valid()||p.dungeonReward()||!FiftyHuntXpPersistentProfile.hex(fileSha))throw new IllegalArgumentException("invalid exact stage33 proof");
+        if(p==null||!p.valid()||p.dungeonReward()||p.migration()||p.selected()||!FiftyHuntXpPersistentProfile.hex(fileSha))throw new IllegalArgumentException("invalid exact stage33 proof");
         return String.join("|","ORIGINS/FIFTY-HUNT-XP/1",p.geometry(),p.stage(),p.packset(),p.policy(),id(p.deployment()),id(p.world()),p.claim(),p.terminal(),p.slot(),Long.toString(p.generation()),id(p.owner()),id(p.session()),Integer.toString(p.realm()),Integer.toString(p.role()),Integer.toString(p.previousXp()),Integer.toString(p.previousLevel()),Integer.toString(p.previousPoints()),Integer.toString(p.xp()),Integer.toString(p.level()),Integer.toString(p.points()),Long.toString(p.revision()),Integer.toString(p.milestones()),p.talents().stream().map(Object::toString).collect(Collectors.joining(",")),p.outcome(),fileSha);
     }
     static HuntXpCommitWire.Wire sign(FiftyHuntXpNativeSave.DurableProof durable,FiftyHuntXpScoreMirror.MirrorProof mirror,byte[] key)throws java.security.GeneralSecurityException {

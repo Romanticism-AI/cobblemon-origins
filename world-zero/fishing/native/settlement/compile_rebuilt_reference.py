@@ -1702,7 +1702,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',test_cp,'-d',str(mode_out),str(mode_scope/'ModeCaptureSpawnTransformCheck.java')],cwd=root,check=True,timeout=60)
             (mode_out/'origins.mode-capture-spawn.offline-test.mixins.json').write_bytes((mode_scope/'origins.mode-capture-spawn.offline-test.mixins.json').read_bytes())
             transform_report=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(mode_out),test_cp)),'ModeCaptureSpawnTransformCheck',str(mode_classes)],cwd=root,text=True,timeout=90)
-            if transform_report.count('PASS actual offline transform')!=6:raise ValueError('missing exact native capture transformed targets')
+            if transform_report.count('PASS actual offline transform')!=12:raise ValueError('missing exact native capture transformed targets')
             mode_bci=subprocess.check_output([sys.executable,'-B',str(mode_scope/'verify_mode_capture_spawn_transform.py'),str(mode_classes),'--java',java],cwd=root,text=True,timeout=60).strip()
             if 'PASS transformed collision' not in mode_bci:raise ValueError('native capture callback BCI drift')
             warrior_transform.update(modeCaptureSpawnOffline=mode_proofs,modeCaptureObserverOffline=mode_observer,modeCaptureWireOffline=mode_wire_review,modeCaptureMixinTransformOffline=mode_bci,modeCaptureMounted=False)

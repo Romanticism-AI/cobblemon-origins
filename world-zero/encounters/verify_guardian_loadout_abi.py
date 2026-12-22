@@ -452,6 +452,9 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
             '-classpath',str(out),'origins.nativeproof.GuardianChoiceAI'],text=True,timeout=20)
         for token in ('setActionResponses','writeShowdown','setMustChoose','setRequest','onInitialize'):
             if token in view:raise ValueError('Guardian AI must leave dispatch to stock actor: '+token)
+        from verify_selected_guardian_runtime_abi import verify as verify_selected
+        selected=verify_selected(ROOT,w,out,cp,artifacts,java)
+        print(json.dumps(selected,indent=2))
         package=None
         if candidate_out is not None:
             compiler=subprocess.check_output([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-version'],text=True,timeout=10).strip()

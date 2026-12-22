@@ -62,7 +62,7 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
    if(!requested||!(c instanceof ModeV2ControlCache cache)||worker==null||files==null||!worker.independentNativeHostKeys(stage,scheduler,ball,ledger,witness,cache.epochKey())||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions())return null;
    ModeV2NativeRuntime x=null;
    try{
-    if(!ModeCaptureOnlineStoreWitness.transformed()||c.scope()==null||!c.scope().exact()||!worker.exactScope(c.scope())||!FiftyRegionalAdmission.real(c.boot())||!cache.bindNativeThread())return null;
+    if(!ModeCaptureOnlineStoreWitness.transformed()||!ModeCaptureOwnedCustody.transformed()||c.scope()==null||!c.scope().exact()||!worker.exactScope(c.scope())||!FiftyRegionalAdmission.real(c.boot())||!cache.bindNativeThread())return null;
     x=new ModeV2NativeRuntime(s,w,c,worker,stage,scheduler,ball,ledger,witness,files);long now=w.method_8510();if(!x.current(s,w,now))return null;
     x.ordinary=ModeOrdinarySpawnHost.arm(true,s,w,x.new OrdinaryHost(),stage,ledger,files);if(x.ordinary==null)throw new IllegalStateException("ordinary exact host unavailable");
     x.capture=ModeCaptureSpawnHost.arm(true,s,w,x.new CaptureHost(),stage,scheduler,ball,ledger,witness,files);if(x.capture==null)throw new IllegalStateException("capture exact host unavailable");

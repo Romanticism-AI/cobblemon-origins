@@ -1,0 +1,16 @@
+{
+  "actualChangedPackets": 12735,
+  "actualChangedRegions": 79,
+  "actualChangedTopCaps": 1599696,
+  "actualNativeHeightmapChanges": 0,
+  "actualNativeTopRaster": "16e52906cb1ff6fb9d3d0e52f854d9a5fd65de59ac6eb06afec9e83ff7b0d82e",
+  "actualOccupancyChanges": 0,
+  "actualPreviousMixedPacketChanges": 0,
+  "actualUnchangedSectionVoxels": 96683824,
+  "allPriorRouteDistancesPreservedByExactOccupancyEquivalence": true,
+  "archive": "ffd3e9faaafc5cabbcdbbc778c01ef3d0257aad78e0055f2718bb33364b1d259",
+  "base": "cbf2eb14ec4f05930c284976fb0a326dc354905f5de7d5e8971f61cf2fdaafe1",
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

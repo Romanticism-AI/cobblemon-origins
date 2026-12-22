@@ -22,7 +22,9 @@ public final class PrivateNativeCombatInputGateTest{
         for(var k:NativeVulpixFire.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
         for(var k:NativeParasPatch.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
         for(var k:NativeDiglettArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
-        if(mapped.size()!=57)throw new AssertionError("native southern enum routes: "+mapped.size());
+        for(var k:NativeSouthernPaceStep.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeSouthernWeakenCast.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        if(mapped.size()!=63)throw new AssertionError("native southern enum routes: "+mapped.size());
         try{PrivateNativeCombatInputGate.southernDirect(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeCombatInputGate.southernParasPatch(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeCombatInputGate.southernHappinyPatchUpTRIAGE(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}

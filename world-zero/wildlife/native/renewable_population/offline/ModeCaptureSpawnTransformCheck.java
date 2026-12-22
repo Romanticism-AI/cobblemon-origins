@@ -36,21 +36,27 @@ final class ModeCaptureSpawnTransformCheck {
         Mixins.addConfiguration("origins.mode-capture-spawn.offline-test.mixins.json");
         var finish=FabricLauncherBase.class.getDeclaredMethod("finishMixinBootstrapping");finish.setAccessible(true);finish.invoke(null);
         var transform=(IMixinTransformer)env.getActiveTransformer();
-        for(var entry:Map.of(
-                "entity.pokeball.EmptyPokeBallEntity",List.of("stockCatchability","failedRoll","released","missDrop"),
-                "item.PokeBallItem",List.of("denyWrongPaidHand","witnessLaunch","witnessDebit"),
-                "net.serverhandling.ChallengeHandler",List.of("denyManagedCaptureChallenge","withholdV2OrdinaryFirstPacket","observeV2OrdinaryRejection"),
-                "net.minecraft.class_1542",List.of("beforeMissPickup","afterMissPickup","missMerge","missReplacement"),
-                "net.minecraft.class_3218",List.of("observeModeV2OrdinaryFlush"),
-                "api.storage.adapter.flatfile.OneToOneFileStoreAdapter",List.of("observeOnlineStore")).entrySet()){
+        for(var entry:Map.ofEntries(
+                Map.entry("entity.pokeball.EmptyPokeBallEntity",List.of("stockCatchability","failedRoll","released","missDrop")),
+                Map.entry("item.PokeBallItem",List.of("denyWrongPaidHand","witnessLaunch","witnessDebit")),
+                Map.entry("net.serverhandling.ChallengeHandler",List.of("denyManagedCaptureChallenge","withholdV2OrdinaryFirstPacket","observeV2OrdinaryRejection")),
+                Map.entry("net.minecraft.class_1542",List.of("beforeMissPickup","afterMissPickup","missMerge","missReplacement")),
+                Map.entry("net.minecraft.class_3218",List.of("observeModeV2OrdinaryFlush")),
+                Map.entry("api.storage.adapter.flatfile.OneToOneFileStoreAdapter",List.of("observeOnlineStore")),
+                Map.entry("net.serverhandling.storage.SendOutPokemonHandler",List.of("holdOwnedSend")),
+                Map.entry("net.serverhandling.storage.pc.ReleasePartyPokemonHandler",List.of("holdOwnedPartyRelease")),
+                Map.entry("net.serverhandling.storage.party.ReleasePCPokemonHandler",List.of("holdOwnedPCRelease")),
+                Map.entry("trade.ActiveTrade",List.of("holdOwnedOffer","holdOwnedAcceptance","holdOwnedPerform")),
+                Map.entry("trade.TradeManager",List.of("holdOwnedActualTrade")),
+                Map.entry("battles.BattleRegistry",List.of("holdOwnedBattle"))).entrySet()){
             String dotted=entry.getKey().startsWith("net.minecraft.")?entry.getKey():ROOT+entry.getKey();byte[] output=transform.transformClass(env,dotted,bytes(loader,dotted));
             var result=new ClassNode();new ClassReader(output).accept(result,0);
             for(String suffix:entry.getValue()){
                 var matches=result.methods.stream().filter(m->m.name.endsWith("$origins$"+suffix)).toList();
                 if(matches.size()!=1)throw new AssertionError("missing exact native hook "+suffix);
                 var merged=matches.getFirst();int bridge=0,hook=0;
-                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureOnlineStoreWitness")))bridge++;
-                if(bridge!=(suffix.equals("observeModeV2OrdinaryFlush")?2:1))throw new AssertionError("missing one observer bridge "+suffix);
+                for(var insn:merged.instructions.toArray())if(insn instanceof MethodInsnNode call&&(call.owner.equals("origins/nativeproof/ModeCaptureNativeObserver")||call.owner.equals("origins/nativeproof/ModeOrdinaryFirstEngagementHost")||call.owner.equals("origins/nativeproof/ModeOrdinaryNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureNativeSaveBoundary")||call.owner.equals("origins/nativeproof/ModeCaptureOnlineStoreWitness")||call.owner.equals("origins/nativeproof/ModeCaptureOwnedCustody")||call.owner.equals("origins/nativeproof/ModeCaptureSpawnHost")))bridge++;
+                if(bridge!=(suffix.equals("observeModeV2OrdinaryFlush")||suffix.equals("holdOwnedActualTrade")?2:1))throw new AssertionError("missing one observer bridge "+suffix);
                 for(var method:result.methods)for(var insn:method.instructions.toArray())if(insn instanceof MethodInsnNode call&&call.name.equals(merged.name)){
                     hook++;new Analyzer<>(new BasicVerifier()).analyze(result.name,method);
                 }
@@ -63,9 +69,15 @@ final class ModeCaptureSpawnTransformCheck {
                 case "net.minecraft.class_1542" -> List.of("PickupMounted");
                 case "net.minecraft.class_3218" -> List.of("SaveMounted","CaptureSaveMounted");
                 case "api.storage.adapter.flatfile.OneToOneFileStoreAdapter" -> List.of("OnlineStoreMounted");
+                case "net.serverhandling.storage.SendOutPokemonHandler" -> List.of("SendMounted");
+                case "net.serverhandling.storage.pc.ReleasePartyPokemonHandler" -> List.of("PartyMounted");
+                case "net.serverhandling.storage.party.ReleasePCPokemonHandler" -> List.of("PCMounted");
+                case "trade.ActiveTrade" -> List.of("TradeMounted");
+                case "trade.TradeManager" -> List.of("TradeManagerMounted");
+                case "battles.BattleRegistry" -> List.of("BattleMounted");
                 default -> List.of("ChallengeMounted","GateMounted");
             };
-            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":i.equals("CaptureSaveMounted")?"origins/nativeproof/ModeCaptureNativeSaveBoundary$SaveMounted":i.equals("OnlineStoreMounted")?"origins/nativeproof/ModeCaptureOnlineStoreWitness$Mounted":"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
+            for(var i:expected)if(!result.interfaces.contains(i.equals("GateMounted")?"origins/nativeproof/ModeOrdinaryFirstEngagementHost$GateMounted":i.equals("SaveMounted")?"origins/nativeproof/ModeOrdinaryNativeSaveBoundary$SaveMounted":i.equals("CaptureSaveMounted")?"origins/nativeproof/ModeCaptureNativeSaveBoundary$SaveMounted":i.equals("OnlineStoreMounted")?"origins/nativeproof/ModeCaptureOnlineStoreWitness$Mounted":List.of("SendMounted","PartyMounted","PCMounted","TradeMounted","TradeManagerMounted","BattleMounted").contains(i)?"origins/nativeproof/ModeCaptureOwnedCustody$"+i:"origins/nativeproof/ModeCaptureSpawnHost$"+i))throw new AssertionError("missing transformed marker "+i);
             if(args.length==1){var path=Path.of(args[0]).resolve(result.name+".class");Files.createDirectories(path.getParent());Files.write(path,output);}
             System.out.println("PASS actual offline transform "+dotted+" "+expected+" "+entry.getValue());
         }

@@ -116,3 +116,58 @@ actual insert at 72, discard at 93, final RETURN hook at 123; merge and
 replacement guards verified. 24 real detached native stack conservation,
 opaque missed-return wire and independent key refusal cases passed. No live
 missed throw, native pickup, actual refund or item/credit issue observed.
+
+## December 22 review: distinct live retirement and retained-owner custody
+
+The earlier stopped-only results above describe historical checkpoints. The
+current source includes a separate **routine online** persistence path for
+ordinary PvW defeat and paid capture success, actual unsuccessful roll, and
+actual missed physical return. The stopped/restarted qualification remains
+a different authority: a routine online retirement is neither its proof nor
+a claim that the alpha has passed. All production mounting remains OFF.
+
+* The explicit optional native scheduler uses independently signed current
+  control terminal rows and the actual released world save with
+  `flush=true` (bounded to one request per 100 saved ticks). No manual restart
+  per capture or wild defeat is implied. Ordinary and capture flush keys are
+  distinct; online and stopped export keys are also distinct.
+* On the genuine native captured callback, after exact original ownership and
+  one native capture-only flag change have been checked, the stock released
+  file-backed factory queues actual Party and PC saves. The optional native
+  adapter only observes their real stock write/primary copy/temp-delete
+  completion; its independent token keys do not sign world flush or outcomes.
+  Both callback bytes must match independently fsynced actual live primaries.
+  Failed and missed returns require their own signed prior removal; no
+  equivalent success/refund is inferred. Successful owned save completion
+  can outlive the original connection; no new gameplay permission is inferred.
+* The routine independent workers are `drain_online_captures` and
+  `mode_ordinary_online_saved.drain`. They need current signed stage/root
+  identity, private live-world root, private native immutable receipt spool,
+  private export/audit directory, exact ledger and retirement signing key.
+  No defaults or production launcher are supplied. Each verifies exact
+  native flush, actual fsynced live file bytes, all entity regions, and (for
+  capture) complete current primary Party/PC/backup member custody plus
+  independently durable v9 paid stock. An ordinary online proof cannot be
+  used as stopped ordinary proof. A captured online proof cannot pass the
+  stopped/restarted capture or native fresh-session qualification.
+* Accepted routine audit retains signed export manifest, signed compact
+  retirement record (exact SQLite receipt/terminal context, native source
+  identifiers and clocks) and immutable native source receipts. Only the
+  worker's own duplicate private snapshot is removed **after** actual
+  committed cooldown and durable compact audit verification. A cleanup
+  failure retains the duplicate and reports that the actual retirement
+  committed. Original live files and native receipts are never deleted.
+* Newly caught original custody is deny-only until exact independent
+  retirement ACK: released send-out (recall remains possible), Party/PC
+  release, trade offer/acceptance/actual pre-transfer, and actual pre-battle
+  registration reject only that same pending original or UUID alias.
+  The native battle refusal explains that persistence is still completing.
+  No owned flag or arbitrary player's other party member is modified.
+
+Review limits: no authenticated player connected, no new EULA agreement,
+no production configuration or key, and no native server launch. Successful
+tests are detached/native-shape source tests or actual released bytecode
+transform/strict compile; they do not demonstrate active wildlife, a completed
+real native battle, live capture persistence, or a finished MMO. Outstanding
+ambiguous/unfinished raw evidence is held; long-lived production spool
+rotation and wider scale/recovery/load/client tests remain necessary.

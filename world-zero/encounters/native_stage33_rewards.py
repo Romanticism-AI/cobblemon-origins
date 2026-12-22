@@ -23,7 +23,10 @@ CREATE TABLE IF NOT EXISTS native33_reward_operation(nonce TEXT PRIMARY KEY,clai
 """
 class Rewards:
     def __init__(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key=None):
-        need(type(scheduler) is NativeStage33Scheduler and set(keys)=={'binding','member','profile','receipt'},'exact private authority')
+        need(type(scheduler) is NativeStage33Scheduler,'exact private historical authority')
+        self._initialize(scheduler,shared,policy,policy_mac,policy_key,keys,now,effect_key=effect_key,review='explicit-dungeon-reward-native-saved-no-item-grant')
+    def _initialize(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key,review):
+        need(set(keys)=={'binding','member','profile','receipt'},'exact private reward keys')
         self.s,self.shared,self.keys=scheduler,shared,dict(keys)
         self.lane=shared.keys['DUNGEON_REWARD']
         self.effect_key=effect_key
@@ -31,7 +34,7 @@ class Rewards:
         need(all(type(k) is bytes and len(k)==32 and any(k) for k in all_keys) and len(set(all_keys))==len(all_keys),'independent keys')
         need((native_id(scheduler.scope['world']),native_id(scheduler.scope['deployment']))==(shared.world,shared.deployment),'shared scope')
         body=signed(policy,policy_mac,policy_key,REWARD)
-        need(body==dict(**({} if effect_key is None else {'effectKey':digest(effect_key)}),scope=scheduler.scope,review='explicit-dungeon-reward-native-saved-no-item-grant',
+        need(body==dict(**({} if effect_key is None else {'effectKey':digest(effect_key)}),scope=scheduler.scope,review=review,
           keys={k:digest(v) for k,v in keys.items()},lane=digest(self.lane),personalXp={'3':1,'6':2,'10':0},factionHealthBasisPoints=200),'wrong reward policy')
         self.s.db.executescript(SCHEMA)
         with self.s._verified_transaction():
@@ -101,7 +104,8 @@ class Rewards:
     @staticmethod
     def _level(xp):return max(i+1 for i,x in enumerate(XP) if x<=xp)
     def _profile(self,raw,tag,now):
-        v=self._envelope(raw,tag,'profile',PROFILE,now)
+        return self._checked_profile(self._envelope(raw,tag,'profile',PROFILE,now))
+    def _checked_profile(self,v):
         fields={'scope','actor','session','realm','role','xp','level','points','talents','milestones','revision','observed','nativeFileSha','nativeProfileSha'}
         need(set(v)==fields or set(v)==fields|{'originRevision'},'exact native profile')
         if 'originRevision' in v:need(v['originRevision']==5 and type(v['originRevision']) is int and v['revision']==0 and v['xp']==3 and v['level']==3 and v['milestones']==0,'exact PAID origin migration')

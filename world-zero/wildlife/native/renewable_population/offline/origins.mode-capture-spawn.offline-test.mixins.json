@@ -13,7 +13,13 @@
     "ModeCaptureReturnPickupMixin",
     "ModeOrdinaryFirstEngagementMixin",
     "ModeOrdinaryWorldFlushMixin",
-    "ModeCaptureOnlineStoreSaveMixin"
+    "ModeCaptureOnlineStoreSaveMixin",
+    "ModeCaptureOwnedSendMixin",
+    "ModeCaptureOwnedPartyReleaseMixin",
+    "ModeCaptureOwnedPCReleaseMixin",
+    "ModeCaptureOwnedTradeMixin",
+    "ModeCaptureOwnedTradeManagerMixin",
+    "ModeCaptureOwnedBattleMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -125,11 +125,26 @@ def official(core,packs,mojang,java,work):
     source=work/'VanillaPackAudit.java';source.write_text('package origins.parsercheck;\n'+(ROOT/'qa/VanillaPackAudit.java').read_text())
     classes=work/'classes';classes.mkdir()
     subprocess.run([java,'-Xmx75m','-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-cp',classpath,'-d',str(classes),str(source)],check=True,timeout=40)
-    result=subprocess.run([java,'-Xmx175m','-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-Xss320k','-cp',str(classes)+os.pathsep+classpath,
-        'origins.parsercheck.VanillaPackAudit',str(core),*map(str,packs)],text=True,check=True,capture_output=True,timeout=150)
+    result=subprocess.run([java,'-Xmx512m','-XX:ActiveProcessorCount=1','-XX:+UseSerialGC','-Xss320k','-cp',str(classes)+os.pathsep+classpath,
+        'origins.parsercheck.VanillaPackAudit',str(core),*map(str,packs)],text=True,check=False,capture_output=True,timeout=210)
+    require(result.returncode==0,'official parser failure: '+result.stdout[-4000:]+result.stderr[-4000:])
     m=re.search(r'Parsed (\d+) function files, (\d+) lines, (\d+) advancement files; rejected (\d+)',result.stdout)
     require(m and int(m[4])==0 and 'World preset decoded' in result.stdout,'native official parser did not verify candidate')
     return dict(functions=int(m[1]),lines=int(m[2]),advancements=int(m[3]),rejected=0,serverBundleSha256=SERVER_SHA256,launched=False)
+def parser_only_field_signs(path,work):
+    require(digest(path.read_bytes())=='96f9e2c407d6f2f16304f0325079f60a2a12f98e568cc5836694b35e5be87c6f','exact field signs provider required')
+    target=work/'Field-Signs-PARSER-DO-NOT-INSTALL.zip'
+    changes=[]
+    with ZipFile(path) as src,ZipFile(target,'x') as dst:
+        for n in src.namelist():
+            raw=src.read(n)
+            if b'type=cobblemon:pokemon' in raw:
+                require(n in {f'data/origins_field_signs/function/{r}/presence.mcfunction' for r in ('articuno','zapdos','moltres')} and raw.count(b'type=cobblemon:pokemon')==1,'unexpected unregistered entity selector')
+                raw=raw.replace(b'type=cobblemon:pokemon',b'type=minecraft:husk');changes.append(n)
+            zip_item(dst,n,raw)
+    require(len(changes)==3,'expected exactly three parser-only entity selector substitutions')
+    return target,sorted(changes)
+
 def build(source,core,mojang,java,out,*,current=None):
     prior=stage_packs()
     with TemporaryDirectory(prefix='origins-stage33-nine-puzzle-review-') as t:
@@ -141,7 +156,12 @@ def build(source,core,mojang,java,out,*,current=None):
             for p in current.glob('*.zip'):require(digest(p.read_bytes())==prior[p.name],'wrong exact current provider '+p.name)
             parser_packs+=sorted(p for p in current.glob('*.zip') if p.name!=ROOM);full=True
         counts=inspect((core,*parser_packs))
-        parser=official(core,parser_packs,mojang,java,work)
+        syntax_packs=list(parser_packs);substitutions=[]
+        if full:
+            original=next(p for p in syntax_packs if p.name=='ORIGINS-Field-Signs-OFF.zip');fixture,substitutions=parser_only_field_signs(original,work)
+            syntax_packs=[fixture if p==original else p for p in syntax_packs]
+        parser=official(core,syntax_packs,mojang,java,work)
+        if full:parser['parserOnlyCobblemonSelectorSubstitutions']=substitutions;parser['nativeCobblemonEntitySelectorValidated']=False
         proof=dict(schema='origins/stage33-corrected-nine-dungeon-puzzle-overlay/1',stageArchiveSha256=STAGE,mapGeometrySha256=GEOMETRY,priorPacksetSha256=PACKSET,
             sourcePuzzleGeometrySha256=PUZZLE_GEOMETRY,controller=controller,oldRoomProvider=BASE_ROOM,replacementRoomProvider=CURRENT_ROOM,
             overlayMembers=new,unchangedPriorMembers=32,expectedCandidate43Members=candidate,expectedCandidate43PacksetSha256=sha256(canonical(candidate)[:-1]).hexdigest(),

@@ -54,6 +54,21 @@ def verify(out,java='java'):
     save=adapter.split(' void save(java.lang.Class',1)[1].split('\n  public ',1)[0]
     for offset,token in ((68,'save:(Ljava/io/File;Ljava/lang/Object;)'),(99,'FilesKt.copyTo'),(105,'File.delete'),(114,'origins$observeOnlineStore')):
         unique(save,offset,token)
+    send=disassemble(out,'com.cobblemon.mod.common.net.serverhandling.storage.SendOutPokemonHandler',java).split(' void handle(com.cobblemon.mod.common.net.messages.server.SendOutPokemonPacket',1)[1].split('\n  private ',1)[0]
+    unique(send,98,'origins$holdOwnedSend');unique(send,188,'Pokemon.sendOutWithAnimation')
+    for cls,offset,guard,stock in [('com.cobblemon.mod.common.net.serverhandling.storage.pc.ReleasePartyPokemonHandler',60,'holdOwnedPartyRelease','PlayerPartyStore.get'),('com.cobblemon.mod.common.net.serverhandling.storage.party.ReleasePCPokemonHandler',69,'holdOwnedPCRelease','PCStore.get')]:
+        b=disassemble(out,cls,java).split(' void handle(com.cobblemon.mod.common.net.messages.server.storage.',1)[1].split('\n  public ',1)[0]
+        unique(b,18,'origins$'+guard);unique(b,offset,stock)
+    b=disassemble(out,'com.cobblemon.mod.common.trade.ActiveTrade',java)
+    for method,offset,guard in [('updateOffer',15,'holdOwnedOffer'),('updateAcceptance',17,'holdOwnedAcceptance'),('performTrade',16,'holdOwnedPerform')]:
+        part=b.split(' void '+method+'(',1)[1].split('\n  public ',1)[0];unique(part,offset,'origins$'+guard)
+        if method=='performTrade':unique(part,110,'TradeManager.performTrade')
+    b=disassemble(out,'com.cobblemon.mod.common.trade.TradeManager',java).split(' void performTrade(',1)[1].split('\n  public ',1)[0]
+    unique(b,23,'origins$holdOwnedActualTrade');unique(b,150,'TradeEvent$Pre')
+    b=disassemble(out,'com.cobblemon.mod.common.battles.BattleRegistry',java).split(' startBattle(',1)[1].split('\n  public static ',1)[0]
+    unique(b,19,'origins$holdOwnedBattle');unique(b,24,'CallbackInfoReturnable.isCancelled');unique(b,60,'class com/cobblemon/mod/common/api/battles/model/PokemonBattle')
+    print('PASS actual pre-registration pending original battle refusal 19/24 before PokemonBattle constructor60')
+    print('PASS exact pending-owned send/recall, Party/PC release and actual pre-transfer trade custody boundaries')
     print('PASS exact native online storage original serialize68/copy99/delete105 and observer114')
     print('PASS transformed collision 162/1090, caught 263, pre-use 18, debit 102, launch 159; drop/pickup/merge guards; challenge 18/48/245/276; flush 15/69/87; no game class loading')
 

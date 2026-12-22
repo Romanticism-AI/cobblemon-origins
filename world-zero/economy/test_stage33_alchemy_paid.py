@@ -5,6 +5,12 @@ from uuid import UUID
 from tempfile import TemporaryDirectory
 import unittest
 U=lambda i:str(UUID(int=i))
+def source_book():
+ path=os.getenv('ORIGINS_STAGE33_REGIONAL_OFF_MEMBERS')
+ if path:
+  with ZipFile(path) as z:return Book({v[0]:z.read('REVIEW_ONLY/'+v[0]) for v in PINS.values()})
+ b=object.__new__(Book);b.recipes=recipes();return b
+
 class FenceHost:
  ledger=None
  def current_authenticated(self,*a):return True
@@ -22,7 +28,7 @@ class Host:
  def exact_alchemy_same_file_frozen(self,*a):return self.frozen
 class Test(unittest.TestCase):
  def test_source_reserves_q2_unlock_and_restart(self):
-  book=object.__new__(Book);book.recipes=recipes();o,w,s,d=map(U,(1,2,3,4));host=Host();fh=FenceHost();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32
+  book=source_book();o,w,s,d=map(U,(1,2,3,4));host=Host();fh=FenceHost();keys={v:bytes([i+1])*32 for i,v in enumerate(sorted(LANES))};key=b'n'*32
   host.b=Snapshot(o,w,s,0,None,4,(None,)*41,Progress())
   with TemporaryDirectory() as tmp:
    f=OwnerFenceJournal(Path(tmp)/'f',w,d,keys,b'v'*32,fh);p=Path(tmp)/'alchemy';j=Journal(p,book,f,key,create=True);fh.ledger=j
