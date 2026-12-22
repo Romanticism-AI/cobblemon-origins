@@ -1,0 +1,493 @@
+{
+  "schema": "origins/regional-provision-sprite-studies/1",
+  "reviewOnly": true,
+  "size": 16,
+  "studies": [
+    {
+      "key": "rushwater_siltbud",
+      "name": "Rushwater Siltbud",
+      "realm": "Zapdos",
+      "form": "Pale golden edible seed bulb on a split wetland reed with mossy leaves. Not a recolored vanilla fern or a Stormfern fiber bundle.",
+      "palette": {
+        "o": "344739",
+        "d": "44604c",
+        "m": "608150",
+        "l": "94aa67",
+        "h": "bfca82",
+        "b": "877843",
+        "s": "b4a664",
+        "p": "e3d393"
+      },
+      "runs": [
+        [
+          9,
+          1,
+          "obo"
+        ],
+        [
+          8,
+          2,
+          "obspo"
+        ],
+        [
+          8,
+          3,
+          "osppbo"
+        ],
+        [
+          8,
+          4,
+          "osspbo"
+        ],
+        [
+          8,
+          5,
+          "obspo"
+        ],
+        [
+          5,
+          6,
+          "odooboo"
+        ],
+        [
+          4,
+          7,
+          "odlmodmo"
+        ],
+        [
+          3,
+          8,
+          "odhlmdmo"
+        ],
+        [
+          2,
+          9,
+          "odhlmdmodoo"
+        ],
+        [
+          2,
+          10,
+          "odlmodmdolo"
+        ],
+        [
+          3,
+          11,
+          "oddmdmdllo"
+        ],
+        [
+          5,
+          12,
+          "odmdhlo"
+        ],
+        [
+          6,
+          13,
+          "odllo"
+        ],
+        [
+          6,
+          14,
+          "odo"
+        ]
+      ]
+    },
+    {
+      "key": "rushwater_trail_ration",
+      "name": "Rushwater Trail Ration",
+      "realm": "Zapdos",
+      "form": "A small fast-eating open reed wrapper folded around a compact golden seed cake; the pale square bite surface is separate from broad green leaves.",
+      "palette": {
+        "o": "3a3c30",
+        "d": "45664c",
+        "m": "70905a",
+        "l": "a1b67b",
+        "s": "ac7742",
+        "b": "c89757",
+        "h": "e7bc76",
+        "p": "f4dca2"
+      },
+      "runs": [
+        [
+          6,
+          3,
+          "oooooo"
+        ],
+        [
+          4,
+          4,
+          "oohhpphboo"
+        ],
+        [
+          3,
+          5,
+          "ohppphhbbbso"
+        ],
+        [
+          2,
+          6,
+          "ohpphhbbbssoo"
+        ],
+        [
+          1,
+          7,
+          "odohhbbbsssooo"
+        ],
+        [
+          1,
+          8,
+          "odloommbbdooo"
+        ],
+        [
+          1,
+          9,
+          "odllmoohbdddo"
+        ],
+        [
+          1,
+          10,
+          "odlmmmddmmldo"
+        ],
+        [
+          2,
+          11,
+          "odlmmmmmlllo"
+        ],
+        [
+          3,
+          12,
+          "oodmlllmmdo"
+        ],
+        [
+          5,
+          13,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "key": "sootcap",
+      "name": "Sootcap",
+      "realm": "Moltres",
+      "form": "Two sheltered brown fungi with soot-dark broad crowns, russet inner ledges and visible stout beige stems. A distinct mushroom silhouette, no literal fire.",
+      "palette": {
+        "o": "373035",
+        "d": "544040",
+        "m": "785041",
+        "l": "a06a50",
+        "h": "c99168",
+        "s": "a68b69",
+        "p": "dec4a3"
+      },
+      "runs": [
+        [
+          4,
+          2,
+          "ooooo"
+        ],
+        [
+          3,
+          3,
+          "odmmmdo"
+        ],
+        [
+          2,
+          4,
+          "odmlmdddo"
+        ],
+        [
+          1,
+          5,
+          "odlhlmdmddo"
+        ],
+        [
+          1,
+          6,
+          "omhhllmmmmdo"
+        ],
+        [
+          1,
+          7,
+          "odmmsssmmddo"
+        ],
+        [
+          3,
+          8,
+          "ooopsoooodoo"
+        ],
+        [
+          5,
+          9,
+          "opsodlmmdo"
+        ],
+        [
+          5,
+          10,
+          "opomhlmmdo"
+        ],
+        [
+          4,
+          11,
+          "opsoomsssdo"
+        ],
+        [
+          4,
+          12,
+          "ossoopsoo"
+        ],
+        [
+          4,
+          13,
+          "odoooso"
+        ],
+        [
+          5,
+          14,
+          "o..ooo"
+        ]
+      ]
+    },
+    {
+      "key": "cinder_cap_crumble",
+      "name": "Cinder Cap Crumble",
+      "realm": "Moltres",
+      "form": "Slow-eating thick rectangular pressed mushroom bake; exposed craggy cut and a dark toasted upper crust. No cookie disc or literal ember spell.",
+      "palette": {
+        "o": "49352e",
+        "d": "744c3a",
+        "m": "a76743",
+        "l": "c08b58",
+        "h": "e0b57a",
+        "p": "f1d0a0",
+        "b": "88604e"
+      },
+      "runs": [
+        [
+          5,
+          3,
+          "ooooooo"
+        ],
+        [
+          3,
+          4,
+          "oodmmllmdoo"
+        ],
+        [
+          2,
+          5,
+          "odmlhmdlmmdo"
+        ],
+        [
+          1,
+          6,
+          "odlhlmlmhlmddo"
+        ],
+        [
+          1,
+          7,
+          "odmmllmdmmdddo"
+        ],
+        [
+          1,
+          8,
+          "olhhphhlmbdbdo"
+        ],
+        [
+          1,
+          9,
+          "olhpphllmllldo"
+        ],
+        [
+          1,
+          10,
+          "olhhphllmddldo"
+        ],
+        [
+          1,
+          11,
+          "omlhhlllmllldo"
+        ],
+        [
+          2,
+          12,
+          "odllllllllmdo"
+        ],
+        [
+          3,
+          13,
+          "odddddddddo"
+        ],
+        [
+          5,
+          14,
+          "ooooooo"
+        ]
+      ]
+    },
+    {
+      "key": "meltwater_lantern_salve",
+      "name": "Meltwater Lantern Salve",
+      "realm": "Articuno",
+      "form": "A squat lidded alchemist's metal pot seen in perspective; the lid's inset translucent pale turquoise field identifies cold-region salve, not a potion, paper sheet or lantern.",
+      "palette": {
+        "o": "38424c",
+        "d": "516474",
+        "m": "769298",
+        "l": "a1bebd",
+        "h": "e1eece",
+        "a": "4f8e83",
+        "b": "8bbda5",
+        "s": "d4ddcc"
+      },
+      "runs": [
+        [
+          5,
+          2,
+          "oooooo"
+        ],
+        [
+          3,
+          3,
+          "oolhhhmoo"
+        ],
+        [
+          2,
+          4,
+          "olhbhaabmmo"
+        ],
+        [
+          2,
+          5,
+          "ohabbbbamdo"
+        ],
+        [
+          2,
+          6,
+          "omlbbbammdo"
+        ],
+        [
+          2,
+          7,
+          "odmmmdddddo"
+        ],
+        [
+          1,
+          8,
+          "odllllllmddo"
+        ],
+        [
+          1,
+          9,
+          "olsslllmmddo"
+        ],
+        [
+          1,
+          10,
+          "olsllmmmmmdo"
+        ],
+        [
+          1,
+          11,
+          "omllmmmmmddo"
+        ],
+        [
+          2,
+          12,
+          "ommmdddddo"
+        ],
+        [
+          3,
+          13,
+          "oddddddo"
+        ],
+        [
+          5,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "key": "blackglass_survey_chalk",
+      "name": "Blackglass Survey Chalk",
+      "realm": "Moltres",
+      "form": "A broad broken pale drawing stick in a short soot-dark copper banded mining grip. Flat-cut end and restrained copper ring indicate a physical slate marker, not a wand or ingot.",
+      "palette": {
+        "o": "39333a",
+        "d": "51494c",
+        "m": "7e7771",
+        "l": "b9b2a1",
+        "h": "e7dfc8",
+        "p": "f9ecd0",
+        "b": "ad694b",
+        "s": "d69768"
+      },
+      "runs": [
+        [
+          10,
+          1,
+          "ooo"
+        ],
+        [
+          9,
+          2,
+          "ophho"
+        ],
+        [
+          8,
+          3,
+          "ophhlo"
+        ],
+        [
+          7,
+          4,
+          "ophhlo"
+        ],
+        [
+          6,
+          5,
+          "ophhlo"
+        ],
+        [
+          5,
+          6,
+          "ophhlo"
+        ],
+        [
+          4,
+          7,
+          "ophhlo"
+        ],
+        [
+          3,
+          8,
+          "oosbdo"
+        ],
+        [
+          2,
+          9,
+          "osbdoo"
+        ],
+        [
+          2,
+          10,
+          "obdomo"
+        ],
+        [
+          2,
+          11,
+          "odmmo"
+        ],
+        [
+          2,
+          12,
+          "omdo"
+        ],
+        [
+          3,
+          13,
+          "oo"
+        ]
+      ]
+    }
+  ]
+}

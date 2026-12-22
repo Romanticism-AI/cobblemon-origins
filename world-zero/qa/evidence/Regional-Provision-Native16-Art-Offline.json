@@ -1,0 +1,190 @@
+{
+  "artifactSHA256": "3f88649f350d39d7ddd3f1f39e4de451d7beb4663134990311d7b45fc7246d22",
+  "customModelDataAllocated": false,
+  "independentVisualApproval": false,
+  "issuedOrMounted": false,
+  "items": {
+    "blackglass_survey_chalk": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "candidateSHA256": "a1094a399e78d1dec343bd258c5d9e744669b7031ae6f38e134c385b8490d59c",
+      "componentVariants": [
+        "minecraft:paper[max_stack_size=1,custom_data={origins_alchemy:{recipe:\"blackglass_survey_chalk\",quality:2}},custom_name='{\"text\":\"Blackglass Survey Chalk Q2\"}']"
+      ],
+      "customModelData": null,
+      "description": "A broad broken pale drawing stick in a short soot-dark copper banded mining grip. Flat-cut end and restrained copper ring indicate a physical slate marker, not a wand or ingot.",
+      "editorialDecision": "Prefer candidate: flat pale drawing stick with dark grip; exact Survey Chalk vs generic pencil still ambiguous at slot size.",
+      "name": "Blackglass Survey Chalk",
+      "opaquePixels": 67,
+      "realm": "Moltres",
+      "sourceCarrier": "minecraft:paper",
+      "stockCarrierSHA256": "8ffee002bbc339552eb4d6be5948eb4eb66d016c19e7bbc55bc1cd4a575cc44a",
+      "stockCarrierSource": "assets/minecraft/textures/item/paper.png",
+      "stockReferenceSHA256": {
+        "item/brick": "0c052c23230ff95ec48959b3ee23e88d9b95b04fd4f9b3429da6a585e6e95c81",
+        "item/iron_ingot": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391"
+      }
+    },
+    "cinder_cap_crumble": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        1,
+        3,
+        15,
+        15
+      ],
+      "candidateSHA256": "412ba3ce80afcfcdbd0609ccf30d7f586a1a4dab458eb7a9c8835440d1243f93",
+      "componentVariants": [
+        "minecraft:cookie[custom_data={origins_ember_scrape:{crumble:1b,quality:1}},custom_name='{\"text\": \"Cinder Cap Crumble Q1\"}',food={nutrition:1,saturation:1.0f,can_always_eat:0b,eat_seconds:2.4f}]",
+        "minecraft:cookie[custom_data={origins_ember_scrape:{crumble:1b,quality:2}},custom_name='{\"text\": \"Cinder Cap Crumble Q2\"}',food={nutrition:2,saturation:1.2f,can_always_eat:0b,eat_seconds:2.4f}]",
+        "minecraft:cookie[custom_data={origins_ember_scrape:{crumble:1b,quality:3}},custom_name='{\"text\": \"Cinder Cap Crumble Q3\"}',food={nutrition:3,saturation:1.4f,can_always_eat:0b,eat_seconds:2.4f}]"
+      ],
+      "customModelData": null,
+      "description": "Slow-eating thick rectangular pressed mushroom bake; exposed craggy cut and a dark toasted upper crust. No cookie disc or literal ember spell.",
+      "editorialDecision": "Prefer candidate shape: baked rectangular cut with toasted crust instead of stock cookie; exact mushroom contents are tooltip-level.",
+      "name": "Cinder Cap Crumble",
+      "opaquePixels": 145,
+      "realm": "Moltres",
+      "sourceCarrier": "minecraft:cookie",
+      "stockCarrierSHA256": "63d05ecf76d302e188d44d556207218686814f808a33ad443a69ba73604d6324",
+      "stockCarrierSource": "assets/minecraft/textures/item/cookie.png",
+      "stockReferenceSHA256": {
+        "item/bread": "7e0e4a9fcb8bd4b85820ee3aa7ea83b66f08687cd907a8d38cc98281b41fac1d",
+        "item/cookie": "63d05ecf76d302e188d44d556207218686814f808a33ad443a69ba73604d6324"
+      }
+    },
+    "meltwater_lantern_salve": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        1,
+        2,
+        13,
+        15
+      ],
+      "candidateSHA256": "213f983aef972fd98677bdfb2583696537bf9a0f5748cdf6f6615a9721a486b1",
+      "componentVariants": [
+        "minecraft:paper[max_stack_size=1,custom_data={origins_alchemy:{recipe:\"meltwater_lantern_salve\",quality:1}},custom_name='{\"text\":\"Meltwater Lantern Salve Q1\"}']",
+        "minecraft:paper[max_stack_size=1,custom_data={origins_alchemy:{recipe:\"meltwater_lantern_salve\",quality:2}},custom_name='{\"text\":\"Meltwater Lantern Salve Q2\"}']"
+      ],
+      "customModelData": null,
+      "description": "A squat lidded alchemist's metal pot seen in perspective; the lid's inset translucent pale turquoise field identifies cold-region salve, not a potion, paper sheet or lantern.",
+      "editorialDecision": "Prefer candidate: pale blue salve in squat sealed pot; first-read at 1x can remain a generic container.",
+      "name": "Meltwater Lantern Salve",
+      "opaquePixels": 129,
+      "realm": "Articuno",
+      "sourceCarrier": "minecraft:paper",
+      "stockCarrierSHA256": "8ffee002bbc339552eb4d6be5948eb4eb66d016c19e7bbc55bc1cd4a575cc44a",
+      "stockCarrierSource": "assets/minecraft/textures/item/paper.png",
+      "stockReferenceSHA256": {
+        "item/bowl": "4510b6adbf2e162d5af6330e7faa3f162b82b89cacfd36ec5b90f3d29e0513e5",
+        "item/honey_bottle": "c41e02d9398446543c77a4a50678715d6182004e8f170c6b5c12d84578fe5d98"
+      }
+    },
+    "rushwater_siltbud": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        2,
+        1,
+        14,
+        15
+      ],
+      "candidateSHA256": "a3779e170604fb14e021d14559560b116c1d07419a559d0b6a7e9e489de4963c",
+      "componentVariants": [
+        "minecraft:fern[custom_data={origins_rushwater:{siltbud:1b,quality:1}},custom_name='{\"text\": \"Rushwater Siltbud Q1\"}']",
+        "minecraft:fern[custom_data={origins_rushwater:{siltbud:1b,quality:2}},custom_name='{\"text\": \"Rushwater Siltbud Q2\"}']"
+      ],
+      "customModelData": null,
+      "description": "Pale golden edible seed bulb on a split wetland reed with mossy leaves. Not a recolored vanilla fern or a Stormfern fiber bundle.",
+      "editorialDecision": "Prefer candidate: its edible bulb and two leaves read more specifically than an untinted fern sheet.",
+      "name": "Rushwater Siltbud",
+      "opaquePixels": 95,
+      "realm": "Zapdos",
+      "sourceCarrier": "minecraft:fern",
+      "stockCarrierSHA256": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+      "stockCarrierSource": "assets/minecraft/textures/block/fern.png",
+      "stockReferenceSHA256": {
+        "item/torchflower_seeds": "e8d7bc03ded956fdd21f227d3fe3a9b2c02c0a4e422a3f7876c297e1d397af6e",
+        "item/wheat": "9ed5d3338d238528fa04c9fd86bd1e5f87a194576eed3f5e6bb86dcf18470039"
+      }
+    },
+    "rushwater_trail_ration": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        1,
+        3,
+        15,
+        14
+      ],
+      "candidateSHA256": "8f1aac27627e5628cdeaf1bc5108ea3e141173943ace42dc3bb7b0c08a4ea230",
+      "componentVariants": [
+        "minecraft:bread[custom_data={origins_rushwater:{ration:1b,quality:1}},custom_name='{\"text\": \"Rushwater Trail Ration Q1\"}',food={nutrition:2,saturation:0.4f,can_always_eat:0b,eat_seconds:1.6f}]",
+        "minecraft:bread[custom_data={origins_rushwater:{ration:1b,quality:2}},custom_name='{\"text\": \"Rushwater Trail Ration Q2\"}',food={nutrition:3,saturation:0.6f,can_always_eat:0b,eat_seconds:1.6f}]"
+      ],
+      "customModelData": null,
+      "description": "A small fast-eating open reed wrapper folded around a compact golden seed cake; the pale square bite surface is separate from broad green leaves.",
+      "editorialDecision": "Prefer candidate for regional identity: leaf-wrapped seed cake with exposed filling; first-read may still be a folded leaf at 1x.",
+      "name": "Rushwater Trail Ration",
+      "opaquePixels": 124,
+      "realm": "Zapdos",
+      "sourceCarrier": "minecraft:bread",
+      "stockCarrierSHA256": "7e0e4a9fcb8bd4b85820ee3aa7ea83b66f08687cd907a8d38cc98281b41fac1d",
+      "stockCarrierSource": "assets/minecraft/textures/item/bread.png",
+      "stockReferenceSHA256": {
+        "item/bread": "7e0e4a9fcb8bd4b85820ee3aa7ea83b66f08687cd907a8d38cc98281b41fac1d",
+        "item/dried_kelp": "0ad7fd2bea0a736be8185f150cd95d34c61b8f0aa5c4f320d3fee0fd61ddb157"
+      }
+    },
+    "sootcap": {
+      "artSharedAcrossGrades": true,
+      "bounds": [
+        1,
+        2,
+        15,
+        15
+      ],
+      "candidateSHA256": "3545be5cf1ceb695728e26bc14b3f5bd43febc2ebd8cd366eb4b4fc1311e86a7",
+      "componentVariants": [
+        "minecraft:nether_sprouts[custom_data={origins_ember_scrape:{sootcap:1b,quality:1}},custom_name='{\"text\": \"Sootcap Q1\"}']",
+        "minecraft:nether_sprouts[custom_data={origins_ember_scrape:{sootcap:1b,quality:2}},custom_name='{\"text\": \"Sootcap Q2\"}']",
+        "minecraft:nether_sprouts[custom_data={origins_ember_scrape:{sootcap:1b,quality:3}},custom_name='{\"text\": \"Sootcap Q3\"}']"
+      ],
+      "customModelData": null,
+      "description": "Two sheltered brown fungi with soot-dark broad crowns, russet inner ledges and visible stout beige stems. A distinct mushroom silhouette, no literal fire.",
+      "editorialDecision": "Prefer candidate: two mushrooms and their stems read as harvested fungi, unlike the current sprout carrier.",
+      "name": "Sootcap",
+      "opaquePixels": 119,
+      "realm": "Moltres",
+      "sourceCarrier": "minecraft:nether_sprouts",
+      "stockCarrierSHA256": "0b93ef7874b08844e9a5b38e747980225e9cdcc2356394453acde89c1b33df70",
+      "stockCarrierSource": "assets/minecraft/textures/item/nether_sprouts.png",
+      "stockReferenceSHA256": {
+        "block/brown_mushroom": "a7e9990f39be45a2f09c0e4b690ee04cf72930e924a3abf5e615153b8d1af931",
+        "block/red_mushroom": "abeb8b575f4217b5eefc058b9de14252ca07a8667da1d446f0c02bc7343e4350"
+      }
+    }
+  },
+  "manualSHA256": "783862f45ac8388abf65349b2a3621788dec3cb3cf721845d9e44da97039f777",
+  "manuallyAuthored": true,
+  "nativeClientVerified": false,
+  "nativeMarkerVariants": 13,
+  "nativeSpritePx": 16,
+  "originalOnlyBoardSHA256": "06e7d7a8d74ac642e99e7b3d469403ec3fe4389ac3a1b5dbf3067c92fb23a9e7",
+  "referenceBoardSHA256": "77c8142cc5b68f2f1c6e8a5d53ad561f9aea297022df6147f5c0c05a844ec490",
+  "schema": "origins/regional-provision-native-art-review/1",
+  "scope": "OFF sprite studies only, no runtime model selector/CMD or gameplay changes",
+  "sourceSHA256": {
+    "blackglass_survey_chalk.py": "953a1a0763b35fffe9d9273e54b892ffb2597519192108b40bbbe3336b536a2a",
+    "ember_scrape_sootcap_cook.py": "9e316b140d7c502ebbb4d65153de93f15ace774331b05638d500af0d8da76620",
+    "meltwater_lantern_salve.py": "f51823a70ce9213a742aa8c71c3fe4e4242f88b6fc48a448970d8d142877d448",
+    "meltwater_lantern_salve_q2.py": "ccfccf7d42dcb99300bb6033d44fcc2b826780d4bbbf7025e28de4359e18a843",
+    "rushwater_siltbud_cook.py": "cac3481f4cddf21fb3a40149c513399ba22814bb76dc3a92553062337aa2fdda"
+  },
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockGuiSlotSHA256": "623e083f6471d0329a3c5802568f5bb538b3bcca88c0bc24eaae6557da7d5b13",
+  "targetedTests": 4
+}

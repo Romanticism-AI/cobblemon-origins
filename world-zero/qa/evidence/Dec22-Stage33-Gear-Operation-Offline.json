@@ -1,0 +1,21 @@
+{
+  "schema": "origins/stage33-gear-operation-native-offline/1",
+  "stage": "591330e68676e97ac9180e520cd548e8dcd0670d282e059b9e38258c5c44ed4a",
+  "nativeRemappedSha256": "b0f44a9c568742b487def1bbe3b4d08c9632ba80c226fff4ee5532d1ce1da0b6",
+  "source": {
+    "world-zero/equipment/native/Stage33GearNativeWriter.java": "f2413253691d3acee540d36bbca362ca76ef6dd876777d0293e638dc2e267a78",
+    "world-zero/equipment/native/Stage33GearOperationReceipt.java": "2ae4b808778b01c8b331cdd16b9b9b7e196283aea0e1d5bb4cac82033ef5a15f",
+    "world-zero/equipment/native/Stage33GearOperationReceiptTest.java": "9340dbf62d2d94228605f8c0a2b9820c22c48a662229c23db3856a02bc698def",
+    "world-zero/equipment/native/Stage33GearSavedProjection.java": "46f074b9cb7d900d1142c1de186a96ca92ca7cd65c3a11b6981c7c411edc8deb",
+    "world-zero/equipment/native/Stage33GearSlotProjection.java": "49434137aaa5e8c7fb314f163ec093268c8f5fa50099bf1684d3868c9418ba0a",
+    "world-zero/equipment/native/Stage33GearSlotProjectionTest.java": "60e7399696e0186e43f10a422326e65adf581c37e0aaa6489987501e9e52f4f0"
+  },
+  "operationFixtureCases": 15,
+  "nativeFabricAttachmentSerialization": true,
+  "sameNativePlayerFileExpectedProjection": true,
+  "actualSavedFileReadbackFromRunningPlayer": false,
+  "signed64BitSavedTick": true,
+  "nativeServerBooted": false,
+  "clientObserved": false,
+  "liveWriterEnabled": false
+}

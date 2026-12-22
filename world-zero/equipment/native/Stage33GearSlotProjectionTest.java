@@ -16,7 +16,7 @@ import net.minecraft.class_9334;
 final class Stage33GearSlotProjectionTest {
     private static int checks;
     private static void check(boolean b){checks++;if(!b)throw new AssertionError("case "+checks);}
-    private static class_1799 item(String name,UUID owner,UUID serial,String slot,int family){
+    static class_1799 item(String name,UUID owner,UUID serial,String slot,int family){
         var item=new class_1799(class_7923.field_41178.method_10223(class_2960.method_60654("minecraft:"+name)),1);
         item.method_57379(class_9334.field_50071,1);
         var tag=new class_2487();tag.method_10569("schema",2);tag.method_25927("owner",owner);tag.method_25927("instance",serial);
@@ -26,7 +26,7 @@ final class Stage33GearSlotProjectionTest {
         tag.method_10569("grade",1);tag.method_10544("custody_epoch",1);
         var r=new class_2487();r.method_10566("origins_equipment",tag);item.method_57379(class_9334.field_49628,class_9279.method_57456(r));return item;
     }
-    private static class_2487 saved(Stage33GearSlotProjection.Snapshot s,class_7225.class_7874 registry){
+    static class_2487 saved(Stage33GearSlotProjection.Snapshot s,class_7225.class_7874 registry){
         var root=new class_2487();root.method_10569("DataVersion",3955);root.method_25927("UUID",s.owner());root.method_10569("SelectedItemSlot",s.selected());
         var ops=registry.method_57093(class_2509.field_11560);var items=new class_2499();
         for(int i=0;i<41;i++){
