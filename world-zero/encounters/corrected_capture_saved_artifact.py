@@ -83,7 +83,11 @@ class CorrectedCaptureSavedArtifact:
             for loc,d in members(raw,kind):
                 uid=mon_id(d).hex;need(uid not in seen and uid!=f['entity'],'duplicate storage UID or entity alias');seen.add(uid)
                 if uid==f['pokemon']:
-                    need(success and account==f['actor'],'foreign owner or failed/missed stored alias');verify_member(d,site,loc);matched.append(loc)
+                    need(success and account==f['actor'],'foreign owner or failed/missed stored alias');verify_member(d,site,loc)
+                    if self.pop.custody is not None:
+                        from corrected_capture_custody_clear import exact_marker
+                        exact_marker(d,p,digest(r[2]))
+                    matched.append(loc)
                 need(len(seen)<=300_000,'unbounded storage members')
         need(matched==([where] if success else []),'actual saved owned original/absence mismatch')
         need(entity_roster(root)==(regions,dirs) and storage_roster(root)==storage and all(_finger((root/n).stat())==p for n,p in fingerprints.items()) and (root.stat().st_dev,root.stat().st_ino)==(before.st_dev,before.st_ino),'immutable native artifact changed during review')
