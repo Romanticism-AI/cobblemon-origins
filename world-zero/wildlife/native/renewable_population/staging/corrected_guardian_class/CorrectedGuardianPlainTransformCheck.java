@@ -89,8 +89,7 @@ public final class CorrectedGuardianPlainTransformCheck{
         new Analyzer<>(new BasicVerifier()).analyze(OWNER,applied);
         int norm=0;for(var m:n.methods)for(var annotations:java.util.Arrays.asList(m.visibleAnnotations,m.invisibleAnnotations)){if(annotations==null)continue;for(var tag:annotations)if(tag.desc.equals("Lorg/spongepowered/asm/mixin/transformer/meta/MixinMerged;")&&tag.values!=null)for(int i=0;i+1<tag.values.size();i+=2)if(tag.values.get(i).equals("sessionId")){tag.values.set(i+1,"origins-private-transform-reviewed");norm++;}}
         check(norm==2,"unexpected merged runtime session count "+norm);var stable=new ClassWriter(0);n.accept(stable);var normalized=sha(stable.toByteArray());
-        if(mode.equals("measure-review")){System.out.println("MEASURE corrected Guardian/capture normalized SHA "+normalized);return;}
-        check(normalized.equals("TO_MEASURE_NEW_COMBINED_NATIVE_SHA"),"unreviewed normalized corrected Guardian/capture command frame "+normalized);
+        check(normalized.equals("15bd2d4e3c9f09cbb6f88be937c4845b23f842c7d74dedfb8b91a314baadf8bb"),"unreviewed normalized corrected Guardian/capture command frame "+normalized);
         System.out.println("PASS exact noncanceling corrected Guardian/capture plain paired HEAD/RETURN around single stock native command; normalized SHA "+normalized);
     }
 }
