@@ -410,11 +410,13 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
     /** Deny-only custody until actual independent historical retirement ACK.
      * Native stock ownership is not changed. Same UUID aliases remain held. */
     public static boolean pendingOwned(MinecraftServer s,UUID actor,UUID pokemon){
+        if(CorrectedCaptureSpawnHost.pendingOwned(s,actor,pokemon))return true;
         var host=active(s);if(host==null||actor==null||pokemon==null||!s.method_18854())return false;
         for(var r:host.retained.values())if(r.observer!=null&&r.observer.pendingOwned()&&r.p.id.actor().equals(actor)&&r.p.id.pokemon().equals(pokemon))return true;
         return false;
     }
     public static synchronized boolean pendingOwned(Pokemon p){
+        if(CorrectedCaptureSpawnHost.pendingOwned(p))return true;
         if(p==null||p.getUuid()==null)return false;
         for(var entry:ACTIVE.entrySet()){
             if(!entry.getKey().method_18854())continue;

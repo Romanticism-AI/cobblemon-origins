@@ -5,7 +5,7 @@ global owner fence and independently signed full inventory readback.
 from dataclasses import asdict,dataclass,replace
 from pathlib import Path
 from uuid import UUID
-from hashlib import sha256
+from hashlib import sha256,md5
 from hmac import digest
 from contextlib import contextmanager
 import json,sqlite3,os,re
@@ -24,6 +24,8 @@ DEBIT='ORIGINS-STAGE33-CORRECTED-CAPTURE-PAID-NATIVE-DEBIT-V1'
 MODE_POLICY='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 MODE_UNIT='000b351d1d7b0acd3c4f4159873bcbf2039cc572b4fcd9cf0de4bf3de79ec567'
 def h(x):return sha256(x).hexdigest()
+def hit_event(geometry,actor,session,node,marker,tick):
+ return str(UUID(bytes=md5(f"origins/corrected-capture-stock-hit/1/{geometry}/{actor}/{session}/{node}/{marker}/{tick}".encode("ascii")).digest(),version=3))
 def sign(domain,m,key):
  raw=canonical([domain,m]);return raw,digest(key,raw,'sha256')
 def mode_scope(s):
@@ -118,6 +120,7 @@ class Journal:
  def nursery_hit(self,host,raw,tag):
   hit=auth(raw,tag,self.keys['hit'],HIT)
   need(set(hit)=={'scope','source','actor','session','event','node','marker','tick'} and hit['scope']==self.scope and hit['source']==self.book.identity and all(uid(hit[k]) for k in ('actor','session','event','marker')) and hit['node'] in self.book.nodes and type(hit['tick'])is int and 0<=hit['tick']<=2**63-1201,'exact signed native nursery strike')
+  need(hit['event']==hit_event(self.book.geometry,hit['actor'],hit['session'],hit['node'],hit['marker'],hit['tick']),'exact one native hit identity')
   s=stable(host.snapshot,hit['actor']);n=self.book.nodes[hit['node']];now=hit['tick']
   need(self.matches(s) and s.realm==n['realm'] and self.shared.outstanding(s.owner) is None and stable(host.exact_corrected_nursery_hit,hit,n,s) is True,'actual installed native crop/source protection missing')
   with self.tx():

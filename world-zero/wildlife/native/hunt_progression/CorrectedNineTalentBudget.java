@@ -23,18 +23,21 @@ final class CorrectedNineTalentBudget {
  static int lvl(int xp){if(xp<0||xp>45)return -1;int l=1;while(l<10&&xp>=XP[l])l++;return l;}
  static final class Book{
   private final Set<Integer> choices;
+  record Option(String name,String effect){}
+  private final Map<Integer,Option> labels;
   Book(byte[] raw){
    if(raw==null||!TREE.equals(sha(raw)))throw new IllegalArgumentException("wrong exact talent tree");
-   var tree=JsonParser.parseString(new String(raw,StandardCharsets.UTF_8)).getAsJsonArray();var out=new HashSet<Integer>();
+   var tree=JsonParser.parseString(new String(raw,StandardCharsets.UTF_8)).getAsJsonArray();var out=new HashSet<Integer>();var descriptions=new HashMap<Integer,Option>();
    if(tree.size()!=6)throw new IllegalArgumentException("roles");
    for(int i=0;i<6;i++){var r=tree.get(i).getAsJsonObject();if(!ROLES.get(i).equals(r.get("role").getAsString()))throw new IllegalArgumentException("role order");
     var nodes=r.getAsJsonArray("nodes");if(nodes.size()!=9)throw new IllegalArgumentException("nodes");
     for(int j=0;j<9;j++){var n=nodes.get(j).getAsJsonObject();int level=j+2;var pre=n.get("requires");var options=n.getAsJsonArray("options");
      if(n.get("level").getAsInt()!=level||!Objects.equals(pre.isJsonNull()?null:pre.getAsInt(),PRE.get(level))||options.size()!=2)throw new IllegalArgumentException("exact node structure");
-     for(int b=1;b<=2;b++)if(!out.add((i+1)*100+level*2+b-1))throw new IllegalArgumentException("choice alias");
+     for(int b=1;b<=2;b++){int code=(i+1)*100+level*2+b-1;if(!out.add(code))throw new IllegalArgumentException("choice alias");var opt=options.get(b-1).getAsJsonObject();String name=opt.get("name").getAsString(),effect=opt.get("effect").getAsString();if(name.isBlank()||name.length()>100||effect.isBlank()||effect.length()>400)throw new IllegalArgumentException("invalid exact label");descriptions.put(code,new Option(name,effect));}
     }
-   }choices=Set.copyOf(out);
+   }choices=Set.copyOf(out);labels=Map.copyOf(descriptions);
   }
+  Option option(int role,int node,int branch){return accepts(role,node,branch)?labels.get(role*100+node*2+branch-1):null;}
   boolean accepts(int role,int node,int branch){return role>=1&&role<=6&&node>=2&&node<=10&&branch>=1&&branch<=2&&choices.contains(role*100+node*2+branch-1);}
  }
  record Scope(UUID owner,UUID world,UUID deployment,UUID session,UUID nonce,String stage,String geometry,String packset,String tree){}

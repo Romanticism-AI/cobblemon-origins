@@ -255,8 +255,8 @@ public final class NativeCaptureNurseryProtection{
  /** Called only by optional native mixins. Once bound, never drops this denial
   * because an unrelated service, marker, receipt or player session goes stale. */
  static boolean localProtected(class_2338 p){return reserved(p)||p!=null&&SOURCE_GUARDS.contains(new Pos(p.method_10263(),p.method_10264(),p.method_10260()));}
- public static boolean protectedWorld(class_1937 world){var scope=bound;return scope!=null&&scope.world==world;}
+ public static boolean protectedWorld(class_1937 world){var scope=bound;return scope!=null&&scope.world==world||CorrectedCaptureNurseryProtection.protectedWorld(world);}
  public static boolean denyOrdinary(class_1937 world,class_2338 pos){
-  var scope=bound;return scope!=null&&scope.world==world&&localProtected(pos);
+  var scope=bound;return (scope!=null&&scope.world==world||CorrectedCaptureNurseryProtection.protectedWorld(world))&&localProtected(pos);
  }
 }

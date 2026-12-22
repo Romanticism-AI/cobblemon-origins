@@ -1,0 +1,71 @@
+package origins.nativeproof;
+import java.util.*;
+import javax.crypto.SecretKey;
+import net.minecraft.*;
+import net.minecraft.server.MinecraftServer;
+import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+/** Corrected Woodland CAPTURE-only actual unit. Separate population mode and
+ * stock/terminal transport; inactive attach cannot spawn, debit or subscribe. */
+public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandRuntimeComposition.Unit{
+ public interface Admission extends CorrectedCaptureSpawnHost.Host,CorrectedCaptureNativeSaveBoundary.Host{
+  @Override boolean current(CorrectedOriginScope scope,MinecraftServer s,class_3218 w,long tick);
+  boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,CorrectedOriginScope origin,CorrectedOrdinarySiteCatalog catalog,String adapterHash);
+  void joined(MinecraftServer s,class_3222 actor,CorrectedCaptureSpawnHost capture,CorrectedWoodlandRuntimeComposition.Token exact);
+  void left(MinecraftServer s,class_3222 actor,CorrectedCaptureSpawnHost capture,CorrectedWoodlandRuntimeComposition.Token exact);
+  void pump(MinecraftServer s,CorrectedCaptureSpawnHost capture,CorrectedCaptureNativeSaveBoundary save,CorrectedWoodlandRuntimeComposition.Token exact);
+ }
+ private record Proof(CorrectedOriginScope scope,String adapter,String policy){}
+ private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedOrdinarySiteCatalog catalog;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final Admission admission;private final String adapter,preparedPin,generationPin,flushPin;private final SecretKey stage,witness,ball;
+ private MinecraftServer server;private class_3218 world;private CorrectedNativeOwnerFence.Scope scope;private CorrectedNativeOwnerFence fence;private CorrectedWoodlandRuntimeComposition.Token token;private CorrectedWoodlandRuntimeComposition.Prepared prepared;private CorrectedCaptureSpawnHost capture;private CorrectedCaptureNativeSaveBoundary save;private volatile boolean retired;
+ public CorrectedCaptureCompositionUnit(Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedOrdinarySiteCatalog catalog,CorrectedNativeSpeciesJarWitness.Witness jar,Admission admission,String adapter,String preparedPin,String generationPin,String flushPin,SecretKey stage,SecretKey witness,SecretKey ball){this.permit=permit;this.files=files;this.code=code;this.catalog=catalog;this.jar=jar;this.admission=admission;this.adapter=adapter;this.preparedPin=preparedPin;this.generationPin=generationPin;this.flushPin=flushPin;this.stage=stage;this.witness=witness;this.ball=ball;}
+ private boolean reviewPin(){return code!=null&&code.fields().get("adapterPins") instanceof Map<?,?> pins&&adapter!=null&&adapter.equals(pins.get("CAPTURE"))&&code.matchesActualClassOrigin(getClass());}
+ public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedNativeOwnerFence f){
+  if(retired||prepared!=null||s==null||w==null||exact==null||f==null||!f.accepts(s,exact)||admission==null||catalog==null||jar==null||!jar.matchesLoaded(catalog)||catalog.slots().size()!=40||permit==null||files==null||!reviewPin()||!code.matches(permit)||!ModeCaptureSpawnHost.transformed()||!CorrectedCaptureOnlineStoreWitness.transformed()||!ModeCaptureNativeSaveBoundary.SaveMounted.class.isAssignableFrom(class_3218.class)||!ModeCaptureSpawnProof.distinct(stage,witness,ball)||!FiftyRegionalAdmission.digest(preparedPin)||!FiftyRegionalAdmission.digest(generationPin)||!FiftyRegionalAdmission.digest(flushPin)||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null)return null;
+  try{if(new HashSet<>(List.of(preparedPin,generationPin,flushPin,ModeCaptureSpawnProof.serial(stage.getEncoded()),ModeCaptureSpawnProof.serial(witness.getEncoded()),ModeCaptureSpawnProof.serial(ball.getEncoded()))).size()!=6)return null;}catch(Exception denied){return null;}
+  var sc=CorrectedOriginScope.from(permit.scope());if(sc==null||!exact.world().equals(sc.world())||!exact.deployment().equals(sc.deployment())||!exact.stage().equals(sc.stage())||!exact.geometry().equals(sc.archive())||!exact.packset().equals(sc.packset())||!admission.readOnlyReady(s,w,exact,sc,catalog,adapter))return null;
+  server=s;world=w;scope=exact;fence=f;prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.CAPTURE,scope,adapter,new Proof(sc,adapter,CorrectedOrdinarySiteCatalog.POLICY),f);return prepared;
+ }
+ public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!origins.qa.lifecycle.Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence))return false;token=inactive;return true;}
+ private boolean current(){return !retired&&token!=null&&token.current(server,scope);}
+ private void activate(){
+  if(capture!=null&&save!=null)return;if(!current()||server.method_3788()!=0)throw new IllegalStateException("corrected native CAPTURE requires zero-client active composition");
+  save=CorrectedCaptureNativeSaveBoundary.armPrivate(true,server,world,catalog,permit,code,files,new CorrectedCaptureNativeSaveBoundary.Host(){
+   public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.current(sc,s,w,t);}
+   public List<CorrectedCaptureNativeSaveBoundary.Pending> pending(CorrectedOriginScope sc,long t){return CorrectedCaptureCompositionUnit.this.current()?List.copyOf(admission.pending(sc,t)):List.of();}
+   public void actualFlush(CorrectedCaptureNativeSaveBoundary.FlushToken v){if(CorrectedCaptureCompositionUnit.this.current())admission.actualFlush(v);}
+  },flushPin);
+  capture=CorrectedCaptureSpawnHost.armPrivate(true,server,world,catalog,permit,code,files,jar,new CorrectedCaptureSpawnHost.Host(){
+   public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.current(sc,s,w,t);}
+   public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.gate(sc,site,a,t):null;}
+   public boolean stillGate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,CorrectedCaptureSpawnHost.Gate old,CorrectedCaptureSpawnHost.Gate next,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.stillGate(sc,site,a,old,next,t);}
+   public boolean canPrepare(CorrectedOriginScope sc,String slot,long gen,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.canPrepare(sc,slot,gen,t);}
+   public CorrectedCaptureSpawnHost.PaidReservation paidReservation(CorrectedOriginScope sc,String slot,long gen,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.paidReservation(sc,slot,gen,a,t):null;}
+   public boolean selectedPaidBall(CorrectedCaptureSpawnHost.PaidReservation paid,class_3222 a,int selected,class_1799 stack,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.selectedPaidBall(paid,a,selected,stack,t);}
+   public CorrectedCaptureNativeObserver.Seat currentPaidSeat(CorrectedCaptureSpawnHost.Bound b,class_3222 a,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.currentPaidSeat(b,a,t):null;}
+   public byte[] witnessTag(CorrectedCaptureNativeObserver.Seat q){return CorrectedCaptureCompositionUnit.this.current()?admission.witnessTag(q):null;}
+   public boolean exactModeScope(CorrectedOriginScope sc,CorrectedCaptureNativeObserver.Seat q,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.exactModeScope(sc,q,t);}
+   public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){if(!CorrectedCaptureCompositionUnit.this.current())return null;var claim=admission.claimNativeThrow(q,a,selected,stack,t);return fence.stillFrozen(claim)?claim:null;}
+   public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken claim,long t){return CorrectedCaptureCompositionUnit.this.current()&&fence.stillFrozen(claim)&&admission.retainsNativeThrow(q,a,claim,t);}
+   public void paidDebit(CorrectedCaptureNativeObserver.PaidDebitToken v,CorrectedNativeOwnerFence.WriteToken claim){if(CorrectedCaptureCompositionUnit.this.current()&&fence.stillFrozen(claim))admission.paidDebit(v,claim);}
+   public void outcome(CorrectedCaptureNativeObserver.Token v){if(CorrectedCaptureCompositionUnit.this.current())admission.outcome(v);}
+   public void missedPickup(CorrectedCaptureNativeObserver.MissToken v){if(CorrectedCaptureCompositionUnit.this.current())admission.missedPickup(v);}
+   public void failedRemoval(CorrectedCaptureNativeObserver.RemovalToken v){if(CorrectedCaptureCompositionUnit.this.current())admission.failedRemoval(v);}
+   public void missRemoval(CorrectedCaptureNativeObserver.MissRemovalToken v){if(CorrectedCaptureCompositionUnit.this.current())admission.missRemoval(v);}
+   public void onlineStore(CorrectedCaptureOnlineStoreWitness.Token v){if(!retired&&token.active())admission.onlineStore(v);}
+   public void prepared(CorrectedCaptureSpawnHost.Prepared v){if(CorrectedCaptureCompositionUnit.this.current())admission.prepared(v);}
+   public boolean durablePrepared(CorrectedCaptureSpawnHost.Prepared v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durablePrepared(v,t);}
+   public boolean beginInsertion(CorrectedCaptureSpawnHost.Prepared v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.beginInsertion(v,t);}
+   public void bound(CorrectedCaptureSpawnHost.Bound v){if(CorrectedCaptureCompositionUnit.this.current())admission.bound(v);}
+   public boolean durableBound(CorrectedCaptureSpawnHost.Bound v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durableBound(v,t);}
+   public boolean durableRetired(CorrectedCaptureSpawnHost.Bound v,long t){return CorrectedCaptureCompositionUnit.this.current()&&admission.durableRetired(v,t);}
+   public void uncertain(CorrectedCaptureSpawnHost.Prepared v){admission.uncertain(v);}
+  },preparedPin,generationPin,stage,witness,ball);
+  if(save==null||capture==null)throw new IllegalStateException("corrected actual CAPTURE native arm failed");
+ }
+ public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&capture!=null&&save!=null;}
+ public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong active CAPTURE unit");activate();admission.pump(s,capture,save,token);}
+ public void join(MinecraftServer s,class_3222 a,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("CAPTURE not armed before player join");admission.joined(s,a,capture,token);}
+ public void leave(MinecraftServer s,class_3222 a,CorrectedWoodlandRuntimeComposition.Token active){if(s==server&&activated(active))admission.left(s,a,capture,token);}
+ public CorrectedCaptureSpawnHost runtime(CorrectedWoodlandRuntimeComposition.Token active){return activated(active)?capture:null;}
+ public void retire(){if(retired)return;retired=true;if(server!=null&&server.method_18854()){if(capture!=null)capture.close();if(save!=null)save.close();}capture=null;save=null;}
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "origins/unallocated-signature-pixel-study/1",
+  "selectorBinding": false,
+  "namesRatified": false,
+  "rows": [
+    {
+      "study": "crownfin",
+      "size": 16,
+      "file": "crownfin-16.png",
+      "sha256": "08149d59e69fd482d4521eb1739a6779b2733c326f45f49f75bac4b7b759efbb",
+      "bounds": [
+        1,
+        1,
+        15,
+        15
+      ],
+      "opaquePixels": 67,
+      "selection": "HOLD"
+    },
+    {
+      "study": "crownfin",
+      "size": 32,
+      "file": "crownfin-32.png",
+      "sha256": "df6d3cafcf1cabef6a2057c856fbbf5e5df07d202a8327b6a5eaa3fe1fce64f6",
+      "bounds": [
+        2,
+        2,
+        30,
+        29
+      ],
+      "opaquePixels": 242,
+      "selection": "HOLD"
+    },
+    {
+      "study": "balloon",
+      "size": 16,
+      "file": "balloon-16.png",
+      "sha256": "248922816f67901fce5b758c4b9a5f641daf6ebe1e4f67bb683525466391d189",
+      "bounds": [
+        2,
+        1,
+        13,
+        15
+      ],
+      "opaquePixels": 87,
+      "selection": "HOLD"
+    },
+    {
+      "study": "balloon",
+      "size": 32,
+      "file": "balloon-32.png",
+      "sha256": "ed45730e29a1752ed458c479c2480f858847e05d9094fa1258e5c527cfbc7c83",
+      "bounds": [
+        3,
+        2,
+        26,
+        31
+      ],
+      "opaquePixels": 379,
+      "selection": "HOLD"
+    },
+    {
+      "study": "bell",
+      "size": 16,
+      "file": "bell-16.png",
+      "sha256": "552e1a277313940c521e6fc75d18f7ae084e68ea332f4ef7bf252c37972761e3",
+      "bounds": [
+        2,
+        1,
+        14,
+        14
+      ],
+      "opaquePixels": 93,
+      "selection": "HOLD"
+    },
+    {
+      "study": "bell",
+      "size": 32,
+      "file": "bell-32.png",
+      "sha256": "58d9346be99b96a662ea51834c0c2d0c50a70c96da6e9439e19bfbd725224459",
+      "bounds": [
+        3,
+        2,
+        28,
+        28
+      ],
+      "opaquePixels": 398,
+      "selection": "HOLD"
+    },
+    {
+      "study": "mantle",
+      "size": 16,
+      "file": "mantle-16.png",
+      "sha256": "0f9bb040f46126ce223538afdac6e9c41ebb622d967e97b9465e982f19f96b04",
+      "bounds": [
+        1,
+        1,
+        14,
+        15
+      ],
+      "opaquePixels": 122,
+      "selection": "HOLD"
+    },
+    {
+      "study": "mantle",
+      "size": 32,
+      "file": "mantle-32.png",
+      "sha256": "d3b8d119b83ca926edb98332cd5920c549239d9da86633dc5131400bd8cfb714",
+      "bounds": [
+        1,
+        2,
+        28,
+        29
+      ],
+      "opaquePixels": 508,
+      "selection": "HOLD"
+    }
+  ]
+}

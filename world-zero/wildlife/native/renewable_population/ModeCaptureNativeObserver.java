@@ -180,6 +180,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  private static synchronized ModeCaptureNativeObserver active(class_1937 w,UUID actor){if(w==null||actor==null)return null;var m=ACTIVE.get(w.method_8503());return m==null?null:m.get(actor);}
  private static ModeCaptureNativeObserver active(EmptyPokeBallEntity p){return p==null||!(p.method_24921() instanceof class_3222 a)?null:active(p.method_37908(),a.method_5667());}
  public static synchronized boolean withholdChallenge(com.cobblemon.mod.common.net.messages.server.BattleChallengePacket packet,MinecraftServer s,class_3222 actor){
+  if(CorrectedCaptureNativeObserver.withholdChallenge(packet,s,actor))return true;
   if(packet==null||s==null||actor==null||!s.method_18854())return false;
   var raw=actor.method_37908().method_8469(packet.getTargetedEntityId());if(!(raw instanceof PokemonEntity e))return false;
   if(ModeCaptureSpawnHost.knownNative(s,e))return true; // pending, fenced, retained, or persistent marker
@@ -217,6 +218,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   * spend an offhand, foreign stock or second unreserved ball. */
  public static boolean withholdUse(class_1937 w,class_1657 a,class_1268 hand){
   if(!(a instanceof class_3222 player)||w==null)return false;
+  if(CorrectedCaptureSpawnHost.knownActor(w.method_8503(),player))return CorrectedCaptureNativeObserver.withholdUse(w,a,hand);
   var x=active(w,player.method_5667());
   if(x==null)return ModeCaptureSpawnHost.knownActor(w.method_8503(),player);
   try{return player!=x.actor||!nativeUse()||x.spent||x.launch!=null||x.paid!=null||!x.current()||!x.wild()
@@ -224,6 +226,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   catch(Exception|LinkageError denied){return true;}
  }
  public static void launched(boolean inserted,class_1937 w,class_3222 a,EmptyPokeBallEntity p){
+  CorrectedCaptureNativeObserver.launched(inserted,w,a,p);
   var x=active(w,a.method_5667());if(x==null||a!=x.actor||!inserted||!nativeUse()||x.paid!=null||x.launch!=null)return;
   try{
    if(!x.current()||!x.wild()||!ModeCaptureSpawnHost.exactBound(x.server,x.target,x.seat)||!x.projectile(p)||x.world.method_14190(p.method_5667())!=p)return;
@@ -233,6 +236,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   }catch(Exception|LinkageError denied){x.launch=null;}
  }
  public static void debited(class_1937 w,class_1657 a,class_1268 hand,class_1799 i,int before,int amount){
+  CorrectedCaptureNativeObserver.debited(w,a,hand,i,before,amount);
   var x=active(w,a.method_5667());if(x==null||a!=x.actor||!nativeUse())return;var l=x.launch;x.launch=null;
   try{
    if(l!=null&&x.paid==null&&l.tick()==x.world.method_8510()&&l.stack()==i&&l.hand()==hand&&hand==class_1268.field_5808
@@ -248,6 +252,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  public static boolean stockCatchability(boolean stock,PokemonEntity target,EmptyPokeBallEntity p){
   if(target==null||p==null)return stock;
   var s=target.method_37908().method_8503();
+  if(CorrectedCaptureSpawnHost.knownNative(s,target))return CorrectedCaptureNativeObserver.stockCatchability(stock,target,p);
   if(!ModeCaptureSpawnHost.knownNative(s,target))return stock;
   var x=active(p);
   try{return !stock&&x!=null&&!x.closed&&!x.spent&&p.getCaptureState()==EmptyPokeBallEntity.CaptureState.NOT
@@ -304,10 +309,11 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   return count==1&&p.isUncatchable();
  }
  private static boolean mixinPath(String hook,String origin){return WALK.walk(s->{var f=s.limit(15).toList();for(int i=0;i+1<f.size();i++)if(f.get(i).getDeclaringClass()==EmptyPokeBallEntity.class&&f.get(i).getMethodName().contains(hook)&&f.get(i+1).getDeclaringClass()==EmptyPokeBallEntity.class&&f.get(i+1).getMethodName().equals(origin))return true;return false;});}
- public static void failedRoll(EmptyPokeBallEntity p,CaptureContext context){if(p==null||!mixinPath("origins$failedRoll","shakeBall"))return;var x=active(p);if(x==null||x.spent||x.paid==null||x.paid.projectile()!=p||x.hitTick<0||context==null||context.isSuccessfulCapture())return;try{if(x.current()&&x.wild()&&x.projectile(p)&&p.getCapturingPokemon()==x.target)x.failedRoll=true;}catch(Exception|LinkageError denied){/* no failure proof */}}
+ public static void failedRoll(EmptyPokeBallEntity p,CaptureContext context){CorrectedCaptureNativeObserver.failedRoll(p,context);if(p==null||!mixinPath("origins$failedRoll","shakeBall"))return;var x=active(p);if(x==null||x.spent||x.paid==null||x.paid.projectile()!=p||x.hitTick<0||context==null||context.isSuccessfulCapture())return;try{if(x.current()&&x.wild()&&x.projectile(p)&&p.getCapturingPokemon()==x.target)x.failedRoll=true;}catch(Exception|LinkageError denied){/* no failure proof */}}
  /** Released stock drop() calls actual Entity.dropItem and returns its
   * spawned ItemEntity after projectile discard. A failed shake is NOT a miss. */
  public static void missedDrop(EmptyPokeBallEntity p,class_1542 item){
+  CorrectedCaptureNativeObserver.missedDrop(p,item);
   if(p==null||item==null||!mixinPath("origins$missDrop","drop"))return;
   var x=active(p);if(x==null||x.closed||x.spent||x.paid==null||x.paid.projectile()!=p||x.hitTick>=0||x.returned!=null||x.failedRoll)return;
   try{
@@ -330,6 +336,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  /** Native merge or stack replacement irrevocably destroys exact
   * one-unit provenance even if the returned entity later has count one. */
  public static synchronized void contaminateMissReturn(class_1542 item,class_1542 other,boolean merge){
+  CorrectedCaptureNativeObserver.contaminateMissReturn(item,other,merge);
   if(item==null||!pickupPath(merge?"origins$missMerge":"origins$missReplacement",merge?"method_18006":"method_6979"))return;
   var server=item.method_37908().method_8503();if(server==null||!server.method_18854())return;
   var m=ACTIVE.get(server);if(m==null)return;
@@ -356,6 +363,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   catch(Exception|LinkageError denied){return false;}
  }
  public static void beforeMissPickup(class_1542 item,class_1657 who){
+  CorrectedCaptureNativeObserver.beforeMissPickup(item,who);
   if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$beforeMissPickup","method_5694"))return;
   var x=active(item.method_37908(),actor.method_5667());
   if(x==null||x.closed||x.spent||x.returnedContaminated||x.pickup!=null||x.returned==null||x.returned.entity()!=item||actor!=x.actor)return;
@@ -369,6 +377,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   }catch(Exception|LinkageError denied){x.pickup=null;}
  }
  public static void afterMissPickup(class_1542 item,class_1657 who){
+  CorrectedCaptureNativeObserver.afterMissPickup(item,who);
   if(item==null||!(who instanceof class_3222 actor)||!pickupPath("origins$afterMissPickup","method_5694"))return;
   var x=active(item.method_37908(),actor.method_5667());if(x==null||x.pickup==null||actor!=x.actor)return;
   var p=x.pickup;x.pickup=null;var r=p.returned();
@@ -389,7 +398,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  }
  private boolean ownedAbsent()throws Exception{var manager=Cobblemon.INSTANCE.getStorage();var a=NativeOwnedStorageWitness.cached(manager,seat.actor());if(a==null||!absent(a))return false;var b=NativeOwnedStorageWitness.cached(manager,seat.actor());return a.same(b)&&absent(b)&&b.same(NativeOwnedStorageWitness.cached(manager,seat.actor()));}
  private boolean absent(NativeOwnedStorageWitness.Stores q){var party=q.party();var pc=q.pc();if(party.toGappyList().size()!=NativeOwnedStorageWitness.PARTY_SLOTS||pc.getBoxes().isEmpty()||pc.getBoxes().size()>NativeOwnedStorageWitness.MAX_PC_BOXES||pc.getBackupStore()==null||pc.getBackupStore().getPokemon().size()>NativeOwnedStorageWitness.MAX_BACKUP||!NativeOwnedStorageWitness.backupClear(pc.getBackupStore().getPokemon(),Pokemon::getUuid,seat.pokemon()))return false;for(int i=0;i<NativeOwnedStorageWitness.PARTY_SLOTS;i++){var p=party.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}int b=0;for(var box:pc.getBoxes()){if(box==null||box.getPc()!=pc||box.getBoxNumber()!=b++)return false;for(int i=0;i<NativeOwnedStorageWitness.PC_BOX_SLOTS;i++){var p=box.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}}return true;}
- public static void released(PokemonEntity target,EmptyPokeBallEntity p){if(p==null||!mixinPath("origins$released","breakFree$lambda$5"))return;var x=active(p);if(x==null||x.spent||!x.failedRoll||x.paid==null||x.paid.projectile()!=p||target!=x.target)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||p.getCapturingPokemon()!=target||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.BROKEN_FREE||target.getBusyLocks().contains(p)||target.getBeamMode()!=0||!target.getBusyLocks().isEmpty()||!x.ownedAbsent()||!x.current()||!x.wild())return;var t=new Token(x.seat,p.method_5667(),x.paid.tick(),x.hitTick,x.world.method_8510(),"WILD_RELEASED",false,x.debitToken.proofSha(),x.stageKey,x.witnessKey);x.spent=true;x.terminalToken=t;x.host.outcome(t);}catch(Exception|LinkageError ignored){}}
+ public static void released(PokemonEntity target,EmptyPokeBallEntity p){CorrectedCaptureNativeObserver.released(target,p);if(p==null||!mixinPath("origins$released","breakFree$lambda$5"))return;var x=active(p);if(x==null||x.spent||!x.failedRoll||x.paid==null||x.paid.projectile()!=p||target!=x.target)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||p.getCapturingPokemon()!=target||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.BROKEN_FREE||target.getBusyLocks().contains(p)||target.getBeamMode()!=0||!target.getBusyLocks().isEmpty()||!x.ownedAbsent()||!x.current()||!x.wild())return;var t=new Token(x.seat,p.method_5667(),x.paid.tick(),x.hitTick,x.world.method_8510(),"WILD_RELEASED",false,x.debitToken.proofSha(),x.stageKey,x.witnessKey);x.spent=true;x.terminalToken=t;x.host.outcome(t);}catch(Exception|LinkageError ignored){}}
  MissToken observedMiss(){return missedToken;}
  String terminalSerial()throws Exception{return terminalToken!=null?terminalToken.terminalSerial():missedTerminalSerial;}
  String terminalReason(){return terminalToken!=null?(terminalToken.success()?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED"):missedTerminalSerial!=null?"NATIVE_CAPTURE_MISSED_RETURN":null;}

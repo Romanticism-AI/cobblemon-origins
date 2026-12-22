@@ -28,10 +28,11 @@ class Test(unittest.TestCase):
  def test_real_sqlite_synthetic_recipe_and_paid_projectile(self):
   # This construction is exclusively a synthetic test; the public constructor
   # requires exact geometry and actual provider/JAR bytes.
-  b=object.__new__(s.Book);b.stage=WOODLAND;b.geometry=GEOMETRY[WOODLAND];b.packset=PACKSET;b.identity=H(20)
+  b=object.__new__(s.Book);b.stage=WOODLAND;b.geometry=GEOMETRY[WOODLAND];b.packset=PACKSET;b.identity='3a2e372579a1a10182e062b56ef0518acee1fc7918b6d4503e38ec55bc943d3d'
   b.nodes={f'n{i}':dict(realm='Articuno',resource=s.APR if i<4 else s.RAW) for i in range(5)}
   key={k:bytes([100+i])*32 for i,k in enumerate(('registry','hit','native','debit','ball'))}
   lane={k:bytes([i+1])*32 for i,k in enumerate(sorted(LANES))};host=Host()
+  fixtures=[]
   with TemporaryDirectory() as d:
    f=s.CorrectedOwnerFenceJournal(Path(d)/'fence',U(2),U(4),b.stage,b.geometry,b.packset,lane,b'Z'*32,host)
    reg=s.sign(s.REGISTRY,dict(scope=s.mode_scope(f),source=b.identity,units={x:H(i+1) for i,x in enumerate(s.ITEMS)},modeUnit=s.MODE_UNIT),key['registry'])
@@ -50,7 +51,7 @@ class Test(unittest.TestCase):
      with self.assertRaises(ValueError):j.debit(p,raw,b'x'*32)
      j.debit(p,raw,tag)
     r,_=j._row(p);saved=tick+40 if action in ('blacksmith_refine','artisan_assemble') else tick+1
-    fields=j.fields(p,o,r,saved);host.wire=s.sign(s.NATIVE,dict(fields,nativeFileSha=H(1000+rev)),key['native']);host.state=o.after
+    fields=j.fields(p,o,r,saved);host.wire=s.sign(s.NATIVE,dict(fields,nativeFileSha=H(1000+rev)),key['native']);fixtures.append(dict(order=s.asdict(o),plan=p.body(),fields=dict(fields,nativeFileSha=H(1000+rev)),raw=host.wire[0].decode(),tag=host.wire[1].hex()));host.state=o.after
     receipt=j.recover(host,p);self.assertEqual(j.recover(host,p),receipt)
     if target:
      with self.assertRaises(ValueError):j.paid_use(p)
@@ -59,12 +60,19 @@ class Test(unittest.TestCase):
     if target:self.assertEqual(j.paid_use(p)['projectile'],UUID(int=502).hex)
    for i in range(5):
     for n in range(3):
-     t=100+i*60+n*6;nonce=U(100+i*3+n);raw,tag=s.sign(s.HIT,dict(scope=s.mode_scope(f),source=b.identity,actor=U(1),session=U(3),event=nonce,node=f'n{i}',marker=U(900+i),tick=t),key['hit']);src=j.nursery_hit(host,raw,tag)
+     t=100+i*60+n*6;nonce=s.hit_event(b.geometry,U(1),U(3),f'n{i}',U(900+i),t);raw,tag=s.sign(s.HIT,dict(scope=s.mode_scope(f),source=b.identity,actor=U(1),session=U(3),event=nonce,node=f'n{i}',marker=U(900+i),tick=t),key['hit']);src=j.nursery_hit(host,raw,tag)
     apply('harvest_apricorn' if i<4 else 'harvest_raw_copper',src,nonce,t,i+1)
    self.assertEqual(host.state.credits,(4,1,0,0));apply('blacksmith_refine',H(31),U(200),400,6)
    apply('artisan_assemble',H(32),U(201),460,7);self.assertEqual(host.state.credits,(0,0,0,4))
    apply('ball_throw',H(33),U(202),520,8,s.Target('fixture/bed-01',1,s.MODE_UNIT));self.assertEqual(host.state.credits,(0,0,0,3))
    j.close();f.close()
+  emit=os.getenv("ORIGINS_CORRECTED_STOCK_FIXTURE")
+  if emit:Path(emit).write_bytes(s.canonical(fixtures))
+  native=os.getenv("ORIGINS_CORRECTED_STOCK_GOLDEN")
+  if native:
+   import json
+   rows=[json.loads(x.split("CORRECTED_STOCK_GOLDEN ",1)[1]) for x in Path(native).read_text().splitlines() if "CORRECTED_STOCK_GOLDEN " in x]
+   self.assertEqual(len(rows),len(fixtures));self.assertEqual([(x["raw"],x["tag"]) for x in rows],[(x["raw"],x["tag"]) for x in fixtures])
  def test_actual_source_if_supplied(self):
   env=['ORIGINS_CORRECTED_WOODLAND','ORIGINS_CORRECTED_PROVIDER_CONTAINER','ORIGINS_CORRECTED_COBBLEMON']
   if not all(os.getenv(k) for k in env):self.skipTest('exact source files not supplied')

@@ -21,7 +21,7 @@ public final class NativeCaptureNurseryTerrainGuard{
   if(NativeCaptureNurseryProtection.protectedWorld(world)&&affected!=null)affected.removeIf(NativeCaptureNurseryProtection::localProtected);
  }
  public static boolean denyStateWrite(class_1937 world,class_2338 pos,class_2680 next){
-  if(!NativeCaptureNurseryProtection.denyOrdinary(world,pos))return false;
+  if(!NativeCaptureNurseryProtection.denyOrdinary(world,pos)||CorrectedCaptureNurseryProtection.allowsExactWrite(world,pos,next))return false;
   try{return next==null||!(world instanceof net.minecraft.class_3218 server)||!NativeCaptureNurserySite.loaded(server,pos)||world.method_8320(pos)!=next;}catch(RuntimeException|LinkageError refused){return true;}
  }
 }

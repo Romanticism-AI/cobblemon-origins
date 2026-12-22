@@ -1604,6 +1604,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             corrected_talent=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.CorrectedNineTalentBudgetTest',str(HERE.parents[2]/'combat'/'corrected_woodland_nine_talent_tree.json')],cwd=root,text=True,timeout=40)
             if 'corrected native nine-talent exact choices' not in corrected_talent:raise ValueError('corrected native talent budget detached evidence missing')
             warrior_transform['correctedNineTalentBudgetOffline']=corrected_talent.strip()
+            corrected_talent_command=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.CorrectedNineTalentCommandTest',str(HERE.parents[2]/'combat'/'corrected_woodland_nine_talent_tree.json')],cwd=root,text=True,timeout=40)
+            if 'PASS 11 corrected talent command grammar' not in corrected_talent_command:raise ValueError('actual corrected native talent command contract drift')
+            warrior_transform['correctedTalentCommandOffline']=corrected_talent_command.strip()
+
 
             gear_combat=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCombatViewTest'],cwd=root,text=True,timeout=30)
             if 'PASS 17 ordinary gear bounded native stat projection' not in gear_combat:raise ValueError('exact basic gear combat stat projection failed')

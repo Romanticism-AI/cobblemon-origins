@@ -1,0 +1,42 @@
+{
+  "mounted": false,
+  "namesRatified": false,
+  "models": {
+    "crownfin": {
+      "namedCuboids": 42,
+      "faces": 252,
+      "files": {
+        "crownfin.json": "77d6fcf16b35ba8561ef920b2b1ee8afee2c1900e5d2236ea91b839c7271a4b1",
+        "crownfin.bbmodel": "982c5fbf930e1e139090cf86576d07c8657e4b87d0c071916a977915fd5fe277",
+        "crownfin-atlas.png": "5f65119d959349cb9324d6f7a3c24ca33e2528bf53b27b9717c548394f2a5980"
+      }
+    },
+    "balloon": {
+      "namedCuboids": 96,
+      "faces": 576,
+      "files": {
+        "balloon-atlas.png": "ccc3f88b9b63db92acc4b25513cedee4d1b774125e0dcbfceae954a36e6b2f87",
+        "balloon.bbmodel": "09005a8a4bfb03ecc0ae7ebfeaa49ee7d6b20033723e8716ed6b3c16bbed1875",
+        "balloon.json": "1e6e1c07e54e9cf8a04a24bd1935a62164d61eb676ddad9c53e373e711bcc6d5"
+      }
+    },
+    "bell": {
+      "namedCuboids": 59,
+      "faces": 354,
+      "files": {
+        "bell-atlas.png": "94362b2e2cfc601d381bd579172562e85fe3e471df928a2ceb361f013ec20a91",
+        "bell.bbmodel": "10b849083e586f6e77bd2a1aa45645f008a635420d5dc569bd75f300f23ae104",
+        "bell.json": "42161b20282a15289d0d72cd964857df21e458d27b1562091334bc184608f407"
+      }
+    },
+    "mantle": {
+      "namedCuboids": 32,
+      "faces": 192,
+      "files": {
+        "mantle.bbmodel": "e6cb021149f7106fc232c867ae711042aa34a45bed1ff6ae8126add43c614819",
+        "mantle.json": "9c523550de79326c671f18b7759355e638a1fe94b764316cd2844f0a847dc95b",
+        "mantle-atlas.png": "cc035769e2e4cfd524789c724e0334cd8983c09514c4c303b17e310c1caa281b"
+      }
+    }
+  }
+}

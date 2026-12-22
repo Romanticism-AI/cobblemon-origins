@@ -93,6 +93,7 @@ public final class ModeCaptureNativeSaveBoundary implements AutoCloseable {
     @Override public void close(){if(!server.method_18854())throw new IllegalStateException("close on server thread");closed=true;forget(server,this);}
     /** Called exclusively by candidate Mixin at real native ServerWorld.save RETURN. */
     public static void onFlushed(class_3218 w,boolean flush,boolean disabled){
+        CorrectedCaptureNativeSaveBoundary.onFlushed(w,flush,disabled);
         if(w==null||!flush||disabled||!nativePath())return;
         var x=active(w.method_8503());if(x!=null&&x.world==w)x.observe();
     }
