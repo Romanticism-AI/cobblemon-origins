@@ -15,6 +15,7 @@ MARKER='origins_corrected_capture_custody_v1'
 CLEAR_PERMIT='ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-PERMIT-V1'
 CLEAR_STORE='ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-STORE-V1'
 CLEAR_SAVED='ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-SAVED-V1'
+CLEAR_ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-ACK-V1'
 def marker_fields(p,prepared):
     s=p['scope']
     return dict(schema=MARKER,deployment=s['deployment'],world=s['world'],stage=s['stage'],archive=s['archive'],packset=s['packset'],slot=p['slot'],generation=str(p['generation']),entity=p['entity'],pokemon=p['pokemon'],actor=p['actor'],session=p['session'],reservation=p['ballReservation'],preparedSha=prepared)
@@ -113,3 +114,11 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
             self.pop._gate(now);need(self.pop._row(slot,gen)==(r,p) and self.pop.j.db.execute('SELECT state,retirement_sha,permit,permit_mac,saved,saved_mac FROM corrected_capture_custody_clear WHERE slot=? AND generation=?',(slot,gen)).fetchone()==c and self.pop.j.db.execute('SELECT store,permit_sha,raw,mac FROM corrected_capture_custody_clear_storage WHERE slot=? AND generation=? ORDER BY store',(slot,gen)).fetchall()==rows,'actual retained clear proof changed')
             self.pop.j.db.execute("UPDATE corrected_capture_custody_clear SET state='cleared',saved=?,saved_mac=? WHERE slot=? AND generation=?",(raw,tag,slot,gen))
         return v
+
+    def ack(self,slot,gen,now):
+        with self.pop.j.txn():
+            self.pop._gate(now);r,p=self.pop._row(slot,gen);c=self.pop.j.db.execute('SELECT state,retirement_sha,permit,permit_mac,saved,saved_mac FROM corrected_capture_custody_clear WHERE slot=? AND generation=?',(slot,gen)).fetchone()
+            need(c is not None and c[0]=='cleared' and c[1]==digest(r[22]),'no actual marker-free native durable ownership')
+            q=auth(c[2],c[3],self.permit_key,CLEAR_PERMIT);v=auth(c[4],c[5],self.saved_key,CLEAR_SAVED)
+            need(v['permitSha']==digest(c[2]) and v['retirementSha']==c[1] and v['pokemon']==p['pokemon'] and v['outcome']=='ACTUAL_MARKER_FREE_NATIVE_OWNED_DURABLE','changed exact marked ownership clearance')
+            return wrap(CLEAR_ACK,dict(scope=self.pop.scope,slot=slot,generation=gen,actor=p['actor'],pokemon=p['pokemon'],nonce=q['nonce'],permitSha=digest(c[2]),savedSha=digest(c[4]),issued=now,expires=now+20),self.saved_key)
