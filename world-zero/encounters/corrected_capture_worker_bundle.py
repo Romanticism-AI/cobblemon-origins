@@ -11,11 +11,12 @@ WIRE='ORIGINS-STAGE33-CORRECTED-CAPTURE-WORKER-BUNDLE-FILE-V1'
 def wire(raw,tag):return dict(raw=raw.hex(),tag=macstr(tag))
 def common(p):return wire(p.payload,p.tag)
 class Bundle:
- def __init__(self,worker,artifact,root,*,explicit=False):
+ def __init__(self,worker,artifact,root,actor_gate,*,explicit=False):
   from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact
-  need(explicit is True and type(worker)is Worker and type(artifact)is CorrectedCaptureSavedArtifact and artifact.pop is worker.pop and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'explicit independent corrected capture worker bundle')
+  from corrected_capture_actor_gate import Authority as GateAuthority
+  need(explicit is True and type(worker)is Worker and type(artifact)is CorrectedCaptureSavedArtifact and artifact.pop is worker.pop and type(actor_gate)is GateAuthority and actor_gate.pop is worker.pop and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'explicit independent corrected capture worker bundle')
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private native worker control root')
-  self.worker,self.pop,self.artifact,self.root=worker,worker.pop,artifact,root;self.pin=(st.st_dev,st.st_ino);self.cursor=None
+  self.worker,self.pop,self.artifact,self.root=worker,worker.pop,artifact,root;self.pin=(st.st_dev,st.st_ino);self.cursor=None;self.actor_gate=actor_gate
   self.pop.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_bundle_sequence(boot TEXT PRIMARY KEY,sequence INTEGER NOT NULL,tick INTEGER NOT NULL)')
  def _root(self):
   s=self.root.stat();need(self.root.resolve(strict=True)==self.root and (s.st_dev,s.st_ino)==self.pin and stat.S_IMODE(s.st_mode)==0o700 and s.st_uid==os.geteuid(),'changed private native worker control root')
@@ -70,11 +71,16 @@ class Bundle:
      actions.append(dict(kind='CUSTODY_CLEAR',actor=row['actor'],slot=row['slot'],generation=row['generation'],wire=wire(raw,tag)))
     except (ValueError,TypeError,KeyError):continue
   frame=wire(*self.worker.control(now));roster=wire(*self.pop.pending_owned_roster(now));pending=self.pop.pending_native_terminals(now)
+  source=stable(self.worker.host.current_native_profile_wires,now);need(type(source)is tuple and len(source)<=100,'bounded independently signed actual native profile roster');actor_gates=[];seen=set()
+  for raw,tag,kind in source:
+   try:
+    gr,gt=self.actor_gate.issue(raw,tag,kind,now);g=auth(gr,gt,self.actor_gate.gate_key,'ORIGINS-STAGE33-CORRECTED-CAPTURE-ACTOR-GATE-V1');need(g['actor'] not in seen,'ambiguous native actor gate');seen.add(g['actor']);actor_gates.append(wire(gr,gt))
+   except (ValueError,TypeError,KeyError):continue
   need(len(actions)<=128,'bounded actual native command bundle')
   with self.pop.j.txn():
    self.pop._gate(now);old=self.pop.j.db.execute('SELECT sequence,tick FROM corrected_capture_bundle_sequence WHERE boot=?',(s['boot'],)).fetchone();need(old is None or now>=old[1],'native worker saved tick regressed')
    seq=1 if old is None else old[0]+1;self.pop.j.db.execute('INSERT INTO corrected_capture_bundle_sequence VALUES(?,?,?) ON CONFLICT(boot) DO UPDATE SET sequence=excluded.sequence,tick=excluded.tick',(s['boot'],seq,now))
-  body=dict(scope=self.pop.scope,boot=s['boot'],sequence=seq,observed=now,expires=min(now+20,s['expiresTick']),frame=frame,roster=roster,pending=list(pending),actions=actions)
+  body=dict(scope=self.pop.scope,boot=s['boot'],sequence=seq,observed=now,expires=min(now+20,s['expiresTick']),frame=frame,roster=roster,actorGates=actor_gates,pending=list(pending),actions=actions)
   raw,tag=wrap(BUNDLE,body,self.pop.keys['witness']);need(len(raw)<=1_000_000,'actual native worker control bundle size')
   self.publish(raw,tag);return seq
  def publish(self,raw,tag):
