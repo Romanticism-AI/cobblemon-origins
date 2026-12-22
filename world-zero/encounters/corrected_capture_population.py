@@ -53,7 +53,7 @@ class CorrectedCapturePopulation:
         if returns is not None:
             from corrected_capture_miss_return import Journal as ReturnJournal
             need(type(returns)is ReturnJournal and returns.stock is stock and returns.shared is stock.shared and returns.miss_key==keys['miss'],'exact independently durable corrected return authority')
-        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope;self.returns=returns
+        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope;self.returns=returns;self.custody=None
         a=auth(approval,tag,approval_key,APPROVAL);self.policy,self.sites=sites(policy_raw,a['policySha'],journal.scope)
         need(set(a)=={'scope','policySha','physicalApproval','stockSource','review','keys','nativeHostSha','issued','expires'} and a['scope']==self.scope and a['physicalApproval']==physical.approvalPin and a['stockSource']==stock.book.identity and a['review']=='explicit-corrected-native-capture-only-no-activation' and a['keys']=={k:digest(v) for k,v in keys.items()} and ticks(a['issued'])<=now<ticks(a['expires']) and hashid(a['nativeHostSha'])!=a['policySha'],'wrong corrected capture approval')
         self.approval=(approval,macstr(tag),digest(approval_key));self.a=a
@@ -94,6 +94,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         need(all(v[k]==paid[k] for k in ('scope','slot','generation','actor','session','ballReservation','paidBallProofSha','unitFingerprint','ballItem')) and paid['observed']<=v['observed']<=now<=paid['expires'],'wrong actual paid stock reservation')
         with self.j.txn():
             self._gate(now)
+            if self.custody is not None:
+                pending=self.custody.pending_locked(now);need(len(pending)+self.j.db.execute("SELECT COUNT(*) FROM corrected_capture_generation WHERE state<>'retired'").fetchone()[0]<100 and all(x['actor']!=v['actor'] and x['pokemon']!=v['pokemon'] for x in pending),'prior actual captive custody clear still pending')
             for old,old_tag in self.j.db.execute("SELECT prepared,prepared_mac FROM corrected_capture_generation WHERE state<>'retired'"):
                 q=auth(old,old_tag,self.keys['prepared'],PREPARED)
                 need({v[k] for k in ('actor','session','entity','pokemon','ballReservation')}.isdisjoint({q[k] for k in ('actor','session','entity','pokemon','ballReservation')}),'another unresolved corrected capture seat or native identity alias')
@@ -107,7 +109,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             self._gate(now);rows=[]
             for slot,gen in self.j.db.execute("SELECT slot,generation FROM corrected_capture_generation WHERE state<>'retired' ORDER BY slot,generation"):
                 r,p=self._row(slot,gen);rows.append(dict(slot=slot,generation=gen,actor=p['actor'],pokemon=p['pokemon'],state=r[0],preparedSha=digest(r[2]),boundSha=None if r[5] is None else digest(r[5])))
-            need(len(rows)<=40 and len({r['pokemon'] for r in rows})==len(rows),'ambiguous corrected capture pending custody')
+            if self.custody is not None:rows.extend(self.custody.pending_locked(now))
+            rows.sort(key=lambda r:(r['slot'],r['generation']));need(len(rows)<=100 and len({r['pokemon'] for r in rows})==len(rows) and len({(r['slot'],r['generation']) for r in rows})==len(rows),'ambiguous corrected capture pending custody')
             return wrap(PENDING_OWNED,dict(scope=self.scope,observed=now,expires=now+20,rows=rows),self.keys['witness'])
     def pending_owned(self,pokemon,now):
         hexid(pokemon);raw,tag=self.pending_owned_roster(now);v=auth(raw,tag,self.keys['witness'],PENDING_OWNED)
@@ -300,4 +303,5 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             else:need(r[18] is not None,'missing actual failed/missed original removal')
             self.physical.retire_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),v['readyAt'],now)
             self.j.db.execute("UPDATE corrected_capture_generation SET state='retired',retirement=?,retirement_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
+            if r[15]=='NATIVE_CAPTURE' and self.custody is not None:self.custody.register_locked(v['slot'],v['generation'],raw,now)
         return digest(raw)
