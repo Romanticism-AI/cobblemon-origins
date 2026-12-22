@@ -64,12 +64,30 @@ def parse_receipt(raw,tag,key):
     native=o.pop("nativeFileSha");when=o.pop("committedTick");p=parse_plan(canonical(o));need(sh(native) and tick(when) and p.owner_plan.observed<=when<=p.owner_plan.expires and when-p.owner_plan.observed<=40,"invalid corrected save clock/file")
     return GearReceipt(p,raw,h(raw),native,when)
 
+
+FRAME_SCHEMA="origins/corrected-woodland-gear-frame-debit/1"
+def parse_frame_debit(raw,tag,key,receipt,recipes):
+    need(type(raw)is bytes and 1<=len(raw)<=4096 and type(tag)is bytes and len(tag)==32 and type(key)is bytes and len(key)==32 and any(key) and compare_digest(tag,hmac_digest(key,(FRAME_SCHEMA+"\0").encode("ascii")+raw,"sha256")),"unverified native frame debit")
+    try:o=json.loads(raw)
+    except (ValueError,UnicodeError)as exc:raise ValueError("invalid frame debit JSON")from exc
+    need(type(receipt)is GearReceipt and receipt.plan.owner_plan.lane=="GEAR_CRAFT" and recipes is not None and type(o)is dict and canonical(o)==raw and set(o)=={"schema","planSha","gearReceiptSha","nativeFileSha","committedTick","recipeIndex","item","realm","frame","frameCount","q1","q2","q3","common","commonCount"},"exact frame debit schema")
+    d=receipt.plan.body["craft"];r=recipes.get(d["item"])
+    need(r is not None and o["schema"]==FRAME_SCHEMA and o["planSha"]==receipt.plan.owner_plan.intent and o["gearReceiptSha"]==receipt.receipt_sha and o["nativeFileSha"]==receipt.native_file and type(o["committedTick"])is int and o["committedTick"]==receipt.committed_tick and o["recipeIndex"]==d["recipeIndex"]==RECIPES and o["item"]==d["item"]==r["identity"] and o["realm"]==d["realm"]==r["realm"] and d["profession"]==r["profession"] and o["frame"]==r["frame"] and type(o["frameCount"])is int and o["frameCount"]==r["frameCount"] and o["common"]==r["common"] and type(o["commonCount"])is int and o["commonCount"]==r["commonCount"],"frame debit differs from exact settled recipe/file")
+    grades=[o["q"+str(q)] for q in (1,2,3)]
+    need(all(integer(n,0,r["frameCount"]) for n in grades) and sum(grades)==r["frameCount"] and all(grades[q-1]==0 for q in range(1,d["requestedGrade"])) and min(min(q for q in (1,2,3) if grades[q-1]>0),d["rank"])==d["actualGrade"],"frame debit grade conservation")
+    return o
+
 class CorrectedGearJournal:
     """Local native receipt/title/binding ledger; owner fence remains held until common settle."""
-    def __init__(self,path:Path,common,runtime:str,basic_index:bytes,receipt_key:bytes,host):
+    def __init__(self,path:Path,common,runtime:str,basic_index:bytes,receipt_key:bytes,host,recipe_index:bytes|None=None):
         need(isinstance(path,Path) and not path.is_symlink() and common is not None and common.stage==WOODLAND and common.geometry==GEOMETRY[WOODLAND] and common.packset==PACKSET and sh(runtime) and host is not None,"exact corrected Woodland gear deployment")
         need(type(basic_index)is bytes and h(basic_index)==INDEX and type(receipt_key)is bytes and len(receipt_key)==32 and any(receipt_key) and receipt_key not in common.keys.values() and receipt_key!=common._coordinator,"independent corrected receipt key and exact basic index")
         idx=json.loads(basic_index);need(not idx["nativeIssuance"] and len(idx["rows"])==126,"exact inactive basic catalog");self.index={r["identity"]:r for r in idx["rows"]};self.common=common;self.runtime=runtime;self.key=receipt_key;self.host=host
+        self.frame_recipes=None
+        if recipe_index is not None:
+            need(type(recipe_index)is bytes and h(recipe_index)==RECIPES,"exact native basic recipe index for frame debit")
+            ri=json.loads(recipe_index);need(ri["schema"]=="origins/stage33-basic-craft-native-index/1" and ri["nativeIssue"] is False and len(ri["rows"])==126,"inactive exact frame recipes")
+            self.frame_recipes={r["identity"]:r for r in ri["rows"]};need(set(self.frame_recipes)==set(self.index),"exact matching basic frame recipe roster")
         self.db=sqlite3.connect(path,isolation_level=None);self.db.execute("PRAGMA synchronous=EXTRA")
         try:
             with self.txn():
@@ -90,6 +108,8 @@ class CorrectedGearJournal:
                 self.db.execute("""CREATE TABLE IF NOT EXISTS corrected_gear_binding_v1(
                     owner TEXT NOT NULL,slot TEXT NOT NULL,serial TEXT NOT NULL UNIQUE,epoch INTEGER NOT NULL,
                     fingerprint TEXT NOT NULL,nonce TEXT NOT NULL UNIQUE,revision INTEGER NOT NULL,PRIMARY KEY(owner,slot))""")
+                self.db.execute("""CREATE TABLE IF NOT EXISTS corrected_gear_frame_debit_v1(
+                    nonce TEXT PRIMARY KEY,receipt_sha TEXT NOT NULL UNIQUE,raw BLOB NOT NULL,tag BLOB NOT NULL)""")
             fd=os.open(path.parent.resolve(),os.O_RDONLY|os.O_DIRECTORY)
             try:os.fsync(fd)
             finally:os.close(fd)
@@ -137,12 +157,18 @@ class CorrectedGearJournal:
             body=json.loads(permit.payload);need(body.get("phase")=="EXPIRED" and body.get("plan")==p.body(),"started or settled operation cannot expire locally")
             self.db.execute("UPDATE corrected_gear_operation_v1 SET phase='expired' WHERE nonce=?",(p.nonce,))
         return True
-    def commit_native(self,raw,tag):
+    def commit_native(self,raw,tag,frame_raw=None,frame_tag=None):
         r=parse_receipt(raw,tag,self.key);g=r.plan;self._scope(g);p=g.owner_plan;s=Settlement(p,r.receipt_sha,r.native_file,r.committed_tick)
+        frame=None
+        if p.lane=="GEAR_CRAFT" and self.frame_recipes is not None:
+            frame=parse_frame_debit(frame_raw,frame_tag,self.key,r,self.frame_recipes)
+        else:need(frame_raw is None and frame_tag is None,"frame debit on unsupported lane/profile")
         with self.txn():
             row=self._row(g)
             if row[5]=="committed":
-                need(row[6:]==(r.raw,tag,r.receipt_sha,r.native_file,r.committed_tick),"changed repeat corrected gear commit");return s
+                need(row[6:]==(r.raw,tag,r.receipt_sha,r.native_file,r.committed_tick),"changed repeat corrected gear commit")
+                saved_frame=self.db.execute("SELECT receipt_sha,raw,tag FROM corrected_gear_frame_debit_v1 WHERE nonce=?",(p.nonce,)).fetchone()
+                need(saved_frame==((r.receipt_sha,frame_raw,frame_tag) if frame is not None else None),"changed or missing repeat frame debit");return s
             need(row[5]=="reserved","invalid local receipt state");current=self._open(g,("started","quarantined"));need(tick(current[2]) and current[2]<=r.committed_tick,"native commit precedes frozen STARTED")
             need(self.host.independently_durable_corrected_gear_receipt(r,tag)is True and self.host.independently_durable_corrected_gear_receipt(r,tag)is True,"unverified independent primary native commit")
             self._current_title(g);d=g.body
@@ -158,6 +184,7 @@ class CorrectedGearJournal:
                 else:
                     need(prior==(g.serial,move["epoch"],g.title_fingerprint),"stale corrected binding removal")
                     self.db.execute("DELETE FROM corrected_gear_binding_v1 WHERE owner=? AND slot=?",(p.owner,move["slot"]))
+            if frame is not None:self.db.execute("INSERT INTO corrected_gear_frame_debit_v1 VALUES(?,?,?,?)",(p.nonce,r.receipt_sha,frame_raw,frame_tag))
             self.db.execute("UPDATE corrected_gear_operation_v1 SET phase='committed',receipt=?,receipt_tag=?,receipt_sha=?,native_file=?,committed_tick=? WHERE nonce=?",(r.raw,tag,r.receipt_sha,r.native_file,r.committed_tick,p.nonce))
         return s
     def local_receipt(self,nonce):
@@ -172,6 +199,15 @@ class CorrectedGearJournal:
         if permit is None:return None
         body=json.loads(permit.payload);need(body.get("phase")=="SETTLED" and body.get("receipt")==r.receipt_sha and body.get("plan")==r.plan.owner_plan.body() and body.get("tick")==r.committed_tick,"common fence not settled on exact local receipt")
         return r
+    def settled_frame_debit(self,nonce):
+        # Historical same-schema primary receipts have no grade evidence; never infer/migrate.
+        if self.frame_recipes is None:return None
+        r=self.settled_receipt(nonce)
+        if r is None or r.plan.owner_plan.lane!="GEAR_CRAFT":return None
+        row=self.db.execute("SELECT receipt_sha,raw,tag FROM corrected_gear_frame_debit_v1 WHERE nonce=?",(nonce,)).fetchone()
+        if row is None:return None
+        need(row[0]==r.receipt_sha,"frame debit primary receipt differs")
+        return parse_frame_debit(row[1],row[2],self.key,r,self.frame_recipes)
     def settled_title(self,serial):
         row=self.db.execute("SELECT owner,item,epoch,fingerprint,appearance,grade,slot_kind,role_mask,tier,issued_nonce FROM corrected_gear_title_v1 WHERE serial=?",(serial,)).fetchone()
         if row is None:return None

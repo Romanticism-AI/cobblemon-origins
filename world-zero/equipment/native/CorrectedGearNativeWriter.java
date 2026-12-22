@@ -81,13 +81,14 @@ final class CorrectedGearNativeWriter{
  private boolean held(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m,String intent){return fence.stillFrozen(t)&&host.durableStillFrozen(m,intent);}
  private void quarantine(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m){fence.quarantine(t);host.quarantine(m);}
  static final class Work{
-  private final CorrectedGearNativeWriter writer;private final CorrectedGearReceipt.Mark mark;private final CorrectedGearReceipt.Projection expected;private final CorrectedNativeOwnerFence.WriteToken token;private final String intent;private final Path directory;private final class_7225.class_7874 registry;private final Thread nativeThread;private final long committedTick;private boolean checked;
-  private Work(CorrectedGearNativeWriter w,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection p,CorrectedNativeOwnerFence.WriteToken t,String i,Path d,class_7225.class_7874 r,long tick){writer=w;mark=m;expected=p;token=t;intent=i;directory=d;registry=r;nativeThread=Thread.currentThread();committedTick=tick;}
+  private final CorrectedGearNativeWriter writer;private final CorrectedGearReceipt.Mark mark;private final CorrectedGearReceipt.Projection expected;private final CorrectedNativeOwnerFence.WriteToken token;private final String intent;private final Path directory;private final class_7225.class_7874 registry;private final Thread nativeThread;private final long committedTick;private final CorrectedGearFrameDebit.Detail materials;private boolean checked;
+  private Work(CorrectedGearNativeWriter w,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection p,CorrectedNativeOwnerFence.WriteToken t,String i,Path d,class_7225.class_7874 r,long tick,CorrectedGearFrameDebit.Detail materials){this.materials=materials;writer=w;mark=m;expected=p;token=t;intent=i;directory=d;registry=r;nativeThread=Thread.currentThread();committedTick=tick;}
   private synchronized boolean begin(){if(checked)return false;checked=true;return true;}
  }
  static final class Proof{
-  private final CorrectedGearReceipt.Mark mark;private final String nativeFile;private final byte[] payload,tag;
-  private Proof(CorrectedGearReceipt.Mark m,String f,byte[] p,byte[] t){mark=m;nativeFile=f;payload=p.clone();tag=t.clone();}
+  private final CorrectedGearReceipt.Mark mark;private final String nativeFile;private final byte[] payload,tag;private final CorrectedGearFrameDebit.Signed frameDebit;
+  private Proof(CorrectedGearReceipt.Mark m,String f,byte[] p,byte[] t,CorrectedGearFrameDebit.Signed frameDebit){this.frameDebit=frameDebit;mark=m;nativeFile=f;payload=p.clone();tag=t.clone();}
+  CorrectedGearFrameDebit.Signed frameDebit(){return frameDebit;}
   CorrectedGearReceipt.Mark mark(){return mark;}String nativeFile(){return nativeFile;}byte[] payload(){return payload.clone();}byte[] tag(){return tag.clone();}
  }
  Work dispatch(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m)throws Exception{
@@ -105,6 +106,8 @@ final class CorrectedGearNativeWriter{
    var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
    if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
    var inv=p.method_31548();var after=projected.expected();
+   var materials=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearFrameDebit.project(m,recipes,before,after):null;
+   if(CorrectedGearReceipt.CRAFT.equals(m.lane())&&(materials==null||!materials.equals(CorrectedGearFrameDebit.project(m,recipes,before,repeat.expected())))){quarantine(token,m);return null;}
    // Clear physical source cells before filling destinations; remove virtual source before bag fill.
    if(CorrectedGearReceipt.MOVE.equals(m.lane())&&!m.move().get().equip()&&CorrectedGearReceipt.slot(m).virtual())actor.setAttached(virtual,packed(after));
    for(int n=0;n<41;n++)if(!before.stack(n).method_7960()&&after.stack(n).method_7960())inv.method_5447(n,after.stack(n));
@@ -113,7 +116,7 @@ final class CorrectedGearNativeWriter{
    if(!CorrectedGearSavedProjection.same(after,capture(p,false))||!held(token,m,intent))throw new IllegalStateException("corrected native gear conservation uncertain");
    actor.setAttached(receipt,m);if(!m.equals(actor.getAttached(receipt))||!held(token,m,intent))throw new IllegalStateException("corrected gear marker uncertain");
    save.invoke(server.method_3760(),p);long committed=w.method_8510();if(committed<m.scope().observed()||committed>m.scope().expires()||committed-m.scope().observed()>40)throw new IllegalStateException("corrected native save clock uncertain");
-   return new Work(this,m,projected,token,intent,dir,w.method_30349(),committed);
+   return new Work(this,m,projected,token,intent,dir,w.method_30349(),committed,materials);
   }catch(Exception|LinkageError failure){quarantine(token,m);throw failure;}
  }
  private byte[] durableRead(Work w)throws Exception{
@@ -127,7 +130,7 @@ final class CorrectedGearNativeWriter{
  boolean verifyAndCommit(Work w)throws Exception{
   if(w==null||w.writer!=this||Thread.currentThread()==w.nativeThread||!w.begin())return false;
   try{if(!held(w.token,w.mark,w.intent)){quarantine(w.token,w.mark);return false;}byte[] raw=durableRead(w);if(raw==null||!CorrectedGearReceipt.readback(w.mark,class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(8*1024*1024)),w.expected,w.registry)){quarantine(w.token,w.mark);return false;}
-   String h=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw));byte[] payload=CorrectedGearReceipt.canonical(w.mark,h,w.committedTick);var mac=Mac.getInstance("HmacSHA256");mac.init(receiptKey);mac.update((CorrectedGearReceipt.SCHEMA+"\0").getBytes(java.nio.charset.StandardCharsets.US_ASCII));var proof=new Proof(w.mark,h,payload,mac.doFinal(payload));
+   String h=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw));byte[] payload=CorrectedGearReceipt.canonical(w.mark,h,w.committedTick);var mac=Mac.getInstance("HmacSHA256");mac.init(receiptKey);mac.update((CorrectedGearReceipt.SCHEMA+"\0").getBytes(java.nio.charset.StandardCharsets.US_ASCII));var tag=mac.doFinal(payload);var frame=w.materials==null?null:CorrectedGearFrameDebit.sign(w.materials,w.mark,h,w.committedTick,payload,receiptKey);var proof=new Proof(w.mark,h,payload,tag,frame);
    if(!held(w.token,w.mark,w.intent)||!host.commitNativeGear(proof)){quarantine(w.token,w.mark);return false;}return true;
   }catch(Exception|LinkageError failure){quarantine(w.token,w.mark);throw failure;}
  }
