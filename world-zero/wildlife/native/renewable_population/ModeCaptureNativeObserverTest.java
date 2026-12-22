@@ -28,8 +28,8 @@ public final class ModeCaptureNativeObserverTest {
   var second=JsonParser.parseString("{\"components\":{\"a\":[1,2],\"z\":2},\"id\":\"cobblemon:poke_ball\"}");
   check(ModeCaptureBallFingerprint.digest(first).equals(ModeCaptureBallFingerprint.digest(second)));check(!ModeCaptureBallFingerprint.digest(first).equals(ModeCaptureBallFingerprint.digest(JsonParser.parseString("{\"id\":\"cobblemon:poke_ball\"}"))));
   var ctor=ModeCaptureNativeObserver.Token.class.getDeclaredConstructors()[0];check(java.lang.reflect.Modifier.isPrivate(ctor.getModifiers()));ctor.setAccessible(true);
-  var captured=(ModeCaptureNativeObserver.Token)ctor.newInstance(seat,u(8),5L,7L,11L,"PARTY",true,stage,key);
-  var failure=(ModeCaptureNativeObserver.Token)ctor.newInstance(seat,u(8),5L,7L,11L,"WILD_RELEASED",false,stage,key);
+  var captured=(ModeCaptureNativeObserver.Token)ctor.newInstance(seat,u(8),5L,7L,11L,"PARTY",true,"a".repeat(64),stage,key);
+  var failure=(ModeCaptureNativeObserver.Token)ctor.newInstance(seat,u(8),5L,7L,11L,"WILD_RELEASED",false,"a".repeat(64),stage,key);
   check(captured.success()&&!failure.success());check(captured.releasedIdleProofSha()==null&&FiftyRegionalAdmission.digest(failure.releasedIdleProofSha()));check(!captured.proofSha().equals(failure.proofSha()));check(captured.seal(outcome).length==32&&failure.seal(outcome).length==32);
   try{captured.seal(stage);throw new AssertionError();}catch(java.security.GeneralSecurityException expected){}
   try{failure.seal(key);throw new AssertionError();}catch(java.security.GeneralSecurityException expected){}

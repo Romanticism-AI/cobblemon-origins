@@ -32,18 +32,21 @@ final class NativeCaptureBarterWriter{
  private final Host host;
  private final AttachmentType<NativeCaptureBarterReceipt.Mark> marker;
  private final AttachmentType<NativeCaptureStockReceipt.Mark> historical;
- private final AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2;
+ private final AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2;private final AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType;
  private final Method save;
- private NativeCaptureBarterWriter(Host host,AttachmentType<NativeCaptureBarterReceipt.Mark> marker,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2,Method save){
-  this.host=host;this.marker=marker;this.historical=historical;this.stockV2=stockV2;this.save=save;
+ private NativeCaptureBarterWriter(Host host,AttachmentType<NativeCaptureBarterReceipt.Mark> marker,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,Method save){
+  this.host=host;this.marker=marker;this.historical=historical;this.stockV2=stockV2;this.returnType=returnType;this.save=save;
  }
  static NativeCaptureBarterWriter explicitReview(boolean enabled,Host host,AttachmentType<NativeCaptureBarterReceipt.Mark> marker,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2)throws ReflectiveOperationException{
-  if(!enabled)return new NativeCaptureBarterWriter(null,null,null,null,null);
+  return explicitReview(enabled,host,marker,historical,stockV2,null);
+ }
+ static NativeCaptureBarterWriter explicitReview(boolean enabled,Host host,AttachmentType<NativeCaptureBarterReceipt.Mark> marker,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureStockV2Receipt.Mark> stockV2,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType)throws ReflectiveOperationException{
+  if(!enabled)return new NativeCaptureBarterWriter(null,null,null,null,null,null);
   if(ACTIVE_RUNTIME==null)throw new IllegalStateException("no approved active joint native capture barter runtime");
-  if(host==null||!NativeCaptureBarterReceipt.descriptor(marker)||!NativeCaptureStockReceipt.descriptor(historical)||!NativeCaptureStockV2Receipt.descriptor(stockV2))throw new IllegalArgumentException("exact independent paired native authority required");
+  if(host==null||!NativeCaptureBarterReceipt.descriptor(marker)||!NativeCaptureStockReceipt.descriptor(historical)||!NativeCaptureStockV2Receipt.descriptor(stockV2)||!NativeCaptureStockReturnReceipt.descriptor(returnType))throw new IllegalArgumentException("exact independent paired native authority required");
   var save=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);
   if(save.getReturnType()!=Void.TYPE||!save.trySetAccessible())throw new IllegalStateException("native player save ABI");
-  return new NativeCaptureBarterWriter(host,marker,historical,stockV2,save);
+  return new NativeCaptureBarterWriter(host,marker,historical,stockV2,returnType,save);
  }
  private boolean actor(class_3218 w,class_3222 p,NativeCaptureBarterReceipt.SideTicket side){
   var i=side.mark().identity();var server=w.method_8503();UUID owner=UUID.fromString(i.owner());
@@ -52,8 +55,8 @@ final class NativeCaptureBarterWriter{
     p.field_13987!=null&&p.field_13987.method_32311()==p;
  }
  private boolean prior(AttachmentTarget target,NativeCaptureBarterReceipt.SideTicket side){
-  return Objects.equals(side.priorStock(),target.getAttached(historical))&&Objects.equals(side.priorBarter(),target.getAttached(marker))&&Objects.equals(side.priorV2(),target.getAttached(stockV2))&&
-    NativeCaptureBarterReceipt.previous(side.mark(),side.independentPriorHead(),target.getAttached(historical),target.getAttached(marker),target.getAttached(stockV2));
+  return Objects.equals(side.priorStock(),target.getAttached(historical))&&Objects.equals(side.priorBarter(),target.getAttached(marker))&&Objects.equals(side.priorV2(),target.getAttached(stockV2))&&Objects.equals(side.priorReturn(),target.getAttached(returnType))&&
+    NativeCaptureBarterReceipt.previous(side.mark(),side.independentPriorHead(),target.getAttached(historical),target.getAttached(marker),target.getAttached(stockV2),target.getAttached(returnType));
  }
  private static class_1799[] inventory(class_3222 p){var out=new class_1799[41];var inv=p.method_31548();for(int i=0;i<41;i++)out[i]=inv.method_5438(i);return out;}
  private static void apply(class_3222 p,NativeCaptureBarterReceipt.SideTicket side,class_1799[] projected){
@@ -84,7 +87,7 @@ final class NativeCaptureBarterWriter{
    if(!a.projection().after().equals(NativeCaptureSupplyProjection.read(inventory(apr),w.method_30349(),stock))||
       !b.projection().after().equals(NativeCaptureSupplyProjection.read(inventory(metal),w.method_30349(),stock)))throw new IllegalStateException("native barter inventory readback differs");
    ta.setAttached(marker,a.mark());tb.setAttached(marker,b.mark());
-   if(!a.mark().equals(ta.getAttached(marker))||!b.mark().equals(tb.getAttached(marker))||!Objects.equals(ta.getAttached(historical),a.priorStock())||!Objects.equals(tb.getAttached(historical),b.priorStock())||!Objects.equals(ta.getAttached(stockV2),a.priorV2())||!Objects.equals(tb.getAttached(stockV2),b.priorV2()))throw new IllegalStateException("native barter side marker/prior changed");
+   if(!a.mark().equals(ta.getAttached(marker))||!b.mark().equals(tb.getAttached(marker))||!Objects.equals(ta.getAttached(historical),a.priorStock())||!Objects.equals(tb.getAttached(historical),b.priorStock())||!Objects.equals(ta.getAttached(stockV2),a.priorV2())||!Objects.equals(tb.getAttached(stockV2),b.priorV2())||!Objects.equals(ta.getAttached(returnType),a.priorReturn())||!Objects.equals(tb.getAttached(returnType),b.priorReturn()))throw new IllegalStateException("native barter side marker/prior changed");
    // Real saves are sequential. Never report atomicity, refund or release
    // the first participant if the second save/readback fails.
    save.invoke(server.method_3760(),apr);save.invoke(server.method_3760(),metal);
@@ -94,6 +97,6 @@ final class NativeCaptureBarterWriter{
  }
  NativeCaptureBarterReceipt.JointProof verifyOffThread(NativeCaptureBarterReceipt.Ticket ticket){
   if(host==null)return null;
-  try{return NativeCaptureBarterReceipt.readback(ticket,marker,historical,stockV2,host);}catch(Exception|LinkageError refused){return null;}
+  try{return NativeCaptureBarterReceipt.readback(ticket,marker,historical,stockV2,returnType,host);}catch(Exception|LinkageError refused){return null;}
  }
 }

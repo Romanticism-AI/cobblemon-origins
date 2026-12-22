@@ -55,7 +55,7 @@ public final class ModeCaptureMissInventoryTest {
         var q=new ModeCaptureNativeObserver.Seat(scope,"split-ice-wash/bed-01",1,u(3),u(4),u(5),u(6),u(7),d('a'),d('b'),"cobblemon:poke_ball",d('c'));
         var ctor=ModeCaptureNativeObserver.MissToken.class.getDeclaredConstructors()[0];
         check(java.lang.reflect.Modifier.isPrivate(ctor.getModifiers()));ctor.setAccessible(true);
-        var t=(ModeCaptureNativeObserver.MissToken)ctor.newInstance(q,u(8),u(9),100L,102L,103L,0,12,prior,next,key('s'),key('w'));
+        var t=(ModeCaptureNativeObserver.MissToken)ctor.newInstance(q,u(8),u(9),100L,102L,103L,0,12,prior,next,d('d'),key('s'),key('w'));
         check(FiftyRegionalAdmission.digest(t.proofSha())&&t.seal(key('m')).length==32&&t.evidence().get("outcome").equals("MISSED_NATIVE_RETURN_PICKUP"));
         check(!t.evidence().containsKey("terminal")&&!t.evidence().containsKey("refund")&&!t.evidence().containsKey("reward"));
         try{t.seal(key('s'));throw new AssertionError();}catch(java.security.GeneralSecurityException expected){n++;}

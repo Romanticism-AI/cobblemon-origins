@@ -60,6 +60,12 @@ final class NativeGibleFissureLine{
             if(pending!=null&&t>due){pending=null;due=-1;}
             return true;
         }catch(RuntimeException|LinkageError ex){revoke();return false;}}
+    boolean boundLedger(SouthernDirectCooldownLedger l){return l!=null&&l==ledger;}
+    record Shared(NativeGibleFissureLine original,Scope scope,Line line){}
+    Shared snapshot(MinecraftServer s,class_3218 w,class_3222 actor,NativeSouthernDirect.Scope expected,int t){
+        if(server!=s||world!=w||rogue!=actor||expected==null||expected.family()!=NativeSouthernDirect.Family.GIBLE||!advance(t)||bound==null||expected.session()!=bound.session||expected.life()!=bound.life||expected.profile()!=bound.profile||expected.bond()!=bound.bond||!expected.root().equals(bound.gible)||!expected.room().equals(bound.room))return null;
+        return new Shared(this,bound,line);}
+    boolean still(Shared snap,NativeSouthernDirect.Scope s,int t){var n=snapshot(server,world,rogue,s,t);return n!=null&&snap!=null&&n.original==snap.original&&n.scope.same(snap.scope)&&n.line==snap.line;}
     Result invoke(Object nativeCue,int t,Step step){
         if(!live(t)||busy||nativeCue==null||step==null||serial==Long.MAX_VALUE||!advance(t))return no(Status.OFF);
         if(step==Step.FINISH&&(nativeCue!=pending||t!=due)||step==Step.AIM&&(pending!=null||aims.contains(nativeCue)||aims.size()>=65536))return no(Status.NOT_READY);

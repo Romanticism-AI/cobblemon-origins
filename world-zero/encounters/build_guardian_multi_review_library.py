@@ -73,6 +73,8 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py','verify_stage33_return_geometry.py','verify_stage33_egg_geometry.py','study_stage33_reedglass_pair_balance.py','audit_stage33_survey_station_anchors.py','study_stage33_reedglass_root_coverage.py'):
         source_pins['encounters/native_pair/'+name]=sha((ROOT/'encounters/native_pair'/name).read_bytes())
 
+    coverage='qa/evidence/Dec22-Stage33-Reedglass-Broad-Root-Coverage-Offline.json'
+    source_pins[coverage]=sha((ROOT/coverage).read_bytes())
     geometry_pins={}
     for file,expected in sorted(GEOMETRY.items()):
         p=ROOT/'encounters/native_pair'/file;raw=p.read_bytes()

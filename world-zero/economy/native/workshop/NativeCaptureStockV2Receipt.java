@@ -42,9 +42,12 @@ public final class NativeCaptureStockV2Receipt{
   return NativeCaptureStockReceipt.uuid(m.priorNonce)&&!m.priorNonce.equals(i.nonce())&&NativeCaptureStockReceipt.hash(m.creditHeadBefore)&&m.creditHeadBefore.equals(NativeCaptureCreditHead.digest(before(m)));
  }
  static boolean previous(Mark next,String durable,NativeCaptureStockReceipt.Mark priorStock,NativeCaptureBarterReceipt.Mark priorBarter,Mark priorV2){
+  return previous(next,durable,priorStock,priorBarter,priorV2,null);
+ }
+ static boolean previous(Mark next,String durable,NativeCaptureStockReceipt.Mark priorStock,NativeCaptureBarterReceipt.Mark priorBarter,Mark priorV2,NativeCaptureStockReturnReceipt.Mark priorReturn){
   if(!valid(next)||!next.creditHeadBefore.equals(durable))return false;
-  if(next.transition.identity().revision()==1)return GENESIS.equals(durable)&&priorStock==null&&priorBarter==null&&priorV2==null;
-  var h=NativeCaptureCreditHead.exactAll(durable,priorStock,priorBarter,priorV2);
+  if(next.transition.identity().revision()==1)return GENESIS.equals(durable)&&priorStock==null&&priorBarter==null&&priorV2==null&&priorReturn==null;
+  var h=NativeCaptureCreditHead.exactAll(durable,priorStock,priorBarter,priorV2,priorReturn);
   return before(next).equals(h);
  }
  public static final Codec<Mark> CODEC=RecordCodecBuilder.<Mark>create(x->x.group(
@@ -58,15 +61,19 @@ public final class NativeCaptureStockV2Receipt{
   var only=new class_2487();only.method_10566(ID,holder.method_10580(ID));var isolated=new class_2487();isolated.method_10566("fabric:attachments",only);
   var data=AttachmentSerializingImpl.deserializeAttachmentData(isolated,reg);Object mark=data==null?null:data.get(type);return mark instanceof Mark m&&valid(m)?m:null;
  }
- record Ticket(Mark mark,String durablePrior,NativeCaptureStockReceipt.Mark priorStock,NativeCaptureBarterReceipt.Mark priorBarter,Mark priorV2,List<NativeCaptureSupplyProjection.Cell> before,Path directory,class_7225.class_7874 registry,Thread nativeThread){
+ record Ticket(Mark mark,String durablePrior,NativeCaptureStockReceipt.Mark priorStock,NativeCaptureBarterReceipt.Mark priorBarter,Mark priorV2,NativeCaptureStockReturnReceipt.Mark priorReturn,List<NativeCaptureSupplyProjection.Cell> before,Path directory,class_7225.class_7874 registry,Thread nativeThread){
+  Ticket(Mark mark,String durablePrior,NativeCaptureStockReceipt.Mark priorStock,NativeCaptureBarterReceipt.Mark priorBarter,Mark priorV2,List<NativeCaptureSupplyProjection.Cell> before,Path directory,class_7225.class_7874 registry,Thread nativeThread){this(mark,durablePrior,priorStock,priorBarter,priorV2,null,before,directory,registry,nativeThread);}
   Ticket{before=Collections.unmodifiableList(new ArrayList<>(before));}
  }
  interface Frozen{boolean stillFrozen(Ticket ticket);}
  static boolean exact(Ticket t){
-  return t!=null&&previous(t.mark,t.durablePrior,t.priorStock,t.priorBarter,t.priorV2)&&NativeCaptureStockReceipt.expected(t.mark.transition,t.before)!=null;
+  return t!=null&&previous(t.mark,t.durablePrior,t.priorStock,t.priorBarter,t.priorV2,t.priorReturn)&&NativeCaptureStockReceipt.expected(t.mark.transition,t.before)!=null;
  }
  static boolean sameRoot(class_2487 root,Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter){
-  if(!exact(t)||root==null||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(oldStock)||!NativeCaptureBarterReceipt.descriptor(oldBarter)||t.registry==null)return false;
+  return sameRoot(root,t,type,oldStock,oldBarter,null);
+ }
+ static boolean sameRoot(class_2487 root,Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType){
+  if(!exact(t)||root==null||(returnType==null?t.priorReturn!=null||root.method_10562("fabric:attachments").method_10573(NativeCaptureStockReturnReceipt.ID,10):!NativeCaptureStockReturnReceipt.descriptor(returnType)||!Objects.equals(t.priorReturn,NativeCaptureStockReturnReceipt.extract(root,returnType,t.registry)))||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(oldStock)||!NativeCaptureBarterReceipt.descriptor(oldBarter)||t.registry==null)return false;
   var reg=t.registry;var nativeStock=NativeCaptureBallStock.fingerprints(reg);var m=t.mark;var transition=m.transition;var i=transition.identity();
   var expected=NativeCaptureStockReceipt.expected(transition,t.before);
   if(nativeStock==null||!nativeStock.equals(NativeCaptureStockReceipt.stock(transition))||root.method_10550("DataVersion")!=3955||!root.method_25928("UUID")||!i.owner().equals(root.method_25926("UUID").toString())||
@@ -90,14 +97,20 @@ public final class NativeCaptureStockV2Receipt{
   public byte[] throwCorrelationCanonical(){return correlation==null?null:NativeCaptureThrowCorrelation.wire(correlation,file,FinalPhysicalStageScope.digest(canonical()));}
  }
  static Proof readback(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,Frozen frozen)throws Exception{
+  return readback(t,type,oldStock,oldBarter,null,frozen);
+ }
+ static Proof readback(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,Frozen frozen)throws Exception{
   if(!exact(t)||"ball_throw".equals(t.mark.transition.action()))return null;
-  return readbackBoth(t,type,oldStock,oldBarter,frozen,null,null);
+  return readbackBoth(t,type,oldStock,oldBarter,returnType,frozen,null,null);
  }
  static Proof readbackThrow(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,Frozen frozen,NativeCaptureThrowCorrelation.Mark correlation,AttachmentType<NativeCaptureThrowCorrelation.Mark> correlationType)throws Exception{
-  if(!NativeCaptureThrowCorrelation.valid(correlation)||t==null||!t.mark.equals(correlation.stock())||!NativeCaptureThrowCorrelation.descriptor(correlationType))return null;
-  return readbackBoth(t,type,oldStock,oldBarter,frozen,correlation,correlationType);
+  return readbackThrow(t,type,oldStock,oldBarter,null,frozen,correlation,correlationType);
  }
- private static Proof readbackBoth(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,Frozen frozen,NativeCaptureThrowCorrelation.Mark correlation,AttachmentType<NativeCaptureThrowCorrelation.Mark> correlationType)throws Exception{
+ static Proof readbackThrow(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,Frozen frozen,NativeCaptureThrowCorrelation.Mark correlation,AttachmentType<NativeCaptureThrowCorrelation.Mark> correlationType)throws Exception{
+  if(!NativeCaptureThrowCorrelation.valid(correlation)||t==null||!t.mark.equals(correlation.stock())||!NativeCaptureThrowCorrelation.descriptor(correlationType))return null;
+  return readbackBoth(t,type,oldStock,oldBarter,returnType,frozen,correlation,correlationType);
+ }
+ private static Proof readbackBoth(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> oldStock,AttachmentType<NativeCaptureBarterReceipt.Mark> oldBarter,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,Frozen frozen,NativeCaptureThrowCorrelation.Mark correlation,AttachmentType<NativeCaptureThrowCorrelation.Mark> correlationType)throws Exception{
   if(!exact(t)||t.nativeThread==null||Thread.currentThread()==t.nativeThread||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(oldStock)||!NativeCaptureBarterReceipt.descriptor(oldBarter)||frozen==null||!frozen.stillFrozen(t))return null;
   Path dir=t.directory;if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||!dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
   Path file=dir.resolve(t.mark.transition.identity().owner()+".dat");
@@ -111,7 +124,7 @@ public final class NativeCaptureStockV2Receipt{
   if(!before.fileKey().equals(after.fileKey())||before.size()!=after.size()||!before.lastModifiedTime().equals(after.lastModifiedTime())||
     !Arrays.equals(bytes,Files.readAllBytes(file))||!frozen.stillFrozen(t))return null;
   var root=class_2507.method_10629(new ByteArrayInputStream(bytes),class_2505.method_53899(8*1024*1024));
-  return sameRoot(root,t,type,oldStock,oldBarter)&&(correlation==null||correlation.equals(NativeCaptureThrowCorrelation.extract(root,correlationType,t.registry)))&&frozen.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes),correlation):null;
+  return sameRoot(root,t,type,oldStock,oldBarter,returnType)&&(correlation==null||correlation.equals(NativeCaptureThrowCorrelation.extract(root,correlationType,t.registry)))&&frozen.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes),correlation):null;
  }
  static byte[] wire(Mark m,String file){
   if(!valid(m)||!NativeCaptureStockReceipt.hash(file))throw new IllegalArgumentException("native v2 proof required");

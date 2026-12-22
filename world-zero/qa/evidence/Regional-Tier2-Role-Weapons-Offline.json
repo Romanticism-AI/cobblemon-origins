@@ -1,0 +1,407 @@
+{
+  "all15SameRoleShapeMetrics": [
+    {
+      "a": "Moraine Field Maul",
+      "b": "Fulgar Field Maul",
+      "maximumShiftedJaccard": 0.785714,
+      "role": "Warrior"
+    },
+    {
+      "a": "Moraine Field Maul",
+      "b": "Blackglass Field Maul",
+      "maximumShiftedJaccard": 0.835165,
+      "role": "Warrior"
+    },
+    {
+      "a": "Fulgar Field Maul",
+      "b": "Blackglass Field Maul",
+      "maximumShiftedJaccard": 0.852632,
+      "role": "Warrior"
+    },
+    {
+      "a": "Moraine Trail Blades",
+      "b": "Fulgar Trail Blades",
+      "maximumShiftedJaccard": 0.649573,
+      "role": "Rogue"
+    },
+    {
+      "a": "Moraine Trail Blades",
+      "b": "Blackglass Trail Blades",
+      "maximumShiftedJaccard": 0.763158,
+      "role": "Rogue"
+    },
+    {
+      "a": "Fulgar Trail Blades",
+      "b": "Blackglass Trail Blades",
+      "maximumShiftedJaccard": 0.72973,
+      "role": "Rogue"
+    },
+    {
+      "a": "Moraine Longbow",
+      "b": "Fulgar Longbow",
+      "maximumShiftedJaccard": 0.54717,
+      "role": "Hunter"
+    },
+    {
+      "a": "Moraine Longbow",
+      "b": "Blackglass Longbow",
+      "maximumShiftedJaccard": 0.564356,
+      "role": "Hunter"
+    },
+    {
+      "a": "Fulgar Longbow",
+      "b": "Blackglass Longbow",
+      "maximumShiftedJaccard": 0.717391,
+      "role": "Hunter"
+    },
+    {
+      "a": "Moraine Field Scepter",
+      "b": "Fulgar Field Scepter",
+      "maximumShiftedJaccard": 0.753247,
+      "role": "Mage"
+    },
+    {
+      "a": "Moraine Field Scepter",
+      "b": "Blackglass Field Scepter",
+      "maximumShiftedJaccard": 0.714286,
+      "role": "Mage"
+    },
+    {
+      "a": "Fulgar Field Scepter",
+      "b": "Blackglass Field Scepter",
+      "maximumShiftedJaccard": 0.712644,
+      "role": "Mage"
+    },
+    {
+      "a": "Moraine Aid Bell",
+      "b": "Fulgar Aid Bell",
+      "maximumShiftedJaccard": 0.724409,
+      "role": "Priest"
+    },
+    {
+      "a": "Moraine Aid Bell",
+      "b": "Blackglass Aid Bell",
+      "maximumShiftedJaccard": 0.832061,
+      "role": "Priest"
+    },
+    {
+      "a": "Fulgar Aid Bell",
+      "b": "Blackglass Aid Bell",
+      "maximumShiftedJaccard": 0.736842,
+      "role": "Priest"
+    }
+  ],
+  "archiveSHA256": "8f4d222b24f980436f384b16db573541b3a03c76f0bc0534cac9f9688a8132b1",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "3b9072e5227aed22227c2ebed1eb8091ffa959725f58ff40b5eaf27c2a9eb5cb",
+  "conceptOnly": true,
+  "items": {
+    "origins_equipment:articuno/moraine_aid_bell": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "48547d196c5a9a9b6e1266e05c90e7bf8289a297bb0b79d1b32aeb90a080b785",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Moraine Aid Bell",
+      "nativeArtSize": 16,
+      "opaquePixels": 114,
+      "physicalForm": "Long cold ritual bell with ice-gray body, short brass handle and suspended clapper.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:articuno/moraine_field_maul": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a398d528daf55d7c4811bc92b8a12cc5af2673e7e5caab957bf6e573a003620c",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Moraine Field Maul",
+      "nativeArtSize": 16,
+      "opaquePixels": 83,
+      "physicalForm": "Cold iron rectangular head with stepped snowguard and hardwood haft.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:articuno/moraine_field_scepter": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "c76ae2437952ea291fbc198f05dd483038ade40197e96470c415450bedfb6b0f",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Moraine Field Scepter",
+      "nativeArtSize": 16,
+      "opaquePixels": 71,
+      "physicalForm": "Cold steel pronged focus around pale ice prism, wide open crown, reinforced wrapping.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:articuno/moraine_longbow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "85a915a2b9a23da1482adadab73375b5b991b50e2825c4ebde3a4c852fc5899b",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Moraine Longbow",
+      "nativeArtSize": 16,
+      "opaquePixels": 82,
+      "physicalForm": "Tall unbroken longbow, sweeping coldwood arc and light sinew string, wrapped nocks.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:articuno/moraine_trail_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8aa2eda357d96c9c9057b174fa20e8a82e4c3ac22668c955af2b2122fec376f8",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Moraine Trail Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 101,
+      "physicalForm": "Pair of narrow frost-steel blades with swept tips, unornamented pale steel and hide handles.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:moltres/blackglass_aid_bell": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "23ba286b60e98b12f2b07f194ddc9b0492c5cbf542c7ecb3e5c31b987a4a8653",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Blackglass Aid Bell",
+      "nativeArtSize": 16,
+      "opaquePixels": 126,
+      "physicalForm": "Squat heavy forge bell with thick mouth and wide iron grip, copper-inset body.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:moltres/blackglass_field_maul": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "d58a7b7e121ae5e302c2288695e196798318dcfdbbd69800755c9992ef7e8139",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Blackglass Field Maul",
+      "nativeArtSize": 16,
+      "opaquePixels": 84,
+      "physicalForm": "Tall squared basalt forge hammer with thick horizontal copper collars and compact dark stone body.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:moltres/blackglass_field_scepter": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9188f5598eb2b03642014db6fd3b31db0d9fc04844658ee5172f3a12bfc0df36",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Blackglass Field Scepter",
+      "nativeArtSize": 16,
+      "opaquePixels": 85,
+      "physicalForm": "Forkless prism scepter with broad dark volcanic head, inset copper squared stone and thin shaft.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:moltres/blackglass_longbow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "90c0c0905d32db8adda2c1d1aab136dba18e9623c35dfc3c74b02253262b7f00",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Blackglass Longbow",
+      "nativeArtSize": 16,
+      "opaquePixels": 76,
+      "physicalForm": "Ashwood D-shaped tall bow with a distinct angular body and copper edge bands.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a82b168f49afba592fced54763a1e5767c62ca452fb622b2623e3e466a591724",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Blackglass Trail Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 100,
+      "physicalForm": "Pair of unequal angular obsidian blades, blunt back and copper rivet at tang, visible open gap.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:zapdos/fulgar_aid_bell": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "42b7f258fc87a54f2842477718bfb55a223f784e40e0a4f7e0821dca06ec303d",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Fulgar Aid Bell",
+      "nativeArtSize": 16,
+      "opaquePixels": 105,
+      "physicalForm": "Pair of reed-bronze temple bells suspended from curved yoke, different clapper heights.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_maul": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "b44eae3d67c31ba9427230f415436af12356fd0f74d868e0d9d2e5b8f80612b9",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Fulgar Field Maul",
+      "nativeArtSize": 16,
+      "opaquePixels": 92,
+      "physicalForm": "Heavy stormwood hammer head with bronze ferrules and crossed reed binding.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_scepter": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "642d8558d72add6842595ce682a6698e8b9b972477fb323b254f210acd96d25c",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Fulgar Field Scepter",
+      "nativeArtSize": 16,
+      "opaquePixels": 64,
+      "physicalForm": "Brass storm scepter with an open diamond cage around river-glass and wrapped ash shaft.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:zapdos/fulgar_longbow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "01b64e50d6e4121640b58e45d157e66c63643a6d9d63b70ed9c8ac5df31d00d9",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Fulgar Longbow",
+      "nativeArtSize": 16,
+      "opaquePixels": 82,
+      "physicalForm": "Long recurve with broad central bent stave, copper limb ends and thin string.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "34a943158deba5f964b0509a53b50fc5820508e7b3159e10ed676017a7e94c82",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Fulgar Trail Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 92,
+      "physicalForm": "Curved bronze hooked pair, asymmetric cutting hook profiles and woven grips.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 2
+    }
+  },
+  "manualSHA256": "e9f6903c0cf58235ffb7fbfb26d7740fcf55793c71efe295b7e9828b13d7eaea",
+  "modelCodesAssigned": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "registeredOrMounted": false,
+  "runtimeOrRecipeChanged": false,
+  "schema": "origins/regional-tier2-role-weapon-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "block/bell_top": {
+      "sha256": "60af336a9ba13e8a1f71323131132d8cfb3d9ce3a82f81b2379cbca6d94dfa0e",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/amethyst_shard": {
+      "sha256": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/bow": {
+      "sha256": "6f62b5a5eac576af20f1ddd79e69df37b19a036691aa26b7523753f995e3dd8d",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/copper_ingot": {
+      "sha256": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/flint": {
+      "sha256": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/iron_ingot": {
+      "sha256": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/mace": {
+      "sha256": "24df4103c5aca3109b55af831878f2c22e804b5d2774b801146beae0bbebafe9",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/stick": {
+      "sha256": "2b5a6b7202fcd3a45663ccf249fe87de076e8c735e0b6ab8a3bf2a812332b4ff",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_axe": {
+      "sha256": "37fb06dccb8e1d49563203d8c67156ac06d58aa6350b037926a8709b0014fba2",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_sword": {
+      "sha256": "24f9533ddf93bf052174f53a4bd2d3ccd1d6f3ca25077f3d0e04063f01128da3",
+      "size": [
+        16,
+        16
+      ]
+    }
+  },
+  "tierIIConceptCoverageWithArmorAndAccessories": 42,
+  "visualApproval": false
+}

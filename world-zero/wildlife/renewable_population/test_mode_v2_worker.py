@@ -23,7 +23,9 @@ class Cases(unittest.TestCase):
         self.assertIsNotNone(r)
         hx=lambda x:x.hex() if x is not None else None
         p=self.spool/(r.serial+'.receipt')
-        p.write_bytes(canonical(dict(kind=k,scope=self.s.fields(),fields=e,nativeTag=hx(tag),regionalPayload=hx(reg),regionalTag=hx(rt),ballPayload=hx(ball),ballTag=hx(bt))))
+        doc=dict(kind=k,scope=self.s.fields(),fields=e,nativeTag=hx(tag),regionalPayload=hx(reg),regionalTag=hx(rt),ballPayload=hx(ball),ballTag=hx(bt))
+        if k in (CAPTURED,FAILED):doc['captureEvidence']={} # exact actual full stock/native evidence required; fixture deliberately absent
+        p.write_bytes(canonical(doc))
         p.chmod(0o600);return r
     def read_ack(self,r,e,k):
         raw=(self.spool/(r.serial+'.ack')).read_bytes();reply=json.loads(raw)
@@ -66,9 +68,9 @@ class Cases(unittest.TestCase):
         self.assertEqual(self.w.apply(st.serial),'DURABLY_COMMITTED');self.assertEqual(self.w.apply(term.serial),'DURABLY_COMMITTED');self.read_ack(term,end,TERM)
         cap=self.ctx(self.other,129,event_tick=129,reason='NATIVE_CAPTURE',actor=uid(40).hex,session=uid(41).hex,paidBallProofSha='b'*64,captureCallbackProofSha='d'*64)
         endc=self.put(CAPTURED,cap,key=outcomes.KEYS[1])
-        self.assertEqual(self.w.apply(endc.serial),'DURABLY_COMMITTED');self.read_ack(endc,cap,CAPTURED)
-        self.assertEqual(self.w.apply(endc.serial),'ALREADY_DURABLE')
-        self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'TERMINAL');self.assertEqual(self.x.snapshot(self.other.slot)['state'],'TERMINAL')
+        with self.assertRaises(Refused):self.w.apply(endc.serial)
+        self.assertFalse((self.spool/(endc.serial+'.ack')).exists())
+        self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'TERMINAL');self.assertEqual(self.x.snapshot(self.other.slot)['state'],'BOUND')
     def test_failed_capture_and_wrong_scope_or_mode(self):
         self.prep_apply(self.slot,CAPTURE,10,11,20,21,22)
         self.bind(self.slot,110)
@@ -78,8 +80,9 @@ class Cases(unittest.TestCase):
         original=p.read_bytes();m=json.loads(original);m['scope']['world']=uid(99).hex;p.write_bytes(canonical(m));p.chmod(0o600)
         with self.assertRaises(Refused):self.w.apply(r.serial)
         p.write_bytes(original)
-        self.assertEqual(self.w.apply(r.serial),'DURABLY_COMMITTED');self.read_ack(r,cap,FAILED)
-        self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'TERMINAL')
+        with self.assertRaises(Refused):self.w.apply(r.serial)
+        self.assertFalse((self.spool/(r.serial+'.ack')).exists())
+        self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'BOUND')
         self.assertIsNone(self.x.db.execute('SELECT terminal_battle FROM generations').fetchone()[0])
     def test_past_native_prepare_never_reacked_and_independent_keys(self):
         p,_=self.prep_apply(self.slot,ORDINARY,10,11,20,21)

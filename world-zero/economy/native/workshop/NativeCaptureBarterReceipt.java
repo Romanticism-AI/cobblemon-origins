@@ -58,8 +58,11 @@ public final class NativeCaptureBarterReceipt{
   return previous(next,independentlyDurableHead,stock,barter,null);
  }
  static boolean previous(Mark next,String independentlyDurableHead,NativeCaptureStockReceipt.Mark stock,Mark barter,NativeCaptureStockV2Receipt.Mark v2){
+  return previous(next,independentlyDurableHead,stock,barter,v2,null);
+ }
+ static boolean previous(Mark next,String independentlyDurableHead,NativeCaptureStockReceipt.Mark stock,Mark barter,NativeCaptureStockV2Receipt.Mark v2,NativeCaptureStockReturnReceipt.Mark returned){
   if(!valid(next)||!next.creditHeadBefore.equals(independentlyDurableHead))return false;
-  var head=NativeCaptureCreditHead.exactAll(independentlyDurableHead,stock,barter,v2);
+  var head=NativeCaptureCreditHead.exactAll(independentlyDurableHead,stock,barter,v2,returned);
   return beforeHead(next).equals(head);
  }
  static boolean pair(Mark a,Mark b){
@@ -93,11 +96,13 @@ public final class NativeCaptureBarterReceipt{
  static Map<String,String> stock(Mark m){
   Map<String,String> s=new TreeMap<>();for(int k=0;k<4;k++)s.put(NativeCaptureSupplyProjection.ITEMS.get(k),m.stockDigests.get(k));return Map.copyOf(s);
  }
- record SideTicket(Mark mark,NativeCaptureBarterProjection.Side projection,String independentPriorHead,NativeCaptureStockReceipt.Mark priorStock,Mark priorBarter,NativeCaptureStockV2Receipt.Mark priorV2){}
+ record SideTicket(Mark mark,NativeCaptureBarterProjection.Side projection,String independentPriorHead,NativeCaptureStockReceipt.Mark priorStock,Mark priorBarter,NativeCaptureStockV2Receipt.Mark priorV2,NativeCaptureStockReturnReceipt.Mark priorReturn){
+  SideTicket(Mark mark,NativeCaptureBarterProjection.Side projection,String independentPriorHead,NativeCaptureStockReceipt.Mark priorStock,Mark priorBarter,NativeCaptureStockV2Receipt.Mark priorV2){this(mark,projection,independentPriorHead,priorStock,priorBarter,priorV2,null);}
+ }
  record Ticket(SideTicket apricorn,SideTicket metal,Path directory,class_7225.class_7874 registry,Thread nativeThread){}
  interface JointFrozen{boolean bothStillFrozen(Ticket t);}
  static boolean exactSide(SideTicket t){
-  if(t==null||!valid(t.mark)||t.projection==null||!previous(t.mark,t.independentPriorHead,t.priorStock,t.priorBarter,t.priorV2))return false;
+  if(t==null||!valid(t.mark)||t.projection==null||!previous(t.mark,t.independentPriorHead,t.priorStock,t.priorBarter,t.priorV2,t.priorReturn))return false;
   var m=t.mark;var s=t.projection;
   return m.identity.owner.equals(s.owner())&&m.creditsBefore.equals(s.creditsBefore())&&m.creditsAfter.equals(s.creditsAfter())&&
     m.beforeInventory.equals(NativeCaptureStockReceipt.inventoryDigest(s.before()))&&m.afterInventory.equals(NativeCaptureStockReceipt.inventoryDigest(s.after()));
@@ -107,7 +112,10 @@ public final class NativeCaptureBarterReceipt{
    NativeCaptureBarterProjection.valid(new NativeCaptureBarterProjection.Plan(t.apricorn.mark.identity.world,t.apricorn.mark.identity.trade,t.apricorn.projection,t.metal.projection),stock(t.apricorn.mark));
  }
  static boolean sameRoot(class_2487 root,SideTicket side,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historicalType,AttachmentType<NativeCaptureStockV2Receipt.Mark> v2Type,class_7225.class_7874 reg){
-  if(!exactSide(side)||root==null||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(historicalType)||!NativeCaptureStockV2Receipt.descriptor(v2Type)||reg==null)return false;
+  return sameRoot(root,side,type,historicalType,v2Type,null,reg);
+ }
+ static boolean sameRoot(class_2487 root,SideTicket side,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historicalType,AttachmentType<NativeCaptureStockV2Receipt.Mark> v2Type,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,class_7225.class_7874 reg){
+  if(!exactSide(side)||root==null||(returnType==null?side.priorReturn!=null||root.method_10562("fabric:attachments").method_10573(NativeCaptureStockReturnReceipt.ID,10):!NativeCaptureStockReturnReceipt.descriptor(returnType)||!Objects.equals(side.priorReturn,NativeCaptureStockReturnReceipt.extract(root,returnType,reg)))||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(historicalType)||!NativeCaptureStockV2Receipt.descriptor(v2Type)||reg==null)return false;
   var m=side.mark;var p=side.projection;
   var nativeStock=NativeCaptureBallStock.fingerprints(reg);if(nativeStock==null||!nativeStock.equals(stock(m))||
    root.method_10550("DataVersion")!=3955||!root.method_25928("UUID")||!m.identity.owner.equals(root.method_25926("UUID").toString())||!m.equals(extract(root,type,reg))||
@@ -150,6 +158,9 @@ public final class NativeCaptureBarterReceipt{
  /** Two distinct actual durable player files while both shared owner freezes
   * remain. No partial proof object even when one save exists. */
  static JointProof readback(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historicalType,AttachmentType<NativeCaptureStockV2Receipt.Mark> v2Type,JointFrozen frozen)throws Exception{
+  return readback(t,type,historicalType,v2Type,null,frozen);
+ }
+ static JointProof readback(Ticket t,AttachmentType<Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historicalType,AttachmentType<NativeCaptureStockV2Receipt.Mark> v2Type,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType,JointFrozen frozen)throws Exception{
   if(!exactTicket(t)||t.nativeThread==null||Thread.currentThread()==t.nativeThread||!descriptor(type)||!NativeCaptureStockReceipt.descriptor(historicalType)||!NativeCaptureStockV2Receipt.descriptor(v2Type)||frozen==null||!frozen.bothStillFrozen(t))return null;
   Path dir=t.directory;if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||!dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
   var a=read(dir,t.apricorn.mark.identity.owner);var b=read(dir,t.metal.mark.identity.owner);
@@ -157,7 +168,7 @@ public final class NativeCaptureBarterReceipt{
   try(var parent=FileChannel.open(dir,StandardOpenOption.READ)){parent.force(true);}
   if(!unchanged(a)||!unchanged(b)||!frozen.bothStillFrozen(t))return null;
   var ar=class_2507.method_10629(new ByteArrayInputStream(a.raw),class_2505.method_53899(8*1024*1024));var br=class_2507.method_10629(new ByteArrayInputStream(b.raw),class_2505.method_53899(8*1024*1024));
-  if(!sameRoot(ar,t.apricorn,type,historicalType,v2Type,t.registry)||!sameRoot(br,t.metal,type,historicalType,v2Type,t.registry)||!unchanged(a)||!unchanged(b)||!frozen.bothStillFrozen(t))return null;
+  if(!sameRoot(ar,t.apricorn,type,historicalType,v2Type,returnType,t.registry)||!sameRoot(br,t.metal,type,historicalType,v2Type,returnType,t.registry)||!unchanged(a)||!unchanged(b)||!frozen.bothStillFrozen(t))return null;
   String af=FinalPhysicalStageScope.digest(a.raw),bf=FinalPhysicalStageScope.digest(b.raw);
   return af.equals(bf)?null:new JointProof(t.apricorn.mark,t.metal.mark,af,bf);
  }

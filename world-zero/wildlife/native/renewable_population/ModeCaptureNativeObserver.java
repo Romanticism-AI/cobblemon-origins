@@ -35,6 +35,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   default boolean exactRetainedBoundObject(Seat q,PokemonEntity p){return false;}
   default boolean selectedPaidBall(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return false;}
   default void outcome(Token token){}
+  default void observedPaidDebit(PaidDebitToken token){}
   default void missedPickup(MissToken token){}
   default boolean independentlyRetired(Seat q,long savedTick){return false;}
   default void observedFailedRemoval(RemovalToken token){}
@@ -46,7 +47,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  static boolean witness(Seat q,byte[] tag,SecretKey key){try{return q!=null&&q.valid()&&tag!=null&&MessageDigest.isEqual(tag,mac(key,FiftyRegionalAdmission.canonical(List.of(WITNESS,q.fields()))));}catch(Exception denied){return false;}}
  public static final class Token {
   private final Map<String,Object> evidence;private final String digest,idleDigest;private final boolean success;private final byte[] stageKey,witnessKey;
-  private Token(Seat q,UUID projectile,long throwTick,long hitTick,long savedTick,String location,boolean success,SecretKey sk,SecretKey wk)throws Exception{var e=new TreeMap<>(q.fields());e.put("projectile",hex(projectile));e.put("throwTick",throwTick);e.put("hitTick",hitTick);e.put("eventTick",savedTick);e.put("outcome",success?"CAPTURED":"FAILED_ROLL");e.put("location",location);evidence=Map.copyOf(e);digest=sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-NATIVE-CAPTURE-CALLBACK-V2",evidence)));idleDigest=success?null:sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-NATIVE-RELEASED-IDLE-V2",evidence,"OWNER_ABSENT","PARTY_PC_BACKUP_ABSENT","NATIVE_LOCK_RELEASED")));this.success=success;stageKey=sk.getEncoded().clone();witnessKey=wk.getEncoded().clone();}
+  private Token(Seat q,UUID projectile,long throwTick,long hitTick,long savedTick,String location,boolean success,String paidDebitProofSha,SecretKey sk,SecretKey wk)throws Exception{if(!FiftyRegionalAdmission.digest(paidDebitProofSha))throw new GeneralSecurityException("exact native paid debit digest required");var e=new TreeMap<>(q.fields());e.put("projectile",hex(projectile));e.put("paidDebitProofSha",paidDebitProofSha);e.put("throwTick",throwTick);e.put("hitTick",hitTick);e.put("eventTick",savedTick);e.put("outcome",success?"CAPTURED":"FAILED_ROLL");e.put("location",location);evidence=Map.copyOf(e);digest=sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-NATIVE-CAPTURE-CALLBACK-V2",evidence)));idleDigest=success?null:sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-NATIVE-RELEASED-IDLE-V2",evidence,"OWNER_ABSENT","PARTY_PC_BACKUP_ABSENT","NATIVE_LOCK_RELEASED")));this.success=success;stageKey=sk.getEncoded().clone();witnessKey=wk.getEncoded().clone();}
   public Map<String,Object> evidence(){return evidence;}public String proofSha(){return digest;}public boolean success(){return success;}public String releasedIdleProofSha(){return idleDigest;}
   public String receiptKind(){return success?"EXACT_NATIVE_CAPTURE_TERMINAL":"EXACT_NATIVE_CAPTURE_FAILED";}
   @SuppressWarnings("unchecked") public Map<String,Object> receiptScope(){return (Map<String,Object>)evidence.get("scope");}
@@ -54,6 +55,24 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   public String terminalSerial()throws GeneralSecurityException{return ModeCaptureSpawnProof.serial(terminalPayload());}
   public byte[] terminalPayload(){return FiftyRegionalAdmission.canonical(List.of(OUTCOME,receiptKind(),receiptScope(),receiptFields()));}
   public byte[] seal(SecretKey key)throws Exception{if(key==null||key.getEncoded()==null||MessageDigest.isEqual(stageKey,key.getEncoded())||MessageDigest.isEqual(witnessKey,key.getEncoded()))throw new GeneralSecurityException("independent outcome key");return mac(key,terminalPayload());}
+ }
+ /** Actual selected native one-unit stock decrement observation. The
+  * private callback runs only after pinned stock use/launch/debit provenance;
+  * this immutable digest is the independentNativeProof in economy sidecar. */
+ public static final class PaidDebitToken{
+  private final Map<String,Object> fields;private final byte[] stage,witness;private final String digest;
+  private PaidDebitToken(Seat q,UUID projectile,long tick,int selected,int before,int after,SecretKey stageKey,SecretKey witnessKey)throws Exception{
+   if(q==null||!q.valid()||!FiftyRegionalAdmission.real(projectile)||List.of(q.actor(),q.session(),q.entity(),q.pokemon(),q.ballReservation()).contains(projectile)
+       ||tick<0||selected<0||selected>8||before<1||after!=before-1)throw new GeneralSecurityException("wrong actual native paid decrement");
+   var f=new TreeMap<>(q.fields());f.put("projectile",hex(projectile));f.put("throwTick",tick);f.put("selected",selected);f.put("beforeCount",before);f.put("afterCount",after);
+   fields=Map.copyOf(f);digest=sha(payload());stage=stageKey.getEncoded().clone();witness=witnessKey.getEncoded().clone();
+  }
+  public Map<String,Object> fields(){return fields;}public String proofSha(){return digest;}
+  public byte[] payload(){return FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-MODE-CAPTURE-PAID-NATIVE-DEBIT-V2",fields));}
+  public byte[] seal(SecretKey key)throws Exception{
+   if(!ModeCaptureSpawnProof.key(key)||MessageDigest.isEqual(stage,key.getEncoded())||MessageDigest.isEqual(witness,key.getEncoded()))throw new GeneralSecurityException("separate actual paid debit signer");
+   return mac(key,payload());
+  }
  }
  /** Signed private durable permission to discard ONLY the released original.
   * This is not a new capture attempt, refund, spawn or saved retirement. */
@@ -92,8 +111,9 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   private final String digest;
   private final byte[] stagePin,witnessPin;
   private MissToken(Seat q,UUID projectile,UUID returned,long throwTick,long dropTick,long pickupTick,
-      int selected,int receivedSlot,String before,String after,SecretKey sk,SecretKey wk)throws Exception{
-   var e=new TreeMap<>(q.fields());e.put("projectile",hex(projectile));e.put("returnedItemEntity",hex(returned));e.put("throwTick",throwTick);
+      int selected,int receivedSlot,String before,String after,String paidDebitProofSha,SecretKey sk,SecretKey wk)throws Exception{
+   if(!FiftyRegionalAdmission.digest(paidDebitProofSha))throw new GeneralSecurityException("exact native paid debit digest required");
+   var e=new TreeMap<>(q.fields());e.put("projectile",hex(projectile));e.put("returnedItemEntity",hex(returned));e.put("paidDebitProofSha",paidDebitProofSha);e.put("throwTick",throwTick);
    e.put("dropTick",dropTick);e.put("pickupTick",pickupTick);e.put("selected",selected);e.put("receivedSlot",receivedSlot);
    e.put("beforeInventory",before);e.put("afterInventory",after);e.put("outcome","MISSED_NATIVE_RETURN_PICKUP");
    evidence=Map.copyOf(e);digest=sha(payload());stagePin=sk.getEncoded().clone();witnessPin=wk.getEncoded().clone();
@@ -111,7 +131,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  private record Pickup(Returned returned,class_1799[] before,int selected,long tick){}
  private record Launch(EmptyPokeBallEntity projectile,class_1799 stack,class_1268 hand,int selected,int count,long tick){}
  private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final PokemonEntity target;private final Pokemon original;private final Seat seat;private final SecretKey stageKey,witnessKey;private final FiftyStage33NativeInventory.Witness files;private final Host host;private final class_7822 session;private final class_2535 connection;
- private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private Returned returned;private Pickup pickup;private long hitTick=-1;private boolean closed,spent,failedRoll,returnedContaminated,removalAttempt;private Token terminalToken;private RemovalToken removalToken;
+ private ObservableSubscription<ThrownPokeballHitEvent> hitSub;private ObservableSubscription<PokemonCapturedEvent> capturedSub;private Launch launch,paid;private Returned returned;private Pickup pickup;private long hitTick=-1;private boolean closed,spent,failedRoll,returnedContaminated,removalAttempt;private Token terminalToken;private RemovalToken removalToken;private PaidDebitToken debitToken;
  private ModeCaptureNativeObserver(MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,FiftyStage33NativeInventory.Witness fs,Host h,class_2535 c){server=s;world=w;actor=a;target=p;original=p.getPokemon();seat=q;stageKey=sk;witnessKey=wk;files=fs;host=h;session=a.method_45163();connection=c;}
  public static synchronized ModeCaptureNativeObserver arm(boolean requested,MinecraftServer s,class_3218 w,class_3222 a,PokemonEntity p,Seat q,SecretKey sk,SecretKey wk,FiftyStage33NativeInventory.Witness files,Host h){try{if(!requested||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||a==null||p==null||q==null||h==null||sk==null||wk==null||Arrays.equals(sk.getEncoded(),wk.getEncoded()))return null;var f=class_8609.class.getDeclaredField("field_45013");if(!f.trySetAccessible())return null;var c=(class_2535)f.get(a.field_13987);var existing=ACTIVE.get(s);if(existing!=null&&(existing.size()>=50||existing.values().stream().anyMatch(y->!distinct(y.seat,q))))return null;var x=new ModeCaptureNativeObserver(s,w,a,p,q,sk,wk,files,h,c);if(!x.current()||!x.wild())return null;x.hitSub=CobblemonEvents.THROWN_POKEBALL_HIT.subscribe((Consumer<ThrownPokeballHitEvent>)x::hit);try{x.capturedSub=CobblemonEvents.POKEMON_CAPTURED.subscribe((Consumer<PokemonCapturedEvent>)x::captured);}catch(RuntimeException|LinkageError ex){CobblemonEvents.THROWN_POKEBALL_HIT.unsubscribe(x.hitSub);throw ex;}ACTIVE.computeIfAbsent(s,k->new HashMap<>()).put(q.actor(),x);return x;}catch(Exception|LinkageError denied){return null;}}
  private boolean current()throws Exception{long now=world.method_8510();var f=class_8609.class.getDeclaredField("field_45013");if(closed||!server.method_18854()||!FiftyRegionalAdmission.runtime(server,world)||!f.trySetAccessible()||f.get(actor.field_13987)!=connection||!FiftyRegionalAdmission.actorIdentity(server,world,actor,session,connection)||!seat.actor().equals(actor.method_5667())||!seat.session().equals(session.comp_1085())||!seat.entity().equals(target.method_5667())||!seat.pokemon().equals(original.getUuid())||target.getPokemon()!=original||target.method_37908()!=world||!host.exactRetainedBoundObject(seat,target)||!host.independentModeScope(server,world,seat,now))return false;var q=host.currentPaidSeat(server,world,actor,target,now);var r=host.stageReview(now);return seat.equals(q)&&witness(q,host.witnessTag(q),witnessKey)&&FiftyRegionalAdmission.trustedStage(server,world,seat.scope(),r,host.stageTag(r),stageKey,files,now);}
@@ -179,7 +199,10 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   try{
    if(l!=null&&x.paid==null&&l.tick()==x.world.method_8510()&&l.stack()==i&&l.hand()==hand&&hand==class_1268.field_5808
        &&a.method_31548().field_7545==l.selected()&&a.method_31548().method_5438(l.selected())==i&&a.method_5998(hand)==i
-       &&before==l.count()&&amount==1&&before>0&&i.method_7947()==before-1&&x.current()&&x.projectile(l.projectile()))x.paid=l;
+       &&before==l.count()&&amount==1&&before>0&&i.method_7947()==before-1&&x.current()&&x.projectile(l.projectile())){
+       var token=new PaidDebitToken(x.seat,l.projectile().method_5667(),l.tick(),l.selected(),before,i.method_7947(),x.stageKey,x.witnessKey);
+       x.paid=l;x.debitToken=token;x.host.observedPaidDebit(token);
+   }
   }catch(Exception|LinkageError denied){/* no proof */}
  }
  /** Only the exact native collision that already debited the authorized
@@ -190,7 +213,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
   if(!ModeCaptureSpawnHost.knownNative(s,target))return stock;
   var x=active(p);
   try{return !stock&&x!=null&&!x.closed&&!x.spent&&p.getCaptureState()==EmptyPokeBallEntity.CaptureState.NOT
-      &&target==x.target&&target.getPokemon().isUncatchable()&&x.paid!=null&&x.paid.projectile()==p&&x.hitTick<0
+      &&target==x.target&&target.getPokemon().isUncatchable()&&x.paid!=null&&x.debitToken!=null&&x.paid.projectile()==p&&x.hitTick<0
       &&mixinPath("origins$stockCatchability","method_7454")&&ModeCaptureSpawnHost.exactBound(s,target,x.seat)
       &&x.current()&&x.wild()&&x.projectile(p)&&x.world.method_14190(p.method_5667())==p;
   }catch(Exception|LinkageError denied){return false;}
@@ -224,7 +247,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
    if(!NativeOwnedStorageWitness.sameOwned(flagged,a)||!current())return;
    var b=NativeOwnedStorageWitness.inspectOwned(manager,actor,original,seat.actor(),seat.pokemon(),species).orElse(null);
    if(!NativeOwnedStorageWitness.sameOwned(a,b))return;
-   var t=new Token(seat,paid.projectile().method_5667(),paid.tick(),hitTick,world.method_8510(),a.location().name(),true,stageKey,witnessKey);
+   var t=new Token(seat,paid.projectile().method_5667(),paid.tick(),hitTick,world.method_8510(),a.location().name(),true,debitToken.proofSha(),stageKey,witnessKey);
    spent=true;terminalToken=t;host.outcome(t);
   }catch(Exception|LinkageError denied){/* never fabricate proof */}
  }
@@ -313,7 +336,7 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
    var registry=x.world.method_30349();var beforeSha=ModeCaptureMissInventory.digest(p.before(),p.selected(),registry);
    var afterSha=ModeCaptureMissInventory.digest(after,p.selected(),registry);
    if(beforeSha==null||afterSha==null||beforeSha.equals(afterSha)||!x.current()||!x.wild())return;
-   var token=new MissToken(x.seat,x.paid.projectile().method_5667(),r.id(),x.paid.tick(),r.tick(),p.tick(),p.selected(),index,beforeSha,afterSha,x.stageKey,x.witnessKey);
+   var token=new MissToken(x.seat,x.paid.projectile().method_5667(),r.id(),x.paid.tick(),r.tick(),p.tick(),p.selected(),index,beforeSha,afterSha,x.debitToken.proofSha(),x.stageKey,x.witnessKey);
    // No native credit/refund/second ball. Hold the same slot and deny further
    // throws until new independently reviewed miss-retirement authority exists.
    x.spent=true;x.host.missedPickup(token);
@@ -321,7 +344,8 @@ public final class ModeCaptureNativeObserver implements AutoCloseable {
  }
  private boolean ownedAbsent()throws Exception{var manager=Cobblemon.INSTANCE.getStorage();var a=NativeOwnedStorageWitness.cached(manager,seat.actor());if(a==null||!absent(a))return false;var b=NativeOwnedStorageWitness.cached(manager,seat.actor());return a.same(b)&&absent(b)&&b.same(NativeOwnedStorageWitness.cached(manager,seat.actor()));}
  private boolean absent(NativeOwnedStorageWitness.Stores q){var party=q.party();var pc=q.pc();if(party.toGappyList().size()!=NativeOwnedStorageWitness.PARTY_SLOTS||pc.getBoxes().isEmpty()||pc.getBoxes().size()>NativeOwnedStorageWitness.MAX_PC_BOXES||pc.getBackupStore()==null||pc.getBackupStore().getPokemon().size()>NativeOwnedStorageWitness.MAX_BACKUP||!NativeOwnedStorageWitness.backupClear(pc.getBackupStore().getPokemon(),Pokemon::getUuid,seat.pokemon()))return false;for(int i=0;i<NativeOwnedStorageWitness.PARTY_SLOTS;i++){var p=party.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}int b=0;for(var box:pc.getBoxes()){if(box==null||box.getPc()!=pc||box.getBoxNumber()!=b++)return false;for(int i=0;i<NativeOwnedStorageWitness.PC_BOX_SLOTS;i++){var p=box.get(i);if(p!=null&&(!FiftyRegionalAdmission.real(p.getUuid())||seat.pokemon().equals(p.getUuid())))return false;}}return true;}
- public static void released(PokemonEntity target,EmptyPokeBallEntity p){if(p==null||!mixinPath("origins$released","breakFree$lambda$5"))return;var x=active(p);if(x==null||x.spent||!x.failedRoll||x.paid==null||x.paid.projectile()!=p||target!=x.target)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||p.getCapturingPokemon()!=target||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.BROKEN_FREE||target.getBusyLocks().contains(p)||target.getBeamMode()!=0||!target.getBusyLocks().isEmpty()||!x.ownedAbsent()||!x.current()||!x.wild())return;var t=new Token(x.seat,p.method_5667(),x.paid.tick(),x.hitTick,x.world.method_8510(),"WILD_RELEASED",false,x.stageKey,x.witnessKey);x.spent=true;x.terminalToken=t;x.host.outcome(t);}catch(Exception|LinkageError ignored){}}
+ public static void released(PokemonEntity target,EmptyPokeBallEntity p){if(p==null||!mixinPath("origins$released","breakFree$lambda$5"))return;var x=active(p);if(x==null||x.spent||!x.failedRoll||x.paid==null||x.paid.projectile()!=p||target!=x.target)return;try{if(!x.current()||!x.wild()||!x.projectile(p)||p.getCapturingPokemon()!=target||p.getCaptureState()!=EmptyPokeBallEntity.CaptureState.BROKEN_FREE||target.getBusyLocks().contains(p)||target.getBeamMode()!=0||!target.getBusyLocks().isEmpty()||!x.ownedAbsent()||!x.current()||!x.wild())return;var t=new Token(x.seat,p.method_5667(),x.paid.tick(),x.hitTick,x.world.method_8510(),"WILD_RELEASED",false,x.debitToken.proofSha(),x.stageKey,x.witnessKey);x.spent=true;x.terminalToken=t;x.host.outcome(t);}catch(Exception|LinkageError ignored){}}
+ void reofferPaidDebit(){if(debitToken!=null)try{host.observedPaidDebit(debitToken);}catch(RuntimeException|LinkageError unavailable){/* immutable paid debit retained */}}
  void reofferTerminal(){if(terminalToken!=null)try{host.outcome(terminalToken);}catch(RuntimeException|LinkageError unavailable){/* same opaque proof held */}}
  Token observedTerminal(){return terminalToken;}
  Token failedTerminal(){return terminalToken!=null&&!terminalToken.success()?terminalToken:null;}

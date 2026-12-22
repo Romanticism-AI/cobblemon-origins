@@ -1,0 +1,1200 @@
+{
+  "schema": "origins/regional-tier2-role-weapon-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2",
+      "a": "d8b47f"
+    },
+    "Zapdos": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c",
+      "a": "a9c1bb"
+    },
+    "Moltres": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385",
+      "a": "d8ae8f",
+      "r": "70545a"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "role": "Warrior",
+      "label": "Moraine Field Maul",
+      "identityDraft": "origins_equipment:articuno/moraine_field_maul",
+      "form": "Cold iron rectangular head with stepped snowguard and hardwood haft.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooooo"
+        ],
+        [
+          8,
+          2,
+          "olhlloo"
+        ],
+        [
+          6,
+          3,
+          "oolhhlddo"
+        ],
+        [
+          6,
+          4,
+          "olhhllmdo"
+        ],
+        [
+          6,
+          5,
+          "olhlmmddo"
+        ],
+        [
+          6,
+          6,
+          "oddddddoo"
+        ],
+        [
+          5,
+          7,
+          "owbdo"
+        ],
+        [
+          4,
+          8,
+          "owbdo"
+        ],
+        [
+          3,
+          9,
+          "owbdo"
+        ],
+        [
+          2,
+          10,
+          "obbdo"
+        ],
+        [
+          2,
+          11,
+          "obdo"
+        ],
+        [
+          1,
+          12,
+          "owdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Rogue",
+      "label": "Moraine Trail Blades",
+      "identityDraft": "origins_equipment:articuno/moraine_trail_blades",
+      "form": "Pair of narrow frost-steel blades with swept tips, unornamented pale steel and hide handles.",
+      "runs": [
+        [
+          5,
+          1,
+          "oo.....oo"
+        ],
+        [
+          4,
+          2,
+          "olho...olho"
+        ],
+        [
+          3,
+          3,
+          "olpho..olpho"
+        ],
+        [
+          3,
+          4,
+          "olpho..olpho"
+        ],
+        [
+          3,
+          5,
+          "olhmo..olhmo"
+        ],
+        [
+          3,
+          6,
+          "olhmo..olhmo"
+        ],
+        [
+          2,
+          7,
+          "obbbo..obbbdo"
+        ],
+        [
+          3,
+          8,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          9,
+          "obdo...obdo"
+        ],
+        [
+          2,
+          10,
+          "owdo...owdo"
+        ],
+        [
+          2,
+          11,
+          "obdo...obdo"
+        ],
+        [
+          2,
+          12,
+          "ooo....ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Hunter",
+      "label": "Moraine Longbow",
+      "identityDraft": "origins_equipment:articuno/moraine_longbow",
+      "form": "Tall unbroken longbow, sweeping coldwood arc and light sinew string, wrapped nocks.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooooo"
+        ],
+        [
+          7,
+          2,
+          "oobbbbo"
+        ],
+        [
+          5,
+          3,
+          "oobwbbpo"
+        ],
+        [
+          4,
+          4,
+          "obwbo..po"
+        ],
+        [
+          3,
+          5,
+          "obwbo...po"
+        ],
+        [
+          2,
+          6,
+          "obwbo...po"
+        ],
+        [
+          1,
+          7,
+          "obwbo...po"
+        ],
+        [
+          1,
+          8,
+          "obwbo..po"
+        ],
+        [
+          1,
+          9,
+          "obwbo.po"
+        ],
+        [
+          1,
+          10,
+          "obwopo"
+        ],
+        [
+          1,
+          11,
+          "obopo"
+        ],
+        [
+          1,
+          12,
+          "obpo"
+        ],
+        [
+          1,
+          13,
+          "opo"
+        ],
+        [
+          1,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Mage",
+      "label": "Moraine Field Scepter",
+      "identityDraft": "origins_equipment:articuno/moraine_field_scepter",
+      "form": "Cold steel pronged focus around pale ice prism, wide open crown, reinforced wrapping.",
+      "runs": [
+        [
+          8,
+          1,
+          "oo...oo"
+        ],
+        [
+          8,
+          2,
+          "ob...ho"
+        ],
+        [
+          8,
+          3,
+          "ob.o.ho"
+        ],
+        [
+          8,
+          4,
+          "oboploo"
+        ],
+        [
+          7,
+          5,
+          "oblpldo"
+        ],
+        [
+          6,
+          6,
+          "olplmddo"
+        ],
+        [
+          6,
+          7,
+          "obbbbdo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "obbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "obdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Priest",
+      "label": "Moraine Aid Bell",
+      "identityDraft": "origins_equipment:articuno/moraine_aid_bell",
+      "form": "Long cold ritual bell with ice-gray body, short brass handle and suspended clapper.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          5,
+          2,
+          "obbbbo"
+        ],
+        [
+          5,
+          3,
+          "ob..bo"
+        ],
+        [
+          5,
+          4,
+          "obbbbo"
+        ],
+        [
+          6,
+          5,
+          "obbo"
+        ],
+        [
+          5,
+          6,
+          "olhhmdo"
+        ],
+        [
+          4,
+          7,
+          "olhhllmdo"
+        ],
+        [
+          3,
+          8,
+          "olhhlmmlddo"
+        ],
+        [
+          2,
+          9,
+          "olhhlmmlmddo"
+        ],
+        [
+          1,
+          10,
+          "olhhllllmldddo"
+        ],
+        [
+          1,
+          11,
+          "obbbbbbbbbbbbo"
+        ],
+        [
+          2,
+          12,
+          "oddddddddddo"
+        ],
+        [
+          4,
+          13,
+          "osso..osso"
+        ],
+        [
+          7,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Warrior",
+      "label": "Fulgar Field Maul",
+      "identityDraft": "origins_equipment:zapdos/fulgar_field_maul",
+      "form": "Heavy stormwood hammer head with bronze ferrules and crossed reed binding.",
+      "runs": [
+        [
+          7,
+          1,
+          "oooooooo"
+        ],
+        [
+          5,
+          2,
+          "obppwbppbo"
+        ],
+        [
+          5,
+          3,
+          "obppwbppbo"
+        ],
+        [
+          5,
+          4,
+          "obwwbwbwdo"
+        ],
+        [
+          5,
+          5,
+          "obppwbppdo"
+        ],
+        [
+          7,
+          6,
+          "oobbddoo"
+        ],
+        [
+          6,
+          7,
+          "obwbo"
+        ],
+        [
+          5,
+          8,
+          "obwdo"
+        ],
+        [
+          4,
+          9,
+          "obwdo"
+        ],
+        [
+          3,
+          10,
+          "obwdo"
+        ],
+        [
+          2,
+          11,
+          "obwdo"
+        ],
+        [
+          2,
+          12,
+          "obdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Rogue",
+      "label": "Fulgar Trail Blades",
+      "identityDraft": "origins_equipment:zapdos/fulgar_trail_blades",
+      "form": "Curved bronze hooked pair, asymmetric cutting hook profiles and woven grips.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooo.....oo"
+        ],
+        [
+          2,
+          2,
+          "olppoo...olho"
+        ],
+        [
+          2,
+          3,
+          "olpboo..olhlo"
+        ],
+        [
+          2,
+          4,
+          "omd....olho"
+        ],
+        [
+          2,
+          5,
+          "omlo...omlo"
+        ],
+        [
+          3,
+          6,
+          "omlo..omlo"
+        ],
+        [
+          3,
+          7,
+          "obbo..obbo"
+        ],
+        [
+          4,
+          8,
+          "owo...owo"
+        ],
+        [
+          4,
+          9,
+          "obo...obo"
+        ],
+        [
+          3,
+          10,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          11,
+          "obdo...obdo"
+        ],
+        [
+          3,
+          12,
+          "ooo....ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Hunter",
+      "label": "Fulgar Longbow",
+      "identityDraft": "origins_equipment:zapdos/fulgar_longbow",
+      "form": "Long recurve with broad central bent stave, copper limb ends and thin string.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "oobbbbo"
+        ],
+        [
+          3,
+          3,
+          "obwbo.oo"
+        ],
+        [
+          2,
+          4,
+          "obwbo...po"
+        ],
+        [
+          2,
+          5,
+          "obwbo...po"
+        ],
+        [
+          1,
+          6,
+          "obwbo...po"
+        ],
+        [
+          1,
+          7,
+          "obwbo...po"
+        ],
+        [
+          1,
+          8,
+          "obwbo..po"
+        ],
+        [
+          2,
+          9,
+          "obwbo.po"
+        ],
+        [
+          2,
+          10,
+          "obwopo"
+        ],
+        [
+          3,
+          11,
+          "obopo"
+        ],
+        [
+          3,
+          12,
+          "obpo"
+        ],
+        [
+          4,
+          13,
+          "opo"
+        ],
+        [
+          4,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Mage",
+      "label": "Fulgar Field Scepter",
+      "identityDraft": "origins_equipment:zapdos/fulgar_field_scepter",
+      "form": "Brass storm scepter with an open diamond cage around river-glass and wrapped ash shaft.",
+      "runs": [
+        [
+          10,
+          1,
+          "oo"
+        ],
+        [
+          9,
+          2,
+          "obbo"
+        ],
+        [
+          8,
+          3,
+          "ob..bo"
+        ],
+        [
+          7,
+          4,
+          "ob.a.bo"
+        ],
+        [
+          7,
+          5,
+          "ob.a.bo"
+        ],
+        [
+          6,
+          6,
+          "obapabo"
+        ],
+        [
+          6,
+          7,
+          "obbbdo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "obbdo"
+        ],
+        [
+          1,
+          12,
+          "owbdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Priest",
+      "label": "Fulgar Aid Bell",
+      "identityDraft": "origins_equipment:zapdos/fulgar_aid_bell",
+      "form": "Pair of reed-bronze temple bells suspended from curved yoke, different clapper heights.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          5,
+          2,
+          "obbbbo"
+        ],
+        [
+          5,
+          3,
+          "ob..bo"
+        ],
+        [
+          5,
+          4,
+          "obbbbo"
+        ],
+        [
+          4,
+          5,
+          "obpbbdo"
+        ],
+        [
+          3,
+          6,
+          "obbbbbbdo"
+        ],
+        [
+          2,
+          7,
+          "obbooobbbdo"
+        ],
+        [
+          2,
+          8,
+          "obo.o.ob..o"
+        ],
+        [
+          1,
+          9,
+          "obpbo.obpbo"
+        ],
+        [
+          1,
+          10,
+          "obpmdo.obpmdo"
+        ],
+        [
+          1,
+          11,
+          "obbbdo.obpbo"
+        ],
+        [
+          2,
+          12,
+          "oddo..obbdo"
+        ],
+        [
+          3,
+          13,
+          "oo...odddo"
+        ],
+        [
+          9,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Warrior",
+      "label": "Blackglass Field Maul",
+      "identityDraft": "origins_equipment:moltres/blackglass_field_maul",
+      "form": "Tall squared basalt forge hammer with thick horizontal copper collars and compact dark stone body.",
+      "runs": [
+        [
+          8,
+          1,
+          "ooooooo"
+        ],
+        [
+          7,
+          2,
+          "obppppbo"
+        ],
+        [
+          7,
+          3,
+          "olhmmbdo"
+        ],
+        [
+          7,
+          4,
+          "olmmssdo"
+        ],
+        [
+          7,
+          5,
+          "ommssmdo"
+        ],
+        [
+          7,
+          6,
+          "obppbbdo"
+        ],
+        [
+          6,
+          7,
+          "oobbbdoo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "obdo"
+        ],
+        [
+          2,
+          13,
+          "odo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Rogue",
+      "label": "Blackglass Trail Blades",
+      "identityDraft": "origins_equipment:moltres/blackglass_trail_blades",
+      "form": "Pair of unequal angular obsidian blades, blunt back and copper rivet at tang, visible open gap.",
+      "runs": [
+        [
+          5,
+          1,
+          "oo....oo"
+        ],
+        [
+          4,
+          2,
+          "olmo..olmo"
+        ],
+        [
+          3,
+          3,
+          "olhmo.olhmo"
+        ],
+        [
+          3,
+          4,
+          "olmmo.olmmo"
+        ],
+        [
+          2,
+          5,
+          "olmmdo.olmdo"
+        ],
+        [
+          2,
+          6,
+          "obpmdo..omdo"
+        ],
+        [
+          2,
+          7,
+          "obbbo...obbo"
+        ],
+        [
+          3,
+          8,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          9,
+          "obdo...obdo"
+        ],
+        [
+          3,
+          10,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          11,
+          "obdo...obdo"
+        ],
+        [
+          3,
+          12,
+          "ooo....ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Hunter",
+      "label": "Blackglass Longbow",
+      "identityDraft": "origins_equipment:moltres/blackglass_longbow",
+      "form": "Ashwood D-shaped tall bow with a distinct angular body and copper edge bands.",
+      "runs": [
+        [
+          8,
+          1,
+          "ooooo"
+        ],
+        [
+          6,
+          2,
+          "oobbbbo"
+        ],
+        [
+          4,
+          3,
+          "owbbbo.po"
+        ],
+        [
+          3,
+          4,
+          "owbbo..po"
+        ],
+        [
+          3,
+          5,
+          "obbo...po"
+        ],
+        [
+          2,
+          6,
+          "obbo....po"
+        ],
+        [
+          2,
+          7,
+          "obbo...po"
+        ],
+        [
+          2,
+          8,
+          "obbo...po"
+        ],
+        [
+          2,
+          9,
+          "obbo..po"
+        ],
+        [
+          3,
+          10,
+          "obo.po"
+        ],
+        [
+          3,
+          11,
+          "obopo"
+        ],
+        [
+          3,
+          12,
+          "obpo"
+        ],
+        [
+          4,
+          13,
+          "opo"
+        ],
+        [
+          4,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Mage",
+      "label": "Blackglass Field Scepter",
+      "identityDraft": "origins_equipment:moltres/blackglass_field_scepter",
+      "form": "Forkless prism scepter with broad dark volcanic head, inset copper squared stone and thin shaft.",
+      "runs": [
+        [
+          9,
+          1,
+          "oooo"
+        ],
+        [
+          7,
+          2,
+          "oolhldoo"
+        ],
+        [
+          6,
+          3,
+          "olpmmbddo"
+        ],
+        [
+          6,
+          4,
+          "olpmmsddo"
+        ],
+        [
+          6,
+          5,
+          "obbmmdddo"
+        ],
+        [
+          6,
+          6,
+          "odssdddoo"
+        ],
+        [
+          5,
+          7,
+          "obpbo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "owbdo"
+        ],
+        [
+          1,
+          12,
+          "obbdo"
+        ],
+        [
+          1,
+          13,
+          "owdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Priest",
+      "label": "Blackglass Aid Bell",
+      "identityDraft": "origins_equipment:moltres/blackglass_aid_bell",
+      "form": "Squat heavy forge bell with thick mouth and wide iron grip, copper-inset body.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "omlllmdo"
+        ],
+        [
+          4,
+          3,
+          "om....do"
+        ],
+        [
+          4,
+          4,
+          "ommllmdo"
+        ],
+        [
+          5,
+          5,
+          "obbbbo"
+        ],
+        [
+          3,
+          6,
+          "oobbbddoo"
+        ],
+        [
+          2,
+          7,
+          "obpplmmmbdo"
+        ],
+        [
+          1,
+          8,
+          "obpplmmldddo"
+        ],
+        [
+          1,
+          9,
+          "obpplmmldddo"
+        ],
+        [
+          1,
+          10,
+          "obpllmmbdddo"
+        ],
+        [
+          1,
+          11,
+          "obbbbbbbbbddo"
+        ],
+        [
+          1,
+          12,
+          "odddddddddddo"
+        ],
+        [
+          3,
+          13,
+          "ossso.osdo"
+        ],
+        [
+          6,
+          14,
+          "ooo"
+        ]
+      ]
+    }
+  ]
+}

@@ -108,14 +108,27 @@ final class GuardianMultiEvidence {
     private boolean retired;
     GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
     private boolean current(){
+        if(!(host instanceof GuardianMultiRoster.Authority authority)||prepared==null||
+            !currentLead(prepared.first(),reserve==null?null:reserve.first())||!currentLead(prepared.second(),reserve==null?null:reserve.second()))return false;
         return reserve!=null&&reserve.expires().isAfter(Instant.now())&&reserve.world().method_8503().method_18854()
             &&reserve.world().method_8503().method_3860()&&reserve.world().method_8503().method_3828()
             &&reserve.world().method_8503().method_30002()==reserve.world()
             &&class_1937.field_25179.equals(reserve.world().method_27983())
-            &&host.current(reserve)&&reserve.first().player().method_37908()==reserve.world()
+            &&host.current(reserve)&&authority.approvedLeadWithinCurrent(reserve,prepared.first())&&authority.approvedLeadWithinCurrent(reserve,prepared.second())
+            &&reserve.first().player().method_37908()==reserve.world()
             &&reserve.second().player().method_37908()==reserve.world()
             &&reserve.world().method_8503().method_3760().method_14602(reserve.first().player().method_5667())==reserve.first().player()
             &&reserve.world().method_8503().method_3760().method_14602(reserve.second().player().method_5667())==reserve.second().player();
+    }
+    private static boolean currentLead(GuardianMultiRoster.Lead lead,Seat seat){
+        if(lead==null||seat==null||lead.seat()!=seat||lead.mon()==null||lead.store()==null||seat.player()==null)return false;
+        var mon=lead.mon();var p=seat.player();
+        if(!GuardianMultiRoster.alphaLeadLevel(mon.getLevel())||mon.isBattleClone()||mon.getSpecies()==null||
+            mon.getForm()!=mon.getSpecies().getStandardForm()||!p.method_5667().equals(mon.getOwnerUUID())||
+            !lead.store().getPlayerUUID().equals(p.method_5667())||com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(p)!=lead.store())return false;
+        int count=0;
+        for(var owned:lead.store())if(owned!=null&&owned.getUuid().equals(mon.getUuid())){if(owned!=mon)return false;count++;}
+        return count==1;
     }
     static boolean wild(Specimen s,class_3218 world,String profile) {return wild(s,world,profile,GuardianMultiArena.ROOM_ONLY);}
     static boolean wild(Specimen s,class_3218 world,String profile,GuardianMultiArena.Scope scope) {

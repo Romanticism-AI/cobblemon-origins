@@ -15,6 +15,7 @@ from fifty_spawn_worker import root_safe,publish_ack
 from receipt_spool import finger
 from mode_ordinary_spawn_ack import signed_ack as ordinary_ack
 from mode_capture_spawn_ack import signed_ack as capture_ack
+from mode_capture_stock_join import CaptureStockOutcome
 
 P='SAFE_NATIVE_SPAWN_PREPARE';CP='SAFE_NATIVE_CAPTURE_PREPARE';B='EXACT_NATIVE_ADD_AND_LOAD'
 CLAIM='FIRST_NATIVE_ENGAGEMENT';START='ACTUAL_NATIVE_BATTLE_ACCEPTED';TERM='EXACT_NATIVE_TERMINAL'
@@ -27,9 +28,9 @@ PREP=frozenset((P,CP))
 MAX=8192
 @dataclass(frozen=True)
 class NativeEnvelope:
-    kind:str;scope:dict;fields:dict;native:bytes;regional:bytes|None;regional_tag:bytes|None;ball:bytes|None;ball_tag:bytes|None
+    kind:str;scope:dict;fields:dict;native:bytes;regional:bytes|None;regional_tag:bytes|None;ball:bytes|None;ball_tag:bytes|None;capture_evidence:dict|None
     def opaque(self):
-        return OutcomeEnvelope(self.native) if self.kind in OUTCOMES else ModeEnvelope(self.native,self.regional,self.regional_tag,self.ball,self.ball_tag)
+        return CaptureStockOutcome(OutcomeEnvelope(self.native),self.capture_evidence) if self.kind in (CAPTURED,FAILED) else OutcomeEnvelope(self.native) if self.kind in OUTCOMES else ModeEnvelope(self.native,self.regional,self.regional_tag,self.ball,self.ball_tag)
 
 def read(root,serial):
     parent=root_safe(root);require(type(serial) is str and bool(re.fullmatch(r'[a-f0-9]{64}',serial)),'invalid native V2 serial')
@@ -47,7 +48,9 @@ def read(root,serial):
     finally:os.close(d)
     try:
         r=json.loads(raw)
-        require(canonical(r)==raw and set(r)=={'kind','scope','fields','nativeTag','regionalPayload','regionalTag','ballPayload','ballTag'}
+        capture=r.get('kind') in (CAPTURED,FAILED)
+        expected={'kind','scope','fields','nativeTag','regionalPayload','regionalTag','ballPayload','ballTag'}|({'captureEvidence'} if capture else set())
+        require(canonical(r)==raw and set(r)==expected and (not capture or type(r['captureEvidence']) is dict)
                 and r['kind'] in PHASE and type(r['scope']) is dict and type(r['fields']) is dict,'wrong exact mode-V2 envelope')
         def decode(name):
             v=r[name]
@@ -58,7 +61,7 @@ def read(root,serial):
         require(type(n) is bytes and len(n)==32 and ((reg is None)==(rt is None)) and ((ball is None)==(bt is None))
                 and (rt is None or len(rt)==32) and (bt is None or len(bt)==32),'incomplete native V2 seals')
         if r['kind'] in OUTCOMES:require(reg is None and ball is None,'outcome must use independent exact native key only')
-        return NativeEnvelope(r['kind'],r['scope'],r['fields'],n,reg,rt,ball,bt)
+        return NativeEnvelope(r['kind'],r['scope'],r['fields'],n,reg,rt,ball,bt,r.get('captureEvidence'))
     except (ValueError,TypeError,KeyError,UnicodeError) as e:raise Refused('invalid source mode V2 envelope') from e
 
 def ack_payload(k,serial,ctx,sc,e):
@@ -70,6 +73,7 @@ class ModeV2Worker:
         keys=ledger.outcomes.keys+(ledger.authority._native,ledger.authority._regional,ledger.authority._ball)
         if ledger.outcomes.ordinary_saved is not None:keys+=ledger.outcomes.ordinary_saved.keys
         if ledger.outcomes.capture_saved is not None:keys+=ledger.outcomes.capture_saved.keys
+        if ledger.outcomes.capture_stock is not None:keys+=ledger.outcomes.capture_stock.keys
         require(all(type(k) is bytes and len(k)==32 and any(k) for k in (lifecycle_ack_key,ledger_ack_key))
                 and len(set(keys+(lifecycle_ack_key,ledger_ack_key)))==len(keys)+2,'independent V2 lifecycle and durable ledger ACK keys')
         root_safe(root);self.ledger=ledger;self.root=root;self.lifecycle=lifecycle_ack_key;self.ledger_ack=ledger_ack_key
@@ -82,6 +86,7 @@ class ModeV2Worker:
                 'cross-mode receipt is not admitted')
         if e['mode']==ORDINARY:
             require(all(k0 in e and e[k0] is None for k0 in ('capture_actor','capture_session','ball_reservation')),'ordinary receipt falsely includes paid capture')
+        if k in (CAPTURED,FAILED):require(pop.outcomes.capture_stock is not None,'actual independently durable paid native stock terminal join required')
         auth=pop.outcomes if k in OUTCOMES else pop.authority
         o=x.opaque();a=auth.review(k,pop.scope,e,o)
         require(a is not None and a.serial==serial,'actual source HMAC/serial mismatch')
@@ -141,6 +146,7 @@ class ModeV2Worker:
                 r=pop.db.execute('SELECT slot,generation,actor,started_tick FROM battles WHERE battle=?',(e['battle'],)).fetchone()
                 require(r is not None and tuple(r)==(slot,gen,e['actor'],e['event_tick']),'actual durable ordinary start missing')
             elif k in OUTCOMES:
+                if k in (CAPTURED,FAILED):pop._require_retained_stock(pop.db,g)
                 require(g['terminal_serial']==serial and g['terminal_context']==canonical(e).decode()
                         and g['terminal_tick']==e['event_tick'] and g['terminal_actor']==e['actor'] and g['terminal_session']==e['session']
                         and g['phase'] in ('TERMINAL','RETIRED'),'actual immutable native terminal missing')

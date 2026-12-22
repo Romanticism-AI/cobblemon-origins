@@ -1,0 +1,456 @@
+{
+  "archiveSHA256": "76b0133c10273e1dfb0a71b54eb6e65d66365959f33125cb3561407405357361",
+  "basicIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "428d33a29779f0d2b0c487aa42ea51f787de020fc0d7af57d2d19bd269617bef",
+  "conceptOnly": true,
+  "equippedModelAvailable": false,
+  "items": {
+    "origins_equipment:articuno/iceglass_keeper_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "d654238dd2d33bdee27f90cf60549b1bc62b292b7615df5d391ea2a77240c8df",
+      "customModelData": null,
+      "label": "Iceglass Keeper Pendant",
+      "opaquePixels": 78,
+      "physicalForm": "Silver linked necklace suspending a narrow pointed iceglass prism between two cold iron shoulders.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_realm_relic": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "5f4c80cc160b230526c10348d55ad86aeb0e73ddfa9e1a55f480f2b918e0e6d6",
+      "customModelData": null,
+      "label": "Iceglass Realm Relic",
+      "opaquePixels": 107,
+      "physicalForm": "Small stylized glacier wing shrine fragment: wide wings, blue central prism and basal mount.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9d7b09baa1324470661175be7e226ffb72e1451fb6e34f8c13adfaaf06e55e1c",
+      "customModelData": null,
+      "label": "Iceglass Sentinel Ring",
+      "opaquePixels": 92,
+      "physicalForm": "Three-lobed cold iron band with two opposed silver studs and no great signet crown, broad aperture.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "bd8c9df9089a96ac9598a15996894c004a6b73696dc9a12a1880562e932d541b",
+      "customModelData": null,
+      "label": "Iceglass Vanguard Seal",
+      "opaquePixels": 107,
+      "physicalForm": "High winged silver signet with a broad angular pale ice prism, narrow oval shank.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_shield": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "7bbe70d4fccb19d8079c09a9db16ef4076d3a3fb8afca4f411ffe2f9540de647",
+      "customModelData": null,
+      "label": "Iceglass Warden Shield",
+      "opaquePixels": 148,
+      "physicalForm": "Tall winged coldsteel kite shield with ice-blue spinal motif, pointed base and raised guards.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "dc3271d6966bc74735edf262b540dd542ed4cfd6ae37b448d48a33afbad9ae64",
+      "customModelData": null,
+      "label": "Ashen Keeper Pendant",
+      "opaquePixels": 105,
+      "physicalForm": "Short square copper chain links carrying an angular obsidian tablet, copper inlaid diagonal.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_realm_relic": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "287b43b4b1ebfb9e845e4380f8b899320eb427d3229ba03a266028ed31d80983",
+      "customModelData": null,
+      "label": "Ashen Realm Relic",
+      "opaquePixels": 116,
+      "physicalForm": "Copper volcanic sun fragment with four uneven flared basalt rays and central fireglass stone.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "e01bd6188186466cabfd35e7fb97b48c2afb824178b1843cd304a9c1c3f28223",
+      "customModelData": null,
+      "label": "Ashen Sentinel Ring",
+      "opaquePixels": 106,
+      "physicalForm": "Bent dark iron octagonal band with thick copper corner guards and a square finger aperture.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8b07d111ee676df0961ad2cb5c6784c8dcd3149656bc54845e9ded118bb453d5",
+      "customModelData": null,
+      "label": "Ashen Vanguard Seal",
+      "opaquePixels": 107,
+      "physicalForm": "Heavy square copper signet with cut blackglass gem, raised angular dark crown.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_shield": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "e1fae6bd08dc2a56f93498de284efde471de042b0b2336a5c54706e8ca812626",
+      "customModelData": null,
+      "label": "Ashen Warden Shield",
+      "opaquePixels": 174,
+      "physicalForm": "Heavy squared tower shield with copper corner ribs, dark basalt body, stepped pointed lower guard.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "088c0077786c1caec39253bd3441344c264ef6bfcb04f9391d5231105f51602b",
+      "customModelData": null,
+      "label": "Thunderhead Keeper Pendant",
+      "opaquePixels": 96,
+      "physicalForm": "Broad bronze braided storm cord carrying a horizontal weathered stormglass bar and engraved cap.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_realm_relic": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "5e792f541233db0b30d3c70eab4f52900d489b05f38816183150df62d0cfa018",
+      "customModelData": null,
+      "label": "Thunderhead Realm Relic",
+      "opaquePixels": 101,
+      "physicalForm": "Original bronze wind vane fragment with two asymmetric wing vanes and hanging stormglass tassel.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ca03945b0adf9ed672217961b6432112ae0769ef527df2cf560772cb0b799f04",
+      "customModelData": null,
+      "label": "Thunderhead Sentinel Ring",
+      "opaquePixels": 90,
+      "physicalForm": "Wide elliptical weathered metal ring with angled shoulders and two parallel bronze edge bands.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4bc16eb27b5a1b371c2256c3cf0d577b08379f9439a827f4fe119cc5aa73d47c",
+      "customModelData": null,
+      "label": "Thunderhead Vanguard Seal",
+      "opaquePixels": 92,
+      "physicalForm": "Oval brassy signet with a forked crest and small leaf-green jewel, narrow shank.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_shield": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "cbc2935727a944c56e11744119ce398f0f72e7a2472e429db2a05b80ea56ba39",
+      "customModelData": null,
+      "label": "Thunderhead Warden Shield",
+      "opaquePixels": 142,
+      "physicalForm": "Brass-rimmed stormguard round shield with broad stormglass crescent and a prominent central boss.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 3
+    }
+  },
+  "manualSHA256": "e6969ecb09e3dbac014fa05aa5b9838dbe8ef18bcba44a9f2eff8d3d143ee427",
+  "modelCodesAssigned": false,
+  "mounted": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "priorTierShapeMetrics": [
+    {
+      "maximumShiftedJaccard": 0.791667,
+      "realm": "Articuno",
+      "slot": "necklace",
+      "tier2": "Moraine Road Pendant",
+      "tier3": "Iceglass Keeper Pendant"
+    },
+    {
+      "maximumShiftedJaccard": 0.728814,
+      "realm": "Articuno",
+      "slot": "ring_offense",
+      "tier2": "Moraine Venture Band",
+      "tier3": "Iceglass Vanguard Seal"
+    },
+    {
+      "maximumShiftedJaccard": 0.739583,
+      "realm": "Articuno",
+      "slot": "ring_defense",
+      "tier2": "Moraine Watch Ring",
+      "tier3": "Iceglass Sentinel Ring"
+    },
+    {
+      "maximumShiftedJaccard": 0.58209,
+      "realm": "Articuno",
+      "slot": "relic",
+      "tier2": "Moraine Survey Charm",
+      "tier3": "Iceglass Realm Relic"
+    },
+    {
+      "maximumShiftedJaccard": 0.773585,
+      "realm": "Articuno",
+      "slot": "shield",
+      "tier2": "Moraine Trail Guard",
+      "tier3": "Iceglass Warden Shield"
+    },
+    {
+      "maximumShiftedJaccard": 0.811321,
+      "realm": "Zapdos",
+      "slot": "necklace",
+      "tier2": "Fulgar Road Pendant",
+      "tier3": "Thunderhead Keeper Pendant"
+    },
+    {
+      "maximumShiftedJaccard": 0.614679,
+      "realm": "Zapdos",
+      "slot": "ring_offense",
+      "tier2": "Fulgar Venture Band",
+      "tier3": "Thunderhead Vanguard Seal"
+    },
+    {
+      "maximumShiftedJaccard": 0.596154,
+      "realm": "Zapdos",
+      "slot": "ring_defense",
+      "tier2": "Fulgar Watch Ring",
+      "tier3": "Thunderhead Sentinel Ring"
+    },
+    {
+      "maximumShiftedJaccard": 0.666667,
+      "realm": "Zapdos",
+      "slot": "relic",
+      "tier2": "Fulgar Survey Charm",
+      "tier3": "Thunderhead Realm Relic"
+    },
+    {
+      "maximumShiftedJaccard": 0.92517,
+      "realm": "Zapdos",
+      "slot": "shield",
+      "tier2": "Fulgar Trail Guard",
+      "tier3": "Thunderhead Warden Shield"
+    },
+    {
+      "maximumShiftedJaccard": 0.857143,
+      "realm": "Moltres",
+      "slot": "necklace",
+      "tier2": "Blackglass Road Pendant",
+      "tier3": "Ashen Keeper Pendant"
+    },
+    {
+      "maximumShiftedJaccard": 0.866071,
+      "realm": "Moltres",
+      "slot": "ring_offense",
+      "tier2": "Blackglass Venture Band",
+      "tier3": "Ashen Vanguard Seal"
+    },
+    {
+      "maximumShiftedJaccard": 0.761062,
+      "realm": "Moltres",
+      "slot": "ring_defense",
+      "tier2": "Blackglass Watch Ring",
+      "tier3": "Ashen Sentinel Ring"
+    },
+    {
+      "maximumShiftedJaccard": 0.804878,
+      "realm": "Moltres",
+      "slot": "relic",
+      "tier2": "Blackglass Survey Charm",
+      "tier3": "Ashen Realm Relic"
+    },
+    {
+      "maximumShiftedJaccard": 0.936782,
+      "realm": "Moltres",
+      "slot": "shield",
+      "tier2": "Blackglass Trail Guard",
+      "tier3": "Ashen Warden Shield"
+    }
+  ],
+  "priorTierSourceSHA256": "3bced793eaef973a2e4de065c25a99e8c754ba298fe3e3223d193ed9f295f59e",
+  "sameSlotShapeMetrics": [
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.74,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.71028,
+      "slot": "necklace"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.844037,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.730435,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.798319,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.644628,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.685185,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.8,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.689655,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.637795,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.664179,
+      "slot": "relic"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.736,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.8125,
+      "slot": "shield"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.850575,
+      "slot": "shield"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.816092,
+      "slot": "shield"
+    },
+    {
+      "a": "Articuno",
+      "b": "Articuno",
+      "maximumShiftedJaccard": 0.617886,
+      "slot": "ring_offense_defense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.444444,
+      "slot": "ring_offense_defense"
+    },
+    {
+      "a": "Moltres",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.664062,
+      "slot": "ring_offense_defense"
+    }
+  ],
+  "schema": "origins/regional-tier3-accessory-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "entity/shield_base": "bcaa12353fec79542459ad2161081f61919a358887eb4ffc8b7c021aee869edd",
+    "item/amethyst_shard": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+    "item/bone": "f5f2a37e7466f2983c00550874a2a94d2d006eae52b0e73acb722fadeb9bdb3b",
+    "item/clock_00": "52652043a299f6d27da9229f1ccadd64e94018e6126c0bb2cbdf283bec114d87",
+    "item/compass_16": "0b14eabd82b84a1273057baac58cff50279329e15260b16b711e5a49ffdc56a4",
+    "item/copper_ingot": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+    "item/iron_ingot": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+    "item/lead": "8970ef231b71a4aec68b56d77d4bab27d69fdeb59e4a5faa6c837c3ccc9f87a5",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "visualApproval": false
+}

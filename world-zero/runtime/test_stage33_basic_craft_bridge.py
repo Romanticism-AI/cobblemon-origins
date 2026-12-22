@@ -55,6 +55,24 @@ class Test(unittest.TestCase):
         self.assertEqual(self.b.accept(p,raw,tag)[:2],('replay','replay'));self.assertEqual(len(self.j.held_xp(u(3))),1)
         q,v,raw2,tag2=self.plan(7,8,2,p.observed+1,'d','c');self.b.prepare(q,v,q.observed);self.b.dispatch(q,v,q.observed);self.b.accept(q,raw2,tag2)
         self.assertEqual(self.j.held_xp(u(3))[1][3:],(3,0,'HELD'))
+    def test_native_profession_xp_read_projection(self):
+        from stage33_basic_profession_progress import project
+        p,m,raw,tag=self.plan();self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed)
+        self.h.durable=False
+        with self.assertRaises(Refused):self.b.accept(p,raw,tag)
+        waiting=project(self.b,p.owner);self.assertEqual((waiting.xp,waiting.waiting_release),((0,0,0),1))
+        self.h.durable=True;self.b.accept(p,raw,tag)
+        one=project(self.b,p.owner);self.assertEqual((one.xp,one.released_paid,one.waiting_release),((6,0,0),1,0))
+        self.assertEqual(one,project(self.b,p.owner))
+        q,v,raw2,tag2=self.plan(7,8,2,p.observed+1,'d','c');self.b.prepare(q,v,q.observed);self.b.dispatch(q,v,q.observed);self.b.accept(q,raw2,tag2)
+        two=project(self.b,p.owner);self.assertEqual((two.xp,two.levels_from_basic_only,two.released_paid),((9,0,0),(1,1,1),2))
+        self.assertNotEqual(one.evidence_sha,two.evidence_sha)
+        self.assertEqual(project(self.b,str(u(9))).xp,(0,0,0))
+        self.j._db.execute("UPDATE basic_craft_paid_xp SET amount=99 WHERE nonce=?",(u(7).hex,))
+        with self.assertRaises(Refused):project(self.b,p.owner)
+        self.j._db.execute("UPDATE basic_craft_paid_xp SET amount=3 WHERE nonce=?",(u(7).hex,))
+        self.s.db.execute("UPDATE owner_operation SET tag=? WHERE nonce=?",(b'a'*32,str(u(7))))
+        with self.assertRaises(Refused):project(self.b,p.owner)
     def test_refuses_wrong_owner_and_file_reuse(self):
         p,m,raw,tag=self.plan();self.b.prepare(p,m,p.observed);self.b.dispatch(p,m,p.observed)
         with self.assertRaises(Refused):self.b.accept(p,raw,b'k'*32)

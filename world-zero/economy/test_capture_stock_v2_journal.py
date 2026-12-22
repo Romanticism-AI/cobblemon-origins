@@ -36,14 +36,19 @@ class V2FenceHost(FenceHost):
   if s.plan.lane=='CAPTURE_STOCK':return s==self.ledger.durable_stock_v2(s.plan)
   return super().independently_durable_lane_commit(s)
 class V2Test(unittest.TestCase):
+ ledger_cls=CaptureSupplyV2;host_cls=V2Host;extra_keys=()
+ def extra_args(self,temp):return self.extra_keys
+ def before_start_throw(self,j,host,p,scope):pass
+ def after_first_throw(self,f,j,host,scope,rev,tag,settle_tag):pass
+ def after_final(self,j,host,nodes,start,finish):pass
  def test_complete_earned_stock_pair_continuation_and_throw(self):
   setup=BarterTest();setup.setUp();reg=setup.reg;keys=setup.keys;coordinator=setup.coordinator
-  stock=b'v'*32;throw_key=b't'*32;host=V2Host(reg,stock);fh=V2FenceHost();rev={id(1):0,id(2):0}
+  stock=b'v'*32;throw_key=b't'*32;host=self.host_cls(reg,stock);fh=V2FenceHost();rev={id(1):0,id(2):0}
   with TemporaryDirectory() as temp:
    fp=Path(temp)/'fence';sp=Path(temp)/'stock'
    def reopen(create=False):
     f=OwnerFenceJournal(fp,reg.world,id(100),keys,coordinator,fh)
-    j=CaptureSupplyV2(sp,setup.review,reg,f,setup.native_key,stock,throw_key,create=create);fh.ledger=j
+    j=self.ledger_cls(sp,setup.review,reg,f,setup.native_key,stock,throw_key,*self.extra_args(temp),create=create);fh.ledger=j
     return f,j
    f,j=reopen(True)
    def tag(p):return digest(keys[p.lane],FENCE_DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
@@ -87,7 +92,7 @@ class V2Test(unittest.TestCase):
     if throw:
      evidence=j.durable_paid_throw(scope);self.assertEqual(evidence.receipt,s.receipt)
      seat=host.projected.seat;actual=host.throw
-     token=dict(scope=CaptureStageScope(UUID(scope.deployment),UUID(scope.world)).fields(),slot=seat.slot,generation=seat.generation,actor=UUID(scope.owner).hex,session=UUID(scope.session).hex,entity=UUID(actual.nativeOriginal).hex,pokemon=UUID(actual.pokemon).hex,ballReservation=UUID(scope.nonce).hex,paidBallProofSha=seat.paidBallProofSha,unitFingerprint=seat.modeUnitFingerprint,ballItem=BALL,witness=seat.modeWitness,projectile=UUID(actual.projectile).hex,throwTick=actual.actualTick,hitTick=actual.actualTick+4,eventTick=actual.actualTick+20,outcome='CAPTURED')
+     token=dict(scope=CaptureStageScope(UUID(scope.deployment),UUID(scope.world)).fields(),slot=seat.slot,generation=seat.generation,actor=UUID(scope.owner).hex,session=UUID(scope.session).hex,entity=UUID(actual.nativeOriginal).hex,pokemon=UUID(actual.pokemon).hex,ballReservation=UUID(scope.nonce).hex,paidBallProofSha=seat.paidBallProofSha,unitFingerprint=seat.modeUnitFingerprint,ballItem=BALL,witness=seat.modeWitness,projectile=UUID(actual.projectile).hex,paidDebitProofSha=actual.independentNativeProof,throwTick=actual.actualTick,hitTick=actual.actualTick+4,eventTick=actual.actualTick+20,outcome='CAPTURED')
      self.assertTrue(evidence.matches_native_token(token))
      self.assertFalse(evidence.matches_native_token(dict(token,projectile=UUID(id(999)).hex)))
      self.assertFalse(evidence.matches_native_token(dict(token,throwTick=actual.actualTick+1)))
@@ -135,18 +140,20 @@ class V2Test(unittest.TestCase):
     host.projected=replace(host.projected,entity=id(405))
     with self.assertRaises(ValueError):j.bind_paid_throw_target(host,req.nonce,scope,host.projected)
     host.projected=replace(host.projected,entity=id(402));f.start(scope,tag(scope),req.tick)
-    host.throw=ThrowStarted(req.nonce,id(401),id(402),id(403),2301,'a'*64);j.start_throw(host,req.nonce)
+    host.throw=ThrowStarted(req.nonce,id(401),id(402),id(403),2301,'a'*64);self.before_start_throw(j,host,p,scope);j.start_throw(host,req.nonce)
     with self.assertRaises(PermissionError):j.recover_throw(host,req.nonce)
     finish(p,'ball_throw',scope,2301,slot,throw=True,restart=True)
     self.assertEqual(j.owner(id(1))[3],(0,0,0,3));self.assertEqual(j.owner(id(2))[3],(0,0,0,4))
+    self.after_first_throw(f,j,host,scope,rev,tag,settle_tag)
     slot=next(i for i,c in enumerate(host.state[id(2)].cells[:9]) if c is not None and c.item==BALL)
     req=ThrowRequest(id(410),id(2),reg.world,'Articuno',id(22),slot,2400)
     p,_,_=j.reserve_throw(host,req);scope=start(p,req.session,req.tick,False)
     host.projected=Binding(seat,id(411),id(412));j.bind_paid_throw_target(host,req.nonce,scope,host.projected);f.start(scope,tag(scope),req.tick)
-    host.throw=ThrowStarted(req.nonce,id(413),id(414),id(412),2401,'a'*64)
+    host.throw=ThrowStarted(req.nonce,id(413),id(414),id(412),2401,'a'*64);self.before_start_throw(j,host,p,scope)
     with self.assertRaises(ValueError):j.start_throw(host,req.nonce)
     self.assertEqual(f.outstanding(id(2))[1],'quarantined');self.assertEqual(j.owner(id(2))[3],(0,0,0,4))
     host.throw=replace(host.throw,nativeOriginal=id(411))
     with self.assertRaises(ValueError):j.start_throw(host,req.nonce)
+    self.after_final(j,host,nodes,start,finish)
    finally:j.close();f.close()
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,1155 @@
+{
+  "schema": "origins/regional-tier2-accessory-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2",
+      "a": "d8b47f"
+    },
+    "Zapdos": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c",
+      "a": "a9c1bb"
+    },
+    "Moltres": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385",
+      "a": "d8ae8f",
+      "r": "70545a"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "slot": "necklace",
+      "label": "Moraine Road Pendant",
+      "identityDraft": "origins_equipment:articuno/moraine_road_pendant",
+      "affixGroup": null,
+      "form": "Open loop leather cord, frosted lodestone compass pendant, silver rim.",
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          2,
+          2,
+          "owoo....oowo"
+        ],
+        [
+          2,
+          3,
+          "owoo....owwo"
+        ],
+        [
+          2,
+          4,
+          "owbo....owbo"
+        ],
+        [
+          3,
+          5,
+          "owo....owo"
+        ],
+        [
+          4,
+          6,
+          "obo..obo"
+        ],
+        [
+          5,
+          7,
+          "oboobo"
+        ],
+        [
+          5,
+          8,
+          "oobboo"
+        ],
+        [
+          4,
+          9,
+          "odhllmdo"
+        ],
+        [
+          4,
+          10,
+          "olpmlmdo"
+        ],
+        [
+          4,
+          11,
+          "olpplmdo"
+        ],
+        [
+          4,
+          12,
+          "omlmlddo"
+        ],
+        [
+          5,
+          13,
+          "obbbdo"
+        ],
+        [
+          6,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "ring",
+      "label": "Moraine Venture Band",
+      "identityDraft": "origins_equipment:articuno/moraine_venture_band",
+      "affixGroup": "ring_offense",
+      "form": "Wide icy silver signet band with angular pale cut stone and hollow finger aperture.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          4,
+          2,
+          "oolhldoo"
+        ],
+        [
+          3,
+          3,
+          "olphhlmddo"
+        ],
+        [
+          3,
+          4,
+          "olpllmlddo"
+        ],
+        [
+          3,
+          5,
+          "obbbbbbddo"
+        ],
+        [
+          3,
+          6,
+          "ooo....odo"
+        ],
+        [
+          2,
+          7,
+          "omo......odo"
+        ],
+        [
+          2,
+          8,
+          "omo......odo"
+        ],
+        [
+          2,
+          9,
+          "omo......odo"
+        ],
+        [
+          3,
+          10,
+          "olo....oldo"
+        ],
+        [
+          3,
+          11,
+          "omoo..ooddo"
+        ],
+        [
+          4,
+          12,
+          "olllmlddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "ring",
+      "label": "Moraine Watch Ring",
+      "identityDraft": "origins_equipment:articuno/moraine_watch_ring",
+      "affixGroup": "ring_defense",
+      "form": "Slender angled oval cold iron watch ring with simple etched blue-gray shoulder, no signet stone.",
+      "runs": [
+        [
+          6,
+          2,
+          "oooooo"
+        ],
+        [
+          4,
+          3,
+          "oollllodo"
+        ],
+        [
+          3,
+          4,
+          "oloo..oodo"
+        ],
+        [
+          2,
+          5,
+          "omo....odo"
+        ],
+        [
+          2,
+          6,
+          "omo.....odo"
+        ],
+        [
+          2,
+          7,
+          "omo.....odo"
+        ],
+        [
+          3,
+          8,
+          "omo....oldo"
+        ],
+        [
+          3,
+          9,
+          "omo...oldo"
+        ],
+        [
+          4,
+          10,
+          "omoooodo"
+        ],
+        [
+          5,
+          11,
+          "olmmldo"
+        ],
+        [
+          6,
+          12,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "relic",
+      "label": "Moraine Survey Charm",
+      "identityDraft": "origins_equipment:articuno/moraine_survey_charm",
+      "affixGroup": null,
+      "form": "Small engraved folded map tablet with copper pin and blue compass motif.",
+      "runs": [
+        [
+          5,
+          1,
+          "ooooo"
+        ],
+        [
+          4,
+          2,
+          "obbbbo"
+        ],
+        [
+          4,
+          3,
+          "obbbbo"
+        ],
+        [
+          3,
+          4,
+          "oolhldooo"
+        ],
+        [
+          2,
+          5,
+          "olhhlmmlddo"
+        ],
+        [
+          2,
+          6,
+          "olhpdmmlddo"
+        ],
+        [
+          3,
+          7,
+          "olppllddo"
+        ],
+        [
+          3,
+          8,
+          "olpmlmddo"
+        ],
+        [
+          3,
+          9,
+          "omlmlmddo"
+        ],
+        [
+          3,
+          10,
+          "ommmlmddo"
+        ],
+        [
+          3,
+          11,
+          "obbbbbddo"
+        ],
+        [
+          4,
+          12,
+          "obbbddo"
+        ],
+        [
+          5,
+          13,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "shield",
+      "label": "Moraine Trail Guard",
+      "identityDraft": "origins_equipment:articuno/moraine_trail_guard",
+      "affixGroup": null,
+      "form": "Tall elongated oak shield with cold-iron cap, slender diamond boss and reinforced spine.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          3,
+          2,
+          "oolhlmddoo"
+        ],
+        [
+          2,
+          3,
+          "olhhmwlmdddo"
+        ],
+        [
+          2,
+          4,
+          "ommlwwmmlddo"
+        ],
+        [
+          2,
+          5,
+          "omwbwbbwlddo"
+        ],
+        [
+          2,
+          6,
+          "omwbplbwlddo"
+        ],
+        [
+          2,
+          7,
+          "omwpmlpwlddo"
+        ],
+        [
+          2,
+          8,
+          "omwbplbwlddo"
+        ],
+        [
+          2,
+          9,
+          "omwbwbbwlddo"
+        ],
+        [
+          3,
+          10,
+          "omwwwlddo"
+        ],
+        [
+          3,
+          11,
+          "omwwwldo"
+        ],
+        [
+          4,
+          12,
+          "omwlddo"
+        ],
+        [
+          5,
+          13,
+          "omlldo"
+        ],
+        [
+          6,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "necklace",
+      "label": "Fulgar Road Pendant",
+      "identityDraft": "origins_equipment:zapdos/fulgar_road_pendant",
+      "affixGroup": null,
+      "form": "Braided ochre rain cord ending in a green flattened river-glass bead held by brass bands.",
+      "runs": [
+        [
+          2,
+          1,
+          "oo........oo"
+        ],
+        [
+          2,
+          2,
+          "obo......obo"
+        ],
+        [
+          2,
+          3,
+          "obo......obo"
+        ],
+        [
+          3,
+          4,
+          "owo....owo"
+        ],
+        [
+          3,
+          5,
+          "obo....obo"
+        ],
+        [
+          4,
+          6,
+          "obo..obo"
+        ],
+        [
+          5,
+          7,
+          "oboobo"
+        ],
+        [
+          6,
+          8,
+          "obbo"
+        ],
+        [
+          4,
+          9,
+          "oobbbboo"
+        ],
+        [
+          3,
+          10,
+          "omhllmlddo"
+        ],
+        [
+          3,
+          11,
+          "olhllmmldo"
+        ],
+        [
+          3,
+          12,
+          "olhmlmlddo"
+        ],
+        [
+          4,
+          13,
+          "obbbbbdo"
+        ],
+        [
+          5,
+          14,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "ring",
+      "label": "Fulgar Venture Band",
+      "identityDraft": "origins_equipment:zapdos/fulgar_venture_band",
+      "affixGroup": "ring_offense",
+      "form": "Brass open band carrying a two-prong stormglass stone, raised off-center.",
+      "runs": [
+        [
+          5,
+          1,
+          "oo...oo"
+        ],
+        [
+          4,
+          2,
+          "oba.aabo"
+        ],
+        [
+          4,
+          3,
+          "obaaahbo"
+        ],
+        [
+          3,
+          4,
+          "obbbbbbdo"
+        ],
+        [
+          3,
+          5,
+          "obppbbbddo"
+        ],
+        [
+          2,
+          6,
+          "obo......odo"
+        ],
+        [
+          2,
+          7,
+          "obo......odo"
+        ],
+        [
+          2,
+          8,
+          "obo......odo"
+        ],
+        [
+          3,
+          9,
+          "obo....odo"
+        ],
+        [
+          3,
+          10,
+          "oboo..oodo"
+        ],
+        [
+          4,
+          11,
+          "obppbbdo"
+        ],
+        [
+          5,
+          12,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "ring",
+      "label": "Fulgar Watch Ring",
+      "identityDraft": "origins_equipment:zapdos/fulgar_watch_ring",
+      "affixGroup": "ring_defense",
+      "form": "Broad reed-wrapped bronze ring, no gemstone, diagonally bound material around a visible aperture.",
+      "runs": [
+        [
+          5,
+          1,
+          "ooooooo"
+        ],
+        [
+          4,
+          2,
+          "obpbbbbdo"
+        ],
+        [
+          3,
+          3,
+          "obwwwwbdo"
+        ],
+        [
+          2,
+          4,
+          "obwo....obo"
+        ],
+        [
+          2,
+          5,
+          "obo......obo"
+        ],
+        [
+          2,
+          6,
+          "obo......obo"
+        ],
+        [
+          3,
+          7,
+          "owo....obo"
+        ],
+        [
+          3,
+          8,
+          "oboo..oodo"
+        ],
+        [
+          4,
+          9,
+          "obwpwbdo"
+        ],
+        [
+          5,
+          10,
+          "obbbdo"
+        ],
+        [
+          6,
+          11,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "relic",
+      "label": "Fulgar Survey Charm",
+      "identityDraft": "origins_equipment:zapdos/fulgar_survey_charm",
+      "affixGroup": null,
+      "form": "Small brass and weathered reed wind vane, a three-arm directional plate and tethered seed bead.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo"
+        ],
+        [
+          6,
+          2,
+          "obbo"
+        ],
+        [
+          6,
+          3,
+          "obpo"
+        ],
+        [
+          4,
+          4,
+          "oobboo"
+        ],
+        [
+          3,
+          5,
+          "obpbbpbo"
+        ],
+        [
+          2,
+          6,
+          "obpplmbbdo"
+        ],
+        [
+          3,
+          7,
+          "oobbbboo"
+        ],
+        [
+          5,
+          8,
+          "oblbo"
+        ],
+        [
+          5,
+          9,
+          "oblbo"
+        ],
+        [
+          4,
+          10,
+          "obbbbo"
+        ],
+        [
+          4,
+          11,
+          "omalmo"
+        ],
+        [
+          4,
+          12,
+          "omalmo"
+        ],
+        [
+          5,
+          13,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "shield",
+      "label": "Fulgar Trail Guard",
+      "identityDraft": "origins_equipment:zapdos/fulgar_trail_guard",
+      "affixGroup": null,
+      "form": "Rounded reed laminate buckler, stepped brass frame and visible broad crescent reinforcing panel.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          3,
+          2,
+          "oobbbboo"
+        ],
+        [
+          2,
+          3,
+          "obppbwbddo"
+        ],
+        [
+          1,
+          4,
+          "obplwblwbdddo"
+        ],
+        [
+          1,
+          5,
+          "obwlwbwlwbdddo"
+        ],
+        [
+          1,
+          6,
+          "obwlwbwlwblddo"
+        ],
+        [
+          1,
+          7,
+          "obwbplpbwblddo"
+        ],
+        [
+          1,
+          8,
+          "obwbplpbwblddo"
+        ],
+        [
+          1,
+          9,
+          "obwlwbwlwbdddo"
+        ],
+        [
+          2,
+          10,
+          "obwlwbwbdddo"
+        ],
+        [
+          3,
+          11,
+          "obwbwbddo"
+        ],
+        [
+          4,
+          12,
+          "obbbbdo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "necklace",
+      "label": "Blackglass Road Pendant",
+      "identityDraft": "origins_equipment:moltres/blackglass_road_pendant",
+      "affixGroup": null,
+      "form": "Dark iron chain with a faceted basalt pendant, copper double ridge and cool oxidized edges.",
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          2,
+          2,
+          "omdo....omdo"
+        ],
+        [
+          2,
+          3,
+          "odso....odso"
+        ],
+        [
+          3,
+          4,
+          "omo....omo"
+        ],
+        [
+          3,
+          5,
+          "omo....omo"
+        ],
+        [
+          4,
+          6,
+          "obo..obo"
+        ],
+        [
+          5,
+          7,
+          "oboobo"
+        ],
+        [
+          6,
+          8,
+          "obbo"
+        ],
+        [
+          5,
+          9,
+          "olpbdo"
+        ],
+        [
+          4,
+          10,
+          "olpmmbdo"
+        ],
+        [
+          3,
+          11,
+          "olpbmmbddo"
+        ],
+        [
+          4,
+          12,
+          "olpmmddo"
+        ],
+        [
+          5,
+          13,
+          "obbbdo"
+        ],
+        [
+          6,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "ring",
+      "label": "Blackglass Venture Band",
+      "identityDraft": "origins_equipment:moltres/blackglass_venture_band",
+      "affixGroup": "ring_offense",
+      "form": "Tall copper square setting holding a dark carved basalt tablet, a slim oval shank with an open aperture.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "opbbbbdo"
+        ],
+        [
+          3,
+          3,
+          "obhmmbmddo"
+        ],
+        [
+          3,
+          4,
+          "obmsssmddo"
+        ],
+        [
+          3,
+          5,
+          "obmsssmddo"
+        ],
+        [
+          3,
+          6,
+          "obppbbbddo"
+        ],
+        [
+          3,
+          7,
+          "oboo..oodo"
+        ],
+        [
+          3,
+          8,
+          "obo....odo"
+        ],
+        [
+          3,
+          9,
+          "obo....odo"
+        ],
+        [
+          3,
+          10,
+          "obo....odo"
+        ],
+        [
+          3,
+          11,
+          "oboo..oodo"
+        ],
+        [
+          4,
+          12,
+          "obpbbbdo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "ring",
+      "label": "Blackglass Watch Ring",
+      "identityDraft": "origins_equipment:moltres/blackglass_watch_ring",
+      "affixGroup": "ring_defense",
+      "form": "Heavy eight-sided iron ring with a shallow copper strip, wide circular aperture.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "obbbbbbbdo"
+        ],
+        [
+          2,
+          3,
+          "omllmmlmdddo"
+        ],
+        [
+          2,
+          4,
+          "omdo....oddo"
+        ],
+        [
+          1,
+          5,
+          "omo......oddo"
+        ],
+        [
+          1,
+          6,
+          "omo......oddo"
+        ],
+        [
+          1,
+          7,
+          "omo......oddo"
+        ],
+        [
+          2,
+          8,
+          "omo....oddo"
+        ],
+        [
+          2,
+          9,
+          "omoo..ooddo"
+        ],
+        [
+          3,
+          10,
+          "obbbbbbbdo"
+        ],
+        [
+          4,
+          11,
+          "oooooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "relic",
+      "label": "Blackglass Survey Charm",
+      "identityDraft": "origins_equipment:moltres/blackglass_survey_charm",
+      "affixGroup": null,
+      "form": "Forged dark basalt field compass with copper center pivot, asymmetric soot-weathered frame.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "obppbbdo"
+        ],
+        [
+          4,
+          3,
+          "obbbddo"
+        ],
+        [
+          3,
+          4,
+          "olmmmddoo"
+        ],
+        [
+          2,
+          5,
+          "olhmlmmlddo"
+        ],
+        [
+          2,
+          6,
+          "olhmppmmldo"
+        ],
+        [
+          2,
+          7,
+          "olmmpmmdmdo"
+        ],
+        [
+          2,
+          8,
+          "olmmlmpmldo"
+        ],
+        [
+          2,
+          9,
+          "ommmmldddo"
+        ],
+        [
+          3,
+          10,
+          "obbbbbddo"
+        ],
+        [
+          4,
+          11,
+          "obbbddo"
+        ],
+        [
+          5,
+          12,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "shield",
+      "label": "Blackglass Trail Guard",
+      "identityDraft": "origins_equipment:moltres/blackglass_trail_guard",
+      "affixGroup": null,
+      "form": "Heavy square-topped shield with a tapered base, dark basalt body and segmented copper corners.",
+      "runs": [
+        [
+          2,
+          1,
+          "oooooooooooo"
+        ],
+        [
+          1,
+          2,
+          "obbpbbbbbbpbdo"
+        ],
+        [
+          1,
+          3,
+          "olhhmmlmmldddo"
+        ],
+        [
+          1,
+          4,
+          "olhmmlmmlmdddo"
+        ],
+        [
+          1,
+          5,
+          "obblmmllmbbddo"
+        ],
+        [
+          1,
+          6,
+          "ommmpmbmmmlddo"
+        ],
+        [
+          1,
+          7,
+          "ommmbpbmmmlddo"
+        ],
+        [
+          1,
+          8,
+          "ommmpmbmmldddo"
+        ],
+        [
+          2,
+          9,
+          "obblmmllmbbdo"
+        ],
+        [
+          2,
+          10,
+          "omlmmmlmmldo"
+        ],
+        [
+          3,
+          11,
+          "ommmlmmddo"
+        ],
+        [
+          4,
+          12,
+          "obbbdddo"
+        ],
+        [
+          5,
+          13,
+          "obbbdo"
+        ],
+        [
+          6,
+          14,
+          "oooo"
+        ]
+      ]
+    }
+  ]
+}

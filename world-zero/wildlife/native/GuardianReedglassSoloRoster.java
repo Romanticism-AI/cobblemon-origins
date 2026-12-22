@@ -160,7 +160,7 @@ final class GuardianReedglassSoloRoster {
                 !matches(geo,this::block)||!room.current(permit,p,session,mon,g)||party==null||mon==null||
                 Cobblemon.INSTANCE.getStorage().getParty(p)!=party||!party.getPlayerUUID().equals(permit.player())||
                 !permit.lead().equals(mon.getUuid())||!permit.player().equals(mon.getOwnerUUID())||mon.isBattleClone()||
-                mon.getCurrentHealth()<=0||mon.getLevel()>10||mon.getForm()!=mon.getSpecies().getStandardForm()||mon.getMoveSet().getMoves().isEmpty()||
+                mon.getCurrentHealth()<=0||!GuardianMultiRoster.alphaLeadLevel(mon.getLevel())||mon.getForm()!=mon.getSpecies().getStandardForm()||mon.getMoveSet().getMoves().isEmpty()||
                 !GuardianMultiEvidence.wild(g,world,"reedglass")||g.entity().isBattling()||!"waterabsorb".equals(g.pokemon().getAbility().getName())||
                 !permit.guardianEntity().equals(g.entity().method_5667())||!permit.guardian().equals(g.pokemon().getUuid()))return false;
             var pc=geo.player();var wc=geo.guardian();var e=g.entity();

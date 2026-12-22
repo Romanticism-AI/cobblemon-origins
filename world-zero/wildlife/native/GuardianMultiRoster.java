@@ -21,6 +21,9 @@ final class GuardianMultiRoster {
         /** Independently verify exact original bonded root/party, faction,
          * live admission and consent at both checks; candidate grants nothing. */
         boolean approvedLead(GuardianMultiEvidence.Reservation reservation,Lead lead);
+        /** Called only after current(reservation) has just been checked on the
+         * original native thread. Generic authority keeps full verification. */
+        default boolean approvedLeadWithinCurrent(GuardianMultiEvidence.Reservation r,Lead lead){return approvedLead(r,lead);}
     }
     record Prepared(GuardianMultiEvidence.Reservation reservation,BattleFormat format,
                     BattleSide humans,BattleSide wilds,Lead first,Lead second) {}
@@ -31,6 +34,7 @@ final class GuardianMultiRoster {
     GuardianMultiRoster(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
     static boolean unique(List<UUID> ids){return ids!=null&&ids.size()==4&&ids.stream().noneMatch(Objects::isNull)
         &&new HashSet<>(ids).size()==4;}
+    static boolean alphaLeadLevel(int level){return level>=1&&level<=10;}
     private static boolean validSeat(class_3222 p,GuardianMultiEvidence.Reservation r){
         return p!=null&&p.method_5805()&&p.method_37908()==r.world()
             &&r.world().method_8503().method_3760().method_14602(p.method_5667())==p
@@ -41,7 +45,7 @@ final class GuardianMultiRoster {
         var mon=lead.mon();var player=seat.player();
         if(Cobblemon.INSTANCE.getStorage().getParty(player)!=lead.store()
             ||!lead.store().getPlayerUUID().equals(player.method_5667())
-            ||!player.method_5667().equals(mon.getOwnerUUID())||mon.isBattleClone()||mon.getCurrentHealth()<=0
+            ||!player.method_5667().equals(mon.getOwnerUUID())||mon.isBattleClone()||mon.getCurrentHealth()<=0||!alphaLeadLevel(mon.getLevel())
             ||mon.getForm()!=mon.getSpecies().getStandardForm()||mon.getMoveSet().getMoves().isEmpty()
             ||!host.approvedLead(r,lead))return false;
         int count=0;

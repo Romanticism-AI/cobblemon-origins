@@ -1,0 +1,261 @@
+{
+  "archiveSHA256": "4aed582dba24c864a62dc976d76e2b42c3ee170e918365387f3e7406b368904a",
+  "basicIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "04f8e909672e90bc798a9e3ed7246760416692ba5a7b18019dfe3492e37bdba0",
+  "conceptOnly": true,
+  "items": {
+    "origins_equipment:articuno/moraine_field_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4f7ca6b40bd37698527b3e2be9cf68ad6e20b7e5b999e78e6978f211352445a8",
+      "customModelData": null,
+      "label": "Moraine Field Legguards",
+      "opaquePixels": 143,
+      "physicalForm": "Wide layered padded trousers with exposed split steel knee plates and fur lower cuffs.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_fieldcoat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "6d5c219d68887b92807161185acb60cf76ea2d7981b5c0f78ec7d93ac85c415e",
+      "customModelData": null,
+      "label": "Moraine Fieldcoat",
+      "opaquePixels": 147,
+      "physicalForm": "Long split wool fieldcoat with a diagonal lapel, quilted torso and pale fur-lined collar.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ad4b0a29fb67243d0c0ea5cb77cee5ddf66a9c90144eb8cf401e06409e089329",
+      "customModelData": null,
+      "label": "Moraine Trail Boots",
+      "opaquePixels": 132,
+      "physicalForm": "Mountain climbing boots with stepped sole, toe cap and snow-tall gaiter.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "01c2e0710f22f118708cec9fad88f4ea3638408e7924359d2f45486d996a8f39",
+      "customModelData": null,
+      "label": "Moraine Trail Helm",
+      "opaquePixels": 116,
+      "physicalForm": "Closed cold-steel trail helmet, deep cheekpieces and pale snow-shedding crown, slim eye aperture.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ffbdc39c33a9d4571564b99a1bc71b05e735ac5f74469f790c9a978f464ec67d",
+      "customModelData": null,
+      "label": "Blackglass Field Legguards",
+      "opaquePixels": 158,
+      "physicalForm": "Broad broken stone plate greaves with copper knee brace and soot fabric sides.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_fieldcoat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "7d54446bc41ea9a004da459a823e1541b4f9c93ee0be133fc9a4b868e752ecff",
+      "customModelData": null,
+      "label": "Blackglass Fieldcoat",
+      "opaquePixels": 123,
+      "physicalForm": "Short broad forge fieldcoat with squared shoulder guards, paired riveted chest panels, full-width waist rib.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a89d307cc64cc4bae95aee624604de679dfd5832bda88012827eb7e46af8d4b8",
+      "customModelData": null,
+      "label": "Blackglass Trail Boots",
+      "opaquePixels": 139,
+      "physicalForm": "Wide reinforced forge boots with thick flat soles, copper toe cages and dark ankle rings.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "0285772bec6e263ab7964d66dd702f8a96dd4ccd2f7d9a0fa85709c8c2b653b2",
+      "customModelData": null,
+      "label": "Blackglass Trail Helm",
+      "opaquePixels": 128,
+      "physicalForm": "Angular soot-dark visor helm, layered crown and copper brow rivets, distinct vented jaw.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "1e915eaaf731cb24336f635de86161debce03bea0264c53c97cf671eab5757f4",
+      "customModelData": null,
+      "label": "Fulgar Field Legguards",
+      "opaquePixels": 118,
+      "physicalForm": "Tall narrow storm gaiters over reed-fiber padded leggings, reinforced uneven straps.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_fieldcoat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "1f53639e97b477c076efd2a51be88495a09041193c5e6b85acac1900d7211daa",
+      "customModelData": null,
+      "label": "Fulgar Fieldcoat",
+      "opaquePixels": 134,
+      "physicalForm": "Asymmetric waxed storm coat with raised shoulder flap, buckled hem and one split skirt side.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9089def8bb3cecb4a36731fd86c25a2e5e92e30695a4bf4d30043c93ec0062f1",
+      "customModelData": null,
+      "label": "Fulgar Trail Boots",
+      "opaquePixels": 112,
+      "physicalForm": "Slim waterproof tall field boots, bent brown folded cuff, reinforced stepping toes.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "8383cf62f1c6af4498bc986fe2dc954c99100b72740ca61e3469b2e17a60bccd",
+      "customModelData": null,
+      "label": "Fulgar Trail Helm",
+      "opaquePixels": 110,
+      "physicalForm": "Low storm helmet with long front rain brim, cheek plates and a raised brass vent.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 2
+    }
+  },
+  "manualSHA256": "95a0cbefc0b5d61abaa2be01f4a2191bddfd04bcb183e84785e25916784bdf45",
+  "modelCodesAssigned": false,
+  "mounted": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "sameSlotShapeMetrics": [
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.637681,
+      "slot": "head"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.730496,
+      "slot": "head"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.71223,
+      "slot": "head"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.848684,
+      "slot": "chest"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.730769,
+      "slot": "chest"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.748299,
+      "slot": "chest"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.825175,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.824242,
+      "slot": "legs"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.746835,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.848485,
+      "slot": "feet"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.831081,
+      "slot": "feet"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.767606,
+      "slot": "feet"
+    }
+  ],
+  "schema": "origins/regional-tier2-armor-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "item/chainmail_boots": "061be8e65b0e28df352a8da03d28d587dfa73cfd5f795af4833d4463e3213811",
+    "item/chainmail_chestplate": "fa35055fc557527bd4f63d696fef640f505f28073964afd2fcc5757dcef36ccc",
+    "item/chainmail_helmet": "43ff24a39061e9ac1143254e803877331587479a2398c801a7d4be7329c918a3",
+    "item/chainmail_leggings": "6836097d33aa0d542b4f1f29874bc09297244a5a6dce4221d68c8a4493202150",
+    "item/iron_boots": "e4a500c023d7a54a63810b97187de55503960298a225bd64f68e18253e408a14",
+    "item/iron_chestplate": "028d1a738128c5622471a9d1b94f00b49a696e7c4fac3dfccd07272e50021f71",
+    "item/iron_helmet": "db530074cf0a2b1e6d6958f66536625764f47e00e3c1cc9f558586c24a5cf9dc",
+    "item/iron_leggings": "64fee8e18c943e5131041b6cd560c33e2d512f3a56f99cbc4a1c545479ccba2c",
+    "item/leather_boots": "d54ca10f90b72004436fd9a6aa8d136a692f89f505056ae47d8395137b46637c",
+    "item/leather_chestplate": "bf5990a680964167f9e9eb3d1a362750cef1f0bcd115caec88434e23e90cf0b8",
+    "item/leather_helmet": "fb5c1283c5ad8e2d32ad4154e12f759a94d0431f36ecca49b3da84ffc050cd7c",
+    "item/leather_leggings": "5fe9d39042279e71ed6279e430401f46a571c519768717631c5683d3b6f65536"
+  },
+  "visualApproval": false,
+  "wornTextureAvailable": false
+}

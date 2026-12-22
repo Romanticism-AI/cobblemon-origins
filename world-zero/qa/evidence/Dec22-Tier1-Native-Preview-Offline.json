@@ -1,0 +1,1137 @@
+{
+  "3dModels": 3,
+  "actualWornArmorModels": false,
+  "archiveSHA256": "d271f690f9df6641bdc01f53884a9c400416498c850248cb138c87a1088c3a94",
+  "auditedKnownStage33Selectors": 527,
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "carrierReceipts": {
+    "heart_of_the_sea": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/heart_of_the_sea.json",
+      "fallbackSHA256": "a56129099555f43469a34a6aa211c935c6bd30ce654bec890359db221689e23c",
+      "overrideCount": 54,
+      "stockOverrides": [],
+      "stockSHA256": "c3e2c4cfbc07c95614abd2261f1315a1c8e2d75bc121b3f5cdb5d89580f3f984"
+    },
+    "leather_boots": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/leather_boots.json",
+      "fallbackSHA256": "2129220e899411c7bea68e7473200a1c38b4d5af1a7e0d62b105f49bcb05940e",
+      "overrideCount": 46,
+      "stockOverrides": [
+        {
+          "model": "minecraft:item/leather_boots_quartz_trim",
+          "predicate": {
+            "trim_type": 0.1
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_iron_trim",
+          "predicate": {
+            "trim_type": 0.2
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_netherite_trim",
+          "predicate": {
+            "trim_type": 0.3
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_redstone_trim",
+          "predicate": {
+            "trim_type": 0.4
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_copper_trim",
+          "predicate": {
+            "trim_type": 0.5
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_gold_trim",
+          "predicate": {
+            "trim_type": 0.6
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_emerald_trim",
+          "predicate": {
+            "trim_type": 0.7
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_diamond_trim",
+          "predicate": {
+            "trim_type": 0.8
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_lapis_trim",
+          "predicate": {
+            "trim_type": 0.9
+          }
+        },
+        {
+          "model": "minecraft:item/leather_boots_amethyst_trim",
+          "predicate": {
+            "trim_type": 1.0
+          }
+        }
+      ],
+      "stockSHA256": "8a06868256932f7c0d85b1f6a2721b71248522c6f245daca48885c1d37ada4d3"
+    },
+    "leather_chestplate": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/leather_chestplate.json",
+      "fallbackSHA256": "4fd2028a51cc34858c4e8327e2eaf53e06b66d32acc35a1ae06b36da86941a8e",
+      "overrideCount": 46,
+      "stockOverrides": [
+        {
+          "model": "minecraft:item/leather_chestplate_quartz_trim",
+          "predicate": {
+            "trim_type": 0.1
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_iron_trim",
+          "predicate": {
+            "trim_type": 0.2
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_netherite_trim",
+          "predicate": {
+            "trim_type": 0.3
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_redstone_trim",
+          "predicate": {
+            "trim_type": 0.4
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_copper_trim",
+          "predicate": {
+            "trim_type": 0.5
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_gold_trim",
+          "predicate": {
+            "trim_type": 0.6
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_emerald_trim",
+          "predicate": {
+            "trim_type": 0.7
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_diamond_trim",
+          "predicate": {
+            "trim_type": 0.8
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_lapis_trim",
+          "predicate": {
+            "trim_type": 0.9
+          }
+        },
+        {
+          "model": "minecraft:item/leather_chestplate_amethyst_trim",
+          "predicate": {
+            "trim_type": 1.0
+          }
+        }
+      ],
+      "stockSHA256": "0b59aa1c73dd6019cd38d3a2e3dde131f0bed190c222ceac6e4b816ea932cb27"
+    },
+    "leather_helmet": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/leather_helmet.json",
+      "fallbackSHA256": "dc766cac9459d53b67d2069a4e758dd7289b552a70a8a1f7955489f9894343c8",
+      "overrideCount": 46,
+      "stockOverrides": [
+        {
+          "model": "minecraft:item/leather_helmet_quartz_trim",
+          "predicate": {
+            "trim_type": 0.1
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_iron_trim",
+          "predicate": {
+            "trim_type": 0.2
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_netherite_trim",
+          "predicate": {
+            "trim_type": 0.3
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_redstone_trim",
+          "predicate": {
+            "trim_type": 0.4
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_copper_trim",
+          "predicate": {
+            "trim_type": 0.5
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_gold_trim",
+          "predicate": {
+            "trim_type": 0.6
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_emerald_trim",
+          "predicate": {
+            "trim_type": 0.7
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_diamond_trim",
+          "predicate": {
+            "trim_type": 0.8
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_lapis_trim",
+          "predicate": {
+            "trim_type": 0.9
+          }
+        },
+        {
+          "model": "minecraft:item/leather_helmet_amethyst_trim",
+          "predicate": {
+            "trim_type": 1.0
+          }
+        }
+      ],
+      "stockSHA256": "d8061c0d6b3068f746d5c5d3271969fa2fb7fb35765dbafca952e25e513b2de0"
+    },
+    "leather_leggings": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/leather_leggings.json",
+      "fallbackSHA256": "8671fdc504fc099b32c47323a0f2872ead97a04b35ce9ca63f9668f7f3f9c551",
+      "overrideCount": 46,
+      "stockOverrides": [
+        {
+          "model": "minecraft:item/leather_leggings_quartz_trim",
+          "predicate": {
+            "trim_type": 0.1
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_iron_trim",
+          "predicate": {
+            "trim_type": 0.2
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_netherite_trim",
+          "predicate": {
+            "trim_type": 0.3
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_redstone_trim",
+          "predicate": {
+            "trim_type": 0.4
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_copper_trim",
+          "predicate": {
+            "trim_type": 0.5
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_gold_trim",
+          "predicate": {
+            "trim_type": 0.6
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_emerald_trim",
+          "predicate": {
+            "trim_type": 0.7
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_diamond_trim",
+          "predicate": {
+            "trim_type": 0.8
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_lapis_trim",
+          "predicate": {
+            "trim_type": 0.9
+          }
+        },
+        {
+          "model": "minecraft:item/leather_leggings_amethyst_trim",
+          "predicate": {
+            "trim_type": 1.0
+          }
+        }
+      ],
+      "stockSHA256": "7a29e1fc7e112001d32f88eb6b66aa693cdf1f7db05c6452e4ba77c09ac44181"
+    },
+    "shield": {
+      "fallbackFile": "assets/origins_basic_review/models/item/fallback/shield.json",
+      "fallbackSHA256": "43a9303c4d185bf5771dd8df61ccf7e6d09603e13864cc5bf4a247ffd8a15014",
+      "overrideCount": 10,
+      "stockOverrides": [
+        {
+          "model": "item/shield_blocking",
+          "predicate": {
+            "blocking": 1
+          }
+        }
+      ],
+      "stockSHA256": "619a4d34e2ebea521f300ead8b961aa4a275a291949823af8371da1d92eed13e"
+    }
+  },
+  "cuboids": 47,
+  "deterministicReplay": true,
+  "flatModels": 39,
+  "items": [
+    {
+      "carrier": "minecraft:leather_helmet",
+      "code": 670000,
+      "cuboids": 0,
+      "fallback": 670001,
+      "identity": "origins_equipment:articuno/frostpine_fur_hood",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_fur_hood",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_fur_hood.json",
+      "modelSHA256": "8ee410bdbc76b9401f0019fade530d107336123e3569dbdef3e7c72b68d45340",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "9d3b4c967ed37ef1d79cdc44f56dd1405685c076dc63f0c33c1b1ad4f76c6802",
+      "sourceOriginalInventoryRGBA": "587190de68af7ebd9f127768aabf2e0c813411fe407b6b97ae2d3d05523b1f61",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_fur_hood.png",
+      "textureSHA256": "9d3b4c967ed37ef1d79cdc44f56dd1405685c076dc63f0c33c1b1ad4f76c6802"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670002,
+      "cuboids": 0,
+      "fallback": 670003,
+      "identity": "origins_equipment:articuno/frostpine_hearth_bell",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_hearth_bell",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_hearth_bell.json",
+      "modelSHA256": "074d28e7aee70af7a3bbc2bcfa72019253e63da1d90754de0ee3a71c8baad058",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "48812bf3e24a97b6eda3a32dc71129e277c277f56c30a76fa2aced18d3f49552",
+      "sourceOriginalInventoryRGBA": "a000ecf717b00683e8f5e697941cfb78162f9b23efe9d64706f567f6c6af8538",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_hearth_bell.png",
+      "textureSHA256": "48812bf3e24a97b6eda3a32dc71129e277c277f56c30a76fa2aced18d3f49552"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670004,
+      "cuboids": 0,
+      "fallback": 670005,
+      "identity": "origins_equipment:articuno/frostpine_hearth_ring",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_hearth_ring",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_hearth_ring.json",
+      "modelSHA256": "5b29775fdb5e909f022b3a8efe1000c4897bb1f2e2a8ad55f6a2cc6653898c83",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "6459f6cf7dcd15eff782567637285cf26d9768461df1688dc9c1a2d3bf6c409b",
+      "sourceOriginalInventoryRGBA": "2b54f53942c6f8ec470c7057688177d60bd5f5a370d383d7c5216174d6753c23",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_hearth_ring.png",
+      "textureSHA256": "6459f6cf7dcd15eff782567637285cf26d9768461df1688dc9c1a2d3bf6c409b"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670006,
+      "cuboids": 0,
+      "fallback": 670007,
+      "identity": "origins_equipment:articuno/frostpine_inset_band",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_inset_band",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_inset_band.json",
+      "modelSHA256": "b40c5fadae7d667878e215e2ce1bf7654c2ba20b4fc312c93fb0edff871cbe92",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "35f5dfb3fd96b6ebe2483664612cd6a7ed91286d45d3f2d44e3dfe4a6be2813e",
+      "sourceOriginalInventoryRGBA": "d2ad093273866ff79715d6723dfb0d80a50fecbe282a176bc93c95e2bcd97153",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_inset_band.png",
+      "textureSHA256": "35f5dfb3fd96b6ebe2483664612cd6a7ed91286d45d3f2d44e3dfe4a6be2813e"
+    },
+    {
+      "carrier": "minecraft:leather_boots",
+      "code": 670008,
+      "cuboids": 0,
+      "fallback": 670009,
+      "identity": "origins_equipment:articuno/frostpine_mukluks",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_mukluks",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_mukluks.json",
+      "modelSHA256": "cfe69767d59b7a78d0f7ebf457b9b6d5ee1dfd5b5c30175a4097ce31127eb6e1",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "186400d02d231ff5d72c3986e3899416c249129d1834fa147dee6706a1d64592",
+      "sourceOriginalInventoryRGBA": "ed1203e3607c1995b5d22fc3de2bb232e525c61965ef1fa81d58b6261be176c8",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_mukluks.png",
+      "textureSHA256": "186400d02d231ff5d72c3986e3899416c249129d1834fa147dee6706a1d64592"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670010,
+      "cuboids": 0,
+      "fallback": 670011,
+      "identity": "origins_equipment:articuno/frostpine_needle_knife",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_needle_knife",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_needle_knife.json",
+      "modelSHA256": "971bf23dd753ab498747b55ad134c270f538a60750e6b460565fcbf572d83902",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "ec42865e38ca339af9108a7c9be1ea5128e4be76c6bb67372e0594065e44bb3e",
+      "sourceOriginalInventoryRGBA": "c81f93a79b9028acbff8f6c6a459583e27c1203d710aa91acea0c69bf7ffc437",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_needle_knife.png",
+      "textureSHA256": "ec42865e38ca339af9108a7c9be1ea5128e4be76c6bb67372e0594065e44bb3e"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670012,
+      "cuboids": 0,
+      "fallback": 670013,
+      "identity": "origins_equipment:articuno/frostpine_pinebone_pendant",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_pinebone_pendant",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_pinebone_pendant.json",
+      "modelSHA256": "dd1190592a04589c831bfa55e43b0e8d7fd49ade889beb892ae094f8b237d855",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "1384a13e6ba80e0eced2ed7fd559e6a095d7056127449d5cdc44d737445bd08c",
+      "sourceOriginalInventoryRGBA": "e3f992a412f1963a160d9acf6f85582980a105440835f0c1c492c408e62f1e87",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_pinebone_pendant.png",
+      "textureSHA256": "1384a13e6ba80e0eced2ed7fd559e6a095d7056127449d5cdc44d737445bd08c"
+    },
+    {
+      "carrier": "minecraft:leather_chestplate",
+      "code": 670014,
+      "cuboids": 0,
+      "fallback": 670015,
+      "identity": "origins_equipment:articuno/frostpine_quilted_vest",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_quilted_vest",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_quilted_vest.json",
+      "modelSHA256": "b8d65592bb87677d2bb017eb96108addb4f6dcfbd436f21c2997459f109114bb",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "7dc5c843afa55c340fe079aae2ca59bb8caabef97cc923b402749f72ce338515",
+      "sourceOriginalInventoryRGBA": "03091df18c18a63c812882166ebf260f2f53f510cb7746d2b6220e392566f263",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_quilted_vest.png",
+      "textureSHA256": "7dc5c843afa55c340fe079aae2ca59bb8caabef97cc923b402749f72ce338515"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670016,
+      "cuboids": 0,
+      "fallback": 670017,
+      "identity": "origins_equipment:articuno/frostpine_rimewood_club",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_rimewood_club",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_rimewood_club.json",
+      "modelSHA256": "0024ce1a9f61d2beb0342f0c434c5b41abc7015e4f66cb4f2e853a876f511473",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "e6fe6a8c42bc9516d5c6f3df4f58e6521c6aa2c0d043dcc8e3b73513bfa390a2",
+      "sourceOriginalInventoryRGBA": "0b81dece1311c9f93778ae643548ee9f5b74930682943cb2c0d5a8a65280ff4a",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_rimewood_club.png",
+      "textureSHA256": "e6fe6a8c42bc9516d5c6f3df4f58e6521c6aa2c0d043dcc8e3b73513bfa390a2"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670018,
+      "cuboids": 17,
+      "fallback": 670019,
+      "identity": "origins_equipment:articuno/frostpine_runewood_staff",
+      "mode": "model",
+      "model": "origins_basic_review:item/articuno/frostpine_runewood_staff",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_runewood_staff.json",
+      "modelSHA256": "fdb5001e4165674c929eaf54fe3e9d783b4064c5d195d72f4a6486eac3982496",
+      "sourceModelSHA256": "e201afb6a4dac9c2917414c150ec85af54fe5421b637949f3c1c793f45aad502",
+      "sourceOriginalInventoryPNG": "a26f6992422677c448b30d3eba295607c4e1a9635f5b004101479dbd30c66d19",
+      "sourceOriginalInventoryRGBA": "82247eaf82fe4144d1bcae513effd9dd6f1b80d6c13eadf7936124ace35715a8",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_runewood_staff_atlas.png",
+      "textureSHA256": "6a8f2cacb6fa87086a291ae3311dbb9f58e30031c0c9620fa5f1b4153bb70266"
+    },
+    {
+      "carrier": "minecraft:shield",
+      "code": 670020,
+      "cuboids": 0,
+      "fallback": 670021,
+      "identity": "origins_equipment:articuno/frostpine_timber_buckler",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_timber_buckler",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_timber_buckler.json",
+      "modelSHA256": "0f2c0f62552506ffc44dcdbbb1c8d9693da6d364dda208a71e7a5365d14b9692",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "a3771d4b926ecca86e52e1861f59c02c4e6e6d7c47d0aad8c0003492aa3650ae",
+      "sourceOriginalInventoryRGBA": "fa3d462864698ae93958c6fe5fd088258d8c273a8534b0444237f191a7e66619",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_timber_buckler.png",
+      "textureSHA256": "a3771d4b926ecca86e52e1861f59c02c4e6e6d7c47d0aad8c0003492aa3650ae"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670022,
+      "cuboids": 0,
+      "fallback": 670023,
+      "identity": "origins_equipment:articuno/frostpine_winter_bow",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_winter_bow",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_winter_bow.json",
+      "modelSHA256": "2c3bc9081216316598297d177f0ac5fd64e21065a9ae07c5fb81eac3cb6b9039",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "3ba2eefd9ecda34fbd67bb2d09ac5c66ed7af5257609e7661e38e69594c73161",
+      "sourceOriginalInventoryRGBA": "cc3c9f14d030253ef04a65c5946a3cb248a7523501a85cd0a6420eddde7a5614",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_winter_bow.png",
+      "textureSHA256": "3ba2eefd9ecda34fbd67bb2d09ac5c66ed7af5257609e7661e38e69594c73161"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670024,
+      "cuboids": 0,
+      "fallback": 670025,
+      "identity": "origins_equipment:articuno/frostpine_winter_charm",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_winter_charm",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_winter_charm.json",
+      "modelSHA256": "0e1201d2339572489ca6ff5f3aae370d6bb5de3150d7cac9ec713c24d4407895",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "4147cf82b2f7da76129866b4529696efe04557a0b01269b7551c8a5af49b1355",
+      "sourceOriginalInventoryRGBA": "c24cb297027283be9fdbf9fe2387da204c6eaeeef1c575cd5e65944f83b33261",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_winter_charm.png",
+      "textureSHA256": "4147cf82b2f7da76129866b4529696efe04557a0b01269b7551c8a5af49b1355"
+    },
+    {
+      "carrier": "minecraft:leather_leggings",
+      "code": 670026,
+      "cuboids": 0,
+      "fallback": 670027,
+      "identity": "origins_equipment:articuno/frostpine_wool_trousers",
+      "mode": "flat",
+      "model": "origins_basic_review:item/articuno/frostpine_wool_trousers",
+      "modelFile": "assets/origins_basic_review/models/item/articuno/frostpine_wool_trousers.json",
+      "modelSHA256": "95ca28b9b47d5d2c80db899b3ae18fe6f57d53364b1ed340d340a8f70acff88e",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "866ff0a9257e5f78252df15229a5825164476fca509e97fb407f0266fb3631fa",
+      "sourceOriginalInventoryRGBA": "c5ad2165bd5230f8e300fe5c39fc7c53e0d228c48f0d863048ee50b91fdb703a",
+      "textureFile": "assets/origins_basic_review/textures/item/articuno/frostpine_wool_trousers.png",
+      "textureSHA256": "866ff0a9257e5f78252df15229a5825164476fca509e97fb407f0266fb3631fa"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670112,
+      "cuboids": 0,
+      "fallback": 670113,
+      "identity": "origins_equipment:moltres/ashford_ashguard_band",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_ashguard_band",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_ashguard_band.json",
+      "modelSHA256": "97ca5695b79d6df6a68ba8b131a90dd3330bd9e0bd71a4f2a3868f4dad995981",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "8de933e1061fceef7154af2e71d268ac7d1cb853647ccee66fc431fb7102ed12",
+      "sourceOriginalInventoryRGBA": "5eb05197ba1a300027ebb6ef086746f0e690662f4d5e79e2e0bf89cb1e79b833",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_ashguard_band.png",
+      "textureSHA256": "8de933e1061fceef7154af2e71d268ac7d1cb853647ccee66fc431fb7102ed12"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670114,
+      "cuboids": 0,
+      "fallback": 670115,
+      "identity": "origins_equipment:moltres/ashford_ashwood_bow",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_ashwood_bow",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_ashwood_bow.json",
+      "modelSHA256": "6103209c4f2ecf9411acddebb97788b656fc8f3efda6f7a1385cafffc1f8ff0f",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "7a54fb8436f56e1456523ff529c3fe86735f718b0bb1cb7c1b286bdddb5c2afb",
+      "sourceOriginalInventoryRGBA": "c13e8f5b53cacbbc7bcc7bff801e88483828ff990769d1df9f548f9dcead0c26",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_ashwood_bow.png",
+      "textureSHA256": "7a54fb8436f56e1456523ff529c3fe86735f718b0bb1cb7c1b286bdddb5c2afb"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670116,
+      "cuboids": 0,
+      "fallback": 670117,
+      "identity": "origins_equipment:moltres/ashford_cinder_pendant",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_cinder_pendant",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_cinder_pendant.json",
+      "modelSHA256": "e0986815ed3ef274b9afe01f0f4f00c09b22d9d2cf35870257e1cc6de3d87f9c",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "5f81d3c48e298221a8699b430b5989c7b5d36ef4f15edddba8369a240f0bb128",
+      "sourceOriginalInventoryRGBA": "4f2f7efee16136ba61fa494bb02f1238eb6cf3bf5cec3b9c2c6d71f54f105fe6",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_cinder_pendant.png",
+      "textureSHA256": "5f81d3c48e298221a8699b430b5989c7b5d36ef4f15edddba8369a240f0bb128"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670118,
+      "cuboids": 0,
+      "fallback": 670119,
+      "identity": "origins_equipment:moltres/ashford_coalheart_charm",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_coalheart_charm",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_coalheart_charm.json",
+      "modelSHA256": "83786649ba69a2422811fc6f9d14b5f07abbe230ff38ad373bacf0d96f3c752d",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "f68a16bd23ec1d3812736177980fa360a5620778e54eb979f140599350ea7f24",
+      "sourceOriginalInventoryRGBA": "d505e6504948ab642b3f268ae83aed069b33b171de9844c4b72505e2aebbf86c",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_coalheart_charm.png",
+      "textureSHA256": "f68a16bd23ec1d3812736177980fa360a5620778e54eb979f140599350ea7f24"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670120,
+      "cuboids": 0,
+      "fallback": 670121,
+      "identity": "origins_equipment:moltres/ashford_copper_clasp",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_copper_clasp",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_copper_clasp.json",
+      "modelSHA256": "42d62466c36e9485f7fcdde343868a5abb0cdb85ca5f34cbad2b1c670e6be7de",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "8a52be30a91558960c7e37930451f210aa6ec05fb2bac1072adbc0d43bae8c9c",
+      "sourceOriginalInventoryRGBA": "8ef121d6053946d457af346a6b0c8b52aeddc435cc7c9f032d561c25ce5b906b",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_copper_clasp.png",
+      "textureSHA256": "8a52be30a91558960c7e37930451f210aa6ec05fb2bac1072adbc0d43bae8c9c"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670122,
+      "cuboids": 0,
+      "fallback": 670123,
+      "identity": "origins_equipment:moltres/ashford_ember_rod",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_ember_rod",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_ember_rod.json",
+      "modelSHA256": "a0911d97cfa2393a8030df11297fa48ab68aaeae38db9e31c0cb2adb9ccf54db",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "f4781c913f2b0fe374936395e207cb64548d0247957e2c356af03a8d00f01e7b",
+      "sourceOriginalInventoryRGBA": "5136bbc2b25765e06b52ebccda35503f1594c2a7e6508c75ca187948425dfeed",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_ember_rod.png",
+      "textureSHA256": "f4781c913f2b0fe374936395e207cb64548d0247957e2c356af03a8d00f01e7b"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670124,
+      "cuboids": 0,
+      "fallback": 670125,
+      "identity": "origins_equipment:moltres/ashford_flint_knives",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_flint_knives",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_flint_knives.json",
+      "modelSHA256": "800552db037284cf8a570441f100a94f5257d294f627f17bc563b2abf78953c2",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "4343a6e20171c9dac892358ecd462ae660229e4633ba93e88ee4e9edf3d6d482",
+      "sourceOriginalInventoryRGBA": "2170b4b5608d91a5a844d8637fda98ac81690d7acb1d1ea1dfc453bcb162a42d",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_flint_knives.png",
+      "textureSHA256": "4343a6e20171c9dac892358ecd462ae660229e4633ba93e88ee4e9edf3d6d482"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670126,
+      "cuboids": 0,
+      "fallback": 670127,
+      "identity": "origins_equipment:moltres/ashford_forge_bell",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_forge_bell",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_forge_bell.json",
+      "modelSHA256": "f0a5821b40cad82c66639de83322bc405a3114aba569633fc0d187fce6ddcaa6",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "96af8faa91c1d6bd73fc4316f73bc78e2ed145a335371400b2611266c1c3f835",
+      "sourceOriginalInventoryRGBA": "13941325dacf869616c55f7c23fc362cc29012359f77c391d0e6d6eba631e7bb",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_forge_bell.png",
+      "textureSHA256": "96af8faa91c1d6bd73fc4316f73bc78e2ed145a335371400b2611266c1c3f835"
+    },
+    {
+      "carrier": "minecraft:shield",
+      "code": 670128,
+      "cuboids": 0,
+      "fallback": 670129,
+      "identity": "origins_equipment:moltres/ashford_forge_buckler",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_forge_buckler",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_forge_buckler.json",
+      "modelSHA256": "49f0d01a7664ba3fa9ce573a801e6bb05da3eee668fd06460759a8578073b008",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "8d0d17513d6f0fa0b72bd2418041a7cbca22f382855e97da0d6e7f285823e9fa",
+      "sourceOriginalInventoryRGBA": "51012a5d1a9d9066ab759cbffe960fe5d03474d462e686fde2c51ff3cf3902ac",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_forge_buckler.png",
+      "textureSHA256": "8d0d17513d6f0fa0b72bd2418041a7cbca22f382855e97da0d6e7f285823e9fa"
+    },
+    {
+      "carrier": "minecraft:leather_helmet",
+      "code": 670130,
+      "cuboids": 0,
+      "fallback": 670131,
+      "identity": "origins_equipment:moltres/ashford_forge_helm",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_forge_helm",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_forge_helm.json",
+      "modelSHA256": "9bdf96695278914e4e46799346232f9a37114adeda3596db62dddcaa5cf50a1a",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "f89d987cb4b461790ad72c087fc4b75b7f042776026f602f1aa6bed735506f65",
+      "sourceOriginalInventoryRGBA": "d12e77c0de177be2446c22e57ac76b2d9fbb2295c091a2aaa256a48542750d90",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_forge_helm.png",
+      "textureSHA256": "f89d987cb4b461790ad72c087fc4b75b7f042776026f602f1aa6bed735506f65"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670132,
+      "cuboids": 14,
+      "fallback": 670133,
+      "identity": "origins_equipment:moltres/ashford_headstone_mace",
+      "mode": "model",
+      "model": "origins_basic_review:item/moltres/ashford_headstone_mace",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_headstone_mace.json",
+      "modelSHA256": "2e0b6cecb0346c55146f28d6bd225a4ab5e26735f1fdce84f8d44d11c2e7582f",
+      "sourceModelSHA256": "135840f9b05bb05afe744ffb44a827fb2317a466c5ac3b8175a0e3afd69de677",
+      "sourceOriginalInventoryPNG": "2581d6ffd17440a3a7722370769fb1b551e07b300ed5328fbfe745025ce3da5c",
+      "sourceOriginalInventoryRGBA": "6f4049cb6177e4f0304bf58a63a3c81e4fdfb93590ef45cbf9ea9473669bf038",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_headstone_mace_atlas.png",
+      "textureSHA256": "e84f940196e7a05c9b2dcc9980d6fcb091a5ecf0f7ee35bb94dc9e54c8dedf95"
+    },
+    {
+      "carrier": "minecraft:leather_chestplate",
+      "code": 670134,
+      "cuboids": 0,
+      "fallback": 670135,
+      "identity": "origins_equipment:moltres/ashford_plate_jacket",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_plate_jacket",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_plate_jacket.json",
+      "modelSHA256": "48e5f0a259b9ac91f9ffe02bdac45597d414878c7111e5f3c138467175a52ddb",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "6e200045aae0266f7a49eb94b4fb02f0fae800a12ff31d747225ec3afce4ae93",
+      "sourceOriginalInventoryRGBA": "a6935812aeb7689cb5bb43500e81ac51ed74947de4f378f7bda7ce5a3f10bf78",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_plate_jacket.png",
+      "textureSHA256": "6e200045aae0266f7a49eb94b4fb02f0fae800a12ff31d747225ec3afce4ae93"
+    },
+    {
+      "carrier": "minecraft:leather_boots",
+      "code": 670136,
+      "cuboids": 0,
+      "fallback": 670137,
+      "identity": "origins_equipment:moltres/ashford_soot_boots",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_soot_boots",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_soot_boots.json",
+      "modelSHA256": "abf51fad94ec93f77c54593eca182598a99a37332e8502a18bcc1b52c2c9d3c0",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "f0064edd515292a8e1e006e45b7644dc6375f16e36c1138fdb903e440cd0a7e7",
+      "sourceOriginalInventoryRGBA": "8522f01f866530ae7ffaf6e9554fb6e4f8c6ab8806eb832c2c3ecf74e237bf2d",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_soot_boots.png",
+      "textureSHA256": "f0064edd515292a8e1e006e45b7644dc6375f16e36c1138fdb903e440cd0a7e7"
+    },
+    {
+      "carrier": "minecraft:leather_leggings",
+      "code": 670138,
+      "cuboids": 0,
+      "fallback": 670139,
+      "identity": "origins_equipment:moltres/ashford_tuff_legguards",
+      "mode": "flat",
+      "model": "origins_basic_review:item/moltres/ashford_tuff_legguards",
+      "modelFile": "assets/origins_basic_review/models/item/moltres/ashford_tuff_legguards.json",
+      "modelSHA256": "0bce49ebdd76c8053cd4e87326fa8246fc06824021c57f316518f5b1018e5199",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "f04ef7d2dacb7beaf9957da2f3fbe4ceeeee025ba74ad533e82d6f2a800c5afa",
+      "sourceOriginalInventoryRGBA": "1d683000aff346b37dc436bc8be66b27f769674a51af335151410b780b9b96a2",
+      "textureFile": "assets/origins_basic_review/textures/item/moltres/ashford_tuff_legguards.png",
+      "textureSHA256": "f04ef7d2dacb7beaf9957da2f3fbe4ceeeee025ba74ad533e82d6f2a800c5afa"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670196,
+      "cuboids": 0,
+      "fallback": 670197,
+      "identity": "origins_equipment:zapdos/reedlock_braided_band",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_braided_band",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_braided_band.json",
+      "modelSHA256": "d77680aafbe96a238e883bb8d9cc01aff15c21c2332f44bd0ba27d3bdc794413",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "ae3a289b5308c97053211ee4f4370c0343c64baa12f9276e85220c8526753fcc",
+      "sourceOriginalInventoryRGBA": "08c69c89f1a8b0d167ae167dde00eb703b907db662cb48efa6baee4e028459a4",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_braided_band.png",
+      "textureSHA256": "ae3a289b5308c97053211ee4f4370c0343c64baa12f9276e85220c8526753fcc"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670198,
+      "cuboids": 0,
+      "fallback": 670199,
+      "identity": "origins_equipment:zapdos/reedlock_bramble_knives",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_bramble_knives",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_bramble_knives.json",
+      "modelSHA256": "f6e1cde99705a7ad5bb68f0d73763f82bb1f305db566ea498c75d57e279dd34c",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "591b90ce7db738023acfca0e714fa1bcf571be9b48c7eaf0d6721a05aa26e652",
+      "sourceOriginalInventoryRGBA": "fd65c3f45bed99ca8f3e50b18c662c9d1039bcfc9db5590de8eda01a9dc4ba2d",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_bramble_knives.png",
+      "textureSHA256": "591b90ce7db738023acfca0e714fa1bcf571be9b48c7eaf0d6721a05aa26e652"
+    },
+    {
+      "carrier": "minecraft:leather_helmet",
+      "code": 670200,
+      "cuboids": 0,
+      "fallback": 670201,
+      "identity": "origins_equipment:zapdos/reedlock_brim_hood",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_brim_hood",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_brim_hood.json",
+      "modelSHA256": "d0ed12b08003ce66fe6dcbcd95d8b5150ebbe954535c0253ae4a39dbba951b85",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "af642bc20b84524eba431e52b29532fd515cf721b07c2fd49fce92d10e79f17c",
+      "sourceOriginalInventoryRGBA": "1544c8b0f5fd371839c2cfe25d4ce25c360dedfb89a7996bc086aea7c79bd1e6",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_brim_hood.png",
+      "textureSHA256": "af642bc20b84524eba431e52b29532fd515cf721b07c2fd49fce92d10e79f17c"
+    },
+    {
+      "carrier": "minecraft:leather_boots",
+      "code": 670202,
+      "cuboids": 0,
+      "fallback": 670203,
+      "identity": "origins_equipment:zapdos/reedlock_high_boots",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_high_boots",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_high_boots.json",
+      "modelSHA256": "89d213ac18b85504e3e3e5c8d1b47a9f7918c2e98d72ee8d04715eb257ff159a",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "b57f921411be56ab9a94d4da035bf78f638a3b78eb8bacf675a1e4955a798dc3",
+      "sourceOriginalInventoryRGBA": "b2d737f4843f887ce7ba25d295d97acf3a0f568660627930531e9884062bb01d",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_high_boots.png",
+      "textureSHA256": "b57f921411be56ab9a94d4da035bf78f638a3b78eb8bacf675a1e4955a798dc3"
+    },
+    {
+      "carrier": "minecraft:leather_chestplate",
+      "code": 670204,
+      "cuboids": 0,
+      "fallback": 670205,
+      "identity": "origins_equipment:zapdos/reedlock_lamellar_vest",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_lamellar_vest",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_lamellar_vest.json",
+      "modelSHA256": "d4a036202f76979b45136150dbd0dc3c4a7467ffb5fbf8b7f3b15e1fdfc77f4f",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "16d13594a28a0c5e134fd1cc1770910eecc53962b4ab6a4ddf39c932a224292b",
+      "sourceOriginalInventoryRGBA": "8f2634e55b20db3352af2edbf689c2a731c6c98c1e80ca2667c0ab2b77cd4bd7",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_lamellar_vest.png",
+      "textureSHA256": "16d13594a28a0c5e134fd1cc1770910eecc53962b4ab6a4ddf39c932a224292b"
+    },
+    {
+      "carrier": "minecraft:shield",
+      "code": 670206,
+      "cuboids": 0,
+      "fallback": 670207,
+      "identity": "origins_equipment:zapdos/reedlock_reed_buckler",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_reed_buckler",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_reed_buckler.json",
+      "modelSHA256": "fd08c2077a048174cfb5eee98afa5d3c2fc4b39fc8999569743f1be3f6ff3871",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "e2696ade6f84b29418d01d4cbfcbf327ccd765dcdc589203c8ae3deda76a387b",
+      "sourceOriginalInventoryRGBA": "4e96003ef2023dd71d0a11d8b56aaf3cc6773e76a0c710e6e300962d4e5242da",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_reed_buckler.png",
+      "textureSHA256": "e2696ade6f84b29418d01d4cbfcbf327ccd765dcdc589203c8ae3deda76a387b"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670208,
+      "cuboids": 0,
+      "fallback": 670209,
+      "identity": "origins_equipment:zapdos/reedlock_reed_chime",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_reed_chime",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_reed_chime.json",
+      "modelSHA256": "96255e63c79d7039eea4f88976386f03b41ebc172e0b46a0c1b4708544a23140",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "fb23b2390b8ec5e760bd515175beacead23798294e1f76f11b98f91c18bf3a54",
+      "sourceOriginalInventoryRGBA": "d623185bf67a1d68751ded6b8056a2d0147d2a8901c8a6c09b0829661b4c3ab3",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_reed_chime.png",
+      "textureSHA256": "fb23b2390b8ec5e760bd515175beacead23798294e1f76f11b98f91c18bf3a54"
+    },
+    {
+      "carrier": "minecraft:leather_leggings",
+      "code": 670210,
+      "cuboids": 0,
+      "fallback": 670211,
+      "identity": "origins_equipment:zapdos/reedlock_reed_legwraps",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_reed_legwraps",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_reed_legwraps.json",
+      "modelSHA256": "3fc2c871b919721e648c2aae5bf314df49e27ed7b3d426aacb76bea2eeb3508a",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "80177913a8d93243b99bae2b0266c853f6ede893287e603c1cce9261abd89819",
+      "sourceOriginalInventoryRGBA": "08960a7e9ab35c37e257c57f7ef645510954e9aa0f2177f41fde6f77aa9c8c25",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_reed_legwraps.png",
+      "textureSHA256": "80177913a8d93243b99bae2b0266c853f6ede893287e603c1cce9261abd89819"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670212,
+      "cuboids": 0,
+      "fallback": 670213,
+      "identity": "origins_equipment:zapdos/reedlock_reedbound_maul",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_reedbound_maul",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_reedbound_maul.json",
+      "modelSHA256": "85592f09ef171e55b959de53015e503e99097e4c2a52c120b8251295385f7af6",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "012b24e6ce0955d3ccfcdf49f8b5c3723f7f2e1bf920191d6733b0eac27d7b2e",
+      "sourceOriginalInventoryRGBA": "415a0caa7dba06f8f5f6c2810949759f33eb0e85a433203e6d94c638c4cf0871",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_reedbound_maul.png",
+      "textureSHA256": "012b24e6ce0955d3ccfcdf49f8b5c3723f7f2e1bf920191d6733b0eac27d7b2e"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670214,
+      "cuboids": 16,
+      "fallback": 670215,
+      "identity": "origins_equipment:zapdos/reedlock_reedbow",
+      "mode": "model",
+      "model": "origins_basic_review:item/zapdos/reedlock_reedbow",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_reedbow.json",
+      "modelSHA256": "51fe3ef2eb45d659129f0ab49efc48a3f7df9752251cb7d667150691b9490c75",
+      "sourceModelSHA256": "a5da8a7384cc475aa15adf90a69eba76918a1a8356abdb3372eca6f871aa697a",
+      "sourceOriginalInventoryPNG": "5c306c75c28f4907ae35b603adf02bf7f61a6afe02bee71b62ed2929436a291a",
+      "sourceOriginalInventoryRGBA": "b9502ca16c3600ade235f4ba9cb083c2a08819ecbb5e15171a0809d830e92fdb",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_reedbow_atlas.png",
+      "textureSHA256": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670216,
+      "cuboids": 0,
+      "fallback": 670217,
+      "identity": "origins_equipment:zapdos/reedlock_river_cord",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_river_cord",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_river_cord.json",
+      "modelSHA256": "ce25dad0780b3353031c36ef0e0223ab34d15fe587d7d8f4f11278b1ea0fa736",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "91993c966b1ef2e49e55914ecfd4ab18a5f65a4c968494e4019ff970a85abb84",
+      "sourceOriginalInventoryRGBA": "59c53e30871a61d3e5e758d0a9078bb74634b28ac4f67af4856e51f47e1545bb",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_river_cord.png",
+      "textureSHA256": "91993c966b1ef2e49e55914ecfd4ab18a5f65a4c968494e4019ff970a85abb84"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670218,
+      "cuboids": 0,
+      "fallback": 670219,
+      "identity": "origins_equipment:zapdos/reedlock_storm_ring",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_storm_ring",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_storm_ring.json",
+      "modelSHA256": "3f81f81baae12e0fc40303bbfceaed58bc94906944cdf836c789c94ff3df447a",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "4abdbd98314d7fb83a605473b4d399c7ab69deac1c056db49c0df92765e53f51",
+      "sourceOriginalInventoryRGBA": "a72fae10a8ae6d8a3084b543262323c845ccecfefde3ac9802c697563ccab150",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_storm_ring.png",
+      "textureSHA256": "4abdbd98314d7fb83a605473b4d399c7ab69deac1c056db49c0df92765e53f51"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670220,
+      "cuboids": 0,
+      "fallback": 670221,
+      "identity": "origins_equipment:zapdos/reedlock_storm_rod",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_storm_rod",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_storm_rod.json",
+      "modelSHA256": "23720e77fa4eec1c3b89d44dfcd3fe347007d64470ab41b6f44be8bbd85ed684",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "4d1336e9f1dac349686a055a3c91bb63a518660eb15f10d311c1c8d3c9e5be0e",
+      "sourceOriginalInventoryRGBA": "732133c629178734cf87ab3cb2c62b4d1528f85a8b79e5af6d656c842fbc190e",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_storm_rod.png",
+      "textureSHA256": "4d1336e9f1dac349686a055a3c91bb63a518660eb15f10d311c1c8d3c9e5be0e"
+    },
+    {
+      "carrier": "minecraft:heart_of_the_sea",
+      "code": 670222,
+      "cuboids": 0,
+      "fallback": 670223,
+      "identity": "origins_equipment:zapdos/reedlock_stormreed_talisman",
+      "mode": "flat",
+      "model": "origins_basic_review:item/zapdos/reedlock_stormreed_talisman",
+      "modelFile": "assets/origins_basic_review/models/item/zapdos/reedlock_stormreed_talisman.json",
+      "modelSHA256": "07409f4e504908400e3d0d3cc5bd75c259d9911ce64bc8c5ba3532e34515ab90",
+      "sourceModelSHA256": null,
+      "sourceOriginalInventoryPNG": "ef98dc039d19143298d30a02544c28a1a07dd3b02a9dda8c032ddf4a96f84e54",
+      "sourceOriginalInventoryRGBA": "652e81d6b5e126c7510ca5f13de4e79fd44c4e8b311596115ae8c4732303b36b",
+      "textureFile": "assets/origins_basic_review/textures/item/zapdos/reedlock_stormreed_talisman.png",
+      "textureSHA256": "ef98dc039d19143298d30a02544c28a1a07dd3b02a9dda8c032ddf4a96f84e54"
+    }
+  ],
+  "mounted": false,
+  "nativeClientObserved": false,
+  "nativeIssuance": false,
+  "official1211NativeModelParser": {
+    "cuboids": 47,
+    "flat": 39,
+    "models": 3,
+    "passed": true,
+    "stockCarriers": 6,
+    "thresholdAndFallbackCases": 330
+  },
+  "officialClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "optionalVisualNativeIndexSHA256": "faaf61e58801599115efc9adab112bccbf87d1e983fcce3761a69412e4a590d4",
+  "optionalVisualNativeItemCodec": {
+    "cases": 254,
+    "mounted": false,
+    "passed": true,
+    "titleMigration": false
+  },
+  "otherSignaturePackCoInstallAuthorized": false,
+  "parserScope": "official Minecraft Java 1.21.1 JSON model codec; no boot, rendering, mount or native equip",
+  "reservedAll126": {
+    "origins_equipment:articuno/frostpine_fur_hood": 670000,
+    "origins_equipment:articuno/frostpine_hearth_bell": 670002,
+    "origins_equipment:articuno/frostpine_hearth_ring": 670004,
+    "origins_equipment:articuno/frostpine_inset_band": 670006,
+    "origins_equipment:articuno/frostpine_mukluks": 670008,
+    "origins_equipment:articuno/frostpine_needle_knife": 670010,
+    "origins_equipment:articuno/frostpine_pinebone_pendant": 670012,
+    "origins_equipment:articuno/frostpine_quilted_vest": 670014,
+    "origins_equipment:articuno/frostpine_rimewood_club": 670016,
+    "origins_equipment:articuno/frostpine_runewood_staff": 670018,
+    "origins_equipment:articuno/frostpine_timber_buckler": 670020,
+    "origins_equipment:articuno/frostpine_winter_bow": 670022,
+    "origins_equipment:articuno/frostpine_winter_charm": 670024,
+    "origins_equipment:articuno/frostpine_wool_trousers": 670026,
+    "origins_equipment:articuno/iceglass_keeper_chime": 670028,
+    "origins_equipment:articuno/iceglass_keeper_focus": 670030,
+    "origins_equipment:articuno/iceglass_keeper_pendant": 670032,
+    "origins_equipment:articuno/iceglass_ranger_blades": 670034,
+    "origins_equipment:articuno/iceglass_realm_relic": 670036,
+    "origins_equipment:articuno/iceglass_sentinel_ring": 670038,
+    "origins_equipment:articuno/iceglass_sky_bow": 670040,
+    "origins_equipment:articuno/iceglass_summit_boots": 670042,
+    "origins_equipment:articuno/iceglass_vanguard_hammer": 670044,
+    "origins_equipment:articuno/iceglass_vanguard_seal": 670046,
+    "origins_equipment:articuno/iceglass_warden_coat": 670048,
+    "origins_equipment:articuno/iceglass_warden_helm": 670050,
+    "origins_equipment:articuno/iceglass_warden_legguards": 670052,
+    "origins_equipment:articuno/iceglass_warden_shield": 670054,
+    "origins_equipment:articuno/moraine_aid_bell": 670056,
+    "origins_equipment:articuno/moraine_field_legguards": 670058,
+    "origins_equipment:articuno/moraine_field_maul": 670060,
+    "origins_equipment:articuno/moraine_field_scepter": 670062,
+    "origins_equipment:articuno/moraine_fieldcoat": 670064,
+    "origins_equipment:articuno/moraine_longbow": 670066,
+    "origins_equipment:articuno/moraine_road_pendant": 670068,
+    "origins_equipment:articuno/moraine_survey_charm": 670070,
+    "origins_equipment:articuno/moraine_trail_blades": 670072,
+    "origins_equipment:articuno/moraine_trail_boots": 670074,
+    "origins_equipment:articuno/moraine_trail_guard": 670076,
+    "origins_equipment:articuno/moraine_trail_helm": 670078,
+    "origins_equipment:articuno/moraine_venture_band": 670080,
+    "origins_equipment:articuno/moraine_watch_ring": 670082,
+    "origins_equipment:moltres/ashen_keeper_chime": 670084,
+    "origins_equipment:moltres/ashen_keeper_focus": 670086,
+    "origins_equipment:moltres/ashen_keeper_pendant": 670088,
+    "origins_equipment:moltres/ashen_ranger_blades": 670090,
+    "origins_equipment:moltres/ashen_realm_relic": 670092,
+    "origins_equipment:moltres/ashen_sentinel_ring": 670094,
+    "origins_equipment:moltres/ashen_sky_bow": 670096,
+    "origins_equipment:moltres/ashen_summit_boots": 670098,
+    "origins_equipment:moltres/ashen_vanguard_hammer": 670100,
+    "origins_equipment:moltres/ashen_vanguard_seal": 670102,
+    "origins_equipment:moltres/ashen_warden_coat": 670104,
+    "origins_equipment:moltres/ashen_warden_helm": 670106,
+    "origins_equipment:moltres/ashen_warden_legguards": 670108,
+    "origins_equipment:moltres/ashen_warden_shield": 670110,
+    "origins_equipment:moltres/ashford_ashguard_band": 670112,
+    "origins_equipment:moltres/ashford_ashwood_bow": 670114,
+    "origins_equipment:moltres/ashford_cinder_pendant": 670116,
+    "origins_equipment:moltres/ashford_coalheart_charm": 670118,
+    "origins_equipment:moltres/ashford_copper_clasp": 670120,
+    "origins_equipment:moltres/ashford_ember_rod": 670122,
+    "origins_equipment:moltres/ashford_flint_knives": 670124,
+    "origins_equipment:moltres/ashford_forge_bell": 670126,
+    "origins_equipment:moltres/ashford_forge_buckler": 670128,
+    "origins_equipment:moltres/ashford_forge_helm": 670130,
+    "origins_equipment:moltres/ashford_headstone_mace": 670132,
+    "origins_equipment:moltres/ashford_plate_jacket": 670134,
+    "origins_equipment:moltres/ashford_soot_boots": 670136,
+    "origins_equipment:moltres/ashford_tuff_legguards": 670138,
+    "origins_equipment:moltres/blackglass_aid_bell": 670140,
+    "origins_equipment:moltres/blackglass_field_legguards": 670142,
+    "origins_equipment:moltres/blackglass_field_maul": 670144,
+    "origins_equipment:moltres/blackglass_field_scepter": 670146,
+    "origins_equipment:moltres/blackglass_fieldcoat": 670148,
+    "origins_equipment:moltres/blackglass_longbow": 670150,
+    "origins_equipment:moltres/blackglass_road_pendant": 670152,
+    "origins_equipment:moltres/blackglass_survey_charm": 670154,
+    "origins_equipment:moltres/blackglass_trail_blades": 670156,
+    "origins_equipment:moltres/blackglass_trail_boots": 670158,
+    "origins_equipment:moltres/blackglass_trail_guard": 670160,
+    "origins_equipment:moltres/blackglass_trail_helm": 670162,
+    "origins_equipment:moltres/blackglass_venture_band": 670164,
+    "origins_equipment:moltres/blackglass_watch_ring": 670166,
+    "origins_equipment:zapdos/fulgar_aid_bell": 670168,
+    "origins_equipment:zapdos/fulgar_field_legguards": 670170,
+    "origins_equipment:zapdos/fulgar_field_maul": 670172,
+    "origins_equipment:zapdos/fulgar_field_scepter": 670174,
+    "origins_equipment:zapdos/fulgar_fieldcoat": 670176,
+    "origins_equipment:zapdos/fulgar_longbow": 670178,
+    "origins_equipment:zapdos/fulgar_road_pendant": 670180,
+    "origins_equipment:zapdos/fulgar_survey_charm": 670182,
+    "origins_equipment:zapdos/fulgar_trail_blades": 670184,
+    "origins_equipment:zapdos/fulgar_trail_boots": 670186,
+    "origins_equipment:zapdos/fulgar_trail_guard": 670188,
+    "origins_equipment:zapdos/fulgar_trail_helm": 670190,
+    "origins_equipment:zapdos/fulgar_venture_band": 670192,
+    "origins_equipment:zapdos/fulgar_watch_ring": 670194,
+    "origins_equipment:zapdos/reedlock_braided_band": 670196,
+    "origins_equipment:zapdos/reedlock_bramble_knives": 670198,
+    "origins_equipment:zapdos/reedlock_brim_hood": 670200,
+    "origins_equipment:zapdos/reedlock_high_boots": 670202,
+    "origins_equipment:zapdos/reedlock_lamellar_vest": 670204,
+    "origins_equipment:zapdos/reedlock_reed_buckler": 670206,
+    "origins_equipment:zapdos/reedlock_reed_chime": 670208,
+    "origins_equipment:zapdos/reedlock_reed_legwraps": 670210,
+    "origins_equipment:zapdos/reedlock_reedbound_maul": 670212,
+    "origins_equipment:zapdos/reedlock_reedbow": 670214,
+    "origins_equipment:zapdos/reedlock_river_cord": 670216,
+    "origins_equipment:zapdos/reedlock_storm_ring": 670218,
+    "origins_equipment:zapdos/reedlock_storm_rod": 670220,
+    "origins_equipment:zapdos/reedlock_stormreed_talisman": 670222,
+    "origins_equipment:zapdos/thunderhead_keeper_chime": 670224,
+    "origins_equipment:zapdos/thunderhead_keeper_focus": 670226,
+    "origins_equipment:zapdos/thunderhead_keeper_pendant": 670228,
+    "origins_equipment:zapdos/thunderhead_ranger_blades": 670230,
+    "origins_equipment:zapdos/thunderhead_realm_relic": 670232,
+    "origins_equipment:zapdos/thunderhead_sentinel_ring": 670234,
+    "origins_equipment:zapdos/thunderhead_sky_bow": 670236,
+    "origins_equipment:zapdos/thunderhead_summit_boots": 670238,
+    "origins_equipment:zapdos/thunderhead_vanguard_hammer": 670240,
+    "origins_equipment:zapdos/thunderhead_vanguard_seal": 670242,
+    "origins_equipment:zapdos/thunderhead_warden_coat": 670244,
+    "origins_equipment:zapdos/thunderhead_warden_helm": 670246,
+    "origins_equipment:zapdos/thunderhead_warden_legguards": 670248,
+    "origins_equipment:zapdos/thunderhead_warden_shield": 670250
+  },
+  "schema": "origins/basic-tier1-native-preview-offline-evidence/1",
+  "sourceGeometry": "8487a9df965b592c62432c732b71e53976882584ce7ad059405b90144e78ef3b",
+  "sourceKitArchives": [
+    "045fbdaf780c616384a96e379fdd20b03301dc43a765080d3a354da971f0a318",
+    "47d840c24a292d1529a984f2eb7400811a7c6df0f00c0e43e76b2026012897ea",
+    "b9d7806b68f74c9a738e07283ef6a4e0a0cef6b95ad9457316cfafc419a6b004"
+  ],
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "visualApproval": false
+}

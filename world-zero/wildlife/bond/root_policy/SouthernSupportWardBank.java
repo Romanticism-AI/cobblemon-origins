@@ -4,7 +4,7 @@ import java.util.*;
 /** OFF exclusive custom support ward, no vanilla absorption or stacked native debit. */
 final class SouthernSupportWardBank {
     static final int SCALE=65536;
-    enum Source{PURIFY(50),AROMATIC(80),INFUSION(100);final int life;Source(int n){life=n;}}
+    enum Source{PURIFY(50),AROMATIC(80),INFUSION(100),TRIAGE(60);final int life;Source(int n){life=n;}}
     record Seat(UUID recipient,UUID donor,Object world,Object recipientActor,Object recipientSession,Object recipientLife,Object donorActor,Object donorSession,Object donorLife,
                 Object bond,Object profile,Object room,Object party,Object revision,Object consent){
         boolean valid(){return id(recipient)&&id(donor)&&world!=null&&recipientActor!=null&&recipientSession!=null&&recipientLife!=null&&donorActor!=null&&donorSession!=null&&donorLife!=null&&bond!=null&&profile!=null&&room!=null&&revision!=null

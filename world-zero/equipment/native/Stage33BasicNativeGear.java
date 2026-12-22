@@ -51,6 +51,7 @@ final class Stage33BasicNativeGear {
             if(out.size()!=126)throw new IllegalArgumentException("incomplete basic native roster");rows=Map.copyOf(out);
         }
         Set<String> identities(){return rows.keySet();}
+        boolean previewCarrier(String item,String carrier){var d=rows.get(item);return d!=null&&d.tier==1&&d.carrier.equals(carrier);}
     }
     private static int lo(int grade){return switch(grade){case 1->70;case 2->85;case 3->96;default->0;};}
     private static int hi(int grade){return switch(grade){case 1->80;case 2->92;case 3->100;default->-1;};}

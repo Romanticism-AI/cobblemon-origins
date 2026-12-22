@@ -18,7 +18,7 @@ public final class ModeCaptureSaveProofTest {
  private static void yes(boolean b){if(!b)throw new AssertionError();}
  private static void waitFor(ModeV2ReceiptWorker w,BooleanSupplier test)throws Exception{long end=System.nanoTime()+15_000_000_000L;while(!test.getAsBoolean()){if(w.failed()||System.nanoTime()>end)throw new AssertionError("capture native proof transport missing");Thread.sleep(20);}}
  private static ModeV2ReceiptWorker worker(Path spool,Path ev,FiftyRegionalAdmission.Scope sc)throws Exception{
-   return ModeV2ReceiptWorker.openCaptureSave(true,spool,ev,sc,key('n'),key('r'),key('o'),key('c'),key('a'),key('d'),key('q'),key('v'),key('f'),key('m'),key('j'));
+   return ModeV2ReceiptWorker.openCaptureStock(true,spool,ev,sc,key('n'),key('r'),key('o'),key('c'),key('a'),key('d'),key('q'),key('v'),key('f'),key('m'),key('j'),key('k'));
  }
  private static void out(String k,byte[] b){System.out.println(k+"="+HexFormat.of().formatHex(b));}
  public static void main(String[] args)throws Exception{
@@ -44,11 +44,20 @@ public final class ModeCaptureSaveProofTest {
    out("permit",r.payload());out("permitTag",permit.tag());System.out.println("restart="+restart.proofSha());return;
   }
   boolean success=phase.equals("success");
-  var token=(ModeCaptureNativeObserver.Token)make(ModeCaptureNativeObserver.Token.class,q,u(50),111L,112L,115L,success?"PARTY":"WILD_RELEASED",success,key('x'),key('w'));
+  var debit=(ModeCaptureNativeObserver.PaidDebitToken)make(ModeCaptureNativeObserver.PaidDebitToken.class,q,u(50),111L,2,1,0,key('x'),key('w'));
+  out("debit",debit.payload());out("debitTag",debit.seal(key('k')));yes(debit.proofSha().equals(ModeCaptureSpawnProof.serial(debit.payload())));
+  try{debit.seal(key('x'));throw new AssertionError("stage key reused");}catch(java.security.GeneralSecurityException expected){}
+  var token=(ModeCaptureNativeObserver.Token)make(ModeCaptureNativeObserver.Token.class,q,u(50),111L,112L,115L,success?"PARTY":"WILD_RELEASED",success,debit.proofSha(),key('x'),key('w'));
   var pending=new ModeCaptureNativeSaveBoundary.Pending(q.slot(),q.generation(),q.entity(),q.pokemon(),q.actor(),q.session(),q.ballReservation(),token.terminalSerial(),115L,success?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED");
   yes(pending.exact());var flush=(ModeCaptureNativeSaveBoundary.FlushToken)make(ModeCaptureNativeSaveBoundary.FlushToken.class,sc,u(3),pending,120L,MessageDigest.getInstance("SHA-256").digest(key('x').getEncoded()));
   try(var w=worker(source,evidence,sc)){
-   yes(w!=null&&w.submitCapture(token));waitFor(w,()->w.durableCapture(token));
+   yes(w!=null&&w.submitPaidDebit(debit));waitFor(w,()->w.evidencePublished(debit));
+   yes(w.submitCapture(token));String serial=token.terminalSerial();
+   // This historical saved-wire fixture has NO actual stock journal. The
+   // production worker must NOT acknowledge its terminal. Independent
+   // detached constructors below only exercise native save proof wire.
+   waitFor(w,()->Files.exists(source.resolve(serial+".receipt")));
+   yes(!w.durableCapture(token));
    if(!success){
     var unsigned=new ModeCaptureNativeObserver.RemovalPermit(q,token.terminalSerial(),token.proofSha(),token.releasedIdleProofSha(),116,130,null);
     var permit=new ModeCaptureNativeObserver.RemovalPermit(q,token.terminalSerial(),token.proofSha(),token.releasedIdleProofSha(),116,130,ModeCaptureSpawnProof.mac(key('d'),unsigned.payload()));

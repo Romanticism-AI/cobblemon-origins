@@ -155,6 +155,7 @@ class ModeCaptureSavedAbsenceAuthority:
             r=pop._slot(tx,slot);g=tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone()
             require(g is not None and r['generation']==generation and g['phase']==r['state']=='TERMINAL' and g['mode']==CAPTURE
                and g['terminal_kind']==r['terminal_kind']=='NATIVE_CAPTURE' and g['terminal_serial']==r['terminal_serial'],'only retained successful actual native terminal')
+            pop._require_retained_stock(tx,g)
             m=json.loads(snapshot.manifest);f=m['fields'];sc=pop.scope_fields
             e=pop._context(r,observed,saved_tick=f['saved_tick'],reason='NATIVE_CAPTURE',terminal_serial=g['terminal_serial'])
             # Derive both complete storage positions; the actual parser rejects

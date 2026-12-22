@@ -39,7 +39,7 @@ class PaidThrowEvidence:
   try:
    if type(evidence) is not dict:return False
    q=self.scope;s=self.binding.seat;n=self.actual;mode=CaptureStageScope(UUID(q.deployment),UUID(q.world)).fields()
-   identity=dict(scope=mode,slot=s.slot,generation=s.generation,actor=UUID(q.owner).hex,session=UUID(q.session).hex,entity=UUID(self.binding.entity).hex,pokemon=UUID(self.binding.pokemon).hex,ballReservation=UUID(q.nonce).hex,paidBallProofSha=s.paidBallProofSha,unitFingerprint=s.modeUnitFingerprint,ballItem=BALL,witness=s.modeWitness,projectile=UUID(n.projectile).hex,throwTick=n.actualTick)
+   identity=dict(scope=mode,slot=s.slot,generation=s.generation,actor=UUID(q.owner).hex,session=UUID(q.session).hex,entity=UUID(self.binding.entity).hex,pokemon=UUID(self.binding.pokemon).hex,ballReservation=UUID(q.nonce).hex,paidBallProofSha=s.paidBallProofSha,unitFingerprint=s.modeUnitFingerprint,ballItem=BALL,witness=s.modeWitness,projectile=UUID(n.projectile).hex,throwTick=n.actualTick,paidDebitProofSha=n.independentNativeProof)
    return all(type(evidence.get(k)) is type(v) and evidence[k]==v for k,v in identity.items()) and type(evidence.get('hitTick')) is int and type(evidence.get('eventTick')) is int and n.actualTick<=evidence['hitTick']<=evidence['eventTick']<=2**63-1 and evidence.get('outcome') in ('CAPTURED','FAILED_ROLL')
   except (TypeError,ValueError,KeyError,AttributeError):return False
 def fields(p,native,scope,seat,file,stock_receipt):

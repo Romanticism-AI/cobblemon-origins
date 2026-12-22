@@ -7,9 +7,10 @@ import net.minecraft.server.MinecraftServer;
 import static origins.partybond.root.RootBondPolicy.*;
 import static origins.partybond.root.PidgeyKeenEye.V;
 
-/** OFF F074 actual capped survival-player healing and Prepared Pouch from confirmed manual Patch Up healing. */
+/** OFF F074 actual capped survival-player healing and Prepared Pouch from confirmed manual Patch Up and Triage healing. */
 final class NativeHappinyPatchUp{
     static final int CAST=7,CD=100;
+    enum Skill{PATCH,TRIAGE}
     enum Step{AIM,FINISH}
     enum State{OFF,REFUSED,WINDUP,HEALED,UNKNOWN}
     record Result(State state,boolean reserve,float grant){}
@@ -19,6 +20,7 @@ final class NativeHappinyPatchUp{
     record Target(class_3222 actor,Object session,Object life,Object room,Object party,Object revision,Object consent,boolean consenting){}
     record Power(Object evaluator,int milliH){}
     record Receipt(Object observer,Object operation,Object cue,Scope owner,Target target,int tick,float before,float after,float max,float grant,boolean noExtraProc){}
+    record TriageReceipt(Object observer,Object operation,Object cue,Scope owner,Target target,int tick,float before,float after,float max,float grant,SouthernSupportWardBank.Head ward,boolean kept,boolean noProc){}
     interface Authority{
         Scope current(MinecraftServer server,class_3218 world,class_3222 owner,int t);
         boolean completeReservePolicy(Scope s,int t); // complete direct heal custody; no other eligible heal omitted, no Satchel alternate
@@ -27,9 +29,13 @@ final class NativeHappinyPatchUp{
         Power power(Scope s,int t);
         Object reserveHeal(Scope s,Target target,Object cue,int t,float grant);
         boolean stillReserved(Object operation,int t);
+        boolean exactTriage(Scope s,Target target,Object cue,Step step,SouthernSupportWardBank bank,int t);
+        NativeLitwickWicklight.Room signedRoom(Scope s,int t);
+        Object reserveTriage(Scope s,Target target,Object cue,int t,float grant,int wardUnits);
+        TriageReceipt settledTriage(Scope s,Target target,Object cue,Object operation,int tick,float before,float after,float max,float grant,SouthernSupportWardBank.Head ward,boolean kept);
         Receipt settled(Scope s,Target target,Object cue,Object operation,int tick,float before,float after,float max,float grant);
     }
-    record Pending(Scope s,Target target,Object cue,Object ownerConnection,Object targetConnection,int due){}
+    record Pending(Scope s,Target target,Object cue,Object ownerConnection,Object targetConnection,int due,Skill skill,SouthernSupportWardBank bank){}
     private final MinecraftServer server;private final class_3218 world;private final class_3222 priest;private final NativeRootBondEligibility.PrivateAdmission admission;
     private final NativeRootBondEligibility eligibility;private final Authority authority;private final SouthernDirectCooldownLedger ledger;
     private final HappinyNativePouch reserve=new HappinyNativePouch();private Scope bound;private Object boundConnection;private Pending pending;private boolean busy,retired;private int observedTick=-1;
@@ -62,10 +68,10 @@ final class NativeHappinyPatchUp{
     private Result no(State s){return new Result(s,reserve.charged(),0);}
     Result cast(Object cue,int t,Step step){
         if(!live(t)||busy||cue==null||step==null||t>Integer.MAX_VALUE-280)return no(State.OFF);if(!advance(t))return no(State.REFUSED);
-        if(pending!=null&&t>pending.due)pending=null;if(step==Step.AIM&&pending!=null||step==Step.FINISH&&(pending==null||pending.cue!=cue||pending.due!=t))return no(State.REFUSED);
+        if(pending!=null&&t>pending.due)pending=null;if(step==Step.AIM&&pending!=null||step==Step.FINISH&&(pending==null||pending.cue!=cue||pending.due!=t||pending.skill!=Skill.PATCH))return no(State.REFUSED);
         busy=true;try{var s=authority.current(server,world,priest,t);var a=authority.currentTarget(s,cue,step,t);if(!target(s,a,cue,step,t)||!bound.same(s)||priest.field_13987!=boundConnection)return no(State.REFUSED);
             long now=world.method_8510();var u=priest.method_5667();if(!ledger.ready(u,SouthernDirectCooldownLedger.Lane.PATCH,now))return no(State.REFUSED);
-            if(step==Step.AIM){if(cues.containsKey(cue)||cues.size()>=65536)return no(State.REFUSED);pending=new Pending(s,a,cue,priest.field_13987,a.actor.field_13987,t+CAST);return no(State.WINDUP);}
+            if(step==Step.AIM){if(cues.containsKey(cue)||cues.size()>=65536)return no(State.REFUSED);pending=new Pending(s,a,cue,priest.field_13987,a.actor.field_13987,t+CAST,Skill.PATCH,null);return no(State.WINDUP);}
             var p=pending;pending=null;if(!p.s.same(s)||!same(p.target,a)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987||cues.put(cue,Boolean.TRUE)!=null)return no(State.REFUSED);
             var power=authority.power(s,t);if(power==null||power.evaluator==null||power.evaluator==cue)return no(State.REFUSED);boolean charged=reserve.charged();float before=a.actor.method_6032(),max=a.actor.method_6063();
             int hp=NativeHoothootDreamEater.milliCeil(before),cap=NativeHoothootDreamEater.milliFloor(max);boolean spend=HappinyNativePouch.spend(charged,a.actor!=priest,before,max);float grant=NativeSeelDivingRescue.healFloat(amount(power.milliH,cap-hp,spend),before,max);if(grant<=0||hp<=0)return no(State.REFUSED);
@@ -75,14 +81,46 @@ final class NativeHappinyPatchUp{
             if(r==null||r.observer==null||r.observer==operation||r.observer==cue||r.observer==power.evaluator||r.operation!=operation||r.cue!=cue||!s.same(r.owner)||!same(a,r.target)||r.tick!=t||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||!r.noExtraProc||!NativeSeelDivingRescue.exactHeal(before,after,max,grant)||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!target(s,a,cue,step,t)||!ledger.retains(cd,now)||charged!=reserve.charged()){revoke();return no(State.UNKNOWN);}
             if(spend&&!reserve.consume()){revoke();return no(State.UNKNOWN);}
             // Only this observed positive native heal participates; failed/overheal/refused and passive healing never enter.
-            if(reserve.effective(t)){
-                if(ledger.ready(u,SouthernDirectCooldownLedger.Lane.POUCH,now)){
-                    var pouch=ledger.reserve(u,s.root,SouthernDirectCooldownLedger.Lane.POUCH,now);
-                    if(pouch==null||!ledger.retains(pouch,now)||!reserve.charge(t)){revoke();return no(State.UNKNOWN);}
-                }
-            }
+            if(!earn(s,u,now,t)){revoke();return no(State.UNKNOWN);}
             return new Result(State.HEALED,reserve.charged(),grant);
         }catch(IOException|RuntimeException|LinkageError ex){revoke();return no(State.UNKNOWN);}finally{busy=false;}}
+    private boolean earn(Scope s,UUID u,long now,int t)throws IOException{
+        if(reserve.effective(t)&&ledger.ready(u,SouthernDirectCooldownLedger.Lane.POUCH,now)){
+            var pouch=ledger.reserve(u,s.root,SouthernDirectCooldownLedger.Lane.POUCH,now);
+            if(pouch==null||!ledger.retains(pouch,now)||world.method_8510()!=now||!owner(s,t)||!reserve.charge(t))return false;}
+        return true;}
+    private boolean triageTarget(Scope s,Target a,Object cue,Step step,int t,SouthernSupportWardBank bank){
+        if(!target(s,a,cue,step,t)||a.actor==priest||bank==null||!authority.exactTriage(s,a,cue,step,bank,t))return false;
+        var room=authority.signedRoom(s,t);var e=v(priest.method_33571());var q=v(a.actor.method_33571());
+        return room!=null&&room.generation()==s.room&&room.contains(e)&&room.contains(q)&&e.distance2(q)<=100&&room.equals(authority.signedRoom(s,t));}
+    static int triageAmount(int milliH,int missing){return milliH>0&&milliH<=1_000_000&&missing>0?(int)Math.min(missing,(long)milliH*75/100):0;}
+    private SouthernSupportWardBank.Seat seat(Scope s,Target a){return new SouthernSupportWardBank.Seat(a.actor.method_5667(),priest.method_5667(),world,a.actor,a.session,a.life,priest,s.session,s.life,s.bond,s.profile,s.room,s.party,s.revision,a.consent);}
+    Result triage(Object cue,int t,Step step,SouthernSupportWardBank bank){
+        if(!live(t)||busy||cue==null||step==null||bank==null||t>Integer.MAX_VALUE-280)return no(State.OFF);if(!advance(t))return no(State.REFUSED);
+        if(pending!=null&&t>pending.due)pending=null;if(step==Step.AIM&&pending!=null||step==Step.FINISH&&(pending==null||pending.cue!=cue||pending.due!=t||pending.skill!=Skill.TRIAGE||pending.bank!=bank))return no(State.REFUSED);
+        busy=true;SouthernSupportWardBank.Head unsettled=null;
+        try{var s=authority.current(server,world,priest,t);var a=authority.currentTarget(s,cue,step,t);
+            if(!triageTarget(s,a,cue,step,t,bank)||!bound.same(s)||priest.field_13987!=boundConnection)return no(State.REFUSED);
+            long now=world.method_8510();var u=priest.method_5667();if(!ledger.ready(u,SouthernDirectCooldownLedger.Lane.TRIAGE_WRAP,now))return no(State.REFUSED);
+            if(step==Step.AIM){if(cues.containsKey(cue)||cues.size()>=65536)return no(State.REFUSED);pending=new Pending(s,a,cue,priest.field_13987,a.actor.field_13987,t+8,Skill.TRIAGE,bank);return no(State.WINDUP);}
+            var p=pending;pending=null;if(!p.s.same(s)||!same(p.target,a)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987||cues.put(cue,Boolean.TRUE)!=null)return no(State.REFUSED);
+            var power=authority.power(s,t);if(power==null||power.evaluator==null||power.evaluator==cue||power.milliH<=0||power.milliH>1_000_000)return no(State.REFUSED);
+            float before=a.actor.method_6032(),max=a.actor.method_6063();if(!Float.isFinite(before)||!Float.isFinite(max)||before<=0||before>max)return no(State.REFUSED);
+            int hp=NativeHoothootDreamEater.milliCeil(before),cap=NativeHoothootDreamEater.milliFloor(max);float grant=NativeSeelDivingRescue.healFloat(triageAmount(power.milliH,cap-hp),before,max);
+            int ward=SouthernSupportWardBank.wardUnits(power.milliH,35);var seat=seat(s,a);var old=bank.exact(seat,t);if(ward<=0||!bank.canInstall(seat,t))return no(State.REFUSED);
+            var op=authority.reserveTriage(s,a,cue,t,grant,ward);if(op==null||op==cue||op==power.evaluator||operations.size()>=65536||operations.put(op,Boolean.TRUE)!=null||!authority.stillReserved(op,t))return no(State.REFUSED);
+            var cd=ledger.reserve(u,s.root,SouthernDirectCooldownLedger.Lane.TRIAGE_WRAP,now);
+            if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!triageTarget(s,a,cue,step,t,bank)||!samePower(power,authority.power(s,t))||before!=a.actor.method_6032()||max!=a.actor.method_6063()||bank.exact(seat,t)!=old||!authority.stillReserved(op,t)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987){revoke();return no(State.UNKNOWN);}
+            if(grant>0)a.actor.method_6025(grant);float after=a.actor.method_6032();
+            if(grant>0?!NativeSeelDivingRescue.exactHeal(before,after,max,grant):after!=before){revoke();return no(State.UNKNOWN);}
+            var installed=bank.install(seat,SouthernSupportWardBank.Source.TRIAGE,cue,ward,t);if(installed==SouthernSupportWardBank.Install.REFUSED){revoke();return no(State.UNKNOWN);}
+            var head=bank.exact(seat,t);boolean kept=installed==SouthernSupportWardBank.Install.KEPT;
+            if(head==null||kept&&(head!=old||head.remaining()<ward)||!kept&&(head.cast()!=cue||head.source()!=SouthernSupportWardBank.Source.TRIAGE||head.remaining()!=ward||head.expires()!=t+60)){revoke();return no(State.UNKNOWN);}
+            if(!kept)unsettled=head;
+            var r=authority.settledTriage(s,a,cue,op,t,before,after,max,grant,head,kept);
+            if(r==null||r.observer==null||r.observer==op||r.observer==power.evaluator||r.operation!=op||r.cue!=cue||!s.same(r.owner)||!same(a,r.target)||r.tick!=t||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||r.ward!=head||r.kept!=kept||!r.noProc||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!triageTarget(s,a,cue,step,t,bank)||bank.exact(seat,t)!=head||!ledger.retains(cd,now)||!authority.stillReserved(op,t)){revoke();return no(State.UNKNOWN);}
+            if(grant>0&&!earn(s,u,now,t)){revoke();return no(State.UNKNOWN);}unsettled=null;return new Result(State.HEALED,reserve.charged(),grant);
+        }catch(IOException|RuntimeException|LinkageError ex){revoke();return no(State.UNKNOWN);}finally{if(unsettled!=null)bank.discard(unsettled);busy=false;}}
     int due(Object cue){return server!=null&&!retired&&server.method_18854()&&pending!=null&&pending.cue==cue?pending.due:-1;}
     boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&priest==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}

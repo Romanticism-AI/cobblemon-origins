@@ -60,6 +60,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         default boolean independentlyRetired(ModeCaptureSpawnProof.Identity identity,long tick){return false;}
         default ModeCaptureSpawnProof.RetirementSeal retiredAck(MinecraftServer s,class_3218 w,Bound b,long tick){return null;}
         default void outcome(ModeCaptureNativeObserver.Token token){}
+        default void observedPaidDebit(ModeCaptureNativeObserver.PaidDebitToken token){}
         default void missedPickup(ModeCaptureNativeObserver.MissToken token){}
         default ModeCaptureNativeObserver.RemovalPermit failedRemovalPermit(ModeCaptureSpawnProof.Identity id,ModeCaptureNativeObserver.Token token,long tick){return null;}
         default void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){}
@@ -335,6 +336,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
                     &&host.exactPaidSelected(server,world,a,x.p.paid.paid(),index,stack,tick);
             }
             public void outcome(ModeCaptureNativeObserver.Token token){host.outcome(token);}
+            public void observedPaidDebit(ModeCaptureNativeObserver.PaidDebitToken token){host.observedPaidDebit(token);}
             public void missedPickup(ModeCaptureNativeObserver.MissToken token){host.missedPickup(token);}
             public void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){host.observedFailedRemoval(token);}
             public boolean independentlyRetired(ModeCaptureNativeObserver.Seat v,long tick){return seatMatches(x,v)&&durableRetired(x,tick);}
@@ -361,7 +363,7 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
                         retained.remove(e.getKey());try{host.retired(x.p,x.bound);}catch(RuntimeException|LinkageError ignored){}continue;
                     }
                     if(x.fenced)continue;
-                    if(x.observer!=null)x.observer.reofferTerminal();
+                    if(x.observer!=null){x.observer.reofferPaidDebit();x.observer.reofferTerminal();}
                     if(x.observer!=null&&x.observer.failedTerminal()!=null){var token=x.observer.failedTerminal();try{x.observer.removeFailed(host.failedRemovalPermit(x.p.id,token,t),ledgerKey);}catch(Exception|LinkageError unavailable){/* exact failed original held until independent evidence */}continue;}
                     if(x.bound==null){
                         if(t<x.p.planned&&actor(x,t,true)&&original(x,false))continue;

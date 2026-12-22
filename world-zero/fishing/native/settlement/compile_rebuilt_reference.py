@@ -533,7 +533,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicNativeGearTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicNativeGearTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -1535,6 +1535,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             basic_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicNativeGearTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json')],cwd=root,text=True,timeout=60)
             if 'PASS 384 native ordinary gear' not in basic_native:raise ValueError('ordinary physical gear fixture missing')
             warrior_transform['stage33BasicGearOffline']=basic_native.strip()
+            visual_index=HERE.parents[2]/'equipment'/'stage33_basic_visual_index.json'
+            basic_visual=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicVisualIndexTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json'),str(visual_index)],cwd=root,text=True,timeout=60)
+            if 'PASS 254 exact optional preview item codec' not in basic_visual:raise ValueError('exact optional visual selector fixture missing')
+            warrior_transform['stage33BasicVisualSelectorOffline']=basic_visual.strip()
+
             basic_index=HERE.parents[2]/'equipment'/'stage33_basic_native_index.json';basic_craft_index=HERE.parents[2]/'equipment'/'stage33_basic_craft_native_index.json'
             basic_projection=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicCraftProjectionTest',str(basic_craft_index),str(basic_index)],cwd=root,text=True,timeout=60)
             if 'PASS 633 native ordinary gear exact 126 craft projections' not in basic_projection:raise ValueError('basic paid craft projection missing')
@@ -1664,6 +1669,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             mode_worker=subprocess.check_output([sys.executable,'-B',str(wildlife/'renewable_population'/'verify_mode_v2_worker_roundtrip.py'),frostpine_cp],cwd=root,text=True,timeout=60)
             if 'PASS actual off-thread mixed Java P/B' not in mode_worker:raise ValueError('actual shared mode worker roundtrip missing')
             warrior_transform['stage33SharedModeWorkerOffline']=mode_worker.strip()
+            save_roundtrip=subprocess.check_output([sys.executable,'-B',str(wildlife/'renewable_population'/'verify_mode_capture_save_roundtrip.py'),frostpine_cp],cwd=root,text=True,timeout=90)
+            if save_roundtrip.count('native Java source terminal correctly refused without stock')!=2:raise ValueError('capture stock/save receipt wire mismatch')
+            warrior_transform['stage33CaptureSaveRoundtripOffline']=save_roundtrip.strip()
+
 
 
             owner_permit=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.Stage33OwnerPermitTest'],cwd=root,text=True,timeout=25)
@@ -1888,7 +1897,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['happinyNativePatchClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeHappinyPatchUpTest'],cwd=root,text=True,timeout=15).strip()
             happiny_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
                 'origins.partybond.root.NativeHappinyPatchUp'],text=True,timeout=15)
-            if happiny_writer.count('method_6025:')!=1 or happiny_writer.count('NativeSeelDivingRescue.exactHeal:')!=1:
+            if happiny_writer.count('method_6025:')!=2 or happiny_writer.count('NativeSeelDivingRescue.exactHeal:')!=2 or 'SouthernSupportWardBank.install:' not in happiny_writer or 'SouthernSupportWardBank.discard:' not in happiny_writer:
                 raise ValueError('F074 native heal/readback drift')
             warrior_transform['happinyNativePatchMounted']=False
             warrior_transform['houndourPackCueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.HoundourPackCueWindowTest'],cwd=root,text=True,timeout=15).strip()
@@ -2012,6 +2021,31 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if paras_patch.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in paras_patch or 'NativeParasPatch$PulseWindow.reserve:' not in paras_patch or 'method_14166:' not in paras_patch:
                 raise ValueError('F087 exact area heal, global pulse lock and visible cue drift')
             warrior_transform['parasNativePatchMounted']=False
+            warrior_transform['houndourNativePenClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeHoundourPenTest'],cwd=root,text=True,timeout=15).strip()
+            houndour_pen=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeHoundourPen'],text=True,timeout=15)
+            if houndour_pen.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in houndour_pen or 'NativeF023SlowLeaseBank.apply:' not in houndour_pen or 'method_14166:' not in houndour_pen:
+                raise ValueError('F075 exact one-entry Fire/slow custody drift')
+            warrior_transform['houndourNativePenMounted']=False
+            warrior_transform['gibleNativeAreaClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGibleAreaTest'],cwd=root,text=True,timeout=15).strip()
+            gible_area=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeGibleArea'],text=True,timeout=15)
+            if gible_area.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in gible_area or 'NativeGibleFissureLine.still:' not in gible_area or 'NativeF023SlowLeaseBank.apply:' not in gible_area:
+                raise ValueError('F072 exact cone/cross/slow and shared original line custody drift')
+            warrior_transform['gibleNativeAreaMounted']=False
+            warrior_transform['gibleNativeLeapClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGibleEdgeLeapTest'],cwd=root,text=True,timeout=15).strip()
+            gible_leap=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeGibleEdgeLeap'],text=True,timeout=15)
+            if gible_leap.count('method_5859:')!=1 or gible_leap.count('method_5643:')!=1 or 'NativeTeleportReceipt.issued:' not in gible_leap or 'NativeWildDamageEvidence.settle:' not in gible_leap or 'NativeGibleEdgeLeap.still:' not in southern_writer:
+                raise ValueError('F072 exact native leap/first damage/Chomp custody drift')
+            warrior_transform['gibleNativeLeapMounted']=False
+            warrior_transform['happinyNativePocketClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeHappinyPocketTest'],cwd=root,text=True,timeout=15).strip()
+            happiny_pocket=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeHappinyPocket'],text=True,timeout=15)
+            if happiny_pocket.count('method_6025:')!=1 or 'NativeSeelDivingRescue.exactHeal:' not in happiny_pocket or 'method_14166:' not in happiny_pocket:
+                raise ValueError('F074 exact two native zone heal and finite cue drift')
+            warrior_transform['happinyNativePocketMounted']=False
+            warrior_transform['larvitarNativeScreeClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLarvitarScreeTest'],cwd=root,text=True,timeout=15).strip()
+            larvitar_scree=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeLarvitarScree'],text=True,timeout=15)
+            if larvitar_scree.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in larvitar_scree or 'NativeF023SlowLeaseBank.apply:' not in larvitar_scree:
+                raise ValueError('F076 exact Scree native damage and slow drift')
+            warrior_transform['larvitarNativeScreeMounted']=False
             warrior_transform['fuecocoChorusClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeFuecocoChorusTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['fuecocoChorusCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.FuecocoChorusCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             fuecoco_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

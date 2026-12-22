@@ -57,6 +57,9 @@ def signed_ack(pop,slot,generation,phase,observed,expires,key):
     require(type(key) is bytes and len(key)==32 and any(key)
             and key not in (pop.authority._native,pop.authority._regional,pop.authority._ball)
             and (pop.outcomes is None or key not in pop.outcomes.keys),'independent durable ACK key required')
+    if pop.outcomes is not None:
+        extra=(() if pop.outcomes.capture_stock is None else pop.outcomes.capture_stock.keys)+(() if pop.outcomes.capture_saved is None else pop.outcomes.capture_saved.keys)+(() if pop.outcomes.ordinary_saved is None else pop.outcomes.ordinary_saved.keys)
+        require(key not in extra,'independent capture ACK vs stock/saved keys')
     _tick(observed);_tick(expires)
     require(observed<=expires<=observed+(24 if phase=='PENDING' else 20),'bounded ACK window required')
     with pop._tx() as tx:
@@ -79,6 +82,7 @@ def signed_failed_removal(pop,slot,generation,observed,expires,key):
     keys=pop.outcomes.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.capture_saved is not None:keys+=pop.outcomes.capture_saved.keys
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
+    if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent durable removal permit key')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded actual removal permit')
     witness=pop.capture_mode_witness(slot,generation)
@@ -87,6 +91,7 @@ def signed_failed_removal(pop,slot,generation,observed,expires,key):
         require(g is not None and r['generation']==generation and g['phase']==r['state']=='TERMINAL' and g['mode']==r['mode']==CAPTURE
           and g['terminal_kind']==r['terminal_kind']=='NATIVE_CAPTURE_FAILED' and g['terminal_serial']==r['terminal_serial'] and g['terminal_tick']<=observed,
           'not exact retained genuine failed terminal')
+        pop._require_retained_stock(tx,g)
         e=json.loads(g['terminal_context']);serial=g['terminal_serial']
         proof=tx.execute('SELECT kind,context FROM proofs WHERE serial=?',(serial,)).fetchone()
         from cadence import _digest
@@ -105,6 +110,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
        and type(generation) is int and generation>0 and validhex(bound_serial,64),'actual independent capture retirement authority required')
     keys=pop.outcomes.keys+pop.outcomes.capture_saved.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
+    if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent capture retirement ACK key')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded retirement permit')
     e,p0=_uuid(entity),_uuid(pokemon)
@@ -117,6 +123,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
           and g['entity']==e and g['pokemon']==p0 and g['insert_serial']==bound_serial==b['serial'] and g['retire_serial']==retired['serial']
           and g['terminal_kind'] in ('NATIVE_CAPTURE','NATIVE_CAPTURE_FAILED') and g['terminal_tick']<g['retire_saved_tick']<=g['retired_tick']<=observed,
           'actual exact historical capture retirement missing')
+        pop._require_retained_stock(tx,g)
         pv=json.loads(p['fields']);bv=json.loads(b['fields']);rv=json.loads(retired['fields']);tv=json.loads(g['terminal_context'])
         ks=('slot','generation','entity','pokemon','mode','capture_actor','capture_session','ball_reservation')
         require(all(pv[k]==bv[k]==rv[k]==tv[k]==g[k] for k in ks) and pv['planned']==bv['event_tick']==g['planned_tick'],'retained exact capture original changed')

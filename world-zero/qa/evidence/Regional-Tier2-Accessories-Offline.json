@@ -1,0 +1,348 @@
+{
+  "archiveSHA256": "97627058565c623460cb37f7d4515c3c232042acd0f0d3049031742a27f2ccb5",
+  "basicIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "2ad657edc9de9e518d121feab7e18219993317a3ec5ad4de51725a8acf9fd0c2",
+  "conceptOnly": true,
+  "equippedModelAvailable": false,
+  "items": {
+    "origins_equipment:articuno/moraine_road_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "6520af3343b5ec5e0ab30de1e1f5aa07bbfa531f65573a4f234e8dddf13abc14",
+      "customModelData": null,
+      "label": "Moraine Road Pendant",
+      "opaquePixels": 94,
+      "physicalForm": "Open loop leather cord, frosted lodestone compass pendant, silver rim.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_survey_charm": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ae7cf75d794431015517f50516d056e4017f20396c775e9c9fcf709e533fb174",
+      "customModelData": null,
+      "label": "Moraine Survey Charm",
+      "opaquePixels": 105,
+      "physicalForm": "Small engraved folded map tablet with copper pin and blue compass motif.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_guard": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "c2058e4d93851b9c26603c9578437bc468f9879796a2e5e517f3970e0dca7e6d",
+      "customModelData": null,
+      "label": "Moraine Trail Guard",
+      "opaquePixels": 134,
+      "physicalForm": "Tall elongated oak shield with cold-iron cap, slender diamond boss and reinforced spine.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_venture_band": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "0d5cd9591735d928a7582d2e09aa4dbd3a5d0671c221b496d5d1add19bda630d",
+      "customModelData": null,
+      "label": "Moraine Venture Band",
+      "opaquePixels": 97,
+      "physicalForm": "Wide icy silver signet band with angular pale cut stone and hollow finger aperture.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_watch_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "853cb6993c8e3236745528a540947c710da62c3d3df7161224ba8e47a0c50e25",
+      "customModelData": null,
+      "label": "Moraine Watch Ring",
+      "opaquePixels": 75,
+      "physicalForm": "Slender angled oval cold iron watch ring with simple etched blue-gray shoulder, no signet stone.",
+      "realm": "articuno",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_road_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ff23c0ea19b1940f63d8b0160415d186a49d170d9faba6a395ca5122a79df700",
+      "customModelData": null,
+      "label": "Blackglass Road Pendant",
+      "opaquePixels": 90,
+      "physicalForm": "Dark iron chain with a faceted basalt pendant, copper double ridge and cool oxidized edges.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_survey_charm": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "00ca3e6eae51229530423146214d9f85c307b90b7e2a960d79a3964543956906",
+      "customModelData": null,
+      "label": "Blackglass Survey Charm",
+      "opaquePixels": 106,
+      "physicalForm": "Forged dark basalt field compass with copper center pivot, asymmetric soot-weathered frame.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_guard": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "70f2f693873c7a49ee6edf6124916421620e8567c756608d76f503b866b284d8",
+      "customModelData": null,
+      "label": "Blackglass Trail Guard",
+      "opaquePixels": 163,
+      "physicalForm": "Heavy square-topped shield with a tapered base, dark basalt body and segmented copper corners.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_venture_band": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "c7901dc3a977ce444fa25ce9149e5a7cdc4d6ef745cdc94d2c98817fd0eeae49",
+      "customModelData": null,
+      "label": "Blackglass Venture Band",
+      "opaquePixels": 102,
+      "physicalForm": "Tall copper square setting holding a dark carved basalt tablet, a slim oval shank with an open aperture.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_watch_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "33be3529d578c87a18ef2fb5bdd4b6fe1fdca716802e18a14ca6d2424ad58d79",
+      "customModelData": null,
+      "label": "Blackglass Watch Ring",
+      "opaquePixels": 93,
+      "physicalForm": "Heavy eight-sided iron ring with a shallow copper strip, wide circular aperture.",
+      "realm": "moltres",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_road_pendant": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "85e29cb82416c8fac59d65043ccedf7e13d410d40d30764e8dfb454b1204652f",
+      "customModelData": null,
+      "label": "Fulgar Road Pendant",
+      "opaquePixels": 96,
+      "physicalForm": "Braided ochre rain cord ending in a green flattened river-glass bead held by brass bands.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "necklace",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_survey_charm": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9c687f415fc7cb89069e95118943fcd248ba0fbb3927bffaefda5850fd6fcf1d",
+      "customModelData": null,
+      "label": "Fulgar Survey Charm",
+      "opaquePixels": 74,
+      "physicalForm": "Small brass and weathered reed wind vane, a three-arm directional plate and tethered seed bead.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "relic",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_guard": {
+      "affixGroup": null,
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "50a2748f61b934a8e0859622c70f70a53925a6a887c860fc71eb4ed431845619",
+      "customModelData": null,
+      "label": "Fulgar Trail Guard",
+      "opaquePixels": 141,
+      "physicalForm": "Rounded reed laminate buckler, stepped brass frame and visible broad crescent reinforcing panel.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 1,
+      "slot": "shield",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_venture_band": {
+      "affixGroup": "ring_offense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "c88a9e0a9565fbf40ae4b489ab9df2f39f47ad5bb3ec6426900ace0382744de9",
+      "customModelData": null,
+      "label": "Fulgar Venture Band",
+      "opaquePixels": 84,
+      "physicalForm": "Brass open band carrying a two-prong stormglass stone, raised off-center.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_watch_ring": {
+      "affixGroup": "ring_defense",
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "827fff6dd1b138536f884278f459d7ec8b327afd7827521e7617af51c7d3ebcf",
+      "customModelData": null,
+      "label": "Fulgar Watch Ring",
+      "opaquePixels": 76,
+      "physicalForm": "Broad reed-wrapped bronze ring, no gemstone, diagonally bound material around a visible aperture.",
+      "realm": "zapdos",
+      "requiredLevel": 4,
+      "roleMask": 31,
+      "slot": "ring",
+      "tier": 2
+    }
+  },
+  "manualSHA256": "3bced793eaef973a2e4de065c25a99e8c754ba298fe3e3223d193ed9f295f59e",
+  "modelCodesAssigned": false,
+  "mounted": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "sameSlotShapeMetrics": [
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.792453,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.916667,
+      "slot": "necklace"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.823529,
+      "slot": "necklace"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.792079,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.792793,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.722222,
+      "slot": "ring_offense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.819277,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.663366,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.673267,
+      "slot": "ring_defense"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.704762,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.850877,
+      "slot": "relic"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.666667,
+      "slot": "relic"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.845638,
+      "slot": "shield"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.822086,
+      "slot": "shield"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.853659,
+      "slot": "shield"
+    },
+    {
+      "a": "Articuno",
+      "b": "Articuno",
+      "maximumShiftedJaccard": 0.622642,
+      "slot": "ring_offense_defense"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.758242,
+      "slot": "ring_offense_defense"
+    },
+    {
+      "a": "Moltres",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.598361,
+      "slot": "ring_offense_defense"
+    }
+  ],
+  "schema": "origins/regional-tier2-accessory-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "entity/shield_base": "bcaa12353fec79542459ad2161081f61919a358887eb4ffc8b7c021aee869edd",
+    "item/amethyst_shard": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+    "item/bone": "f5f2a37e7466f2983c00550874a2a94d2d006eae52b0e73acb722fadeb9bdb3b",
+    "item/clock_00": "52652043a299f6d27da9229f1ccadd64e94018e6126c0bb2cbdf283bec114d87",
+    "item/compass_16": "0b14eabd82b84a1273057baac58cff50279329e15260b16b711e5a49ffdc56a4",
+    "item/copper_ingot": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+    "item/iron_ingot": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+    "item/lead": "8970ef231b71a4aec68b56d77d4bab27d69fdeb59e4a5faa6c837c3ccc9f87a5",
+    "item/string": "ded6537ee0356cfd3a0024fccd1a7ee478b58279a0bace73b689cc62369d26da"
+  },
+  "visualApproval": false
+}

@@ -131,6 +131,12 @@ final class GuardianMultiSeatAuthority implements GuardianMultiRoster.Authority 
                 &&upstream.arena(r,ticket)&&ticket.equals(upstream.current(r).orElse(null));
         }catch(RuntimeException|LinkageError denied){return false;}
     }
+    @Override public boolean approvedLeadWithinCurrent(GuardianMultiEvidence.Reservation r,GuardianMultiRoster.Lead lead){
+        // The evidence observer already checked this same pinned seat/world/
+        // controller at this native callback. Avoid four repeated full arena
+        // scans per direct HP sample; independently recheck exact linked root.
+        return r==pinned&&lead!=null&&(lead.seat()==r.first()||lead.seat()==r.second())&&upstream.linkedRoot(r,lead);
+    }
     @Override public boolean approvedLead(GuardianMultiEvidence.Reservation r,GuardianMultiRoster.Lead lead){
         return current(r)&&lead!=null&&(lead.seat()==r.first()||lead.seat()==r.second())
             &&upstream.linkedRoot(r,lead)&&current(r);

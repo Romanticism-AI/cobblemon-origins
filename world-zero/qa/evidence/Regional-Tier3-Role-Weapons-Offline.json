@@ -1,0 +1,515 @@
+{
+  "all15SameRoleShapeMetrics": [
+    {
+      "a": "Iceglass Vanguard Hammer",
+      "b": "Thunderhead Vanguard Hammer",
+      "maximumShiftedJaccard": 0.787037,
+      "role": "Warrior"
+    },
+    {
+      "a": "Iceglass Vanguard Hammer",
+      "b": "Ashen Vanguard Hammer",
+      "maximumShiftedJaccard": 0.779817,
+      "role": "Warrior"
+    },
+    {
+      "a": "Thunderhead Vanguard Hammer",
+      "b": "Ashen Vanguard Hammer",
+      "maximumShiftedJaccard": 0.934579,
+      "role": "Warrior"
+    },
+    {
+      "a": "Iceglass Ranger Blades",
+      "b": "Thunderhead Ranger Blades",
+      "maximumShiftedJaccard": 0.692308,
+      "role": "Rogue"
+    },
+    {
+      "a": "Iceglass Ranger Blades",
+      "b": "Ashen Ranger Blades",
+      "maximumShiftedJaccard": 0.815385,
+      "role": "Rogue"
+    },
+    {
+      "a": "Thunderhead Ranger Blades",
+      "b": "Ashen Ranger Blades",
+      "maximumShiftedJaccard": 0.725191,
+      "role": "Rogue"
+    },
+    {
+      "a": "Iceglass Sky Bow",
+      "b": "Thunderhead Sky Bow",
+      "maximumShiftedJaccard": 0.621622,
+      "role": "Hunter"
+    },
+    {
+      "a": "Iceglass Sky Bow",
+      "b": "Ashen Sky Bow",
+      "maximumShiftedJaccard": 0.688073,
+      "role": "Hunter"
+    },
+    {
+      "a": "Thunderhead Sky Bow",
+      "b": "Ashen Sky Bow",
+      "maximumShiftedJaccard": 0.76,
+      "role": "Hunter"
+    },
+    {
+      "a": "Iceglass Keeper Focus",
+      "b": "Thunderhead Keeper Focus",
+      "maximumShiftedJaccard": 0.7,
+      "role": "Mage"
+    },
+    {
+      "a": "Iceglass Keeper Focus",
+      "b": "Ashen Keeper Focus",
+      "maximumShiftedJaccard": 0.788462,
+      "role": "Mage"
+    },
+    {
+      "a": "Thunderhead Keeper Focus",
+      "b": "Ashen Keeper Focus",
+      "maximumShiftedJaccard": 0.782609,
+      "role": "Mage"
+    },
+    {
+      "a": "Iceglass Keeper Chime",
+      "b": "Thunderhead Keeper Chime",
+      "maximumShiftedJaccard": 0.557143,
+      "role": "Priest"
+    },
+    {
+      "a": "Iceglass Keeper Chime",
+      "b": "Ashen Keeper Chime",
+      "maximumShiftedJaccard": 0.730769,
+      "role": "Priest"
+    },
+    {
+      "a": "Thunderhead Keeper Chime",
+      "b": "Ashen Keeper Chime",
+      "maximumShiftedJaccard": 0.598592,
+      "role": "Priest"
+    }
+  ],
+  "archiveSHA256": "cad22a46d43a1459213fde31fa6cf3aa24c249f8aaf7de481e18e479a88c49c0",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "07d5a27e8ec862df291c542351cc0563faab65a7e341a92919fc104e2117dbec",
+  "conceptOnly": true,
+  "items": {
+    "origins_equipment:articuno/iceglass_keeper_chime": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "bdd37c82d65cf45414001c9d3b44e86aa010170672084435d8876ba19827006c",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Iceglass Keeper Chime",
+      "nativeArtSize": 16,
+      "opaquePixels": 108,
+      "physicalForm": "Twin long cold bronze-blue hanging bars, wide winged yoke, circular top handle and unequal bells.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:articuno/iceglass_keeper_focus": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "e7137c4c6278d7b3cc1d314389f9bde1a8e205e08c5f33452246f9e7d4d80706",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Iceglass Keeper Focus",
+      "nativeArtSize": 16,
+      "opaquePixels": 96,
+      "physicalForm": "Tapered blue iceglass prism floating visually in an original winged steel cradle, wooden shaft.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:articuno/iceglass_ranger_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ca590d3843b9e001bb4df6e5e9b8ea8ce5485480083a5d5163d0fe743f153f79",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Iceglass Ranger Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 115,
+      "physicalForm": "Twin cold-steel elongated wing-point blades, flared backs, silver grips and forked tips.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:articuno/iceglass_sky_bow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "bba8b961a7dda0c64d1b604f80630c15e707d5ad666996da5a4d1cb2fa16fbd8",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Iceglass Sky Bow",
+      "nativeArtSize": 16,
+      "opaquePixels": 94,
+      "physicalForm": "Tall crystalline longbow with paired winglike recurve tips, cold iron wrapped grip and pale sinew string.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:articuno/iceglass_vanguard_hammer": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "c349082c0ef7989e277576fc8f175c84f743e36033c586f36f8cb3ed296ad7d9",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Iceglass Vanguard Hammer",
+      "nativeArtSize": 16,
+      "opaquePixels": 90,
+      "physicalForm": "Angular broad cold steel hammer with a pronounced tapered back, stepped pale striking face and leather wrap.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_chime": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "449c1e6ecad482eca126a183e4d9e07510c2bdb22403f17bb7a281d9ed560e66",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashen Keeper Chime",
+      "nativeArtSize": 16,
+      "opaquePixels": 117,
+      "physicalForm": "Two copper cast chime plates suspended from a squared basalt arch, asymmetric clappers.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_focus": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "6ad4061f093c0ae0a8d976259833bb34bd27a9761c18f4eaf23706983ed31ac3",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashen Keeper Focus",
+      "nativeArtSize": 16,
+      "opaquePixels": 90,
+      "physicalForm": "Dark basalt four-point focus head with copper fireglass center, weighted lower grip.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:moltres/ashen_ranger_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "dcec89a5a6b6cf8e23aacf9261ba70f97849a9fcc8413d91e9c12a32df158b24",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Ashen Ranger Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 121,
+      "physicalForm": "Pair of broad blackglass cleaver-like blades with angular copper spine and asymmetrical pointed ends.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:moltres/ashen_sky_bow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9935469fd624e3eb065806928f7fa96f3f2961a66f44413415ac56c78c5ab892",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashen Sky Bow",
+      "nativeArtSize": 16,
+      "opaquePixels": 90,
+      "physicalForm": "Broad dark ashwood D-bow with strongly angled reinforced copper nocks and lower recurved grip.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:moltres/ashen_vanguard_hammer": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "5a49abee5c6215b67fe68da15a64b5ae6f113b89b93db1afa7eb09d73366b551",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Ashen Vanguard Hammer",
+      "nativeArtSize": 16,
+      "opaquePixels": 104,
+      "physicalForm": "Oversized dark basalt forge hammer with thick copper rails, blocky rectangular head and iron heel.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_chime": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "02f62840e8817ffb282844c061f118acc96ca3aeea433e24e8bd1695dc33ffed",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Thunderhead Keeper Chime",
+      "nativeArtSize": 16,
+      "opaquePixels": 110,
+      "physicalForm": "Three uneven bronze wind bars, broad yoke and central hanging stormglass bell with small end clappers.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMaskDraft": 16,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_focus": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "83a370db4754adef5f697b8d1db12c5f06035d2fba38505cbcd94a5b9be4c6a1",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Thunderhead Keeper Focus",
+      "nativeArtSize": 16,
+      "opaquePixels": 74,
+      "physicalForm": "Brass three-arm storm focus, dark open crown and pale green charge prism on ash handle.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMaskDraft": 8,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:zapdos/thunderhead_ranger_blades": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "74c4a401499e2f1ca7ef5d7b6c92c378fe93eb554b50c75902541a79126ea657",
+      "components8": 2,
+      "customModelData": null,
+      "labelDraft": "Thunderhead Ranger Blades",
+      "nativeArtSize": 16,
+      "opaquePixels": 105,
+      "physicalForm": "Unequal bronze leaf knives with sharp outside recurved edges, dark open space between handles.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMaskDraft": 2,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sky_bow": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "a971139690c7174bc896f040208c9bddff395020016bf99a1d69c07acae97156",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Thunderhead Sky Bow",
+      "nativeArtSize": 16,
+      "opaquePixels": 86,
+      "physicalForm": "Sinuous double recurve stormwood bow with bronze ends, tightened central grip and green grip wrap.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMaskDraft": 4,
+      "slot": "weapon",
+      "tierDesign": 3
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_hammer": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "fffbb4cb2a7e41ce2ed8194b22657dfedeadff541cfc7bb7620215161e0c5cb6",
+      "components8": 1,
+      "customModelData": null,
+      "labelDraft": "Thunderhead Vanguard Hammer",
+      "nativeArtSize": 16,
+      "opaquePixels": 103,
+      "physicalForm": "Broad reedwood/brass war hammer, striking face offset from handle and stepped counterhead.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMaskDraft": 1,
+      "slot": "weapon",
+      "tierDesign": 3
+    }
+  },
+  "manualSHA256": "46dd60c380c3b8327ed7b7d78ffb4e26ac7895a518483beac7f40666f9058874",
+  "modelCodesAssigned": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "priorTierShapeMetrics": [
+    {
+      "maximumShiftedJaccard": 0.901099,
+      "realm": "Articuno",
+      "role": "Warrior",
+      "tier2": "Moraine Field Maul",
+      "tier3": "Iceglass Vanguard Hammer"
+    },
+    {
+      "maximumShiftedJaccard": 0.661538,
+      "realm": "Articuno",
+      "role": "Rogue",
+      "tier2": "Moraine Trail Blades",
+      "tier3": "Iceglass Ranger Blades"
+    },
+    {
+      "maximumShiftedJaccard": 0.795918,
+      "realm": "Articuno",
+      "role": "Hunter",
+      "tier2": "Moraine Longbow",
+      "tier3": "Iceglass Sky Bow"
+    },
+    {
+      "maximumShiftedJaccard": 0.653465,
+      "realm": "Articuno",
+      "role": "Mage",
+      "tier2": "Moraine Field Scepter",
+      "tier3": "Iceglass Keeper Focus"
+    },
+    {
+      "maximumShiftedJaccard": 0.656716,
+      "realm": "Articuno",
+      "role": "Priest",
+      "tier2": "Moraine Aid Bell",
+      "tier3": "Iceglass Keeper Chime"
+    },
+    {
+      "maximumShiftedJaccard": 0.893204,
+      "realm": "Zapdos",
+      "role": "Warrior",
+      "tier2": "Fulgar Field Maul",
+      "tier3": "Thunderhead Vanguard Hammer"
+    },
+    {
+      "maximumShiftedJaccard": 0.758929,
+      "realm": "Zapdos",
+      "role": "Rogue",
+      "tier2": "Fulgar Trail Blades",
+      "tier3": "Thunderhead Ranger Blades"
+    },
+    {
+      "maximumShiftedJaccard": 0.75,
+      "realm": "Zapdos",
+      "role": "Hunter",
+      "tier2": "Fulgar Longbow",
+      "tier3": "Thunderhead Sky Bow"
+    },
+    {
+      "maximumShiftedJaccard": 0.84,
+      "realm": "Zapdos",
+      "role": "Mage",
+      "tier2": "Fulgar Field Scepter",
+      "tier3": "Thunderhead Keeper Focus"
+    },
+    {
+      "maximumShiftedJaccard": 0.604478,
+      "realm": "Zapdos",
+      "role": "Priest",
+      "tier2": "Fulgar Aid Bell",
+      "tier3": "Thunderhead Keeper Chime"
+    },
+    {
+      "maximumShiftedJaccard": 0.807692,
+      "realm": "Moltres",
+      "role": "Warrior",
+      "tier2": "Blackglass Field Maul",
+      "tier3": "Ashen Vanguard Hammer"
+    },
+    {
+      "maximumShiftedJaccard": 0.782258,
+      "realm": "Moltres",
+      "role": "Rogue",
+      "tier2": "Blackglass Trail Blades",
+      "tier3": "Ashen Ranger Blades"
+    },
+    {
+      "maximumShiftedJaccard": 0.804348,
+      "realm": "Moltres",
+      "role": "Hunter",
+      "tier2": "Blackglass Longbow",
+      "tier3": "Ashen Sky Bow"
+    },
+    {
+      "maximumShiftedJaccard": 0.804124,
+      "realm": "Moltres",
+      "role": "Mage",
+      "tier2": "Blackglass Field Scepter",
+      "tier3": "Ashen Keeper Focus"
+    },
+    {
+      "maximumShiftedJaccard": 0.711268,
+      "realm": "Moltres",
+      "role": "Priest",
+      "tier2": "Blackglass Aid Bell",
+      "tier3": "Ashen Keeper Chime"
+    }
+  ],
+  "priorTierSourceSHA256": "e9f6903c0cf58235ffb7fbfb26d7740fcf55793c71efe295b7e9828b13d7eaea",
+  "registeredOrMounted": false,
+  "runtimeOrRecipeChanged": false,
+  "schema": "origins/regional-tier3-role-weapon-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "block/bell_top": {
+      "sha256": "60af336a9ba13e8a1f71323131132d8cfb3d9ce3a82f81b2379cbca6d94dfa0e",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/amethyst_shard": {
+      "sha256": "24fa75f6b75202d890019ec7a901d525918cfacd3e8c0e6cb0580c7b7933b363",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/bow": {
+      "sha256": "6f62b5a5eac576af20f1ddd79e69df37b19a036691aa26b7523753f995e3dd8d",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/copper_ingot": {
+      "sha256": "ebccaba00d1623ef8acce3768e104bf54c8ee157d92ba7c969d7100830414875",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/flint": {
+      "sha256": "ba7c3c7a261bfcbc2f1d8c67b808d8bce73ff8f7445aa76d8dc62a7f28198fc0",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/iron_ingot": {
+      "sha256": "4625aa2c32c74bd6796c7ba8e7ee6300db8d2f24fb38c9d9324a63b262a44391",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/mace": {
+      "sha256": "24df4103c5aca3109b55af831878f2c22e804b5d2774b801146beae0bbebafe9",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/stick": {
+      "sha256": "2b5a6b7202fcd3a45663ccf249fe87de076e8c735e0b6ab8a3bf2a812332b4ff",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_axe": {
+      "sha256": "37fb06dccb8e1d49563203d8c67156ac06d58aa6350b037926a8709b0014fba2",
+      "size": [
+        16,
+        16
+      ]
+    },
+    "item/wooden_sword": {
+      "sha256": "24f9533ddf93bf052174f53a4bd2d3ccd1d6f3ca25077f3d0e04063f01128da3",
+      "size": [
+        16,
+        16
+      ]
+    }
+  },
+  "tierIIIConceptCoverageWithArmorAndAccessories": 42,
+  "visualApproval": false
+}

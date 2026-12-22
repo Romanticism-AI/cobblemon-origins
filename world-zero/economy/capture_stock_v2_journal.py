@@ -64,6 +64,9 @@ class CaptureSupplyV2(CaptureSupplyWithBarter):
    need(self.db.execute('SELECT 1 FROM stock_throw_target WHERE entity=? OR pokemon=?',(binding.entity,binding.pokemon)).fetchone() is None,'projected native original already reserved')
    self.db.execute('INSERT INTO stock_throw_target VALUES(?,?,?,?,?)',(event,canon(scope.body()),canon(asdict(binding)),binding.entity,binding.pokemon))
   return binding
+ def _prepare_signed_debit(self,p,scope,binding,observed):return None
+ def _record_signed_debit(self,p,scope,binding,observed,evidence):pass
+ def _check_signed_debit(self,p,scope,binding,observed):pass
  def start_throw(self,host,event):
   row=self.db.execute('SELECT phase,payload,started FROM throws WHERE nonce=?',(event,)).fetchone()
   need(row is not None and row[0]=='RESERVED','throw is not exact unstarted stock reservation')
@@ -71,8 +74,10 @@ class CaptureSupplyV2(CaptureSupplyWithBarter):
   need(held is not None and held[0]==scope and held[1] in ('started','quarantined'),'exact bound shared stock reservation not dispatched')
   observed=stable(host.actual_throw_start,p)
   need(type(observed) is ThrowStarted and observed.reservation==event and all(u(x) for x in (observed.projectile,observed.nativeOriginal,observed.pokemon)) and len({scope.owner,scope.session,scope.world,scope.deployment,event,observed.projectile,observed.nativeOriginal,observed.pokemon})==8 and type(observed.actualTick) is int and max(p.request.tick,held[2])<=observed.actualTick<=min(p.request.tick+120,held[2]+40) and hv(observed.independentNativeProof) and stable(host.exact_throw_frozen,p,observed) is True,'native actual projectile differs from bound projected original or started scope')
+  debit=self._prepare_signed_debit(p,scope,binding,observed)
   with self.tx():
    need(self.db.execute('SELECT phase,payload,started FROM throws WHERE nonce=?',(event,)).fetchone()==row and self.matches(p.before) and self._bound_target(p,scope)==(scope,binding) and self.shared.outstanding(scope.owner)==held,'bound target or exact native stock scope changed before STARTED')
+   self._record_signed_debit(p,scope,binding,observed,debit)
    self.db.execute("UPDATE throws SET phase='STARTED',started=?,projectile=? WHERE nonce=?",(canon(asdict(observed)),observed.projectile,event))
   if not binding.matches(observed,binding.seat):
    # Genuine but wrong native target already consumed the one dispatch.
@@ -122,6 +127,7 @@ class CaptureSupplyV2(CaptureSupplyWithBarter):
   need(native_file==file,'changed durable v2 file proof')
   receipt=proof[5]
   if kind=='THROW':
+   self._check_signed_debit(p,scope,self._bound_target(p,scope)[1],native)
    r=self.db.execute('SELECT seat,raw,tag,projectile FROM stock_throw_correlation WHERE nonce=?',(scope.nonce,)).fetchone()
    need(r is not None and native.projectile==r[3],'stored native projectile correlation absent')
    seat=Seat(**json.loads(r[0]));need(canon(asdict(seat))==r[0] and self._bound_target(p,scope)[1].matches(native,seat),'stored paid capture seat differs from immutable predispatch binding')
@@ -155,6 +161,7 @@ class CaptureSupplyV2(CaptureSupplyWithBarter):
   need(stable(host.native_receipt_frozen,p,a,file) is True,'actual native v2 same-file freeze lost')
   receipt=h(wire.raw)
   if throw:
+   self._check_signed_debit(p,scope,self._bound_target(p,scope)[1],native)
    need(stable(host.exact_throw_frozen,p,native) is True,'actual native throw correlation freeze lost')
    seat=stable(host.native_paid_throw_seat,p,native);correlation=stable(host.native_throw_correlation_wire,p,native)
    need(self._bound_target(p,scope)[1].matches(native,seat),'actual native paid seat differs from immutable predispatch target')

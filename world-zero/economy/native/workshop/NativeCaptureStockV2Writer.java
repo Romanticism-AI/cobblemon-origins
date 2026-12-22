@@ -33,22 +33,25 @@ final class NativeCaptureStockV2Writer{
  }
  private final Host host;private final AttachmentType<NativeCaptureStockV2Receipt.Mark> type;
  private final AttachmentType<NativeCaptureStockReceipt.Mark> historical;private final AttachmentType<NativeCaptureBarterReceipt.Mark> barter;
- private final Method save;private final AttachmentType<NativeCaptureThrowCorrelation.Mark> throwType;
- private NativeCaptureStockV2Writer(Host h,AttachmentType<NativeCaptureStockV2Receipt.Mark> t,AttachmentType<NativeCaptureStockReceipt.Mark> old,AttachmentType<NativeCaptureBarterReceipt.Mark> b,AttachmentType<NativeCaptureThrowCorrelation.Mark> c,Method s){host=h;type=t;historical=old;barter=b;throwType=c;save=s;}
+ private final Method save;private final AttachmentType<NativeCaptureThrowCorrelation.Mark> throwType;private final AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType;
+ private NativeCaptureStockV2Writer(Host h,AttachmentType<NativeCaptureStockV2Receipt.Mark> t,AttachmentType<NativeCaptureStockReceipt.Mark> old,AttachmentType<NativeCaptureBarterReceipt.Mark> b,AttachmentType<NativeCaptureThrowCorrelation.Mark> c,AttachmentType<NativeCaptureStockReturnReceipt.Mark> r,Method s){host=h;type=t;historical=old;barter=b;throwType=c;returnType=r;save=s;}
  static NativeCaptureStockV2Writer explicitReview(boolean enabled,Host host,AttachmentType<NativeCaptureStockV2Receipt.Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureBarterReceipt.Mark> barter)throws ReflectiveOperationException{
   return explicitReview(enabled,host,type,historical,barter,null);
  }
  static NativeCaptureStockV2Writer explicitReview(boolean enabled,Host host,AttachmentType<NativeCaptureStockV2Receipt.Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureBarterReceipt.Mark> barter,AttachmentType<NativeCaptureThrowCorrelation.Mark> throwType)throws ReflectiveOperationException{
-  if(!enabled)return new NativeCaptureStockV2Writer(null,null,null,null,null,null);
+  return explicitReview(enabled,host,type,historical,barter,throwType,null);
+ }
+ static NativeCaptureStockV2Writer explicitReview(boolean enabled,Host host,AttachmentType<NativeCaptureStockV2Receipt.Mark> type,AttachmentType<NativeCaptureStockReceipt.Mark> historical,AttachmentType<NativeCaptureBarterReceipt.Mark> barter,AttachmentType<NativeCaptureThrowCorrelation.Mark> throwType,AttachmentType<NativeCaptureStockReturnReceipt.Mark> returnType)throws ReflectiveOperationException{
+  if(!enabled)return new NativeCaptureStockV2Writer(null,null,null,null,null,null,null);
   if(ACTIVE_RUNTIME==null)throw new IllegalStateException("no independently approved active capture stock v2 runtime");
-  if(host==null||!NativeCaptureStockV2Receipt.descriptor(type)||!NativeCaptureStockReceipt.descriptor(historical)||!NativeCaptureBarterReceipt.descriptor(barter)||!NativeCaptureThrowCorrelation.descriptor(throwType))throw new IllegalArgumentException("exact native credit-head scope required");
+  if(host==null||!NativeCaptureStockV2Receipt.descriptor(type)||!NativeCaptureStockReceipt.descriptor(historical)||!NativeCaptureBarterReceipt.descriptor(barter)||!NativeCaptureThrowCorrelation.descriptor(throwType)||!NativeCaptureStockReturnReceipt.descriptor(returnType))throw new IllegalArgumentException("exact native credit-head scope required");
   var save=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);
   if(save.getReturnType()!=Void.TYPE||!save.trySetAccessible())throw new IllegalStateException("native save ABI unavailable");
-  return new NativeCaptureStockV2Writer(host,type,historical,barter,throwType,save);
+  return new NativeCaptureStockV2Writer(host,type,historical,barter,throwType,returnType,save);
  }
  private boolean prior(AttachmentTarget t,NativeCaptureStockV2Receipt.Ticket proposal){
   return Objects.equals(t.getAttached(historical),proposal.priorStock())&&Objects.equals(t.getAttached(barter),proposal.priorBarter())&&Objects.equals(t.getAttached(type),proposal.priorV2())&&
-   NativeCaptureStockV2Receipt.previous(proposal.mark(),proposal.durablePrior(),t.getAttached(historical),t.getAttached(barter),t.getAttached(type));
+   NativeCaptureStockV2Receipt.previous(proposal.mark(),proposal.durablePrior(),t.getAttached(historical),t.getAttached(barter),t.getAttached(type),t.getAttached(returnType));
  }
  private static class_1799[] actual(class_3222 p){var out=new class_1799[41];var inv=p.method_31548();for(int i=0;i<41;i++)out[i]=inv.method_5438(i);return out;}
  NativeCaptureStockV2Receipt.Ticket begin(class_3218 w,class_3222 p,NativeCaptureStockV2Receipt.Ticket t){return write(w,p,t,false,null,null);}
@@ -97,17 +100,17 @@ final class NativeCaptureStockV2Writer{
     target.setAttached(throwType,correlation);
     if(!correlation.equals(target.getAttached(throwType)))throw new IllegalStateException("native paid throw correlation marker changed");
    }
-   if(!m.equals(target.getAttached(type))||!Objects.equals(t.priorStock(),target.getAttached(historical))||!Objects.equals(t.priorBarter(),target.getAttached(barter)))throw new IllegalStateException("native v2 marker / historical head changed");
+   if(!m.equals(target.getAttached(type))||!Objects.equals(t.priorStock(),target.getAttached(historical))||!Objects.equals(t.priorBarter(),target.getAttached(barter))||!Objects.equals(t.priorReturn(),target.getAttached(returnType)))throw new IllegalStateException("native v2 marker / historical head changed");
    save.invoke(server.method_3760(),p);if(!host.stillFrozen(t)||alreadyDebited&&!host.throwCorrelationFrozen(t,correlation))throw new IllegalStateException("native v2 save freeze lost");
    finished=true;return t;
   }catch(Exception|LinkageError refused){return null;}finally{if(uncertain&&!finished)host.quarantine(w,p,t);}
  }
  NativeCaptureStockV2Receipt.Proof verifyOffThread(NativeCaptureStockV2Receipt.Ticket t){
   if(host==null)return null;
-  try{return NativeCaptureStockV2Receipt.readback(t,type,historical,barter,host);}catch(Exception|LinkageError refused){return null;}
+  try{return NativeCaptureStockV2Receipt.readback(t,type,historical,barter,returnType,host);}catch(Exception|LinkageError refused){return null;}
  }
  NativeCaptureStockV2Receipt.Proof verifyThrowOffThread(NativeCaptureStockV2Receipt.Ticket t,NativeCaptureThrowCorrelation.Mark correlation){
   if(host==null||correlation==null)return null;
-  try{return NativeCaptureStockV2Receipt.readbackThrow(t,type,historical,barter,x->host.stillFrozen(x)&&host.throwCorrelationFrozen(x,correlation),correlation,throwType);}catch(Exception|LinkageError refused){return null;}
+  try{return NativeCaptureStockV2Receipt.readbackThrow(t,type,historical,barter,returnType,x->host.stillFrozen(x)&&host.throwCorrelationFrozen(x,correlation),correlation,throwType);}catch(Exception|LinkageError refused){return null;}
  }
 }

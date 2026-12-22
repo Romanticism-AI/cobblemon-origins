@@ -46,18 +46,24 @@ class _Journal:
             self.m.db.execute('''CREATE TABLE IF NOT EXISTS fifty_grant_attempt(claim TEXT PRIMARY KEY REFERENCES drop_receipts(claim),intent TEXT UNIQUE NOT NULL,owner TEXT NOT NULL,
                 payload TEXT NOT NULL,state TEXT NOT NULL CHECK(state IN ('STARTED','COMMITTED')),save_digest TEXT UNIQUE)''')
             self.m.db.execute("CREATE UNIQUE INDEX IF NOT EXISTS fifty_one_live_grant ON fifty_grant_attempt(owner) WHERE state='STARTED'")
-    def start(self,slot,generation,owner,session,placements,before,after,revision,selected):
+    def propose(self,slot,generation,owner,session,placements,before,after,revision,selected):
         require(type(owner) is UUID and owner.int!=0 and type(session) is UUID and session.int!=0 and owner!=session and hx(before) and hx(after) and before!=after and type(revision) is int and revision>=0 and type(placements) is tuple and 1<=len(placements)<=2,'exact authenticated inventory plan')
         held=self.bridge.outbox.stage(slot,generation);require(held.recipient==owner.hex,'claim belongs to another actor')
         delivered=self.bridge.stage(slot,generation);require(delivered.state=='MAILBOX_STAGED','empty or unconfirmed entitlement')
         with self.m._transaction():
             intent=self.m._expected(held.claim,owner);self.m._require_mode(intent,False);items=self.m._items(intent)
         require(all(type(x) is Placement and type(x.slot) is int and 0<=x.slot<36 and type(x.prior) is int and 0<=x.prior<64 and type(x.after) is int and x.after==x.prior+1 for x in placements) and len({x.slot for x in placements})==len(placements) and tuple((x.item,1) for x in placements)==items,'not exact complete two-row native placement')
-        a=Attempt(self.x.scope.fields(),held.claim,intent.key,intent.entitlement_digest,owner.hex,session.hex,slot,generation,held.terminal_serial,held.policy,placements,before,after,revision,selected);payload=encoded(asdict(a))
+        require(type(selected) is int and 0<=selected<9,'exact selected native hotbar slot')
+        return Attempt(self.x.scope.fields(),held.claim,intent.key,intent.entitlement_digest,owner.hex,session.hex,slot,generation,held.terminal_serial,held.policy,placements,before,after,revision,selected)
+    def start(self,slot,generation,owner,session,placements,before,after,revision,selected):
+        a=self.propose(slot,generation,owner,session,placements,before,after,revision,selected);payload=encoded(asdict(a))
+        with self.m._transaction():
+            intent=self.m._expected(a.claim,owner);self.m._require_mode(intent,False);items=self.m._items(intent)
+        held_claim=a.claim
         with self.m._transaction():
             old=self.m.db.execute('SELECT payload,state FROM fifty_grant_attempt WHERE claim=?',(a.claim,)).fetchone()
             if old is not None:require(old[0]==payload,'cannot replace unresolved native placement or session');return a,old[1]
-        p=self.m.prepare(held.claim,owner);require(p is not None and p.intent==intent and p.items==items,'exact immutable redemption not pending')
+        p=self.m.prepare(held_claim,owner);require(p is not None and p.intent==intent and p.items==items,'exact immutable redemption not pending')
         try:ok=self.a.prepare(self.x.scope,a)
         except Exception as e:raise Refused('independent native inventory freeze unavailable') from e
         require(ok is True,'native frozen exact capacity and intent proof required')

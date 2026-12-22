@@ -31,6 +31,10 @@ public final class ModeV2WorkerHosts {
   @Override public final void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){offered(worker.submitRemoval(token));}
   @Override public final void retired(ModeCaptureSpawnHost.Prepared p,ModeCaptureSpawnHost.Bound b){worker.retiredGeneration(p.receiptFields());}
  }
+ public abstract static class CaptureStockSpawn extends CaptureSpawn {
+  protected CaptureStockSpawn(ModeV2ReceiptWorker worker){super(worker);}
+  @Override public final void observedPaidDebit(ModeCaptureNativeObserver.PaidDebitToken token){offered(worker.submitPaidDebit(token));}
+ }
  public abstract static class OrdinaryEngagement implements ModeOrdinaryFirstEngagementHost.Host {
   protected final ModeV2ReceiptWorker worker;
   protected OrdinaryEngagement(ModeV2ReceiptWorker w){worker=Objects.requireNonNull(w);}

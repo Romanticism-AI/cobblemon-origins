@@ -1,0 +1,4135 @@
+{
+  "activation": false,
+  "actualClassEffect": false,
+  "actualNativeBattle": false,
+  "actualNativeClient": false,
+  "actualNativeServer": false,
+  "approval": false,
+  "blocks": [
+    {
+      "actualResultsSha256": "e9cdbac78475dad9e0b9e111a3edf36c6841f17e706e6c26bf842b0889ffe4d4",
+      "kind": "ordinary-stock",
+      "seedStart": 801,
+      "seedsPerCase": 4,
+      "variants": {
+        "cinderline": {
+          "historical-l5-l5": {
+            "bothDirectAndWon": 340,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 8
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 396,
+            "won": 348
+          },
+          "quarry-watch-l5-l2": {
+            "bothDirectAndWon": 365,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 23,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 23,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 22,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 13
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 367,
+            "won": 377
+          },
+          "quarry-watch-l5-l3": {
+            "bothDirectAndWon": 325,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 22,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 12
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 409,
+            "won": 335
+          },
+          "source-revised-l5-l3": {
+            "bothDirectAndWon": 462,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 23,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 22,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 8
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 271,
+            "won": 473
+          }
+        },
+        "moraine": {
+          "historical-l5-l5": {
+            "bothDirectAndWon": 434,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 24,
+                "won": 4
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F008",
+                "species": "Bergmite",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F009",
+                "species": "Buizel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F010",
+                "species": "Chingling",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F011",
+                "species": "Cleffa",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F012",
+                "species": "Frillish",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F013",
+                "species": "Hoothoot",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F014",
+                "species": "Litwick",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 4
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F015",
+                "species": "Misdreavus",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F016",
+                "species": "Oshawott",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F087",
+                "species": "Paras",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F017",
+                "species": "Piplup",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F088",
+                "species": "Poliwag",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F018",
+                "species": "Ralts",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F019",
+                "species": "Rufflet",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F020",
+                "species": "Seel",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F021",
+                "species": "Shellder",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F022",
+                "species": "Sneasel",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F023",
+                "species": "Snom",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F024",
+                "species": "Snorunt",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F025",
+                "species": "Spheal",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F026",
+                "species": "Squirtle",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F027",
+                "species": "Starly",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F028",
+                "species": "Swinub",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F029",
+                "species": "Togepi",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F030",
+                "species": "Vanillite",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 7,
+                "positiveRootDamage": 24,
+                "root": "F031",
+                "species": "Zorua",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F032",
+                "species": "Zubat",
+                "tested": 24,
+                "won": 16
+              }
+            ],
+            "tested": 816,
+            "tie": 0,
+            "wild": 374,
+            "won": 442
+          },
+          "rime-watch-l5-l2": {
+            "bothDirectAndWon": 695,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F008",
+                "species": "Bergmite",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F009",
+                "species": "Buizel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F010",
+                "species": "Chingling",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F011",
+                "species": "Cleffa",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F012",
+                "species": "Frillish",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F013",
+                "species": "Hoothoot",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F014",
+                "species": "Litwick",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F015",
+                "species": "Misdreavus",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F016",
+                "species": "Oshawott",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F087",
+                "species": "Paras",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F017",
+                "species": "Piplup",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F088",
+                "species": "Poliwag",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F018",
+                "species": "Ralts",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F019",
+                "species": "Rufflet",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F020",
+                "species": "Seel",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F021",
+                "species": "Shellder",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F022",
+                "species": "Sneasel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F023",
+                "species": "Snom",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F024",
+                "species": "Snorunt",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F025",
+                "species": "Spheal",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F026",
+                "species": "Squirtle",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F027",
+                "species": "Starly",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F028",
+                "species": "Swinub",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F029",
+                "species": "Togepi",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F030",
+                "species": "Vanillite",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F031",
+                "species": "Zorua",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F032",
+                "species": "Zubat",
+                "tested": 24,
+                "won": 21
+              }
+            ],
+            "tested": 816,
+            "tie": 0,
+            "wild": 95,
+            "won": 721
+          },
+          "rime-watch-l5-l3": {
+            "bothDirectAndWon": 630,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 24,
+                "won": 7
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F008",
+                "species": "Bergmite",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F009",
+                "species": "Buizel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F010",
+                "species": "Chingling",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F011",
+                "species": "Cleffa",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F012",
+                "species": "Frillish",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F013",
+                "species": "Hoothoot",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F014",
+                "species": "Litwick",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F015",
+                "species": "Misdreavus",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F016",
+                "species": "Oshawott",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F087",
+                "species": "Paras",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 16,
+                "root": "F017",
+                "species": "Piplup",
+                "tested": 16,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F088",
+                "species": "Poliwag",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F018",
+                "species": "Ralts",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F019",
+                "species": "Rufflet",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F020",
+                "species": "Seel",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F021",
+                "species": "Shellder",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F022",
+                "species": "Sneasel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F023",
+                "species": "Snom",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F024",
+                "species": "Snorunt",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F025",
+                "species": "Spheal",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F026",
+                "species": "Squirtle",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F027",
+                "species": "Starly",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F028",
+                "species": "Swinub",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F029",
+                "species": "Togepi",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F030",
+                "species": "Vanillite",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F031",
+                "species": "Zorua",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F032",
+                "species": "Zubat",
+                "tested": 24,
+                "won": 16
+              }
+            ],
+            "tested": 816,
+            "tie": 0,
+            "wild": 166,
+            "won": 650
+          },
+          "source-revised-l5-l3": {
+            "bothDirectAndWon": 604,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F008",
+                "species": "Bergmite",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F009",
+                "species": "Buizel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 24,
+                "root": "F010",
+                "species": "Chingling",
+                "tested": 24,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F011",
+                "species": "Cleffa",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F012",
+                "species": "Frillish",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F013",
+                "species": "Hoothoot",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F014",
+                "species": "Litwick",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F015",
+                "species": "Misdreavus",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F016",
+                "species": "Oshawott",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F087",
+                "species": "Paras",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 10,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 10
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F017",
+                "species": "Piplup",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F088",
+                "species": "Poliwag",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F018",
+                "species": "Ralts",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F019",
+                "species": "Rufflet",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F020",
+                "species": "Seel",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F021",
+                "species": "Shellder",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F022",
+                "species": "Sneasel",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F023",
+                "species": "Snom",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F024",
+                "species": "Snorunt",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F025",
+                "species": "Spheal",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F026",
+                "species": "Squirtle",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F027",
+                "species": "Starly",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F028",
+                "species": "Swinub",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F029",
+                "species": "Togepi",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F030",
+                "species": "Vanillite",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F031",
+                "species": "Zorua",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F032",
+                "species": "Zubat",
+                "tested": 24,
+                "won": 22
+              }
+            ],
+            "tested": 816,
+            "tie": 0,
+            "wild": 196,
+            "won": 620
+          }
+        }
+      }
+    },
+    {
+      "actualResultsSha256": "d36e78ede3ed93b3d30091dc8fade427df85e5560400302898393fb7e4b222d5",
+      "kind": "ordinary-stock",
+      "seedStart": 901,
+      "seedsPerCase": 4,
+      "variants": {
+        "cinderline": {
+          "warm-ash-l5-l1-numel": {
+            "bothDirectAndWon": 571,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 11,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 11
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 13
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 165,
+            "won": 579
+          },
+          "warm-ash-l5-l2-numel": {
+            "bothDirectAndWon": 551,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 13
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 185,
+            "won": 559
+          },
+          "warm-ash-l5-l2-sandile": {
+            "bothDirectAndWon": 613,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 20
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 8,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 20,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 20
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 115,
+            "won": 629
+          },
+          "warm-ash-l5-l2-slugma": {
+            "bothDirectAndWon": 565,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 12,
+                "positiveRootDamage": 24,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 24,
+                "won": 12
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 22,
+                "positiveRootDamage": 24,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 24,
+                "won": 22
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 16,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 16,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 15,
+                "positiveRootDamage": 24,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 24,
+                "won": 15
+              },
+              {
+                "bothDirectAndWon": 9,
+                "positiveRootDamage": 24,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 24,
+                "won": 9
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 24,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 24,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 24,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 24,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 24,
+                "won": 8
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 18,
+                "positiveRootDamage": 24,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 24,
+                "won": 18
+              },
+              {
+                "bothDirectAndWon": 23,
+                "positiveRootDamage": 24,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 24,
+                "won": 23
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 14,
+                "positiveRootDamage": 16,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 16,
+                "won": 14
+              },
+              {
+                "bothDirectAndWon": 19,
+                "positiveRootDamage": 24,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 24,
+                "won": 19
+              },
+              {
+                "bothDirectAndWon": 16,
+                "positiveRootDamage": 16,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 16,
+                "won": 16
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 21,
+                "positiveRootDamage": 24,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 24,
+                "won": 21
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 17,
+                "positiveRootDamage": 24,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 24,
+                "won": 17
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 24,
+                "won": 13
+              },
+              {
+                "bothDirectAndWon": 24,
+                "positiveRootDamage": 24,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 24,
+                "won": 24
+              },
+              {
+                "bothDirectAndWon": 13,
+                "positiveRootDamage": 24,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 24,
+                "won": 13
+              }
+            ],
+            "tested": 744,
+            "tie": 0,
+            "wild": 171,
+            "won": 573
+          }
+        }
+      }
+    },
+    {
+      "actualResultsSha256": "de343035ca56f6ab39b570d9589eef1e86ac884b7ec8473f046542731adb8e57",
+      "kind": "ordinary-stock",
+      "seedStart": 1001,
+      "seedsPerCase": 16,
+      "variants": {
+        "moraine": {
+          "rime-watch-l5-l2": {
+            "bothDirectAndWon": 2902,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 96,
+                "won": 29
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F008",
+                "species": "Bergmite",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 92,
+                "positiveRootDamage": 96,
+                "root": "F009",
+                "species": "Buizel",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 78,
+                "positiveRootDamage": 95,
+                "root": "F010",
+                "species": "Chingling",
+                "tested": 96,
+                "won": 79
+              },
+              {
+                "bothDirectAndWon": 83,
+                "positiveRootDamage": 96,
+                "root": "F011",
+                "species": "Cleffa",
+                "tested": 96,
+                "won": 83
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F012",
+                "species": "Frillish",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 60,
+                "positiveRootDamage": 64,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 64,
+                "won": 60
+              },
+              {
+                "bothDirectAndWon": 90,
+                "positiveRootDamage": 96,
+                "root": "F013",
+                "species": "Hoothoot",
+                "tested": 96,
+                "won": 90
+              },
+              {
+                "bothDirectAndWon": 95,
+                "positiveRootDamage": 96,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 96,
+                "won": 95
+              },
+              {
+                "bothDirectAndWon": 86,
+                "positiveRootDamage": 96,
+                "root": "F014",
+                "species": "Litwick",
+                "tested": 96,
+                "won": 86
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 96,
+                "won": 43
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F015",
+                "species": "Misdreavus",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 90,
+                "positiveRootDamage": 96,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 96,
+                "won": 90
+              },
+              {
+                "bothDirectAndWon": 89,
+                "positiveRootDamage": 96,
+                "root": "F016",
+                "species": "Oshawott",
+                "tested": 96,
+                "won": 89
+              },
+              {
+                "bothDirectAndWon": 85,
+                "positiveRootDamage": 96,
+                "root": "F087",
+                "species": "Paras",
+                "tested": 96,
+                "won": 85
+              },
+              {
+                "bothDirectAndWon": 60,
+                "positiveRootDamage": 64,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 64,
+                "won": 60
+              },
+              {
+                "bothDirectAndWon": 64,
+                "positiveRootDamage": 64,
+                "root": "F017",
+                "species": "Piplup",
+                "tested": 64,
+                "won": 64
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F088",
+                "species": "Poliwag",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 79,
+                "positiveRootDamage": 96,
+                "root": "F018",
+                "species": "Ralts",
+                "tested": 96,
+                "won": 79
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 93,
+                "positiveRootDamage": 96,
+                "root": "F019",
+                "species": "Rufflet",
+                "tested": 96,
+                "won": 93
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F020",
+                "species": "Seel",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F021",
+                "species": "Shellder",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F022",
+                "species": "Sneasel",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F023",
+                "species": "Snom",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F024",
+                "species": "Snorunt",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 87,
+                "positiveRootDamage": 96,
+                "root": "F025",
+                "species": "Spheal",
+                "tested": 96,
+                "won": 87
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F026",
+                "species": "Squirtle",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 92,
+                "positiveRootDamage": 96,
+                "root": "F027",
+                "species": "Starly",
+                "tested": 96,
+                "won": 92
+              },
+              {
+                "bothDirectAndWon": 87,
+                "positiveRootDamage": 96,
+                "root": "F028",
+                "species": "Swinub",
+                "tested": 96,
+                "won": 87
+              },
+              {
+                "bothDirectAndWon": 84,
+                "positiveRootDamage": 95,
+                "root": "F029",
+                "species": "Togepi",
+                "tested": 96,
+                "won": 84
+              },
+              {
+                "bothDirectAndWon": 85,
+                "positiveRootDamage": 96,
+                "root": "F030",
+                "species": "Vanillite",
+                "tested": 96,
+                "won": 85
+              },
+              {
+                "bothDirectAndWon": 94,
+                "positiveRootDamage": 96,
+                "root": "F031",
+                "species": "Zorua",
+                "tested": 96,
+                "won": 94
+              },
+              {
+                "bothDirectAndWon": 77,
+                "positiveRootDamage": 96,
+                "root": "F032",
+                "species": "Zubat",
+                "tested": 96,
+                "won": 77
+              }
+            ],
+            "tested": 3264,
+            "tie": 0,
+            "wild": 285,
+            "won": 2979
+          }
+        }
+      }
+    },
+    {
+      "actualResultsSha256": "a4583faa55d3b7381cedc34e9e9ac1ec012dbdba3a31507f70610ec62f64895e",
+      "kind": "ordinary-stock",
+      "seedStart": 1101,
+      "seedsPerCase": 16,
+      "variants": {
+        "cinderline": {
+          "warm-ash-l5-l2-sandile": {
+            "bothDirectAndWon": 2398,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F063",
+                "species": "Axew",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 53,
+                "positiveRootDamage": 96,
+                "root": "F064",
+                "species": "Bagon",
+                "tested": 96,
+                "won": 53
+              },
+              {
+                "bothDirectAndWon": 85,
+                "positiveRootDamage": 96,
+                "root": "F065",
+                "species": "Charmander",
+                "tested": 96,
+                "won": 85
+              },
+              {
+                "bothDirectAndWon": 58,
+                "positiveRootDamage": 96,
+                "root": "F066",
+                "species": "Cherubi",
+                "tested": 96,
+                "won": 58
+              },
+              {
+                "bothDirectAndWon": 85,
+                "positiveRootDamage": 96,
+                "root": "F067",
+                "species": "Cyndaquil",
+                "tested": 96,
+                "won": 85
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F068",
+                "species": "Deino",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 64,
+                "positiveRootDamage": 96,
+                "root": "F090",
+                "species": "Diglett",
+                "tested": 96,
+                "won": 64
+              },
+              {
+                "bothDirectAndWon": 95,
+                "positiveRootDamage": 96,
+                "root": "F069",
+                "species": "Dwebble",
+                "tested": 96,
+                "won": 95
+              },
+              {
+                "bothDirectAndWon": 77,
+                "positiveRootDamage": 94,
+                "root": "F070",
+                "species": "Ekans",
+                "tested": 96,
+                "won": 79
+              },
+              {
+                "bothDirectAndWon": 78,
+                "positiveRootDamage": 96,
+                "root": "F071",
+                "species": "Fuecoco",
+                "tested": 96,
+                "won": 78
+              },
+              {
+                "bothDirectAndWon": 61,
+                "positiveRootDamage": 64,
+                "root": "F001",
+                "species": "Geodude",
+                "tested": 64,
+                "won": 61
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F072",
+                "species": "Gible",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 81,
+                "positiveRootDamage": 96,
+                "root": "F073",
+                "species": "Growlithe",
+                "tested": 96,
+                "won": 81
+              },
+              {
+                "bothDirectAndWon": 33,
+                "positiveRootDamage": 96,
+                "root": "F074",
+                "species": "Happiny",
+                "tested": 96,
+                "won": 33
+              },
+              {
+                "bothDirectAndWon": 87,
+                "positiveRootDamage": 96,
+                "root": "F075",
+                "species": "Houndour",
+                "tested": 96,
+                "won": 87
+              },
+              {
+                "bothDirectAndWon": 84,
+                "positiveRootDamage": 96,
+                "root": "F002",
+                "species": "Igglybuff",
+                "tested": 96,
+                "won": 84
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F076",
+                "species": "Larvitar",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 96,
+                "won": 32
+              },
+              {
+                "bothDirectAndWon": 93,
+                "positiveRootDamage": 96,
+                "root": "F077",
+                "species": "Nacli",
+                "tested": 96,
+                "won": 93
+              },
+              {
+                "bothDirectAndWon": 76,
+                "positiveRootDamage": 96,
+                "root": "F078",
+                "species": "Numel",
+                "tested": 96,
+                "won": 76
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F089",
+                "species": "Onix",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 56,
+                "positiveRootDamage": 96,
+                "root": "F079",
+                "species": "Petilil",
+                "tested": 96,
+                "won": 56
+              },
+              {
+                "bothDirectAndWon": 61,
+                "positiveRootDamage": 64,
+                "root": "F004",
+                "species": "Pidgey",
+                "tested": 64,
+                "won": 61
+              },
+              {
+                "bothDirectAndWon": 90,
+                "positiveRootDamage": 96,
+                "root": "F080",
+                "species": "Ponyta",
+                "tested": 96,
+                "won": 90
+              },
+              {
+                "bothDirectAndWon": 64,
+                "positiveRootDamage": 64,
+                "root": "F005",
+                "species": "Psyduck",
+                "tested": 64,
+                "won": 64
+              },
+              {
+                "bothDirectAndWon": 94,
+                "positiveRootDamage": 96,
+                "root": "F006",
+                "species": "Rattata",
+                "tested": 96,
+                "won": 94
+              },
+              {
+                "bothDirectAndWon": 96,
+                "positiveRootDamage": 96,
+                "root": "F081",
+                "species": "Rhyhorn",
+                "tested": 96,
+                "won": 96
+              },
+              {
+                "bothDirectAndWon": 40,
+                "positiveRootDamage": 96,
+                "root": "F082",
+                "species": "Sandile",
+                "tested": 96,
+                "won": 40
+              },
+              {
+                "bothDirectAndWon": 72,
+                "positiveRootDamage": 96,
+                "root": "F083",
+                "species": "Sandshrew",
+                "tested": 96,
+                "won": 72
+              },
+              {
+                "bothDirectAndWon": 73,
+                "positiveRootDamage": 96,
+                "root": "F084",
+                "species": "Torchic",
+                "tested": 96,
+                "won": 73
+              },
+              {
+                "bothDirectAndWon": 93,
+                "positiveRootDamage": 96,
+                "root": "F085",
+                "species": "Trapinch",
+                "tested": 96,
+                "won": 93
+              },
+              {
+                "bothDirectAndWon": 69,
+                "positiveRootDamage": 96,
+                "root": "F086",
+                "species": "Vulpix",
+                "tested": 96,
+                "won": 69
+              }
+            ],
+            "tested": 2976,
+            "tie": 0,
+            "wild": 544,
+            "won": 2432
+          }
+        }
+      }
+    },
+    {
+      "actualResultsSha256": "680eedfe1e8281de48b7c81ad946ce73435475a72a60fdc271a75489af6070f7",
+      "kind": "limited-hypothesis",
+      "seedStart": 1201,
+      "seedsPerCase": 32,
+      "variants": {
+        "cinderline": {
+          "F003-finite-0": {
+            "bothDirectAndWon": 0,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 64
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 128,
+            "won": 64
+          },
+          "F003-finite-3": {
+            "bothDirectAndWon": 73,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 73,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 73
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 119,
+            "won": 73
+          },
+          "F003-finite-5": {
+            "bothDirectAndWon": 133,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 133,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 133
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 59,
+            "won": 133
+          }
+        },
+        "moraine": {
+          "F003-finite-0": {
+            "bothDirectAndWon": 0,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 92
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 100,
+            "won": 92
+          },
+          "F003-finite-3": {
+            "bothDirectAndWon": 130,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 130,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 130
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 62,
+            "won": 130
+          },
+          "F003-finite-5": {
+            "bothDirectAndWon": 149,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 149,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 149
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 43,
+            "won": 149
+          },
+          "F007-finite-0": {
+            "bothDirectAndWon": 0,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 192,
+                "won": 54
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 138,
+            "won": 54
+          },
+          "F007-finite-1": {
+            "bothDirectAndWon": 102,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 102,
+                "positiveRootDamage": 192,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 192,
+                "won": 102
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 90,
+            "won": 102
+          },
+          "F007-finite-2": {
+            "bothDirectAndWon": 182,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 182,
+                "positiveRootDamage": 192,
+                "root": "F007",
+                "species": "Abra",
+                "tested": 192,
+                "won": 182
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 10,
+            "won": 182
+          }
+        },
+        "reedglass": {
+          "F003-finite-0": {
+            "bothDirectAndWon": 0,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 0,
+                "positiveRootDamage": 0,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 128
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 64,
+            "won": 128
+          },
+          "F003-finite-3": {
+            "bothDirectAndWon": 144,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 144,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 144
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 48,
+            "won": 144
+          },
+          "F003-finite-5": {
+            "bothDirectAndWon": 150,
+            "censored": 0,
+            "roots": [
+              {
+                "bothDirectAndWon": 150,
+                "positiveRootDamage": 192,
+                "root": "F003",
+                "species": "Magikarp",
+                "tested": 192,
+                "won": 150
+              }
+            ],
+            "tested": 192,
+            "tie": 0,
+            "wild": 42,
+            "won": 150
+          }
+        }
+      }
+    }
+  ],
+  "findings": {
+    "cinderline": "Warm Ash selected draft L5 Numel plus L2 Sandile. 613/744 first and 2398/2976 holdout; 31 ordinary roots positive in all but two orientation trials for Ekans. Happiny and Sandile weak pair success remain balance holds; Slugma exploratory outside linked-root registry not selected.",
+    "moraine": "Rime Watch selected draft L5 Swinub plus L2 Snorunt. 695/816 first and 2902/3264 holdout; 33 ordinary roots positive in all but one orientation for two roots. F003/F007 native no damage.",
+    "special": "Limited battle-copy hypothesis only: F003 Tackle5 in three selected pair drafts restores positive direct in all tested 192/site; wins 150/192 Reedglass,149/192 Moraine,133/192 Cinderline. F007 Confusion2 Moraine 182/192 wins and 192/192 own direct. No native clone or save change."
+  },
+  "geometrySha256": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "ordinaryStudyLimitation": "Stock L3 native natural first four moves, fixed neutral stocks, three chosen peer archetypes, both original role orientations, exact direct-only contributions. Not all pair combinations, native client or custom MMO skills.",
+  "pairedGeometrySha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+  "schema": "origins/stage33-l3-moraine-cinderline-stock-breadth-and-limited-root-study/1"
+}

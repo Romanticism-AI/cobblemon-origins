@@ -36,10 +36,13 @@ final class NativeCaptureCreditHead{
   return exactAll(durableDigest,stock,barter,null);
  }
  static Head exactAll(String durableDigest,NativeCaptureStockReceipt.Mark stock,NativeCaptureBarterReceipt.Mark barter,NativeCaptureStockV2Receipt.Mark v2){
+  return exactAll(durableDigest,stock,barter,v2,null);
+ }
+ static Head exactAll(String durableDigest,NativeCaptureStockReceipt.Mark stock,NativeCaptureBarterReceipt.Mark barter,NativeCaptureStockV2Receipt.Mark v2,NativeCaptureStockReturnReceipt.Mark returned){
   if(!NativeCaptureStockReceipt.hash(durableDigest))return null;
-  var a=historical(stock);var b=barter(barter);var c=ordinaryV2(v2);
-  if(stock!=null&&a==null||barter!=null&&b==null||v2!=null&&c==null)return null;
-  var list=java.util.stream.Stream.of(a,b,c).filter(Objects::nonNull).toList();if(list.isEmpty())return null;
+  var a=historical(stock);var b=barter(barter);var c=ordinaryV2(v2);var d=NativeCaptureStockReturnReceipt.valid(returned)?NativeCaptureStockReturnReceipt.after(returned):null;
+  if(stock!=null&&a==null||barter!=null&&b==null||v2!=null&&c==null||returned!=null&&d==null)return null;
+  var list=java.util.stream.Stream.of(a,b,c,d).filter(Objects::nonNull).toList();if(list.isEmpty())return null;
   var first=list.getFirst();
   if(list.stream().anyMatch(h->!h.owner.equals(first.owner)||!h.world.equals(first.world)||!h.realm.equals(first.realm)||!h.stockDigests.equals(first.stockDigests))||
      list.stream().map(Head::revision).distinct().count()!=list.size())return null;

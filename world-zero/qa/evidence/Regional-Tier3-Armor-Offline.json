@@ -1,0 +1,348 @@
+{
+  "archiveSHA256": "16baf5372dac38109228914edbfca0b681a342f21bc23512d986d18b561196ab",
+  "basicIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "boardSHA256": "334acd17c743972b7930cbb2bfad15a8c2a4c791958584d684b5d4de54029751",
+  "conceptOnly": true,
+  "items": {
+    "origins_equipment:articuno/iceglass_summit_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "76e54dbca6a2dc908948db22d574f4ce06c54ea049306c6835d1e2b5c3698764",
+      "customModelData": null,
+      "label": "Iceglass Summit Boots",
+      "opaquePixels": 133,
+      "physicalForm": "Heavy high-altitude sealed boot pair with thick steel toe caps and white upper guard.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_coat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "4c70db64806e3c67509eae816d90de70fc5e9a31d173a82fa0351e7d551cf36f",
+      "customModelData": null,
+      "label": "Iceglass Warden Coat",
+      "opaquePixels": 156,
+      "physicalForm": "Long wardens coat with layered cold steel shoulders, pale central fur scarf and split breast closure.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "b7f77d5217a1db4de444d99a9a6d0bc460f59ca3c69cc8a642f8733b3cc6a74f",
+      "customModelData": null,
+      "label": "Iceglass Warden Helm",
+      "opaquePixels": 125,
+      "physicalForm": "Iceguard helm with raised central crest and inward-tapering jaw plates, dark narrow visor.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "0e8e443c6ba5c5dccaeaa0d27abeea4d5d71f8e8aeca601354f471a491b9c0fe",
+      "customModelData": null,
+      "label": "Iceglass Warden Legguards",
+      "opaquePixels": 143,
+      "physicalForm": "Articulated iceplate greaves with crest-shaped knees, white lining and narrow tapered ankles.",
+      "realm": "articuno",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_summit_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "f935e4842c53c7b705827584928cc42bf0dfe2369054acfdbee69b89e4d91a52",
+      "customModelData": null,
+      "label": "Ashen Summit Boots",
+      "opaquePixels": 145,
+      "physicalForm": "Broad basalt toe armor and heavy copper nose band, thick soles, tall reinforced ankle plates.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_coat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "b8924bb3ba09c8be86c7f6b1f986df0eac107bcbd6e034c0df21b81393533976",
+      "customModelData": null,
+      "label": "Ashen Warden Coat",
+      "opaquePixels": 152,
+      "physicalForm": "Broad short layered basalt cuirass with exposed copper chest spine and squared forge pauldrons.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "24146ecbb94312ebd47b6b7497f877a17c1b18fbc20cf39593cf7b7395d310be",
+      "customModelData": null,
+      "label": "Ashen Warden Helm",
+      "opaquePixels": 131,
+      "physicalForm": "Flat-topped forged basalt greathelm with a full-width dark slit and faceted long cheek guards.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "9ee56f0efebe08b3feecc4b6cbe08f81e134b893582da20fc54943d2a85bb144",
+      "customModelData": null,
+      "label": "Ashen Warden Legguards",
+      "opaquePixels": 166,
+      "physicalForm": "Broad forged basalt plates with copper riveted thigh guards and flared segmented stone greaves.",
+      "realm": "moltres",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_summit_boots": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "ac7c48312d9a8f2c78077d124a473c06dd5a06760668207bfcd166b1cb63a8ee",
+      "customModelData": null,
+      "label": "Thunderhead Summit Boots",
+      "opaquePixels": 105,
+      "physicalForm": "Short broad reinforced summit hiking boots, aggressive bronze climbing cleats and rain-sealed toe boxes.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "feet",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_coat": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "20d9fd2c530504d16c200e2958c36be5a3ea042907583660d2926aa4d5e697f9",
+      "customModelData": null,
+      "label": "Thunderhead Warden Coat",
+      "opaquePixels": 145,
+      "physicalForm": "Wide storm poncho-style Warden coat draped over shoulders and chest, long wind flap, bronze trim.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "chest",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_helm": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "bbbf8f28f37ec9152483ee6fbb8636796f44205a2b17e1078b5c87800a309ed0",
+      "customModelData": null,
+      "label": "Thunderhead Warden Helm",
+      "opaquePixels": 112,
+      "physicalForm": "Broad low thunderstorm rainbrim with central bronze fin, narrow front grille and staggered cheek guard.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "head",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_legguards": {
+      "approvedForEquip": false,
+      "candidatePNG_SHA256": "185b5224bd0ac7d6113e13e8480a1abde1a30b17d2128e16c31ef6ca91fa33c0",
+      "customModelData": null,
+      "label": "Thunderhead Warden Legguards",
+      "opaquePixels": 121,
+      "physicalForm": "Narrow lapped leather plates over woven storm greaves, staggered knees and brass clinches.",
+      "realm": "zapdos",
+      "requiredLevel": 7,
+      "roleMask": 31,
+      "slot": "legs",
+      "tier": 3
+    }
+  },
+  "manualSHA256": "c4aa4d0f308fb2dd2b8333c8e877921a8f1d41cae17b2f98c07797376bdc9c51",
+  "modelCodesAssigned": false,
+  "mounted": false,
+  "nativeClientVerified": false,
+  "offlineTests": 3,
+  "priorTierShapeMetrics": [
+    {
+      "maximumShiftedJaccard": 0.746377,
+      "realm": "Articuno",
+      "slot": "head",
+      "tier2": "Moraine Trail Helm",
+      "tier3": "Iceglass Warden Helm"
+    },
+    {
+      "maximumShiftedJaccard": 0.87037,
+      "realm": "Articuno",
+      "slot": "chest",
+      "tier2": "Moraine Fieldcoat",
+      "tier3": "Iceglass Warden Coat"
+    },
+    {
+      "maximumShiftedJaccard": 0.945578,
+      "realm": "Articuno",
+      "slot": "legs",
+      "tier2": "Moraine Field Legguards",
+      "tier3": "Iceglass Warden Legguards"
+    },
+    {
+      "maximumShiftedJaccard": 0.892857,
+      "realm": "Articuno",
+      "slot": "feet",
+      "tier2": "Moraine Trail Boots",
+      "tier3": "Iceglass Summit Boots"
+    },
+    {
+      "maximumShiftedJaccard": 0.819672,
+      "realm": "Zapdos",
+      "slot": "head",
+      "tier2": "Fulgar Trail Helm",
+      "tier3": "Thunderhead Warden Helm"
+    },
+    {
+      "maximumShiftedJaccard": 0.77707,
+      "realm": "Zapdos",
+      "slot": "chest",
+      "tier2": "Fulgar Fieldcoat",
+      "tier3": "Thunderhead Warden Coat"
+    },
+    {
+      "maximumShiftedJaccard": 0.975207,
+      "realm": "Zapdos",
+      "slot": "legs",
+      "tier2": "Fulgar Field Legguards",
+      "tier3": "Thunderhead Warden Legguards"
+    },
+    {
+      "maximumShiftedJaccard": 0.669231,
+      "realm": "Zapdos",
+      "slot": "feet",
+      "tier2": "Fulgar Trail Boots",
+      "tier3": "Thunderhead Summit Boots"
+    },
+    {
+      "maximumShiftedJaccard": 0.890511,
+      "realm": "Moltres",
+      "slot": "head",
+      "tier2": "Blackglass Trail Helm",
+      "tier3": "Ashen Warden Helm"
+    },
+    {
+      "maximumShiftedJaccard": 0.797386,
+      "realm": "Moltres",
+      "slot": "chest",
+      "tier2": "Blackglass Fieldcoat",
+      "tier3": "Ashen Warden Coat"
+    },
+    {
+      "maximumShiftedJaccard": 0.951807,
+      "realm": "Moltres",
+      "slot": "legs",
+      "tier2": "Blackglass Field Legguards",
+      "tier3": "Ashen Warden Legguards"
+    },
+    {
+      "maximumShiftedJaccard": 0.844156,
+      "realm": "Moltres",
+      "slot": "feet",
+      "tier2": "Blackglass Trail Boots",
+      "tier3": "Ashen Summit Boots"
+    }
+  ],
+  "priorTierSourceSHA256": "95a0cbefc0b5d61abaa2be01f4a2191bddfd04bcb183e84785e25916784bdf45",
+  "sameSlotShapeMetrics": [
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.80916,
+      "slot": "head"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.777778,
+      "slot": "head"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.699301,
+      "slot": "head"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.739884,
+      "slot": "chest"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.844311,
+      "slot": "chest"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.789157,
+      "slot": "chest"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.846154,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.828402,
+      "slot": "legs"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.728916,
+      "slot": "legs"
+    },
+    {
+      "a": "Articuno",
+      "b": "Zapdos",
+      "maximumShiftedJaccard": 0.7,
+      "slot": "feet"
+    },
+    {
+      "a": "Articuno",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.865772,
+      "slot": "feet"
+    },
+    {
+      "a": "Zapdos",
+      "b": "Moltres",
+      "maximumShiftedJaccard": 0.689189,
+      "slot": "feet"
+    }
+  ],
+  "schema": "origins/regional-tier3-armor-native-concepts/1",
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockReferences": {
+    "item/chainmail_boots": "061be8e65b0e28df352a8da03d28d587dfa73cfd5f795af4833d4463e3213811",
+    "item/chainmail_chestplate": "fa35055fc557527bd4f63d696fef640f505f28073964afd2fcc5757dcef36ccc",
+    "item/chainmail_helmet": "43ff24a39061e9ac1143254e803877331587479a2398c801a7d4be7329c918a3",
+    "item/chainmail_leggings": "6836097d33aa0d542b4f1f29874bc09297244a5a6dce4221d68c8a4493202150",
+    "item/iron_boots": "e4a500c023d7a54a63810b97187de55503960298a225bd64f68e18253e408a14",
+    "item/iron_chestplate": "028d1a738128c5622471a9d1b94f00b49a696e7c4fac3dfccd07272e50021f71",
+    "item/iron_helmet": "db530074cf0a2b1e6d6958f66536625764f47e00e3c1cc9f558586c24a5cf9dc",
+    "item/iron_leggings": "64fee8e18c943e5131041b6cd560c33e2d512f3a56f99cbc4a1c545479ccba2c",
+    "item/leather_boots": "d54ca10f90b72004436fd9a6aa8d136a692f89f505056ae47d8395137b46637c",
+    "item/leather_chestplate": "bf5990a680964167f9e9eb3d1a362750cef1f0bcd115caec88434e23e90cf0b8",
+    "item/leather_helmet": "fb5c1283c5ad8e2d32ad4154e12f759a94d0431f36ecca49b3da84ffc050cd7c",
+    "item/leather_leggings": "5fe9d39042279e71ed6279e430401f46a571c519768717631c5683d3b6f65536"
+  },
+  "visualApproval": false,
+  "wornTextureAvailable": false
+}

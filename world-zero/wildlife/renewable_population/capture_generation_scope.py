@@ -24,6 +24,9 @@ WHEN NEW.actor IS NOT NULL AND EXISTS(SELECT 1 FROM slots q WHERE q.slot<>NEW.sl
 BEGIN SELECT RAISE(ABORT,'ordinary actor already has capture generation'); END;
 CREATE TABLE capture_preparations(slot TEXT NOT NULL,generation INTEGER NOT NULL,serial TEXT UNIQUE NOT NULL,fields TEXT NOT NULL,region_payload BLOB NOT NULL,region_tag BLOB NOT NULL,ball_payload BLOB NOT NULL,ball_tag BLOB NOT NULL,native_tag BLOB NOT NULL,PRIMARY KEY(slot,generation),FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
 CREATE TABLE capture_bound(slot TEXT NOT NULL,generation INTEGER NOT NULL,serial TEXT UNIQUE NOT NULL,context TEXT NOT NULL,fields TEXT NOT NULL,native_tag BLOB NOT NULL,PRIMARY KEY(slot,generation),FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
+CREATE TABLE capture_terminal_stock(slot TEXT NOT NULL,generation INTEGER NOT NULL,terminal_serial TEXT UNIQUE NOT NULL,stock_receipt TEXT UNIQUE NOT NULL,native_file TEXT UNIQUE NOT NULL,projectile TEXT UNIQUE NOT NULL,paid_reservation TEXT UNIQUE NOT NULL,evidence BLOB NOT NULL,join_fields TEXT NOT NULL,PRIMARY KEY(slot,generation),FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
+CREATE TRIGGER immutable_capture_terminal_stock_update BEFORE UPDATE ON capture_terminal_stock BEGIN SELECT RAISE(ABORT,'immutable paid stock capture join'); END;
+CREATE TRIGGER immutable_capture_terminal_stock_delete BEFORE DELETE ON capture_terminal_stock BEGIN SELECT RAISE(ABORT,'immutable paid stock capture join'); END;
 CREATE TABLE capture_retirements(slot TEXT NOT NULL,generation INTEGER NOT NULL,serial TEXT UNIQUE NOT NULL,context TEXT NOT NULL,fields TEXT NOT NULL,PRIMARY KEY(slot,generation),FOREIGN KEY(slot,generation) REFERENCES generations(slot,generation));
 CREATE TRIGGER immutable_capture_retirement_update BEFORE UPDATE ON capture_retirements BEGIN SELECT RAISE(ABORT,'immutable capture retirement evidence'); END;
 CREATE TRIGGER immutable_capture_retirement_delete BEFORE DELETE ON capture_retirements BEGIN SELECT RAISE(ABORT,'immutable capture retirement evidence'); END;
@@ -90,7 +93,7 @@ class OutcomeEnvelope:
 class ModeOutcomeAuthority:
     """Three independent externally supplied event keys. No signer, host or
     actual native player is created by this consumer."""
-    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None):
+    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None,capture_stock=None):
         keys=(ordinary,capture,retirement);require(all(type(k) is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==3,'three distinct outcome keys');self.keys=keys
         if ordinary_saved is not None:
             from mode_ordinary_saved_absence import ModeOrdinarySavedAbsenceAuthority
@@ -101,10 +104,19 @@ class ModeOutcomeAuthority:
             require(type(capture_saved) is ModeCaptureSavedAbsenceAuthority,'exact capture saved authority required')
             allkeys=keys+capture_saved.keys+(() if ordinary_saved is None else ordinary_saved.keys)
             require(len(set(allkeys))==len(allkeys),'independent capture saved, restart, removal and outcome authorities')
-        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved
+        if capture_stock is not None:
+            from mode_capture_stock_join import CaptureStockTerminalVerifier
+            require(type(capture_stock) is CaptureStockTerminalVerifier,'actual exact durable capture stock join required')
+            allkeys=keys+capture_stock.keys+(() if ordinary_saved is None else ordinary_saved.keys)+(() if capture_saved is None else capture_saved.keys)
+            require(len(set(allkeys))==len(allkeys),'independent capture stock, native outcome and saved evidence keys')
+        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock
     def review(self,kind,scope,e,opaque):
         if type(scope) is not CaptureStageScope:return None
-        saved=None
+        saved=None;stock_evidence=None
+        if kind in ('EXACT_NATIVE_CAPTURE_TERMINAL','EXACT_NATIVE_CAPTURE_FAILED') and self.capture_stock is not None:
+            from mode_capture_stock_join import CaptureStockOutcome
+            if type(opaque) is not CaptureStockOutcome or type(opaque.evidence) is not dict:return None
+            stock_evidence=opaque.evidence;opaque=opaque.outcome
         if kind=='NATIVE_TERMINAL_SAVE_ABSENCE':
             from mode_ordinary_saved_absence import OrdinaryRetirement
             if self.ordinary_saved is None or type(opaque) is not OrdinaryRetirement:return None
@@ -129,6 +141,7 @@ class ModeOutcomeAuthority:
             raw=canonical([OUTCOME,kind,scope.fields(),e]);context=_digest([kind,scope.fields(),e])
             if not hmac.compare_digest(hmac.digest(key,raw,'sha256'),opaque.native_tag):return None
             serial=sha256(raw).hexdigest()
+            if stock_evidence is not None and self.capture_stock.review(kind,scope,e,stock_evidence) is None:return None
             if saved is not None:
                 if saved.context!=context:return None
                 serial=_digest(['mode-v2-ordinary-actual-retirement' if kind=='NATIVE_TERMINAL_SAVE_ABSENCE' else 'mode-v2-capture-actual-retirement',serial,saved.serial])
@@ -146,12 +159,32 @@ class ModePopulation(RenewablePopulation):
         if outcomes is not None and outcomes.capture_saved is not None:
             keys=outcomes.keys+outcomes.capture_saved.keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.ordinary_saved is None else outcomes.ordinary_saved.keys)
             require(len(set(keys))==len(keys),'capture saved authority must also be independent of spawn, regional and Ball keys')
+        if outcomes is not None and outcomes.capture_stock is not None:
+            keys=outcomes.keys+outcomes.capture_stock.keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.ordinary_saved is None else outcomes.ordinary_saved.keys)+(() if outcomes.capture_saved is None else outcomes.capture_saved.keys)
+            require(len(set(keys))==len(keys),'capture stock authority must also be independent of native spawn, regional and Ball keys')
         require(type(authority) is CaptureModeAuthority,'exact separate mode-capable native authority required')
         super().__init__(directory,scope,policy_path,authority,fresh=fresh,review=review)
     def _receipt(self,kind,fields,opaque):
         if kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
         require(self.outcomes is not None,'separate outcome authority unavailable')
         r=self.outcomes.review(kind,self.scope,fields,opaque);require(type(r) is Receipt and r.context==_digest([kind,self.scope_fields,dict(fields)]),'independent exact outcome refused');return r
+    def _persist_stock_join(self,tx,kind,fields,opaque,ack):
+        if self.outcomes.capture_stock is None:return # historical synthetic shape authority; OFF source worker refuses it
+        from mode_capture_stock_join import CaptureStockOutcome,StockJoin
+        require(type(opaque) is CaptureStockOutcome,'actual paid stock native outcome required')
+        joined=self.outcomes.capture_stock.review(kind,self.scope,fields,opaque.evidence)
+        require(type(joined) is StockJoin and joined.evidence==canonical(opaque.evidence),'actual exact paid stock settlement disappeared')
+        try:
+            tx.execute('INSERT INTO capture_terminal_stock VALUES(?,?,?,?,?,?,?,?,?)',(fields['slot'],fields['generation'],ack.serial,joined.receipt,joined.native_file,joined.projectile,joined.paid_reservation,joined.evidence,canonical(joined.fields()).decode()))
+        except sqlite3.IntegrityError as ex:raise Conflict('paid stock throw/projectile/file already settled in population terminal') from ex
+    def _require_retained_stock(self,tx,g):
+        if self.outcomes.capture_stock is None:return
+        row=tx.execute('SELECT * FROM capture_terminal_stock WHERE slot=? AND generation=?',(g['slot'],g['generation'])).fetchone()
+        require(row is not None and row['terminal_serial']==g['terminal_serial'],'capture terminal durable stock join missing')
+        from mode_capture_stock_join import StockJoin
+        kind='EXACT_NATIVE_CAPTURE_TERMINAL' if g['terminal_kind']=='NATIVE_CAPTURE' else 'EXACT_NATIVE_CAPTURE_FAILED'
+        fields=json.loads(g['terminal_context']);actual=json.loads(row['evidence']);joined=self.outcomes.capture_stock.review(kind,self.scope,fields,actual)
+        require(type(joined) is StockJoin and joined.evidence==row['evidence'] and joined.receipt==row['stock_receipt'] and joined.native_file==row['native_file'] and joined.projectile==row['projectile'] and joined.paid_reservation==row['paid_reservation'] and canonical(joined.fields()).decode()==row['join_fields'],'retained actual durable paid stock join changed')
     def _context(self,r,now,**extra):
         return super()._context(r,now,mode=r['mode'],capture_actor=r['capture_actor'],capture_session=r['capture_session'],ball_reservation=r['ball_reservation'],**extra)
     def reserve_spawn(self,slot,entity,pokemon,now,day,planned,opaque,*,processing_now=None):
@@ -222,13 +255,14 @@ class ModePopulation(RenewablePopulation):
             self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['mode']==CAPTURE and r['spawn_tick']<=event_tick<=now,'not actual bound capture generation')
             fields=self._context(r,now,event_tick=event_tick,reason='NATIVE_CAPTURE',actor=_uuid(actor),session=_uuid(session),paidBallProofSha=witness['paidBallProofSha'],captureCallbackProofSha=callback)
-            ack=self._receipt('EXACT_NATIVE_CAPTURE_TERMINAL',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_CAPTURE_TERMINAL')
+            ack=self._receipt('EXACT_NATIVE_CAPTURE_TERMINAL',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_CAPTURE_TERMINAL');self._persist_stock_join(tx,'EXACT_NATIVE_CAPTURE_TERMINAL',fields,opaque,ack)
             q=tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=?,terminal_kind='NATIVE_CAPTURE',terminal_tick=?,terminal_actor=?,terminal_session=?,terminal_context=? WHERE slot=? AND generation=? AND phase='BOUND' AND terminal_serial IS NULL",(ack.serial,event_tick,_uuid(actor),_uuid(session),canonical(fields).decode(),slot,generation));require(q.rowcount==1,'capture terminal already consumed')
             tx.execute("UPDATE slots SET state='TERMINAL',terminal_kind='NATIVE_CAPTURE',terminal_tick=?,terminal_serial=? WHERE slot=?",(event_tick,ack.serial,slot));return ack.serial
     def confirm_capture_absence(self,slot,generation,entity,pokemon,now,saved_tick,owned_storage,restart,saved_absence,opaque):
         self.capture_mode_witness(slot,generation);require(all(validhex(v,64) for v in (owned_storage,restart,saved_absence)),'distinct owned storage, restart and world absence proofs required')
         with self._tx() as tx:
             self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon);require(r['state']=='TERMINAL' and r['mode']==CAPTURE and r['terminal_kind']=='NATIVE_CAPTURE' and r['terminal_tick']<saved_tick<=now,'not retained actual capture terminal')
+            self._require_retained_stock(tx,tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone())
             fields=self._context(r,now,saved_tick=saved_tick,reason='NATIVE_CAPTURE',terminal_serial=r['terminal_serial'],ownedStorageProof=owned_storage,nativeRestartProof=restart,savedAbsenceProof=saved_absence)
             ack=self._receipt('NATIVE_CAPTURE_SAVE_ABSENCE',fields,opaque);self._spend(tx,ack,'NATIVE_CAPTURE_SAVE_ABSENCE');tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
             tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due
@@ -241,13 +275,14 @@ class ModePopulation(RenewablePopulation):
             self._receipt_clock(tx,now,processing,processing_now is not None);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
             require(r['state']=='BOUND' and r['mode']==CAPTURE and r['spawn_tick']<=event_tick<=now,'not actual bound failed capture')
             fields=self._context(r,now,event_tick=event_tick,reason='NATIVE_CAPTURE_FAILED',actor=_uuid(actor),session=_uuid(session),paidBallProofSha=witness['paidBallProofSha'],actualFailureProofSha=failure,releasedOriginalIdleProof=idle)
-            ack=self._receipt('EXACT_NATIVE_CAPTURE_FAILED',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_CAPTURE_FAILED')
+            ack=self._receipt('EXACT_NATIVE_CAPTURE_FAILED',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_CAPTURE_FAILED');self._persist_stock_join(tx,'EXACT_NATIVE_CAPTURE_FAILED',fields,opaque,ack)
             q=tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=?,terminal_kind='NATIVE_CAPTURE_FAILED',terminal_tick=?,terminal_actor=?,terminal_session=?,terminal_context=? WHERE slot=? AND generation=? AND phase='BOUND' AND terminal_serial IS NULL",(ack.serial,event_tick,_uuid(actor),_uuid(session),canonical(fields).decode(),slot,generation));require(q.rowcount==1,'failed capture terminal already consumed')
             tx.execute("UPDATE slots SET state='TERMINAL',terminal_kind='NATIVE_CAPTURE_FAILED',terminal_tick=?,terminal_serial=? WHERE slot=?",(event_tick,ack.serial,slot));return ack.serial
     def confirm_failed_capture_absence(self,slot,generation,entity,pokemon,now,saved_tick,no_owned,actual_removal,saved_absence,opaque):
         self.capture_mode_witness(slot,generation);require(all(validhex(v,64) for v in (no_owned,actual_removal,saved_absence)),'actual no owned record, native removal and persisted absence required')
         with self._tx() as tx:
             self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon);require(r['state']=='TERMINAL' and r['mode']==CAPTURE and r['terminal_kind']=='NATIVE_CAPTURE_FAILED' and r['terminal_tick']<saved_tick<=now,'not retained actual failed capture terminal')
+            self._require_retained_stock(tx,tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone())
             fields=self._context(r,now,saved_tick=saved_tick,reason='NATIVE_CAPTURE_FAILED',terminal_serial=r['terminal_serial'],noOwnedStorageProof=no_owned,actualNativeRemovalProof=actual_removal,savedAbsenceProof=saved_absence)
             ack=self._receipt('NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE',fields,opaque);self._spend(tx,ack,'NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE');tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
             tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due

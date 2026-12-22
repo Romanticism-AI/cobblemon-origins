@@ -1,0 +1,952 @@
+{
+  "schema": "origins/regional-tier3-armor-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "364b62",
+      "d": "4e7288",
+      "m": "7ba2b5",
+      "l": "a8d0df",
+      "h": "e1eeed",
+      "w": "917554",
+      "b": "c0a879",
+      "s": "536377",
+      "p": "dceaff",
+      "a": "b6e0eb"
+    },
+    "Zapdos": {
+      "o": "374b46",
+      "d": "4d6b59",
+      "m": "7a936e",
+      "l": "aabe8a",
+      "h": "dce1b0",
+      "w": "7b623c",
+      "b": "bb9956",
+      "s": "405c56",
+      "p": "ecd593",
+      "a": "a3c9bd"
+    },
+    "Moltres": {
+      "o": "453b46",
+      "d": "644e57",
+      "m": "96756f",
+      "l": "ba9d8c",
+      "h": "f0d5bc",
+      "w": "885144",
+      "b": "bf8155",
+      "s": "5b4657",
+      "p": "ffd09a",
+      "a": "dfb293"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "slot": "head",
+      "label": "Iceglass Warden Helm",
+      "identityDraft": "origins_equipment:articuno/iceglass_warden_helm",
+      "form": "Iceguard helm with raised central crest and inward-tapering jaw plates, dark narrow visor.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo"
+        ],
+        [
+          6,
+          2,
+          "opao"
+        ],
+        [
+          4,
+          3,
+          "oolhloo"
+        ],
+        [
+          3,
+          4,
+          "olhhllmdo"
+        ],
+        [
+          2,
+          5,
+          "olhhlmllmddo"
+        ],
+        [
+          2,
+          6,
+          "olhlmlmlmldo"
+        ],
+        [
+          1,
+          7,
+          "olhlmmlmmllddo"
+        ],
+        [
+          1,
+          8,
+          "oddddddddddddo"
+        ],
+        [
+          1,
+          9,
+          "olmo......oldo"
+        ],
+        [
+          2,
+          10,
+          "olmo....oldo"
+        ],
+        [
+          2,
+          11,
+          "olhlmo.oldo"
+        ],
+        [
+          3,
+          12,
+          "obmdo.omdo"
+        ],
+        [
+          4,
+          13,
+          "oddoddoddo"
+        ],
+        [
+          5,
+          14,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "chest",
+      "label": "Iceglass Warden Coat",
+      "identityDraft": "origins_equipment:articuno/iceglass_warden_coat",
+      "form": "Long wardens coat with layered cold steel shoulders, pale central fur scarf and split breast closure.",
+      "runs": [
+        [
+          4,
+          1,
+          "oo....oo"
+        ],
+        [
+          2,
+          2,
+          "oolhooolhloo"
+        ],
+        [
+          1,
+          3,
+          "olhhloohhlmdo"
+        ],
+        [
+          1,
+          4,
+          "olhlmlmmlmlddo"
+        ],
+        [
+          1,
+          5,
+          "olmlmhlllmlddo"
+        ],
+        [
+          1,
+          6,
+          "omldohhlmooddo"
+        ],
+        [
+          2,
+          7,
+          "oddolhlloddo"
+        ],
+        [
+          4,
+          8,
+          "omlhhlmdo"
+        ],
+        [
+          4,
+          9,
+          "ommlhlmdo"
+        ],
+        [
+          3,
+          10,
+          "obbbpbbbbdo"
+        ],
+        [
+          3,
+          11,
+          "omlhmlmmldo"
+        ],
+        [
+          3,
+          12,
+          "omlhldmmlldo"
+        ],
+        [
+          2,
+          13,
+          "olhloo..olhlo"
+        ],
+        [
+          2,
+          14,
+          "oooooo..oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "legs",
+      "label": "Iceglass Warden Legguards",
+      "identityDraft": "origins_equipment:articuno/iceglass_warden_legguards",
+      "form": "Articulated iceplate greaves with crest-shaped knees, white lining and narrow tapered ankles.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooooooooo"
+        ],
+        [
+          2,
+          2,
+          "olhhmmlmlmdo"
+        ],
+        [
+          2,
+          3,
+          "obbbpbbbbbdo"
+        ],
+        [
+          1,
+          4,
+          "ommlmmmlmmlmdo"
+        ],
+        [
+          1,
+          5,
+          "omhlhmmlmhlmdo"
+        ],
+        [
+          2,
+          6,
+          "ommmdoodmldo"
+        ],
+        [
+          2,
+          7,
+          "olphlo.olpho"
+        ],
+        [
+          2,
+          8,
+          "ohplho.ohplo"
+        ],
+        [
+          2,
+          9,
+          "olhldo.olhlo"
+        ],
+        [
+          3,
+          10,
+          "omdo..oldo"
+        ],
+        [
+          3,
+          11,
+          "olho..olho"
+        ],
+        [
+          3,
+          12,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          13,
+          "ohho..ohho"
+        ],
+        [
+          4,
+          14,
+          "oo....oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "feet",
+      "label": "Iceglass Summit Boots",
+      "identityDraft": "origins_equipment:articuno/iceglass_summit_boots",
+      "form": "Heavy high-altitude sealed boot pair with thick steel toe caps and white upper guard.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooo..oooo"
+        ],
+        [
+          2,
+          2,
+          "olhlo..olhlo"
+        ],
+        [
+          2,
+          3,
+          "olpdo..olhlo"
+        ],
+        [
+          2,
+          4,
+          "obbbo..obbbo"
+        ],
+        [
+          2,
+          5,
+          "omlmo..omldo"
+        ],
+        [
+          2,
+          6,
+          "olhlo..olhlo"
+        ],
+        [
+          2,
+          7,
+          "omldo..omldo"
+        ],
+        [
+          2,
+          8,
+          "olhlo..olhlo"
+        ],
+        [
+          1,
+          9,
+          "omlmdo..omldo"
+        ],
+        [
+          1,
+          10,
+          "olpldo..olplo"
+        ],
+        [
+          1,
+          11,
+          "olhlmo..olhlo"
+        ],
+        [
+          1,
+          12,
+          "oddddo..odddo"
+        ],
+        [
+          1,
+          13,
+          "oooooo..ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "head",
+      "label": "Thunderhead Warden Helm",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_warden_helm",
+      "form": "Broad low thunderstorm rainbrim with central bronze fin, narrow front grille and staggered cheek guard.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          6,
+          2,
+          "obpo"
+        ],
+        [
+          5,
+          3,
+          "obppbo"
+        ],
+        [
+          3,
+          4,
+          "oobppboo"
+        ],
+        [
+          2,
+          5,
+          "obhllmmlddo"
+        ],
+        [
+          1,
+          6,
+          "obppbbbbbbbdso"
+        ],
+        [
+          1,
+          7,
+          "oooooooooooooo"
+        ],
+        [
+          2,
+          8,
+          "olmo....oooo"
+        ],
+        [
+          2,
+          9,
+          "olmo....oldo"
+        ],
+        [
+          3,
+          10,
+          "ommo.ooomdo"
+        ],
+        [
+          3,
+          11,
+          "obbbmmmbddo"
+        ],
+        [
+          4,
+          12,
+          "obbbdddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "chest",
+      "label": "Thunderhead Warden Coat",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_warden_coat",
+      "form": "Wide storm poncho-style Warden coat draped over shoulders and chest, long wind flap, bronze trim.",
+      "runs": [
+        [
+          6,
+          1,
+          "ooo"
+        ],
+        [
+          5,
+          2,
+          "olhlo"
+        ],
+        [
+          3,
+          3,
+          "oohhllmdoo"
+        ],
+        [
+          2,
+          4,
+          "olhhmmlmmldo"
+        ],
+        [
+          1,
+          5,
+          "olhlmlmmlmlddo"
+        ],
+        [
+          1,
+          6,
+          "obpbbbbbbpddo"
+        ],
+        [
+          1,
+          7,
+          "omlmlmmlmldddo"
+        ],
+        [
+          2,
+          8,
+          "ommlmlhmmldo"
+        ],
+        [
+          2,
+          9,
+          "olmlhmmmlmdo"
+        ],
+        [
+          2,
+          10,
+          "omlmmmmlmldo"
+        ],
+        [
+          1,
+          11,
+          "olmmmlmmmlmddo"
+        ],
+        [
+          1,
+          12,
+          "obbbpbbbbbbpdo"
+        ],
+        [
+          2,
+          13,
+          "ooo.ooo.oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "legs",
+      "label": "Thunderhead Warden Legguards",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_warden_legguards",
+      "form": "Narrow lapped leather plates over woven storm greaves, staggered knees and brass clinches.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "olhlmmlmdo"
+        ],
+        [
+          2,
+          3,
+          "obppbbpbddo"
+        ],
+        [
+          2,
+          4,
+          "oplmmmlmldo"
+        ],
+        [
+          2,
+          5,
+          "olmmmlmlddo"
+        ],
+        [
+          3,
+          6,
+          "omlmoodmdo"
+        ],
+        [
+          3,
+          7,
+          "olho..oldo"
+        ],
+        [
+          3,
+          8,
+          "obpo..omdo"
+        ],
+        [
+          3,
+          9,
+          "omdo..obpo"
+        ],
+        [
+          3,
+          10,
+          "olho..omdo"
+        ],
+        [
+          3,
+          11,
+          "obbo..oldo"
+        ],
+        [
+          3,
+          12,
+          "omdo..obbo"
+        ],
+        [
+          3,
+          13,
+          "omdo..omdo"
+        ],
+        [
+          4,
+          14,
+          "oo....oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "feet",
+      "label": "Thunderhead Summit Boots",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_summit_boots",
+      "form": "Short broad reinforced summit hiking boots, aggressive bronze climbing cleats and rain-sealed toe boxes.",
+      "runs": [
+        [
+          4,
+          4,
+          "ooo....ooo"
+        ],
+        [
+          3,
+          5,
+          "obpbo..obpbo"
+        ],
+        [
+          3,
+          6,
+          "olhlo..olhlo"
+        ],
+        [
+          3,
+          7,
+          "omddo..omldo"
+        ],
+        [
+          2,
+          8,
+          "obpbo..obpbo"
+        ],
+        [
+          1,
+          9,
+          "olhmdo..olhlo"
+        ],
+        [
+          1,
+          10,
+          "omlmdo..omldo"
+        ],
+        [
+          1,
+          11,
+          "obbbdo..obbbo"
+        ],
+        [
+          1,
+          12,
+          "odssdo..odddo"
+        ],
+        [
+          1,
+          13,
+          "opopoo..opopo"
+        ],
+        [
+          2,
+          14,
+          "o.o.....o.o"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "head",
+      "label": "Ashen Warden Helm",
+      "identityDraft": "origins_equipment:moltres/ashen_warden_helm",
+      "form": "Flat-topped forged basalt greathelm with a full-width dark slit and faceted long cheek guards.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "obpbbbbddo"
+        ],
+        [
+          2,
+          3,
+          "olhmmmlmlddo"
+        ],
+        [
+          1,
+          4,
+          "olmmlmmlmldddo"
+        ],
+        [
+          1,
+          5,
+          "obpbbbbbbbbpdo"
+        ],
+        [
+          1,
+          6,
+          "oddddddddddddo"
+        ],
+        [
+          1,
+          7,
+          "omo........odo"
+        ],
+        [
+          1,
+          8,
+          "omo........odo"
+        ],
+        [
+          2,
+          9,
+          "ommo....omdo"
+        ],
+        [
+          2,
+          10,
+          "ommmossomddo"
+        ],
+        [
+          3,
+          11,
+          "obpbbbbpddo"
+        ],
+        [
+          3,
+          12,
+          "odsssddddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "chest",
+      "label": "Ashen Warden Coat",
+      "identityDraft": "origins_equipment:moltres/ashen_warden_coat",
+      "form": "Broad short layered basalt cuirass with exposed copper chest spine and squared forge pauldrons.",
+      "runs": [
+        [
+          3,
+          1,
+          "ooo....ooo"
+        ],
+        [
+          2,
+          2,
+          "olhlo..olhlo"
+        ],
+        [
+          1,
+          3,
+          "obppbooolpbpdo"
+        ],
+        [
+          1,
+          4,
+          "olhmmlmmlmlddo"
+        ],
+        [
+          1,
+          5,
+          "omlmmmbmmlmddo"
+        ],
+        [
+          1,
+          6,
+          "obbmoopoodddo"
+        ],
+        [
+          2,
+          7,
+          "oooomlmbmdoo"
+        ],
+        [
+          3,
+          8,
+          "omlmmbmmldo"
+        ],
+        [
+          3,
+          9,
+          "ommmlbmlddo"
+        ],
+        [
+          3,
+          10,
+          "obbbpbbbbso"
+        ],
+        [
+          2,
+          11,
+          "odmmldmmlddo"
+        ],
+        [
+          2,
+          12,
+          "obpbbbbbbpddo"
+        ],
+        [
+          3,
+          13,
+          "ooooooooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "legs",
+      "label": "Ashen Warden Legguards",
+      "identityDraft": "origins_equipment:moltres/ashen_warden_legguards",
+      "form": "Broad forged basalt plates with copper riveted thigh guards and flared segmented stone greaves.",
+      "runs": [
+        [
+          2,
+          1,
+          "oooooooooooo"
+        ],
+        [
+          2,
+          2,
+          "olhhmmlmmddo"
+        ],
+        [
+          2,
+          3,
+          "obpbbmbbbpdo"
+        ],
+        [
+          1,
+          4,
+          "ommmmlmmlmdddo"
+        ],
+        [
+          1,
+          5,
+          "obbbpblmbbbddo"
+        ],
+        [
+          2,
+          6,
+          "ommmdoodmldo"
+        ],
+        [
+          2,
+          7,
+          "olhho..olhho"
+        ],
+        [
+          2,
+          8,
+          "obpbo..obpbo"
+        ],
+        [
+          2,
+          9,
+          "omldo..omldo"
+        ],
+        [
+          1,
+          10,
+          "olhldo..olhldo"
+        ],
+        [
+          1,
+          11,
+          "obbbdo..obbbdo"
+        ],
+        [
+          1,
+          12,
+          "olhmdo..olhmdo"
+        ],
+        [
+          1,
+          13,
+          "osdddo..osdddo"
+        ],
+        [
+          1,
+          14,
+          "oooooo..oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "feet",
+      "label": "Ashen Summit Boots",
+      "identityDraft": "origins_equipment:moltres/ashen_summit_boots",
+      "form": "Broad basalt toe armor and heavy copper nose band, thick soles, tall reinforced ankle plates.",
+      "runs": [
+        [
+          4,
+          1,
+          "ooo...oooo"
+        ],
+        [
+          3,
+          2,
+          "omldo.omldo"
+        ],
+        [
+          3,
+          3,
+          "olhlo.olhlo"
+        ],
+        [
+          3,
+          4,
+          "obpbo.obpbo"
+        ],
+        [
+          3,
+          5,
+          "ommdo.omddo"
+        ],
+        [
+          3,
+          6,
+          "olhlo.olhlo"
+        ],
+        [
+          2,
+          7,
+          "omldo..omldo"
+        ],
+        [
+          1,
+          8,
+          "obppdo..obpbo"
+        ],
+        [
+          1,
+          9,
+          "olpmdo..olpmo"
+        ],
+        [
+          1,
+          10,
+          "ommldo..omldo"
+        ],
+        [
+          1,
+          11,
+          "odsdso..osddo"
+        ],
+        [
+          1,
+          12,
+          "obbbbo..obbbo"
+        ],
+        [
+          1,
+          13,
+          "oddddo..odddo"
+        ],
+        [
+          1,
+          14,
+          "oooooo..oooooo"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1174 @@
+{
+  "schema": "origins/regional-tier3-accessory-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "364b62",
+      "d": "4e7288",
+      "m": "7ba2b5",
+      "l": "a8d0df",
+      "h": "e1eeed",
+      "w": "917554",
+      "b": "c0a879",
+      "s": "536377",
+      "p": "dceaff",
+      "a": "b6e0eb"
+    },
+    "Zapdos": {
+      "o": "374b46",
+      "d": "4d6b59",
+      "m": "7a936e",
+      "l": "aabe8a",
+      "h": "dce1b0",
+      "w": "7b623c",
+      "b": "bb9956",
+      "s": "405c56",
+      "p": "ecd593",
+      "a": "a3c9bd"
+    },
+    "Moltres": {
+      "o": "453b46",
+      "d": "644e57",
+      "m": "96756f",
+      "l": "ba9d8c",
+      "h": "f0d5bc",
+      "w": "885144",
+      "b": "bf8155",
+      "s": "5b4657",
+      "p": "ffd09a",
+      "a": "dfb293"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "slot": "necklace",
+      "label": "Iceglass Keeper Pendant",
+      "identityDraft": "origins_equipment:articuno/iceglass_keeper_pendant",
+      "affixGroup": null,
+      "form": "Silver linked necklace suspending a narrow pointed iceglass prism between two cold iron shoulders.",
+      "runs": [
+        [
+          2,
+          1,
+          "oo........oo"
+        ],
+        [
+          2,
+          2,
+          "olo......olo"
+        ],
+        [
+          2,
+          3,
+          "odo......odo"
+        ],
+        [
+          3,
+          4,
+          "olo....olo"
+        ],
+        [
+          3,
+          5,
+          "odo....odo"
+        ],
+        [
+          4,
+          6,
+          "olo..olo"
+        ],
+        [
+          5,
+          7,
+          "oloolo"
+        ],
+        [
+          6,
+          8,
+          "ollo"
+        ],
+        [
+          5,
+          9,
+          "olpplo"
+        ],
+        [
+          4,
+          10,
+          "olphpldo"
+        ],
+        [
+          4,
+          11,
+          "olphpldo"
+        ],
+        [
+          5,
+          12,
+          "olpldo"
+        ],
+        [
+          6,
+          13,
+          "oldo"
+        ],
+        [
+          7,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "ring",
+      "label": "Iceglass Vanguard Seal",
+      "identityDraft": "origins_equipment:articuno/iceglass_vanguard_seal",
+      "affixGroup": "ring_offense",
+      "form": "High winged silver signet with a broad angular pale ice prism, narrow oval shank.",
+      "runs": [
+        [
+          5,
+          1,
+          "ooooo"
+        ],
+        [
+          4,
+          2,
+          "olpploo"
+        ],
+        [
+          3,
+          3,
+          "olphppldoo"
+        ],
+        [
+          2,
+          4,
+          "olphhlmldddo"
+        ],
+        [
+          2,
+          5,
+          "obppbppbbbdo"
+        ],
+        [
+          3,
+          6,
+          "ooobbboddo"
+        ],
+        [
+          3,
+          7,
+          "omo....odo"
+        ],
+        [
+          3,
+          8,
+          "omo....odo"
+        ],
+        [
+          3,
+          9,
+          "omo....odo"
+        ],
+        [
+          3,
+          10,
+          "omo....odo"
+        ],
+        [
+          4,
+          11,
+          "olo..oldo"
+        ],
+        [
+          4,
+          12,
+          "omoooodo"
+        ],
+        [
+          5,
+          13,
+          "ollmldo"
+        ],
+        [
+          6,
+          14,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "ring",
+      "label": "Iceglass Sentinel Ring",
+      "identityDraft": "origins_equipment:articuno/iceglass_sentinel_ring",
+      "affixGroup": "ring_defense",
+      "form": "Three-lobed cold iron band with two opposed silver studs and no great signet crown, broad aperture.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "olppllpldo"
+        ],
+        [
+          2,
+          3,
+          "oldo..ooddo"
+        ],
+        [
+          2,
+          4,
+          "omo....oldo"
+        ],
+        [
+          1,
+          5,
+          "olmo....olmdo"
+        ],
+        [
+          1,
+          6,
+          "olmo....olmdo"
+        ],
+        [
+          1,
+          7,
+          "olmo....olmdo"
+        ],
+        [
+          2,
+          8,
+          "omdo..olddo"
+        ],
+        [
+          3,
+          9,
+          "opoo..oodo"
+        ],
+        [
+          4,
+          10,
+          "ollmlddo"
+        ],
+        [
+          5,
+          11,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "relic",
+      "label": "Iceglass Realm Relic",
+      "identityDraft": "origins_equipment:articuno/iceglass_realm_relic",
+      "affixGroup": null,
+      "form": "Small stylized glacier wing shrine fragment: wide wings, blue central prism and basal mount.",
+      "runs": [
+        [
+          2,
+          1,
+          "oo........oo"
+        ],
+        [
+          1,
+          2,
+          "olho......ohlo"
+        ],
+        [
+          1,
+          3,
+          "olhho....ohhlo"
+        ],
+        [
+          2,
+          4,
+          "olhho..ohhlo"
+        ],
+        [
+          2,
+          5,
+          "olhhhoohhhlo"
+        ],
+        [
+          3,
+          6,
+          "olphlplhpldo"
+        ],
+        [
+          4,
+          7,
+          "olhplplhldo"
+        ],
+        [
+          4,
+          8,
+          "ommlpmlmddo"
+        ],
+        [
+          5,
+          9,
+          "olhplmdo"
+        ],
+        [
+          5,
+          10,
+          "olhplmdo"
+        ],
+        [
+          6,
+          11,
+          "olpdo"
+        ],
+        [
+          6,
+          12,
+          "obbdo"
+        ],
+        [
+          7,
+          13,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "shield",
+      "label": "Iceglass Warden Shield",
+      "identityDraft": "origins_equipment:articuno/iceglass_warden_shield",
+      "affixGroup": null,
+      "form": "Tall winged coldsteel kite shield with ice-blue spinal motif, pointed base and raised guards.",
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          2,
+          2,
+          "olhoo..oohldo"
+        ],
+        [
+          2,
+          3,
+          "olhhhoohhldo"
+        ],
+        [
+          1,
+          4,
+          "olhhhlpphhlmdo"
+        ],
+        [
+          1,
+          5,
+          "omllmphlmmlddo"
+        ],
+        [
+          1,
+          6,
+          "omllmphlmmlddo"
+        ],
+        [
+          1,
+          7,
+          "ommlmphlmmlddo"
+        ],
+        [
+          2,
+          8,
+          "ommlpphmlldo"
+        ],
+        [
+          2,
+          9,
+          "ommmlplmlddo"
+        ],
+        [
+          3,
+          10,
+          "ommlplmlddo"
+        ],
+        [
+          4,
+          11,
+          "ommlpmlldo"
+        ],
+        [
+          4,
+          12,
+          "olmlpmlldo"
+        ],
+        [
+          5,
+          13,
+          "ollplldo"
+        ],
+        [
+          7,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "necklace",
+      "label": "Thunderhead Keeper Pendant",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_keeper_pendant",
+      "affixGroup": null,
+      "form": "Broad bronze braided storm cord carrying a horizontal weathered stormglass bar and engraved cap.",
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          2,
+          2,
+          "obo......obo"
+        ],
+        [
+          2,
+          3,
+          "owo......owo"
+        ],
+        [
+          3,
+          4,
+          "obo....obo"
+        ],
+        [
+          3,
+          5,
+          "owo....owo"
+        ],
+        [
+          4,
+          6,
+          "obo..obo"
+        ],
+        [
+          5,
+          7,
+          "oboobo"
+        ],
+        [
+          6,
+          8,
+          "obbo"
+        ],
+        [
+          3,
+          9,
+          "oobppbbboo"
+        ],
+        [
+          2,
+          10,
+          "obppaalmbddo"
+        ],
+        [
+          2,
+          11,
+          "olpaalloalddo"
+        ],
+        [
+          3,
+          12,
+          "obbbbbbbddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "ring",
+      "label": "Thunderhead Vanguard Seal",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_vanguard_seal",
+      "affixGroup": "ring_offense",
+      "form": "Oval brassy signet with a forked crest and small leaf-green jewel, narrow shank.",
+      "runs": [
+        [
+          4,
+          1,
+          "oo.....oo"
+        ],
+        [
+          3,
+          2,
+          "obo....obo"
+        ],
+        [
+          3,
+          3,
+          "obo.a..obo"
+        ],
+        [
+          3,
+          4,
+          "oboaaa.obo"
+        ],
+        [
+          3,
+          5,
+          "obbaaaabbo"
+        ],
+        [
+          3,
+          6,
+          "obppbbbbdo"
+        ],
+        [
+          3,
+          7,
+          "oboo..oodo"
+        ],
+        [
+          3,
+          8,
+          "obo....odo"
+        ],
+        [
+          3,
+          9,
+          "obo....odo"
+        ],
+        [
+          4,
+          10,
+          "obo..odo"
+        ],
+        [
+          4,
+          11,
+          "oboooodo"
+        ],
+        [
+          5,
+          12,
+          "obbbddo"
+        ],
+        [
+          6,
+          13,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "ring",
+      "label": "Thunderhead Sentinel Ring",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_sentinel_ring",
+      "affixGroup": "ring_defense",
+      "form": "Wide elliptical weathered metal ring with angled shoulders and two parallel bronze edge bands.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "obpbbppbdo"
+        ],
+        [
+          2,
+          3,
+          "obbbbbwbbddo"
+        ],
+        [
+          2,
+          4,
+          "obo......odo"
+        ],
+        [
+          1,
+          5,
+          "obo........odo"
+        ],
+        [
+          1,
+          6,
+          "obo........odo"
+        ],
+        [
+          1,
+          7,
+          "obo........odo"
+        ],
+        [
+          2,
+          8,
+          "obo......odo"
+        ],
+        [
+          2,
+          9,
+          "obbbbbwbbddo"
+        ],
+        [
+          3,
+          10,
+          "obpbbppbdo"
+        ],
+        [
+          4,
+          11,
+          "oooooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "relic",
+      "label": "Thunderhead Realm Relic",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_realm_relic",
+      "affixGroup": null,
+      "form": "Original bronze wind vane fragment with two asymmetric wing vanes and hanging stormglass tassel.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo"
+        ],
+        [
+          6,
+          2,
+          "obpo"
+        ],
+        [
+          6,
+          3,
+          "obpo"
+        ],
+        [
+          1,
+          4,
+          "ooooooboooooo"
+        ],
+        [
+          1,
+          5,
+          "obppbbpbbbbddo"
+        ],
+        [
+          2,
+          6,
+          "obppbppbbddo"
+        ],
+        [
+          3,
+          7,
+          "obbbpabbbdo"
+        ],
+        [
+          4,
+          8,
+          "obbbpbbdo"
+        ],
+        [
+          5,
+          9,
+          "obpbbdo"
+        ],
+        [
+          6,
+          10,
+          "obpo"
+        ],
+        [
+          5,
+          11,
+          "omaado"
+        ],
+        [
+          5,
+          12,
+          "omaaldo"
+        ],
+        [
+          6,
+          13,
+          "obbdo"
+        ],
+        [
+          7,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "shield",
+      "label": "Thunderhead Warden Shield",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_warden_shield",
+      "affixGroup": null,
+      "form": "Brass-rimmed stormguard round shield with broad stormglass crescent and a prominent central boss.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          3,
+          2,
+          "oobppboo"
+        ],
+        [
+          2,
+          3,
+          "obppbwwbddo"
+        ],
+        [
+          1,
+          4,
+          "obpblmmldbddo"
+        ],
+        [
+          1,
+          5,
+          "obwlmamldwbdo"
+        ],
+        [
+          1,
+          6,
+          "obwlmapldwbdo"
+        ],
+        [
+          1,
+          7,
+          "obwapaplwwbdo"
+        ],
+        [
+          1,
+          8,
+          "obwapaplwwbdo"
+        ],
+        [
+          1,
+          9,
+          "obwlmapldwbdo"
+        ],
+        [
+          1,
+          10,
+          "obwlmamldwbdo"
+        ],
+        [
+          2,
+          11,
+          "obppbwwbddo"
+        ],
+        [
+          3,
+          12,
+          "oobppbboo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "necklace",
+      "label": "Ashen Keeper Pendant",
+      "identityDraft": "origins_equipment:moltres/ashen_keeper_pendant",
+      "affixGroup": null,
+      "form": "Short square copper chain links carrying an angular obsidian tablet, copper inlaid diagonal.",
+      "runs": [
+        [
+          3,
+          1,
+          "oo......oo"
+        ],
+        [
+          2,
+          2,
+          "obpo....obpo"
+        ],
+        [
+          2,
+          3,
+          "odso....odso"
+        ],
+        [
+          3,
+          4,
+          "obo....obo"
+        ],
+        [
+          3,
+          5,
+          "oso....oso"
+        ],
+        [
+          4,
+          6,
+          "obo..obo"
+        ],
+        [
+          5,
+          7,
+          "oboobo"
+        ],
+        [
+          6,
+          8,
+          "obbo"
+        ],
+        [
+          4,
+          9,
+          "oobbbbboo"
+        ],
+        [
+          3,
+          10,
+          "obhmpmmbddo"
+        ],
+        [
+          3,
+          11,
+          "obmppmmlddo"
+        ],
+        [
+          3,
+          12,
+          "obmpmmlmddo"
+        ],
+        [
+          4,
+          13,
+          "obbbbbddo"
+        ],
+        [
+          5,
+          14,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "ring",
+      "label": "Ashen Vanguard Seal",
+      "identityDraft": "origins_equipment:moltres/ashen_vanguard_seal",
+      "affixGroup": "ring_offense",
+      "form": "Heavy square copper signet with cut blackglass gem, raised angular dark crown.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "obppppdo"
+        ],
+        [
+          3,
+          3,
+          "obhmmmmbddo"
+        ],
+        [
+          3,
+          4,
+          "obmssssmddo"
+        ],
+        [
+          3,
+          5,
+          "obmssssmddo"
+        ],
+        [
+          3,
+          6,
+          "obppppbbddo"
+        ],
+        [
+          3,
+          7,
+          "oboo...oodo"
+        ],
+        [
+          3,
+          8,
+          "obo.....odo"
+        ],
+        [
+          3,
+          9,
+          "obo.....odo"
+        ],
+        [
+          3,
+          10,
+          "obo.....odo"
+        ],
+        [
+          3,
+          11,
+          "oboo...oodo"
+        ],
+        [
+          4,
+          12,
+          "obbbbbddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "ring",
+      "label": "Ashen Sentinel Ring",
+      "identityDraft": "origins_equipment:moltres/ashen_sentinel_ring",
+      "affixGroup": "ring_defense",
+      "form": "Bent dark iron octagonal band with thick copper corner guards and a square finger aperture.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          3,
+          2,
+          "oobppboo"
+        ],
+        [
+          2,
+          3,
+          "obhmmmblddo"
+        ],
+        [
+          1,
+          4,
+          "obmo....omddo"
+        ],
+        [
+          1,
+          5,
+          "obmo....omddo"
+        ],
+        [
+          1,
+          6,
+          "obmo....omddo"
+        ],
+        [
+          1,
+          7,
+          "obmo....omddo"
+        ],
+        [
+          1,
+          8,
+          "obmo....omddo"
+        ],
+        [
+          1,
+          9,
+          "odmoo..oomddo"
+        ],
+        [
+          2,
+          10,
+          "obhmmmblddo"
+        ],
+        [
+          3,
+          11,
+          "oobppboo"
+        ],
+        [
+          5,
+          12,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "relic",
+      "label": "Ashen Realm Relic",
+      "identityDraft": "origins_equipment:moltres/ashen_realm_relic",
+      "affixGroup": null,
+      "form": "Copper volcanic sun fragment with four uneven flared basalt rays and central fireglass stone.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo"
+        ],
+        [
+          6,
+          2,
+          "obpo"
+        ],
+        [
+          3,
+          3,
+          "ooobpoooo"
+        ],
+        [
+          2,
+          4,
+          "obppbpbbbdo"
+        ],
+        [
+          2,
+          5,
+          "olmmmpmmddo"
+        ],
+        [
+          1,
+          6,
+          "obpppapppbbdo"
+        ],
+        [
+          1,
+          7,
+          "olmmmpmmmldddo"
+        ],
+        [
+          2,
+          8,
+          "olmmmpmmlddo"
+        ],
+        [
+          2,
+          9,
+          "obpppapppddo"
+        ],
+        [
+          3,
+          10,
+          "olmmmpmldo"
+        ],
+        [
+          5,
+          11,
+          "obppbdo"
+        ],
+        [
+          5,
+          12,
+          "obpbbdo"
+        ],
+        [
+          6,
+          13,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "shield",
+      "label": "Ashen Warden Shield",
+      "identityDraft": "origins_equipment:moltres/ashen_warden_shield",
+      "affixGroup": null,
+      "form": "Heavy squared tower shield with copper corner ribs, dark basalt body, stepped pointed lower guard.",
+      "runs": [
+        [
+          2,
+          1,
+          "oooooooooooo"
+        ],
+        [
+          1,
+          2,
+          "obppbbbbbbppbo"
+        ],
+        [
+          1,
+          3,
+          "olhmmmlmmlmddo"
+        ],
+        [
+          1,
+          4,
+          "olmmmmpmmldddo"
+        ],
+        [
+          1,
+          5,
+          "obbbbmllmbbddo"
+        ],
+        [
+          1,
+          6,
+          "ommmmpapmmmddo"
+        ],
+        [
+          1,
+          7,
+          "ommmpapapmmddo"
+        ],
+        [
+          1,
+          8,
+          "ommmmpapmmmddo"
+        ],
+        [
+          1,
+          9,
+          "obbbbmllmbbddo"
+        ],
+        [
+          1,
+          10,
+          "ommmlmmmlmddo"
+        ],
+        [
+          2,
+          11,
+          "olmmmlmmlddo"
+        ],
+        [
+          3,
+          12,
+          "obppbbbppddo"
+        ],
+        [
+          4,
+          13,
+          "omlmmlddo"
+        ],
+        [
+          6,
+          14,
+          "oooo"
+        ]
+      ]
+    }
+  ]
+}

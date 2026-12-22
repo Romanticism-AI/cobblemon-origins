@@ -1,0 +1,1214 @@
+{
+  "schema": "origins/regional-tier3-role-weapon-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "364b62",
+      "d": "4e7288",
+      "m": "7ba2b5",
+      "l": "a8d0df",
+      "h": "e1eeed",
+      "w": "917554",
+      "b": "c0a879",
+      "s": "536377",
+      "p": "dceaff",
+      "a": "b6e0eb"
+    },
+    "Zapdos": {
+      "o": "374b46",
+      "d": "4d6b59",
+      "m": "7a936e",
+      "l": "aabe8a",
+      "h": "dce1b0",
+      "w": "7b623c",
+      "b": "bb9956",
+      "s": "405c56",
+      "p": "ecd593",
+      "a": "a3c9bd"
+    },
+    "Moltres": {
+      "o": "453b46",
+      "d": "644e57",
+      "m": "96756f",
+      "l": "ba9d8c",
+      "h": "f0d5bc",
+      "w": "885144",
+      "b": "bf8155",
+      "s": "5b4657",
+      "p": "ffd09a",
+      "a": "dfb293"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "role": "Warrior",
+      "label": "Iceglass Vanguard Hammer",
+      "identityDraft": "origins_equipment:articuno/iceglass_vanguard_hammer",
+      "form": "Angular broad cold steel hammer with a pronounced tapered back, stepped pale striking face and leather wrap.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooooo"
+        ],
+        [
+          8,
+          2,
+          "olphldo"
+        ],
+        [
+          7,
+          3,
+          "olphlmdo"
+        ],
+        [
+          5,
+          4,
+          "oolphmlldo"
+        ],
+        [
+          5,
+          5,
+          "olphlmlddo"
+        ],
+        [
+          5,
+          6,
+          "olhlmmddoo"
+        ],
+        [
+          5,
+          7,
+          "odddddoolo"
+        ],
+        [
+          4,
+          8,
+          "owbdo"
+        ],
+        [
+          3,
+          9,
+          "owbdo"
+        ],
+        [
+          2,
+          10,
+          "obbdo"
+        ],
+        [
+          2,
+          11,
+          "owdo"
+        ],
+        [
+          1,
+          12,
+          "obdo"
+        ],
+        [
+          1,
+          13,
+          "owdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Rogue",
+      "label": "Iceglass Ranger Blades",
+      "identityDraft": "origins_equipment:articuno/iceglass_ranger_blades",
+      "form": "Twin cold-steel elongated wing-point blades, flared backs, silver grips and forked tips.",
+      "runs": [
+        [
+          4,
+          1,
+          "oo.....oo"
+        ],
+        [
+          4,
+          2,
+          "olho...olho"
+        ],
+        [
+          3,
+          3,
+          "olpho..olpho"
+        ],
+        [
+          2,
+          4,
+          "olphho.olhho"
+        ],
+        [
+          2,
+          5,
+          "olphho.olhho"
+        ],
+        [
+          2,
+          6,
+          "olhldo.olhlo"
+        ],
+        [
+          3,
+          7,
+          "olhlo..olhlo"
+        ],
+        [
+          3,
+          8,
+          "obpbo..obpbo"
+        ],
+        [
+          3,
+          9,
+          "obbbo..obbbo"
+        ],
+        [
+          4,
+          10,
+          "owdo..owdo"
+        ],
+        [
+          4,
+          11,
+          "obdo..obdo"
+        ],
+        [
+          4,
+          12,
+          "owdo..owdo"
+        ],
+        [
+          4,
+          13,
+          "ooo...ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Hunter",
+      "label": "Iceglass Sky Bow",
+      "identityDraft": "origins_equipment:articuno/iceglass_sky_bow",
+      "form": "Tall crystalline longbow with paired winglike recurve tips, cold iron wrapped grip and pale sinew string.",
+      "runs": [
+        [
+          10,
+          1,
+          "oooo"
+        ],
+        [
+          8,
+          2,
+          "oolhloo"
+        ],
+        [
+          6,
+          3,
+          "oolhpboo"
+        ],
+        [
+          5,
+          4,
+          "olhbo..po"
+        ],
+        [
+          4,
+          5,
+          "olhbo..po"
+        ],
+        [
+          2,
+          6,
+          "oolhbo..po"
+        ],
+        [
+          1,
+          7,
+          "olhpbo...po"
+        ],
+        [
+          1,
+          8,
+          "obppbo..po"
+        ],
+        [
+          1,
+          9,
+          "olhpbo.po"
+        ],
+        [
+          2,
+          10,
+          "olhbo.po"
+        ],
+        [
+          2,
+          11,
+          "olhbopo"
+        ],
+        [
+          2,
+          12,
+          "olbopo"
+        ],
+        [
+          2,
+          13,
+          "olopo"
+        ],
+        [
+          2,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Mage",
+      "label": "Iceglass Keeper Focus",
+      "identityDraft": "origins_equipment:articuno/iceglass_keeper_focus",
+      "form": "Tapered blue iceglass prism floating visually in an original winged steel cradle, wooden shaft.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo....oo"
+        ],
+        [
+          5,
+          2,
+          "olho..ohlo"
+        ],
+        [
+          5,
+          3,
+          "olhooohldo"
+        ],
+        [
+          4,
+          4,
+          "olhplphhldo"
+        ],
+        [
+          4,
+          5,
+          "olpphphlddo"
+        ],
+        [
+          4,
+          6,
+          "olhphplmldo"
+        ],
+        [
+          7,
+          7,
+          "olpplldo"
+        ],
+        [
+          6,
+          8,
+          "obbbddo"
+        ],
+        [
+          5,
+          9,
+          "owbdo"
+        ],
+        [
+          4,
+          10,
+          "owbdo"
+        ],
+        [
+          3,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "obbdo"
+        ],
+        [
+          2,
+          13,
+          "obdo"
+        ],
+        [
+          2,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "role": "Priest",
+      "label": "Iceglass Keeper Chime",
+      "identityDraft": "origins_equipment:articuno/iceglass_keeper_chime",
+      "form": "Twin long cold bronze-blue hanging bars, wide winged yoke, circular top handle and unequal bells.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          5,
+          2,
+          "obppbo"
+        ],
+        [
+          5,
+          3,
+          "ob..bo"
+        ],
+        [
+          5,
+          4,
+          "obbbbo"
+        ],
+        [
+          3,
+          5,
+          "oolhlloo"
+        ],
+        [
+          2,
+          6,
+          "olhhpphlddo"
+        ],
+        [
+          1,
+          7,
+          "olhllppllhlddo"
+        ],
+        [
+          1,
+          8,
+          "omdo....omlddo"
+        ],
+        [
+          1,
+          9,
+          "olho....olphdo"
+        ],
+        [
+          1,
+          10,
+          "olho....olphdo"
+        ],
+        [
+          1,
+          11,
+          "olho....olhdo"
+        ],
+        [
+          2,
+          12,
+          "oddo....oldo"
+        ],
+        [
+          3,
+          13,
+          "oo.....oddo"
+        ],
+        [
+          9,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Warrior",
+      "label": "Thunderhead Vanguard Hammer",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_vanguard_hammer",
+      "form": "Broad reedwood/brass war hammer, striking face offset from handle and stepped counterhead.",
+      "runs": [
+        [
+          7,
+          1,
+          "oooooooo"
+        ],
+        [
+          5,
+          2,
+          "oobppbbboo"
+        ],
+        [
+          4,
+          3,
+          "obppalpbddo"
+        ],
+        [
+          3,
+          4,
+          "obppbwbppddo"
+        ],
+        [
+          3,
+          5,
+          "obppbwbppddo"
+        ],
+        [
+          5,
+          6,
+          "obppbbbddo"
+        ],
+        [
+          5,
+          7,
+          "oobbbddoo"
+        ],
+        [
+          5,
+          8,
+          "obwbo"
+        ],
+        [
+          4,
+          9,
+          "obwdo"
+        ],
+        [
+          3,
+          10,
+          "obwdo"
+        ],
+        [
+          2,
+          11,
+          "obwdo"
+        ],
+        [
+          2,
+          12,
+          "obdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Rogue",
+      "label": "Thunderhead Ranger Blades",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_ranger_blades",
+      "form": "Unequal bronze leaf knives with sharp outside recurved edges, dark open space between handles.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooo.....oo"
+        ],
+        [
+          2,
+          2,
+          "olphoo...olho"
+        ],
+        [
+          1,
+          3,
+          "olphhoo..olhlo"
+        ],
+        [
+          1,
+          4,
+          "olphoo..olhlo"
+        ],
+        [
+          2,
+          5,
+          "olho....olho"
+        ],
+        [
+          2,
+          6,
+          "omlo...omlo"
+        ],
+        [
+          2,
+          7,
+          "omlo..omlo"
+        ],
+        [
+          3,
+          8,
+          "obbo..obbo"
+        ],
+        [
+          3,
+          9,
+          "obpo..obpo"
+        ],
+        [
+          4,
+          10,
+          "owo...owo"
+        ],
+        [
+          4,
+          11,
+          "obo...obo"
+        ],
+        [
+          3,
+          12,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          13,
+          "ooo....ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Hunter",
+      "label": "Thunderhead Sky Bow",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_sky_bow",
+      "form": "Sinuous double recurve stormwood bow with bronze ends, tightened central grip and green grip wrap.",
+      "runs": [
+        [
+          8,
+          1,
+          "ooooo"
+        ],
+        [
+          6,
+          2,
+          "oobbbbo"
+        ],
+        [
+          5,
+          3,
+          "obppbo.po"
+        ],
+        [
+          4,
+          4,
+          "obwbo..po"
+        ],
+        [
+          3,
+          5,
+          "obwbo...po"
+        ],
+        [
+          2,
+          6,
+          "obwbo...po"
+        ],
+        [
+          2,
+          7,
+          "obwbo...po"
+        ],
+        [
+          2,
+          8,
+          "obwbo...po"
+        ],
+        [
+          3,
+          9,
+          "obwbo.po"
+        ],
+        [
+          4,
+          10,
+          "obwopo"
+        ],
+        [
+          4,
+          11,
+          "obpppo"
+        ],
+        [
+          5,
+          12,
+          "obpbo"
+        ],
+        [
+          6,
+          13,
+          "obbo"
+        ],
+        [
+          6,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Mage",
+      "label": "Thunderhead Keeper Focus",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_keeper_focus",
+      "form": "Brass three-arm storm focus, dark open crown and pale green charge prism on ash handle.",
+      "runs": [
+        [
+          10,
+          1,
+          "oo"
+        ],
+        [
+          9,
+          2,
+          "obpo"
+        ],
+        [
+          7,
+          3,
+          "oo.b.oo"
+        ],
+        [
+          7,
+          4,
+          "obobobo"
+        ],
+        [
+          6,
+          5,
+          "oboaaobo"
+        ],
+        [
+          6,
+          6,
+          "obbaabdo"
+        ],
+        [
+          6,
+          7,
+          "obppbbddo"
+        ],
+        [
+          5,
+          8,
+          "obwbo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "obbdo"
+        ],
+        [
+          1,
+          12,
+          "owbdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "role": "Priest",
+      "label": "Thunderhead Keeper Chime",
+      "identityDraft": "origins_equipment:zapdos/thunderhead_keeper_chime",
+      "form": "Three uneven bronze wind bars, broad yoke and central hanging stormglass bell with small end clappers.",
+      "runs": [
+        [
+          7,
+          1,
+          "oo"
+        ],
+        [
+          6,
+          2,
+          "obbo"
+        ],
+        [
+          6,
+          3,
+          "obpo"
+        ],
+        [
+          3,
+          4,
+          "oobppboo"
+        ],
+        [
+          2,
+          5,
+          "obpbbbbbdo"
+        ],
+        [
+          1,
+          6,
+          "obppbbbbpbddo"
+        ],
+        [
+          1,
+          7,
+          "oboo.oo.ooddo"
+        ],
+        [
+          1,
+          8,
+          "obo.obo.obo"
+        ],
+        [
+          1,
+          9,
+          "obo.obo.obo"
+        ],
+        [
+          1,
+          10,
+          "obo.obpo.obo"
+        ],
+        [
+          1,
+          11,
+          "obo.obpo.obo"
+        ],
+        [
+          2,
+          12,
+          "oo.obpo.obo"
+        ],
+        [
+          5,
+          13,
+          "oddo.obo"
+        ],
+        [
+          6,
+          14,
+          "oo..oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Warrior",
+      "label": "Ashen Vanguard Hammer",
+      "identityDraft": "origins_equipment:moltres/ashen_vanguard_hammer",
+      "form": "Oversized dark basalt forge hammer with thick copper rails, blocky rectangular head and iron heel.",
+      "runs": [
+        [
+          6,
+          1,
+          "ooooooooo"
+        ],
+        [
+          4,
+          2,
+          "obppppppbdo"
+        ],
+        [
+          4,
+          3,
+          "olhmmmlmddo"
+        ],
+        [
+          4,
+          4,
+          "olmssmssddo"
+        ],
+        [
+          4,
+          5,
+          "olmssmssddo"
+        ],
+        [
+          4,
+          6,
+          "obppppppddo"
+        ],
+        [
+          6,
+          7,
+          "oobbbbdoo"
+        ],
+        [
+          5,
+          8,
+          "owbdo"
+        ],
+        [
+          4,
+          9,
+          "owbdo"
+        ],
+        [
+          3,
+          10,
+          "owbdo"
+        ],
+        [
+          2,
+          11,
+          "obbdo"
+        ],
+        [
+          2,
+          12,
+          "owdo"
+        ],
+        [
+          1,
+          13,
+          "obdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Rogue",
+      "label": "Ashen Ranger Blades",
+      "identityDraft": "origins_equipment:moltres/ashen_ranger_blades",
+      "form": "Pair of broad blackglass cleaver-like blades with angular copper spine and asymmetrical pointed ends.",
+      "runs": [
+        [
+          4,
+          1,
+          "ooo....ooo"
+        ],
+        [
+          3,
+          2,
+          "olhmo..olhmo"
+        ],
+        [
+          2,
+          3,
+          "olhmdo..olhmo"
+        ],
+        [
+          2,
+          4,
+          "olmmdo..olhmo"
+        ],
+        [
+          1,
+          5,
+          "obpmddo..olmdo"
+        ],
+        [
+          1,
+          6,
+          "obpmddo..olmdo"
+        ],
+        [
+          2,
+          7,
+          "obpddo..obpbo"
+        ],
+        [
+          3,
+          8,
+          "obbbo..obbbo"
+        ],
+        [
+          3,
+          9,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          10,
+          "obdo...obdo"
+        ],
+        [
+          3,
+          11,
+          "owdo...owdo"
+        ],
+        [
+          3,
+          12,
+          "obdo...obdo"
+        ],
+        [
+          3,
+          13,
+          "ooo....ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Hunter",
+      "label": "Ashen Sky Bow",
+      "identityDraft": "origins_equipment:moltres/ashen_sky_bow",
+      "form": "Broad dark ashwood D-bow with strongly angled reinforced copper nocks and lower recurved grip.",
+      "runs": [
+        [
+          9,
+          1,
+          "ooooo"
+        ],
+        [
+          7,
+          2,
+          "oobppbo"
+        ],
+        [
+          5,
+          3,
+          "oobwbbpo"
+        ],
+        [
+          4,
+          4,
+          "obwbo..po"
+        ],
+        [
+          3,
+          5,
+          "obwbo...po"
+        ],
+        [
+          3,
+          6,
+          "obwbo...po"
+        ],
+        [
+          2,
+          7,
+          "obwbo...po"
+        ],
+        [
+          2,
+          8,
+          "obwbo...po"
+        ],
+        [
+          2,
+          9,
+          "obwbo..po"
+        ],
+        [
+          3,
+          10,
+          "obwbo.po"
+        ],
+        [
+          3,
+          11,
+          "obwopo"
+        ],
+        [
+          3,
+          12,
+          "obbopo"
+        ],
+        [
+          4,
+          13,
+          "obppo"
+        ],
+        [
+          5,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Mage",
+      "label": "Ashen Keeper Focus",
+      "identityDraft": "origins_equipment:moltres/ashen_keeper_focus",
+      "form": "Dark basalt four-point focus head with copper fireglass center, weighted lower grip.",
+      "runs": [
+        [
+          9,
+          1,
+          "oooo"
+        ],
+        [
+          8,
+          2,
+          "obppbo"
+        ],
+        [
+          6,
+          3,
+          "oobppbdoo"
+        ],
+        [
+          5,
+          4,
+          "obmpammbdo"
+        ],
+        [
+          5,
+          5,
+          "obmpapmbdo"
+        ],
+        [
+          5,
+          6,
+          "obbmmmbddo"
+        ],
+        [
+          7,
+          7,
+          "obppbdo"
+        ],
+        [
+          6,
+          8,
+          "obbbdo"
+        ],
+        [
+          5,
+          9,
+          "owbdo"
+        ],
+        [
+          4,
+          10,
+          "owbdo"
+        ],
+        [
+          3,
+          11,
+          "owbdo"
+        ],
+        [
+          2,
+          12,
+          "obbdo"
+        ],
+        [
+          1,
+          13,
+          "owbdo"
+        ],
+        [
+          1,
+          14,
+          "ooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "role": "Priest",
+      "label": "Ashen Keeper Chime",
+      "identityDraft": "origins_equipment:moltres/ashen_keeper_chime",
+      "form": "Two copper cast chime plates suspended from a squared basalt arch, asymmetric clappers.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          4,
+          2,
+          "omlllmdo"
+        ],
+        [
+          4,
+          3,
+          "om....do"
+        ],
+        [
+          4,
+          4,
+          "ommllmdo"
+        ],
+        [
+          3,
+          5,
+          "obppbbbbdo"
+        ],
+        [
+          2,
+          6,
+          "obppbbbbbbdo"
+        ],
+        [
+          2,
+          7,
+          "oboo...ooddo"
+        ],
+        [
+          2,
+          8,
+          "obpo...obpo"
+        ],
+        [
+          1,
+          9,
+          "obpmdo..obpmdo"
+        ],
+        [
+          1,
+          10,
+          "obpldo..obpldo"
+        ],
+        [
+          1,
+          11,
+          "obbbdo..obbbdo"
+        ],
+        [
+          2,
+          12,
+          "oddo...odddo"
+        ],
+        [
+          3,
+          13,
+          "oo......odo"
+        ],
+        [
+          11,
+          14,
+          "oo"
+        ]
+      ]
+    }
+  ]
+}

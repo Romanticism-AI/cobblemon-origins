@@ -1,0 +1,953 @@
+{
+  "schema": "origins/regional-tier2-armor-concepts/1",
+  "conceptOnly": true,
+  "palettes": {
+    "Articuno": {
+      "o": "414752",
+      "d": "5e707a",
+      "m": "83a0ab",
+      "l": "a8c2c4",
+      "h": "e5e8d0",
+      "w": "8b755b",
+      "b": "b29d7a",
+      "s": "5a5350",
+      "p": "c9dfe2",
+      "a": "d8b47f"
+    },
+    "Zapdos": {
+      "o": "374644",
+      "d": "4e6356",
+      "m": "728e6d",
+      "l": "9fb28a",
+      "h": "c9d0a5",
+      "w": "80664b",
+      "b": "b69b68",
+      "s": "526151",
+      "p": "e4d19c",
+      "a": "a9c1bb"
+    },
+    "Moltres": {
+      "o": "433c46",
+      "d": "62535b",
+      "m": "81717a",
+      "l": "a99b9a",
+      "h": "d3bda8",
+      "w": "8f5343",
+      "b": "bd8562",
+      "s": "574552",
+      "p": "ecb385",
+      "a": "d8ae8f",
+      "r": "70545a"
+    }
+  },
+  "studies": [
+    {
+      "realm": "Articuno",
+      "slot": "head",
+      "label": "Moraine Trail Helm",
+      "identityDraft": "origins_equipment:articuno/moraine_trail_helm",
+      "form": "Closed cold-steel trail helmet, deep cheekpieces and pale snow-shedding crown, slim eye aperture.",
+      "runs": [
+        [
+          5,
+          1,
+          "oooooo"
+        ],
+        [
+          3,
+          2,
+          "oohhhhoooo"
+        ],
+        [
+          2,
+          3,
+          "ohlpllllmdo"
+        ],
+        [
+          2,
+          4,
+          "olhhlmmlddo"
+        ],
+        [
+          2,
+          5,
+          "olhlmmlmlddo"
+        ],
+        [
+          2,
+          6,
+          "olhlmmlllddo"
+        ],
+        [
+          2,
+          7,
+          "oddddddddddo"
+        ],
+        [
+          2,
+          8,
+          "omo......odo"
+        ],
+        [
+          2,
+          9,
+          "omlo....oldo"
+        ],
+        [
+          2,
+          10,
+          "omld....oldo"
+        ],
+        [
+          3,
+          11,
+          "oldo...oddo"
+        ],
+        [
+          3,
+          12,
+          "olso...oddo"
+        ],
+        [
+          4,
+          13,
+          "oo.....oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "chest",
+      "label": "Moraine Fieldcoat",
+      "identityDraft": "origins_equipment:articuno/moraine_fieldcoat",
+      "form": "Long split wool fieldcoat with a diagonal lapel, quilted torso and pale fur-lined collar.",
+      "runs": [
+        [
+          5,
+          1,
+          "ooo..ooo"
+        ],
+        [
+          4,
+          2,
+          "olhooohldo"
+        ],
+        [
+          2,
+          3,
+          "oolhhmmlhooo"
+        ],
+        [
+          1,
+          4,
+          "ommllhmlmmlmdo"
+        ],
+        [
+          1,
+          5,
+          "ommdllhmlmlddo"
+        ],
+        [
+          1,
+          6,
+          "omdomlhmmooddo"
+        ],
+        [
+          2,
+          7,
+          "ooomlhlmlmdoo"
+        ],
+        [
+          4,
+          8,
+          "omhlmlmdo"
+        ],
+        [
+          4,
+          9,
+          "olhmlbmdo"
+        ],
+        [
+          4,
+          10,
+          "ombbbbddo"
+        ],
+        [
+          4,
+          11,
+          "omlmmlmdo"
+        ],
+        [
+          3,
+          12,
+          "omldomlmdlo"
+        ],
+        [
+          3,
+          13,
+          "omldo.olddo"
+        ],
+        [
+          4,
+          14,
+          "ooo..oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "legs",
+      "label": "Moraine Field Legguards",
+      "identityDraft": "origins_equipment:articuno/moraine_field_legguards",
+      "form": "Wide layered padded trousers with exposed split steel knee plates and fur lower cuffs.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooooooooo"
+        ],
+        [
+          2,
+          2,
+          "olhlmmlmlmdo"
+        ],
+        [
+          2,
+          3,
+          "obbbbmbbbbdo"
+        ],
+        [
+          2,
+          4,
+          "ommmlmlmmldo"
+        ],
+        [
+          2,
+          5,
+          "olmmmlmmlmdo"
+        ],
+        [
+          2,
+          6,
+          "ommmdoodmldo"
+        ],
+        [
+          2,
+          7,
+          "omlhho.olhlo"
+        ],
+        [
+          2,
+          8,
+          "olphlo.ophlo"
+        ],
+        [
+          2,
+          9,
+          "omlmdo.olddo"
+        ],
+        [
+          2,
+          10,
+          "obwbo..obwbo"
+        ],
+        [
+          2,
+          11,
+          "olhlo..olhlo"
+        ],
+        [
+          3,
+          12,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          13,
+          "ohho..ohho"
+        ],
+        [
+          4,
+          14,
+          "oo....oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Articuno",
+      "slot": "feet",
+      "label": "Moraine Trail Boots",
+      "identityDraft": "origins_equipment:articuno/moraine_trail_boots",
+      "form": "Mountain climbing boots with stepped sole, toe cap and snow-tall gaiter.",
+      "runs": [
+        [
+          4,
+          1,
+          "ooo...oooo"
+        ],
+        [
+          3,
+          2,
+          "olhlo.olhlo"
+        ],
+        [
+          3,
+          3,
+          "olpmo.olpmo"
+        ],
+        [
+          3,
+          4,
+          "ommdo.omddo"
+        ],
+        [
+          3,
+          5,
+          "ohhho.ohhho"
+        ],
+        [
+          3,
+          6,
+          "omldo.omldo"
+        ],
+        [
+          3,
+          7,
+          "ohhho.ohhho"
+        ],
+        [
+          2,
+          8,
+          "omldo..omldo"
+        ],
+        [
+          1,
+          9,
+          "omlmdo..omldo"
+        ],
+        [
+          1,
+          10,
+          "olhmdo..olhmo"
+        ],
+        [
+          1,
+          11,
+          "olhmdo..olhmo"
+        ],
+        [
+          1,
+          12,
+          "obbbso..obbso"
+        ],
+        [
+          1,
+          13,
+          "oooooo..ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "head",
+      "label": "Fulgar Trail Helm",
+      "identityDraft": "origins_equipment:zapdos/fulgar_trail_helm",
+      "form": "Low storm helmet with long front rain brim, cheek plates and a raised brass vent.",
+      "runs": [
+        [
+          6,
+          1,
+          "oooo"
+        ],
+        [
+          5,
+          2,
+          "obpbo"
+        ],
+        [
+          4,
+          3,
+          "omhlmdoo"
+        ],
+        [
+          3,
+          4,
+          "olhllmmddo"
+        ],
+        [
+          2,
+          5,
+          "omllmmlmlddo"
+        ],
+        [
+          1,
+          6,
+          "obppbbbbbbbdso"
+        ],
+        [
+          1,
+          7,
+          "oooooooooooooo"
+        ],
+        [
+          3,
+          8,
+          "ommo....o"
+        ],
+        [
+          3,
+          9,
+          "omlo.o.odo"
+        ],
+        [
+          3,
+          10,
+          "ommmoooodo"
+        ],
+        [
+          4,
+          11,
+          "olmmlddo"
+        ],
+        [
+          4,
+          12,
+          "obbbddo"
+        ],
+        [
+          5,
+          13,
+          "ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "chest",
+      "label": "Fulgar Fieldcoat",
+      "identityDraft": "origins_equipment:zapdos/fulgar_fieldcoat",
+      "form": "Asymmetric waxed storm coat with raised shoulder flap, buckled hem and one split skirt side.",
+      "runs": [
+        [
+          6,
+          1,
+          "ooo"
+        ],
+        [
+          3,
+          2,
+          "ooohmdoo"
+        ],
+        [
+          2,
+          3,
+          "olhhmmlooo"
+        ],
+        [
+          1,
+          4,
+          "olhlhmlmmlmdo"
+        ],
+        [
+          1,
+          5,
+          "ommlmhlmmlddo"
+        ],
+        [
+          2,
+          6,
+          "ollolmhmmoddo"
+        ],
+        [
+          2,
+          7,
+          "oddolmmlloddo"
+        ],
+        [
+          5,
+          8,
+          "ommlmldo"
+        ],
+        [
+          4,
+          9,
+          "obppbbbdso"
+        ],
+        [
+          4,
+          10,
+          "omlmmlldo"
+        ],
+        [
+          4,
+          11,
+          "omlmmlddo"
+        ],
+        [
+          4,
+          12,
+          "ommmmlmdoo"
+        ],
+        [
+          3,
+          13,
+          "olmlmoooooo"
+        ],
+        [
+          3,
+          14,
+          "oooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "legs",
+      "label": "Fulgar Field Legguards",
+      "identityDraft": "origins_equipment:zapdos/fulgar_field_legguards",
+      "form": "Tall narrow storm gaiters over reed-fiber padded leggings, reinforced uneven straps.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "ollmmlmldo"
+        ],
+        [
+          3,
+          3,
+          "obpbbpbddo"
+        ],
+        [
+          3,
+          4,
+          "omlmmmlmdo"
+        ],
+        [
+          3,
+          5,
+          "olmmmlmddo"
+        ],
+        [
+          3,
+          6,
+          "omlmoodmdo"
+        ],
+        [
+          3,
+          7,
+          "omlo..oldo"
+        ],
+        [
+          3,
+          8,
+          "obbo..omdo"
+        ],
+        [
+          3,
+          9,
+          "omdo..obbo"
+        ],
+        [
+          3,
+          10,
+          "olmo..omdo"
+        ],
+        [
+          3,
+          11,
+          "obbo..oldo"
+        ],
+        [
+          3,
+          12,
+          "omdo..obbo"
+        ],
+        [
+          3,
+          13,
+          "omdo..omdo"
+        ],
+        [
+          4,
+          14,
+          "oo....oo"
+        ]
+      ]
+    },
+    {
+      "realm": "Zapdos",
+      "slot": "feet",
+      "label": "Fulgar Trail Boots",
+      "identityDraft": "origins_equipment:zapdos/fulgar_trail_boots",
+      "form": "Slim waterproof tall field boots, bent brown folded cuff, reinforced stepping toes.",
+      "runs": [
+        [
+          4,
+          1,
+          "oo....oo"
+        ],
+        [
+          3,
+          2,
+          "obbo..obbo"
+        ],
+        [
+          3,
+          3,
+          "ollo..ollo"
+        ],
+        [
+          3,
+          4,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          5,
+          "obbo..obbo"
+        ],
+        [
+          3,
+          6,
+          "omlo..omlo"
+        ],
+        [
+          3,
+          7,
+          "omdo..omdo"
+        ],
+        [
+          3,
+          8,
+          "olmo..olmo"
+        ],
+        [
+          2,
+          9,
+          "omldo..omlo"
+        ],
+        [
+          1,
+          10,
+          "olhmdo..olmo"
+        ],
+        [
+          1,
+          11,
+          "olhmdo..olhmo"
+        ],
+        [
+          1,
+          12,
+          "obbbdo..obbdo"
+        ],
+        [
+          1,
+          13,
+          "oooooo..ooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "head",
+      "label": "Blackglass Trail Helm",
+      "identityDraft": "origins_equipment:moltres/blackglass_trail_helm",
+      "form": "Angular soot-dark visor helm, layered crown and copper brow rivets, distinct vented jaw.",
+      "runs": [
+        [
+          4,
+          1,
+          "oooooooo"
+        ],
+        [
+          3,
+          2,
+          "ommllmlddo"
+        ],
+        [
+          2,
+          3,
+          "olhhmlmmmddo"
+        ],
+        [
+          2,
+          4,
+          "olmmlmmlmldo"
+        ],
+        [
+          1,
+          5,
+          "obpbbbbbbbbpdo"
+        ],
+        [
+          1,
+          6,
+          "odsmsdddmsddso"
+        ],
+        [
+          2,
+          7,
+          "omo......odo"
+        ],
+        [
+          2,
+          8,
+          "omo......odo"
+        ],
+        [
+          2,
+          9,
+          "obmo.oo.omdo"
+        ],
+        [
+          2,
+          10,
+          "ommmossoomdo"
+        ],
+        [
+          3,
+          11,
+          "obbbmmmbbdo"
+        ],
+        [
+          4,
+          12,
+          "ommdddo"
+        ],
+        [
+          5,
+          13,
+          "oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "chest",
+      "label": "Blackglass Fieldcoat",
+      "identityDraft": "origins_equipment:moltres/blackglass_fieldcoat",
+      "form": "Short broad forge fieldcoat with squared shoulder guards, paired riveted chest panels, full-width waist rib.",
+      "runs": [
+        [
+          3,
+          2,
+          "ooo....ooo"
+        ],
+        [
+          2,
+          3,
+          "olhlo.oolhlo"
+        ],
+        [
+          1,
+          4,
+          "opbblooolmbpdo"
+        ],
+        [
+          1,
+          5,
+          "omlmlmbmlmlddo"
+        ],
+        [
+          1,
+          6,
+          "ommmomlmbodddo"
+        ],
+        [
+          2,
+          7,
+          "oommlmbmdoo"
+        ],
+        [
+          3,
+          8,
+          "omlhlblmldo"
+        ],
+        [
+          3,
+          9,
+          "ommmmbmlddo"
+        ],
+        [
+          3,
+          10,
+          "obbbpbbbbso"
+        ],
+        [
+          3,
+          11,
+          "oddddsddddo"
+        ],
+        [
+          4,
+          12,
+          "ooooooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "legs",
+      "label": "Blackglass Field Legguards",
+      "identityDraft": "origins_equipment:moltres/blackglass_field_legguards",
+      "form": "Broad broken stone plate greaves with copper knee brace and soot fabric sides.",
+      "runs": [
+        [
+          3,
+          1,
+          "oooooooooo"
+        ],
+        [
+          2,
+          2,
+          "obbbbbbbbbbo"
+        ],
+        [
+          2,
+          3,
+          "olmmlmmlmldo"
+        ],
+        [
+          1,
+          4,
+          "ommmmlmmlmdddo"
+        ],
+        [
+          1,
+          5,
+          "opbbblmmbbbpdo"
+        ],
+        [
+          2,
+          6,
+          "odmmdoodmdoo"
+        ],
+        [
+          3,
+          7,
+          "olho..olho"
+        ],
+        [
+          3,
+          8,
+          "obpo..obpo"
+        ],
+        [
+          2,
+          9,
+          "olhlo..olhlo"
+        ],
+        [
+          2,
+          10,
+          "omldo..omldo"
+        ],
+        [
+          1,
+          11,
+          "obpboo..obpboo"
+        ],
+        [
+          1,
+          12,
+          "olhmdo..olhmdo"
+        ],
+        [
+          1,
+          13,
+          "osdddo..osdddo"
+        ],
+        [
+          1,
+          14,
+          "oooooo..oooooo"
+        ]
+      ]
+    },
+    {
+      "realm": "Moltres",
+      "slot": "feet",
+      "label": "Blackglass Trail Boots",
+      "identityDraft": "origins_equipment:moltres/blackglass_trail_boots",
+      "form": "Wide reinforced forge boots with thick flat soles, copper toe cages and dark ankle rings.",
+      "runs": [
+        [
+          4,
+          1,
+          "ooo..oooo"
+        ],
+        [
+          3,
+          2,
+          "omdo.omldo"
+        ],
+        [
+          3,
+          3,
+          "omdo.omldo"
+        ],
+        [
+          3,
+          4,
+          "obbo.obbbo"
+        ],
+        [
+          3,
+          5,
+          "omdo.omddo"
+        ],
+        [
+          3,
+          6,
+          "olho.olhlo"
+        ],
+        [
+          2,
+          7,
+          "omldo.omldo"
+        ],
+        [
+          1,
+          8,
+          "obpbdo.obpbo"
+        ],
+        [
+          1,
+          9,
+          "obpldo.obpbo"
+        ],
+        [
+          1,
+          10,
+          "omlmdo.omldo"
+        ],
+        [
+          1,
+          11,
+          "odsdso.osddo"
+        ],
+        [
+          1,
+          12,
+          "obbbbo.obbbo"
+        ],
+        [
+          1,
+          13,
+          "osssso.ossso"
+        ],
+        [
+          1,
+          14,
+          "oooooo.ooooo"
+        ]
+      ]
+    }
+  ]
+}
