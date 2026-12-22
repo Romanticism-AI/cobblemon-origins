@@ -69,15 +69,33 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
   return current()&&live(p)&&!fence.frozen(p.method_5667())&&world.method_8510()==now&&adm.settledOwnerRevision(world,p)==head&&CorrectedGearSavedProjection.same(before,capture(p,fresh));
  }
  private void inspect(class_3222 p){if(!live(p)||ready(p))return;UUID owner=p.method_5667();var prior=actors.get(owner);if(prior!=null&&prior.actor()!=p)checked.remove(owner);long now=world.method_8510();Long last=checked.get(owner);if(last!=null&&now-last<20)return;actors.remove(owner);checked.put(owner,now);if(!reconcile(p)){if(last==null)adm.quarantineReconnect(world,p);return;}actors.put(owner,new Ready(p,p.method_45163(),p.field_13987));adm.joined(server,p,this,token);}
+ private String bindingState(class_3222 p,class_1799 item){
+  var id=Stage33GearSlotProjection.identity(item);if(id==null||!CorrectedGearTitle.correctedOrdinary(item)||!id.owner().equals(p.method_5667()))return null;long now=world.method_8510();String fp=CorrectedGearSlotProjection.fingerprint(item,world.method_30349());if(!CorrectedGearReceipt.hash(fp))return null;
+  var proof=adm.currentPhysicalStatus(world,p,id.instance(),id.epoch(),fp,now);if(proof==null||proof.status()==null)return null;var x=proof.status();String binding=x.binding();if(binding==null||!CorrectedGearReceipt.hash(x.titleReceipt()))return null;
+  if("NONE".equals(binding)){if(!"none".equals(x.equipReceipt()))return null;}else{try{if(!Stage33GearSlotProjection.Slot.valueOf(binding).kind.equals(id.kind())||!CorrectedGearReceipt.hash(x.equipReceipt()))return null;}catch(IllegalArgumentException denied){return null;}}
+  var wanted=new CorrectedPhysicalGearCustodyGate.Status(id.owner(),p.method_45163().comp_1085(),id.instance(),id.epoch(),fp,scope.stage(),scope.geometry(),scope.packset(),scope.world(),scope.deployment(),now,binding,x.titleReceipt(),x.equipReceipt());
+  return CorrectedPhysicalGearCustodyGate.authenticate(proof,wanted,physicalKey)&&CorrectedPhysicalGearCustodyGate.authenticate(adm.currentPhysicalStatus(world,p,id.instance(),id.epoch(),fp,now),wanted,physicalKey)&&world.method_8510()==now?binding:null;
+ }
  private List<Stage33GearCommand.Row> gearRows(class_3222 p){
-  if(!ready(p))return null;boolean fresh=((AttachmentTarget)p).getAttached(virtual)==null;var before=capture(p,fresh);var titles=adm.planningTitles(world,p);var view=CorrectedGearSlotProjection.view(before,titles);if(view==null)return null;
-  var out=new ArrayList<Stage33GearCommand.Row>();for(var v:view){var item=before.slot(v.slot());if(!CorrectedGearTitle.correctedOrdinary(item))return null;out.add(new Stage33GearCommand.Row(v.slot(),item.method_7964().getString(),v.identity().grade()));}
-  var after=capture(p,fresh);return ready(p)&&CorrectedGearSavedProjection.same(before,after)&&view.equals(CorrectedGearSlotProjection.view(after,adm.planningTitles(world,p)))?List.copyOf(out):null;
+  if(!ready(p)||fence.frozen(p.method_5667()))return null;boolean fresh=((AttachmentTarget)p).getAttached(virtual)==null;var before=capture(p,fresh);var titles=adm.planningTitles(world,p);var view=CorrectedGearSlotProjection.view(before,titles);if(view==null)return null;
+  var out=new ArrayList<Stage33GearCommand.Row>();boolean weaponSeen=false;
+  for(var v:view){var item=before.slot(v.slot());if(!CorrectedGearTitle.correctedOrdinary(item))return null;String status=bindingState(p,item);if(status==null)return null;
+   if("NONE".equals(status)&&v.slot()==Stage33GearSlotProjection.Slot.WEAPON)continue;
+   if(!v.slot().name().equals(status))return null;
+   if(v.slot()==Stage33GearSlotProjection.Slot.WEAPON)weaponSeen=true;
+   out.add(new Stage33GearCommand.Row(v.slot(),item.method_7964().getString(),v.identity().grade()));
+  }
+  for(int i=0;i<9;i++)if(i!=before.selected()){
+   var item=before.stack(i);var id=Stage33GearSlotProjection.identity(item);if(id==null||!CorrectedGearTitle.correctedOrdinary(item)||!"weapon".equals(id.kind()))continue;
+   String status=bindingState(p,item);if(status==null)return null;if("NONE".equals(status))continue;if(!"WEAPON".equals(status)||weaponSeen)return null;weaponSeen=true;
+   out.add(new Stage33GearCommand.Row(Stage33GearSlotProjection.Slot.WEAPON,item.method_7964().getString()+" [select hotbar "+(i+1)+"]",id.grade()));
+  }
+  var after=capture(p,fresh);return ready(p)&&!fence.frozen(p.method_5667())&&CorrectedGearSavedProjection.same(before,after)&&view.equals(CorrectedGearSlotProjection.view(after,adm.planningTitles(world,p)))?List.copyOf(out):null;
  }
  private Stage33GearCommand.Result requestMove(class_3222 p,Stage33GearSlotProjection.Slot slot,int bag,boolean equip){
   if(!ready(p)||slot==null||bag<0||bag>=36)return Stage33GearCommand.Result.DENIED;if(fence.frozen(p.method_5667()))return Stage33GearCommand.Result.BUSY;
   long now=world.method_8510(),head=adm.settledOwnerRevision(world,p);var next=adm.nextMoveScope(world,p,slot,bag,equip);if(next==null||head<0||head==Long.MAX_VALUE||next.revision()!=head+1||!next.deployment(scope)||!next.owner().equals(p.method_5667())||!next.session().equals(p.method_45163().comp_1085())||next.observed()!=now||next.expires()-now>40)return Stage33GearCommand.Result.DENIED;
-  boolean fresh=((AttachmentTarget)p).getAttached(virtual)==null;var before=capture(p,fresh);if(before==null)return Stage33GearCommand.Result.DENIED;var source=equip?before.stack(bag):before.slot(slot);String visual=CorrectedGearReceipt.requiresLoadedVisual(source)?adm.reviewedLoadedVisualProfile(scope):CorrectedGearReceipt.NONE;
+  boolean fresh=((AttachmentTarget)p).getAttached(virtual)==null;var before=capture(p,fresh);if(before==null)return Stage33GearCommand.Result.DENIED;var source=equip?before.stack(bag):before.slot(slot);String bound=bindingState(p,source);if(bound==null||equip&&!"NONE".equals(bound)||!equip&&!slot.name().equals(bound))return Stage33GearCommand.Result.DENIED;if(equip){var rows=gearRows(p);if(rows==null||rows.stream().anyMatch(r->r.slot()==slot))return Stage33GearCommand.Result.DENIED;}String visual=CorrectedGearReceipt.requiresLoadedVisual(source)?adm.reviewedLoadedVisualProfile(scope):CorrectedGearReceipt.NONE;
   var proposed=CorrectedGearPlanProjection.move(next,before,slot,bag,equip,adm.planningTitles(world,p),world.method_30349(),visual);if(proposed==null)return Stage33GearCommand.Result.DENIED;
   CorrectedGearEquipAdmission.Context profile=null;if(equip){profile=adm.exactCurrentEquipProfile(world,p,proposed.mark());if(!CorrectedGearEquipAdmission.current(profile,world,p,proposed.mark(),proposed.projected().title(),roles))return Stage33GearCommand.Result.DENIED;}
   if(!ready(p)||fence.frozen(p.method_5667())||world.method_8510()!=now||adm.settledOwnerRevision(world,p)!=head||!CorrectedGearSavedProjection.same(before,capture(p,fresh)))return Stage33GearCommand.Result.BUSY;
