@@ -9,7 +9,7 @@ from uuid import UUID
 from pathlib import Path
 from contextlib import contextmanager
 import os,json,sqlite3
-SCHEMA='origins/corrected-starter-harvest/1';HIT=SCHEMA+'/hit';WIRE=SCHEMA+'/native'
+SCHEMA='origins/corrected-starter-harvest/1';HIT=SCHEMA+'/hit';WIRE=SCHEMA+'/native';CONTINUATION='origins/corrected-starter-harvest-continuation/1/native'
 @dataclass(frozen=True)
 class Head:
  owner:str;realm:int;serial:str;toolSha:str;issueSha:str;uses:int=12;xp:int=0;stock:tuple=(0,0,0);revision:int=0;prior:str|None=None
@@ -23,6 +23,9 @@ class Node:
 class Order:
  hit:Hit;site:Site;before:Head;after:Head;node:Node;nextNode:Node;grade:int;slot:int;inventoryBefore:tuple;inventoryAfter:tuple;hitSha:str
 @dataclass(frozen=True)
+class Continuation(Order):
+ serviceProof:str;serviceFile:str;serviceTick:int;serviceWearBefore:int;serviceWearAfter:int;serviceRevision:int
+@dataclass(frozen=True)
 class Wire:raw:bytes;tag:bytes
 def event_id(book,q):return str(UUID(bytes=md5(f'{HIT}/{book.identity}/{q.owner}/{q.marker}/{q.site}/{q.tick}'.encode()).digest(),version=3))
 def hit_fields(book,q):return dict(schema=HIT,source=book.identity,stage=book.sources.stage,geometry=book.sources.geometry,packset=book.sources.packset,**asdict(q))
@@ -30,9 +33,12 @@ def signed(domain,doc,w,key):
  need(type(w) is Wire and type(w.raw) is bytes and len(w.raw)<=8192 and type(w.tag) is bytes and len(w.tag)==32 and compare_digest(w.tag,digest(key,(domain+'\0').encode()+w.raw,'sha256')) and w.raw==canonical(doc),'exact independent signed native starter witness');return h(w.raw)
 def valid(book,q):
  return type(q) is Hit and q.site in book.sites and all(uid(x) for x in (q.owner,q.world,q.deployment,q.session,q.event,q.marker,q.serial)) and len({q.owner,q.world,q.deployment,q.session,q.event,q.marker,q.serial})==7 and q.event==event_id(book,q) and all(sh(x) for x in (q.markerProof,q.issueSha,q.toolSha)) and type(q.selected) is int and 0<=q.selected<=8 and type(q.uses) is int and 3<=q.uses<=12 and type(q.tick) is int and 0<=q.tick<2**63-1000 and type(q.leave) is int and q.leave>=0
-def transition(book,q,head,node,cells,proof):
+def transition(book,q,head,node,cells,proof,service=None):
  need(valid(book,q) and type(head) is Head and type(node) is Node and sh(proof),'actual exact corrected starter hit')
  site=book.sites[q.site];need((head.owner,head.realm,head.serial,head.toolSha,head.issueSha,head.uses)==(q.owner,site.realm,q.serial,q.toolSha,q.issueSha,q.uses) and head.toolSha==tool_sha(head.realm,head.owner,head.serial) and q.tick>=node.due,'exact actual paid tool/head and available stock')
+ if service is None:need(0<=head.revision<4 and head.uses==12-3*head.revision,'initial native harvest head only')
+ else:
+  need(type(service) is tuple and len(service)==6 and all(sh(x) for x in service[:2]) and all(type(x) is int for x in service[2:]) and 0<=service[2]<=q.tick and 1<=service[5]<=4 and service[3]==12-3*service[5] and service[3]<service[4]<=12 and service[5]<=head.revision<service[5]+4 and head.uses==service[4]-3*(head.revision-service[5]),'exact first repair continued wear head')
  inventory_digest(cells);need(cells[q.selected]==Cell(head.toolSha,1,None,None) and sum(c.count for c in cells if c is not None and c.digest==head.toolSha)==1,'exact unique selected physically issued starter tool')
  if node.owner is not None and (q.tick-node.last>=100 or node.owner==q.owner and (node.session,node.marker,node.serial,node.leave)!=(q.session,q.marker,q.serial,q.leave)):node=Node(node.due)
  if node.owner is None:return Node(node.due,q.owner,q.session,q.marker,q.serial,q.leave,(q.event,),q.tick,1)
@@ -43,20 +49,22 @@ def transition(book,q,head,node,cells,proof):
  material=MATS[site.realm];unit=commodity(material,grade);stack=[i for i,c in enumerate(cells[:36]) if site.realm==3 and c is not None and (c.digest,c.key,c.grade)==(unit,material,grade) and c.count<64];free=[i for i,c in enumerate(cells[:36]) if c is None];need(stack or free,'full inventory: no stock, wear or XP');slot=(stack or free)[0]
  a=list(cells);a[slot]=Cell(unit,1 if cells[slot] is None else cells[slot].count+1,material,grade);stock=list(head.stock);stock[grade-1]+=1
  n=replace(head,uses=head.uses-3,xp=min(720,head.xp+site.award),stock=tuple(stock),revision=head.revision+1,prior=q.event)
- return Order(q,site,head,n,node,Node(q.tick+site.renew),grade,slot,cells,tuple(a),proof)
+ return Order(q,site,head,n,node,Node(q.tick+site.renew),grade,slot,cells,tuple(a),proof) if service is None else Continuation(q,site,head,n,node,Node(q.tick+site.renew),grade,slot,cells,tuple(a),proof,*service)
 def fields(book,t,s,tick):
  q=t.hit;need(type(s) is Plan and s.valid() and (s.stage,s.geometry,s.packset,s.owner,s.world,s.deployment,s.session,s.nonce,s.lane)==(book.sources.stage,book.sources.geometry,book.sources.packset,q.owner,q.world,q.deployment,q.session,q.event,'HARVEST') and s.intent==h(canonical(asdict(t))) and s.observed<=q.tick<=tick<=q.tick+40,'exact corrected HARVEST owner intent')
- return dict(schema=WIRE,source=book.identity,stage=s.stage,geometry=s.geometry,packset=s.packset,world=q.world,deployment=q.deployment,owner=q.owner,session=q.session,nonce=q.event,site=q.site,realm=t.site.realm,marker=q.marker,markerProof=q.markerProof,serial=q.serial,toolSha=q.toolSha,issueSha=q.issueSha,hitSha=t.hitSha,hitTick=q.tick,tick=tick,selected=q.selected,slot=t.slot,grade=t.grade,usesBefore=t.before.uses,usesAfter=t.after.uses,xpBefore=t.before.xp,xpAfter=t.after.xp,stockBefore=t.before.stock,stockAfter=t.after.stock,priorNonce=t.before.prior or '',revision=t.after.revision,priorDue=t.node.due,nextDue=t.nextNode.due,inventoryBefore=inventory_digest(t.inventoryBefore),inventoryAfter=inventory_digest(t.inventoryAfter),sharedRevision=s.revision,fencePlanSha=h(canonical(s.body())),intent=s.intent)
+ doc=dict(schema=WIRE,source=book.identity,stage=s.stage,geometry=s.geometry,packset=s.packset,world=q.world,deployment=q.deployment,owner=q.owner,session=q.session,nonce=q.event,site=q.site,realm=t.site.realm,marker=q.marker,markerProof=q.markerProof,serial=q.serial,toolSha=q.toolSha,issueSha=q.issueSha,hitSha=t.hitSha,hitTick=q.tick,tick=tick,selected=q.selected,slot=t.slot,grade=t.grade,usesBefore=t.before.uses,usesAfter=t.after.uses,xpBefore=t.before.xp,xpAfter=t.after.xp,stockBefore=t.before.stock,stockAfter=t.after.stock,priorNonce=t.before.prior or '',revision=t.after.revision,priorDue=t.node.due,nextDue=t.nextNode.due,inventoryBefore=inventory_digest(t.inventoryBefore),inventoryAfter=inventory_digest(t.inventoryAfter),sharedRevision=s.revision,fencePlanSha=h(canonical(s.body())),intent=s.intent)
+ if type(t) is Continuation:doc.update(schema=CONTINUATION,serviceProof=t.serviceProof,serviceFile=t.serviceFile,serviceTick=t.serviceTick,serviceWearBefore=t.serviceWearBefore,serviceWearAfter=t.serviceWearAfter,serviceRevision=t.serviceRevision)
+ return doc
 def verify(book,t,s,tick,w,key):
- d=json.loads(w.raw);file=d.get('nativeFileSha');need(sh(file),'actual saved native file required');expected=fields(book,t,s,tick);expected['nativeFileSha']=file;signed(WIRE,expected,w,key);return Settlement(s,h(w.raw),file,tick)
+ d=json.loads(w.raw);file=d.get('nativeFileSha');need(sh(file),'actual saved native file required');expected=fields(book,t,s,tick);expected['nativeFileSha']=file;signed(CONTINUATION if type(t) is Continuation else WIRE,expected,w,key);return Settlement(s,h(w.raw),file,tick)
 def head_doc(d):return Head(**{**d,'stock':tuple(d['stock'])})
 def node_doc(d):return Node(**{**d,'events':tuple(d['events'])})
 def order_doc(book,raw):
- d=json.loads(raw);t=transition(book,Hit(**d['hit']),head_doc(d['before']),node_doc(d['node']),tuple(None if c is None else Cell(**c) for c in d['inventoryBefore']),d['hitSha']);need(type(t) is Order and canonical(asdict(t))==raw,'changed immutable starter harvest');return t
+ d=json.loads(raw);service=tuple(d[k] for k in ('serviceProof','serviceFile','serviceTick','serviceWearBefore','serviceWearAfter','serviceRevision')) if 'serviceProof' in d else None;t=transition(book,Hit(**d['hit']),head_doc(d['before']),node_doc(d['node']),tuple(None if c is None else Cell(**c) for c in d['inventoryBefore']),d['hitSha'],service);need(type(t) in (Order,Continuation) and canonical(asdict(t))==raw,'changed immutable starter harvest');return t
 class Journal:
  def __init__(self,path,book,issue,shared,hit_key,native_key,*,marker_journal,create=False):
   need(type(book) is Book and type(issue) is IssueJournal and issue.shared is shared and issue.book.identity==book.issue.identity and type(shared) is CorrectedOwnerFenceJournal and all(type(k) is bytes and len(k)==32 and any(k) for k in (hit_key,native_key)) and type(marker_journal) is MarkerJournal and marker_journal.book.books["STARTER"].identity==book.identity and (marker_journal.scope[0],marker_journal.scope[1])==(shared.world,shared.deployment) and len({hit_key,native_key,issue.key,marker_journal.key,marker_journal.native,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact corrected tool issuer + native harvest keys')
-  self.book=book;self.marker_journal=marker_journal;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
+  self.service_parts=None;self.book=book;self.marker_journal=marker_journal;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private corrected stock');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
   if create:
@@ -64,6 +72,7 @@ class Journal:
     self.db.execute('CREATE TABLE meta(scope TEXT,world TEXT,deployment TEXT,clock INTEGER)');self.db.execute('INSERT INTO meta VALUES(?,?,?,0)',(book.identity,shared.world,shared.deployment));self.db.execute('CREATE TABLE heads(owner TEXT PRIMARY KEY,head BLOB)');self.db.execute('CREATE TABLE nodes(site TEXT PRIMARY KEY,head BLOB)');self.db.executemany('INSERT INTO nodes VALUES(?,?)',[(k,canonical(asdict(Node()))) for k in sorted(book.sites)]);self.db.execute('CREATE TABLE hits(event TEXT PRIMARY KEY,doc BLOB,raw BLOB,tag BLOB)');self.db.execute('CREATE TABLE orders(nonce TEXT PRIMARY KEY,owner TEXT,site TEXT,doc BLOB,scope BLOB,phase TEXT,started INTEGER,saved INTEGER,raw BLOB,tag BLOB,file TEXT UNIQUE,receipt TEXT UNIQUE)');self.db.execute("CREATE UNIQUE INDEX one_site_pending ON orders(site) WHERE phase!='RELEASED'");self.db.execute("CREATE UNIQUE INDEX one_owner_pending ON orders(owner) WHERE phase!='RELEASED'")
    fd=os.open(p.parent,os.O_DIRECTORY);os.fsync(fd);os.close(fd)
   need(self.db.execute('SELECT scope,world,deployment FROM meta').fetchall()==[(book.identity,shared.world,shared.deployment)],'foreign corrected harvest journal')
+  with self.tx():self.db.execute('CREATE TABLE IF NOT EXISTS service_edges(owner PRIMARY KEY,serviceProof UNIQUE,headBefore,headAfter)')
  @contextmanager
  def tx(self):
   self.db.execute('BEGIN IMMEDIATE')
@@ -78,11 +87,31 @@ class Journal:
   c=self.issue.custody(owner);v=Head(owner,c['realm'],c['toolSerial'],c['toolUnitSHA'],c['toolIssueSHA'])
   with self.tx():need(self.head(owner) is None,'starter harvest already enrolled');self.db.execute('INSERT INTO heads VALUES(?,?)',(owner,canonical(asdict(v))))
  def node(self,key):return node_doc(json.loads(self.db.execute('SELECT head FROM nodes WHERE site=?',(key,)).fetchone()[0]))
+ def attach_service_parts(self,parts):
+  from corrected_starter_parts import Journal as PartJournal
+  need(type(parts) is PartJournal and parts.harvest is self and parts.shared is self.shared,'exact first service source')
+  self.service_parts=parts
+ def _service(self,owner):
+  if self.service_parts is None:
+   need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='FIELD_USE' AND state='settled'",(owner,)).fetchone(),'first service source unavailable')
+   return None
+  return self.service_parts.native_service_edge(owner)
+ def apply_first_service(self,owner):
+  edge=self._service(owner)
+  if edge is None:return None
+  service,prior,after=edge
+  with self.tx():
+   row=self.db.execute('SELECT serviceProof,headBefore,headAfter FROM service_edges WHERE owner=?',(owner,)).fetchone()
+   expected=(service[0],canonical(asdict(prior)),canonical(asdict(after)))
+   if row is not None:need(row==expected,'changed exact first repaired head');return service
+   need(self.head(owner)==prior and self.shared.outstanding(owner) is None,'only settled first repair may advance actual corrected wear')
+   self.db.execute('INSERT INTO service_edges VALUES(?,?,?,?)',(owner,*expected));self.db.execute('UPDATE heads SET head=? WHERE owner=?',(expected[2],owner))
+  return service
  def preview(self,host,q,w):
-  need(valid(self.book,q) and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.marker_journal.resolve("STARTER",q.site,q.marker,q.markerProof) is not None and stable(host.exact_corrected_starter_native_hit,q,self.book.identity) is True,'exact authenticated current direct hit, physically issued tool and durable native marker proof');sha=signed(HIT,hit_fields(self.book,q),w,self.hit_key);return transition(self.book,q,self.head(q.owner),self.node(q.site),stable(host.exact_starter_harvest_inventory,q),sha)
+  need(valid(self.book,q) and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.marker_journal.resolve("STARTER",q.site,q.marker,q.markerProof) is not None and stable(host.exact_corrected_starter_native_hit,q,self.book.identity) is True,'exact authenticated current direct hit, physically issued tool and durable native marker proof');sha=signed(HIT,hit_fields(self.book,q),w,self.hit_key);service=self.apply_first_service(q.owner);return transition(self.book,q,self.head(q.owner),self.node(q.site),stable(host.exact_starter_harvest_inventory,q),sha,service)
  def observe(self,host,q,w,s=None):
   node=self.node(q.site);t=self.preview(host,q,w)
-  if type(t) is Order:fields(self.book,t,s,q.tick)
+  if type(t) in (Order,Continuation):fields(self.book,t,s,q.tick)
   else:need(s is None,'partial hit cannot acquire payout')
   with self.tx():
    need(self.node(q.site)==node and self.shared.outstanding(q.owner) is None and self.db.execute('SELECT clock FROM meta').fetchone()[0]<=q.tick and self.db.execute('SELECT 1 FROM hits WHERE event=?',(q.event,)).fetchone() is None and self.db.execute("SELECT 1 FROM orders WHERE phase!='RELEASED' AND (owner=? OR site=?)",(q.owner,q.site)).fetchone() is None,'stale/replayed/shared pending')
@@ -92,6 +121,8 @@ class Journal:
   return t
  def row(self,s):
   r=self.db.execute('SELECT phase,doc,scope,started,saved,raw,tag,file,receipt FROM orders WHERE nonce=?',(s.nonce,)).fetchone();need(r is not None and r[2]==canonical(s.body()),'exact corrected harvest order missing');t=order_doc(self.book,r[1]);fields(self.book,t,s,t.hit.tick);hits=[]
+  if type(t) is Continuation:
+   edge=self._service(s.owner);need(edge is not None and edge[0]==(t.serviceProof,t.serviceFile,t.serviceTick,t.serviceWearBefore,t.serviceWearAfter,t.serviceRevision) and t.before.revision>=edge[2].revision,'exact native first repair continuation')
   for event in (*t.node.events,t.hit.event):
    row=self.db.execute('SELECT doc,raw,tag FROM hits WHERE event=?',(event,)).fetchone();need(row is not None,'prior signed native hit absent');q=Hit(**json.loads(row[0]));need(valid(self.book,q) and q.event==event and (q.owner,q.session,q.marker,q.site,q.serial,q.leave,q.issueSha,q.toolSha,q.uses,q.markerProof)==(t.hit.owner,t.hit.session,t.hit.marker,t.hit.site,t.hit.serial,t.hit.leave,t.hit.issueSha,t.hit.toolSha,t.hit.uses,t.hit.markerProof),'foreign native hit');sha=signed(HIT,hit_fields(self.book,q),Wire(row[1],row[2]),self.hit_key);need(self.marker_journal.resolve("STARTER",q.site,q.marker,q.markerProof) is not None,'actual durable corrected marker source missing');hits.append(q)
   need(len(hits)==3 and hits[-1]==t.hit and sha==t.hitSha and all(6<=b.tick-a.tick<100 for a,b in zip(hits,hits[1:])) and t.node.last==hits[1].tick and t.grade==1+sum(8<=b.tick-a.tick<=14 for a,b in zip(hits,hits[1:])),'actual three native strikes')
@@ -113,10 +144,26 @@ class Journal:
   r,t=self.row(s);v=self.durable(s);p=self.shared.release_permit(s);need(p is not None and p.payload==canonical(dict(plan=s.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)),'exact corrected shared HARVEST release')
   with self.tx():need(self.row(s)==(r,t),'changed release');self.db.execute("UPDATE orders SET phase='RELEASED' WHERE nonce=?",(s.nonce,))
   return v
- def custody(self,owner):
+ def _custody(self,owner,before_tick=None):
   c=self.issue.custody(owner);prior=Head(owner,c['realm'],c['toolSerial'],c['toolUnitSHA'],c['toolIssueSHA']);released=prior
+  edge=None if before_tick is not None else self._service(owner)
+  applied=False
   for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase IN ('COMMITTED','RELEASED') ORDER BY rowid",(owner,)):
-   d=json.loads(raw);d.pop('schema');s=Plan(**d);r,t=self.row(s);v=self.durable(s);need(t.before==prior,'native wear/stock chain changed');prior=t.after;p=self.shared.release_permit(s)
+   d=json.loads(raw);d.pop('schema');s=Plan(**d);r=self.db.execute('SELECT saved FROM orders WHERE nonce=?',(s.nonce,)).fetchone()
+   if before_tick is not None and r[0]>=before_tick:continue
+   r,t=self.row(s);v=self.durable(s)
+   if type(t) is Continuation and not applied:
+    need(edge is not None and prior==edge[1] and released==prior,'exact first service predecessor missing');prior=edge[2];released=prior;applied=True
+   need(t.before==prior,'native wear/stock chain changed');prior=t.after;p=self.shared.release_permit(s)
    if p is not None:need(p.payload==canonical(dict(plan=s.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)),'wrong shared release');released=prior
    else:need(self.shared.outstanding(owner) is not None and self.shared.outstanding(owner)[0]==s and prior==self.head(owner),'unreleased harvest outside shared fence')
-  need(prior==self.head(owner),'native starter wear head differs');return released
+  if edge is not None and not applied:
+   need(prior==edge[1] and released==prior,'exact first repair head changed')
+   row=self.db.execute('SELECT serviceProof FROM service_edges WHERE owner=?',(owner,)).fetchone()
+   if row is not None:need(row[0]==edge[0][0],'changed stored first repair');prior=edge[2];released=prior
+  if before_tick is None:need(prior==self.head(owner),'native starter wear head differs')
+  return released
+ def custody_before(self,owner,tick):
+  need(type(tick) is int and tick>=0,'actual service saved tick')
+  return self._custody(owner,tick)
+ def custody(self,owner):return self._custody(owner)

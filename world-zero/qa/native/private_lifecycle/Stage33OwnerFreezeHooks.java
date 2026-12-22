@@ -62,7 +62,11 @@ public final class Stage33OwnerFreezeHooks {
     }
     public static boolean frozen(class_1657 player){var f=lookup(player);var c=corrected(player);return f!=null&&f.frozen(player.method_5667())||c!=null&&c.frozen(player.method_5667());}
     public static boolean denyPickup(class_1542 item,class_1657 player){
-        var c=corrected(player);if(c!=null&&c.frozen(player.method_5667()))return !(player instanceof class_3222 p&&c.paidReturnPickup(p,item));
+        var c=corrected(player);
+        // A returned corrected capture item can never escape its exact original
+        // paid pickup seat, including between throw settlement and return lease.
+        if(origins.nativeproof.CorrectedCaptureNativeObserver.knownMissReturn(item))
+            return !(c!=null&&player instanceof class_3222 p&&c.paidReturnPickup(p,item));if(c!=null&&c.frozen(player.method_5667()))return !(player instanceof class_3222 p&&c.paidReturnPickup(p,item));
         var f=lookup(player);if(f==null||!f.frozen(player.method_5667()))return false;
         return !(player instanceof class_3222 p&&f.paidReturnPickup(p,item));
     }

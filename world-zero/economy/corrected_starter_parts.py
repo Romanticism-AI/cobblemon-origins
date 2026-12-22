@@ -48,7 +48,7 @@ class Journal:
    with self.tx():
     self.db.execute('CREATE TABLE meta(source TEXT,world TEXT,deployment TEXT)');self.db.execute('INSERT INTO meta VALUES(?,?,?)',(source(harvest),self.shared.world,self.shared.deployment));self.db.execute('CREATE TABLE kit(owner TEXT PRIMARY KEY,nonce TEXT UNIQUE,doc BLOB,scope BLOB,phase TEXT,started INTEGER,saved INTEGER,raw BLOB,tag BLOB,file TEXT UNIQUE,receipt TEXT UNIQUE)');self.db.execute('CREATE TABLE service(owner TEXT PRIMARY KEY,nonce TEXT UNIQUE,partIssue TEXT UNIQUE,receipt TEXT UNIQUE,file TEXT UNIQUE,scope BLOB,wearAfter INTEGER,raw BLOB,tag BLOB,summary BLOB,summaryTag BLOB,custodyKeySha TEXT,paidKeySha TEXT)')
    fd=os.open(p.parent,os.O_DIRECTORY);os.fsync(fd);os.close(fd)
-  need(self.db.execute('SELECT * FROM meta').fetchall()==[(source(harvest),self.shared.world,self.shared.deployment)],'foreign or historical first part ledger')
+  need(self.db.execute('SELECT * FROM meta').fetchall()==[(source(harvest),self.shared.world,self.shared.deployment)],'foreign or historical first part ledger');harvest.attach_service_parts(self)
  @contextmanager
  def tx(self):
   self.db.execute('BEGIN IMMEDIATE')
@@ -75,7 +75,7 @@ class Journal:
   with self.tx():need(self.row(s)==(r,t) and self.shared.outstanding(s.owner)==held and self.harvest.custody(s.owner)==t.head,'prior actual stock changed');self.db.execute("UPDATE kit SET phase='COMMITTED',saved=?,raw=?,tag=?,file=?,receipt=? WHERE owner=?",(tick,w.raw,w.tag,v.native_file,v.receipt,s.owner))
   return v
  def part_credit(self,owner,partSha,*,allow_consumed=False,before_tick=None):
-  head=self.harvest.custody(owner);need(allow_consumed or self.db.execute('SELECT 1 FROM service WHERE owner=?',(owner,)).fetchone() is None,'starter tool already serviced')
+  head=self.harvest.custody(owner) if before_tick is None else self.harvest.custody_before(owner,before_tick);need(allow_consumed or self.db.execute('SELECT 1 FROM service WHERE owner=?',(owner,)).fetchone() is None,'starter tool already serviced')
   if head.realm==1:
    need(partSha==KIT,'exact basic Stillwing Kit only');row=self.db.execute("SELECT scope FROM kit WHERE owner=? AND phase='COMMITTED'",(owner,)).fetchone();need(row is not None,'no earned first repair kit');d=json.loads(row[0]);d.pop('schema');s=Plan(**d);r,t=self.row(s);v=self.durable(s);p=self.shared.release_permit(s);need((t.head.owner,t.head.serial,t.head.issueSha)==(head.owner,head.serial,head.issueSha) and head.revision>=t.head.revision and all(a<=b for a,b in zip(t.head.stock,head.stock)) and p is not None and p.payload==canonical(dict(plan=s.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)),'first paid Kit and exact wear release required');return v.receipt
   need(type(self.workshop) is WorkshopJournal,'actual corrected native Workshop receipt source required');stock=list(head.stock);rivet=[0]*3;parts=[]
@@ -114,10 +114,27 @@ class Journal:
   row=self.db.execute('SELECT receipt,scope,raw,tag,summary,summaryTag,file,partIssue,wearAfter,custodyKeySha,paidKeySha FROM service WHERE owner=? AND nonce=?',(p.owner,p.nonce)).fetchone()
   try:
    need(row is not None and self.service_keys is not None and row[0]==receiptSha==p.intent and row[1]==canonical(p.body()) and (h(self.service_keys[0]),h(self.service_keys[1]))==row[9:11],'exact stored independent service key custody and scope')
-   e=verify_native_custody(p,*row[2:6],*self.service_keys);m=e.marker;c=self.harvest.issue.custody(p.owner);head=self.harvest.custody(p.owner);part=self.part_credit(p.owner,m['partSha'],allow_consumed=True,before_tick=m['tick'])
+   e=verify_native_custody(p,*row[2:6],*self.service_keys);m=e.marker;c=self.harvest.issue.custody(p.owner);head=self.harvest.custody_before(p.owner,m['tick']);part=self.part_credit(p.owner,m['partSha'],allow_consumed=True,before_tick=m['tick'])
    return e.receiptSha==receiptSha and e.nativeFileSha==row[6] and part==row[7]==m['partIssueSha'] and m['wearAfter']==row[8] and head.uses==m['wearBefore'] and c['toolSerial']==str(UUID(m['toolSerial'])) and c['toolIssueSHA']==m['toolIssueSha'] and c['toolUnitSHA']==m['toolSha']
   except (ValueError,TypeError,KeyError):return False
+ def native_service_edge(self,owner):
+  from corrected_starter_service_journal import verify_native_custody
+  row=self.db.execute('SELECT scope,receipt,raw,tag,summary,summaryTag,file FROM service WHERE owner=?',(owner,)).fetchone()
+  if row is None:return None
+  d=json.loads(row[0]);d.pop('schema');p=Plan(**d)
+  permit=self.shared.release_permit(p)
+  if permit is None:return None
+  need(self.service_keys is not None and self.durable_starter_service(p,row[1]),'exact durable first service source required')
+  e=verify_native_custody(p,*row[2:6],*self.service_keys);m=e.marker
+  released=json.loads(permit.payload);need(e.nativeFileSha==row[6] and type(released.get('tick')) is int and released['tick']>=m['tick'] and permit.payload==canonical(dict(plan=p.body(),phase='SETTLED',tick=released['tick'],receipt=e.receiptSha)),'exact shared first service release')
+  prior=self.harvest.custody_before(owner,m['tick']);need(prior.uses==m['wearBefore'] and 0<=prior.uses<m['wearAfter']<=12,'exact first repaired native tool wear')
+  after=replace(prior,uses=m['wearAfter']);service=(e.receiptSha,e.nativeFileSha,m['tick'],m['wearBefore'],m['wearAfter'],prior.revision)
+  return service,prior,after
  def current_wear(self,owner):
-  head=self.harvest.custody(owner);r=self.db.execute('SELECT scope,receipt,wearAfter FROM service WHERE owner=?',(owner,)).fetchone()
-  if r is None:return head.uses
-  d=json.loads(r[0]);d.pop('schema');p=Plan(**d);need(self.durable_starter_service(p,r[1]),'unverified native first repair service');return r[2]
+  self.harvest.apply_first_service(owner)
+  row=self.db.execute('SELECT scope,receipt,wearAfter FROM service WHERE owner=?',(owner,)).fetchone()
+  if row is not None:
+   d=json.loads(row[0]);d.pop('schema');p=Plan(**d)
+   if self.shared.release_permit(p) is None:
+    need(self.durable_starter_service(p,row[1]),'unverified native first repair service');return row[2]
+  return self.harvest.custody(owner).uses

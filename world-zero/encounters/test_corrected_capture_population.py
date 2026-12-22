@@ -1,0 +1,87 @@
+"""Detached signed fixtures in real corrected physical and stock SQLite; no
+actual native spawn, debit, capture, or world artifact claimed."""
+import unittest,tempfile,hmac,json,sys
+from pathlib import Path
+from uuid import UUID
+WORLD=Path(__file__).resolve().parents[1]
+sys.path[:0]=[str(WORLD/p) for p in ('','economy','runtime','continental','platform','qa','fishing')]
+import corrected_capture_stock as stock
+from corrected_owner_fence import LANES,DOMAIN,WOODLAND,GEOMETRY,PACKSET
+from selected_guardian_journal import SelectedJournal,DEPLOYMENT,POLICY as BASE_POLICY,GEOMETRY as BASIS,PAIR,SOLO
+from corrected_physical_mode_fence import CorrectedPhysicalModeFence,APPROVAL as PHYSICAL,CAPTURE,ORDINARY,MODES
+from selected_ordinary_population import POLICY_PATH,POLICY_PIN
+from corrected_capture_population import *
+U=lambda n:str(UUID(int=n));X=lambda n:UUID(int=n).hex;H=lambda n:format(n,'064x');K=lambda n:bytes([n])*32
+class Host:
+ def __init__(self):self.state=stock.Snapshot(U(1),U(2),'Articuno',3,1,1,0,None,(None,)*41,(0,0,0,0))
+ def snapshot(self,*a):return self.state
+ def current_authenticated(self,*a):return True
+ def exclusive_native_freeze(self,*a):return True
+ def independently_durable_lane_commit(self,r):return self.stock.durable(r.plan)==r
+ def fresh_corrected_stock(self,*a):return True
+ def exact_corrected_nursery_hit(self,*a):return True
+ def exact_corrected_stock_preflight(self,*a):return True
+ def exact_corrected_stock_started(self,*a):return True
+ def actual_corrected_stock_receipt(self,*a):return self.wire
+ def exact_corrected_stock_same_file(self,*a):return True
+ def exact_native_capture_prepare(self,*a):return True
+ def exact_native_capture_insertion(self,*a):return True
+ def exact_native_capture_bound(self,*a):return True
+ def exact_verified_capture_saved_artifact(self,*a):return True # source reducer fixture only.
+class Test(unittest.TestCase):
+ def test_failure_actual_debit_to_physical_retirement(self):
+  with tempfile.TemporaryDirectory() as d:
+   d=Path(d);host=Host();lane={k:K(i+1) for i,k in enumerate(sorted(LANES))}
+   sk={k:K(100+i) for i,k in enumerate(('registry','hit','native','debit','ball'))}
+   book=object.__new__(stock.Book);book.stage=WOODLAND;book.geometry=GEOMETRY[WOODLAND];book.packset=PACKSET;book.identity=H(700)
+   book.nodes={f'n{i}':dict(realm='Articuno',resource=stock.APR if i<4 else stock.RAW) for i in range(5)}
+   shared=stock.CorrectedOwnerFenceJournal(d/'fence',U(2),U(4),WOODLAND,GEOMETRY[WOODLAND],PACKSET,lane,K(90),host)
+   reg=stock.sign(stock.REGISTRY,dict(scope=stock.mode_scope(shared),source=book.identity,units={x:H(i+1) for i,x in enumerate(stock.ITEMS)},modeUnit=stock.MODE_UNIT),sk['registry'])
+   ledger=stock.Journal(d/'stock',book,shared,*reg,sk,create=True);host.stock=ledger;ledger.enroll(host,U(1))
+   def prepare_action(action,source,nonce,tick,rev,target=None):
+    o=stock.order(book,host.state,nonce,action,source,0,tick,target,ledger.units)
+    p=stock.Plan(WOODLAND,GEOMETRY[WOODLAND],PACKSET,U(2),U(4),U(1),U(3),nonce,'CAPTURE_STOCK',rev,tick,tick+80,stock.intent(book,o))
+    ledger.prepare(host,p,o);seal=hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\0'+stock.canonical(p.body()),'sha256');shared.reserve(p,seal,tick);return p,o,seal
+   def finish(p,o,seal,tick,started=False):
+    if not started:shared.start(p,seal,tick);ledger.start(host,p)
+    r,_=ledger._row(p);saved=tick+40 if o.action in ('blacksmith_refine','artisan_assemble') else tick+1;fields=ledger.fields(p,o,r,saved);host.wire=stock.sign(stock.NATIVE,dict(fields,nativeFileSha=H(1000+p.revision)),sk['native']);host.state=o.after
+    receipt=ledger.recover(host,p);shared.settle(receipt,hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'SETTLE\0'+stock.canonical(receipt.body()),'sha256'))
+   for i in range(5):
+    for n in range(3):
+     t=100+i*60+n*6;nonce=stock.hit_event(book.geometry,U(1),U(3),f'n{i}',U(900+i),t);raw,tag=stock.sign(stock.HIT,dict(scope=stock.mode_scope(shared),source=book.identity,actor=U(1),session=U(3),event=nonce,node=f'n{i}',marker=U(900+i),tick=t),sk['hit']);src=ledger.nursery_hit(host,raw,tag)
+    p,o,k=prepare_action('harvest_apricorn' if i<4 else 'harvest_raw_copper',src,nonce,t,i+1);finish(p,o,k,t)
+   for rev,act,t in ((6,'blacksmith_refine',400),(7,'artisan_assemble',460)):
+    p,o,k=prepare_action(act,H(30+rev),U(200+rev),t,rev);finish(p,o,k,t)
+   self.assertEqual(host.state.credits,(0,0,0,4))
+   scope=dict(deployment=X(4),world=X(2),archive=GEOMETRY[WOODLAND],stage=WOODLAND,packset=PACKSET,policy=BASE_POLICY,geometryBasis=BASIS,pairSelection=PAIR,soloSelection=SOLO)
+   jk={k:K(i+120) for i,k in enumerate(('permit','admission','spawn','terminal','completion'))}
+   dep,dt=wrap(DEPLOYMENT,dict(scope=scope,keys={k:digest(v) for k,v in jk.items()},issued=100,expires=10000,review='explicit-selected-corrected-native-guardian-terminal-no-reward',installationProofSha=H(1),rawWitnessRetentionSha=H(2),puzzleInstallationSha=H(3),nativeHostProofSha=H(4)),K(130))
+   j=SelectedJournal(d/'selected',dep,dt,K(130),jk,100,explicit=True)
+   a,at=wrap(PHYSICAL,dict(scope=scope,policySha=POLICY_PIN,review='explicit-corrected-physical-mode-fence-no-activation',fenceKey=digest(K(132)),modes=sorted(MODES),issued=100,expires=9999),K(131))
+   physical=CorrectedPhysicalModeFence(j,a,at,K(131),K(132),100,explicit=True)
+   keys={name:K(i+150) for i,name in enumerate(('prepared','generation','witness','debit','outcome','miss','removal','flush','store','saved','permit'))};keys['debit']=sk['debit']
+   a,at=wrap(APPROVAL,dict(scope=ledger.scope,policySha=POLICY_PIN,physicalApproval=physical.approvalPin,stockSource=book.identity,review='explicit-corrected-native-capture-only-no-activation',keys={k:digest(v) for k,v in keys.items()},nativeHostSha=H(9000),issued=100,expires=9999),K(169))
+   capture=CorrectedCapturePopulation(j,physical,ledger,POLICY_PATH.read_bytes(),a,at,K(169),keys,100,explicit=True)
+   slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno');site=capture.sites[slot];p,o,k=prepare_action('ball_throw',H(33),U(202),520,8,stock.Target(slot,1,stock.MODE_UNIT))
+   rr,rt=ledger.reservation_wire(p);paid=stock.auth(rr,rt,sk['ball'],stock.RESERVATION)
+   v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=10,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
+   raw,tag=wrap(PREPARED,v,keys['prepared']);ps=capture.prepare(raw,tag,p,host,520)
+   with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,slot,1,X(600),X(601),H(800),521)
+   capture.start_insertion(slot,1,ps,host,521)
+   b={x:v[x] for x in BASE};b.update(observed=522,preparedSha=ps,insertedTick=521,insertionProofSha=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',ps,521,522,v['entity'],v['pokemon']])))
+   raw,tag=wrap(GEN,b,keys['generation']);capture.bound(raw,tag,host,522);seatraw,seattag=capture.bind_seat(slot,1,host,522);seat=auth(seatraw,seattag,keys['witness'],WITNESS)
+   shared.start(p,k,523);ledger.start(host,p);dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=524,selected=0,beforeCount=4,afterCount=3),sk['debit']);ledger.debit(p,dr,dt);capture.paid_debit(dr,dt,524)
+   evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=524,hitTick=525,eventTick=530,outcome='FAILED_ROLL',location='WILD_RELEASED')
+   tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
+   with self.assertRaises(ValueError):capture.terminal(tr,tt,530)
+   finish(p,o,k,523,started=True);self.assertEqual(capture.terminal(tr,tt,530),digest(tr))
+   pr,pt=capture.failure_permit(slot,1,531);pv=auth(pr,pt,keys['permit'],FREMOVE)
+   removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=FREMOVED,terminalSerial=pv['terminalSerial'],observedTick=532,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1',seat,pv['terminalSerial'],532,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
+   raw=canonical(removed);capture.removed(raw,hmac.digest(keys['removal'],raw,'sha256').hex(),532)
+   fv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')};fv.update(terminalSerial=digest(tr),terminalTick=530,reason='NATIVE_CAPTURE_FAILED',flushTick=533,boot=X(999))
+   fr,ft=wrap(FLUSH,fv,keys['flush']);capture.flush(fr,ft,533)
+   retirement=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),terminalSerial=digest(tr),reason='NATIVE_CAPTURE_FAILED',flushSha=digest(fr),worldExportSha=H(910),ownedStorageSha=H(911),observed=534,readyAt=534+site['cooldownMinTicks'],outcome='EXACT_NATIVE_SAVED_ABSENCE_AND_OWNED_CUSTODY')
+   raw,tag=wrap(SAVED,retirement,keys['saved']);capture.retire(raw,tag,host,534)
+   with j.txn():self.assertEqual(physical.latest_locked(slot)['state'],'retired')
+   self.assertEqual(host.state.credits,(0,0,0,3));j.close();ledger.close();shared.close()
+if __name__=='__main__':unittest.main()

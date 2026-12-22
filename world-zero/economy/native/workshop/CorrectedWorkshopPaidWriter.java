@@ -24,6 +24,7 @@ import net.minecraft.class_9015;
  * inventory/progress save. Old Workshop receipt and old mutation path stay OFF. */
 final class CorrectedWorkshopPaidWriter{
  private static final String ACTIVE_RUNTIME=null;
+ private CorrectedProfessionEconomyUnit.Seat composition;
  record Ticket(CorrectedWorkshopPaidReceipt.Mark mark,WorkshopNativeProjection.Plan plan,CorrectedWorkshopPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread){}
  interface Host{
   String independentlyActivatedRuntime(class_3218 w,class_3222 p);
@@ -43,6 +44,15 @@ final class CorrectedWorkshopPaidWriter{
   if(host==null||!CorrectedWorkshopPaidReceipt.descriptor(type)||!WorkshopFabricReceipt.descriptor(legacy)||!Stage33WorkshopPaidReceipt.descriptor(historical))throw new IllegalArgumentException("exact distinct Workshop marker scope");var m=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(m.getReturnType()!=Void.TYPE||!m.trySetAccessible())throw new IllegalStateException("native player save ABI");
   return new CorrectedWorkshopPaidWriter(host,type,legacy,historical,m);
  }
+ static CorrectedWorkshopPaidWriter composed(CorrectedProfessionEconomyUnit.Seat seat,Host host,AttachmentType<CorrectedWorkshopPaidReceipt.Mark> type,AttachmentType<WorkshopFabricReceipt.Mark> legacy,AttachmentType<Stage33WorkshopPaidReceipt.Mark> historical)throws ReflectiveOperationException{
+  if(seat==null||!seat.current())return null;
+
+
+  if(host==null||!CorrectedWorkshopPaidReceipt.descriptor(type)||!WorkshopFabricReceipt.descriptor(legacy)||!Stage33WorkshopPaidReceipt.descriptor(historical))throw new IllegalArgumentException("exact distinct Workshop marker scope");var m=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(m.getReturnType()!=Void.TYPE||!m.trySetAccessible())throw new IllegalStateException("native player save ABI");
+  var writer=new CorrectedWorkshopPaidWriter(host,type,legacy,historical,m);writer.composition=seat;return writer;
+
+ }
+
  static boolean exact(Ticket t){return t!=null&&CorrectedWorkshopPaidReceipt.plan(t.mark,t.plan)&&CorrectedWorkshopPaidReceipt.previous(t.prior,t.mark);}
  static boolean oldOff(class_3218 w){
   for(String r:List.of("articuno","zapdos","moltres"))if(NativeGatherCallback.score(w,class_9015.method_55422("#"+r),"owrp_gate")!=0)return false;
@@ -56,7 +66,7 @@ final class CorrectedWorkshopPaidWriter{
    var i=t.mark.identity();var q=t.plan;var server=w.method_8503();var realm=WorkshopAdmission.realm(i.recipe());
    if(realm==null||!(server instanceof class_3176)||!server.method_18854()||!server.method_3828()||!server.method_3860()||server.method_3724()||!server.method_43500()||server.method_30002()!=w||!class_1937.field_25179.equals(w.method_27983())||p.method_37908()!=w||!p.method_5667().equals(q.owner())||server.method_3760().method_14602(q.owner())!=p||!p.method_5805()||!p.method_24828()||p.field_13974.method_14257().method_8379()!=2||w.method_8510()!=i.tick()||t.nativeThread()!=Thread.currentThread()||t.registry()!=w.method_30349()||!(p instanceof AttachmentTarget a)||!oldOff(w)||!WorkshopAdmission.exactCourt(w,realm)||!WorkshopAdmission.near(realm,p.method_23317(),p.method_23318(),p.method_23321())||NativeGatherCallback.score(w,p,"owz_realm")!=realm.id||NativeGatherCallback.score(w,p,"owpa_home")!=realm.id||NativeGatherCallback.score(w,p,"owz_entry_safe")!=0)return null;
    String runtime=host.independentlyActivatedRuntime(w,p);
-   if(!FinalGatherXpWriter.activeNotOff(runtime)||!runtime.equals(ACTIVE_RUNTIME)||!prior(a,t)||!host.sealedSharedStarted(w,p,t,runtime))return null;claimed=true;if(!host.stillFrozen(t))return null;
+   if(!FinalGatherXpWriter.activeNotOff(runtime)||!(composition==null?runtime.equals(ACTIVE_RUNTIME):composition.acceptsActor(w,p,runtime))||!prior(a,t)||!host.sealedSharedStarted(w,p,t,runtime))return null;claimed=true;if(!host.stillFrozen(t))return null;
    Path dir=host.directory(w);if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||!dir.equals(t.directory))return null;
    var inv=p.method_31548();if(inv.field_7545!=q.selected())return null;
    var original=inventory(p);var next=WorkshopNativeProjection.prepareStage33(q,original,w.method_30349());
@@ -79,5 +89,5 @@ final class CorrectedWorkshopPaidWriter{
   var root=class_2507.method_10629(new ByteArrayInputStream(bytes),class_2505.method_53899(8*1024*1024));
   return root.method_10550("DataVersion")==3955&&t.mark.equals(CorrectedWorkshopPaidReceipt.extract(root,type,t.registry))&&!root.method_10562("fabric:attachments").method_10545(WorkshopFabricReceipt.ID)&&!root.method_10562("fabric:attachments").method_10545(Stage33WorkshopPaidReceipt.ID)&&WorkshopFabricReceipt.savedInventory(root,t.plan,t.registry)&&host.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes)):null;
  }
- Proof verifyOffThread(Ticket t){if(host==null)return null;try{return readback(t,type,legacy,host);}catch(Exception|LinkageError refused){return null;}}
+ Proof verifyOffThread(Ticket t){if(host==null||composition!=null&&!composition.worker())return null;try{return readback(t,type,legacy,host);}catch(Exception|LinkageError refused){return null;}}
 }

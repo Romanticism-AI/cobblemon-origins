@@ -1,0 +1,118 @@
+package origins.workshop;
+import java.util.*;
+import javax.crypto.SecretKey;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
+import net.minecraft.server.MinecraftServer;
+import origins.nativeproof.*;
+import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
+/** Actual typed corrected profession source unit: inert attach; active source
+ * constructors require this composition's opaque current zero-client seat.
+ * No automatic datapack enable, key generation, transport, or alpha claim. */
+public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRuntimeComposition.Unit{
+ interface Admission extends CorrectedStarterToolCommonHost.Independent,CorrectedStarterHarvestCommonHost.Independent,CorrectedStarterHarvestContinuationCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedCookCommonHost.Independent,CorrectedAlchemyCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedLockbankCommonHost.Independent,CorrectedCaptureStockCommonHost.Independent,CorrectedCaptureReturnCommonHost.Independent,CorrectedResourceMarkerHost.Host,CorrectedCaptureNurseryHarvestObserver.Host,CorrectedCaptureNurseryProtection.Host{
+  CorrectedStarterHarvestObserver.Host starterHitSource();
+  CorrectedFoodNativeObserver.Host foodHitSource();
+  boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,String adapter);
+  boolean exactCurrentOwner(class_3218 w,class_3222 p,CorrectedNativeOwnerFence.Scope scope);
+  boolean independentlyReconciledProfessionHead(class_3218 w,class_3222 p,CorrectedNativeOwnerFence.Scope scope,long tick);
+  void quarantineReconnect(class_3218 w,class_3222 p);
+  void joined(MinecraftServer s,class_3222 p,CorrectedProfessionEconomyUnit unit,CorrectedWoodlandRuntimeComposition.Token active);
+  void left(MinecraftServer s,class_3222 p,CorrectedProfessionEconomyUnit unit,CorrectedWoodlandRuntimeComposition.Token active);
+  void pump(MinecraftServer s,CorrectedProfessionEconomyUnit unit,CorrectedWoodlandRuntimeComposition.Token active);
+ }
+ record Attachments(AttachmentType<CorrectedStarterToolReceipt.Mark> issue,AttachmentType<CorrectedStarterHarvestReceipt.Mark> harvest,AttachmentType<CorrectedStarterHarvestContinuationReceipt.Mark> continuation,AttachmentType<CorrectedStarterKitReceipt.Mark> kit,AttachmentType<CorrectedWorkshopPaidReceipt.Mark> workshop,AttachmentType<WorkshopFabricReceipt.Mark> legacyWorkshop,AttachmentType<Stage33WorkshopPaidReceipt.Mark> historicalWorkshop,AttachmentType<CorrectedCookPaidReceipt.Mark> cook,AttachmentType<CorrectedAlchemyPaidReceipt.Mark> alchemy,AttachmentType<CorrectedFoodHarvestReceipt.Mark> food,AttachmentType<CorrectedLockbankPaidReceipt.Mark> lockbank,AttachmentType<CorrectedCaptureStockReceipt.Mark> stock,AttachmentType<CorrectedCaptureReturnReceipt.Mark> returned){
+  boolean valid(){return CorrectedStarterToolReceipt.descriptor(issue)&&CorrectedStarterHarvestReceipt.descriptor(harvest)&&CorrectedStarterHarvestContinuationReceipt.descriptor(continuation)&&CorrectedStarterKitReceipt.descriptor(kit)&&CorrectedWorkshopPaidReceipt.descriptor(workshop)&&WorkshopFabricReceipt.descriptor(legacyWorkshop)&&Stage33WorkshopPaidReceipt.descriptor(historicalWorkshop)&&CorrectedCookPaidReceipt.descriptor(cook)&&CorrectedAlchemyPaidReceipt.descriptor(alchemy)&&CorrectedFoodHarvestReceipt.descriptor(food)&&CorrectedLockbankPaidReceipt.descriptor(lockbank)&&CorrectedCaptureStockReceipt.descriptor(stock)&&CorrectedCaptureReturnReceipt.descriptor(returned);}
+ }
+ record Runtime(CorrectedStarterToolWriter issue,CorrectedStarterHarvestWriter harvest,CorrectedStarterHarvestContinuationWriter continuation,CorrectedStarterKitWriter kit,CorrectedWorkshopPaidWriter workshop,CorrectedCookPaidWriter cook,CorrectedAlchemyPaidWriter alchemy,CorrectedFoodHarvestWriter food,CorrectedLockbankPaidWriter lockbank,CorrectedCaptureStockWriter stock,CorrectedCaptureReturnWriter returned,CorrectedStarterHarvestObserver starterObserver,CorrectedFoodNativeObserver foodObserver,CorrectedCaptureNurseryHarvestObserver nurseryObserver,CorrectedResourceMarkerHost marker,CorrectedCaptureStockCommonHost stockHost,CorrectedCaptureReturnCommonHost returnHost,CorrectedCaptureStockRegistryProof.Proof registry){}
+ private record Proof(String adapter,String stockSource,int nurserySites,int resourceSeats){}
+ private record Ready(class_3222 player,Object session,Object handler){}
+ static final class Seat{
+  private final CorrectedProfessionEconomyUnit owner;
+  private Seat(CorrectedProfessionEconomyUnit u){owner=u;}
+  boolean current(){return owner.current();}
+  boolean worker(){return !owner.retired&&owner.token!=null&&owner.token.active();}
+  boolean accepts(class_3218 w,String runtime){return current()&&w==owner.world&&owner.scope.runtime().equals(runtime);}
+  boolean acceptsActor(class_3218 w,class_3222 p,String runtime){return accepts(w,runtime)&&owner.actorReady(p);}
+  CorrectedNativeOwnerFence.Scope scope(){return owner.scope;}
+ }
+ static final Set<String> KEYS=Set.of("issue","harvest","harvest-hit","food","food-hit","workshop","cook","alchemy","lockbank","lockbank-hit","kit","stock","stock-debit","stock-registry","stock-hit","stock-reservation","return-pre","return-miss","return-save","resource-marker","resource-save");
+ private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final String adapter;private final Attachments attachments;private final Admission admission;private final Map<String,SecretKey> keys;
+ private MinecraftServer server;private class_3218 world;private CorrectedNativeOwnerFence.Scope scope;private CorrectedNativeOwnerFence fence;private CorrectedWoodlandRuntimeComposition.Token token;private CorrectedWoodlandRuntimeComposition.Prepared prepared;private Seat seat;private Runtime runtime;private volatile boolean retired;
+ private final Map<UUID,Ready> ready=new HashMap<>();private final Map<UUID,Long> attempted=new HashMap<>();
+ CorrectedProfessionEconomyUnit(Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,String adapter,Attachments attachments,Admission admission,Map<String,SecretKey> keys){this.permit=permit;this.files=files;this.code=code;this.adapter=adapter;this.attachments=attachments;this.admission=admission;this.keys=keys==null?Map.of():Map.copyOf(keys);}
+ private boolean keySet(){if(!keys.keySet().equals(KEYS))return false;var seen=new HashSet<String>();for(var k:keys.values())if(k==null||!"HmacSHA256".equals(k.getAlgorithm())||k.getEncoded()==null||k.getEncoded().length!=32||Arrays.equals(k.getEncoded(),new byte[32])||!seen.add(HexFormat.of().formatHex(k.getEncoded())))return false;return true;}
+ private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> pins&&adapter!=null&&adapter.equals(pins.get("PROFESSION_ECONOMY"));}
+ public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope x,CorrectedNativeOwnerFence f){
+  if(retired||prepared!=null||s==null||w==null||x==null||f==null||!f.accepts(s,x)||attachments==null||!attachments.valid()||admission==null||admission.commonFence()!=f||admission.starterHitSource()==null||admission.foodHitSource()==null||permit==null||files==null||!pin()||!code.matches(permit)||!keySet()||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null||CorrectedCaptureStockRegistryProof.observe(w,f)==null||CorrectedCaptureNurseryPlacement.SITES.size()!=15||CorrectedStarterHarvestSites.SITES.size()!=9||CorrectedFoodHarvestReceipt.SITES.size()!=9)return null;
+  var p=permit.scope();if(!p.exact()||!x.world().equals(p.world())||!x.deployment().equals(p.deployment())||!x.stage().equals(p.reviewStage())||!x.geometry().equals(p.geometry())||!x.packset().equals(p.providerPackset())||!x.runtime().equals(permit.candidateRuntimeSha())||!admission.readOnlyReady(s,w,x,adapter)||!admission.exactCompleteNativeProtection(w,f,CorrectedCaptureStockReceipt.SOURCE))return null;
+  server=s;world=w;scope=x;fence=f;prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.PROFESSION_ECONOMY,x,adapter,new Proof(adapter,CorrectedCaptureStockReceipt.SOURCE,15,18),f);return prepared;
+ }
+ public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence))return false;token=inactive;seat=new Seat(this);return true;}
+ private boolean current(){return !retired&&token!=null&&token.current(server,scope);}
+ private boolean actorReady(class_3222 p){if(!current()||p==null||p.method_37908()!=world||!p.method_5805()||p.method_45163()==null||p.method_45163().method_51466()||p.field_13987==null||p.field_13987.method_32311()!=p||server.method_3760().method_14602(p.method_5667())!=p)return false;var a=ready.get(p.method_5667());return a!=null&&a.player()==p&&a.session()==p.method_45163()&&a.handler()==p.field_13987&&admission.exactCurrentOwner(world,p,scope);}
+ private void inspect(class_3222 p){
+  if(!current()||p==null||actorReady(p)||p.method_37908()!=world||!p.method_5805()||p.method_45163()==null||p.field_13987==null)return;
+  long t=world.method_8510();var id=p.method_5667();var old=attempted.get(id);if(old!=null&&t-old<20)return;attempted.put(id,t);ready.remove(id);
+  if(fence.frozen(id)||!admission.exactCurrentOwner(world,p,scope)||!admission.independentlyReconciledProfessionHead(world,p,scope,t)||!admission.independentlyReconciledProfessionHead(world,p,scope,t)){if(old==null)admission.quarantineReconnect(world,p);return;}
+  ready.put(id,new Ready(p,p.method_45163(),p.field_13987));admission.joined(server,p,this,token);
+ }
+ private CorrectedStarterHarvestObserver.Host starterObserverHost(CorrectedResourceMarkerHost marker){
+  var src=admission.starterHitSource();
+  return new CorrectedStarterHarvestObserver.Host(){
+   public CorrectedStarterHarvestObserver.Seat exactSeat(class_3218 w,class_3222 p,net.minecraft.class_8150 m){return actorReady(p)?src.exactSeat(w,p,m):null;}
+   public boolean exactCorrectedDurableMarkerAndIssuedHead(class_3218 w,class_3222 p,net.minecraft.class_8150 m,CorrectedStarterHarvestObserver.Seat s){return actorReady(p)&&src.exactCorrectedDurableMarkerAndIssuedHead(w,p,m,s);}
+   public CorrectedResourceMarkerHost markerHost(){return marker;}
+   public CorrectedResourceMarkerHost.Seat markerSeat(CorrectedStarterHarvestObserver.Seat s){return current()?src.markerSeat(s):null;}
+   public byte[] markerSeal(CorrectedStarterHarvestObserver.Seat s){return current()?src.markerSeal(s):null;}
+  };
+ }
+ private CorrectedFoodNativeObserver.Host foodObserverHost(CorrectedResourceMarkerHost marker){
+  var src=admission.foodHitSource();
+  return new CorrectedFoodNativeObserver.Host(){
+   public CorrectedFoodNativeObserver.Seat exactSeat(class_3218 w,class_3222 p,net.minecraft.class_8150 m){return actorReady(p)?src.exactSeat(w,p,m):null;}
+   public boolean exactProviderShapeAndSingleMarker(class_3218 w,class_3222 p,net.minecraft.class_8150 m,CorrectedFoodNativeObserver.Seat s){return actorReady(p)&&src.exactProviderShapeAndSingleMarker(w,p,m,s);}
+   public boolean actualIssuedStillwingAxe(class_3218 w,class_3222 p,CorrectedFoodNativeObserver.Seat s){return actorReady(p)&&src.actualIssuedStillwingAxe(w,p,s);}
+   public CorrectedResourceMarkerHost markerHost(){return marker;}
+   public CorrectedResourceMarkerHost.Seat markerSeat(CorrectedFoodNativeObserver.Seat s){return current()?src.markerSeat(s):null;}
+   public byte[] markerSeal(CorrectedFoodNativeObserver.Seat s){return current()?src.markerSeal(s):null;}
+  };
+ }
+ private void activate(){
+  if(runtime!=null)return;if(!current()||server.method_3788()!=0)throw new IllegalStateException("profession source requires exact zero-client composition");
+  try{
+   var a=attachments;var stockHost=CorrectedCaptureStockCommonHost.explicitReview(true,fence,admission);var returnHost=CorrectedCaptureReturnCommonHost.explicitReview(true,fence,admission);
+   var marker=CorrectedResourceMarkerHost.composed(seat,admission,fence,keys.get("resource-marker").getEncoded());
+   var registry=CorrectedCaptureStockRegistryProof.observe(world,fence);
+   var r=new Runtime(
+    CorrectedStarterToolWriter.composed(seat,CorrectedStarterToolCommonHost.explicitReview(true,fence,admission),a.issue),
+    CorrectedStarterHarvestWriter.composed(seat,CorrectedStarterHarvestCommonHost.explicitReview(true,fence,admission),a.harvest),
+    CorrectedStarterHarvestContinuationWriter.composed(seat,CorrectedStarterHarvestContinuationCommonHost.explicitReview(true,fence,admission),a.continuation,a.harvest),
+    CorrectedStarterKitWriter.composed(seat,CorrectedStarterKitCommonHost.explicitReview(true,fence,admission),a.kit),
+    CorrectedWorkshopPaidWriter.composed(seat,CorrectedWorkshopCommonHost.explicitReview(true,fence,admission),a.workshop,a.legacyWorkshop,a.historicalWorkshop),
+    CorrectedCookPaidWriter.composed(seat,CorrectedCookCommonHost.explicitReview(true,fence,admission),a.cook),
+    CorrectedAlchemyPaidWriter.composed(seat,CorrectedAlchemyCommonHost.explicitReview(true,fence,admission),a.alchemy),
+    CorrectedFoodHarvestWriter.composed(seat,CorrectedFoodCommonHost.explicitReview(true,fence,admission),a.food),
+    CorrectedLockbankPaidWriter.composed(seat,CorrectedLockbankCommonHost.explicitReview(true,fence,admission),a.lockbank),
+    CorrectedCaptureStockWriter.composed(seat,stockHost,a.stock,a.returned),CorrectedCaptureReturnWriter.composed(seat,returnHost,a.returned,a.stock),
+    CorrectedStarterHarvestObserver.composed(seat,starterObserverHost(marker)),CorrectedFoodNativeObserver.composed(seat,foodObserverHost(marker)),CorrectedCaptureNurseryHarvestObserver.composed(seat,admission),marker,stockHost,returnHost,registry);
+   if(r.issue==null||r.harvest==null||r.continuation==null||r.kit==null||r.workshop==null||r.cook==null||r.alchemy==null||r.food==null||r.lockbank==null||r.stock==null||r.returned==null||r.starterObserver==null||r.foodObserver==null||r.nurseryObserver==null||r.marker==null||r.stockHost==null||r.returnHost==null||r.registry==null||!CorrectedCaptureNurseryProtection.composed(seat,world,fence,admission))throw new IllegalStateException("actual typed economy arm refused");
+   runtime=r;
+  }catch(Exception|LinkageError refused){throw new IllegalStateException("corrected profession source arm failed",refused);}
+ }
+ public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&runtime!=null&&CorrectedCaptureNurseryProtection.protectedWorld(world);}
+ public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong actual profession token");activate();for(var p:List.copyOf(s.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);admission.pump(s,this,token);}
+ public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("profession source not armed");attempted.remove(p.method_5667());inspect(p);}
+ public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||p==null)return;var a=ready.remove(p.method_5667());attempted.remove(p.method_5667());if(a!=null&&a.player()==p&&activated(active))admission.left(s,p,this,token);}
+ Runtime runtime(CorrectedWoodlandRuntimeComposition.Token active){return activated(active)?runtime:null;}
+ public boolean actorReady(class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){return activated(active)&&actorReady(p);}
+ /** CAPTURE unit may invoke only with the exact same active composition token
+  * and actual actor/selected native stack or returned entity; no second claim. */
+ public CorrectedNativeOwnerFence.WriteToken claimPaidThrow(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,int selected,net.minecraft.class_1799 stack,String witness,long tick){return actorReady(p,active)?runtime.stockHost.claimNativeThrow(world,p,plan,selected,stack,witness,tick):null;}
+ public boolean retainsPaidThrow(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claim){return actorReady(p,active)&&runtime.stockHost.retainsNativeThrow(plan,claim);}
+ public CorrectedNativeOwnerFence.WriteToken claimPaidReturn(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,net.minecraft.class_1542 entity,String priorReceipt,long tick){return actorReady(p,active)?runtime.returnHost.claimNativeReturn(world,p,plan,entity,priorReceipt,tick):null;}
+ public boolean retainsPaidReturn(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claim){return actorReady(p,active)&&runtime.returnHost.retainsNativeReturn(plan,claim);}
+ public void retire(){if(retired)return;retired=true;ready.clear();attempted.clear();runtime=null;/* protected terrain stays fail-closed after retire; no mutation token survives. */}
+}

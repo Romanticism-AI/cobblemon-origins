@@ -1,0 +1,352 @@
+{
+  "actualNativeAddedBlocks": 243,
+  "actualPostWriteLocalNativeProof": true,
+  "archive": "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af",
+  "base": "0cc26f1ab3a2119ea352cf1cbcd108430c03b06fccf23ae2079410e32630693f",
+  "paidMaterialAuthority": false,
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-2.1.mca": {
+      "nativeAddedBlocks": 89,
+      "packets": [
+        262,
+        263
+      ],
+      "sourceRegion": "ca45022b6e2e67bc985e79224b73dfa804ec8d43bbfbda8c6b97b8df1b9cf623",
+      "targetRegion": "876bee52a870c0ed10d96e1975c2f046d01d3b9c9b610043c787a2e42e809f2d"
+    },
+    "region/r.-3.-1.mca": {
+      "nativeAddedBlocks": 33,
+      "packets": [
+        21
+      ],
+      "sourceRegion": "69753b7f1d0bba7053cbdf2424f9e80df01a299556dba92ead31a649bec6a038",
+      "targetRegion": "f95729f8870faa4c61160781221e36753f0ea7ee840da55b430c96cd25526235"
+    },
+    "region/r.-3.-2.mca": {
+      "nativeAddedBlocks": 46,
+      "packets": [
+        1013
+      ],
+      "sourceRegion": "bbbefde3fd5a1027ab30652ed6f395bfc5dc957e6671099c7f28ed6db38d0571",
+      "targetRegion": "7e5b49a098c288c0e8b7b18532718cb2c24e9d1f4014ea63e6e097689a06a2f3"
+    },
+    "region/r.1.0.mca": {
+      "nativeAddedBlocks": 75,
+      "packets": [
+        715
+      ],
+      "sourceRegion": "6f845dd9eebb5eae0911d819a112f28a4d675edb35353f0eee99bcd98954a3ba",
+      "targetRegion": "5106f5ddeb90ea0cf56b315697e6b349d8a584eabe2f3c1daf4e99b385c6dec9"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/wayside-utility-ruins/1",
+  "sites": {
+    "Cinder Bend Kiln": {
+      "actualApproachFeet": [
+        -898,
+        100,
+        635
+      ],
+      "actualFaceRootedBlocks": 89,
+      "actualInteriorFeet": [
+        -913,
+        100,
+        650
+      ],
+      "centerXZ": [
+        -913,
+        650
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 210,
+        "actualProtectedAndBoundaryTerminals": 273,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 2993,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3010,
+        "orderedPriorPairsExact": 74529
+      },
+      "materials": {
+        "minecraft:basalt": 4,
+        "minecraft:blackstone": 18,
+        "minecraft:copper_block": 2,
+        "minecraft:deepslate_bricks": 52,
+        "minecraft:smooth_basalt": 13
+      },
+      "narrativePurpose": "Half-collapsed old mineral-sorting furnace with asymmetrical fractured chimney",
+      "nativeAddedBlocks": 89,
+      "realm": "moltres",
+      "reciprocalApproach": {
+        "actualPriorAndAfterDrySteps": 30,
+        "actualReturnDrySteps": 30
+      },
+      "rootColumns": [
+        [
+          -916,
+          648
+        ],
+        [
+          -916,
+          649
+        ],
+        [
+          -916,
+          650
+        ],
+        [
+          -916,
+          651
+        ],
+        [
+          -916,
+          652
+        ],
+        [
+          -915,
+          652
+        ],
+        [
+          -915,
+          653
+        ],
+        [
+          -914,
+          653
+        ],
+        [
+          -913,
+          653
+        ],
+        [
+          -912,
+          653
+        ],
+        [
+          -911,
+          652
+        ],
+        [
+          -911,
+          653
+        ],
+        [
+          -910,
+          648
+        ],
+        [
+          -910,
+          649
+        ],
+        [
+          -910,
+          650
+        ],
+        [
+          -910,
+          651
+        ],
+        [
+          -910,
+          652
+        ]
+      ],
+      "rotationQuarterTurns": 2
+    },
+    "Frostpine Survey Cairn": {
+      "actualApproachFeet": [
+        -1206,
+        115,
+        -502
+      ],
+      "actualFaceRootedBlocks": 79,
+      "actualInteriorFeet": [
+        -1194,
+        116,
+        -510
+      ],
+      "centerXZ": [
+        -1194,
+        -510
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 219,
+        "actualProtectedAndBoundaryTerminals": 275,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 3106,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3116,
+        "orderedPriorPairsExact": 75625
+      },
+      "materials": {
+        "minecraft:andesite": 8,
+        "minecraft:calcite": 6,
+        "minecraft:snow_block": 5,
+        "minecraft:stone_bricks": 46,
+        "minecraft:tuff": 14
+      },
+      "narrativePurpose": "Abandoned human snow survey station and cracked stone observation wall",
+      "nativeAddedBlocks": 79,
+      "realm": "articuno",
+      "reciprocalApproach": {
+        "actualPriorAndAfterDrySteps": 20,
+        "actualReturnDrySteps": 20
+      },
+      "rootColumns": [
+        [
+          -1197,
+          -513
+        ],
+        [
+          -1197,
+          -512
+        ],
+        [
+          -1197,
+          -511
+        ],
+        [
+          -1197,
+          -510
+        ],
+        [
+          -1197,
+          -509
+        ],
+        [
+          -1197,
+          -508
+        ],
+        [
+          -1196,
+          -513
+        ],
+        [
+          -1195,
+          -513
+        ],
+        [
+          -1194,
+          -513
+        ],
+        [
+          -1193,
+          -513
+        ],
+        [
+          -1192,
+          -513
+        ],
+        [
+          -1191,
+          -513
+        ],
+        [
+          -1191,
+          -512
+        ],
+        [
+          -1191,
+          -511
+        ]
+      ],
+      "rotationQuarterTurns": 0
+    },
+    "Raincut Flood Gauge": {
+      "actualApproachFeet": [
+        696,
+        75,
+        336
+      ],
+      "actualFaceRootedBlocks": 75,
+      "actualInteriorFeet": [
+        697,
+        77,
+        356
+      ],
+      "centerXZ": [
+        697,
+        356
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 204,
+        "actualProtectedAndBoundaryTerminals": 280,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 2648,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 2659,
+        "orderedPriorPairsExact": 78400
+      },
+      "materials": {
+        "minecraft:copper_block": 9,
+        "minecraft:polished_tuff": 22,
+        "minecraft:tuff": 11,
+        "minecraft:tuff_bricks": 33
+      },
+      "narrativePurpose": "Ruined rainwater regulation gate with raised masonry arch and copper gauge courses",
+      "nativeAddedBlocks": 75,
+      "realm": "zapdos",
+      "reciprocalApproach": {
+        "actualPriorAndAfterDrySteps": 21,
+        "actualReturnDrySteps": 21
+      },
+      "rootColumns": [
+        [
+          694,
+          356
+        ],
+        [
+          694,
+          357
+        ],
+        [
+          694,
+          358
+        ],
+        [
+          695,
+          358
+        ],
+        [
+          696,
+          359
+        ],
+        [
+          697,
+          359
+        ],
+        [
+          698,
+          359
+        ],
+        [
+          699,
+          358
+        ],
+        [
+          700,
+          356
+        ],
+        [
+          700,
+          357
+        ],
+        [
+          700,
+          358
+        ]
+      ],
+      "rotationQuarterTurns": 2
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

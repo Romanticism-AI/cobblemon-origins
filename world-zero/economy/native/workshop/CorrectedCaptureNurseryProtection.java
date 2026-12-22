@@ -16,7 +16,7 @@ public final class CorrectedCaptureNurseryProtection{
   boolean retainDurableInstallReadback(class_3218 w,String site,NativeCaptureNurserySite.Witness proof);
   void quarantineInstall(class_3218 w,String site);
  }
- private record Bound(class_3218 world,CorrectedNativeOwnerFence fence,Host host){}
+ private record Bound(class_3218 world,CorrectedNativeOwnerFence fence,Host host,CorrectedProfessionEconomyUnit.Seat seat){}
  private record Write(Thread thread,class_3218 world,class_2338 pos,class_2680 exact){}
  private static volatile Bound bound;
  private static volatile Write write;
@@ -25,14 +25,18 @@ public final class CorrectedCaptureNurseryProtection{
   if(!request)return;
   if(ACTIVE_RUNTIME==null)throw new IllegalStateException("no independent corrected nursery deployment");
   if(w==null||f==null||h==null||bound!=null||!CorrectedCaptureStockReceipt.STAGE.equals(f.scope().stage())||!CorrectedCaptureStockReceipt.GEOMETRY.equals(f.scope().geometry())||!CorrectedCaptureStockReceipt.PACKSET.equals(f.scope().packset())||!ACTIVE_RUNTIME.equals(f.scope().runtime())||!f.accepts(w.method_8503(),f.scope())||!w.method_8503().method_18854()||!h.exactCompleteNativeProtection(w,f,CorrectedCaptureStockReceipt.SOURCE))throw new IllegalStateException("exact protected corrected world required");
-  bound=new Bound(w,f,h);
+  bound=new Bound(w,f,h,null);
+ }
+ static synchronized boolean composed(CorrectedProfessionEconomyUnit.Seat seat,class_3218 w,CorrectedNativeOwnerFence f,Host h){
+  if(seat==null||w==null||f==null||h==null||bound!=null||!seat.accepts(w,f.scope().runtime())||!seat.scope().equals(f.scope())||!h.exactCompleteNativeProtection(w,f,CorrectedCaptureStockReceipt.SOURCE))return false;
+  bound=new Bound(w,f,h,seat);return true;
  }
  static boolean protectedWorld(class_1937 w){var b=bound;return b!=null&&b.world==w;}
  static boolean allowsExactWrite(class_1937 w,class_2338 p,class_2680 state){var token=write;return token!=null&&token.thread==Thread.currentThread()&&token.world==w&&token.pos.equals(p)&&token.exact==state;}
  /** Native main-thread one-shot install. Partial placement consumes the
   * external durable intent permanently and quarantines; no automatic retry. */
  static synchronized boolean install(class_3218 w,String site){
-  var b=bound;if(b==null||b.world!=w||w==null||!w.method_8503().method_18854()||!b.fence.accepts(w.method_8503(),b.fence.scope())||attempted.contains(site)||!b.host.exactCompleteNativeProtection(w,b.fence,CorrectedCaptureStockReceipt.SOURCE))return false;
+  var b=bound;if(b==null||b.world!=w||w==null||b.seat!=null&&!b.seat.accepts(w,b.fence.scope().runtime())||!w.method_8503().method_18854()||!b.fence.accepts(w.method_8503(),b.fence.scope())||attempted.contains(site)||!b.host.exactCompleteNativeProtection(w,b.fence,CorrectedCaptureStockReceipt.SOURCE))return false;
   var cells=CorrectedCaptureNurseryPlacement.preflight(w,site);if(cells==null||!b.host.consumeOneDurableInstall(w,site,CorrectedCaptureStockReceipt.SOURCE))return false;
   attempted.add(site);boolean done=false;
   try{

@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(value=class_3244.class,remap=false)
-public abstract class CorrectedPhysicalGearActionMixin{
+public abstract class CorrectedPhysicalGearActionMixin implements CorrectedPhysicalGearCustodyGate.ActionMounted{
  @Shadow public class_3222 field_14140;
  @Shadow public abstract void method_41255(int sequence);
  private static final String THREAD="Lnet/minecraft/class_2600;method_11073(Lnet/minecraft/class_2596;Lnet/minecraft/class_2547;Lnet/minecraft/class_3218;)V";

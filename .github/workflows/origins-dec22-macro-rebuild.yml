@@ -1,0 +1,88 @@
+name: ORIGINS exact macro geometry recovery (offline)
+on:
+  workflow_dispatch:
+    inputs:
+      habitat_run:
+        description: Retained ORIGINS-three-realm-habitat-lineage-offline input run
+        required: true
+        default: '51098711154'
+      baseline_run:
+        description: Retained ORIGINS-native-lineage-baseline-7d97418d input run
+        required: true
+        default: '51108707274'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: origins-dec22-macro-recovery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  exact-native-world:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: python3 -m pip install numpy==2.3.5 scipy==1.17.0 Pillow==13.0.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORIGINS-three-realm-habitat-lineage-offline
+          run-id: ${{ inputs.habitat_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/habitat-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORIGINS-native-lineage-baseline-7d97418d
+          run-id: ${{ inputs.baseline_run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/baseline-input
+      - name: Pin inputs and recreate all preceding geometry stages
+        env:
+          D: ${{ runner.temp }}/origins-replay
+        run: |
+          set -euo pipefail
+          mkdir "$D"
+          V=$(find "$RUNNER_TEMP/habitat-input" -type f -name ashford-v3.zip -print -quit)
+          M=$(find "$RUNNER_TEMP/baseline-input" -type f -name Continental-Masks.json.gz -print -quit)
+          test -n "$V" && test -n "$M"
+          curl -fsSL --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json -o "$D/catalog.json"
+          curl -fsSL --retry 2 'https://cdn.modrinth.com/data/MdwFAVRL/versions/PdOzYHKU/Cobblemon-fabric-1.8.4%2B1.21.1.jar' -o "$D/cobblemon.jar"
+          curl -fsSL --retry 2 https://piston-data.mojang.com/v1/objects/59353fb40c36d304f2035d51e7d6e6baa98dc05c/server.jar -o "$D/server.jar"
+          bash world-zero/qa/recover_current_72_geometry.sh "$V" "$M" "$D/catalog.json" "$D/stage72" 72 | tee "$D/stage72.log"
+          bash world-zero/qa/recover_dec22_macro_geometry.sh "$D/stage72" "$M" "$D/cobblemon.jar" "$D/macro" ecotone | tee "$D/macro.log"
+          bash world-zero/qa/recover_dec22_macro_ecology.sh "$D/macro" | tee "$D/ecology.log"
+      - name: Build and verify actual latest rock and wayside successors
+        env:
+          D: ${{ runner.temp }}/origins-replay
+        run: |
+          set -euo pipefail
+          G=world-zero/qa/evidence/Dec22-Macro-Protected-Horizontal-Columns-OFF.json
+          T=world-zero/qa/evidence/Dec22-Macro-Landmass-V2-Topology-OFF.json
+          python3 -B world-zero/continental/main_route_rock_relief.py "$D/macro/hunt-vistas.zip" "$D/macro/early-landmarks.zip" "$G" "$T" "$D/main-route-rock-relief.zip" > "$D/main-route-rock-relief.json"
+          echo "0cc26f1ab3a2119ea352cf1cbcd108430c03b06fccf23ae2079410e32630693f  $D/main-route-rock-relief.zip" | sha256sum -c -
+          python3 -B world-zero/continental/wayside_utility_ruins.py "$D/main-route-rock-relief.zip" "$G" "$T" "$D/wayside-utility-ruins.zip" > "$D/wayside-utility-ruins.json"
+          echo "2c55a2ad95827b8b003d1d839afe2b91d1da43ea9a71c95d2e39119381db82af  $D/wayside-utility-ruins.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_wayside_utility_ruins_native_codec.py "$D/wayside-utility-ruins.zip" --server-jar "$D/server.jar" > "$D/wayside-native-codec.json"
+          sha256sum "$D/macro/woodland.zip" "$D/macro/hunt-vistas.zip" "$D/macro/hunt-vistas-top.npz" "$D/wayside-utility-ruins.zip" > "$D/checksums.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-Woodland-gameplay-basis-and-latest-wayside-geometry-OFF
+          path: |
+            ${{ runner.temp }}/origins-replay/macro/woodland.zip
+            ${{ runner.temp }}/origins-replay/macro/hunt-vistas-top.npz
+            ${{ runner.temp }}/origins-replay/wayside-utility-ruins.zip
+            ${{ runner.temp }}/origins-replay/main-route-rock-relief.json
+            ${{ runner.temp }}/origins-replay/wayside-utility-ruins.json
+            ${{ runner.temp }}/origins-replay/wayside-native-codec.json
+            ${{ runner.temp }}/origins-replay/checksums.txt
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error

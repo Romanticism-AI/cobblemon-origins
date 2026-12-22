@@ -140,6 +140,7 @@ class Journal:
    rows=self.db.execute('SELECT raw,tag FROM hits').fetchall();found=[auth(r,t,self.keys['hit'],HIT) for r,t in rows if h(r)==o.source];need(len(found)==1,'third signed nursery strike missing');hit=found[0];node=hit['node']
    need((hit['actor'],hit['session'],hit['event'],hit['tick'])==(p.owner,p.session,p.nonce,p.observed) and self.book.nodes[node]['resource']==(APR if o.action=='harvest_apricorn' else RAW) and self.db.execute('SELECT hits,last FROM nodes WHERE node=?',(node,)).fetchone()==(3,p.observed),'exact third paid strike')
   with self.tx():
+   if self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='corrected_miss_return'").fetchone():need(not self.db.execute("SELECT 1 FROM corrected_miss_return WHERE owner=? AND phase!='COMMITTED'",(p.owner,)).fetchone(),'native returned ball pickup unresolved')
    self.db.execute("INSERT INTO orders(nonce,owner,phase,plan,orderRaw,node) VALUES(?,?,'PREPARED',?,?,?)",(p.nonce,p.owner,canonical(p.body()),canonical(asdict(o)),node))
   return o
  def _row(self,p):

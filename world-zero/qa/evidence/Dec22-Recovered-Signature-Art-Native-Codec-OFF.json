@@ -1,0 +1,37 @@
+{
+  "schema": "origins/dec22-recovered-signature-art-native-parser/1",
+  "officialClientSha1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "reviewedModels": {
+    "world-zero/art/nightwatch-longbow-identity-v2/nightwatch.json": {
+      "sha256": "a4fb50af3e918afa2ff73b4c57fe0b70b15528eb9923d1820d965a91e843a074",
+      "cubeCount": 54,
+      "officialReceipt": "Official 1.21.1 client model parser: 54 elements, angle and extent negatives; no GPU or client opened"
+    },
+    "world-zero/art/stage33-unresolved-signature-visual-study/models/balloon/balloon.json": {
+      "sha256": "1e6e1c07e54e9cf8a04a24bd1935a62164d61eb676ddad9c53e373e711bcc6d5",
+      "cubeCount": 96,
+      "officialReceipt": "Official 1.21.1 client model parser: 96 elements, angle and extent negatives; no GPU or client opened"
+    },
+    "world-zero/art/stage33-unresolved-signature-visual-study/models/bell/bell.json": {
+      "sha256": "42161b20282a15289d0d72cd964857df21e458d27b1562091334bc184608f407",
+      "cubeCount": 59,
+      "officialReceipt": "Official 1.21.1 client model parser: 59 elements, angle and extent negatives; no GPU or client opened"
+    },
+    "world-zero/art/stage33-unresolved-signature-visual-study/models/crownfin/crownfin.json": {
+      "sha256": "77d6fcf16b35ba8561ef920b2b1ee8afee2c1900e5d2236ea91b839c7271a4b1",
+      "cubeCount": 42,
+      "officialReceipt": "Official 1.21.1 client model parser: 42 elements, angle and extent negatives; no GPU or client opened"
+    },
+    "world-zero/art/stage33-unresolved-signature-visual-study/models/mantle/mantle.json": {
+      "sha256": "9c523550de79326c671f18b7759355e638a1fe94b764316cd2844f0a847dc95b",
+      "cubeCount": 32,
+      "officialReceipt": "Official 1.21.1 client model parser: 32 elements, angle and extent negatives; no GPU or client opened"
+    }
+  },
+  "modelCuboids": 283,
+  "inventoryIcons": 10,
+  "nativeClientOpened": false,
+  "runtimeActivated": false,
+  "userVisualApproval": false,
+  "titleRatification": false
+}

@@ -17,6 +17,9 @@ import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
  * independent explicit activation signature. No registration at class load. */
 public final class CorrectedWoodlandRuntimeComposition {
  public enum Kind{ORIGIN,CHARACTER_PROFILE,PARTY_DUNGEON,POPULATION,COMBAT_BOND,EQUIPMENT,REWARDS,CAPTURE,PROFESSION_ECONOMY,PRESENTATION}
+ /** Explicit dependency order; durable stock authority precedes Capture,
+  * actual profile precedes gear/Bond, and all gameplay precedes presentation. */
+ static final List<Kind> ORDER=List.of(Kind.ORIGIN,Kind.CHARACTER_PROFILE,Kind.PROFESSION_ECONOMY,Kind.EQUIPMENT,Kind.COMBAT_BOND,Kind.POPULATION,Kind.CAPTURE,Kind.PARTY_DUNGEON,Kind.REWARDS,Kind.PRESENTATION);
  private static final AtomicBoolean USED=new AtomicBoolean();
  private static final String DOMAIN="ORIGINS-CORRECTED-WOODLAND-COMPOSITION-ACTIVATION-V1";
  public record Prepared(Kind kind,CorrectedNativeOwnerFence.Scope scope,String adapterHash,Object receipt,CorrectedNativeOwnerFence ownerFence){}
@@ -66,9 +69,9 @@ public final class CorrectedWoodlandRuntimeComposition {
   catch(RuntimeException|LinkageError e){return false;}
  }
  private boolean current(){if(!live.get()||!exactCurrent()){retire();return false;}return true;}
- private void join(class_3222 p){if(!current())return;try{if(p==null||!op.authenticated(server,p,scope))return;for(var k:Kind.values()){if(!current())return;units.get(k).join(server,p,token);}}catch(RuntimeException|LinkageError e){retire();}}
- private void leave(class_3222 p){if(p!=null)fence.lost(p.method_5667());if(!current())return;try{for(var k:Kind.values())units.get(k).leave(server,p,token);}catch(RuntimeException|LinkageError e){retire();}}
- private void tick(){if(!current())return;try{for(var k:Kind.values()){if(!current())return;units.get(k).tick(server,token);}}catch(RuntimeException|LinkageError e){retire();}}
+ private void join(class_3222 p){if(!current())return;try{if(p==null||!op.authenticated(server,p,scope))return;for(var k:ORDER){if(!current())return;units.get(k).join(server,p,token);}}catch(RuntimeException|LinkageError e){retire();}}
+ private void leave(class_3222 p){if(p!=null)fence.lost(p.method_5667());if(!current())return;try{for(var k:ORDER)units.get(k).leave(server,p,token);}catch(RuntimeException|LinkageError e){retire();}}
+ private void tick(){if(!current())return;try{for(var k:ORDER){if(!current())return;units.get(k).tick(server,token);}}catch(RuntimeException|LinkageError e){retire();}}
  /** Signed same-scope extension; no new adapters, no token replacement,
   * no owner lock release, and no resurrection of a retired composition. */
  public boolean renew(byte[] sig,byte[] independentDer,long issued,long nextExpiry){

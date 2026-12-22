@@ -40,9 +40,13 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   default boolean exactModeScope(CorrectedOriginScope scope,CorrectedCaptureNativeObserver.Seat seat,long now){return false;}
   default CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return null;}
   default boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
+  default void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken token){}
+  default CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope scope,long now){return null;}
   default void paidDebit(CorrectedCaptureNativeObserver.PaidDebitToken token,CorrectedNativeOwnerFence.WriteToken claim){}
   default void outcome(CorrectedCaptureNativeObserver.Token token){}
-  default void missedPickup(CorrectedCaptureNativeObserver.MissToken token){}
+  default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
+  default boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
+  default void missedPickup(CorrectedCaptureNativeObserver.MissToken token,CorrectedNativeOwnerFence.WriteToken claim){}
   default void failedRemoval(CorrectedCaptureNativeObserver.RemovalToken token){}
   default void missRemoval(CorrectedCaptureNativeObserver.MissRemovalToken token){}
   default void onlineStore(CorrectedCaptureOnlineStoreWitness.Token token){}
@@ -75,7 +79,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  private record Inserted(Pending pending,long tick){}
  private record Retained(Pending pending,Bound bound){}
  public record Original(CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog.Site site,long generation,PokemonEntity entity,Pokemon pokemon,Bound bound){}
- private static final Map<MinecraftServer,CorrectedCaptureSpawnHost> ACTIVE=new IdentityHashMap<>();private static boolean hooks,hooksPoisoned;
+ private static final Map<MinecraftServer,CorrectedCaptureSpawnHost> ACTIVE=new IdentityHashMap<>();private static final Map<MinecraftServer,CorrectedCaptureOwnedRoster> LAST_CUSTODY=new IdentityHashMap<>();private static boolean hooks,hooksPoisoned;
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final CorrectedOrdinarySiteCatalog catalog;private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43RuntimeCodeWitness.Witness code;private final Full43NativeInventory.Witness files;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final Host host;private final String preparedPin,generationPin;private final Field transport;private final SecretKey stageKey,witnessKey,ballKey;private final Map<String,CorrectedCaptureNativeObserver> observers=new HashMap<>();
  private final Map<String,Pending> prepared=new HashMap<>();private final Map<String,Inserted> inserted=new HashMap<>();private final Map<String,Retained> awaiting=new HashMap<>(),active=new HashMap<>();private final Map<String,Long> consumed=new HashMap<>();
  private PokemonEntity loading;private boolean saw,duplicate,closed;
@@ -83,13 +87,14 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  public static synchronized CorrectedCaptureSpawnHost armPrivate(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,Full43NativeInventory.Witness files,CorrectedNativeSpeciesJarWitness.Witness jar,Host h,String preparedPin,String generationPin,SecretKey stageKey,SecretKey witnessKey,SecretKey ballKey){
   if(!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||p==null||code==null||files==null||jar==null||h==null||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedCaptureSpawnHost.class)||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!FiftyRegionalAdmission.digest(preparedPin)||!FiftyRegionalAdmission.digest(generationPin)||preparedPin.equals(generationPin)||!ModeCaptureSpawnHost.transformed()||!CorrectedCaptureOnlineStoreWitness.transformed()||!ModeCaptureSpawnProof.distinct(stageKey,witnessKey,ballKey)||ACTIVE.containsKey(s)||hooksPoisoned||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,p)==null)return null;
   try{
-   if(!jar.matchesLoaded(catalog)||new HashSet<>(List.of(preparedPin,generationPin,ModeCaptureSpawnProof.serial(stageKey.getEncoded()),ModeCaptureSpawnProof.serial(witnessKey.getEncoded()),ModeCaptureSpawnProof.serial(ballKey.getEncoded()))).size()!=5)return null;var scope=CorrectedOriginScope.from(p.scope());if(scope==null||!h.current(scope,s,w,w.method_8510()))return null;
+   if(!jar.matchesLoaded(catalog)||new HashSet<>(List.of(preparedPin,generationPin,ModeCaptureSpawnProof.serial(stageKey.getEncoded()),ModeCaptureSpawnProof.serial(witnessKey.getEncoded()),ModeCaptureSpawnProof.serial(ballKey.getEncoded()))).size()!=5)return null;var scope=CorrectedOriginScope.from(p.scope());if(scope==null||!h.current(scope,s,w,w.method_8510()))return null;var roster=h.pendingOwnedRoster(scope,w.method_8510());if(roster==null||!roster.current(scope,w.method_8510()))return null;
    var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
    if(!hooks){hooksPoisoned=true;ServerEntityEvents.ENTITY_LOAD.register((e,world)->{var b=ACTIVE.get(world.method_8503());if(b!=null&&b.world==world&&e==b.loading){if(b.saw)b.duplicate=true;else b.saw=true;}});ServerTickEvents.END_WORLD_TICK.register(world->{var b=ACTIVE.get(world.method_8503());if(b!=null&&b.world==world)b.tick();});ServerLifecycleEvents.SERVER_STOPPING.register(server->{var b=ACTIVE.get(server);if(b!=null)b.close();});hooks=true;hooksPoisoned=false;}
-   var x=new CorrectedCaptureSpawnHost(s,w,scope,catalog,p,code,files,jar,h,preparedPin,generationPin,f,stageKey,witnessKey,ballKey);ACTIVE.put(s,x);return x;
+   var x=new CorrectedCaptureSpawnHost(s,w,scope,catalog,p,code,files,jar,h,preparedPin,generationPin,f,stageKey,witnessKey,ballKey);ACTIVE.put(s,x);LAST_CUSTODY.put(s,roster);return x;
   }catch(Exception|LinkageError denied){return null;}
  }
- private boolean current(long t){return !closed&&ACTIVE.get(server)==this&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==t&&code.matches(permit)&&jar.matchesLoaded(catalog)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&host.current(scope,server,world,t);}
+ private boolean custodyCurrent(long t){try{var r=host.pendingOwnedRoster(scope,t);if(r==null||!r.current(scope,t))return false;LAST_CUSTODY.put(server,r);return true;}catch(RuntimeException|LinkageError denied){return false;}}
+ private boolean current(long t){return !closed&&ACTIVE.get(server)==this&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==t&&code.matches(permit)&&jar.matchesLoaded(catalog)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&host.current(scope,server,world,t)&&custodyCurrent(t);}
  private static boolean gate(Gate g,CorrectedOrdinarySiteCatalog.Site s){
   return g!=null&&g.characterLevel()>=s.level()&&g.characterLevel()<=10&&g.regionalMilestoneLevel()>=s.regionalFloor()&&Set.of(0,3,6,10).contains(g.regionalMilestoneLevel())&&FiftyRegionalAdmission.digest(g.profileProofSha())&&FiftyRegionalAdmission.digest(g.authProofSha())&&FiftyRegionalAdmission.digest(g.regionalProofSha())&&new HashSet<>(List.of(g.profileProofSha(),g.authProofSha(),g.regionalProofSha())).size()==3;
  }
@@ -122,7 +127,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  public Prepared prepare(String slot,long generation,class_3222 a){
   if(a==null||!server.method_18854())return null;long now=world.method_8510();var h=catalog.site(slot);
   try{
-   if(!current(now)||!CorrectedCaptureNativeSaveBoundary.ready(server,scope)||h==null||generation<=0||generation<=consumed.getOrDefault(slot,0L)||prepared.containsKey(slot)||inserted.containsKey(slot)||awaiting.containsKey(slot)||active.containsKey(slot)||!h.day(Math.floorMod(world.method_8532(),24000))||!host.canPrepare(scope,slot,generation,now)||a.field_13987==null||a.method_45163()==null)return null;
+   if(!current(now)||knownActor(server,a)||!CorrectedCaptureNativeSaveBoundary.ready(server,scope)||h==null||generation<=0||generation<=consumed.getOrDefault(slot,0L)||prepared.containsKey(slot)||inserted.containsKey(slot)||awaiting.containsKey(slot)||active.containsKey(slot)||!h.day(Math.floorMod(world.method_8532(),24000))||!host.canPrepare(scope,slot,generation,now)||a.field_13987==null||a.method_45163()==null)return null;
    var g=host.gate(scope,h,a,now);var paid=host.paidReservation(scope,slot,generation,a,now);if(!gate(g,h)||!raw(h)||paid==null||!paid.exact(scope,slot,generation,a.method_5667(),a.method_45163().comp_1085(),now,ballKey))return null;
    var props=new PokemonProperties();props.setSpecies(h.species());props.setLevel(h.level());props.setAlpha(false);props.setShiny(false);props.setScaleModifier(1f);props.setOriginalTrainerType(OriginalTrainerType.NONE);props.setCustomProperties(List.of(UncatchableProperty.INSTANCE.uncatchable()));
    var e=props.createEntity(world,null);var m=e.getPokemon();if(m==null)return null;m.setScaleModifier(1f);m.setAlpha(false);UncatchableProperty.INSTANCE.uncatchable().apply(e);e.method_5977(true);e.method_5971();e.method_5780(MARKER);e.method_5814(h.bx()+.5,h.by(),h.bz()+.5);
@@ -181,17 +186,30 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    public boolean selectedPaidBall(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,int selected,class_1799 stack,long t){return actor==r.pending().actor()&&host.selectedPaidBall(r.pending().p().paid,actor,selected,stack,t);}
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeThrow(q,a,selected,stack,t):null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeThrow(q,a,token,t);}
-   public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t){host.missedPickup(t);}
+   public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken claim){host.quarantineNativeClaim(claim);}
+   public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeReturn(q,a,actual,t):null;}public boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeReturn(q,a,token,t);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t,CorrectedNativeOwnerFence.WriteToken claim){host.missedPickup(t,claim);}
    public boolean independentlyRetired(CorrectedCaptureNativeObserver.Seat q,long t){return seatIdentity(r,q)&&host.durableRetired(r.bound(),t);}
    public void observedFailedRemoval(CorrectedCaptureNativeObserver.RemovalToken t){host.failedRemoval(t);}public void observedMissRemoval(CorrectedCaptureNativeObserver.MissRemovalToken t){host.missRemoval(t);}public void observedOnlineStore(CorrectedCaptureOnlineStoreWitness.Token t){host.onlineStore(t);}
   };}
  public static boolean knownNative(MinecraftServer s,PokemonEntity e){return known(s,e);}
- public static boolean knownActor(MinecraftServer s,class_3222 actor){var x=ACTIVE.get(s);if(x==null||actor==null)return false;return x.prepared.values().stream().anyMatch(p->p.actor()==actor)||x.inserted.values().stream().anyMatch(p->p.pending().actor()==actor)||x.awaiting.values().stream().anyMatch(p->p.pending().actor()==actor)||x.active.values().stream().anyMatch(p->p.pending().actor()==actor);}
+ public static boolean knownActor(MinecraftServer s,class_3222 actor){var x=ACTIVE.get(s);if(x==null||actor==null)return false;return x.prepared.values().stream().anyMatch(p->p.p().actor().equals(actor.method_5667()))||x.inserted.values().stream().anyMatch(p->p.pending().p().actor().equals(actor.method_5667()))||x.awaiting.values().stream().anyMatch(p->p.pending().p().actor().equals(actor.method_5667()))||x.active.values().stream().anyMatch(p->p.pending().p().actor().equals(actor.method_5667()));}
  public static boolean exactBound(MinecraftServer s,PokemonEntity e,CorrectedCaptureNativeObserver.Seat q){var x=ACTIVE.get(s);if(x==null||e==null||q==null||!x.current(x.world.method_8510()))return false;var r=x.active.get(q.slot());return r!=null&&r.pending().entity()==e&&r.pending().pokemon()==e.getPokemon()&&x.seatExact(r,q,x.world.method_8510())&&x.host.durableBound(r.bound(),x.world.method_8510());}
  public static CorrectedOrdinarySiteCatalog.Site site(MinecraftServer s,String slot){var x=ACTIVE.get(s);return x==null?null:x.catalog.site(slot);}
  static CorrectedCaptureNativeObserver observer(MinecraftServer s,String slot){var x=ACTIVE.get(s);return x==null?null:x.observers.get(slot);}
- static boolean pendingOwned(MinecraftServer s,UUID actor,UUID pokemon){var x=ACTIVE.get(s);if(x==null||actor==null||pokemon==null||!s.method_18854())return false;for(var r:x.active.values()){var p=r.pending();if(p.p().actor.equals(actor)&&p.p().pokemon.equals(pokemon)&&(actor.equals(p.pokemon().getOwnerUUID())||x.observers.get(p.p().slot())!=null&&x.observers.get(p.p().slot()).pendingOwned()))return true;}return false;}
- static synchronized boolean pendingOwned(Pokemon pokemon){if(pokemon==null||pokemon.getUuid()==null)return false;for(var x:ACTIVE.values())if(x.server.method_18854())for(var r:x.active.values()){var p=r.pending();if((p.pokemon()==pokemon||p.p().pokemon.equals(pokemon.getUuid()))&&pendingOwned(x.server,p.p().actor,p.p().pokemon))return true;}return false;}
+ static boolean pendingOwned(MinecraftServer s,UUID actor,UUID pokemon){
+  if(s==null||actor==null||pokemon==null||!s.method_18854())return false;var x=ACTIVE.get(s);var saved=LAST_CUSTODY.get(s);
+  if(x!=null){long now=x.world.method_8510();if(x.custodyCurrent(now)){var exact=LAST_CUSTODY.get(s);if(exact.pending(x.scope,pokemon,now))return true;}else if(saved!=null){return true;}else return true;
+    for(var r:x.active.values()){var p=r.pending();if(p.p().actor.equals(actor)&&p.p().pokemon.equals(pokemon)&&(actor.equals(p.pokemon().getOwnerUUID())||x.observers.get(p.p().slot())!=null&&x.observers.get(p.p().slot()).pendingOwned()))return true;}return false;}
+  // Retired adapter still has a witnessed unresolved roster. No new native
+  // authoritative input after retirement: fail closed for owned custody until
+  // the private deployment is deliberately restarted/requalified.
+  return saved!=null;
+ }
+ static synchronized boolean pendingOwned(Pokemon pokemon){
+  if(pokemon==null||pokemon.getUuid()==null||pokemon.getOwnerUUID()==null)return false;
+  for(var s:LAST_CUSTODY.keySet())if(s.method_18854()&&pendingOwned(s,pokemon.getOwnerUUID(),pokemon.getUuid()))return true;
+  return false;
+ }
  public boolean removeFailed(String slot,long generation,CorrectedCaptureNativeObserver.RemovalPermit permit,SecretKey ledger)throws Exception{var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.removeFailed(permit,ledger);return o.failedRemoval()!=null;}
  public boolean removeMiss(String slot,long generation,CorrectedCaptureNativeObserver.MissRemovalPermit permit,SecretKey ledger)throws Exception{var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.removeMiss(permit,ledger);return o.missedRemoval()!=null;}
  public boolean reoffer(String slot,long generation){var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.reofferPaidDebit();o.reofferTerminal();o.reofferMiss();return true;}

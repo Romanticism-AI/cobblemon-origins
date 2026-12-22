@@ -480,7 +480,7 @@ public final class CorrectedGuardianClassObserver {
     return {'correctedGuardianClassOfflineTransforms':receipts,'correctedGuardianClassDescriptorStubOnly':True,'correctedGuardianClassAuthenticatedAdmissionObserved':False,'correctedGuardianClassMounted':False}
 
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
-           hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None):
+           hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None,review_class_directory=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
         raise ValueError("Retained compile-only reference cannot produce a staged transform jar")
     if hunter_private_review_jar is not None:
@@ -1844,7 +1844,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             ordinary_policy=HERE.parents[2]/'qa/evidence/Dec22-Corrected-Woodland-Population-Relevel-V2-OFF.json'
             ordinary_floor=HERE.parents[2]/'qa/evidence/Dec22-Corrected-Woodland-Ordinary-Body-Floor-OFF.json'
             corrected_composition=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedWoodlandRuntimeCompositionTest'],cwd=root,text=True,timeout=20)
-            if 'PASS 10 corrected Woodland whole-runtime composition' not in corrected_composition:raise ValueError('corrected full-runtime actual adapter admission drift')
+            if 'PASS 11 corrected Woodland whole-runtime composition' not in corrected_composition:raise ValueError('corrected full-runtime actual adapter admission drift')
             warrior_transform['correctedWoodlandCompositionOffline']=corrected_composition.strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             ordinary_offline=wildlife/'native'/'renewable_population'/'offline'
@@ -1856,6 +1856,19 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if ordinary_mix.count('PASS actual offline corrected ordinary transform')!=2:raise ValueError('missing actual corrected ChallengeHandler and ServerWorld save transform')
             warrior_transform['correctedOrdinaryNativeTransformOffline']=ordinary_mix.strip()
             warrior_transform['correctedOrdinaryNativeMounted']=False
+            flight_policy=HERE.parents[2]/'qa'/'evidence'/'Dec22-Corrected-Woodland-Flight-Corridors-OFF.json'
+            flight_pure=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedFlightCorridorGateTest',str(flight_policy)],cwd=root,text=True,timeout=30)
+            if 'PASS 65 exact native-flight corridor edges' not in flight_pure:raise ValueError('corrected flight geometry and target source drift')
+            flight_out=root/'corrected-flight-transform-check';flight_out.mkdir()
+            flight_cfg=ordinary_offline/'origins.corrected-flight.offline-test.mixins.json';(flight_out/flight_cfg.name).write_bytes(flight_cfg.read_bytes())
+            flight_cp=os.pathsep.join((test_cp,str(flight_out)))
+            subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-cp',flight_cp,'-d',str(flight_out),str(ordinary_offline/'CorrectedFlightWanderTransformCheck.java')],cwd=root,check=True,timeout=60)
+            flight_mix=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-Dfabric.development=false','-cp',flight_cp,'CorrectedFlightWanderTransformCheck'],cwd=root,text=True,timeout=60)
+            if 'PASS released Mixin0.8.7 actual flight-wander target' not in flight_mix:raise ValueError('exact released flight target redirect missing')
+            warrior_transform['correctedFlightGeometryOffline']=flight_pure.strip()
+            warrior_transform['correctedFlightWanderTransformOffline']=flight_mix.strip()
+            warrior_transform['correctedFlightNativeMounted']=False
+
 
             faction=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',frostpine_cp,'origins.nativeproof.FactionHealthNativeLeaseTest'],cwd=root,text=True,timeout=60)
             warrior_transform['stage33FactionHealthLeaseOffline']=faction.strip()
@@ -2625,6 +2638,25 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['croagunkNativeSingleHitPerTarget']=True
             warrior_transform['croagunkNativePressureMounted']=False
             warrior_transform['croagunkNativePoisonStatusGranted']=False
+        if review_class_directory is not None:
+            if not include_root_bond or review_class_directory.exists() or any(part.lower() in ('mods','plugins') for part in review_class_directory.absolute().parts):
+                raise ValueError('new detached OFF class review directory required')
+            review_class_directory.mkdir(mode=0o700,parents=False)
+            inventory={}
+            for clsfile in sorted(out.rglob('*.class')):
+                relative=clsfile.relative_to(out)
+                if not relative.parts or relative.parts[0]!='origins':continue
+                raw=clsfile.read_bytes()
+                if raw[:4]!=b'\xca\xfe\xba\xbe':raise ValueError('not actual native JVM bytecode')
+                dest=review_class_directory/relative;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
+                inventory[relative.as_posix()]=sha(raw)
+            if len(inventory)<100:raise ValueError('incomplete actual runtime class export')
+            source_files={str(src.relative_to(HERE.parents[2])):sha(src.read_bytes()) for src in sources if src.is_relative_to(HERE.parents[2]) and src.is_file()}
+            export={'schema':'origins/detached-native-compiled-class-review/1','classFiles':inventory,'sourceFiles':source_files,'actualNativeInputs':PINS,'freshOfficialRemap':retained_remap_review is None,'runtimeActivated':False,'nativeClientObserved':False}
+            raw=json.dumps(export,sort_keys=True,separators=(',',':')).encode()
+            (review_class_directory/'review-class-manifest.json').write_bytes(raw)
+            warrior_transform['reviewClassDirectoryManifest']=sha(raw)
+            warrior_transform['reviewClassFileCount']=len(inventory)
         return {'sourceInputs':PINS,'derivedJarSha256':sha(runtime.read_bytes()),'freshOfficialRemapPerformed':retained_remap_review is None,'retainedCompileReferenceOnly':retained_remap_review is not None,**blink,**hunter,**frostpine,**rushwater,**ember,**snowcap,**hunt_control,**gustbreak,**gustbreak_insert,**signed_population,**l6_return,**capstone_contacts,**canonical_pair,**warrior_transform,
             'typedPublisherSha256':sha((out/'origins/fishing/MeltwaterReadyPublisher.class').read_bytes()),
             'typedClosedHostSha256':sha((out/'origins/fishing/MeltwaterClosedHost.class').read_bytes()),
@@ -2639,4 +2671,5 @@ if __name__=='__main__':
     p.add_argument('--retained-remap-review',type=Path,help='exact previously derived compile-only reference; no fresh-remap or staged jar claim')
     p.add_argument('--include-root-bond',action='store_true',help='compile and refusal-test the unregistered native Bond gateways and Hunter damage ingress too')
     p.add_argument('--hunter-private-review-jar',type=Path,help='write only the fully verified, labeled private transform-review candidate; never mount it')
+    p.add_argument('--review-class-directory',type=Path,help='export exact detached compiled origins classes after all checks pass; never install')
     print(json.dumps(verify(**vars(p.parse_args())),indent=2))

@@ -3,7 +3,7 @@ Final FIELD_USE custody summary fixture signed under distinct CI verifier keys;
 no native authenticated service invocation.
 """
 from corrected_starter_parts import *
-from corrected_starter_harvest import Journal as HarvestJournal,HIT,WIRE as HARVEST_WIRE,hit_fields,event_id,Wire as HarvestWire
+from corrected_starter_harvest import Journal as HarvestJournal,HIT,WIRE as HARVEST_WIRE,CONTINUATION,Continuation,fields as harvest_fields,hit_fields,event_id,Wire as HarvestWire
 from corrected_starter_acquisition import Journal as IssueJournal,Wire as IssueWire
 from test_corrected_starter_harvest import fixture as harvest_fixture,Host as HarvestHost,FH,U
 from test_corrected_resource_markers import fixture_journal
@@ -50,6 +50,16 @@ class Test(unittest.TestCase):
     with self.assertRaises(ValueError):j.settle_starter_service(p,cr,b'X'*32,sr,st,custody,paid)
     e=j.settle_starter_service(p,cr,ct,sr,st,custody,paid);self.assertEqual(e.receiptSha,p.intent);self.assertTrue(j.durable_starter_service(p,p.intent));self.assertEqual(j.current_wear(s.owner),12)
     with self.assertRaises(ValueError):j.service_custody(s.owner,KIT)
-    j.close();j=Journal(Path(tmp)/'part',hj,None,b'a'*32,service_keys=(custody,paid));self.assertEqual(j.settle_starter_service(p,cr,ct,sr,st,custody,paid),e);self.assertTrue(j.durable_starter_service(p,p.intent));self.assertFalse(j.durable_starter_service(p,'0'*64));j.close();hj.close();mj.close()
+    j.close();j=Journal(Path(tmp)/'part',hj,None,b'a'*32,service_keys=(custody,paid));self.assertEqual(j.settle_starter_service(p,cr,ct,sr,st,custody,paid),e);self.assertTrue(j.durable_starter_service(p,p.intent));self.assertFalse(j.durable_starter_service(p,'0'*64))
+    old=fh.independently_durable_lane_commit;fh.independently_durable_lane_commit=lambda x:j.durable_starter_service(x.plan,x.receipt) if x.plan.lane=='FIELD_USE' else old(x)
+    settle(f,Settlement(p,e.receiptSha,e.nativeFileSha,3301));self.assertEqual(j.current_wear(s.owner),12);self.assertEqual(hj.head(s.owner).uses,12)
+    cells=list(kt.inventoryAfter);cells[kt.slot]=None;host.cells=tuple(cells);fh.ledger=hj
+    for tick in (5000,5009,5018):
+     q=replace(t.hit,tick=tick,event=U(99),uses=12);q=replace(q,event=event_id(book,q));raw=canonical(hit_fields(book,q));w=HarvestWire(raw,digest(b'h'*32,(HIT+'\0').encode()+raw,'sha256'))
+     if tick<5018:hj.observe(host,q,w);continue
+     post=hj.preview(host,q,w);self.assertIsInstance(post,Continuation);hs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.event,'HARVEST',p.revision+1,tick,tick+60,h(canonical(asdict(post))));hj.observe(host,q,w,hs)
+    start(f,hs);hj.start(host,hs);host.cells=post.inventoryAfter;host.tick=5019;doc=harvest_fields(book,post,hs,host.tick);doc['nativeFileSha']='9'*64;raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(CONTINUATION+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs)
+    self.assertEqual(j.current_wear(s.owner),9);self.assertEqual(hj.custody(s.owner).xp,24);self.assertTrue(j.durable_starter_service(p,p.intent))
+    j.close();hj.close();mj.close()
    finally:ij.close();f.close()
 if __name__=='__main__':unittest.main()

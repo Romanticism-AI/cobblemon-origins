@@ -6,6 +6,7 @@ final class CorrectedWoodlandRuntimeCompositionTest{
  static int n;static void need(boolean b){if(!b)throw new AssertionError("composition "+n);n++;}
  static String h(int i){return String.format("%064x",i);}
  public static void main(String[] args)throws Exception{
+  need(new HashSet<>(CorrectedWoodlandRuntimeComposition.ORDER).equals(EnumSet.allOf(CorrectedWoodlandRuntimeComposition.Kind.class))&&CorrectedWoodlandRuntimeComposition.ORDER.indexOf(CorrectedWoodlandRuntimeComposition.Kind.PROFESSION_ECONOMY)<CorrectedWoodlandRuntimeComposition.ORDER.indexOf(CorrectedWoodlandRuntimeComposition.Kind.CAPTURE));
   var p=Woodland43NativeScope.exact(new UUID(0,1),new UUID(0,2));var s=new CorrectedNativeOwnerFence.Scope(p.world(),p.deployment(),p.reviewStage(),p.geometry(),p.providerPackset(),h(1));
   var a=new EnumMap<CorrectedWoodlandRuntimeComposition.Kind,String>(CorrectedWoodlandRuntimeComposition.Kind.class);int i=2;for(var k:CorrectedWoodlandRuntimeComposition.Kind.values())a.put(k,h(i++));
   need(CorrectedWoodlandRuntimeComposition.exactAdapters(a,CorrectedWoodlandRuntimeComposition.names(a)));

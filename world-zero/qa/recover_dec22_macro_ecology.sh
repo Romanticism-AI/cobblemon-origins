@@ -15,7 +15,7 @@ raster(){ local name=$1 hash=$2 source=$3; shift 3; if [ ! -f "$D/$name.npz" ]; 
 check ffd3e9faaafc5cabbcdbbc778c01ef3d0257aad78e0055f2718bb33364b1d259 "$D/ecotone.zip"
 check 16e52906cb1ff6fb9d3d0e52f854d9a5fd65de59ac6eb06afec9e83ff7b0d82e "$D/ecotone-top.npz"
 run habitat-pools 654101c2306abc00f32a5e28db9e0a7a43e2f22692ce84063c2eeaa02dd2f907 continental/macro_habitat_pools.py "$D/ecotone.zip" "$O" "$D/ecotone-top.npz" "$D/habitat-pools.zip"
-run scoria-cave 630553dfb098f82cb521b12ec4ab51d2207fff45b27f96869a2f6cee7cc18f79 continental/macro_cinder_cave.py "$D/habitat-pools.zip" "$O" "$D/ecotone-top.npz" "$R" "$D/scoria-cave.zip"
+run scoria-cave 630553dfb098f82cb521b12ec4ab51d2207fff45b27f96869a2f6cee7cc18f79 continental/macro_cinder_cave.py "$D/habitat-pools.zip" "$O" "$D/ecotone-top.npz" "$R/moltres.npz" "$D/scoria-cave.zip"
 if [ ! -f "$D/scoria-top.npz" ]; then python3 -B - "$D" <<'PY'
 from pathlib import Path
 from render_macro_habitat_top import delta
@@ -33,7 +33,7 @@ d=Path(sys.argv[1]); delta(d/'ecotone.zip',d/'molten-pools.zip',d/'ecotone-top.n
 PY
 fi
 check 10027a807c0e60f23b4d602d8f8d22339f4804fcd1eefe46bc6f770958669ad3 "$D/molten-top.npz"
-run redwash ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5 continental/redwash_flint_grotto.py "$D/molten-pools.zip" "$O" "$D/molten-top.npz" "$R" "$D/redwash.zip"
+run redwash ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5 continental/redwash_flint_grotto.py "$D/molten-pools.zip" "$O" "$D/molten-top.npz" "$R/moltres.npz" "$D/redwash.zip"
 run woodland 60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba continental/macro_woodland.py "$D/redwash.zip" "$O" "$R" "$D/woodland.zip"
 raster woodland-top e5f600f4bc52f5efca833e762f041060911fec1b9d533532a9f1ba1dff1c33fc qa/verify_macro_woodland.py "$D/redwash.zip" "$D/woodland.zip" "$O" "$D/molten-top.npz" "$R" "$T"
 run landmarks 04fc79178b43d8bd1c9594a9ff4e90af369bcfef5d1e5eb71b1f771ba345f56b continental/macro_late_landmarks.py "$D/woodland.zip" "$O" "$D/woodland-top.npz" "$R" "$D/landmarks.zip"
@@ -47,7 +47,7 @@ raster archive-v2-top 4a2658287372744d7cb565c183d9ee4044c92d8679e47f6706aba3b0f9
 raster ashen-survey 1d199cbc64afb6b265f806319bd057795dd1070a62e4a596bc9cc001ef665dda qa/survey_ashen_old_plateau.py "$O" "$G"
 run ashen-deep 8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316 continental/ashen_crown_deep_ecology.py "$D/archive-v2.zip" "$O" "$D/ashen-survey.npz" "$G" "$D/ashen-deep.zip" "$D/ashen-old-proof.zip"
 check 36bf1562b2f63f800727c6976f231e20be04c594b0ec1eec89f56c11dd5a6acf "$D/ashen-old-proof.zip"
-run storm-shelters 59715a1d1fe638bf2af42593f31c0b81db568ec163ab7ca78976abd94ca42add continental/zapdos_storm_shelter_landmarks.py "$D/ashen-deep.zip" "$O" "$D/cold-storm-top.npz" "$R" "$D/storm-shelters.zip"
+run storm-shelters 59715a1d1fe638bf2af42593f31c0b81db568ec163ab7ca78976abd94ca42add continental/zapdos_storm_shelter_landmarks.py "$D/ashen-deep.zip" "$O" "$D/cold-storm-top.npz" "$R/zapdos.npz" "$D/storm-shelters.zip"
 raster storm-shelters-top 9e3dd9581fdc7d1cddb0af100c724145264cc811f8d443c09fef0dbb9fbabf66 qa/verify_zapdos_storm_shelters.py "$D/ashen-deep.zip" "$D/storm-shelters.zip" "$O" "$D/cold-storm-top.npz" "$R" "$T"
 run ground-gardens 3b428215d34a536361104fa59670115265d1e26c3139850e605e005e490d1afe continental/macro_ground_ecology_gardens.py "$D/storm-shelters.zip" "$O" "$D/storm-shelters-top.npz" "$R" "$D/ground-gardens.zip"
 raster ground-gardens-top df4a20625a4185ba7e5b8f544833a66e0e20186bbf80db1fb5219283f6e76e8f qa/verify_macro_ground_gardens.py "$D/storm-shelters.zip" "$D/ground-gardens.zip" "$O" "$D/storm-shelters-top.npz" "$R" "$T"

@@ -9,7 +9,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @Mixin(value=class_1703.class,remap=false)
-public abstract class CorrectedPhysicalGearScreenMixin{
+public abstract class CorrectedPhysicalGearScreenMixin implements CorrectedPhysicalGearCustodyGate.ScreenMounted{
  @Shadow private Set<class_1735> field_7757;
  @Shadow protected abstract void method_7605();
  @Inject(method="method_7593(IILnet/minecraft/class_1713;Lnet/minecraft/class_1657;)V",at=@At("HEAD"),cancellable=true,require=1,expect=1,allow=1,remap=false)

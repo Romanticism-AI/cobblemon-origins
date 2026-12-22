@@ -21,6 +21,7 @@ import net.minecraft.class_8609;
  * transfer to the historical cb094 supply journal. */
 public final class CorrectedCaptureNurseryHarvestObserver{
  private static final String ACTIVE_RUNTIME=null;
+ private CorrectedProfessionEconomyUnit.Seat composition;
  record Seat(UUID actor,UUID world,UUID deployment,UUID session,UUID marker,String stage,String activeRuntime,int level,String realm,NativeCaptureNurserySite.Candidate site){}
  record Marker(double x,double y,double z,float width,float height){}
  public static final class Observation{
@@ -51,6 +52,17 @@ public final class CorrectedCaptureNurseryHarvestObserver{
   if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||o.getReturnType()!=UUID.class||!c.trySetAccessible()||!a.trySetAccessible()||!t.trySetAccessible()||!o.trySetAccessible())throw new IllegalStateException("native hit ABI");
   return new CorrectedCaptureNurseryHarvestObserver(h,c,a,t,o);
  }
+ static CorrectedCaptureNurseryHarvestObserver composed(CorrectedProfessionEconomyUnit.Seat seat,Host h)throws ReflectiveOperationException{
+ if(seat==null||!seat.current())return null;
+
+
+  if(h==null)throw new IllegalArgumentException("exact native nursery host required");
+  var c=class_8609.class.getDeclaredField("field_45013");var a=class_8150.class.getDeclaredField("field_42633");var t=a.getType().getDeclaredMethod("comp_1285");var o=a.getType().getDeclaredMethod("comp_1284");
+  if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||o.getReturnType()!=UUID.class||!c.trySetAccessible()||!a.trySetAccessible()||!t.trySetAccessible()||!o.trySetAccessible())throw new IllegalStateException("native hit ABI");
+  var observer=new CorrectedCaptureNurseryHarvestObserver(h,c,a,t,o);observer.composition=seat;return observer;
+
+ }
+
  static Marker marker(NativeCaptureNurserySite.Candidate c){
   if(!NativeCaptureNurserySite.shape(c))return null;
   var s=NativeCaptureNurserySite.survey(c.id());
@@ -89,7 +101,7 @@ public final class CorrectedCaptureNurseryHarvestObserver{
    if(seat==null||!seat.actor.equals(p.method_5667())||!seat.marker.equals(m.method_5667())||
       !FinalPhysicalStageScope.uuid(seat.world)||!FinalPhysicalStageScope.uuid(seat.session)||new HashSet<>(List.of(seat.actor,seat.world,seat.session,seat.marker)).size()!=4||
       seat.level<3||seat.level>10||!CorrectedCaptureStockReceipt.STAGE.equals(seat.stage)||
-      !FinalGatherXpWriter.activeNotOff(seat.activeRuntime)||!seat.activeRuntime.equals(ACTIVE_RUNTIME)||!seat.site.equals(CorrectedCaptureNurseryPlacement.site(seat.site.id()))||!seat.equals(host.independentSeat(w,p,m)))return null;
+      !FinalGatherXpWriter.activeNotOff(seat.activeRuntime)||!(composition==null?seat.activeRuntime.equals(ACTIVE_RUNTIME):composition.acceptsActor(w,p,seat.activeRuntime))||!seat.site.equals(CorrectedCaptureNurseryPlacement.site(seat.site.id()))||!seat.equals(host.independentSeat(w,p,m)))return null;
    var fence=host.commonFence();if(fence==null||!fence.accepts(w.method_8503(),fence.scope())||!fence.scope().world().equals(seat.world)||!fence.scope().deployment().equals(seat.deployment)||!fence.scope().stage().equals(seat.stage)||fence.frozen(seat.actor))return null;
    var proof=CorrectedCaptureNurseryPlacement.physical(w,seat.site.id());var marker=marker(seat.site);if(proof==null||marker==null||!seat.realm.equals(proof.realm())||!host.durableInstalledNativeNursery(w,seat,proof)||!host.durableInstalledNativeNursery(w,seat,proof))return null;
    var realm=FinalStarterServiceWriter.realm(seat.realm);

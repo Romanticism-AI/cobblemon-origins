@@ -136,7 +136,7 @@ public final class CorrectedNativeOwnerFence {
   var e=locks.get(p.method_5667());if(e==null||e.phase!=Phase.STARTED||e.used||e.inputClaimed||!"CAPTURE_STOCK".equals(e.plan.lane())||e.player!=p||!actor(p,e.plan,e.session,e.connection))return false;
   var stack=object.method_6983();if(stack==null||stack.method_7960()||stack.method_7947()!=1)return false;
   var unit=origins.nativeproof.CorrectedCaptureBallFingerprint.fingerprint(stack,world.method_30349());
-  if(!CorrectedOwnerPermit.hash(unit)||!origins.nativeproof.CorrectedCaptureNativeObserver.paidMissReturnExact(object,p)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit))return false;
+  if(!CorrectedOwnerPermit.hash(unit)||!origins.nativeproof.CorrectedCaptureNativeObserver.paidMissReturnExact(object,p)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit)||!origins.nativeproof.CorrectedCaptureNativeObserver.claimPaidMissReturnExact(object,p))return false;
   e.inputClaimed=true;return true;
  }
  public synchronized WriteToken claim(class_3222 p,String lane,UUID nonce,String intentSha){
