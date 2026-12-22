@@ -23,6 +23,7 @@ from corrected_capture_return_offer import Journal as ReturnOffers,DROP,READY as
 from corrected_capture_custody_clear import Journal as Custody,MARKER,marker_fields,CLEAR_PERMIT,CLEAR_STORE,CLEAR_ACK
 U=lambda n:str(UUID(int=n));X=lambda n:UUID(int=n).hex;H=lambda n:format(n,'064x');K=lambda n:bytes([n])*32
 class Host:
+ def exact_corrected_stock_reserved(self,p,now):return True # detached exact RESERVED fixture only
  def __init__(self):self.state=stock.Snapshot(U(1),U(2),'Articuno',3,1,1,0,None,(None,)*41,(0,0,0,0))
  def snapshot(self,*a):return self.state
  def current_authenticated(self,*a):return True
@@ -134,7 +135,7 @@ class Test(unittest.TestCase):
      old=return_plan;ex=return_offers.cancel_expired(slot,1,612);self.assertEqual(json.loads(ex.payload)['phase'],'EXPIRED');self.assertEqual(host.state.credits,(0,0,0,3));self.assertEqual(return_offers.expired_ack(old.nonce,612),ex)
      drop['observed']=612;dropr,dropt=wrap(DROP,drop,K(188));receipt('DROP_OFFER',dropr,dropt,612)
      reserved,rt=return_offers.pending_acks(612)[0];rr=auth(reserved,rt,keys['witness'],RETURN_ACK);pb=dict(rr['plan']);pb.pop('schema');return_plan=stock.Plan(**pb);self.assertNotEqual(old.nonce,return_plan.nonce);startTick=613
-    self.assertEqual(json.loads(return_offers.start(slot,1,startTick).payload)['phase'],'STARTED');ready=auth(*return_offers.confirm(slot,1,host,startTick),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
+    self.assertEqual(json.loads(return_offers.start(slot,1,startTick,host).payload)['phase'],'STARTED');ready=auth(*return_offers.confirm(slot,1,host,startTick),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
     mr={k:drop[k] for k in SEAT|{'species','family','realm','level','region','populationWitness','projectile','returnedItemEntity','paidDebitProofSha','throwTick','dropTick','selected','receivedSlot'}}
     mr.update(pickupTick=startTick+1,beforeInventory=drop['modeBefore'],afterInventory=drop['modeAfter'],outcome='MISSED_NATIVE_RETURN_PICKUP');mraw,mt=wrap(MISS,mr,keys['miss'])
     row,ro,_=returns.row(return_plan);host.state=ro.after
