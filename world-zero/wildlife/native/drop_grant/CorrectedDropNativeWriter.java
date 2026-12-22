@@ -55,9 +55,9 @@ final class CorrectedDropNativeWriter{
   String intent=CorrectedDropReceipt.planSha(m);if(intent==null||!host.exactDropSource(w,p,m,intent)||!host.durableStillFrozen(m,intent))return null;var t=fence.claim(p,"DROP",m.scope().nonce(),intent);if(t==null)return null;
   try{if(!m.scope().matches(t.plan(),intent)){denied(t,m);return null;}var actor=(AttachmentTarget)p;var previous=actor.getAttached(receipt);if(!CorrectedDropReceipt.previous(previous,m)||!host.priorSettled(w,p,previous,m)){denied(t,m);return null;}
    var before=capture(p);String other=host.otherCustody(w,p);var expected=CorrectedDropReceipt.project(m,before,book,w.method_30349());var again=CorrectedDropReceipt.project(m,capture(p),book,w.method_30349());var dir=host.playerdata(w);
-   if(expected==null||again==null||!FiftyDropGrantReceipt.same(expected,again)||!FiftyDropGrantReceipt.same(before,capture(p))||!FiftyDropGrantReceipt.h(other)||!other.equals(host.otherCustody(w,p))||dir==null||!held(t,m,intent)||!host.exactDropSource(w,p,m,intent)||p.method_31548().field_7545!=m.detail().selected()){denied(t,m);return null;}
+   if(expected==null||again==null||!CorrectedDropInventory.same(expected,again)||!CorrectedDropInventory.same(before,capture(p))||!CorrectedDropInventory.h(other)||!other.equals(host.otherCustody(w,p))||dir==null||!held(t,m,intent)||!host.exactDropSource(w,p,m,intent)||p.method_31548().field_7545!=m.detail().selected()){denied(t,m);return null;}
    var inv=p.method_31548();for(var slot:m.detail().placements())inv.method_5447(slot.slot(),expected[slot.slot()].method_7972());inv.method_5431();
-   if(!FiftyDropGrantReceipt.same(capture(p),expected)||!other.equals(host.otherCustody(w,p))||!held(t,m,intent))throw new IllegalStateException("corrected DROP native conservation uncertain");
+   if(!CorrectedDropInventory.same(capture(p),expected)||!other.equals(host.otherCustody(w,p))||!held(t,m,intent))throw new IllegalStateException("corrected DROP native conservation uncertain");
    actor.setAttached(receipt,m);if(!m.equals(actor.getAttached(receipt))||!held(t,m,intent))throw new IllegalStateException("corrected DROP marker uncertain");
    save.invoke(server.method_3760(),p);long committed=w.method_8510();if(committed<m.scope().observed()||committed>m.scope().expires()||committed-m.scope().observed()>40)throw new IllegalStateException("corrected DROP save clock uncertain");return new Work(this,m,expected,t,intent,other,dir,w.method_30349(),committed);
   }catch(Exception|LinkageError failure){denied(t,m);throw failure;}
@@ -69,6 +69,9 @@ final class CorrectedDropNativeWriter{
   try(var ch=FileChannel.open(file,StandardOpenOption.READ,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){ch.force(true);var b=ByteBuffer.allocate((int)before.size());while(b.hasRemaining())if(ch.read(b)<0)return null;if(ch.size()!=before.size())return null;raw=b.array();}
   try(var parent=FileChannel.open(dir,StandardOpenOption.READ)){parent.force(true);}var after=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);return before.fileKey().equals(after.fileKey())&&before.size()==after.size()&&before.lastModifiedTime().equals(after.lastModifiedTime())&&Arrays.equals(raw,Files.readAllBytes(file))&&held(w.token,w.mark,w.intent)?raw:null;
  }
+ boolean release(Work w,byte[] raw,byte[] seal){return w!=null&&w.writer==this&&fence.releaseExact(w.token,raw,seal);}
+ void quarantine(Work w){if(w!=null&&w.writer==this)denied(w.token,w.mark);}
+ boolean still(Work w){return w!=null&&w.writer==this&&held(w.token,w.mark,w.intent);}
  boolean verifyAndCommit(Work w)throws Exception{
   if(w==null||w.writer!=this||Thread.currentThread()==w.nativeThread||!w.begin())return false;try{if(!held(w.token,w.mark,w.intent)){denied(w.token,w.mark);return false;}byte[] raw=force(w);if(raw==null){denied(w.token,w.mark);return false;}
    var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(8*1024*1024));if(!CorrectedDropReceipt.readback(w.mark,root,w.expected,w.registry)||!w.other.equals(host.savedOtherCustody(root,w.registry,w.mark.scope().owner()))){denied(w.token,w.mark);return false;}

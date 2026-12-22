@@ -15,11 +15,11 @@ final class CorrectedDropReceiptTest{
   var type=AttachmentRegistry.<CorrectedDropReceipt.Mark>create(class_2960.method_60654(CorrectedDropReceipt.ID),b->b.persistent(CorrectedDropReceipt.CODEC).copyOnDeath());need(CorrectedDropReceipt.descriptor(type));
   long now=(1L<<33)+100;var scope=new CorrectedDropReceipt.Scope(u(1),u(2),u(3),u(4),u(5),CorrectedDropBook.STAGE,CorrectedDropBook.GEOMETRY,CorrectedDropBook.PACKSET,"a".repeat(64),3,now,now+40);
   String common="origins:drop_shared_glacial_shard",rare="origins:drop_f028_scentstone_nodule",foreign="origins:drop_f001_basalt_knuckle";
-  var claim=new CorrectedDropReceipt.Claim("b".repeat(64),"c".repeat(64),"d".repeat(64),"F028","cobblemon:swinub","articuno","frostpine-hollow/bed-01",7,FiftyDropGrantReceipt.hexid(u(6)),FiftyDropGrantReceipt.hexid(u(7)),FiftyDropGrantReceipt.hexid(u(8)),CorrectedDropBook.POLICY,CorrectedDropBook.INDEX);
+  var claim=new CorrectedDropReceipt.Claim("b".repeat(64),"c".repeat(64),"d".repeat(64),"F028","cobblemon:swinub","articuno","frostpine-hollow/bed-01",7,CorrectedDropInventory.hexid(u(6)),CorrectedDropInventory.hexid(u(7)),CorrectedDropInventory.hexid(u(8)),CorrectedDropBook.POLICY,CorrectedDropBook.INDEX);
   var before=new class_1799[41];Arrays.fill(before,class_1799.field_8037);before[4]=index.decode(common,reg).method_46651(63);before[40]=index.decode(foreign,reg);
   var quote=new CorrectedDropReceipt.Quote(claim,List.of(rare,common));var p=CorrectedDropReceipt.propose(scope,quote,before,0,index,reg);need(p!=null&&scope.matches(p.common(),CorrectedDropReceipt.planSha(p.mark())));
   need(p.after()[0].method_7947()==1&&class_1799.method_7973(p.after()[0],index.decode(rare,reg))&&p.after()[4].method_7947()==64&&class_1799.method_7973(p.after()[40],before[40])&&before[4].method_7947()==63);
-  need(FiftyDropGrantReceipt.same(p.after(),CorrectedDropReceipt.project(p.mark(),before,index,reg)));
+  need(CorrectedDropInventory.same(p.after(),CorrectedDropReceipt.project(p.mark(),before,index,reg)));
   var full=new class_1799[41];Arrays.fill(full,index.decode(foreign,reg).method_46651(64));full[4]=before[4];need(CorrectedDropReceipt.propose(scope,quote,full,0,index,reg)==null);
   need(CorrectedDropReceipt.propose(scope,new CorrectedDropReceipt.Quote(claim,List.of(foreign)),before,0,index,reg)==null&&CorrectedDropReceipt.propose(scope,new CorrectedDropReceipt.Quote(claim,List.of()),before,0,index,reg)==null);
   var root=saved(p.mark(),p.after(),reg);need(p.mark().equals(CorrectedDropReceipt.read(root,reg))&&CorrectedDropReceipt.readback(p.mark(),root,p.after(),reg));
