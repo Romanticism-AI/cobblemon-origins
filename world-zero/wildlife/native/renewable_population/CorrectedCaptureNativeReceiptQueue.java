@@ -14,6 +14,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
  private static final Set<String> KEYS=Set.of("prepared","generation","debit","outcome","miss","removal","store","flush");
  private record Wire(String serial,byte[] envelope){}
  private final Thread gameThread;private final Path root;private final Map<String,SecretKey> keys;private final ArrayBlockingQueue<Wire> queued=new ArrayBlockingQueue<>(512);
+ private final Object queueLock=new Object();private final Map<String,Wire> pending=new HashMap<>();private final LinkedHashMap<String,byte[]> durable=new LinkedHashMap<>();
  private volatile boolean failed;
  public CorrectedCaptureNativeReceiptQueue(boolean explicit,Thread gameThread,Path root,Map<String,SecretKey> keys,Map<String,String> pins)throws GeneralSecurityException{
   if(!explicit||gameThread==null||root==null||!root.isAbsolute()||keys==null||pins==null||!(keys.keySet().equals(KEYS)||keys.keySet().size()==KEYS.size()+1&&keys.keySet().containsAll(KEYS)&&keys.containsKey(CLEAR_KEY))||!pins.keySet().equals(keys.keySet())||new HashSet<>(pins.values()).size()!=keys.size())throw new GeneralSecurityException("exact corrected native source worker queue");
@@ -23,7 +24,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
  private boolean add(String kind,byte[] raw,byte[] tag){
   try{if(failed||raw==null||raw.length<1||raw.length>3500||tag==null||tag.length!=32)return fail();
    String serial=ModeCaptureSpawnProof.serial(raw);byte[] envelope=FiftyRegionalAdmission.canonical(List.of(DOMAIN,Map.of("kind",kind,"serial",serial,"raw",HexFormat.of().formatHex(raw),"tag",HexFormat.of().formatHex(tag))));
-   if(envelope.length>8192||!queued.offer(new Wire(serial,envelope)))return fail();return true;
+   if(envelope.length>8192)return fail();synchronized(queueLock){var old=pending.get(serial);if(old!=null)return Arrays.equals(old.envelope(),envelope)||fail();var saved=durable.get(serial);if(saved!=null)return Arrays.equals(saved,envelope)||fail();var wire=new Wire(serial,envelope);if(!queued.offer(wire))return fail();pending.put(serial,wire);return true;}
   }catch(GeneralSecurityException|RuntimeException|LinkageError ex){return fail();}
  }
  private boolean fail(){failed=true;return false;}
@@ -48,7 +49,7 @@ public final class CorrectedCaptureNativeReceiptQueue {
   * A worker disk error leaves head intact for exact retry, never a false ACK. */
  public synchronized int drainOffThread(int limit)throws IOException{
   if(Thread.currentThread()==gameThread||limit<1||limit>64)throw new IOException("exact off-thread corrected receipt budget");int delivered=0;
-  while(delivered<limit){var w=queued.peek();if(w==null)break;RenewableNativeReceiptSpool.publishModeV2Exact(root,w.serial(),w.envelope());if(queued.poll()!=w)throw new IOException("changed corrected receipt queue head");delivered++;}
+  while(delivered<limit){var w=queued.peek();if(w==null)break;RenewableNativeReceiptSpool.publishModeV2Exact(root,w.serial(),w.envelope());synchronized(queueLock){if(queued.poll()!=w||pending.remove(w.serial())!=w)throw new IOException("changed corrected receipt queue head");durable.put(w.serial(),w.envelope());while(durable.size()>2048)durable.remove(durable.keySet().iterator().next());}delivered++;}
   return delivered;
  }
 }
