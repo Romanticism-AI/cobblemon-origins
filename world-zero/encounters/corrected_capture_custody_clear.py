@@ -32,6 +32,7 @@ class Journal:
         self.pop,self.artifact,self.permit_key,self.store_key,self.saved_key=pop,artifact,permit_key,store_key,saved_key
         need(getattr(pop,'custody',None) is None,'actual custody authority already attached')
         pop.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear(slot TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL,retirement_sha TEXT NOT NULL,permit BLOB,permit_mac TEXT,saved BLOB,saved_mac TEXT,PRIMARY KEY(slot,generation));
+CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_permit(nonce TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,permit_sha TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,permit_sha,store));""")
         pop.custody=self
     def register_locked(self,slot,gen,retirement,now):
@@ -52,9 +53,11 @@ CREATE TABLE IF NOT EXISTS corrected_capture_custody_clear_storage(slot TEXT NOT
             need(c is not None and c[0] in ('held','requested') and r[0]=='retired' and r[15]=='NATIVE_CAPTURE' and c[1]==digest(r[22]) and nonce not in [seat[k] for k in ('actor','session','entity','pokemon','ballReservation')]+[current_session] and stable(host.current_native_custody_clear_actor,seat,current_session,now) is True,'actual pending exact online owned marker custody')
             old=auth(c[2],c[3],self.permit_key,CLEAR_PERMIT) if c[2] is not None else None
             if old and old['currentSession']==current_session and old['nonce']==nonce and now<=old['expires']:return c[2],c[3]
-            need(old is None or old['expires']+100<now,'prior native clear save still uncertain')
+            need(old is None or old['expires']+100<now and old['nonce']!=nonce,'prior native clear save still uncertain')
+            need(self.pop.j.db.execute('SELECT 1 FROM corrected_capture_custody_clear_permit WHERE nonce=?',(nonce,)).fetchone() is None,'native clear nonce already retained')
             v=dict(seat=seat,preparedSha=digest(r[2]),terminalSerial=r[13],retirementSha=c[1],currentSession=current_session,nonce=nonce,species=p['species'],level=p['level'],observed=now,expires=now+20,recoverAbsent=old is not None)
             raw,tag=wrap(CLEAR_PERMIT,v,self.permit_key)
+            self.pop.j.db.execute('INSERT INTO corrected_capture_custody_clear_permit VALUES(?,?,?,?,?)',(nonce,slot,gen,raw,tag))
             self.pop.j.db.execute("UPDATE corrected_capture_custody_clear SET state='requested',permit=?,permit_mac=? WHERE slot=? AND generation=?",(raw,tag,slot,gen));return raw,tag
     def store(self,raw,tag,now):
         v=raw_auth(raw,tag,self.store_key);need(type(v)is dict and set(v)=={'schema','scope','slot','generation','actor','entity','pokemon','session','nonce','permitSha','clearTick','location','store','presence','serializedPrimarySha'} and v['schema']==CLEAR_STORE and v['scope']==self.pop.scope,'wrong actual native marker-free store proof')
