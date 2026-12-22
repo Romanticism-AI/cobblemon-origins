@@ -143,10 +143,6 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             if r[0]!='retired' or r[22] is None or (p['entity'],p['pokemon'])!=(entity,pokemon):return False
             v=auth(r[22],r[23],self.keys['saved'],SAVED);physical=self.physical.assert_locked(CAPTURE,slot,generation,entity,pokemon)
             return physical['state']=='retired' and physical['retirementSha']==digest(r[22]) and v['terminalSerial']==r[13] and v['readyAt']==physical['readyAt']
-    def start_insertion(self,slot,generation,prepared_sha,host,now):
-        with self.j.txn():
-            self._gate(now);r,p=self._row(slot,generation);need(r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40 and stable(host.exact_native_capture_insertion,p,now) is True,'wrong actual one-use capture insertion')
-            self.j.db.execute("UPDATE corrected_capture_generation SET state='inserting',insertion=? WHERE slot=? AND generation=?",(now,slot,generation));return True
     def insertion_permit(self,slot,generation,prepared_sha,planned_tick,host,now):
         """Durably plan an exact future game-thread insertion. No synchronous
         SQLite calls from native game thread, no automatic missed-tick retry."""
@@ -164,6 +160,8 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         need(set(v)==BASE|{'observed','preparedSha','insertedTick','insertionProofSha'} and ticks(v['insertedTick'])<ticks(v['observed'])<=now<=v['observed']+40,'wrong native actual capture bound clock')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);need(r[0]=='inserting' and r[4]==v['insertedTick'] and digest(r[2])==v['preparedSha'] and all(v[k]==p[k] for k in BASE),'different actual prepared target')
+            permit=self.j.db.execute('SELECT raw,mac FROM corrected_capture_insertion WHERE slot=? AND generation=?',(v['slot'],v['generation'])).fetchone();need(permit is not None,'no durable future actual insertion permit')
+            ip=auth(permit[0],permit[1],self.keys['witness'],INSERTION);need(ip['preparedSha']==v['preparedSha'] and ip['insertTick']==v['insertedTick'] and all(ip[k]==p[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')),'wrong durable exact future insertion permit')
             expected=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',v['preparedSha'],v['insertedTick'],v['observed'],v['entity'],v['pokemon']]))
             need(v['insertionProofSha']==expected and stable(host.exact_native_capture_bound,p,v,now) is True,'missing actual same native ENTITY_LOAD and later stock association')
             self.physical.activate_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],v['preparedSha'],digest(raw),now)
