@@ -17,22 +17,19 @@ PROFILE='ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-PROFILE-V1'
 SAVED='ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-XP-SAVED-V1'
 ARCHIVE='60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba'
 STAGE='cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65'
-SITES_PATH=Path(__file__).resolve().parents[1]/'wildlife/renewable_population/fifty_slots_candidate.json'
-SITES_PIN='1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296'
-def site_catalog():
-    raw=SITES_PATH.read_bytes();need(digest(raw)==SITES_PIN,'changed reviewed ordinary sites')
-    items=json.loads(raw)['slots'];sites={x['slot']:x for x in items};need(len(sites)==len(items)==50,'exact fifty selected ordinary sites only')
-    return sites
+SITES_PIN='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 class SelectedHuntXP:
-    def __init__(self,journal,shared,approval,tag,approval_key,keys,now,*,explicit=False):
+    def __init__(self,journal,shared,approval,tag,approval_key,keys,now,*,population=None,explicit=False):
         need(explicit is True and type(journal) is SelectedJournal and set(keys)=={'generation','engagement','terminal','profile','receipt'},'explicit corrected ordinary hunt authority')
-        self.j,self.shared,self.keys=journal,shared,dict(keys);self.lane=shared.keys['XP'];self.sites=site_catalog()
-        independent=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]
+        from selected_ordinary_population import SelectedOrdinaryPopulation
+        need(type(population) is SelectedOrdinaryPopulation and population.j is journal and population.a['policySha']==SITES_PIN and keys['generation']==population.keys['generation'] and keys['engagement']==population.keys['engagement'],'exact same corrected physical population lifecycle required')
+        self.j,self.shared,self.keys=journal,shared,dict(keys);self.population=population;self.lane=shared.keys['XP'];self.sites=population.sites
+        independent=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values(),*(population.keys[k] for k in ('prepared','reservation','absence')),*shared.keys.values(),shared._coordinator]
         need(all(type(k) is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent native hunt authorities')
         a=signed(approval,tag,approval_key,POLICY)
         need((journal.scope['archive'],journal.scope['stage'])==(ARCHIVE,STAGE) and (native_id(journal.scope['world']),native_id(journal.scope['deployment']))==(shared.world,shared.deployment),'stable explicitly selected Woodland only')
         need(set(a)=={'scope','review','keys','lane','sitePolicy','retentionSha','nativeHostSha','issued','expires'} and a['scope']==journal.scope and a['review']=='explicit-corrected-ordinary-native-hunt-xp-no-spawn' and a['keys']=={k:digest(v) for k,v in keys.items()} and a['lane']==digest(self.lane) and a['sitePolicy']==SITES_PIN and ticks(a['issued'])<=now<ticks(a['expires']),'wrong exact corrected ordinary hunt policy')
-        need(hashid(a['retentionSha'])!=hashid(a['nativeHostSha']),'independent installed site/host proof hashes')
+        need(hashid(a['retentionSha'])==population.a['geometryRetentionSha'] and a['retentionSha']!=hashid(a['nativeHostSha']),'independent installed site/host proof hashes')
         self.approval=(approval,tag,digest(approval_key));self.a=a
         self.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_hunt_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_hunt_terminal(terminal TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,entity TEXT UNIQUE NOT NULL,pokemon TEXT UNIQUE NOT NULL,battle TEXT UNIQUE NOT NULL,actor TEXT NOT NULL,session TEXT NOT NULL,gen BLOB NOT NULL,gen_mac TEXT NOT NULL,eng BLOB NOT NULL,eng_mac TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,UNIQUE(slot,generation),CHECK(entity<>pokemon));
@@ -59,7 +56,7 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
         return gen,eng,term
     def terminal(self,g,gt,e,et,t,tt,now):
         with self.j.txn():
-            self._gate(now);gen,eng,v=self._sources(g,gt,e,et,t,tt,now,fresh=True);d=digest(t);ids=(v['entity'],v['pokemon'],v['battle'])
+            self._gate(now);gen,eng,v=self._sources(g,gt,e,et,t,tt,now,fresh=True);self.population.exact_terminal_ingress(g,gt,e,et,t,tt,v,now);d=digest(t);ids=(v['entity'],v['pokemon'],v['battle'])
             row=self.j.db.execute('SELECT slot,generation,entity,pokemon,battle,actor,session,gen,gen_mac,eng,eng_mac,raw,mac FROM corrected_hunt_terminal WHERE terminal=?',(d,)).fetchone()
             actor_refs=(v['actor'],v['session'],v['lead']);wanted=(v['slot'],v['generation'],*ids,v['actor'],v['session'],g,gt,e,et,t,tt)
             if row is not None:
@@ -71,7 +68,7 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
             return d
     def _terminal(self,terminal,now):
         row=self.j.db.execute('SELECT slot,generation,entity,pokemon,battle,actor,session,gen,gen_mac,eng,eng_mac,raw,mac FROM corrected_hunt_terminal WHERE terminal=?',(hashid(terminal),)).fetchone();need(row and digest(row[11])==terminal,'missing exact corrected native terminal')
-        g,e,v=self._sources(*row[7:],now);need(row[:7]==tuple(v[k] for k in ('slot','generation','entity','pokemon','battle','actor','session')) and set(self.j.db.execute('SELECT id FROM corrected_hunt_identity WHERE terminal=?',(terminal,)))=={(v[k],) for k in ('entity','pokemon','battle')} and all(self.j.db.execute('SELECT 1 FROM corrected_hunt_actor_ref WHERE id=?',(v[k],)).fetchone() for k in ('actor','session','lead')),'damaged ordinary identity burns')
+        g,e,v=self._sources(*row[7:],now);self.population.retained_terminal(*row[7:],v,now);need(row[:7]==tuple(v[k] for k in ('slot','generation','entity','pokemon','battle','actor','session')) and set(self.j.db.execute('SELECT id FROM corrected_hunt_identity WHERE terminal=?',(terminal,)))=={(v[k],) for k in ('entity','pokemon','battle')} and all(self.j.db.execute('SELECT 1 FROM corrected_hunt_actor_ref WHERE id=?',(v[k],)).fetchone() for k in ('actor','session','lead')),'damaged ordinary identity burns')
         return g,e,v
     def _profile(self,raw,tag,now):
         p=signed(raw,tag,self.keys['profile'],PROFILE)

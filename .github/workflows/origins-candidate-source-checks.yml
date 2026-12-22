@@ -15,6 +15,9 @@ on:
       - 'world-zero/wildlife/native/signed_population/**'
       - 'world-zero/wildlife/native/l6_return/**'
       - 'world-zero/runtime/**'
+      - 'world-zero/equipment/corrected_*.py'
+      - 'world-zero/equipment/test_corrected_*.py'
+      - 'world-zero/economy/corrected_*.py'
       - 'world-zero/equipment/stage33_*gear*.py'
       - 'world-zero/equipment/test_stage33_*gear*.py'
       - 'world-zero/equipment/stage33_signature_recipe_index.py'
@@ -114,6 +117,11 @@ jobs:
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/equipment/test_stage33_basic_gear_catalog.py
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
           python3 -B world-zero/runtime/test_corrected_owner_fence.py
+          python3 -B world-zero/runtime/test_corrected_nine_talent_bridge.py
+          python3 -B world-zero/runtime/test_corrected_equipped_combat_binding.py
+          python3 -B world-zero/runtime/test_corrected_origin_journal.py
+          python3 -B world-zero/runtime/test_corrected_starter_service_journal.py
+          PYTHONPATH=world-zero/runtime python3 -B world-zero/equipment/test_corrected_gear_journal.py
           python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
           python3 -B world-zero/runtime/test_stage33_basic_craft_bridge.py
           python3 -B world-zero/runtime/test_stage33_nine_talent_bridge.py

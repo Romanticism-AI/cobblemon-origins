@@ -18,6 +18,13 @@ final class CorrectedNineTalentBudgetTest{
   var raw=Files.readAllBytes(Path.of(args[0]));var book=new CorrectedNineTalentBudget.Book(raw);
   for(int role=1;role<=6;role++)for(int node=2;node<=10;node++)for(int branch=1;branch<=2;branch++)n(book.accepts(role,node,branch));
   n(book.accepts(6,2,1));n(!book.accepts(1,1,1));
+  for(int role=1;role<=6;role++)for(int node=2;node<=10;node++)for(int branch=1;branch<=2;branch++){
+   var choices=new ArrayList<>(CorrectedNineTalentBudget.EMPTY);var pre=CorrectedNineTalentBudget.PRE.get(node);
+   while(pre!=null){choices.set(pre-2,1);pre=CorrectedNineTalentBudget.PRE.get(pre);}
+   var view=new CorrectedNineTalentMenu.View(role,10,2,choices);int code=role*100+node*2+branch-1;
+   n(CorrectedNineTalentMenu.select(view,code,2,book)!=null);n(CorrectedNineTalentMenu.select(view,code,1,book)==null);
+  }
+  n(CorrectedNineTalentMenu.candidate(false,null,null,null,null).request(null,null,604,0)==null);
   var base=new FiftyHuntXpPersistentProfile(u(1),u(2),u(4),u(3),"a".repeat(64),"b".repeat(64),"migration/selected-scope",1,CorrectedNineTalentBudget.GEOMETRY,CorrectedNineTalentBudget.STAGE,CorrectedNineTalentBudget.PACKSET,FiftyHuntXpPersistentProfile.POLICY,3,6,3,3,2,List.of(0,0,0,0),0,1,3,3,2,"SCOPE_MIGRATION");var first=mark(base,10,1,2,1,CorrectedNineTalentBudget.EMPTY);
   n(CorrectedNineTalentBudget.valid(first)&&CorrectedNineTalentBudget.previous(null,first));n(CorrectedNineTalentBudget.base(first,base,CorrectedNineTalentBudget.profileSha(base),true,book));n(!CorrectedNineTalentBudget.base(first,base,"a".repeat(64),true,book));n(!CorrectedNineTalentBudget.base(first,base,CorrectedNineTalentBudget.profileSha(base),false,book));
   n(!CorrectedNineTalentBudget.valid(mark(base,11,1,3,2,CorrectedNineTalentBudget.EMPTY)));n(!CorrectedNineTalentBudget.valid(mark(base,11,1,4,2,CorrectedNineTalentBudget.EMPTY)));

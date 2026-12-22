@@ -41,6 +41,8 @@ final class DreepyLaneContact{
     static V weedleSilkContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.75?contact(lane,minimum,maximum,.75):null;}
     static V turtwigRazorLeafContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.7?contact(lane,minimum,maximum,.7):null;}
     static V starlyDiveContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.8?contact(lane,minimum,maximum,.8):null;}
+    static V swinubProbeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.7?contact(lane,minimum,maximum,.7):null;}
+    static V swinubTrailContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.75?contact(lane,minimum,maximum,.75):null;}
     static V spearowWakeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1?contact(lane,minimum,maximum,1):null;}
     static V featherRushContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==.85?contact(lane,minimum,maximum,.85):null;}
     static V fluxBridgeContact(Lane lane,V minimum,V maximum){return lane!=null&&lane.halfWidth()==1.3?contact(lane,minimum,maximum,1.3):null;}

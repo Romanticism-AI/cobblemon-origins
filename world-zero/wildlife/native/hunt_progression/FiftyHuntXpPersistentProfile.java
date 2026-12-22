@@ -92,7 +92,7 @@ record FiftyHuntXpPersistentProfile(UUID owner,UUID world,UUID deployment,UUID s
             return previousLevel>=floor&&milestones>=earned&&xp==Math.min(45,previousXp+(floor==3?1:floor==6?2:0))
                 &&points==previousPoints+level-previousLevel;
         }
-        Integer site=SITES.get(slot);if(site==null||site/100!=realm)return false;int cohort=site%100;
+        Integer site=(selected()?SelectedOrdinarySiteLevels.SITES:SITES).get(slot);if(site==null||site/100!=realm)return false;int cohort=site%100;
         String reason=previousLevel==10?"LEVEL_CAP":Math.abs(cohort-previousLevel)>1?"LEVEL_RANGE":cohort>=7&&milestones<2||cohort>=4&&milestones<1?"REGIONAL_MILESTONE_REQUIRED":(previousLevel==3&&previousXp==5&&milestones==0||previousLevel==6&&previousXp==20&&milestones==1)?"MILESTONE_REQUIRED":"EARNED";
         if(!outcome.equals(reason))return false;
         return switch(outcome){case "EARNED"->previousXp<45&&xp==previousXp+1&&points==previousPoints+(level>previousLevel?1:0)&&!(previousLevel==3&&level==4&&milestones<1)&&!(previousLevel==6&&level==7&&milestones<2);

@@ -15,7 +15,9 @@ public final class CorrectedStarterServiceWriterTest{
   int good=0,bad=0;
   for(int realm=1;realm<=3;realm++){
    var base=List.of("wooden_axe","shears","wooden_pickaxe").get(realm-1);int model=List.of(423210,423230,423232).get(realm-1);String flag=realm==1?"stillwing:{tool:1b}":"origins_realm_harvest:{realm:"+realm+",tier:1,tool:1b}";
-   var tool=stack("{components:{\"minecraft:custom_data\":{"+flag+",origins_issued:{owner:[I;0,0,0,3],serial:[I;0,0,0,6],schema:1,realm:"+realm+"}},\"minecraft:custom_model_data\":"+model+"},count:1,id:\"minecraft:"+base+"\"}",reg);
+   String title=List.of("Stillwing Hand Axe","Stormkeeper Shears","Ashford Pick").get(realm-1);
+   var tool=stack("{components:{\"minecraft:custom_data\":{origins_issued:{owner:[I;0,0,0,3],realm:"+realm+",schema:1,serial:[I;0,0,0,6]},"+flag+"},\"minecraft:custom_model_data\":"+model+",\"minecraft:custom_name\":'\""+title+"\"'"+(realm==1?",\"minecraft:unbreakable\":{}":"")+"},count:1,id:\"minecraft:"+base+"\"}",reg);
+   check(CorrectedStarterServiceWriter.unitSha(CorrectedStarterServiceWriter.unit(tool,reg)).equals(List.of("9caf06d2f7f0e24e5d8ef4664b06566e2fd071f8f031a3f3365b2fa934445913","bc5c614bc337edfec3bb7d6b636d453c97e9d1de84ae4a6acf5dc1dc6e76a255","961cd57a07a6dd1098977df7c0734ce25abbebdd21e31a76beaac79792ca2a9e").get(realm-1)));
    for(int grade=realm==1?0:1;grade<=(realm==1?0:3);grade++){
     var part=stack(CorrectedStarterServiceWriter.partText(realm,grade),reg);var items=new class_1799[41];Arrays.fill(items,class_1799.field_8037);items[0]=tool;items[40]=realm==1?part:part.method_46651(2);var after=CorrectedStarterServiceWriter.debit(items);
     var ts=CorrectedStarterServiceWriter.unitSha(CorrectedStarterServiceWriter.unit(tool,reg));var ps=CorrectedStarterServiceWriter.unitSha(CorrectedStarterServiceWriter.unit(part,reg));

@@ -10,6 +10,7 @@ import json
 from corrected_owner_fence import CorrectedOwnerFenceJournal, Plan, Settlement, DOMAIN, canonical, need, sh, tick, WOODLAND, GEOMETRY, PACKSET
 from corrected_origin_journal import CorrectedOriginJournal, auth, hexuid, hashraw, POLICY, BASIS, PAIR, SOLO, PAID
 PREFLIGHT="ORIGINS-STAGE33-CORRECTED-PAID-STARTER-PREFLIGHT-V1"
+PLANNED="ORIGINS-STAGE33-CORRECTED-PAID-STARTER-PLANNED-PREFLIGHT-V2"
 CUSTODY="ORIGINS-STAGE33-CORRECTED-PAID-STARTER-CUSTODY-V1"
 MARK_KEYS={"scope","owner","session","nonce","prior","realm","role","grade","selected","toolSerial","toolSha","toolIssueSha","wearBefore","wearAfter","partSha","partIssueSha","beforeInv","afterInv","pointsBefore","talents","tick"}
 
@@ -22,7 +23,7 @@ def restore(realm,grade):
 def marker(p,m):
     need(type(p)is Plan and p.valid() and p.lane=="FIELD_USE" and p.stage==WOODLAND and type(m)is dict and set(m)==MARK_KEYS and m["scope"]==exact_scope(p),"wrong corrected starter service scope")
     need(all(hexuid(m[k]) for k in ("owner","session","nonce","toolSerial")) and len({m["owner"],m["session"],m["nonce"],m["toolSerial"],m["scope"]["deployment"],m["scope"]["world"]})==6 and (m["owner"],m["session"],m["nonce"])==(UUID(p.owner).hex,UUID(p.session).hex,UUID(p.nonce).hex),"wrong actual corrected service custody identity")
-    need(all(type(m[k])is int for k in ("realm","role","grade","selected","wearBefore","wearAfter","pointsBefore","tick")) and 1<=m["realm"]<=3 and 1<=m["role"]<=6 and 0<=m["selected"]<=8 and restore(m["realm"],m["grade"])>0 and 0<=m["wearBefore"]<m["wearAfter"]<=12 and m["wearAfter"]==m["wearBefore"]+restore(m["realm"],m["grade"]) and m["pointsBefore"]==1 and type(m["talents"])is list and m["talents"]==[0,0,0,0] and all(type(x)is int for x in m["talents"]) and m["tick"]==p.observed,"wrong exact grade/tool wear/profile")
+    need(all(type(m[k])is int for k in ("realm","role","grade","selected","wearBefore","wearAfter","pointsBefore","tick")) and 1<=m["realm"]<=3 and 1<=m["role"]<=6 and 0<=m["selected"]<=8 and restore(m["realm"],m["grade"])>0 and 0<=m["wearBefore"]<m["wearAfter"]<=12 and m["wearAfter"]==m["wearBefore"]+restore(m["realm"],m["grade"]) and m["pointsBefore"]==1 and type(m["talents"])is list and m["talents"]==[0,0,0,0] and all(type(x)is int for x in m["talents"]) and p.observed<=m["tick"]<=p.expires and m["tick"]-p.observed<=40,"wrong exact grade/tool wear/profile")
     need(all(sh(m[k]) for k in ("prior","toolSha","toolIssueSha","partSha","partIssueSha","beforeInv","afterInv")) and m["beforeInv"]!=m["afterInv"] and hashraw(canonical(m))==p.intent,"wrong exact native inventory/issue/intent")
     return m
 
@@ -58,17 +59,21 @@ class CorrectedStarterServiceJournal:
     def _row(self,p):
         row=self.db.execute("SELECT plan,marker,preview,previewTag,custody,custodyTag,summary,summaryTag,receiptSha,nativeFile FROM corrected_starter_service_v1 WHERE nonce=?",(p.nonce,)).fetchone();need(row is not None and row[0]==canonical(p.body()),"wrong exact service plan");return row
     def reserve(self,p,raw,tag,now):
-        m=marker(p,auth(raw,tag,self.preview_key,PREFLIGHT));need(now==p.observed and self._field(p,m) and self._custody(p,m) and self._custody(p,m) and self.host.exact_native_starter_preflight(p,m,now) is True and self.host.exact_native_starter_preflight(p,m,now) is True,"actual FIELD and earned tool/material custody required")
+        need(type(raw)is bytes and 0<len(raw)<=8192,"bounded native preflight required");domain=json.loads(raw)[0]
+        if domain==PLANNED:
+            preview=auth(raw,tag,self.preview_key,PLANNED);need(set(preview)=={"marker","observed"} and preview["observed"]==p.observed and type(preview["observed"])is int,"wrong actual planned preflight clock");m=marker(p,preview["marker"]);need(p.observed<m["tick"] and p.observed<=now<=m["tick"],"missed actual due before reservation")
+        else:m=marker(p,auth(raw,tag,self.preview_key,PREFLIGHT));need(now==p.observed==m["tick"],"wrong same-tick preflight")
+        need(self._field(p,m) and self._custody(p,m) and self._custody(p,m) and self.host.exact_native_starter_preflight(p,m,now) is True and self.host.exact_native_starter_preflight(p,m,now) is True,"actual FIELD and earned tool/material custody required")
         pt=digest(self.s.keys["FIELD_USE"],DOMAIN+b"PLAN\0"+canonical(p.body()),"sha256")
         with self.s.txn():
             self.s._auth(p,pt);permit=self.s._reserve(p,now);self.db.execute("INSERT INTO corrected_starter_service_v1(nonce,owner,plan,marker,preview,previewTag) VALUES(?,?,?,?,?,?)",(p.nonce,p.owner,canonical(p.body()),canonical(m),raw,tag));return permit
     def start(self,p,now):
-        row=self._row(p);m=marker(p,json.loads(row[1]));need(now==p.observed and row[4] is None and self._field(p,m) and self._custody(p,m) and self._custody(p,m),"starter service custody drift before dispatch")
+        row=self._row(p);m=marker(p,json.loads(row[1]));need(p.observed<=now<=m["tick"] and row[4] is None and self._field(p,m) and self._custody(p,m) and self._custody(p,m),"starter service custody drift before dispatch")
         pt=digest(self.s.keys["FIELD_USE"],DOMAIN+b"PLAN\0"+canonical(p.body()),"sha256")
         return self.s.start(p,pt,now)
     def commit_native(self,p,custody_raw,custody_tag,summary_raw,summary_tag):
         e=verify_native_custody(p,custody_raw,custody_tag,summary_raw,summary_tag,self.custody_key,self.paid_key);row=self._row(p)
-        need(self.s._row(p)[1] in ("started","quarantined") and row[1]==canonical(e.marker),"different actual native starter service")
+        held=self.s._row(p);need(held[1] in ("started","quarantined") and tick(held[2]) and held[2]<=e.marker["tick"] and row[1]==canonical(e.marker),"different actual native starter service")
         if row[4] is not None:need(row[4:10]==(custody_raw,custody_tag,summary_raw,summary_tag,e.receiptSha,e.nativeFileSha),"different repeated starter service");return e
         # Acquisition ledger owns tool wear and part credit. It independently
         # re-verifies these same two actual signed native wire records, and

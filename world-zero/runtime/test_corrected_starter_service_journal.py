@@ -4,7 +4,7 @@ from uuid import UUID
 from hmac import digest
 from corrected_owner_fence import *
 from corrected_origin_journal import *
-from corrected_starter_service_journal import CorrectedStarterServiceJournal,verify_native_custody,marker,PREFLIGHT as SPREFLIGHT,CUSTODY
+from corrected_starter_service_journal import CorrectedStarterServiceJournal,verify_native_custody,marker,PREFLIGHT as SPREFLIGHT,CUSTODY,PLANNED
 
 def uid(n):return str(UUID(int=n))
 class Host:
@@ -36,12 +36,12 @@ class Starter(unittest.TestCase):
     raw=canonical([DURABLE,dict(marker=m,nativeProfileSha=p.intent,nativeFileSha=str(i)*64,actualWriteTick=now,originAttachment="origins:corrected_origin_profile")]);origin.commit_native(p,raw,digest(b'X'*32,raw,"sha256"));origin.settle(p,now);old=m
    acquisition=Acquisition();service=CorrectedStarterServiceJournal(shared,origin,acquisition,b'V'*32,b'U'*32,b'W'*32,host);host.service=service
    m=dict(scope=origin.scope,owner=old["owner"],session=old["session"],nonce=UUID(uid(20)).hex,prior=hashraw(canonical(old)),realm=2,role=6,grade=1,selected=0,toolSerial=UUID(uid(6)).hex,toolSha="a"*64,toolIssueSha="b"*64,wearBefore=2,wearAfter=10,partSha="c"*64,partIssueSha="d"*64,beforeInv="e"*64,afterInv="f"*64,pointsBefore=1,talents=[0]*4,tick=110)
-   p=Plan(WOODLAND,GEOMETRY[WOODLAND],PACKSET,uid(1),uid(2),uid(3),uid(4),uid(20),"FIELD_USE",5,110,130,hashraw(canonical(m)))
-   raw=canonical([SPREFLIGHT,m]);service.reserve(p,raw,digest(b'V'*32,raw,"sha256"),110)
+   p=Plan(WOODLAND,GEOMETRY[WOODLAND],PACKSET,uid(1),uid(2),uid(3),uid(4),uid(20),"FIELD_USE",5,106,130,hashraw(canonical(m)))
+   raw=canonical([PLANNED,dict(marker=m,observed=106)]);service.reserve(p,raw,digest(b'V'*32,raw,"sha256"),107)
    summary=canonical([PAID,dict(scope=m["scope"],actor=m["owner"],session=m["session"],nonce=m["nonce"],priorRevision=4,priorDigest=m["prior"],receiptSha=p.intent,nativeFileSha="1"*64,inventoryBeforeSha=m["beforeInv"],inventoryAfterSha=m["afterInv"],realm="zapdos",role=6,xpBefore=2,xpAfter=3,levelBefore=2,levelAfter=3,routeBefore=3,routeAfter=4,pointsBefore=1,pointsAfter=2,talents=m["talents"],savedTick=110)])
    source=canonical([CUSTODY,dict(marker=m,markerSha=p.intent,nativeFileSha="1"*64,summarySha=hashraw(summary))]);st=digest(b'U'*32,source,"sha256");pt=digest(b'W'*32,summary,"sha256")
    with self.assertRaises(Refused):service.commit_native(p,source,st,summary,pt)
-   service.start(p,110)
+   service.start(p,108)
    with self.assertRaises(Refused):service.commit_native(p,source,b'0'*32,summary,pt)
    source_value=json.loads(source);source_value[1]["marker"]["wearAfter"]=11;wrong=canonical(source_value)
    with self.assertRaises(Refused):service.commit_native(p,wrong,digest(b'U'*32,wrong,"sha256"),summary,pt)

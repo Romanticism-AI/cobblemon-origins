@@ -35,6 +35,7 @@ final class CorrectedGearNativeWriter{
   Stage33GearSlotProjection.Authority correctedTitles(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   CorrectedGearAdmissionProof.Signed earnedRank(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   CorrectedGearAdmissionProof.Signed exactCurrentTitle(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  default CorrectedGearEquipAdmission.Context exactCurrentEquipProfile(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
   /** Separate independently configured expanded loaded visual profile approval; core packset alone is never enough. */
   default String reviewedLoadedVisualProfile(CorrectedNativeOwnerFence.Scope scope){return null;}
   default CorrectedGearAdmissionProof.Signed loadedVisualProof(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
@@ -46,8 +47,8 @@ final class CorrectedGearNativeWriter{
   void quarantine(CorrectedGearReceipt.Mark mark);
  }
  private final CorrectedNativeOwnerFence fence;private final Host host;private final AttachmentType<Map<String,class_1799>> virtual;private final AttachmentType<CorrectedGearReceipt.Mark> receipt;
- private final Stage33BasicCraftProjection.Index recipes;private final Stage33BasicNativeGear.Index gear;private final SecretKey quality,receiptKey,rankKey,titleKey,visualKey;private final Method save;
- private CorrectedGearNativeWriter(CorrectedNativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey q,SecretKey rc,SecretKey rank,SecretKey title,SecretKey visual,Method save){fence=f;host=h;virtual=v;receipt=r;this.recipes=recipes;this.gear=gear;quality=q;receiptKey=rc;rankKey=rank;titleKey=title;visualKey=visual;this.save=save;}
+ private final CorrectedGearRolePolicy equipRoles;private final Stage33BasicCraftProjection.Index recipes;private final Stage33BasicNativeGear.Index gear;private final SecretKey quality,receiptKey,rankKey,titleKey,visualKey;private final Method save;
+ private CorrectedGearNativeWriter(CorrectedNativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey q,SecretKey rc,SecretKey rank,SecretKey title,SecretKey visual,Method save,CorrectedGearRolePolicy equipRoles){this.equipRoles=equipRoles;fence=f;host=h;virtual=v;receipt=r;this.recipes=recipes;this.gear=gear;quality=q;receiptKey=rc;rankKey=rank;titleKey=title;visualKey=visual;this.save=save;}
  static boolean changedStack(class_1799 before,class_1799 after){return !class_1799.method_7973(before,after);}
  static boolean virtualDescriptor(AttachmentType<Map<String,class_1799>> t){return t!=null&&CorrectedGearSavedProjection.VIRTUAL.equals(t.identifier().toString())&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==Stage33GearSlotProjection.VIRTUAL_CODEC;}
  static boolean receiptDescriptor(AttachmentType<CorrectedGearReceipt.Mark> t){return t!=null&&CorrectedGearReceipt.ID.equals(t.identifier().toString())&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==CorrectedGearReceipt.CODEC;}
@@ -57,21 +58,26 @@ final class CorrectedGearNativeWriter{
   var f=code.fields();if(!(f.get("scope") instanceof Map<?,?> m))return false;return "WOODLAND_43_CORE_OFF".equals(f.get("profile"))&&s.world().toString().replace("-","").equals(m.get("world"))&&s.deployment().toString().replace("-","").equals(m.get("deployment"))&&s.stage().equals(m.get("reviewStage"))&&s.geometry().equals(m.get("geometry"))&&s.packset().equals(m.get("providerPackset"))&&s.runtime().equals(f.get("runtimeJarSha"));
  }
  static CorrectedGearNativeWriter candidate(boolean requested,CorrectedNativeOwnerFence fence,Host host,Full43RuntimeCodeWitness.Witness code,AttachmentType<Map<String,class_1799>> virtual,AttachmentType<CorrectedGearReceipt.Mark> receipt,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receiptKey,SecretKey rank,SecretKey title,SecretKey visual)throws Exception{
+  return candidate(requested,fence,host,code,virtual,receipt,recipes,gear,quality,receiptKey,rank,title,visual,null);
+ }
+ static CorrectedGearNativeWriter candidate(boolean requested,CorrectedNativeOwnerFence fence,Host host,Full43RuntimeCodeWitness.Witness code,AttachmentType<Map<String,class_1799>> virtual,AttachmentType<CorrectedGearReceipt.Mark> receipt,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receiptKey,SecretKey rank,SecretKey title,SecretKey visual,CorrectedGearRolePolicy equipRoles)throws Exception{
   if(!requested)return null;
-  if(fence==null||host==null||!codeScope(fence.scope(),code)||!host.exactWriterDeployment(fence.scope(),code)||!virtualDescriptor(virtual)||!receiptDescriptor(receipt)||recipes==null||gear==null||!(visual==null?keys(quality,receiptKey,rank,title):keys(quality,receiptKey,rank,title,visual)))throw new IllegalStateException("no independently reviewed corrected gear writer deployment");
-  var m=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!m.trySetAccessible()||m.getReturnType()!=Void.TYPE)throw new IllegalStateException("native player save ABI changed");return new CorrectedGearNativeWriter(fence,host,virtual,receipt,recipes,gear,quality,receiptKey,rank,title,visual,m);
+  if(fence==null||host==null||!codeScope(fence.scope(),code)||!host.exactWriterDeployment(fence.scope(),code)||!virtualDescriptor(virtual)||!receiptDescriptor(receipt)||recipes==null||gear==null||equipRoles==null||!(visual==null?keys(quality,receiptKey,rank,title):keys(quality,receiptKey,rank,title,visual)))throw new IllegalStateException("no independently reviewed corrected gear writer deployment");
+  var m=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!m.trySetAccessible()||m.getReturnType()!=Void.TYPE)throw new IllegalStateException("native player save ABI changed");return new CorrectedGearNativeWriter(fence,host,virtual,receipt,recipes,gear,quality,receiptKey,rank,title,visual,m,equipRoles);
  }
  private Stage33GearSlotProjection.Snapshot capture(class_3222 p,boolean fresh){var actor=(AttachmentTarget)p;var map=actor.getAttached(virtual);if(map==null&&!fresh)return null;try{var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(map!=null)map.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var items=new class_1799[41];for(int i=0;i<41;i++)items[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,items,v);}catch(RuntimeException|LinkageError refused){return null;}}
  private static Map<String,class_1799> packed(Stage33GearSlotProjection.Snapshot s){var m=new TreeMap<String,class_1799>();s.virtual().forEach((k,v)->m.put(k.name(),v));return Collections.unmodifiableMap(m);}
- private record Admission(CorrectedGearAdmissionProof required,CorrectedGearAdmissionProof visual){}
+ private record Admission(CorrectedGearAdmissionProof required,CorrectedGearAdmissionProof visual,CorrectedGearEquipAdmission.Context equip){}
  private Admission admission(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection projection){
   long now=w.method_8510();String kind=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearAdmissionProof.RANK:CorrectedGearAdmissionProof.TITLE;
   var required=CorrectedGearAdmissionProof.verify(CorrectedGearReceipt.CRAFT.equals(m.lane())?host.earnedRank(w,p,m):host.exactCurrentTitle(w,p,m),m,kind,now,CorrectedGearReceipt.CRAFT.equals(m.lane())?rankKey:titleKey,projection.legacyTitle(),null);
   if(required==null)return null;CorrectedGearAdmissionProof v=null;
   if(!CorrectedGearReceipt.NONE.equals(m.loadedVisualProfile())){String reviewed=host.reviewedLoadedVisualProfile(fence.scope());v=CorrectedGearAdmissionProof.verify(host.loadedVisualProof(w,p,m),m,CorrectedGearAdmissionProof.VISUAL,now,visualKey,false,reviewed);if(v==null)return null;}
-  return new Admission(required,v);
+  CorrectedGearEquipAdmission.Context e=null;
+  if(CorrectedGearEquipAdmission.required(m)){e=host.exactCurrentEquipProfile(w,p,m);if(!CorrectedGearEquipAdmission.current(e,w,p,m,projection.title(),equipRoles))return null;}
+  return new Admission(required,v,e);
  }
- private static boolean same(Admission a,Admission b){return a!=null&&b!=null&&a.required.same(b.required)&&(a.visual==null?b.visual==null:a.visual.same(b.visual));}
+ private static boolean same(Admission a,Admission b){return a!=null&&b!=null&&a.required.same(b.required)&&(a.visual==null?b.visual==null:a.visual.same(b.visual))&&(a.equip==null?b.equip==null:CorrectedGearEquipAdmission.same(a.equip,b.equip));}
  private boolean held(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m,String intent){return fence.stillFrozen(t)&&host.durableStillFrozen(m,intent);}
  private void quarantine(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m){fence.quarantine(t);host.quarantine(m);}
  static final class Work{

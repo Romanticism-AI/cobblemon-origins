@@ -86,6 +86,7 @@ public final class CorrectedOriginNativeSave{
      if(!scope.deployment().equals(plan.deployment())||!scope.world().equals(plan.world())||!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!actor.method_5667().equals(plan.owner())||!o.after().session().equals(plan.session())||!o.intentSha().equals(plan.intent())||t<o.after().savedTick()||t<plan.observed()||t>plan.expires()||!fence.stillFrozen(token)||!current())throw new IllegalStateException("exact corrected owner lease drift");
      var dir=server.method_27050(class_5218.field_24182).toAbsolutePath().normalize();var inv=inventoryNbt(actor);
      if(!Objects.equals(target.getAttached(type),o.before())||!host.noLegacyOrEarned(w,actor)||!CorrectedOriginNativeObserver.sameInventory(o.inventory(),liveInventory(actor))||o.selected()!=actor.method_31548().field_7545)throw new IllegalStateException("corrected origin before state changed");
+     if(o.resume()!=null&&!o.resume().restoreMirror(actor,token,o.after()))throw new IllegalStateException("corrected resumed paid mirror reconciliation refused");
      var ticket=new Ticket(o.after(),dir,w.method_30349(),inv,token,t);
      target.setAttached(type,o.after());if(!o.after().equals(target.getAttached(type))||!fence.stillFrozen(token))throw new IllegalStateException("uncertain corrected marker write");
      save.invoke(server.method_3760(),actor);return ticket;

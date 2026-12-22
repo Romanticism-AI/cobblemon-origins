@@ -40,11 +40,12 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
   public class_3222 actor(){return actor;}
  }
  public static final class Observation{
-   private final CorrectedOriginMarker before,after;private final class_3222 actor;private final class_7822 session;private final class_1799[] inventory;private final int selected;
-   private Observation(CorrectedOriginMarker b,CorrectedOriginMarker a,class_3222 actor,class_7822 session,class_1799[] inv){before=b;after=a;this.actor=actor;this.session=session;inventory=copy(inv);selected=actor.method_31548().field_7545;}
+   private final CorrectedOriginMarker before,after;private final class_3222 actor;private final class_7822 session;private final class_1799[] inventory;private final int selected;private final CorrectedStarterServiceWriter.ResumeProof resume;
+   private Observation(CorrectedOriginMarker b,CorrectedOriginMarker a,class_3222 actor,class_7822 session,class_1799[] inv){this(b,a,actor,session,inv,null);}
+   private Observation(CorrectedOriginMarker b,CorrectedOriginMarker a,class_3222 actor,class_7822 session,class_1799[] inv,CorrectedStarterServiceWriter.ResumeProof resume){before=b;after=a;this.actor=actor;this.session=session;inventory=copy(inv);selected=actor.method_31548().field_7545;this.resume=resume;}
    public CorrectedOriginMarker before(){return before;}public CorrectedOriginMarker after(){return after;}
    public String intentSha(){return after.digest();}
-   class_3222 actor(){return actor;}class_7822 session(){return session;}class_1799[] inventory(){return copy(inventory);}int selected(){return selected;}
+   class_3222 actor(){return actor;}class_7822 session(){return session;}class_1799[] inventory(){return copy(inventory);}int selected(){return selected;}CorrectedStarterServiceWriter.ResumeProof resume(){return resume;}
  }
  private record Point(int x,int y,int z,String floor){}
  private static final List<Point> HOME=List.of(new Point(-1176,116,-502,"minecraft:polished_andesite"),new Point(672,79,290,"minecraft:andesite"),new Point(-896,104,673,"minecraft:polished_tuff"));
@@ -84,13 +85,13 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    long t=x.world.method_8510();if(x.top!=null||!x.current(t)){x.pending.clear();x.poisoned.clear();x.top=null;return;}x.top=id;x.topTick=t;x.pending.clear();x.poisoned.clear();
  }
  static boolean protectedFunction(String id){
-  return id!=null&&(id.matches("origins_canonical_arrival:choose/(articuno|zapdos|moltres)")||id.matches("origins_canonical_class:adopt/[1-5]")||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_contract:(mouth|field|finish|cancel)/(articuno|zapdos|moltres)"));
+  return id!=null&&(id.matches("origins_canonical_arrival:choose/(articuno|zapdos|moltres)")||id.matches("origins_canonical_class:adopt/[1-5]")||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_tool_issue:issue/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:(mouth|field|finish|cancel)/(articuno|zapdos|moltres)"));
  }
  public static boolean withholdNested(class_8868<?> f,class_8839<?> source){
   if(f==null||!(source instanceof class_2168 cmd))return false;var x=active(cmd.method_9211());String id=f.comp_1994().toString();
   if(x==null||!protectedFunction(id))return false;
   // Stock talent points are not an authority over the corrected native profile.
-  if(id.startsWith("origins_canonical_talents:choose/"))return true;
+  if(id.startsWith("origins_canonical_talents:choose/")||id.startsWith("origins_canonical_tool_issue:issue/"))return true;
   if(!nativePath()||x.top==null||cmd.method_9225()!=x.world||!(cmd.method_9228() instanceof class_3222 a))return true;
   // Old stock starter finish pays inventory and score directly. It cannot be
   // used in corrected scope until the distinct actual corrected paid writer
@@ -176,10 +177,10 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
   if(closed||a==null||service==null||!server.method_18854())return false;
   try{long t=world.method_8510();var prior=durable(a);if(!current(t)||prior==null||!prior.phase().equals("FIELD")||a.field_13987==null||!scope.equals(service.scope())||!prior.digest().equals(service.priorDigest())||!a.method_5667().equals(service.owner())||prior.role()!=service.role()||prior.realm()!=service.realm()||!service.current(server,world,a)||!host.exactPaidResumeCurrent(server,world,a,service))return false;
    var session=a.method_45163();var channel=(class_2535)connection.get(a.field_13987);if(!session.comp_1085().equals(service.currentSession())||!FiftyRegionalAdmission.actor(server,world,a,session,channel)||!at(a,HOME.get(prior.realm()-1),.9))return false;
-   var after=scores(a,prior.realm());if(after.realm!=prior.realm()||after.home!=prior.realm()||after.role!=prior.role()||after.xp!=3||after.level!=3||after.points!=service.pointsAfter()||!after.talents.equals(service.talents())||after.route!=4||after.step!=3||after.protection>0)return false;
+   // Opaque native resume proof allows only exact old/new mirror values; actual already-durable paid attachment is authority. The ORIGIN one-use save repairs mirror under its own exclusive token.
    var marker=new CorrectedOriginMarker(prior.owner(),session.comp_1085(),scope,"PAID",prior.realm(),prior.role(),3,3,service.pointsAfter(),service.talents(),5,t,prior.digest(),service.receiptSha());var inv=inventory(a);
    if(!marker.follows(prior)||!service.current(server,world,a)||!host.exactPaidResumeCurrent(server,world,a,service)||!Objects.equals(prior,durable(a))||!current(t))return false;
-   host.observed(new Observation(prior,marker,a,session,inv));return true;
+   host.observed(new Observation(prior,marker,a,session,inv,service));return true;
   }catch(Exception|LinkageError denied){return false;}
  }
  public static void endTop(class_2158<?> f,class_2168 source){

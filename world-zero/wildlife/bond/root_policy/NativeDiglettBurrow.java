@@ -41,9 +41,11 @@ final class NativeDiglettBurrow{
     var f=new Frame(o.ownership(),room.generation(),new Box(lo.x(),lo.y(),lo.z(),hi.x(),hi.y(),hi.z()),v(actor.method_19538()),actor.method_36454(),new Box(b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324));
     return f.valid(t)?new Witness(s,in,f,r):null;}
  private static boolean same(Witness a,Witness b){return a!=null&&b!=null&&a.scope.same(b.scope)&&a.input.same(b.input)&&a.frame.sameCast(b.frame)&&NativeTeleportReceipt.sameIdle(a.transport,b.transport);}
- static PathProof sweep(V origin,Box body,Box leash,V destination,Ground g){
+ static PathProof sweep(V origin,Box body,Box leash,V destination,Ground g){return boundedSweep(origin,body,leash,destination,g,3.8);}
+ static PathProof zoruaSweep(V origin,Box body,Box leash,V destination,Ground g){return boundedSweep(origin,body,leash,destination,g,4);}
+ private static PathProof boundedSweep(V origin,Box body,Box leash,V destination,Ground g,double maximum){
     if(origin==null||destination==null||!origin.valid()||!destination.valid()||body==null||!body.valid()||!body.inside(leash)||g==null||Math.abs(origin.y()-destination.y())>1e-8||Math.abs(origin.y()-Math.rint(origin.y()))>1e-8)return null;
-    double dx=destination.x()-origin.x(),dz=destination.z()-origin.z(),d=Math.hypot(dx,dz);if(d<=0||d>3.8+1e-8)return null;
+    double dx=destination.x()-origin.x(),dz=destination.z()-origin.z(),d=Math.hypot(dx,dz);if(d<=0||d>maximum+1e-8)return null;
     int steps=(int)Math.ceil(d/.1);double last=0;
     for(int i=1;i<=steps;i++){double f=(double)i/steps;var b=body.offset(dx*last,dz*last).union(body.offset(dx*f,dz*f));if(!b.inside(leash)||!legal(b,g))break;last=f;}
     return last==0?null:new PathProof(new V(origin.x()+dx*last,origin.y(),origin.z()+dz*last),d*last);}

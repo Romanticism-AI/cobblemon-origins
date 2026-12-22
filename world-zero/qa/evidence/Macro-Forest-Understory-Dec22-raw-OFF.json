@@ -1,0 +1,16 @@
+{
+  "actualNativeChanges": {
+    "passableNativeFloraAdded": 13913,
+    "surfaceRecolored": 20429
+  },
+  "actualNativeTopRaster": "907c63d2a2eac73632c306da14d27223ff0ac56730c913ab17dcd3e3b8b1421b",
+  "actualPassableFloraHosts": 13913,
+  "allPriorRoutesPreservedByOccupancyEquivalence": true,
+  "archive": "dcbc70a97b932f199d314ff53f271d9d7ee8af426766f369f10c4595eea72b6e",
+  "nativeDryCollisionOccupancyExact": true,
+  "otherRawStatesExact": 7586449,
+  "paidMaterialAuthority": false,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

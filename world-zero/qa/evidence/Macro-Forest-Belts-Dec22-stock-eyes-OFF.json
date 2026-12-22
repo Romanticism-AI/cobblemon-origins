@@ -1,0 +1,77 @@
+{
+  "archive": "a9ec28ad36d98a1839e73c754c6046ab36180d7b0de70f6714b9332912a8ec31",
+  "images": {
+    "Blackglass Cinderwood": {
+      "actualFeet": [
+        -2070,
+        111,
+        1902
+      ],
+      "actualNativeFaces": 27146,
+      "aim": [
+        -2085,
+        114,
+        1902
+      ],
+      "sha256": "94b7f9ce241a52e549b47ce644775a6574ba1a27284565899e7c82e43638aaa1",
+      "textures": {
+        "acacia_leaves": "e9578d4e462ca2865a6f8db3492a783705844d2748fb030a53e1964d664e9b57",
+        "acacia_log": "3761f4cfc02c88215da85259a2069f7ac43ab647f100fd68a94a22af7c209f9d",
+        "acacia_log_top": "31d0c54f61b5829cc725f5ddf7c4017acd8f99b368a7339d61e9d74ea89324fb",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Galescar Broadleaf Belt": {
+      "actualFeet": [
+        1304,
+        138,
+        -902
+      ],
+      "actualNativeFaces": 25405,
+      "aim": [
+        1313,
+        141,
+        -890
+      ],
+      "sha256": "7baf728c011bd9556e1f9894e2b0588bf8ae7750c1bd09e7a895e21b81f2efbe",
+      "textures": {
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+        "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Lower Rimewood Forest": {
+      "actualFeet": [
+        -1257,
+        94,
+        -1421
+      ],
+      "actualNativeFaces": 26471,
+      "aim": [
+        -1245,
+        97,
+        -1430
+      ],
+      "sha256": "99f87ddbb3b7538015275095701cf06c8180b8c903cfeba113f559f4ce475d96",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

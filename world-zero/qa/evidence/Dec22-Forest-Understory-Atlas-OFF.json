@@ -1,0 +1,22 @@
+{
+  "geometry": "dcbc70a97b932f199d314ff53f271d9d7ee8af426766f369f10c4595eea72b6e",
+  "forestNativeTrees": 4180,
+  "correctedNewTrees": 3120,
+  "nativePassableFloraHosts": 13913,
+  "nativeTopColumns": 13154941,
+  "nativeRasterColumns": [
+    8504171,
+    434732
+  ],
+  "ashenDeltaColumns": 141,
+  "exactNativeGateDistances": 1162,
+  "visualApproval": false,
+  "runtimeActivated": false,
+  "artifactSha256": "fd1802ed272ee62612bb59ca4673a0039fc6afccdc2ba9b51621d710f209e699",
+  "artifactBytes": 8456702,
+  "browserChecks": [
+    "1280 \u00d7 820 PASS native-column atlas, 72 prior hunt beds, 4,180 trees, new garden and ruin discovery, realm/level filters",
+    "390 \u00d7 844 PASS native-column atlas, 72 prior hunt beds, 4,180 trees, new garden and ruin discovery, realm/level filters"
+  ],
+  "note": "Actual native top-column projection, separate from corrected Woodland gameplay scope and visual client approval."
+}

@@ -1,0 +1,142 @@
+{
+  "actualChangedPackets": 2633,
+  "actualNativeNewTreeVoxels": 491454,
+  "actualNativeTopRaster": "682e337ad44b367508d42a771d9fd5b4e20f6b8fe9fe14886c2e0097e73c55eb",
+  "actualTreeCount": 3120,
+  "allPrior42Habitat144Broad18Macro32Preserved": true,
+  "archive": "a9ec28ad36d98a1839e73c754c6046ab36180d7b0de70f6714b9332912a8ec31",
+  "combinedWetCaveTreeMacroRouteProof": {
+    "articuno2": {
+      "combinedConservativeRemovedColumns": 440,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 981175
+    },
+    "articuno3": {
+      "combinedConservativeRemovedColumns": 2,
+      "exactMarkerToGateDistances": 51,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 479261
+    },
+    "articuno4": {
+      "combinedConservativeRemovedColumns": 10,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 23361
+    },
+    "articuno5": {
+      "combinedConservativeRemovedColumns": 4,
+      "exactMarkerToGateDistances": 36,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 126011
+    },
+    "articuno6": {
+      "combinedConservativeRemovedColumns": 722,
+      "exactMarkerToGateDistances": 66,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 322469
+    },
+    "articuno7": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 87139
+    },
+    "articuno8": {
+      "combinedConservativeRemovedColumns": 192,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 122963
+    },
+    "articuno9": {
+      "combinedConservativeRemovedColumns": 607,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 143545
+    },
+    "moltres3": {
+      "combinedConservativeRemovedColumns": 719,
+      "exactMarkerToGateDistances": 48,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 753595
+    },
+    "moltres4": {
+      "combinedConservativeRemovedColumns": 303,
+      "exactMarkerToGateDistances": 63,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 238757
+    },
+    "moltres7": {
+      "combinedConservativeRemovedColumns": 382,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 396894
+    },
+    "moltres8": {
+      "combinedConservativeRemovedColumns": 409,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 610828
+    },
+    "moltres9": {
+      "combinedConservativeRemovedColumns": 146,
+      "exactMarkerToGateDistances": 42,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 72256
+    },
+    "zapdos10": {
+      "combinedConservativeRemovedColumns": 92,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 173385
+    },
+    "zapdos11": {
+      "combinedConservativeRemovedColumns": 598,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 306233
+    },
+    "zapdos4": {
+      "combinedConservativeRemovedColumns": 282,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 54342
+    },
+    "zapdos6": {
+      "combinedConservativeRemovedColumns": 637,
+      "exactMarkerToGateDistances": 60,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 890760
+    },
+    "zapdos7": {
+      "combinedConservativeRemovedColumns": 3,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 206960
+    },
+    "zapdos8": {
+      "combinedConservativeRemovedColumns": 352,
+      "exactMarkerToGateDistances": 44,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 507130
+    },
+    "zapdos9": {
+      "combinedConservativeRemovedColumns": 27,
+      "exactMarkerToGateDistances": 39,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 475201
+    }
+  },
+  "exactOldRawStatesInChangedPackets": 7337654,
+  "materialCounts": {
+    "minecraft:acacia_leaves": 121137,
+    "minecraft:acacia_log": 8469,
+    "minecraft:oak_leaves": 205555,
+    "minecraft:oak_log": 9606,
+    "minecraft:spruce_leaves": 136321,
+    "minecraft:spruce_log": 10366
+  },
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

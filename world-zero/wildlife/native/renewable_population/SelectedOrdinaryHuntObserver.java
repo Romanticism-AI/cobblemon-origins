@@ -35,7 +35,6 @@ public final class SelectedOrdinaryHuntObserver implements AutoCloseable {
         default boolean exactCurrent(CorrectedOriginScope scope,MinecraftServer server,class_3218 world,long tick){return false;}
         /** Must independently reread the exact already committed ordinary
          * generation and original first-engagement, never a capture-only seat. */
-        default Seat originalReservation(CorrectedOriginScope scope,class_3222 actor,PokemonEntity target,PokemonBattle battle,long tick){return null;}
         default boolean exactNativeOrdinaryGeneration(CorrectedOriginScope scope,Seat seat,PokemonEntity target,Pokemon original,long tick){return false;}
         default boolean exactFirstEngagement(CorrectedOriginScope scope,Seat seat,class_3222 actor,Pokemon lead,long tick){return false;}
         default boolean independentlyAcceptedNativeStart(CorrectedOriginScope scope,Seat seat,long startTick,long now){return false;}
@@ -57,32 +56,33 @@ public final class SelectedOrdinaryHuntObserver implements AutoCloseable {
     private record Ended(Live live,long ended,int faint){}
     private record Publication(Terminal terminal,AtomicBoolean busy,AtomicBoolean accepted){}
     private static final Map<MinecraftServer,SelectedOrdinaryHuntObserver> ACTIVE=new IdentityHashMap<>();private static boolean tickInstalled,tickPoisoned;
-    private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43RuntimeCodeWitness.Witness code;private final Host host;private final String keyPin;private final Field transport;
+    private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final CorrectedOrdinarySiteCatalog catalog;private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43RuntimeCodeWitness.Witness code;private final Host host;private final String keyPin;private final Field transport;
     private final Map<PokemonBattle,Live> live=new IdentityHashMap<>();private final Map<PokemonBattle,Ended> ended=new IdentityHashMap<>();private final Map<PokemonBattle,Publication> pending=new IdentityHashMap<>();
     private final ExecutorService worker=new ThreadPoolExecutor(1,1,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(50),r->{var t=new Thread(r,"origins-corrected-hunt-receipts");t.setDaemon(true);return t;});
     private final NativeBattleEndIngress endIngress=new NativeBattleEndIngress(PokemonBattle.class,ObservableSubscription.class,SimpleObservable.class);
     private ObservableSubscription<?> starts,ends;private boolean closed,reading;
-    private SelectedOrdinaryHuntObserver(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,Host h,String pin,Field f){server=s;world=w;scope=sc;permit=p;this.code=code;host=h;keyPin=pin;transport=f;}
-    public static synchronized SelectedOrdinaryHuntObserver armPrivate(boolean explicit,MinecraftServer server,class_3218 world,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code,Host host,String independentTerminalKeyPin){
-        if(!explicit||server==null||world==null||permit==null||code==null||host==null||!FiftyRegionalAdmission.digest(independentTerminalKeyPin)||!code.matches(permit)||!code.matchesActualClassOrigin(SelectedOrdinaryHuntObserver.class)||!FiftyRegionalAdmission.runtime(server,world)||ACTIVE.containsKey(server)||tickPoisoned)return null;
+    private SelectedOrdinaryHuntObserver(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,Host h,String pin,Field f){server=s;world=w;scope=sc;this.catalog=catalog;permit=p;this.code=code;host=h;keyPin=pin;transport=f;}
+    public static synchronized SelectedOrdinaryHuntObserver armPrivate(boolean explicit,MinecraftServer server,class_3218 world,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code,Host host,String independentTerminalKeyPin){
+        if(!explicit||server==null||world==null||catalog==null||catalog.slots().size()!=40||permit==null||code==null||host==null||!FiftyRegionalAdmission.digest(independentTerminalKeyPin)||!code.matches(permit)||!code.matchesActualClassOrigin(SelectedOrdinaryHuntObserver.class)||!FiftyRegionalAdmission.runtime(server,world)||!FiftyRegionalAdmission.versions()||ACTIVE.containsKey(server)||tickPoisoned)return null;
         try{
             var scope=CorrectedOriginScope.from(permit.scope());if(scope==null||!host.exactCurrent(scope,server,world,world.method_8510()))return null;
             var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
-            var x=new SelectedOrdinaryHuntObserver(server,world,scope,permit,code,host,independentTerminalKeyPin,f);
+            var x=new SelectedOrdinaryHuntObserver(server,world,scope,catalog,permit,code,host,independentTerminalKeyPin,f);
             if(!tickInstalled){tickPoisoned=true;ServerTickEvents.END_WORLD_TICK.register(w->{var o=ACTIVE.get(w.method_8503());if(o!=null&&o.world==w)o.tick();});ServerLifecycleEvents.SERVER_STOPPING.register(s->{var o=ACTIVE.get(s);if(o!=null)o.close();});tickInstalled=true;tickPoisoned=false;}
             x.starts=CobblemonEvents.BATTLE_STARTED_POST.subscribe((Consumer<BattleStartedEvent.Post>)x::started);
             try{x.ends=CobblemonEvents.BATTLE_ENDED.subscribe((Consumer<BattleEndedEvent>)x::ended);}catch(RuntimeException|LinkageError fail){x.starts.unsubscribe();x.worker.shutdown();return null;}
             ACTIVE.put(server,x);return x;
         }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}
     }
-    private boolean current(long now){return !closed&&ACTIVE.get(server)==this&&code.matches(permit)&&FiftyRegionalAdmission.runtime(server,world)&&world.method_8510()==now&&host.exactCurrent(scope,server,world,now);}
+    static boolean ready(MinecraftServer s,CorrectedOriginScope scope){var x=ACTIVE.get(s);return x!=null&&x.scope.equals(scope)&&x.current(x.world.method_8510());}
+    private boolean current(long now){return !closed&&ACTIVE.get(server)==this&&code.matches(permit)&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==now&&host.exactCurrent(scope,server,world,now);}
     private static boolean real(UUID u){return FiftyRegionalAdmission.real(u);}
-    private static boolean seat(Seat s,CorrectedOriginScope scope){
-        if(s==null||FiftyStage33Roster.exact(s.slot())==null||s.generation()<=0||!FiftyRegionalAdmission.digest(s.generationSha())||!FiftyRegionalAdmission.digest(s.engagementSha())||s.generationSha().equals(s.engagementSha()))return false;
+    private boolean seat(Seat s,CorrectedOriginScope scope){
+        if(s==null||catalog.site(s.slot())==null||s.generation()<=0||!FiftyRegionalAdmission.digest(s.generationSha())||!FiftyRegionalAdmission.digest(s.engagementSha())||s.generationSha().equals(s.engagementSha()))return false;
         var ids=Arrays.asList(s.entity(),s.pokemon(),s.actor(),s.session(),s.lead(),s.battle(),scope.world(),scope.deployment());return ids.stream().allMatch(SelectedOrdinaryHuntObserver::real)&&new HashSet<>(ids).size()==8;
     }
     private boolean original(Live x,boolean terminal){
-        var b=x.battle();var r=x.original();var e=x.entity();var h=FiftyStage33Roster.exact(x.s().slot());
+        var b=x.battle();var r=x.original();var e=x.entity();var h=catalog.site(x.s().slot());
         if(b.getFormat().getBattleType()!=BattleTypes.INSTANCE.getSINGLES()||!b.isPvW()||b.getSide1().getActors().length!=1||b.getSide2().getActors().length!=1||b.getSide1().getActors()[0]!=x.human()||b.getSide2().getActors()[0]!=x.wild()||x.human().getEntity()!=x.actor()||x.wild().getPokemon()!=x.member()||x.member().getOriginalPokemon()!=r||e.getPokemon()!=r||!x.s().entity().equals(e.method_5667())||!x.s().pokemon().equals(r.getUuid())||!x.s().actor().equals(x.actor().method_5667())||!x.s().lead().equals(x.lead().getUuid())||!x.s().battle().equals(b.getBattleId())||r.getOwnerUUID()!=null||r.getOriginalTrainer()!=null||r.getOriginalTrainerType()!=OriginalTrainerType.NONE||r.getStoreCoordinates().get()!=null||r.isBattleClone()||e.isBattleClone()||!r.isUncatchable()||!e.isUncatchable()||r.getSpecies()==null||r.getForm()!=r.getSpecies().getStandardForm()||!h.species().equals(r.getSpecies().getResourceIdentifier().toString())||r.getLevel()!=h.level()||x.human().getPokemonList().isEmpty()||x.human().getPokemonList().getFirst().getOriginalPokemon()!=x.lead()||!x.actor().method_5667().equals(x.lead().getOwnerUUID()))return false;
         var association=x.wild().getEntity();if(association!=e&&!(terminal&&association==null&&x.member().getHealth()==0&&x.member().getFaintedAt()!=null))return false;
         return terminal||e.method_37908()==world&&e.method_5805()&&!e.method_31481()&&world.method_14190(e.method_5667())==e&&Math.abs(e.method_23317()-h.bx()-.5)<=8&&Math.abs(e.method_23318()-h.by())<=4&&Math.abs(e.method_23321()-h.bz()-.5)<=8;
@@ -106,11 +106,11 @@ public final class SelectedOrdinaryHuntObserver implements AutoCloseable {
             PlayerBattleActor human=null;PokemonBattleActor wild=null;for(var a:b.getActors()){if(a.getClass()==PlayerBattleActor.class&&human==null)human=(PlayerBattleActor)a;else if(a.getClass()==PokemonBattleActor.class&&wild==null)wild=(PokemonBattleActor)a;else return;}
             if(human==null||wild==null||human.getPokemonList().isEmpty()||wild.getPokemonList().size()!=1)return;
             var a=human.getEntity();var e=wild.getEntity();var member=wild.getPokemon();if(a==null||e==null||member==null||member.getOriginalPokemon()==null||human.getPokemonList().getFirst().getOriginalPokemon()==null||a.field_13987==null||a.method_45163()==null||!b.getBattleId().equals(e.getBattleId())||BattleRegistry.getBattleByParticipatingPlayer(a)!=b)return;
-            var s=host.originalReservation(scope,a,e,b,now);if(!seat(s,scope)||!free(s))return;
+            var actual=CorrectedOrdinaryFirstEngagementHost.acceptNative(server,a,e,human.getPokemonList().getFirst().getOriginalPokemon(),b,now);if(actual==null)return;var s=actual.seat();if(!seat(s,scope)||!free(s))return;
             var handler=a.field_13987;var x=new Live(s,b,human,wild,member,a,e,member.getOriginalPokemon(),human.getPokemonList().getFirst().getOriginalPokemon(),a.method_45163(),handler,(class_2535)transport.get(handler),now);
-            if(!original(x,false)||!session(x)||x.original().getCurrentHealth()<=0||!host.exactNativeOrdinaryGeneration(scope,s,e,x.original(),now)||!host.exactFirstEngagement(scope,s,a,x.lead(),now)||!s.equals(host.originalReservation(scope,a,e,b,now))||!current(now))return;
+            if(!original(x,false)||!session(x)||x.original().getCurrentHealth()<=0||!host.exactNativeOrdinaryGeneration(scope,s,e,x.original(),now)||!host.exactFirstEngagement(scope,s,a,x.lead(),now)||!current(now))return;
             live.put(b,x);try{host.observedNativeStart(scope,s,now);}catch(RuntimeException|LinkageError denied){live.remove(b);}
-        }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){}finally{reading=false;}
+        }catch(ReflectiveOperationException|GeneralSecurityException|RuntimeException|LinkageError denied){}finally{reading=false;}
     }
     private void ended(BattleEndedEvent event){
         if(closed||reading||event==null||!endIngress.nativeStack())return;reading=true;
