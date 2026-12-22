@@ -16,7 +16,7 @@ class Worker:
  def __init__(self,population,root,host,*,explicit=False):
   need(explicit is True and type(population)is CorrectedCapturePopulation and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'exact private corrected worker')
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private corrected native receipt spool')
-  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino)
+  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino);self.cursor=None
   population.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_transport(serial TEXT PRIMARY KEY,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,accepted INTEGER NOT NULL,ack BLOB NOT NULL,ack_mac TEXT NOT NULL)')
  def _root(self):
   st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino)==self.root_pin and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'changed actual native transport root')
@@ -58,8 +58,8 @@ class Worker:
   elif k=='DEBIT':
    need(r is not None and r[7] is not None,'actual durable native seat missing')
    plan=self.pop._stock_plan(r,p);stockrow,_=self.pop.stock._row(plan)
-   if stockrow[8] is None:self.pop.stock.debit(plan,raw,tag)
-   else:need((stockrow[8],stockrow[9])==(raw,tag),'different independently retained native debit')
+   if stockrow[8] is None:self.pop.stock.debit(plan,raw,bytes.fromhex(tag))
+   else:need((stockrow[8],macstr(stockrow[9]))==(raw,tag),'different independently retained native debit')
    self.pop.paid_debit(raw,tag,now)
   elif k=='TERMINAL':self.pop.terminal(raw,tag,now)
   elif k=='MISS':self.pop.missed(raw,tag,now)
@@ -87,7 +87,10 @@ class Worker:
    need(len(candidates)<=4096,'actual pending native callback roster unbounded')
   out=[]
   # At most limit attempted, but one held late stock outcome must not block unrelated sites.
-  for _,_,s in sorted(candidates)[:limit]:
+  ordered=sorted(candidates)
+  if self.cursor is not None:ordered=[x for x in ordered if x>self.cursor]+[x for x in ordered if x<=self.cursor]
+  for item in ordered[:limit]:
+   _,_,s=item;self.cursor=item
    try:out.append((s,'accepted',self.ingest(s,now)))
    except (OSError,ValueError,KeyError,TypeError) as e:out.append((s,'held',str(e)))
   return tuple(out)
