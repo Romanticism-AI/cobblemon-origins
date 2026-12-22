@@ -1,5 +1,6 @@
 package origins.nativeproof;
 import com.cobblemon.mod.common.Cobblemon;
+import com.google.gson.*;
 import com.cobblemon.mod.common.api.storage.adapter.flatfile.NBTStoreAdapter;
 import com.cobblemon.mod.common.api.storage.factory.FileBackedPokemonStoreFactory;
 import com.cobblemon.mod.common.api.storage.party.PlayerPartyStore;
@@ -26,6 +27,27 @@ public final class CorrectedCaptureCustodyClear {
  public record Ack(CorrectedOriginScope scope,String slot,long generation,UUID actor,UUID pokemon,UUID nonce,String permitSha,String savedSha,long issued,long expires,byte[] tag){
   public Ack{tag=tag==null?null:tag.clone();}public byte[] tag(){return tag==null?null:tag.clone();}
   byte[] payload(){return FiftyRegionalAdmission.canonical(List.of(ACK,Map.ofEntries(Map.entry("scope",CorrectedCaptureNativeObserver.modeScope(scope)),Map.entry("slot",slot),Map.entry("generation",generation),Map.entry("actor",FiftyRegionalAdmission.hex(actor)),Map.entry("pokemon",FiftyRegionalAdmission.hex(pokemon)),Map.entry("nonce",FiftyRegionalAdmission.hex(nonce)),Map.entry("permitSha",permitSha),Map.entry("savedSha",savedSha),Map.entry("issued",issued),Map.entry("expires",expires))));}
+ }
+ private static String str(JsonObject o,String k){return ModeV2DeploymentPermit.str(o,k);}
+ private static long n(JsonObject o,String k){return ModeV2DeploymentPermit.num(o,k);}
+ private static UUID id(JsonObject o,String k){return ModeV2DeploymentPermit.uid(o,k);}
+ private static boolean scope(JsonObject o,CorrectedOriginScope scope){var exact=CorrectedCaptureNativeObserver.modeScope(scope);ModeV2DeploymentPermit.exact(o,exact.keySet());return exact.entrySet().stream().allMatch(e->e.getValue().equals(str(o,e.getKey())));}
+ private static JsonObject parse(byte[] raw,byte[] tag,SecretKey key,String domain)throws Exception{
+  if(raw==null||raw.length<1||raw.length>32768||!ModeCaptureSpawnProof.authentic(key,raw,tag))throw new IllegalArgumentException("wrong exact marker-clear source key");
+  var a=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonArray();if(a.size()!=2||!domain.equals(a.get(0).getAsString()))throw new IllegalArgumentException("wrong marker-clear scope");return a.get(1).getAsJsonObject();
+ }
+ public static Permit verifyPermit(CorrectedOriginScope scope,byte[] raw,byte[] tag,SecretKey key,long now){
+  try{if(scope==null||!scope.exact())return null;var o=parse(raw,tag,key,PERMIT);ModeV2DeploymentPermit.exact(o,Set.of("seat","preparedSha","terminalSerial","retirementSha","currentSession","nonce","species","level","observed","expires","recoverAbsent"));var s=o.getAsJsonObject("seat");ModeV2DeploymentPermit.exact(s,Set.of("scope","slot","generation","actor","session","entity","pokemon","ballReservation","paidBallProofSha","unitFingerprint","ballItem","witness"));if(!scope(s.getAsJsonObject("scope"),scope)||!o.get("recoverAbsent").isJsonPrimitive()||!o.get("recoverAbsent").getAsJsonPrimitive().isBoolean())return null;
+   var seat=new CorrectedCaptureNativeObserver.Seat(scope,str(s,"slot"),n(s,"generation"),id(s,"actor"),id(s,"session"),id(s,"entity"),id(s,"pokemon"),id(s,"ballReservation"),str(s,"paidBallProofSha"),str(s,"unitFingerprint"),str(s,"ballItem"),str(s,"witness"));
+   var p=new Permit(seat,str(o,"preparedSha"),str(o,"terminalSerial"),str(o,"retirementSha"),id(o,"currentSession"),id(o,"nonce"),str(o,"species"),Math.toIntExact(n(o,"level")),n(o,"observed"),n(o,"expires"),o.get("recoverAbsent").getAsBoolean(),tag);
+   return p.exact(now,key)&&Arrays.equals(raw,p.payload())?p:null;
+  }catch(Exception|LinkageError denied){return null;}
+ }
+ public static Ack verifyAck(CorrectedOriginScope scope,byte[] raw,byte[] tag,SecretKey key,long now){
+  try{if(scope==null||!scope.exact())return null;var o=parse(raw,tag,key,ACK);ModeV2DeploymentPermit.exact(o,Set.of("scope","slot","generation","actor","pokemon","nonce","permitSha","savedSha","issued","expires"));if(!scope(o.getAsJsonObject("scope"),scope))return null;
+   var a=new Ack(scope,str(o,"slot"),n(o,"generation"),id(o,"actor"),id(o,"pokemon"),id(o,"nonce"),str(o,"permitSha"),str(o,"savedSha"),n(o,"issued"),n(o,"expires"),tag);
+   return a.issued()<=now&&a.expires()>=now&&a.expires()-a.issued()<=20&&FiftyRegionalAdmission.digest(a.permitSha())&&FiftyRegionalAdmission.digest(a.savedSha())&&Arrays.equals(raw,a.payload())?a:null;
+  }catch(Exception|LinkageError denied){return null;}
  }
  public interface Host{
   /** Actual independent worker verifies retired exact source and outstanding clear permit. */
