@@ -11,6 +11,7 @@ from saved_absence import read
 DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
 CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
+THROW_READY='ORIGINS-STAGE33-CORRECTED-CAPTURE-THROW-READY-V1'
 KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
@@ -81,6 +82,24 @@ class Worker:
   with self.pop.j.txn():
    self.pop._gate(now);self.pop.j.db.execute('INSERT INTO corrected_capture_transport VALUES(?,?,?,?,?,?,?)',(serial,k,raw,tag,now,ack,mac))
   return ack,mac
+ def start_throw(self,slot,gen,now):
+  """Actual seated target first. Independently signed CAPTURE_STOCK
+  STARTED permit follows actual native RESERVED freeze. No debit yet."""
+  with self.pop.j.txn():
+   self.pop._gate(now);r,p=self.pop._row(slot,gen);need(r[0]=='seated','actual native seated target required');seat=self.pop._seat(r,p);plan=self.pop._stock_plan(r,p)
+  stock=self.pop.stock;sr,o=stock._row(plan);held=stock.shared.outstanding(plan.owner);need(sr[0] in ('PREPARED','STARTED') and sr[5] is not None and json.loads(sr[5])==seat and held is not None and held[0]==plan and held[1] in ('reserved','started') and now<=plan.expires,'exact actual paid seat/common stock reservation')
+  if held[1]=='started':return stock.shared.recovery_permit(plan)
+  tag=stable(self.host.retained_capture_stock_plan_tag,plan);need(type(tag)is bytes and len(tag)==32,'independent actual stock plan signer')
+  return stock.shared.start(plan,tag,now)
+ def confirm_throw(self,slot,gen,now):
+  """Read actual native STARTED install through stock Host and then commit
+  same exact inventory preflight; only then expose immutable throw plan."""
+  with self.pop.j.txn():
+   self.pop._gate(now);r,p=self.pop._row(slot,gen);need(r[0]=='seated','actual seated capture target required');seat=self.pop._seat(r,p);plan=self.pop._stock_plan(r,p)
+  stock=self.pop.stock;sr,o=stock._row(plan);held=stock.shared.outstanding(plan.owner);need(held is not None and held[0]==plan and held[1]=='started' and sr[5] is not None and json.loads(sr[5])==seat and now<=plan.expires,'actual STARTED common stock handoff')
+  if sr[0]=='PREPARED':stock.start(self.host,plan)
+  sr,o=stock._row(plan);need(sr[0]=='STARTED' and sr[8] is None and stock.shared.outstanding(plan.owner)==held,'native paid throw already used or no exact start')
+  return wrap(THROW_READY,dict(scope=self.pop.scope,seat=seat,plan=plan.body(),observed=now,expires=min(now+20,plan.expires)),self.pop.keys['witness'])
  def control(self,now):
   """Exact signed worker snapshot; native reads only in-memory immutable
   verified frame, no synchronous SQLite or future-tick mutation from polling."""
