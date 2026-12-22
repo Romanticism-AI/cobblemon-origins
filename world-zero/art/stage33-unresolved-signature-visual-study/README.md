@@ -1,0 +1,2 @@
+# Unallocated signature visual studies — OFF
+Recovered exact hand pixel source and independent editable model source after cloud reset. Run paint.py, models.py, verify.py. Prior actual 1.21.1 model parser accepted 42/96/59/32 elements and 1374 UVs after final visual revision; newly recovered generated output must be audited again. Wraithsilk single asymmetric cape sweep, Crownfin fin notch, Decoy Balloon and Resonant Bell remain unratified slot/name and visual holds. No runtime selector, title, or item issuance.
