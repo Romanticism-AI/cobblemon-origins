@@ -39,7 +39,7 @@ public final class CorrectedCaptureRequestObserver implements AutoCloseable {
   }catch(Exception|LinkageError denied){return null;}
  }
  private boolean live(){return !closed&&active==this&&server.method_18854()&&FiftyRegionalAdmission.runtime(server,world)&&host.current(scope,server,world,world.method_8510());}
- private boolean available(class_2168 src){try{return live()&&src!=null&&src.method_9211()==server&&src.method_9225()==world&&src.method_9228() instanceof class_3222 p&&choice(p)!=null;}catch(Exception denied){return false;}}
+ private boolean available(class_2168 src){try{return live()&&src!=null&&src.method_9211()==server&&src.method_9225()==world&&src.method_9228() instanceof class_3222 p&&p.field_13987!=null&&p.method_45163()!=null&&FiftyRegionalAdmission.actor(server,world,p,p.method_45163(),(class_2535)transport.get(p.field_13987));}catch(Exception denied){return false;}}
  private Choice choice(class_3222 p)throws Exception{
   if(!live()||p==null||p.field_13987==null||p.method_45163()==null||CorrectedCaptureSpawnHost.knownActor(server,p))return null;
   long t=world.method_8510();if(debounced.getOrDefault(p.method_5667(),Long.MIN_VALUE)>t-40)return null;var h=p.field_13987;var ses=p.method_45163();var ch=(class_2535)transport.get(h);
