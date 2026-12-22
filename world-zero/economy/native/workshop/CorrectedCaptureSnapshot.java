@@ -17,15 +17,15 @@ public final class CorrectedCaptureSnapshot {
  private static JsonObject plan(CorrectedOwnerPermit.Plan p){
   var o=new JsonObject();o.addProperty("schema","origins/corrected-owner-fence/1");o.addProperty("stage",p.stage());o.addProperty("geometry",p.geometry());o.addProperty("packset",p.packset());o.addProperty("world",p.world().toString());o.addProperty("deployment",p.deployment().toString());o.addProperty("owner",p.owner().toString());o.addProperty("session",p.session().toString());o.addProperty("nonce",p.nonce().toString());o.addProperty("lane",p.lane());o.addProperty("revision",p.revision());o.addProperty("observed",p.observed());o.addProperty("expires",p.expires());o.addProperty("intent",p.intent());return o;
  }
- public static Wire observe(CorrectedProfessionEconomyUnit economy,CorrectedWoodlandRuntimeComposition.Token active,CorrectedNativeOwnerFence fence,CorrectedOriginScope scope,MinecraftServer server,class_3218 world,class_3222 actor,CorrectedCaptureActorGate gate,CorrectedCaptureActorGate.Profile profile,CorrectedOwnerPermit.Plan expected,SecretKey key){
+ public static Wire observe(CorrectedProfessionEconomyUnit economy,CorrectedWoodlandRuntimeComposition.Token active,CorrectedNativeOwnerFence fence,CorrectedOriginScope scope,MinecraftServer server,class_3218 world,class_3222 actor,CorrectedCaptureActorGate gate,CorrectedCaptureActorGate.Profile profile,CorrectedOwnerPermit.Plan expected,CorrectedNativeOwnerFence.WriteToken claimed,SecretKey key){
   try{
    if(economy==null||active==null||fence==null||scope==null||!scope.exact()||server==null||world==null||actor==null||gate==null||key==null||!server.method_18854()||world.method_8503()!=server||actor.method_37908()!=world||actor.method_45163()==null||!economy.actorReady(actor,active)||!fence.scope().world().equals(scope.world())||!fence.scope().deployment().equals(scope.deployment())||!fence.scope().stage().equals(scope.stage())||!fence.scope().geometry().equals(scope.archive())||!fence.scope().packset().equals(scope.packset()))return null;
    long tick=world.method_8510();if(!gate.current(scope,server,world,actor,profile,tick))return null;
    var v=profile.nativeProfile();String realm=(String)v.fields().get("realm");if(v.level()<3||!Set.of("Articuno","Zapdos","Moltres").contains(realm))return null;
    String phase;
-   if(expected==null){if(fence.frozen(actor.method_5667()))return null;phase="UNLOCKED";}
+   if(expected==null){if(claimed!=null||fence.frozen(actor.method_5667()))return null;phase="UNLOCKED";}
    else{if(!"CAPTURE_STOCK".equals(expected.lane())||!expected.owner().equals(actor.method_5667())||!expected.session().equals(actor.method_45163().comp_1085()))return null;
-    if(fence.reservedExact(actor,expected))phase="RESERVED";else if(fence.startedExactUnclaimed(actor,expected))phase="STARTED";else return null;}
+    if(claimed!=null){if(!expected.equals(claimed.plan())||!fence.stillFrozen(claimed))return null;phase="CLAIMED";}else if(fence.reservedExact(actor,expected))phase="RESERVED";else if(fence.startedExactUnclaimed(actor,expected))phase="STARTED";else return null;}
    var a=economy.captureAttachments(active);if(a==null||!(actor instanceof AttachmentTarget target))return null;
    var stock=target.getAttached(a.stock());var returned=target.getAttached(a.returned());var registry=world.method_30349();var units=NativeCaptureBallStock.fingerprints(registry);if(units==null)return null;
    if(stock!=null&&(!CorrectedCaptureStockReceipt.valid(stock)||!owner(stock.identity(),scope,actor,realm,tick)||!CorrectedCaptureStockReceipt.stock(stock).equals(units)))return null;
@@ -34,6 +34,7 @@ public final class CorrectedCaptureSnapshot {
    if(stock!=null){head=stock.identity();credits=stock.creditsAfter();}
    if(returned!=null){if(returned.identity().revision()>stock.identity().revision()){if(!CorrectedCaptureReturnReceipt.previous(stock,returned))return null;head=returned.identity();credits=returned.afterCredits();}
     else if(returned.identity().revision()==stock.identity().revision()||returned.identity().revision()==stock.identity().revision()-1&&!CorrectedCaptureReturnReceipt.continues(returned,stock))return null;}
+   if(claimed!=null&&(head==null||!head.nonce().equals(expected.nonce().toString())||head.sharedRevision()!=expected.revision()))return null;
    var inventory=actor.method_31548();int selected=inventory.field_7545;if(selected<0||selected>8)return null;
    var stacks=new class_1799[41];for(int j=0;j<41;j++)stacks[j]=inventory.method_5438(j);
    var cells=NativeCaptureSupplyProjection.read(stacks,registry,units);String sha=CorrectedCaptureStockReceipt.inventoryDigest(cells);if(sha==null)return null;
