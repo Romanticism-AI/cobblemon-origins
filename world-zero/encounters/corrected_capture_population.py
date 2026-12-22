@@ -90,9 +90,39 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         rr,rt=self.stock.reservation_wire(stock_plan);paid=auth(rr,rt,self.stock.keys['ball'],RESERVATION)
         need(all(v[k]==paid[k] for k in ('scope','slot','generation','actor','session','ballReservation','paidBallProofSha','unitFingerprint','ballItem')) and paid['observed']<=v['observed']<=now<=paid['expires'],'wrong actual paid stock reservation')
         with self.j.txn():
-            self._gate(now);self.physical.reserve_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),now)
+            self._gate(now)
+            for old,old_tag in self.j.db.execute("SELECT prepared,prepared_mac FROM corrected_capture_generation WHERE state<>'retired'"):
+                q=auth(old,old_tag,self.keys['prepared'],PREPARED)
+                need({v[k] for k in ('actor','session','entity','pokemon','ballReservation')}.isdisjoint({q[k] for k in ('actor','session','entity','pokemon','ballReservation')}),'another unresolved corrected capture seat or native identity alias')
+            self.physical.reserve_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),now)
             self.j.db.execute("INSERT INTO corrected_capture_generation(slot,generation,state,stock_plan,prepared,prepared_mac) VALUES(?,?,'prepared',?,?,?)",(v['slot'],v['generation'],canonical(stock_plan.body()),raw,macstr(tag)))
         return digest(raw)
+    def prepared_exact(self,slot,generation,prepared_sha,now):
+        with self.j.txn():
+            self._gate(now);r,p=self._row(slot,generation)
+            return r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40
+    def bound_exact(self,slot,generation,bound_sha,now):
+        with self.j.txn():
+            self._gate(now);r,p=self._row(slot,generation)
+            return r[0] not in ('prepared','inserting','retired') and r[5] is not None and digest(r[5])==bound_sha
+    def seat_wire(self,slot,generation,now):
+        with self.j.txn():
+            self._gate(now);r,p=self._row(slot,generation);need(r[0] not in ('prepared','inserting','bound','retired'),'no exact retained native capture seat')
+            self._seat(r,p);return r[7],r[8]
+    def pending_native_terminals(self,now):
+        with self.j.txn():
+            self._gate(now);out=[]
+            for slot,gen in self.j.db.execute("SELECT slot,generation FROM corrected_capture_generation WHERE state IN ('terminal','removed') ORDER BY slot,generation"):
+                r,p=self._row(slot,gen)
+                if not (r[0]=='terminal' and r[15]=='NATIVE_CAPTURE' or r[0]=='removed' and r[15] in ('NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_MISSED_RETURN')):continue
+                self._seat(r,p);out.append(dict(slot=slot,generation=gen,entity=p['entity'],pokemon=p['pokemon'],actor=p['actor'],session=p['session'],reservation=p['ballReservation'],terminalSerial=r[13],terminalTick=r[14],reason=r[15]))
+            return tuple(out)
+    def retired_exact(self,slot,generation,entity,pokemon,now):
+        with self.j.txn():
+            self._gate(now);r,p=self._row(slot,generation)
+            if r[0]!='retired' or r[22] is None or (p['entity'],p['pokemon'])!=(entity,pokemon):return False
+            v=auth(r[22],r[23],self.keys['saved'],SAVED);physical=self.physical.assert_locked(CAPTURE,slot,generation,entity,pokemon)
+            return physical['state']=='retired' and physical['retirementSha']==digest(r[22]) and v['terminalSerial']==r[13] and v['readyAt']==physical['readyAt']
     def start_insertion(self,slot,generation,prepared_sha,host,now):
         with self.j.txn():
             self._gate(now);r,p=self._row(slot,generation);need(r[0]=='prepared' and digest(r[2])==prepared_sha and p['observed']<=now<=p['observed']+40 and stable(host.exact_native_capture_insertion,p,now) is True,'wrong actual one-use capture insertion')
@@ -129,6 +159,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         v=auth(raw,tag,self.keys['debit'],DEBIT)
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p)
+            if r[9] is not None:need((r[9],r[10])==(raw,macstr(tag)),'different repeated native paid debit');return digest(raw)
             need(r[0]=='seated' and set(v)==SEAT|{'projectile','throwTick','selected','beforeCount','afterCount'} and all(v[k]==seat[k] for k in SEAT) and hexid(v['projectile']) not in {v[k] for k in ('actor','session','entity','pokemon','ballReservation')} and ticks(v['throwTick'])<=now and type(v['selected'])is int and 0<=v['selected']<=8 and type(v['beforeCount'])is int and v['beforeCount']>=1 and v['afterCount']==v['beforeCount']-1,'wrong actual selected native paid debit')
             self.physical.burn_locked(CAPTURE,v['slot'],v['generation'],v['projectile'],'ball')
             self.j.db.execute("UPDATE corrected_capture_generation SET state='debited',debit=?,debit_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
@@ -144,6 +175,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         v=x[3];need(type(v)is dict and set(v)==SEAT|TERM_EXTRA,'wrong actual capture terminal shape')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p);d,paid=self._paid(r,p);self._site_terminal(v,p)
+            if r[11] is not None:need((r[11],r[12])==(raw,macstr(tag)),'different repeated native terminal');return digest(raw)
             success=x[1]=='EXACT_NATIVE_CAPTURE_TERMINAL'
             need(r[0]=='debited' and all(v[k]==seat[k] for k in SEAT) and v['projectile']==d['projectile'] and v['paidDebitProofSha']==digest(r[9]) and v['throwTick']==d['throwTick'] and ticks(v['throwTick'])<=ticks(v['hitTick'])<=ticks(v['eventTick'])<=now and ((success and v['outcome']=='CAPTURED' and v['location'] in ('PARTY','PC'))or(not success and v['outcome']=='FAILED_ROLL' and v['location']=='WILD_RELEASED')),'wrong actual callback / paid original')
             reason='NATIVE_CAPTURE' if success else 'NATIVE_CAPTURE_FAILED'
@@ -153,6 +185,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         v=auth(raw,tag,self.keys['miss'],MISS);need(set(v)==SEAT|MISS_EXTRA,'wrong actual missed return shape')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p);d,paid=self._paid(r,p);self._site_terminal(v,p)
+            if r[16] is not None:need((r[16],r[17])==(raw,macstr(tag)),'different repeated actual missed return');return digest(raw)
             need(r[0]=='debited' and all(v[k]==seat[k] for k in SEAT) and v['projectile']==d['projectile'] and v['paidDebitProofSha']==digest(r[9]) and v['throwTick']==d['throwTick'] and ticks(v['throwTick'])<=ticks(v['dropTick'])<=ticks(v['pickupTick'])<=now and hexid(v['returnedItemEntity']) not in {v[k] for k in ('actor','session','entity','pokemon','ballReservation','projectile')} and type(v['selected'])is int and 0<=v['selected']<=8 and type(v['receivedSlot'])is int and 0<=v['receivedSlot']<=40 and hashid(v['beforeInventory'])!=hashid(v['afterInventory']) and v['outcome']=='MISSED_NATIVE_RETURN_PICKUP','wrong actual missed physical return')
             self.physical.burn_locked(CAPTURE,v['slot'],v['generation'],v['returnedItemEntity'],'ball')
             self.j.db.execute("UPDATE corrected_capture_generation SET state='missed',miss=?,miss_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
@@ -193,6 +226,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         v=raw_auth(raw,tag,self.keys['removal']);need(type(v)is dict and set(v)=={'schema','scope','slot','generation','entity','pokemon','actor','session','terminalSerial','observedTick','removed','noOwnedReadbackSha'} and v['schema'] in (FREMOVED,MREMOVED),'wrong actual native original removal')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p)
+            if r[18] is not None:need((r[18],r[19])==(raw,macstr(tag)),'different repeated native original removal');return digest(raw)
             need(r[0]=='terminal' and r[15] in ('NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_MISSED_RETURN') and (v['schema']==FREMOVED)==(r[15]=='NATIVE_CAPTURE_FAILED') and all(v[k]==seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')) and v['terminalSerial']==r[13] and r[14]<=ticks(v['observedTick'])<=now and v['removed']=='ORIGINAL_DISCARDED' and hashid(v['noOwnedReadbackSha']),'wrong released native original')
             domain="ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1" if v["schema"]==FREMOVED else "ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1"
             need(v["noOwnedReadbackSha"]==digest(canonical([domain,seat,v["terminalSerial"],v["observedTick"],"PARTY_PC_BACKUP_ABSENT","ORIGINAL_DISCARDED","LOADED_ALIAS_ABSENT"])),"wrong actual native removed/owned absence digest")
@@ -205,12 +239,15 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             need(r[0]=='terminal' and r[15]=='NATIVE_CAPTURE' and all(v[k]==seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')) and v['terminalSerial']==r[13] and v['terminalTick']==r[14] and r[14]<=ticks(v['queuedTick'])<=now and v['location']==e['location'] and v['store'] in ('PARTY','PC') and v['presence']==('PRESENT' if v['store']==v['location'] else 'ABSENT') and hashid(v['serializedPrimarySha']),'wrong actual Party/PC completion')
             self.j.db.execute("INSERT INTO corrected_capture_storage VALUES(?,?,?,?,?) ON CONFLICT(slot,generation,store) DO UPDATE SET raw=excluded.raw,mac=excluded.mac",(v['slot'],v['generation'],v['store'],raw,macstr(tag)))
         return digest(raw)
-    def flush(self,raw,tag,now):
+    def flush(self,raw,tag,now,previous_sha=None):
         v=auth(raw,tag,self.keys['flush'],FLUSH);need(set(v)=={'scope','slot','generation','entity','pokemon','actor','session','ballReservation','terminalSerial','terminalTick','reason','flushTick','boot'},'wrong actual capture flush shape')
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);seat=self._seat(r,p)
             need((r[0]=='terminal' and r[15]=='NATIVE_CAPTURE')or(r[0]=='removed' and r[15] in ('NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_MISSED_RETURN')),'no native terminal removal')
             need(all(v[k]==seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')) and (v['terminalSerial'],v['terminalTick'],v['reason'])==(r[13],r[14],r[15]) and r[14]<ticks(v['flushTick'])<=now and hexid(v['boot']) not in (v['entity'],v['pokemon'],v['actor'],v['session']),'wrong exact actual native flush')
+            if r[20] is not None:
+                if (r[20],r[21])==(raw,macstr(tag)):return digest(raw)
+                previous=auth(r[20],r[21],self.keys['flush'],FLUSH);need(previous_sha==digest(r[20]) and previous['flushTick']<v['flushTick'] and r[22] is None,'actual prior flush replacement requires exact unresolved previous digest')
             self.j.db.execute("UPDATE corrected_capture_generation SET flush=?,flush_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
         return digest(raw)
     def retire(self,raw,tag,host,now):
