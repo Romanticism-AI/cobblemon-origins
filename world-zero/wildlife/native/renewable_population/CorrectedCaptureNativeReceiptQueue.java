@@ -10,12 +10,13 @@ import javax.crypto.SecretKey;
  * full/failed queue retains the native custody lane rather than invent proof. */
 public final class CorrectedCaptureNativeReceiptQueue {
  public static final String DOMAIN="ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1";
+ private static final String CLEAR_KEY="custody-clear-store";
  private static final Set<String> KEYS=Set.of("prepared","generation","debit","outcome","miss","removal","store","flush");
  private record Wire(String serial,byte[] envelope){}
  private final Thread gameThread;private final Path root;private final Map<String,SecretKey> keys;private final ArrayBlockingQueue<Wire> queued=new ArrayBlockingQueue<>(512);
  private volatile boolean failed;
  public CorrectedCaptureNativeReceiptQueue(boolean explicit,Thread gameThread,Path root,Map<String,SecretKey> keys,Map<String,String> pins)throws GeneralSecurityException{
-  if(!explicit||gameThread==null||root==null||!root.isAbsolute()||keys==null||pins==null||!keys.keySet().equals(KEYS)||!pins.keySet().equals(KEYS)||new HashSet<>(pins.values()).size()!=KEYS.size())throw new GeneralSecurityException("exact corrected native source worker queue");
+  if(!explicit||gameThread==null||root==null||!root.isAbsolute()||keys==null||pins==null||!(keys.keySet().equals(KEYS)||keys.keySet().size()==KEYS.size()+1&&keys.keySet().containsAll(KEYS)&&keys.containsKey(CLEAR_KEY))||!pins.keySet().equals(keys.keySet())||new HashSet<>(pins.values()).size()!=keys.size())throw new GeneralSecurityException("exact corrected native source worker queue");
   for(var e:keys.entrySet())if(!ModeCaptureSpawnProof.key(e.getValue())||!ModeCaptureSpawnProof.serial(e.getValue().getEncoded()).equals(pins.get(e.getKey())))throw new GeneralSecurityException("wrong independent native receipt key pin");
   this.gameThread=gameThread;this.root=root;this.keys=Map.copyOf(keys);
  }
@@ -39,6 +40,8 @@ public final class CorrectedCaptureNativeReceiptQueue {
  public boolean removedMiss(CorrectedCaptureNativeObserver.MissRemovalToken t){return t!=null&&put("REMOVAL","removal",t.payload(),t::seal,true);}
  public boolean store(CorrectedCaptureOnlineStoreWitness.Token t){return t!=null&&put("STORE","store",t.payload(),t::seal,false);}
  public boolean flush(CorrectedCaptureNativeSaveBoundary.FlushToken t){return t!=null&&put("FLUSH","flush",t.payload(),t::seal,true);}
+ public boolean clearStore(CorrectedCaptureCustodyClear.Token t){return t!=null&&keys.containsKey(CLEAR_KEY)&&put("CUSTODY_CLEAR_STORE",CLEAR_KEY,t.payload(),t::seal,false);}
+ public boolean custodyClearReady(){return !failed&&keys.containsKey(CLEAR_KEY);}
  public boolean healthy(){return !failed;}
  /** Queue may still drain retained exact receipts after native lane fails.
   * A worker disk error leaves head intact for exact retry, never a false ACK. */
