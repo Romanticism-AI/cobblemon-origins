@@ -149,4 +149,6 @@ final class NativeGibleFissureLine{
         }
     }
     void revoke(){if(server!=null&&server.method_18854()){retired=true;policy.revoke();line=null;pending=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&rogue==p;}
 }

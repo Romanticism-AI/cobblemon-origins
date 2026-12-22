@@ -83,7 +83,7 @@ def raster(top, colors, rx, rz, ownership):
     f=BytesIO();image.save(f,'PNG',compress_level=6)
     return b64encode(f.getvalue()).decode('ascii'),counts
 
-def build(old,new,client,routes,mask,out,authored=False,*,template_path=None,extra_data=None):
+def build(old,new,client,routes,mask,out,authored=False,*,template_path=None,extra_data=None,expected_region_count=55):
     selected=AUTHORED if authored else NEW
     markers=AUTHORED_ACCESS if authored else ACCESS
     expected={**EXPECTED,"new":AUTHORED_COUNTS} if authored else EXPECTED
@@ -95,7 +95,7 @@ def build(old,new,client,routes,mask,out,authored=False,*,template_path=None,ext
     textures={}
     with ZipFile(old) as past,ZipFile(new) as review:
         manifests={k:json.loads(z.read('geometry-receipt.json'))['regions'] for k,z in (('old',past),('new',review))}
-        if len(manifests['old'])!=42 or len(manifests['new'])!=55:raise ValueError('Unexpected region inventory')
+        if len(manifests['old'])!=42 or len(manifests['new'])!=expected_region_count:raise ValueError('Unexpected region inventory')
         tiles=[];counts={k:Counter() for k in manifests};max_tile=0
         for name in sorted(manifests['new']):
             rx,rz=map(int,REGION.fullmatch(name).groups())

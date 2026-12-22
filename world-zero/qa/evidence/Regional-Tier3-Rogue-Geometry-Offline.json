@@ -1,0 +1,79 @@
+{
+  "schema": "origins/regional-tier3-rogue-model-review/1",
+  "geometrySHA256": "ed77d3706f8e665d603c5a9ec82531f38cc15e56bb628fbe6158159ec4979ba2",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/iceglass_ranger_blades": {
+      "namedCuboids": 19,
+      "files": {
+        "iceglass_ranger_blades.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c",
+        "iceglass_ranger_blades.json": "15f7d1dd26f14a66a5ed161635159dcef51df78e0c77bc66aa09cd6821dd2d53",
+        "iceglass_ranger_blades.bbmodel": "497149a2dd18241276830a95ce1c8d25743fbd2c7639721fe8773021ccc6fc89"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:zapdos/thunderhead_ranger_blades": {
+      "namedCuboids": 19,
+      "files": {
+        "thunderhead_ranger_blades.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9",
+        "thunderhead_ranger_blades.json": "eab3c1bc7d41d4b8e908efd7af03e8d73145c20d98b025c4ad9b56f3291ce966",
+        "thunderhead_ranger_blades.bbmodel": "b12daba76f3dfb377908f2b1959a00e8456e1890e6607b215dfe431b8514cdb1"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:moltres/ashen_ranger_blades": {
+      "namedCuboids": 18,
+      "files": {
+        "ashen_ranger_blades.png": "3d80e0003ac49341daf17dd6b0242965cd21ae5d0ecdb504e232e0fe537ddb52",
+        "ashen_ranger_blades.json": "49a23b912a41a8996a5aa791e8b475769e45983d51f0b9d9cfbd23daf67f1718",
+        "ashen_ranger_blades.bbmodel": "ca994909ec75cda01f79d4d49bf393911d5d7605cb184762aeaee189523c4ca0"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier3-rogue-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/iceglass_ranger_blades": {
+        "modelSHA256": "15f7d1dd26f14a66a5ed161635159dcef51df78e0c77bc66aa09cd6821dd2d53",
+        "elements": 19,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 19 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_ranger_blades": {
+        "modelSHA256": "eab3c1bc7d41d4b8e908efd7af03e8d73145c20d98b025c4ad9b56f3291ce966",
+        "elements": 19,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 19 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_ranger_blades": {
+        "modelSHA256": "49a23b912a41a8996a5aa791e8b475769e45983d51f0b9d9cfbd23daf67f1718",
+        "elements": 18,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "bb8dff859402376796f463d6493c59748a01fc6a7e49e7fc5acef4d916f0cbd0",
+  "boardSHA256": "eb81956431462d74997e36b241e00c9ca0bfbc4583d48b0221385321174a9512",
+  "offlineTests": 3,
+  "geometryFaceParity": 336,
+  "visualApproval": false
+}

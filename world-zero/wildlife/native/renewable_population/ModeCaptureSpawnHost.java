@@ -64,6 +64,8 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
         default void missedPickup(ModeCaptureNativeObserver.MissToken token){}
         default ModeCaptureNativeObserver.RemovalPermit failedRemovalPermit(ModeCaptureSpawnProof.Identity id,ModeCaptureNativeObserver.Token token,long tick){return null;}
         default void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){}
+        default ModeCaptureNativeObserver.MissRemovalPermit missedRemovalPermit(ModeCaptureSpawnProof.Identity id,ModeCaptureNativeObserver.MissToken token,long tick){return null;}
+        default void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){}
         default void uncertain(Prepared prepared){}
         /** Notification only after independently proven native exact slot release. */
         default void retired(Prepared p,Bound b){}
@@ -273,6 +275,18 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             try{host.observedPrepared(p);return true;}catch(RuntimeException|LinkageError denied){fence(x);return false;}
         }catch(Exception|LinkageError denied){return false;}finally{reading=false;}
     }
+    /** Opaque exact projected native P (or same actual durable B) to bind
+     * stock v9 target BEFORE owner-fence STARTED/native throw. No arbitrary
+     * actor-supplied UUID, no native mutation, no file access. */
+    public Prepared projectedPaidTarget(class_3222 a,String slot,UUID reservation,long t){
+        try{
+            if(closed||!server.method_18854()||a==null||slot==null||reservation==null||world.method_8510()!=t||!current(t))return null;
+            var x=retained.get(slot);if(x==null||x.fenced||x.actor!=a||!reservation.equals(x.p.id.reservation())||!actor(x,t,false)||!paidStillExact(x,t))return null;
+            boolean added=x.bound!=null;
+            if(!original(x,added)||!aliases(x,added)||!(added?(x.acknowledged||boundAck(x,t)):preparedAck(x,t)))return null;
+            return x.p;
+        }catch(Exception|LinkageError denied){return null;}
+    }
     private void fence(Retained x){x.fenced=true;try{host.uncertain(x.p);}catch(RuntimeException|LinkageError denied){/* hold */}}
     private boolean preparedAck(Retained x,long t)throws GeneralSecurityException{
         var a=host.preparedAck(server,world,x.p,t);return a!=null&&a.exact(x.p.id,"PENDING",x.p.serial(),null,t,ledgerKey);
@@ -339,15 +353,16 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
             public void observedPaidDebit(ModeCaptureNativeObserver.PaidDebitToken token){host.observedPaidDebit(token);}
             public void missedPickup(ModeCaptureNativeObserver.MissToken token){host.missedPickup(token);}
             public void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){host.observedFailedRemoval(token);}
+            public void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){host.observedMissRemoval(token);}
             public boolean independentlyRetired(ModeCaptureNativeObserver.Seat v,long tick){return seatMatches(x,v)&&durableRetired(x,tick);}
         });
         if(x.observer==null)x.acknowledged=false;
     }
     private boolean durableRetired(Retained x,long t){
         try{
-            if(x.bound==null||x.observer==null||x.observer.observedTerminal()==null)return false;
-            var terminal=x.observer.observedTerminal();var a=host.retiredAck(server,world,x.bound,t);
-            return a!=null&&a.exact(x.p.id,x.bound.serial(),terminal.terminalSerial(),terminal.success()?"NATIVE_CAPTURE":"NATIVE_CAPTURE_FAILED",t,ledgerKey);
+            if(x.bound==null||x.observer==null||x.observer.terminalSerial()==null)return false;
+            var a=host.retiredAck(server,world,x.bound,t);
+            return a!=null&&a.exact(x.p.id,x.bound.serial(),x.observer.terminalSerial(),x.observer.terminalReason(),t,ledgerKey);
         }catch(Exception|LinkageError denied){return false;}
     }
     private void pump(){
@@ -363,7 +378,8 @@ public final class ModeCaptureSpawnHost implements AutoCloseable {
                         retained.remove(e.getKey());try{host.retired(x.p,x.bound);}catch(RuntimeException|LinkageError ignored){}continue;
                     }
                     if(x.fenced)continue;
-                    if(x.observer!=null){x.observer.reofferPaidDebit();x.observer.reofferTerminal();}
+                    if(x.observer!=null){x.observer.reofferPaidDebit();x.observer.reofferTerminal();x.observer.reofferMiss();}
+                    if(x.observer!=null&&x.observer.observedMiss()!=null){var token=x.observer.observedMiss();try{x.observer.removeMiss(host.missedRemovalPermit(x.p.id,token,t),ledgerKey);}catch(Exception|LinkageError unavailable){/* exact original held */}continue;}
                     if(x.observer!=null&&x.observer.failedTerminal()!=null){var token=x.observer.failedTerminal();try{x.observer.removeFailed(host.failedRemovalPermit(x.p.id,token,t),ledgerKey);}catch(Exception|LinkageError unavailable){/* exact failed original held until independent evidence */}continue;}
                     if(x.bound==null){
                         if(t<x.p.planned&&actor(x,t,true)&&original(x,false))continue;

@@ -8,6 +8,10 @@ public final class PrivateNativeMitigationCoordinatorTest{
         try{PrivateNativeMitigationCoordinator.raltsWard(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeMitigationCoordinator.braveStance(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeMitigationCoordinator.aronBrace(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeMitigationCoordinator.larvitarBrace(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeMitigationCoordinator.southernSupportWard(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeMitigationCoordinator.vulpixFlash(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeMitigationCoordinator.poliwagWater(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         System.out.println("PASS typed common mitigation coordinator OFF, null and unbound writer exclusions");
     }
 }

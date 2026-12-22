@@ -203,6 +203,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'GuardianReedglassLateScopeTest.java'),
                         str(native/'GuardianMagikarpScenarioAffordance.java'),str(native/'GuardianMagikarpScenarioAffordanceTest.java'),
                         str(native/'GuardianLimitedRootScenarioAffordance.java'),str(native/'GuardianLimitedRootScenarioAffordanceTest.java'),
+                        str(native/'Stage33LimitedRootScenarioReview.java'),str(native/'Stage33LimitedRootScenarioReviewTest.java'),
                         str(native/'GuardianLimitedScenarioPairRoster.java'),str(native/'GuardianLimitedScenarioPairRosterTest.java'),
                         str(native/'GuardianLimitedScenarioPairDispatch.java'),str(native/'GuardianLimitedScenarioPairDispatchTest.java'),
                         str(native/'GuardianMultiSession.java'),str(native/'GuardianMultiSessionTest.java'),
@@ -217,6 +218,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'Stage33EggContactWitness.java'),str(native/'Stage33EggEventExporter.java'),str(native/'Stage33EggEventExporterTest.java'),
                         str(native/'Stage33SurveyProgressWitness.java'),str(native/'Stage33SurveyProgressWitnessTest.java'),
                         str(native/'GuardianReedglassCurrentPairReview.java'),str(native/'GuardianReedglassCurrentPairReviewTest.java'),
+                        str(native/'GuardianStage33LowerRealmPairReview.java'),str(native/'GuardianStage33LowerRealmPairReviewTest.java'),
                         str(native/'GuardianStage33BalanceDraft.java'),str(native/'GuardianStage33BalanceDraftTest.java'),
                         str(native/'GuardianStage33FixedDamageDraft.java'),str(native/'GuardianStage33FixedDamageDraftTest.java'),
                         str(native/'GuardianMultiPrivateHost.java'),str(native/'GuardianMultiPrivateHostTest.java'),
@@ -345,6 +347,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         subprocess.run([sys.executable,str(reedglass/'test_stage33_egg_geometry.py')],check=True,timeout=30)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_nine_puzzle_overlay.py')],check=True,timeout=120)
         subprocess.run([sys.executable,str(reedglass/'test_stage33_reed_current_profile_review.py')],check=True,timeout=30)
+        subprocess.run([sys.executable,str(reedglass/'test_stage33_lower_pair_scenario_review.py')],check=True,timeout=30)
         stage33spool=w/'native33-spool-fixture'
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.Stage33NativeEventSpoolTest',str(stage33spool)],text=True,timeout=10)
@@ -366,6 +369,12 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         print(result.strip())
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'origins.nativeproof.GuardianReedglassCurrentPairReviewTest',str(reedglass/'reedglass-stage33-reed-current-profile-review.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.GuardianStage33LowerRealmPairReviewTest',str(reedglass/'moraine-stage33-rime-watch-profile-review.json'),str(reedglass/'cinderline-stage33-warm-ash-profile-review.json')],text=True,timeout=15)
+        print(result.strip())
+        result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
+            'origins.nativeproof.Stage33LimitedRootScenarioReviewTest',str(reedglass/'stage33-l3-limited-root-scenario-policy-review.json')],text=True,timeout=15)
         print(result.strip())
         pair33args=[str(reedglass/'guardian_multi_arenas-full-v3-physical-commercial-stage33.json')]
         if os.getenv('ORIGINS_STAGE33_GUARDIAN'):pair33args.append(os.environ['ORIGINS_STAGE33_GUARDIAN'])

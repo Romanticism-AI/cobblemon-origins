@@ -95,4 +95,7 @@ final class NativeHappinyPocket{
         var cd=ledger.reserve(own,s.root(),SouthernDirectCooldownLedger.Lane.POCKET_RECOVERY,now);if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.input(s,cue,t,finish))||!authority.accepted(s,a,t,finish)||!visible(s,a.first)||!visible(s,a.second)){retired=true;clear();return State.UNKNOWN;}
         seen.clear();patch=new Patch(a,t);emit(s,a.first,t);return State.PLACED;
     }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return State.UNKNOWN;}finally{busy=false;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

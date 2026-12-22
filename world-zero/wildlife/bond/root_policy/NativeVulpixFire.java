@@ -146,4 +146,7 @@ final class NativeVulpixFire{
             if(centers.stream().anyMatch(p->!visible(s,p))){retired=true;clear();return no(State.UNKNOWN,t);}
             emit(s,centers);mark=null;burst=new Burst(s,a,centers.stream().map(p->new V(p.x(),p.y()+.1,p.z())).toList(),radius,t+9,connection,cd);return no(State.TELEGRAPH,t);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN,t);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

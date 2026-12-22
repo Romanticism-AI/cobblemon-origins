@@ -5,8 +5,9 @@ from zipfile import ZipFile,ZIP_DEFLATED
 from build_guardian_multi_review_library import (
     ROOT,CLASSES,GEOMETRY,STAGE_PACKSET,PACKAGE,MANIFEST,PROOF,sha,canonical,need,cls_base,candidate_entries,encode
 )
-EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch','GuardianReedglassLimitedScenarioDispatch','GuardianReedglassSoloSeatAuthority','GuardianStage33FixedDamageDraft'}
+EXTRA={'GuardianReedglassOptionalPairObservation','GuardianReedglassSoloRoster','GuardianReedglassSoloDispatch','GuardianMagikarpScenarioAffordance','GuardianLimitedRootScenarioAffordance','GuardianLimitedScenarioPairRoster','GuardianLimitedScenarioPairDispatch','GuardianReedglassLimitedScenarioDispatch','GuardianReedglassSoloSeatAuthority','GuardianStage33FixedDamageDraft','Stage33LimitedRootScenarioReview'}
 EXTRA_GEOMETRY={
+    'stage33-l3-limited-root-scenario-policy-review.json':'4d8f8e34d432666c30be489679543ab017ea8185d7ce51e4bb92c24d188dcfa9',
     'reedglass-optional-pair-02c.json':'0e0cf510df76b1b21aaa8345e6b28f29e8e19e18c5493a15440c63149e1ad907',
     'reedglass-canonical-solo-02c.json':'9f0776ea64c6d14f9237a7126ff4c5a960b17e99d61cd0837b9c279d758542c8',
     'reedglass-optional-pair-31db.json':'a135fc16d306d50a358bfb48384215357d5d4148de05c6d592d3d7817fa2fb78',

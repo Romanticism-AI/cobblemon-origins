@@ -135,4 +135,6 @@ final class NativeNumelPinArea {
             return new Result(hits>0?State.HIT:State.CONSUMED,pins.pins(t).size(),pins.heat(t),hits,pct);
         }catch(IOException|RuntimeException|LinkageError ex){revoke();return no(State.UNKNOWN,t);}finally{busy=false;connection=null;}}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
 }

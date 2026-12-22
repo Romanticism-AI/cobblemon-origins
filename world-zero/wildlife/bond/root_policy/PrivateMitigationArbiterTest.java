@@ -52,6 +52,9 @@ public final class PrivateMitigationArbiterTest{
             &&newArbiter.finish(overlap)&&hollow.before==0);
         var solo=frame(List.of(hollow));ok(newArbiter.head(solo)==Entry.SELECTED&&newArbiter.operand(solo,10)==9&&newArbiter.finish(solo)
             &&hollow.before==1&&hollow.after==1);
+        var south=new PrivateMitigationArbiter(true);var southW=new Sink(Root.SOUTH_SUPPORT_WARD,8);var water=new Sink(Root.F088_WATER_ABSORB,9);
+        var sf=frame(List.of(southW,water,a));ok(south.head(sf)==Entry.CONFLICT&&south.operand(sf,10)==10&&south.finish(sf)&&southW.before==0&&water.before==0);
+        var real=frame(List.of(water));ok(south.head(real)==Entry.SELECTED&&south.operand(real,10)==9&&south.finish(real)&&water.after==1);
         System.out.println("PASS shared mitigation original-frame conflict, unchanged/early return, replay and nested/ambiguous retirement");
     }
 }

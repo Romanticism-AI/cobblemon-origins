@@ -34,4 +34,5 @@ final class NativeVulpixFireDebit{
             return true;
         }catch(RuntimeException|LinkageError ex){abandon();return false;}finally{pending=null;observed=null;busy=false;}}
     void abandon(){if(server!=null&&server.method_18854()){retired=true;if(pending!=null)bank.uncertain(pending);pending=null;observed=null;}}
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&victim==p&&bank!=null&&authority!=null;}
 }

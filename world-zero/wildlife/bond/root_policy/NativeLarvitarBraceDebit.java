@@ -38,4 +38,5 @@ final class NativeLarvitarBraceDebit {
             return bank.finish(pending,a);
         }catch(RuntimeException|LinkageError ex){abandon();return false;}finally{pending=null;witness=null;busy=false;}}
     void abandon(){if(server!=null&&server.method_18854()){stopped=true;bank.retire();pending=null;witness=null;}}
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !stopped&&server!=null&&server==s&&world==w&&owner==p&&bank!=null&&authority!=null;}
 }

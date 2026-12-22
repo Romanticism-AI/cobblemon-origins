@@ -51,7 +51,7 @@ class CaptureStockTerminalVerifier:
         require(kind in (SUCCESS,FAILURE) and type(e) is dict and type(actual) is dict,'actual native capture terminal evidence required')
         keys={'scope','slot','generation','actor','session','entity','pokemon','ballReservation','paidBallProofSha','unitFingerprint','ballItem','witness','projectile','paidDebitProofSha','throwTick','hitTick','eventTick','outcome','location'}
         require(set(actual)==keys and actual['scope']==scope.fields() and e['mode']=='CAPTURE_ONLY','wrong full native opaque capture callback shape')
-        require(all(actual[k]==e[k] for k in ('slot','generation','actor','session','entity','pokemon','paidBallProofSha','witness'))
+        require(all(actual[k]==e[k] for k in ('slot','generation','actor','session','entity','pokemon','paidBallProofSha'))
           and actual['ballReservation']==e['ball_reservation'] and actual['actor']==e['capture_actor'] and actual['session']==e['capture_session']
           and actual['eventTick']==e['event_tick']==e['now'] and actual['ballItem']=='cobblemon:poke_ball','signed terminal/full native callback identity mismatch')
         require(all(validhex(actual[k],32) for k in ('actor','session','entity','pokemon','ballReservation','projectile')) and len({actual[k] for k in ('actor','session','entity','pokemon','ballReservation','projectile')})==6

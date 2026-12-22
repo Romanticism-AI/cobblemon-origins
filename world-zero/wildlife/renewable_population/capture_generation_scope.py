@@ -112,6 +112,9 @@ class ModeOutcomeAuthority:
         self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock
     def review(self,kind,scope,e,opaque):
         if type(scope) is not CaptureStageScope:return None
+        if kind=='EXACT_NATIVE_CAPTURE_MISSED_RETURN':
+            from mode_capture_missed_return import receipt
+            return receipt(self.capture_stock,scope,e,opaque) if self.capture_stock is not None else None
         saved=None;stock_evidence=None
         if kind in ('EXACT_NATIVE_CAPTURE_TERMINAL','EXACT_NATIVE_CAPTURE_FAILED') and self.capture_stock is not None:
             from mode_capture_stock_join import CaptureStockOutcome
@@ -123,7 +126,7 @@ class ModeOutcomeAuthority:
             saved=self.ordinary_saved.review(kind,scope,e,opaque.snapshot)
             if type(saved) is not Receipt:return None
             opaque=opaque.outcome
-        if kind in ('NATIVE_CAPTURE_SAVE_ABSENCE','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'):
+        if kind in ('NATIVE_CAPTURE_SAVE_ABSENCE','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):
             from mode_capture_saved_absence import CaptureRetirement
             if self.capture_saved is None or type(opaque) is not CaptureRetirement:return None
             saved=self.capture_saved.review(kind,scope,e,opaque.snapshot)
@@ -136,6 +139,7 @@ class ModeOutcomeAuthority:
             elif kind=='EXACT_NATIVE_CAPTURE_FAILED' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_FAILED' and all(validhex(e[k],64) for k in ('paidBallProofSha','actualFailureProofSha','releasedOriginalIdleProof')):key=self.keys[1]
             elif kind=='NATIVE_TERMINAL_SAVE_ABSENCE' and e.get('mode')==ORDINARY and e.get('reason')=='NATIVE_PVW_DEFEAT':key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE' and all(validhex(e[k],64) for k in ('ownedStorageProof','nativeRestartProof','savedAbsenceProof')):key=self.keys[2]
+            elif kind=='NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_MISSED_RETURN' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_FAILED' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
             else:return None
             raw=canonical([OUTCOME,kind,scope.fields(),e]);context=_digest([kind,scope.fields(),e])
@@ -165,7 +169,7 @@ class ModePopulation(RenewablePopulation):
         require(type(authority) is CaptureModeAuthority,'exact separate mode-capable native authority required')
         super().__init__(directory,scope,policy_path,authority,fresh=fresh,review=review)
     def _receipt(self,kind,fields,opaque):
-        if kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
+        if kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_MISSED_RETURN','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
         require(self.outcomes is not None,'separate outcome authority unavailable')
         r=self.outcomes.review(kind,self.scope,fields,opaque);require(type(r) is Receipt and r.context==_digest([kind,self.scope_fields,dict(fields)]),'independent exact outcome refused');return r
     def _persist_stock_join(self,tx,kind,fields,opaque,ack):
@@ -174,17 +178,28 @@ class ModePopulation(RenewablePopulation):
         require(type(opaque) is CaptureStockOutcome,'actual paid stock native outcome required')
         joined=self.outcomes.capture_stock.review(kind,self.scope,fields,opaque.evidence)
         require(type(joined) is StockJoin and joined.evidence==canonical(opaque.evidence),'actual exact paid stock settlement disappeared')
+        self._exact_callback_custody(tx,fields,opaque.evidence)
         try:
             tx.execute('INSERT INTO capture_terminal_stock VALUES(?,?,?,?,?,?,?,?,?)',(fields['slot'],fields['generation'],ack.serial,joined.receipt,joined.native_file,joined.projectile,joined.paid_reservation,joined.evidence,canonical(joined.fields()).decode()))
         except sqlite3.IntegrityError as ex:raise Conflict('paid stock throw/projectile/file already settled in population terminal') from ex
+    def _exact_callback_custody(self,tx,fields,actual):
+        p=tx.execute('SELECT serial,ball_payload FROM capture_preparations WHERE slot=? AND generation=?',(fields['slot'],fields['generation'])).fetchone()
+        b=tx.execute('SELECT serial FROM capture_bound WHERE slot=? AND generation=?',(fields['slot'],fields['generation'])).fetchone()
+        require(p is not None and b is not None and actual.get('witness')==_digest([self.scope_fields,p['serial'],b['serial'],json.loads(p['ball_payload'])['paidBallProofSha']]),'actual opaque callback lacks exact durable P/B custody witness')
     def _require_retained_stock(self,tx,g):
         if self.outcomes.capture_stock is None:return
         row=tx.execute('SELECT * FROM capture_terminal_stock WHERE slot=? AND generation=?',(g['slot'],g['generation'])).fetchone()
         require(row is not None and row['terminal_serial']==g['terminal_serial'],'capture terminal durable stock join missing')
         from mode_capture_stock_join import StockJoin
-        kind='EXACT_NATIVE_CAPTURE_TERMINAL' if g['terminal_kind']=='NATIVE_CAPTURE' else 'EXACT_NATIVE_CAPTURE_FAILED'
-        fields=json.loads(g['terminal_context']);actual=json.loads(row['evidence']);joined=self.outcomes.capture_stock.review(kind,self.scope,fields,actual)
-        require(type(joined) is StockJoin and joined.evidence==row['evidence'] and joined.receipt==row['stock_receipt'] and joined.native_file==row['native_file'] and joined.projectile==row['projectile'] and joined.paid_reservation==row['paid_reservation'] and canonical(joined.fields()).decode()==row['join_fields'],'retained actual durable paid stock join changed')
+        fields=json.loads(g['terminal_context']);actual=json.loads(row['evidence']);self._exact_callback_custody(tx,fields,actual)
+        if g['terminal_kind']=='NATIVE_CAPTURE_MISSED_RETURN':
+            from mode_capture_missed_return import review,MissOutcome,MissJoin
+            q=json.loads(row['join_fields']);joined=review(self.outcomes.capture_stock,self.scope,MissOutcome(actual,bytes.fromhex(q['missTag'])))
+            expected_type=MissJoin
+        else:
+            kind='EXACT_NATIVE_CAPTURE_TERMINAL' if g['terminal_kind']=='NATIVE_CAPTURE' else 'EXACT_NATIVE_CAPTURE_FAILED'
+            joined=self.outcomes.capture_stock.review(kind,self.scope,fields,actual);expected_type=StockJoin
+        require(type(joined) is expected_type and joined.evidence==row['evidence'] and joined.receipt==row['stock_receipt'] and joined.native_file==row['native_file'] and joined.projectile==row['projectile'] and joined.paid_reservation==row['paid_reservation'] and canonical(joined.fields()).decode()==row['join_fields'],'retained actual durable paid stock join changed')
     def _context(self,r,now,**extra):
         return super()._context(r,now,mode=r['mode'],capture_actor=r['capture_actor'],capture_session=r['capture_session'],ball_reservation=r['ball_reservation'],**extra)
     def reserve_spawn(self,slot,entity,pokemon,now,day,planned,opaque,*,processing_now=None):
@@ -278,6 +293,28 @@ class ModePopulation(RenewablePopulation):
             ack=self._receipt('EXACT_NATIVE_CAPTURE_FAILED',fields,opaque);self._spend(tx,ack,'EXACT_NATIVE_CAPTURE_FAILED');self._persist_stock_join(tx,'EXACT_NATIVE_CAPTURE_FAILED',fields,opaque,ack)
             q=tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=?,terminal_kind='NATIVE_CAPTURE_FAILED',terminal_tick=?,terminal_actor=?,terminal_session=?,terminal_context=? WHERE slot=? AND generation=? AND phase='BOUND' AND terminal_serial IS NULL",(ack.serial,event_tick,_uuid(actor),_uuid(session),canonical(fields).decode(),slot,generation));require(q.rowcount==1,'failed capture terminal already consumed')
             tx.execute("UPDATE slots SET state='TERMINAL',terminal_kind='NATIVE_CAPTURE_FAILED',terminal_tick=?,terminal_serial=? WHERE slot=?",(event_tick,ack.serial,slot));return ack.serial
+    def capture_missed_return(self,slot,generation,entity,pokemon,actor,session,ball_reservation,event_tick,opaque):
+        from mode_capture_missed_return import review,MissJoin,TERMINAL,REASON
+        witness=self.capture_mode_witness(slot,generation)
+        require(self.outcomes is not None and self.outcomes.capture_stock is not None and tuple(witness[k] for k in ('entity','pokemon','actor','session','ballReservation'))==tuple(_uuid(v) for v in (entity,pokemon,actor,session,ball_reservation)),'wrong original actual missed capture')
+        joined=review(self.outcomes.capture_stock,self.scope,opaque);require(type(joined) is MissJoin and opaque.evidence.get('witness')==witness['witness'],'actual independently SETTLED physical missed return and durable P/B custody required')
+        with self._tx() as tx:
+            processing=max(event_tick,tx.execute('SELECT tick FROM clock WHERE id=1').fetchone()[0])
+            self._receipt_clock(tx,event_tick,processing,True);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            require(r['state']=='BOUND' and r['mode']==CAPTURE and r['spawn_tick']<=event_tick,'not actual bound missed native original')
+            fields=self._context(r,event_tick,event_tick=event_tick,reason=REASON,actor=_uuid(actor),session=_uuid(session),paidBallProofSha=witness['paidBallProofSha'],**joined.terminal_fields())
+            ack=self._receipt(TERMINAL,fields,opaque);self._spend(tx,ack,TERMINAL)
+            tx.execute('INSERT INTO capture_terminal_stock VALUES(?,?,?,?,?,?,?,?,?)',(slot,generation,ack.serial,joined.receipt,joined.native_file,joined.projectile,joined.paid_reservation,joined.evidence,canonical(joined.fields()).decode()))
+            q=tx.execute("UPDATE generations SET phase='TERMINAL',terminal_serial=?,terminal_kind=?,terminal_tick=?,terminal_actor=?,terminal_session=?,terminal_context=? WHERE slot=? AND generation=? AND phase='BOUND' AND terminal_serial IS NULL",(ack.serial,REASON,event_tick,_uuid(actor),_uuid(session),canonical(fields).decode(),slot,generation));require(q.rowcount==1,'missed terminal already consumed')
+            tx.execute("UPDATE slots SET state='TERMINAL',terminal_kind=?,terminal_tick=?,terminal_serial=? WHERE slot=?",(REASON,event_tick,ack.serial,slot));return ack.serial
+    def confirm_missed_capture_absence(self,slot,generation,entity,pokemon,now,saved_tick,no_owned,actual_removal,saved_absence,opaque):
+        self.capture_mode_witness(slot,generation);require(all(validhex(v,64) for v in (no_owned,actual_removal,saved_absence)),'actual no owned record, native missed original removal and persisted absence required')
+        with self._tx() as tx:
+            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon);require(r['state']=='TERMINAL' and r['mode']==CAPTURE and r['terminal_kind']=='NATIVE_CAPTURE_MISSED_RETURN' and r['terminal_tick']<saved_tick<=now,'not retained actual missed return terminal')
+            self._require_retained_stock(tx,tx.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone())
+            fields=self._context(r,now,saved_tick=saved_tick,reason='NATIVE_CAPTURE_MISSED_RETURN',terminal_serial=r['terminal_serial'],noOwnedStorageProof=no_owned,actualNativeRemovalProof=actual_removal,savedAbsenceProof=saved_absence)
+            ack=self._receipt('NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE',fields,opaque);self._spend(tx,ack,'NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE');tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
+            tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due
     def confirm_failed_capture_absence(self,slot,generation,entity,pokemon,now,saved_tick,no_owned,actual_removal,saved_absence,opaque):
         self.capture_mode_witness(slot,generation);require(all(validhex(v,64) for v in (no_owned,actual_removal,saved_absence)),'actual no owned record, native removal and persisted absence required')
         with self._tx() as tx:

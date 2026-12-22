@@ -1,0 +1,156 @@
+{
+  "schema": "origins/regional-warrior-model-review/1",
+  "geometrySHA256": "85cfd7039730975067ce5e0de9730b96cd6eb1d050fe785296c3337268ac93d0",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/frostpine_rimewood_club": {
+      "namedCuboids": 10,
+      "files": {
+        "frostpine_rimewood_club.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "frostpine_rimewood_club.json": "2c45267f8c51d7c589147c31995ca51560ade986c71a817eb0da9296af4c9344",
+        "frostpine_rimewood_club.bbmodel": "4d77e09f7839a2dfbf2f02e3f46a8411c6a065a41454bd171f2b0bddb7436b8f"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/reedlock_reedbound_maul": {
+      "namedCuboids": 11,
+      "files": {
+        "reedlock_reedbound_maul.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "reedlock_reedbound_maul.json": "e44d506599b7652ec06c86bc78d9e5d9a85a6a1010a899d9e653b33eef1bb55d",
+        "reedlock_reedbound_maul.bbmodel": "14ac5abda2b19aaf2b294e0a9092cec91dc3c72fc19836497d07a03e8d2fe90d"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/moraine_field_maul": {
+      "namedCuboids": 14,
+      "files": {
+        "moraine_field_maul.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "moraine_field_maul.json": "caf38e2f884e841b5ec65b01fb7603bde5b23a3a608d593cf245cf9b7e2b1f3d",
+        "moraine_field_maul.bbmodel": "25b3215b267220590a417e6cd1a42c8cca89753bb5bb6a07f27f195187db3203"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/fulgar_field_maul": {
+      "namedCuboids": 14,
+      "files": {
+        "fulgar_field_maul.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "fulgar_field_maul.json": "b8519053ff3a66a83cb340afc975341fe1207c25436d8d0246b536d46700294a",
+        "fulgar_field_maul.bbmodel": "55177072f2810ecb9f5b97b7d11bffa803163cdd60b5c7d77e727418310c64ac"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/blackglass_field_maul": {
+      "namedCuboids": 14,
+      "files": {
+        "blackglass_field_maul.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9",
+        "blackglass_field_maul.json": "395d9d9482f1c133935c415273085c442955c984ad36716af759908ff03e8539",
+        "blackglass_field_maul.bbmodel": "e983c642ffd841b9ab6afd5f3cb9bfc232a8bcfb9b3db3fa7acf19b7a452729b"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/iceglass_vanguard_hammer": {
+      "namedCuboids": 18,
+      "files": {
+        "iceglass_vanguard_hammer.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "iceglass_vanguard_hammer.json": "f0631ad15acfc639f9b42785472bd2b9239920acb15592c7ac81432bd93126f3",
+        "iceglass_vanguard_hammer.bbmodel": "620220d4c4c64e4f7b233f3d10cc2362405b2de6f4bbff77512053c7041a8d5b"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_hammer": {
+      "namedCuboids": 18,
+      "files": {
+        "thunderhead_vanguard_hammer.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "thunderhead_vanguard_hammer.json": "60e1921503092da6123b9f950e452ab8748ab41c472d52cb4010ed76cc7fe340",
+        "thunderhead_vanguard_hammer.bbmodel": "f11063d223e9ffafae5909748d3c8ab8ffc6cf4bef0336a6e83bbec969434b7a"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashen_vanguard_hammer": {
+      "namedCuboids": 18,
+      "files": {
+        "ashen_vanguard_hammer.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9",
+        "ashen_vanguard_hammer.json": "074a8bc9b32f3e2dc7dbbcac27aba527ca871028adf6954c2da38dbd58606112",
+        "ashen_vanguard_hammer.bbmodel": "71ebb81d483bda04b5c533d7ebe4dd09e9d2e6ac3e9e4ad16590cd11380e2b5e"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-warrior-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/frostpine_rimewood_club": {
+        "modelSHA256": "2c45267f8c51d7c589147c31995ca51560ade986c71a817eb0da9296af4c9344",
+        "elements": 10,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 10 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/reedlock_reedbound_maul": {
+        "modelSHA256": "e44d506599b7652ec06c86bc78d9e5d9a85a6a1010a899d9e653b33eef1bb55d",
+        "elements": 11,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/moraine_field_maul": {
+        "modelSHA256": "caf38e2f884e841b5ec65b01fb7603bde5b23a3a608d593cf245cf9b7e2b1f3d",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_field_maul": {
+        "modelSHA256": "b8519053ff3a66a83cb340afc975341fe1207c25436d8d0246b536d46700294a",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_field_maul": {
+        "modelSHA256": "395d9d9482f1c133935c415273085c442955c984ad36716af759908ff03e8539",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/iceglass_vanguard_hammer": {
+        "modelSHA256": "f0631ad15acfc639f9b42785472bd2b9239920acb15592c7ac81432bd93126f3",
+        "elements": 18,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_vanguard_hammer": {
+        "modelSHA256": "60e1921503092da6123b9f950e452ab8748ab41c472d52cb4010ed76cc7fe340",
+        "elements": 18,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_vanguard_hammer": {
+        "modelSHA256": "074a8bc9b32f3e2dc7dbbcac27aba527ca871028adf6954c2da38dbd58606112",
+        "elements": 18,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 18 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "310f50670887c61dde26a2e418cdd6d06f6e1596b989900be797f9375e44ff60",
+  "boardSHA256": "d70b8aa30015144e89b81da3ae12bcc740fccbb37bb1b75721aef8ad00ac09c5",
+  "offlineTests": 3,
+  "geometryFaceParity": 702,
+  "visualApproval": false
+}

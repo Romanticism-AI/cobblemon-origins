@@ -1,0 +1,39 @@
+{
+  "accessMarkers": 114,
+  "broadNewTerrainColumns": 476567,
+  "geometry": "723e9b1b9cd8981648bf96be22c3784fb0a1f083b83a43361fa53929ac586a3a",
+  "htmlSHA256": "47a5d2275fa1d80c58317bf284e66d129cd565d55b92e27526ca653833ac6f80",
+  "maxTileColumns": 243642,
+  "modeColumns": {
+    "new": 4216038,
+    "old": 1069315
+  },
+  "nativeClient": false,
+  "nativeVisualApproval": false,
+  "newWalkDestinations": 18,
+  "physicalHunts": 72,
+  "realChromium": {
+    "desktop": [
+      1280,
+      820
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "nativeMinecraftClient": false,
+    "passed": true
+  },
+  "realmCounts": {
+    "articuno": 1450178,
+    "moltres": 1403195,
+    "neutral": 17946,
+    "zapdos": 1344719
+  },
+  "regionTiles": 56,
+  "rootSpecies": 43,
+  "sourceWater": 228,
+  "visualApproval": false,
+  "visualHold": "top-level large voids and narrow inter-zone connectors remain; visual quality not approved",
+  "waypoints": 21
+}

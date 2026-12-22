@@ -20,7 +20,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     static final String P="SAFE_NATIVE_SPAWN_PREPARE",CP="SAFE_NATIVE_CAPTURE_PREPARE",B="EXACT_NATIVE_ADD_AND_LOAD",
         CLAIM="FIRST_NATIVE_ENGAGEMENT",START="ACTUAL_NATIVE_BATTLE_ACCEPTED",TERM="EXACT_NATIVE_TERMINAL",
         IDLE="NATIVE_ORIGINAL_STILL_ALIVE_IDLE",CAPTURED="EXACT_NATIVE_CAPTURE_TERMINAL",FAILED="EXACT_NATIVE_CAPTURE_FAILED",
-        MISS="MISSED_NATIVE_RETURN_PICKUP",FLUSH="NATIVE_SAVE_FLUSH",CAPTURE_FLUSH="NATIVE_CAPTURE_SAVE_FLUSH",REMOVAL="EXACT_RELEASED_ORIGINAL_REMOVAL",RESTART="EXACT_CAPTURE_RESTART_READBACK",PAID_DEBIT="EXACT_NATIVE_PAID_DEBIT";
+        MISS="MISSED_NATIVE_RETURN_PICKUP",FLUSH="NATIVE_SAVE_FLUSH",CAPTURE_FLUSH="NATIVE_CAPTURE_SAVE_FLUSH",REMOVAL="EXACT_RELEASED_ORIGINAL_REMOVAL",RESTART="EXACT_CAPTURE_RESTART_READBACK",PAID_DEBIT="EXACT_NATIVE_PAID_DEBIT",MISS_REMOVAL="EXACT_MISSED_ORIGINAL_REMOVAL";
     static final String ACK="ORIGINS-STAGE33-MODE-V2-WORKER-ACK-V1";
     private record Work(String kind,Object token){}
     private record Pending(Work work,String serial,String context,Map<String,Object> scope,Map<String,Object> fields){}
@@ -63,6 +63,11 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
         return dir!=null&&dir.isAbsolute()&&dir.equals(dir.toRealPath())&&Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS)
             &&Files.readAttributes(dir,PosixFileAttributes.class,LinkOption.NOFOLLOW_LINKS).permissions().equals(PosixFilePermissions.fromString("rwx------"));
     }
+    boolean exactScope(FiftyRegionalAdmission.Scope s){return scope.equals(s)&&!closed.get()&&!poisoned.get()&&ModeCaptureSpawnProof.key(debitKey);}
+    boolean independentNativeHostKeys(SecretKey stage,SecretKey scheduler,SecretKey ball,SecretKey ledger,SecretKey witness,SecretKey epoch){
+        return ModeCaptureSpawnProof.key(ledger)&&MessageDigest.isEqual(ledgerAck.getEncoded(),ledger.getEncoded())
+            &&ModeCaptureSpawnProof.distinct(nativeKey,regionalKey,ordinaryOutcome,captureOutcome,lifecycleAck,ledgerAck,missKey,flushKey,captureFlushKey,removalKey,restartKey,debitKey,stage,scheduler,ball,witness,epoch);
+    }
     private Map<String,Object> scopeFields(){return ModeCaptureNativeObserver.modeScope(scope);}
     public boolean submitPrepared(ModeOrdinarySpawnHost.Prepared p){return p!=null&&scopeFields().equals(p.receiptScope())&&submit(new Work(P,p));}
     public boolean submitPrepared(ModeCaptureSpawnHost.Prepared p){return p!=null&&scope.equals(p.identity().scope())&&submit(new Work(CP,p));}
@@ -77,6 +82,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     public boolean submitMiss(ModeCaptureNativeObserver.MissToken x){return x!=null&&scopeFields().equals(x.evidence().get("scope"))&&submit(new Work(MISS,x));}
     public boolean submitFlush(ModeOrdinaryNativeSaveBoundary.FlushToken x){return x!=null&&scopeFields().equals(x.receiptScope())&&submit(new Work(FLUSH,x));}
     public boolean submitPaidDebit(ModeCaptureNativeObserver.PaidDebitToken x){return ModeCaptureSpawnProof.key(debitKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(PAID_DEBIT,x));}
+    public boolean submitMissRemoval(ModeCaptureNativeObserver.MissRemovalToken x){return ModeCaptureSpawnProof.key(removalKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(MISS_REMOVAL,x));}
     public boolean submitRemoval(ModeCaptureNativeObserver.RemovalToken x){return ModeCaptureSpawnProof.key(removalKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(REMOVAL,x));}
     public boolean submitRestart(ModeCaptureNativeRestartReadback.Token x){return ModeCaptureSpawnProof.key(restartKey)&&x!=null&&scopeFields().equals(x.fields().get("scope"))&&submit(new Work(RESTART,x));}
     public boolean submitCaptureFlush(ModeCaptureNativeSaveBoundary.FlushToken x){return ModeCaptureSpawnProof.key(captureFlushKey)&&x!=null&&scopeFields().equals(x.receiptScope())&&submit(new Work(CAPTURE_FLUSH,x));}
@@ -98,7 +104,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
             var f=x.receiptFields();
             if(exactClaimSerial(c,x)&&List.of("slot","generation","entity","pokemon","actor","session","mode").stream().allMatch(k->Objects.equals(fields.get(k),f.get(k)))
                 &&f.get("now") instanceof Long t&&fields.get("now") instanceof Long start&&t>=start&&t-start<60){
-                claimedStarts.add(x);if(completedStarts.remove(x)){claimedStarts.remove(x);forget(x);}return true;
+                claimedStarts.add(x);if(completedStarts.remove(x)){claimedStarts.remove(x);forget(x);forget(c);}return true;
             }
         }return false;
     }
@@ -107,7 +113,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
     }
     public void finishBattle(ModeOrdinaryNativeBattleBridge.Started x,Object outcome){
         if(x==null||accepted(outcome)==null)return;forget(outcome);completedStarts.add(x);
-        if(claimedStarts.remove(x)){completedStarts.remove(x);forget(x);}
+        if(claimedStarts.remove(x)){completedStarts.remove(x);forget(x);forget(x.claimToken());}
     }
     /** Actual native host retirement callback only. Transport cache eviction has
      * no ledger or native mutation; persistent source/ACK file remains intact. */
@@ -134,6 +140,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
         if(x instanceof ModeCaptureNativeObserver.Token p)return p.receiptFields();
         if(x instanceof ModeCaptureNativeObserver.MissToken p)return p.evidence();
         if(x instanceof ModeCaptureNativeObserver.RemovalToken p)return p.fields();
+        if(x instanceof ModeCaptureNativeObserver.MissRemovalToken p)return p.fields();
         if(x instanceof ModeCaptureNativeObserver.PaidDebitToken p)return p.fields();
         if(x instanceof ModeCaptureNativeSaveBoundary.FlushToken p)return p.receiptFields();
         if(x instanceof ModeCaptureNativeRestartReadback.Token p)return p.fields();
@@ -193,6 +200,11 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
             if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("capture restart evidence scope unavailable");
             RenewableNativeReceiptSpool.publishModeV2Exact(evidence,x.proofSha(),envelope(RESTART,sc,f,n,null,null,null,null));
             return null; // actual restart proof still requires independent stopped export review
+        }else if(w.token instanceof ModeCaptureNativeObserver.MissRemovalToken x){
+            sc=scopeFields();f=x.fields();n=x.seal(removalKey);
+            if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("missed original removal evidence scope unavailable");
+            RenewableNativeReceiptSpool.publishModeV2Exact(evidence,x.proofSha(),envelope(MISS_REMOVAL,sc,f,n,null,null,null,null));
+            return null;
         }else if(w.token instanceof ModeCaptureNativeObserver.RemovalToken x){
             sc=scopeFields();f=x.fields();n=x.seal(removalKey);
             if(!sc.equals(f.get("scope"))||!safeDirectory(evidence))throw new IOException("capture removal evidence scope unavailable");

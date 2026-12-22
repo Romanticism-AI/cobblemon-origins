@@ -24,11 +24,12 @@ final class PrivateNativeCombatInputGate {
     }
     private interface Binding{boolean current(MinecraftServer s,class_3218 w,class_3222 a);}
     private interface Execute{Effect run(Cue cue,Phase phase,int tick);}
+    private interface Tick{boolean run(int t);}
     private static final class BoundHandler implements Handler{
         private final Skill skill;private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
-        private final Binding binding;private final Execute execute;private final Runnable retirement;
-        BoundHandler(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r){
-            skill=sk;server=s;world=w;actor=a;binding=b;execute=e;retirement=r;
+        private final Binding binding;private final Execute execute;private final Runnable retirement;private final Object controller;private final Tick tick;
+        BoundHandler(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r,Object controller,Tick tick){
+            skill=sk;server=s;world=w;actor=a;binding=b;execute=e;retirement=r;this.controller=controller;this.tick=tick;
         }
         boolean bound(MinecraftServer s,class_3218 w,class_3222 a){return server==s&&world==w&&actor==a&&binding.current(s,w,a);}
         public Skill skill(){return skill;}
@@ -40,7 +41,163 @@ final class PrivateNativeCombatInputGate {
     }
     private static Handler bind(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r){
         if(s==null||w==null||a==null||!s.method_18854()||!b.current(s,w,a))throw new IllegalArgumentException("exact private input controller binding");
-        return new BoundHandler(sk,s,w,a,b,e,r);
+        return new BoundHandler(sk,s,w,a,b,e,r,null,null);
+    }
+    private static Handler bindSouthern(Skill sk,MinecraftServer s,class_3218 w,class_3222 a,Binding b,Execute e,Runnable r,Object controller,Tick tick){
+        if(sk==null||!sk.southern()||s==null||w==null||a==null||controller==null||!s.method_18854()||!b.current(s,w,a))throw new IllegalArgumentException("exact southern input controller binding");
+        return new BoundHandler(sk,s,w,a,b,e,r,controller,tick);
+    }
+    // Exact typed southern adapters share the original per-owner scheduler and immutable cue.
+    // Distinguish armed background work from an actually settled hit/heal.
+    private static Effect southernState(Phase phase,String state,String... completed){
+        if("OFF".equals(state)||"UNKNOWN".equals(state))return Effect.UNKNOWN;
+        if("REFUSED".equals(state)||"BLOCKED".equals(state)||"NOT_READY".equals(state)||"INVALID".equals(state))return Effect.REFUSED;
+        if(phase==Phase.START)return "WINDUP".equals(state)||"AIMING".equals(state)?Effect.STARTED:Effect.UNKNOWN;
+        if(phase!=Phase.FINISH)return Effect.REFUSED;
+        if("CONSUMED".equals(state))return Effect.CONSUMED;
+        if("TELEGRAPH".equals(state)||"PLACED".equals(state)||"PINNED".equals(state)||"GATE".equals(state)||"PIT".equals(state)||"PEN".equals(state)||"MARKED".equals(state)||"LAID".equals(state))return Effect.ARMED_BACKGROUND;
+        for(String exact:completed)if(exact.equals(state))return Effect.APPLIED;
+        return Effect.UNKNOWN;
+    }
+    static Skill southernRoute(NativeDiglettArea.Skill ability){return ability==null?null:switch(ability){case RIFT->Skill.SOUTH_RIFT_SCRATCH;case AFTER->Skill.SOUTH_AFTERCUT;};}
+    static Skill southernRoute(NativeGibleArea.Skill ability){return ability==null?null:switch(ability){case DUST->Skill.SOUTH_DUST_BANK;case CROSS->Skill.SOUTH_GIBLE_CROSSCUT;};}
+    static Skill southernRoute(NativeGrowlitheArea.Skill ability){return ability==null?null:switch(ability){case TRAIL->Skill.SOUTH_TRAIL_SWEEP;case VOLLEY->Skill.SOUTH_KEEPER_VOLLEY;};}
+    static Skill southernRoute(NativeHoundourPen.Skill ability){return ability==null?null:switch(ability){case PEN->Skill.SOUTH_DUSK_PEN;};}
+    static Skill southernRoute(NativeLarvitarBraceMaul.Skill ability){return ability==null?null:switch(ability){case BRACE->Skill.SOUTH_DIRT_BRACE;case MAUL->Skill.SOUTH_ROCK_MAUL;};}
+    static Skill southernRoute(NativeLarvitarScree.Skill ability){return ability==null?null:switch(ability){case SCREE->Skill.SOUTH_SCREE_BELLOW;};}
+    static Skill southernRoute(NativeNumelPinArea.Skill ability){return ability==null?null:switch(ability){case PIN->Skill.SOUTH_MAGMA_PIN;case CHECK->Skill.SOUTH_PRESSURE_CHECK;case RELEASE->Skill.SOUTH_PRESSURE_RELEASE;};}
+    static Skill southernRoute(NativeParasPatch.Skill ability){return ability==null?null:switch(ability){case PATCH->Skill.SOUTH_SPORE_PATCH;case BLOOM->Skill.SOUTH_FUNGAL_BLOOM;};}
+    static Skill southernRoute(NativePetililWard.Skill ability){return ability==null?null:switch(ability){case AROMATIC->Skill.SOUTH_AROMATIC_GUARD;case INFUSION->Skill.SOUTH_SUNLEAF_INFUSION;};}
+    static Skill southernRoute(NativePonytaField.Skill ability){return ability==null?null:switch(ability){case HOOF->Skill.SOUTH_HOOF_SPARK;case GATE->Skill.SOUTH_TRAIL_GATE;};}
+    static Skill southernRoute(NativeSandileCrossing.Skill ability){return ability==null?null:switch(ability){case CROSS->Skill.SOUTH_CROSSING_BITE;};}
+    static Skill southernRoute(NativeSouthernChargeArea.Skill ability){return ability==null?null:switch(ability){case SALVO->Skill.SOUTH_EMBER_SALVO;case KICK->Skill.SOUTH_HEARTH_KICK;case BUBBLE->Skill.SOUTH_BUBBLE_RING;case RUSH->Skill.SOUTH_EDDY_RUSH;};}
+    static Skill southernRoute(NativeSouthernDirect.Skill ability){return ability==null?null:switch(ability){case CHOMP->Skill.SOUTH_CHOMP;case SCENT->Skill.SOUTH_SCENT_SHOT;case CAUTERIZE->Skill.SOUTH_CAUTERIZING_SHOT;case PEBBLE->Skill.SOUTH_PEBBLE_TAP;case CALL->Skill.SOUTH_CALL_QUARRY;case BOLT->Skill.SOUTH_PACK_BOLT;case GRAVEL->Skill.SOUTH_GRAVEL_FIST;case SALT_FLICK->Skill.SOUTH_SALT_FLICK;case KILN_SHOT->Skill.SOUTH_KILN_SHOT;case LEAF_DART->Skill.SOUTH_LEAF_DART;case CINDER_SHOT->Skill.SOUTH_CINDER_SHOT;case SANDILE_BITE->Skill.SOUTH_SANDILE_BITE;case ASSURANCE->Skill.SOUTH_ASSURANCE;case PECK->Skill.SOUTH_TORCHIC_PECK;case POUND->Skill.SOUTH_POLIWAG_POUND;case WATER_GUN->Skill.SOUTH_WATER_GUN;case SAND_SPIT->Skill.SOUTH_SAND_SPIT;case VULPIX_EMBER->Skill.SOUTH_VULPIX_EMBER;case LEECH_LIFE->Skill.SOUTH_LEECH_LIFE;case POLLEN_PUFF->Skill.SOUTH_POLLEN_HOSTILE;case MUD_SLAP->Skill.SOUTH_MUD_SLAP;case DIGLETT_SCRATCH->Skill.SOUTH_DIGLETT_SCRATCH;};}
+    static Skill southernRoute(NativeSouthernHealing.Skill ability){return ability==null?null:switch(ability){case RINSE->Skill.SOUTH_RINSE_STONE;case SUNLIT->Skill.SOUTH_SUNLIT_REMEDY;case POLLEN->Skill.SOUTH_POLLEN_ALLY;case STERILE->Skill.SOUTH_STERILE_MYCELIUM;};}
+    static Skill southernRoute(NativeTrapinchPit.Skill ability){return ability==null?null:switch(ability){case PIT->Skill.SOUTH_PIT_MARKER;case JAW->Skill.SOUTH_JAW_SIGNAL;case TOMB->Skill.SOUTH_SAND_TOMB;};}
+    static Skill southernRoute(NativeVulpixFire.Skill ability){return ability==null?null:switch(ability){case BRUSH->Skill.SOUTH_BRUSHFIRE;case FOX->Skill.SOUTH_FOXFIRE;};}
+    static Handler southernDiglettArea(MinecraftServer s,class_3218 w,class_3222 a,NativeDiglettArea c,NativeDiglettArea.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern DiglettArea");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeDiglettArea.Step.AIM:NativeDiglettArea.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernDiglettBurrow(MinecraftServer s,class_3218 w,class_3222 a,NativeDiglettBurrow c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_BURROW_SLIP");
+        return bindSouthern(Skill.SOUTH_BURROW_SLIP,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,(p==Phase.START?c.begin(cue,t):c.finish(cue,t)).name(),"MOVED"),c::revoke,c,null);
+    }
+    static Handler southernGibleArea(MinecraftServer s,class_3218 w,class_3222 a,NativeGibleArea c,NativeGibleArea.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern GibleArea");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeGibleArea.Step.AIM:NativeGibleArea.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernGibleEdgeLeap(MinecraftServer s,class_3218 w,class_3222 a,NativeGibleEdgeLeap c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_EDGE_LEAP");
+        return bindSouthern(Skill.SOUTH_EDGE_LEAP,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,(p==Phase.START?c.begin(cue,t):c.finish(cue,t)).name(),"MOVED","HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernGibleFissureLine(MinecraftServer s,class_3218 w,class_3222 a,NativeGibleFissureLine c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_FISSURE_LINE");
+        return bindSouthern(Skill.SOUTH_FISSURE_LINE,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.invoke(cue,t,p==Phase.START?GibleFissureLine.Step.AIM:GibleFissureLine.Step.FINISH).status().name()),c::revoke,c,c::advance);
+    }
+    static Handler southernGrowlitheArea(MinecraftServer s,class_3218 w,class_3222 a,NativeGrowlitheArea c,NativeGrowlitheArea.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern GrowlitheArea");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeGrowlitheArea.Step.AIM:NativeGrowlitheArea.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernHappinyPatchUpPATCH(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyPatchUp c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_PATCH_UP");
+        return bindSouthern(Skill.SOUTH_PATCH_UP,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeHappinyPatchUp.Step.AIM:NativeHappinyPatchUp.Step.FINISH).state().name(),"HEALED"),c::revoke,c,c::advance);
+    }
+    static Handler southernHappinyPatchUpTRIAGE(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyPatchUp c,SouthernSupportWardBank bank){
+        if(c==null||bank==null)throw new IllegalArgumentException("missing exact SOUTH_TRIAGE_WRAP");
+        return bindSouthern(Skill.SOUTH_TRIAGE_WRAP,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.triage(cue,t,p==Phase.START?NativeHappinyPatchUp.Step.AIM:NativeHappinyPatchUp.Step.FINISH,bank).state().name(),"HEALED"),c::revoke,c,c::advance);
+    }
+    static Handler southernHappinyPocket(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyPocket c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_POCKET_RECOVERY");
+        return bindSouthern(Skill.SOUTH_POCKET_RECOVERY,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.FINISH).name()),c::revoke,c,c::advance);
+    }
+    static Handler southernHoundourPen(MinecraftServer s,class_3218 w,class_3222 a,NativeHoundourPen c,NativeHoundourPen.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern HoundourPen");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeHoundourPen.Step.AIM:NativeHoundourPen.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernLarvitarBraceMaul(MinecraftServer s,class_3218 w,class_3222 a,NativeLarvitarBraceMaul c,NativeLarvitarBraceMaul.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern LarvitarBraceMaul");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeLarvitarBraceMaul.Step.AIM:NativeLarvitarBraceMaul.Step.FINISH,ability).state().name(),"BRACED","HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernLarvitarScree(MinecraftServer s,class_3218 w,class_3222 a,NativeLarvitarScree c,NativeLarvitarScree.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern LarvitarScree");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeLarvitarScree.Step.AIM:NativeLarvitarScree.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernNacliBrineDraw(MinecraftServer s,class_3218 w,class_3222 a,NativeNacliBrineDraw c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_BRINE_DRAW");
+        return bindSouthern(Skill.SOUTH_BRINE_DRAW,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.draw(cue,t,p==Phase.START?NativeNacliBrineDraw.Step.AIM:NativeNacliBrineDraw.Step.FINISH).state().name(),"DRAWN"),c::revoke,c,null);
+    }
+    static Handler southernNumelPinArea(MinecraftServer s,class_3218 w,class_3222 a,NativeNumelPinArea c,NativeNumelPinArea.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern NumelPinArea");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeNumelPinArea.Step.AIM:NativeNumelPinArea.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernParasPatch(MinecraftServer s,class_3218 w,class_3222 a,NativeParasPatch c,NativeParasPatch.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern ParasPatch");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,ability,t,p==Phase.FINISH).name(),"HEALED"),c::revoke,c,c::advance);
+    }
+    static Handler southernPetililWard(MinecraftServer s,class_3218 w,class_3222 a,NativePetililWard c,NativePetililWard.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern PetililWard");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativePetililWard.Step.AIM:NativePetililWard.Step.FINISH,ability).state().name(),"WARD"),c::revoke,c,null);
+    }
+    static Handler southernPonytaField(MinecraftServer s,class_3218 w,class_3222 a,NativePonytaField c,NativePonytaField.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern PonytaField");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativePonytaField.Step.AIM:NativePonytaField.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernSandileCrossing(MinecraftServer s,class_3218 w,class_3222 a,NativeSandileCrossing c,NativeSandileCrossing.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern SandileCrossing");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSandileCrossing.Step.AIM:NativeSandileCrossing.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernChargeArea(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernChargeArea c,NativeSouthernChargeArea.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern SouthernChargeArea");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernChargeArea.Step.AIM:NativeSouthernChargeArea.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernDirect(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernDirect c,NativeSouthernDirect.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern SouthernDirect");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernDirect.Step.AIM:NativeSouthernDirect.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernHealing(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernHealing c,NativeSouthernHealing.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern SouthernHealing");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernHealing.Step.AIM:NativeSouthernHealing.Step.FINISH,ability).state().name(),"HEALED"),c::revoke,c,t->c.advance(t,ability));
+    }
+    static Handler southernTrapinchPit(MinecraftServer s,class_3218 w,class_3222 a,NativeTrapinchPit c,NativeTrapinchPit.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern TrapinchPit");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeTrapinchPit.Step.AIM:NativeTrapinchPit.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler southernVulpixFire(MinecraftServer s,class_3218 w,class_3222 a,NativeVulpixFire c,NativeVulpixFire.Skill ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern VulpixFire");
+        var skill=southernRoute(ability);
+        if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeVulpixFire.Step.AIM:NativeVulpixFire.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
     }
     static Handler suckerPunch(MinecraftServer s,class_3218 w,class_3222 a,NativeRattataSuckerPunch c){
         if(c==null)throw new IllegalArgumentException("missing Sucker Punch");
@@ -707,7 +864,9 @@ final class PrivateNativeCombatInputGate {
     private final NativeRootBondEligibility ownership;private final Authority authority;private final PrivateCombatInputScheduler scheduler;
     private final NativeEarnedTalentLedger profiles;
     private final Object gateIdentity=new Object();
-    private boolean busy,retired;private Scope dispatchScope;
+    private boolean busy,retired;private Scope dispatchScope,backgroundScope;
+    private static final class Background{final BoundHandler handler;int last=-1;boolean ready;Background(BoundHandler h){handler=h;}}
+    private final java.util.ArrayList<Background> background=new java.util.ArrayList<>();
     private PrivateNativeCombatInputGate(MinecraftServer s,class_3218 w,class_3222 a,NativeRootBondEligibility o,Authority h,NativeEarnedTalentLedger profiles){
         server=s;world=w;actor=a;ownership=o;authority=h;this.profiles=profiles;scheduler=new PrivateCombatInputScheduler(s!=null);
     }
@@ -748,15 +907,44 @@ final class PrivateNativeCombatInputGate {
     }
     /** Opaque gate reference for the external exclusive admission owner; not an authority itself. */
     Object identity(){return gateIdentity;}
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
     /** The same authenticated native earned revision that selectable-role scope providers must return. */
     NativeEarnedTalentLedger.Revision profileRevision(int tick){return live(tick)?profiles.current(tick):null;}
+    /** Host retains only concrete typed controller families, never packet-supplied generic tick callbacks. */
+    boolean retainSouthernBackground(Handler h,int t){
+        if(!live(t)||busy||!(h instanceof BoundHandler b)||!b.skill.southern()||b.tick==null||!b.bound(server,world,actor))return false;
+        busy=true;try{var scope=scope(t);if(scope==null||!b.skill.family.equals(scope.family())||b.skill.role!=scope.role())return false;
+            if(backgroundScope!=null&&!backgroundScope.same(scope))retireBackground();backgroundScope=scope;
+            for(var old:background)if(old.handler.controller==b.controller)return old.handler.skill.family.equals(b.skill.family)&&old.handler.bound(server,world,actor);
+            if(background.size()>=16)return false;background.add(new Background(b));return true;
+        }catch(RuntimeException|LinkageError ex){close();return false;}finally{busy=false;}}
+    private void retireBackground(){
+        for(var b:background)try{b.handler.cancel();}catch(RuntimeException|LinkageError ex){retired=true;}
+        background.clear();backgroundScope=null;
+    }
+    private boolean advanceBackground(Scope s,int t){
+        if(background.isEmpty())return true;
+        if(s==null||backgroundScope==null||!backgroundScope.same(s)){retireBackground();return false;}
+        for(var b:background){
+            if(!b.handler.bound(server,world,actor)||b.last>=0&&(t<b.last||t>b.last+1)){retireBackground();return false;}
+            if(b.last==t)continue;b.last=t;b.ready=b.handler.tick.run(t);
+            if(!b.handler.bound(server,world,actor)||!live(t)||!s.same(scope(t))){retireBackground();return false;}
+        }
+        return !retired;
+    }
+    private boolean backgroundReady(BoundHandler h,int t){
+        if(h.tick==null)return !h.skill.background(); // delayed marker/effects cannot escape their tick owner
+        for(var b:background)if(b.handler.controller==h.controller)return b.last==t&&b.ready&&b.handler.bound(server,world,actor);
+        return false;
+    }
     Stage stage(Object nativeEvent,Handler handler,int t){
         if(!live(t))return new Stage(State.OFF,null);
         if(busy)return new Stage(State.BUSY,null);
         if(nativeEvent==null||!(handler instanceof BoundHandler bound)||!bound.bound(server,world,actor))return new Stage(State.INVALID,null);
         busy=true;
         try{
-            var s=scope(t);if(s==null){scheduler.advance(t,null);return new Stage(State.STALE,null);}
+            var s=scope(t);if(s==null){scheduler.advance(t,null);retireBackground();return new Stage(State.STALE,null);}
+            if(bound.skill.southern()&&(!advanceBackground(s,t)||!backgroundReady(bound,t)))return new Stage(State.STALE,null);
             var r=authority.accepted(s,nativeEvent,t);
             if(r==null||r.nativeAcceptedEvent()!=nativeEvent||!r.valid(s)||!s.same(scope(t))||!authority.stillAccepted(s,r,Phase.START,t))
                 return new Stage(State.INVALID,null);
@@ -772,7 +960,8 @@ final class PrivateNativeCombatInputGate {
         busy=true;
         try{
             var s=scope(t);
-            if(s==null){scheduler.advance(t,null);return State.STALE;}
+            if(s==null){scheduler.advance(t,null);retireBackground();return State.STALE;}
+            if(cue.request().skill().southern()&&(!advanceBackground(s,t)||!(cue.handler() instanceof BoundHandler b)||!backgroundReady(b,t))){scheduler.invalidate(cue,t);return State.STALE;}
             // Early completion never reaches a native handler or independent accepted completion callback.
             int expected=scheduler.expectedTick(cue,phase);
             if(phase!=Phase.START&&expected>=0&&t<expected)return scheduler.dispatch(cue,s,cue.request(),phase,t);
@@ -799,7 +988,7 @@ final class PrivateNativeCombatInputGate {
     void advance(int t){
         if(server==null||!server.method_18854()||busy)return;
         if(!live(t)){close();return;}
-        busy=true;try{scheduler.advance(t,scope(t));}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
+        busy=true;try{var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
     }
-    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();profiles.revoke();}}
+    void close(){if(server!=null&&server.method_18854()){retired=true;dispatchScope=null;scheduler.close();retireBackground();profiles.revoke();}}
 }

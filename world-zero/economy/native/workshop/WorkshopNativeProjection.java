@@ -87,9 +87,13 @@ final class WorkshopNativeProjection {
             if(remaining!=0)return null;
         }return out;
     }
-    static boolean valid(Plan p){return p!=null&&(LEGACY_STAGE.equals(p.stage)||PHYSICAL_STAGE.equals(p.stage))&&uuid(p.nonce)&&uuid(p.owner)&&uuid(p.world)&&uuid(p.session)&&p.revision>=0&&p.revision<Long.MAX_VALUE&&p.selected>=0&&p.selected<9&&p.grade>=1&&p.grade<=3&&RECIPES.containsKey(p.recipe)&&hash(p.beforeSha)&&hash(p.afterSha)&&hash(p.beforeProgressSha)&&hash(p.afterProgressSha)&&p.before.size()==41&&p.after.size()==41&&p.outputSlot>=0&&p.outputSlot<36;}
-    static class_1799[] prepare(Plan p,class_1799[] original,class_7225.class_7874 reg){
-        if(!valid(p)||reg==null||!p.before.equals(read(original,reg)))return null;
+    static boolean valid(Plan p){return validBase(p)&&(LEGACY_STAGE.equals(p.stage)||PHYSICAL_STAGE.equals(p.stage));}
+    static boolean validStage33(Plan p){return validBase(p)&&FinalPhysicalStageScope.GEOMETRY.equals(p.stage)&&Set.of("stormfern_wrap","reedlock_poultice","blackglass_rivet","cistern_fitting").contains(p.recipe);}
+    private static boolean validBase(Plan p){return p!=null&&uuid(p.nonce)&&uuid(p.owner)&&uuid(p.world)&&uuid(p.session)&&p.revision>=0&&p.revision<Long.MAX_VALUE&&p.selected>=0&&p.selected<9&&p.grade>=1&&p.grade<=3&&RECIPES.containsKey(p.recipe)&&hash(p.beforeSha)&&hash(p.afterSha)&&hash(p.beforeProgressSha)&&hash(p.afterProgressSha)&&p.before.size()==41&&p.after.size()==41&&p.outputSlot>=0&&p.outputSlot<36;}
+    static class_1799[] prepare(Plan p,class_1799[] original,class_7225.class_7874 reg){return valid(p)?prepareExact(p,original,reg):null;}
+    static class_1799[] prepareStage33(Plan p,class_1799[] original,class_7225.class_7874 reg){return validStage33(p)?prepareExact(p,original,reg):null;}
+    private static class_1799[] prepareExact(Plan p,class_1799[] original,class_7225.class_7874 reg){
+        if(reg==null||!p.before.equals(read(original,reg)))return null;
         try{
             var expected=orderedDebits(RECIPES.get(p.recipe),p.before,p.grade);if(expected==null||!expected.equals(p.debits))return null;
             if(p.before.get(p.outputSlot)!=null)return null;int firstFree=-1;for(int i=0;i<36;i++)if(p.before.get(i)==null){firstFree=i;break;}if(firstFree!=p.outputSlot)return null;

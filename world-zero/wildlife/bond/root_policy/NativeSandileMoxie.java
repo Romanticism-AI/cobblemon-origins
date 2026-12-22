@@ -10,7 +10,7 @@ import static origins.partybond.root.PidgeyKeenEye.*;
 
 /** OFF F082 native observed flank and independently witnessed direct ally Assurance. */
 final class NativeSandileMoxie{
-    enum Move{BITE,ASSURANCE}
+    enum Move{BITE,ASSURANCE,CROSSING}
     enum Change{NONE,CHARGE,CONSUME}
     record Target(UUID entity,UUID pokemon,PokemonEntity original){boolean same(Target b){return b!=null&&original==b.original&&entity.equals(b.entity)&&pokemon.equals(b.pokemon);}}
     private record Mark(Target target,int side,int until){}
@@ -70,7 +70,7 @@ final class NativeSandileMoxie{
             if(events.contains(hit.event())||ops.contains(hit.action())||fields.contains(hit.field().fieldKey()))return false;
             events.add(hit.event());ops.add(hit.action());fields.add(hit.field().fieldKey());if(allies.size()>=128&&!allies.containsKey(k.entity))return false;allies.put(k.entity,new Ally(k,t));return true;
         }catch(RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;}}
-    static int coefficient(Move move,boolean ally,boolean consumed){return move==null?0:(move==Move.BITE?120:ally?175:145)+(consumed?35:0);}
+    static int coefficient(Move move,boolean ally,boolean consumed){return move==null?0:(move==Move.BITE?120:move==Move.ASSURANCE&&ally?175:145)+(consumed?35:0);}
     boolean boundLedger(SouthernDirectCooldownLedger l){return l!=null&&l==ledger;}
     Plan prepare(MinecraftServer server,class_3218 world,class_3222 actor,NativeSouthernDirect.Scope s,PokemonEntity e,Move move,int t){
         if(this.server!=server||this.world!=world||this.actor!=actor||s==null||move==null||!advance(t)||busy||bound==null||!bound.same(s))return null;

@@ -1,0 +1,113 @@
+{
+  "schema": "origins/regional-tier1-hunter-rogue-model-review/1",
+  "geometrySHA256": "e902da1e8dd9395ea19f464171a7e96e4967ec9f576a4333f76e7c0a658c5204",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/frostpine_winter_bow": {
+      "namedCuboids": 11,
+      "files": {
+        "frostpine_winter_bow.png": "2409955e21c6e56f380fed7fc35b4bece67dfc816bae10c5739bac9d7809b14f",
+        "frostpine_winter_bow.json": "d0aa8c57a3e50a66347c9342d0bcb961ad480e29f677de1b0f78855a725de011",
+        "frostpine_winter_bow.bbmodel": "8e6293d738f7a258dcd48a0e3dd858ef430e669c4451ef6150d5f643e2aec872"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one resting bow; no draw animation claim"
+    },
+    "origins_equipment:moltres/ashford_ashwood_bow": {
+      "namedCuboids": 11,
+      "files": {
+        "ashford_ashwood_bow.png": "4c254c879928de2a306db7359a2cabf8e28d03bb93e66ee7eb7d6650f655a24f",
+        "ashford_ashwood_bow.json": "7231fa1120a0099451edd07866895b2936b66af2fdf09507220f7fd108edaf53",
+        "ashford_ashwood_bow.bbmodel": "5f27d783bff679c6ea28cd2a3e73bba664769664ac89228a8319ab3afd1bf469"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one resting bow; no draw animation claim"
+    },
+    "origins_equipment:articuno/frostpine_needle_knife": {
+      "namedCuboids": 10,
+      "files": {
+        "frostpine_needle_knife.png": "2409955e21c6e56f380fed7fc35b4bece67dfc816bae10c5739bac9d7809b14f",
+        "frostpine_needle_knife.json": "815f4523f67eef7c0f1b8aa0a90a9740316b641e1ff79c871f6e7005f47fb217",
+        "frostpine_needle_knife.bbmodel": "020431eec4f9c28802345092d068e7bdf8dce6508693ae4a418fda580fb9b81d"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:zapdos/reedlock_bramble_knives": {
+      "namedCuboids": 10,
+      "files": {
+        "reedlock_bramble_knives.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9",
+        "reedlock_bramble_knives.json": "fcc81b9b45bc3e9e8741f2bad083d8b29577f9934f390b49c483f3121c5039ce",
+        "reedlock_bramble_knives.bbmodel": "bd45a9bed2241ef76322d53fbb43d23e8d7f05250d3d9d319528cf7c2b01f6c8"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:moltres/ashford_flint_knives": {
+      "namedCuboids": 11,
+      "files": {
+        "ashford_flint_knives.png": "4c254c879928de2a306db7359a2cabf8e28d03bb93e66ee7eb7d6650f655a24f",
+        "ashford_flint_knives.json": "7629ac4538cff16f77e93f7578a1be322a4354d2cfb80fbf5a08c4c4872266be",
+        "ashford_flint_knives.bbmodel": "72e395dddd14bd2e735ad47e8162c43637631ed17eb43604649942243a57c83b"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier1-hunter-rogue-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/frostpine_winter_bow": {
+        "modelSHA256": "d0aa8c57a3e50a66347c9342d0bcb961ad480e29f677de1b0f78855a725de011",
+        "elements": 11,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_ashwood_bow": {
+        "modelSHA256": "7231fa1120a0099451edd07866895b2936b66af2fdf09507220f7fd108edaf53",
+        "elements": 11,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/frostpine_needle_knife": {
+        "modelSHA256": "815f4523f67eef7c0f1b8aa0a90a9740316b641e1ff79c871f6e7005f47fb217",
+        "elements": 10,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 10 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/reedlock_bramble_knives": {
+        "modelSHA256": "fcc81b9b45bc3e9e8741f2bad083d8b29577f9934f390b49c483f3121c5039ce",
+        "elements": 10,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 10 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_flint_knives": {
+        "modelSHA256": "7629ac4538cff16f77e93f7578a1be322a4354d2cfb80fbf5a08c4c4872266be",
+        "elements": 11,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 11 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "6d2d2a138a10c5d1c410c021271683d9de772d1990007980f11081ddfce8ff47",
+  "boardSHA256": "156162193c00a4ed6e4167890e76d464e9c81ce7b6f2caa2cd0f5e7ed51ec67a",
+  "offlineTests": 3,
+  "geometryFaceParity": 318,
+  "visualApproval": false
+}

@@ -1,0 +1,1450 @@
+{
+  "activation": false,
+  "actualNativeBattle": false,
+  "actualNativeClient": false,
+  "approval": false,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "cobblemonSha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "developmentSelected": true,
+  "schema": "origins/stage33-guardian-development-selection/1",
+  "showdownSha256": "19fd277e25b32f23d58c00341e8608c77929ba989a273fb82f9815b2153036d1",
+  "sites": [
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Swinub senses movement through moraine snow; Snorunt scouts ice pockets.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 3,
+      "name": "Rime Watch",
+      "offlineCoverage": {
+        "firstBothDirectWins": 695,
+        "firstTrials": 816,
+        "holdoutBothDirectWins": 2902,
+        "holdoutTrials": 3264,
+        "limitedNaturalRoots": [
+          "F003",
+          "F007"
+        ]
+      },
+      "pairChoice": {
+        "basic": "tackle",
+        "opening": "odorsleuth",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "signature": "powdersnow",
+        "signatureRhythm": 4,
+        "support": "astonish"
+      },
+      "pairProfile": [
+        {
+          "ability": "oblivious",
+          "baseScale": 1.1,
+          "level": 5,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "tackle",
+              35
+            ],
+            [
+              "powdersnow",
+              25
+            ],
+            [
+              "odorsleuth",
+              40
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 0.4,
+            "width": 0.7
+          },
+          "role": "guardian",
+          "root": "F028",
+          "seat": [
+            -1772,
+            81,
+            -1056
+          ],
+          "sourceSpeciesSha256": "b8d3f024d3cc40b359687789262f76e749f18d3538180bca30031a57803d9bee",
+          "species": "cobblemon:swinub"
+        },
+        {
+          "ability": "innerfocus",
+          "baseScale": 0.85,
+          "level": 2,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "astonish",
+              15
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 1,
+            "width": 1
+          },
+          "role": "support",
+          "root": "F024",
+          "seat": [
+            -1767,
+            81,
+            -1056
+          ],
+          "sourceSpeciesSha256": "ed44a0b3d3073d349a730e76f9eaa553c9f458b6ad4584e8424923816fbed464",
+          "species": "cobblemon:snorunt"
+        }
+      ],
+      "pairProfileManifest": "moraine-stage33-rime-watch-profile-review.json",
+      "pairProfileManifestSha256": "c61e2b2bd527a75de1f69818c0a40f4fac3d435bdc5f9a4e916f94746250c308",
+      "regionalEgg": false,
+      "site": "moraine",
+      "soloRule": "retain existing native solo geometry and reviewed stock candidate; independent simulation/accessibility and native exact scope required",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Poliwag regulates the shallow sluice; Lotad shelters in still reed pools.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 3,
+      "name": "Reed Current",
+      "offlineCoverage": {
+        "all38OrdinaryPositiveInHoldout": true,
+        "firstBothDirectWins": 1680,
+        "firstTrials": 1824,
+        "holdoutBothDirectWins": 3339,
+        "holdoutTrials": 3648,
+        "magikarpUnresolved": true
+      },
+      "pairChoice": {
+        "move": "watersport",
+        "role": "guardian",
+        "turn": 1
+      },
+      "pairProfile": [
+        {
+          "ability": "damp",
+          "baseScale": 0.8,
+          "level": 3,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "bubble",
+              30
+            ],
+            [
+              "watersport",
+              15
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 0.8,
+            "width": 0.6
+          },
+          "role": "guardian",
+          "root": "F088",
+          "seat": [
+            1499,
+            69,
+            673
+          ],
+          "sourceSpeciesSha256": "500f4fb942bb1d1aee96bfcfb04d63892a860cd5ab596c28884ce8c44f43250d",
+          "species": "cobblemon:poliwag"
+        },
+        {
+          "ability": "raindish",
+          "baseScale": 0.9,
+          "level": 2,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "astonish",
+              15
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 0.6,
+            "width": 0.9
+          },
+          "role": "support",
+          "root": "F045",
+          "seat": [
+            1502,
+            69,
+            668
+          ],
+          "sourceSpeciesSha256": "14db0ae03204c7c71eb1cb17628b60592c3ce62c949544a39734c92753e5a183",
+          "species": "cobblemon:lotad"
+        }
+      ],
+      "pairProfileManifest": "reedglass-stage33-reed-current-profile-review.json",
+      "pairProfileManifestSha256": "1ae6190e737c56d6135de77685550759c3fb5004dbfb7aa3ef36ad18534a38f8",
+      "regionalEgg": false,
+      "site": "reedglass",
+      "soloRule": "retain existing native solo geometry and reviewed stock candidate; independent simulation/accessibility and native exact scope required",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Numel thrives above buried vents; Sandile patrols loose ash.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 3,
+      "name": "Warm Ash",
+      "offlineCoverage": {
+        "firstBothDirectWins": 613,
+        "firstTrials": 744,
+        "holdoutBothDirectWins": 2398,
+        "holdoutTrials": 2976,
+        "limitedNaturalRoots": [
+          "F003"
+        ]
+      },
+      "pairChoice": {
+        "basic": "tackle",
+        "opening": "growl",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "signature": "ember",
+        "signatureRhythm": 4,
+        "support": "rage"
+      },
+      "pairProfile": [
+        {
+          "ability": "oblivious",
+          "baseScale": 0.9,
+          "level": 5,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "tackle",
+              35
+            ],
+            [
+              "ember",
+              25
+            ],
+            [
+              "growl",
+              40
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 1,
+            "width": 1
+          },
+          "role": "guardian",
+          "root": "F078",
+          "seat": [
+            -1695,
+            95,
+            1248
+          ],
+          "sourceSpeciesSha256": "bfe8f67c781a5ac766309aeed144964c9fab384e57882d75a48072d97f1723a6",
+          "species": "cobblemon:numel"
+        },
+        {
+          "ability": "moxie",
+          "baseScale": 0.8,
+          "level": 2,
+          "loadedActualBodyMustFit": true,
+          "moves": [
+            [
+              "rage",
+              20
+            ]
+          ],
+          "nativeHitbox": {
+            "fixed": false,
+            "height": 0.6,
+            "width": 0.9
+          },
+          "role": "support",
+          "root": "F082",
+          "seat": [
+            -1695,
+            95,
+            1243
+          ],
+          "sourceSpeciesSha256": "a2059f74168c7feed829db290d5dd6df3642225b1dd91a5f05b57bab6a0763df",
+          "species": "cobblemon:sandile"
+        }
+      ],
+      "pairProfileManifest": "cinderline-stage33-warm-ash-profile-review.json",
+      "pairProfileManifestSha256": "a8d15020b1a15d0037e629ce0363b7e38fab8a320351575032c25b7276323abd",
+      "regionalEgg": false,
+      "site": "cinderline",
+      "soloRule": "retain existing native solo geometry and reviewed stock candidate; independent simulation/accessibility and native exact scope required",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Snorunt guards the frozen relay; Swinub traverses the drift edges.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 6,
+      "name": "Relay Frostwarden",
+      "offlineCoverage": {
+        "bothDirectWins": 761,
+        "perRoot": {
+          "F001": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F006": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F007": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F008": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F009": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F010": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F011": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F012": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F013": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F014": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F015": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F016": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F017": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F018": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F019": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F020": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F021": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F022": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F023": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F024": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F025": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F026": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F027": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F028": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F029": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F030": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F031": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F032": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F087": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F088": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F089": {
+            "qualified": 24,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "68c0454c8bcb02b6b0973927d641575b8ca9c4aee35b834a4b3b5692dccdd12d",
+        "seedStart": 1301,
+        "seeds": 4,
+        "trials": 816
+      },
+      "pairChoice": {
+        "basic": "astonish",
+        "opening": "leer",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 3,
+        "signature": "powdersnow",
+        "supportBasic": "tackle"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "innerfocus",
+          "level": 6,
+          "moves": [
+            "astonish",
+            "powdersnow",
+            "leer"
+          ],
+          "species": "Snorunt"
+        },
+        "support": {
+          "ability": "oblivious",
+          "level": 4,
+          "moves": [
+            "tackle"
+          ],
+          "species": "Swinub"
+        }
+      },
+      "regionalEgg": false,
+      "site": "iceglass",
+      "soloRule": "existing solo fallback; separate stock profile and no support",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Magnemite maintains copper induction machinery; Lotad shelters in runoff pools.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 6,
+      "name": "Induction Sentinel",
+      "offlineCoverage": {
+        "bothDirectWins": 768,
+        "perRoot": {
+          "F001": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 14,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F006": {
+            "qualified": 19,
+            "trials": 24
+          },
+          "F033": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F034": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F035": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F036": {
+            "qualified": 14,
+            "trials": 16
+          },
+          "F037": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F038": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F039": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F040": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F041": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F042": {
+            "qualified": 16,
+            "trials": 24
+          },
+          "F043": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F044": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F045": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F046": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F047": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F048": {
+            "qualified": 19,
+            "trials": 24
+          },
+          "F049": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F050": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F051": {
+            "qualified": 19,
+            "trials": 24
+          },
+          "F052": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F053": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F054": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F055": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F056": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F057": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F058": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F059": {
+            "qualified": 16,
+            "trials": 24
+          },
+          "F060": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F061": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F062": {
+            "qualified": 14,
+            "trials": 24
+          },
+          "F087": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F088": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F090": {
+            "qualified": 20,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "1781de26cf3e37da95720e81ac824b6e324185064312cadeca968ff2f84b9255",
+        "seedStart": 1901,
+        "seeds": 4,
+        "trials": 912
+      },
+      "pairChoice": {
+        "basic": "tackle",
+        "opening": null,
+        "openingTurn": 0,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "thundershock",
+        "supportBasic": "astonish"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "magnetpull",
+          "level": 7,
+          "moves": [
+            "tackle",
+            "thundershock"
+          ],
+          "species": "Magnemite"
+        },
+        "support": {
+          "ability": "raindish",
+          "level": 3,
+          "moves": [
+            "astonish"
+          ],
+          "species": "Lotad"
+        }
+      },
+      "regionalEgg": false,
+      "site": "fulgar",
+      "soloRule": "existing solo fallback; separate stock profile and no support",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Rhyhorn holds the hoist approach; Numel grazes warm cinder ledges.",
+      "minimumOriginalPlayers": 1,
+      "minimumPlayerLevel": 6,
+      "name": "Obsidian Hauler",
+      "offlineCoverage": {
+        "bothDirectWins": 519,
+        "perRoot": {
+          "F001": {
+            "qualified": 10,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 8,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 10,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F006": {
+            "qualified": 10,
+            "trials": 24
+          },
+          "F063": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F064": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F065": {
+            "qualified": 12,
+            "trials": 24
+          },
+          "F066": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F067": {
+            "qualified": 8,
+            "trials": 24
+          },
+          "F068": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F069": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F070": {
+            "qualified": 19,
+            "trials": 24
+          },
+          "F071": {
+            "qualified": 12,
+            "trials": 24
+          },
+          "F072": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F073": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F074": {
+            "qualified": 8,
+            "trials": 24
+          },
+          "F075": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F076": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F077": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F078": {
+            "qualified": 13,
+            "trials": 24
+          },
+          "F079": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F080": {
+            "qualified": 12,
+            "trials": 24
+          },
+          "F081": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F082": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F083": {
+            "qualified": 8,
+            "trials": 24
+          },
+          "F084": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F085": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F086": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F089": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F090": {
+            "qualified": 8,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "1781de26cf3e37da95720e81ac824b6e324185064312cadeca968ff2f84b9255",
+        "seedStart": 1901,
+        "seeds": 4,
+        "trials": 744
+      },
+      "pairChoice": {
+        "basic": "tackle",
+        "opening": "tailwhip",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "smackdown",
+        "supportBasic": "tackle"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "lightningrod",
+          "level": 6,
+          "moves": [
+            "tackle",
+            "smackdown",
+            "tailwhip"
+          ],
+          "species": "Rhyhorn"
+        },
+        "support": {
+          "ability": "oblivious",
+          "level": 2,
+          "moves": [
+            "tackle"
+          ],
+          "species": "Numel"
+        }
+      },
+      "regionalEgg": false,
+      "site": "blackglass",
+      "soloRule": "existing solo fallback; separate stock profile and no support",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Sneasel stalks the ridge in snow; Snorunt guards the approach.",
+      "minimumOriginalPlayers": 2,
+      "minimumPlayerLevel": 10,
+      "name": "Whiteout Stalker",
+      "offlineCoverage": {
+        "bothDirectWins": 701,
+        "perRoot": {
+          "F001": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 13,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F006": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F007": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F008": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F009": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F010": {
+            "qualified": 16,
+            "trials": 24
+          },
+          "F011": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F012": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F013": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F014": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F015": {
+            "qualified": 16,
+            "trials": 24
+          },
+          "F016": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F017": {
+            "qualified": 13,
+            "trials": 16
+          },
+          "F018": {
+            "qualified": 18,
+            "trials": 24
+          },
+          "F019": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F020": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F021": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F022": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F023": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F024": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F025": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F026": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F027": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F028": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F029": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F030": {
+            "qualified": 15,
+            "trials": 24
+          },
+          "F031": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F032": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F087": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F088": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F089": {
+            "qualified": 24,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "1781de26cf3e37da95720e81ac824b6e324185064312cadeca968ff2f84b9255",
+        "seedStart": 1901,
+        "seeds": 4,
+        "trials": 816
+      },
+      "pairChoice": {
+        "basic": "scratch",
+        "opening": "leer",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "feintattack",
+        "supportBasic": "astonish"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "innerfocus",
+          "level": 10,
+          "moves": [
+            "scratch",
+            "feintattack",
+            "leer"
+          ],
+          "species": "Sneasel"
+        },
+        "support": {
+          "ability": "innerfocus",
+          "level": 6,
+          "moves": [
+            "astonish"
+          ],
+          "species": "Snorunt"
+        }
+      },
+      "regionalEgg": true,
+      "site": "whiteout",
+      "soloRule": "no solo capstone; exact two original independent returns and egg contact",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Luxray watches exposed ridges; Magnemite feeds on the energized array.",
+      "minimumOriginalPlayers": 2,
+      "minimumPlayerLevel": 10,
+      "name": "Storm Array Warden",
+      "offlineCoverage": {
+        "bothDirectWins": 796,
+        "perRoot": {
+          "F001": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 15,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F006": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F033": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F034": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F035": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F036": {
+            "qualified": 15,
+            "trials": 16
+          },
+          "F037": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F038": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F039": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F040": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F041": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F042": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F043": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F044": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F045": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F046": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F047": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F048": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F049": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F050": {
+            "qualified": 9,
+            "trials": 24
+          },
+          "F051": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F052": {
+            "qualified": 13,
+            "trials": 24
+          },
+          "F053": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F054": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F055": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F056": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F057": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F058": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F059": {
+            "qualified": 21,
+            "trials": 24
+          },
+          "F060": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F061": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F062": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F087": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F088": {
+            "qualified": 20,
+            "trials": 24
+          },
+          "F090": {
+            "qualified": 17,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "1781de26cf3e37da95720e81ac824b6e324185064312cadeca968ff2f84b9255",
+        "seedStart": 1901,
+        "seeds": 4,
+        "trials": 912
+      },
+      "pairChoice": {
+        "basic": "tackle",
+        "opening": "charge",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "thundershock",
+        "supportBasic": "tackle"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "rivalry",
+          "level": 10,
+          "moves": [
+            "tackle",
+            "thundershock",
+            "charge"
+          ],
+          "species": "Luxray"
+        },
+        "support": {
+          "ability": "magnetpull",
+          "level": 6,
+          "moves": [
+            "tackle"
+          ],
+          "species": "Magnemite"
+        }
+      },
+      "regionalEgg": true,
+      "site": "thunderhead",
+      "soloRule": "no solo capstone; exact two original independent returns and egg contact",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    },
+    {
+      "activation": false,
+      "approval": false,
+      "developmentSelected": true,
+      "ecology": "Camerupt embodies the caldera heat; Numel shelters against the lava-facing apron.",
+      "minimumOriginalPlayers": 2,
+      "minimumPlayerLevel": 10,
+      "name": "Ashen Crown Keeper",
+      "offlineCoverage": {
+        "bothDirectWins": 659,
+        "perRoot": {
+          "F001": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F002": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F003": {
+            "qualified": 0,
+            "trials": 24
+          },
+          "F004": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F005": {
+            "qualified": 16,
+            "trials": 16
+          },
+          "F006": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F063": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F064": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F065": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F066": {
+            "qualified": 14,
+            "trials": 24
+          },
+          "F067": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F068": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F069": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F070": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F071": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F072": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F073": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F074": {
+            "qualified": 13,
+            "trials": 24
+          },
+          "F075": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F076": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F077": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F078": {
+            "qualified": 17,
+            "trials": 24
+          },
+          "F079": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F080": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F081": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F082": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F083": {
+            "qualified": 19,
+            "trials": 24
+          },
+          "F084": {
+            "qualified": 22,
+            "trials": 24
+          },
+          "F085": {
+            "qualified": 23,
+            "trials": 24
+          },
+          "F086": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F089": {
+            "qualified": 24,
+            "trials": 24
+          },
+          "F090": {
+            "qualified": 18,
+            "trials": 24
+          }
+        },
+        "rawReportSha256": "68c0454c8bcb02b6b0973927d641575b8ca9c4aee35b834a4b3b5692dccdd12d",
+        "seedStart": 1301,
+        "seeds": 4,
+        "trials": 744
+      },
+      "pairChoice": {
+        "basic": "ember",
+        "opening": "growl",
+        "openingTurn": 1,
+        "pressureRhythm": 3,
+        "rhythm": 4,
+        "signature": "flameburst",
+        "supportBasic": "tackle"
+      },
+      "pairGeometryManifestSha256": "cd2d52ad92b1693426a4cf3f20204461dd5ab0f7e0d75ae4cde488f96b7ab12d",
+      "pairProfile": {
+        "guardian": {
+          "ability": "solidrock",
+          "level": 10,
+          "moves": [
+            "ember",
+            "flameburst",
+            "growl"
+          ],
+          "species": "Camerupt"
+        },
+        "support": {
+          "ability": "oblivious",
+          "level": 5,
+          "moves": [
+            "tackle"
+          ],
+          "species": "Numel"
+        }
+      },
+      "regionalEgg": true,
+      "site": "ashencrown",
+      "soloRule": "no solo capstone; exact two original independent returns and egg contact",
+      "unresolved": "review limited natural moves, weaker roots, actual class effects and authenticated solo/duo before activation"
+    }
+  ],
+  "worldGeometrySha256": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e"
+}

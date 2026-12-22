@@ -86,4 +86,7 @@ final class NativeDiglettBurrow{
  boolean still(Sand a,NativeSouthernDirect.Scope s,int t){return a!=null&&a.equals(snapshot(server,world,actor,s,t));}
  boolean consume(Sand a,NativeSouthernDirect.Scope s,int t){if(a==null||!a.active||!still(a,s,t))return false;charge=false;spent=exit;return true;}
  private void retire(){retired=true;pending=null;exit=null;exitCue=null;credited=null;spent=null;charge=false;}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retire();}}
 }

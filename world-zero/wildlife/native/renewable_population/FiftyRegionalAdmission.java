@@ -32,6 +32,8 @@ public final class FiftyRegionalAdmission {
    private final Map<String,Object> fields;private final byte[] stageKeyDigest,schedulerKeyDigest;
    private Gate(Map<String,Object> f,SecretKey stageKey,SecretKey schedulerKey)throws GeneralSecurityException{fields=Map.copyOf(f);var sha=MessageDigest.getInstance("SHA-256");stageKeyDigest=sha.digest(stageKey.getEncoded());schedulerKeyDigest=sha.digest(schedulerKey.getEncoded());}
    public byte[] payload(){return canonical(fields);}
+   int issuedLevel(){return (Integer)fields.get("characterLevel");}
+   String issuedRealm(){return (String)fields.get("realm");}
    /** Separate mode-v2 regional wire from the same proven native observation.
     * The original V1 gate bytes and signatures remain unchanged. */
    byte[] modeV2Payload(){

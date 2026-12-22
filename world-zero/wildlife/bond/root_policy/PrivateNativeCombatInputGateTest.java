@@ -4,7 +4,29 @@ public final class PrivateNativeCombatInputGateTest{
     public static void main(String[] ignored)throws Exception{
         var c=PrivateNativeCombatInputGate.candidateOnly(false,null,null,null,null,null,null);
         if(c.stage(new Object(),null,0).state()!=State.OFF||c.dispatch(null,Phase.START,0)!=State.OFF
-            ||c.dispatchWitness(new Object(),Skill.SHELL_GUARD,Phase.START,0)||c.profileRevision(0)!=null)throw new AssertionError();
+            ||c.dispatchWitness(new Object(),Skill.SHELL_GUARD,Phase.START,0)||c.profileRevision(0)!=null||c.retainSouthernBackground(null,0))throw new AssertionError();
+        var mapped=new java.util.HashSet<Skill>();
+        for(var k:NativeSouthernDirect.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeGibleArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeGrowlitheArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeHoundourPen.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeLarvitarBraceMaul.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeLarvitarScree.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeSouthernHealing.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeNumelPinArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativePetililWard.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativePonytaField.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeSandileCrossing.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeSouthernChargeArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeTrapinchPit.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeVulpixFire.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeParasPatch.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        for(var k:NativeDiglettArea.Skill.values()){var sk=PrivateNativeCombatInputGate.southernRoute(k);if(sk==null||sk.windup!=k.cast||!mapped.add(sk))throw new AssertionError();}
+        if(mapped.size()!=55)throw new AssertionError("native southern enum routes: "+mapped.size());
+        try{PrivateNativeCombatInputGate.southernDirect(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeCombatInputGate.southernParasPatch(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        try{PrivateNativeCombatInputGate.southernHappinyPatchUpTRIAGE(null,null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
+        if(Skill.SOUTH_CHOMP.windup!=5||Skill.SOUTH_CHOMP.role!=Role.ROGUE||Skill.SOUTH_FOXFIRE.windup!=12||!Skill.SOUTH_FOXFIRE.background()||Skill.SOUTH_BURROW_SLIP.background())throw new AssertionError();
         try{PrivateNativeCombatInputGate.shellGuard(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeCombatInputGate.tideSlide(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}
         try{PrivateNativeCombatInputGate.braveStance(null,null,null,null);throw new AssertionError();}catch(IllegalArgumentException expected){}

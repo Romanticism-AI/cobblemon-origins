@@ -9,7 +9,7 @@ import static origins.partybond.root.PidgeyKeenEye.*;
 
 /** OFF F077 Nacli Rinse Stone and F079 Petilil Sunlit Remedy; native capped heal and shared effective-combat grain. */
 final class NativeSouthernHealing{
-    enum Skill{RINSE(NativeSouthernDirect.Family.NACLI,6,120,11,SouthernDirectCooldownLedger.Lane.RINSE_STONE),SUNLIT(NativeSouthernDirect.Family.PETILIL,10,160,10,SouthernDirectCooldownLedger.Lane.SUNLIT_REMEDY),POLLEN(NativeSouthernDirect.Family.PARAS,7,140,12,SouthernDirectCooldownLedger.Lane.POLLEN_PUFF);
+    enum Skill{RINSE(NativeSouthernDirect.Family.NACLI,6,120,11,SouthernDirectCooldownLedger.Lane.RINSE_STONE),SUNLIT(NativeSouthernDirect.Family.PETILIL,10,160,10,SouthernDirectCooldownLedger.Lane.SUNLIT_REMEDY),POLLEN(NativeSouthernDirect.Family.PARAS,7,140,12,SouthernDirectCooldownLedger.Lane.POLLEN_PUFF),STERILE(NativeSouthernDirect.Family.PARAS,11,300,10,SouthernDirectCooldownLedger.Lane.STERILE_MYCELIUM);
         final NativeSouthernDirect.Family family;final int cast,cd,range;final SouthernDirectCooldownLedger.Lane lane;
         Skill(NativeSouthernDirect.Family f,int c,int d,int r,SouthernDirectCooldownLedger.Lane l){family=f;cast=c;cd=d;range=r;lane=l;}}
     enum Step{AIM,FINISH}
@@ -18,7 +18,7 @@ final class NativeSouthernHealing{
     record Party(Object party,Object revision,boolean known){boolean valid(){return revision!=null&&known;}boolean same(Party p){return p!=null&&valid()&&p.valid()&&party==p.party&&revision==p.revision;}}
     record Target(class_3222 actor,Object session,Object life,Object room,Object party,Object revision,Object consent,boolean consenting){}
     record Power(Object evaluator,int milliH){boolean valid(){return evaluator!=null&&milliH>0&&milliH<=1_000_000;}boolean same(Power p){return p!=null&&valid()&&p.valid()&&evaluator==p.evaluator&&milliH==p.milliH;}}
-    record Receipt(Object observer,Object operation,Object cue,NativeSouthernDirect.Scope owner,Target target,int tick,float before,float after,float max,float grant,boolean noExtraProc){}
+    record Receipt(Object observer,Object operation,Object cue,NativeSouthernDirect.Scope owner,Target target,int tick,float before,float after,float max,float grant,boolean noExtraProc,class_1293 removed){}
     static final class GrainHeal{
         private final class_3222 owner,target;private final Object op;private final int tick;private final float before,after;
         private GrainHeal(class_3222 owner,class_3222 target,Object op,int t,float before,float after){this.owner=owner;this.target=target;this.op=op;tick=t;this.before=before;this.after=after;}
@@ -30,7 +30,10 @@ final class NativeSouthernHealing{
         class_3222 owner(){return owner;}class_3222 target(){return target;}Object operation(){return op;}int tick(){return tick;}int milliH(){return milliH;}float before(){return before;}float after(){return after;}float max(){return max;}
         boolean effective(){return before>0&&after>before&&after<=max&&Float.isFinite(before)&&Float.isFinite(after)&&Float.isFinite(max);}
     }
-    record Pending(NativeSouthernDirect.Scope scope,Target target,Party party,Object cue,Skill skill,Object ownerConnection,Object targetConnection,int due,boolean criticalAtAim){}
+    record Pending(NativeSouthernDirect.Scope scope,Target target,Party party,Object cue,Skill skill,Object ownerConnection,Object targetConnection,int due,boolean criticalAtAim,NativeParasPatch.Share patch){}
+    record Origin(UUID id,Object evaluator,boolean ordinary,boolean removable,boolean scripted){boolean valid(){return id!=null&&!id.equals(new UUID(0,0))&&evaluator!=null;}boolean same(Origin o){return o!=null&&valid()&&o.valid()&&id.equals(o.id)&&evaluator==o.evaluator&&ordinary==o.ordinary&&removable==o.removable&&scripted==o.scripted;}}
+    record Effect(class_6880<class_1291> type,class_1293 instance,class_2487 serialized,String key,Origin origin,boolean eligible){}
+    record Statuses(List<Effect> all,Effect remove){}
     interface Authority{
         NativeSouthernDirect.Scope current(MinecraftServer s,class_3218 w,class_3222 p,int t);
         Party party(NativeSouthernDirect.Scope s,int t);
@@ -40,7 +43,11 @@ final class NativeSouthernHealing{
         Power power(NativeSouthernDirect.Scope s,int t);
         Object reserveHeal(NativeSouthernDirect.Scope s,Target target,Object cue,int t,float grant);
         boolean stillReserved(Object operation,int t);
-        Receipt settled(NativeSouthernDirect.Scope s,Target target,Object cue,Object operation,int tick,float before,float after,float max,float grant);
+        Receipt settled(NativeSouthernDirect.Scope s,Target target,Object cue,Object operation,int tick,float before,float after,float max,float grant,class_1293 removed);
+        NativeParasPatch patch(NativeSouthernDirect.Scope s,int t);
+        boolean exactPatch(NativeSouthernDirect.Scope s,NativeParasPatch patch,int t);
+        Origin slowOrigin(NativeSouthernDirect.Scope s,Target target,class_1293 instance,int t);
+        Object reserveSterile(NativeSouthernDirect.Scope s,Target target,Object cue,int tick,float grant,class_1293 remove);
         PetililNativeGrainBank grains(NativeSouthernDirect.Scope s,int t);
         NativeParasMycelium mycelium(NativeSouthernDirect.Scope s,int t);
     }
@@ -65,7 +72,7 @@ final class NativeSouthernHealing{
         try{var s=authority.current(server,world,priest,t);if(!owner(s,k,t)){clear();return false;}
             if(bound==null||!bound.same(s)||boundConnection!=priest.field_13987||last>=0&&(t<last||t>last+1)){clear();bound=s;boundConnection=priest.field_13987;}last=t;
             if(k==Skill.SUNLIT){var g=direct==null?null:direct.sharedGrains(server,world,priest,s,t);if(g==null||authority.grains(s,t)!=g||grainBank!=null&&grainBank!=g||!g.bind(s,priest,world,ledger,t)){clear();return false;}grainBank=g;}
-            if(k==Skill.POLLEN){var m=authority.mycelium(s,t);if(direct==null||!direct.boundLedger(server,world,priest,ledger)||m==null||!m.boundLedger(ledger)||mycelium!=null&&mycelium!=m||!m.advance(t)){clear();return false;}mycelium=m;}
+            if(k==Skill.POLLEN||k==Skill.STERILE){var m=authority.mycelium(s,t);if(direct==null||!direct.boundLedger(server,world,priest,ledger)||m==null||!m.boundLedger(ledger)||mycelium!=null&&mycelium!=m||!m.advance(t)){clear();return false;}mycelium=m;}
             return owner(s,k,t);
         }catch(RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;}}
     private static boolean same(Target a,Target b){return a!=null&&b!=null&&a.actor==b.actor&&a.session==b.session&&a.life==b.life&&a.room==b.room&&a.party==b.party&&a.revision==b.revision&&a.consent==b.consent&&a.consenting==b.consenting;}
@@ -87,8 +94,20 @@ final class NativeSouthernHealing{
         }
         return (a.actor==priest||world.method_17742(new class_3959(priest.method_33571(),a.actor.method_33571(),class_3959.class_3960.field_17558,class_3959.class_242.field_1348,priest)).method_17783()==class_239.class_240.field_1333)&&e.equals(v(priest.method_33571()))&&q.equals(v(a.actor.method_33571()));}
     static boolean critical(float hp,float max){return Float.isFinite(hp)&&Float.isFinite(max)&&hp>0&&max>0&&(double)hp<.4d*max;}
-    static int pct(Skill k,boolean low){return k==Skill.RINSE?85:k==Skill.SUNLIT?low?115:95:k==Skill.POLLEN?100:0;}
+    static int pct(Skill k,boolean low){return k==Skill.RINSE?85:k==Skill.SUNLIT?low?115:95:k==Skill.POLLEN?100:k==Skill.STERILE?55:0;}
     static int amount(int milliH,int missing,Skill k,boolean low){return milliH<=0||milliH>1_000_000||missing<=0?0:(int)Math.min(missing,(long)milliH*pct(k,low)/100);}
+    private Statuses statuses(NativeSouthernDirect.Scope s,Target a,int t){
+        var map=a.actor.method_6088();if(map==null||map.size()>64)return null;var out=new ArrayList<Effect>();Effect pick=null;
+        for(var entry:map.entrySet()){var key=entry.getKey();var e=entry.getValue();if(key==null||e==null||e.method_5579()!=key||key.method_40230().isEmpty())return null;
+            var raw=e.method_5582();if(!(raw instanceof class_2487 c))return null;
+            var name=key.method_40230().orElseThrow().method_29177().toString();boolean slow=key==class_1294.field_5909;var o=slow?authority.slowOrigin(s,a,e,t):null;
+            if(slow&&(o==null||!o.valid()))return null;
+            boolean eligible=slow&&o.ordinary&&o.removable&&!o.scripted&&e.method_5584()>0&&!e.method_48559()&&!NativeNacliBrineDraw.hidden(c);
+            var item=new Effect(key,e,c.method_10553(),name,o,eligible);out.add(item);if(eligible)pick=item;}
+        out.sort(Comparator.comparing(Effect::key));return new Statuses(List.copyOf(out),pick);}
+    private static boolean sameEffect(Effect a,Effect b){return a!=null&&b!=null&&a.type==b.type&&a.instance==b.instance&&a.serialized.equals(b.serialized)&&a.key.equals(b.key)&&(a.origin==null?b.origin==null:a.origin.same(b.origin))&&a.eligible==b.eligible;}
+    private static boolean sameStatuses(Statuses a,Statuses b,boolean removed){if(a==null||b==null)return false;var old=removed?a.all.stream().filter(e->e!=a.remove).toList():a.all;if(old.size()!=b.all.size())return false;
+        for(int i=0;i<old.size();i++)if(!sameEffect(old.get(i),b.all.get(i)))return false;return true;}
     private static Result no(State s){return new Result(s,0,0);}
     Result cast(Object cue,int t,Step step,Skill k){
         if(!live(t)||busy||cue==null||step==null||k==null||t>Integer.MAX_VALUE-360||!advance(t,k))return no(State.OFF);
@@ -96,19 +115,30 @@ final class NativeSouthernHealing{
         busy=true;
         try{var s=authority.current(server,world,priest,t);var party=authority.party(s,t);var a=authority.target(s,cue,k,step,t);
             if(!target(s,party,a,cue,k,step,t)||!bound.same(s)||priest.field_13987!=boundConnection)return no(State.REFUSED);
+            var patch=k==Skill.STERILE?authority.patch(s,t):null;var share=patch==null?null:patch.share(server,world,priest,s,a.actor,t);
+            if(k==Skill.STERILE&&(patch==null||!patch.boundLedger(ledger)||!authority.exactPatch(s,patch,t)||share==null))return no(State.REFUSED);
             long now=world.method_8510();var u=priest.method_5667();if(!ledger.ready(u,k.lane,now))return no(State.REFUSED);
             if(step==Step.AIM){if(cues.contains(cue)||cues.size()>=65536)return no(State.REFUSED);
-                pending=new Pending(s,a,party,cue,k,priest.field_13987,a.actor.field_13987,t+k.cast,critical(a.actor.method_6032(),a.actor.method_6063()));return no(State.WINDUP);}
-            var p=pending;pending=null;if(!p.scope.same(s)||!p.party.same(party)||!same(p.target,a)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987||!cues.add(cue))return no(State.REFUSED);
+                pending=new Pending(s,a,party,cue,k,priest.field_13987,a.actor.field_13987,t+k.cast,critical(a.actor.method_6032(),a.actor.method_6063()),share);return no(State.WINDUP);}
+            var p=pending;pending=null;if(!p.scope.same(s)||!p.party.same(party)||!same(p.target,a)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987||k==Skill.STERILE&&!patch.still(p.patch,s,t)||!cues.add(cue))return no(State.REFUSED);
             var power=authority.power(s,t);if(power==null||!power.valid()||power.evaluator==cue)return no(State.REFUSED);float before=a.actor.method_6032(),max=a.actor.method_6063();
-            int hp=NativeHoothootDreamEater.milliCeil(before),cap=NativeHoothootDreamEater.milliFloor(max);float grant=NativeSeelDivingRescue.healFloat(amount(power.milliH,cap-hp,k,p.criticalAtAim),before,max);if(grant<=0||hp<=0)return no(State.REFUSED);
-            var operation=authority.reserveHeal(s,a,cue,t,grant);if(operation==null||operation==cue||operation==power.evaluator||operations.size()>=65536||!operations.add(operation)||!authority.stillReserved(operation,t))return no(State.REFUSED);
+            int hp=NativeHoothootDreamEater.milliCeil(before),cap=NativeHoothootDreamEater.milliFloor(max);float grant=NativeSeelDivingRescue.healFloat(amount(power.milliH,cap-hp,k,p.criticalAtAim),before,max);var status=k==Skill.STERILE?statuses(s,a,t):null;var remove=status==null||status.remove==null?null:status.remove.instance;
+            if(k==Skill.STERILE&&(status==null||!sameStatuses(status,statuses(s,a,t),false)))return no(State.REFUSED);
+            if(hp<=0||grant<=0&&remove==null)return no(State.REFUSED);
+            var operation=k==Skill.STERILE?authority.reserveSterile(s,a,cue,t,grant,remove):authority.reserveHeal(s,a,cue,t,grant);if(operation==null||operation==cue||operation==power.evaluator||operations.size()>=65536||!operations.add(operation)||!authority.stillReserved(operation,t))return no(State.REFUSED);
             if(k==Skill.SUNLIT&&(grainBank==null||direct.sharedGrains(server,world,priest,s,t)!=grainBank||authority.grains(s,t)!=grainBank))return no(State.REFUSED);
-            var cd=ledger.reserve(u,s.root(),k.lane,now);if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!target(s,party,a,cue,k,step,t)||!power.same(authority.power(s,t))||before!=a.actor.method_6032()||max!=a.actor.method_6063()||!authority.stillReserved(operation,t)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987){retired=true;clear();return no(State.UNKNOWN);}
-            a.actor.method_6025(grant);float after=a.actor.method_6032();var r=authority.settled(s,a,cue,operation,t,before,after,max,grant);
-            if(r==null||r.observer==null||r.observer==operation||r.observer==cue||r.observer==power.evaluator||r.operation!=operation||r.cue!=cue||!s.same(r.owner)||!same(a,r.target)||r.tick!=t||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||!r.noExtraProc||!NativeSeelDivingRescue.exactHeal(before,after,max,grant)||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!target(s,party,a,cue,k,step,t)||!ledger.retains(cd,now)){retired=true;clear();return no(State.UNKNOWN);}
-            if(k==Skill.POLLEN&&(mycelium==null||authority.mycelium(s,t)!=mycelium||!mycelium.primary(s,new ParasPrimary(priest,a.actor,operation,t,power.milliH,before,after,max),t))){retired=true;clear();return no(State.UNKNOWN);}
+            var cd=ledger.reserve(u,s.root(),k.lane,now);if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!target(s,party,a,cue,k,step,t)||!power.same(authority.power(s,t))||before!=a.actor.method_6032()||max!=a.actor.method_6063()||!authority.stillReserved(operation,t)||p.ownerConnection!=priest.field_13987||p.targetConnection!=a.actor.field_13987||k==Skill.STERILE&&(!patch.still(share,s,t)||!sameStatuses(status,statuses(s,a,t),false))){retired=true;clear();return no(State.UNKNOWN);}
+            if(grant>0)a.actor.method_6025(grant);float after=a.actor.method_6032();
+            if(k==Skill.STERILE){
+                if(!sameStatuses(status,statuses(s,a,t),false)||!patch.still(share,s,t)||!authority.stillReserved(operation,t)){retired=true;clear();return no(State.UNKNOWN);}
+                if(remove!=null&&(!a.actor.method_6016(class_1294.field_5909)||!sameStatuses(status,statuses(s,a,t),true))){retired=true;clear();return no(State.UNKNOWN);}}
+            var r=authority.settled(s,a,cue,operation,t,before,after,max,grant,remove);
+            if(r==null||r.observer==null||r.observer==operation||r.observer==cue||r.observer==power.evaluator||r.operation!=operation||r.cue!=cue||!s.same(r.owner)||!same(a,r.target)||r.tick!=t||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||!r.noExtraProc||r.removed!=remove||(grant>0?!NativeSeelDivingRescue.exactHeal(before,after,max,grant):after!=before)||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!target(s,party,a,cue,k,step,t)||!ledger.retains(cd,now)||k==Skill.STERILE&&(!patch.still(share,s,t)||!sameStatuses(status,statuses(s,a,t),remove!=null))){retired=true;clear();return no(State.UNKNOWN);}
+            if((k==Skill.POLLEN||k==Skill.STERILE&&grant>0&&a.actor!=priest)&&(mycelium==null||authority.mycelium(s,t)!=mycelium||!mycelium.primary(s,new ParasPrimary(priest,a.actor,operation,t,power.milliH,before,after,max),t))){retired=true;clear();return no(State.UNKNOWN);}
             if(k==Skill.SUNLIT&&!grainBank.earnHeal(s,priest,world,ledger,new GrainHeal(priest,a.actor,operation,t,before,after),t)){retired=true;clear();return no(State.UNKNOWN);}
             return new Result(State.HEALED,pct(k,p.criticalAtAim),grant);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&priest==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

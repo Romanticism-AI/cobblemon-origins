@@ -1,0 +1,76 @@
+{
+  "schema": "origins/regional-tier3-bow-model-review/1",
+  "geometrySHA256": "748ad6a3daff586eb763ec2189bbf83611f9f95ac09a00895d6e5ae670d37c83",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/iceglass_sky_bow": {
+      "namedCuboids": 23,
+      "files": {
+        "iceglass_sky_bow.png": "726a137237ef89135a087b044c97233035737b0c31174e438a49317091702fd2",
+        "iceglass_sky_bow.json": "4150f387d8151298a3b85b4495fb01fee219be267571d39b1c033be7c2f34e7d",
+        "iceglass_sky_bow.bbmodel": "87cfa0a7b7087643b5976f1f6ef6c5a7fad05f6f6defbe86df3e14c0de4b65c5"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/thunderhead_sky_bow": {
+      "namedCuboids": 24,
+      "files": {
+        "thunderhead_sky_bow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c",
+        "thunderhead_sky_bow.json": "2750f252ab238e348437e9cd852d469b1f4326d4e828269f471e64b16c56ac24",
+        "thunderhead_sky_bow.bbmodel": "2114090783f0bee7f9975b53991ad589c81802698a7c2b1f72b77f42d0112dab"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashen_sky_bow": {
+      "namedCuboids": 21,
+      "files": {
+        "ashen_sky_bow.png": "f75d4c4525b8045f90609e51a71fb85343a077215c3603193e9a5e794e61978c",
+        "ashen_sky_bow.json": "b222e89e926236583dd04033315f6e0747de22b18c42fc629582713ef9d857c8",
+        "ashen_sky_bow.bbmodel": "62c39efc5b3402e175c292c39492ba99e3d2276581f67ac001c38faeda053cf3"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier3-bow-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/iceglass_sky_bow": {
+        "modelSHA256": "4150f387d8151298a3b85b4495fb01fee219be267571d39b1c033be7c2f34e7d",
+        "elements": 23,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 23 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_sky_bow": {
+        "modelSHA256": "2750f252ab238e348437e9cd852d469b1f4326d4e828269f471e64b16c56ac24",
+        "elements": 24,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_sky_bow": {
+        "modelSHA256": "b222e89e926236583dd04033315f6e0747de22b18c42fc629582713ef9d857c8",
+        "elements": 21,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 21 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "14b271b54a859b307be951a7d677daaf84485e71135f6a7cee4a0f884d0a11a7",
+  "boardSHA256": "ad5b223fd6ea7afaae3ac58d0c9259dfc3429365b5898fcc9e8805f3039a4055",
+  "offlineTests": 3,
+  "geometryFaceParity": 408,
+  "visualApproval": false
+}

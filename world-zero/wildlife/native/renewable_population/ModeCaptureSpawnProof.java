@@ -114,7 +114,7 @@ public final class ModeCaptureSpawnProof {
         boolean exact(Identity i,String b,String t,String why,long now){
             return i!=null&&i.valid()&&i.equals(identity)&&FiftyRegionalAdmission.digest(b)&&b.equals(boundSerial)&&FiftyRegionalAdmission.digest(t)&&t.equals(terminalSerial)
                 &&FiftyRegionalAdmission.digest(retireSerial)&&new HashSet<>(List.of(boundSerial,terminalSerial,retireSerial)).size()==3&&why.equals(reason)
-                &&Set.of("NATIVE_CAPTURE","NATIVE_CAPTURE_FAILED").contains(reason)&&savedTick>=0&&savedTick<=retiredTick&&retiredTick<=observed&&window(observed,expires,now,20);
+                &&Set.of("NATIVE_CAPTURE","NATIVE_CAPTURE_FAILED","NATIVE_CAPTURE_MISSED_RETURN").contains(reason)&&savedTick>=0&&savedTick<=retiredTick&&retiredTick<=observed&&window(observed,expires,now,20);
         }
     }
     public record RetirementSeal(Retirement retirement,byte[] tag){

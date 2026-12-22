@@ -37,7 +37,7 @@ public final class ModeCaptureNativeSaveBoundary implements AutoCloseable {
         boolean exact(){
             return FiftyStage33Roster.exact(slot)!=null&&generation>0&&real(entity)&&real(pokemon)&&!entity.equals(pokemon)&&terminalSerial!=null
                 &&terminalSerial.matches("[0-9a-f]{64}")&&terminalTick>=0&&real(actor)&&real(session)&&real(reservation)
-                &&new HashSet<>(List.of(entity,pokemon,actor,session,reservation)).size()==5&&Set.of("NATIVE_CAPTURE","NATIVE_CAPTURE_FAILED").contains(reason);
+                &&new HashSet<>(List.of(entity,pokemon,actor,session,reservation)).size()==5&&Set.of("NATIVE_CAPTURE","NATIVE_CAPTURE_FAILED","NATIVE_CAPTURE_MISSED_RETURN").contains(reason);
         }
     }
     public interface Host {

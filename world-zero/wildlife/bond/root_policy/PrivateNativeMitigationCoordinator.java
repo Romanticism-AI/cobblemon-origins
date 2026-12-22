@@ -17,6 +17,7 @@ final class PrivateNativeMitigationCoordinator {
     }
     private interface NativeOffer{float call(class_1282 source,float stock,int tick);}
     private interface NativeReturn{void call(class_1282 source,int tick);}
+    private interface NativeCheckedReturn{boolean call(class_1282 source,int tick);}
     private interface Binding{boolean current(MinecraftServer s,class_3218 w,class_3222 actor);}
     private static final class BoundWriter implements Writer{
         private final Root root;private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
@@ -39,6 +40,27 @@ final class PrivateNativeMitigationCoordinator {
     private static Writer bind(Root root,MinecraftServer s,class_3218 w,class_3222 a,Binding binding,NativeOffer offer,NativeReturn finish,Runnable retire){
         if(s==null||w==null||a==null||!s.method_18854()||!binding.current(s,w,a))throw new IllegalArgumentException("writer bound to different actor");
         return new BoundWriter(root,s,w,a,binding,offer,finish,retire);
+    }
+    private static Writer checked(Root root,MinecraftServer s,class_3218 w,class_3222 a,Binding b,NativeOffer offer,NativeCheckedReturn finish,Runnable retire){
+        final boolean[] changed={false};
+        return bind(root,s,w,a,b,(source,stock,t)->{changed[0]=false;float out=offer.call(source,stock,t);changed[0]=out<stock;return out;},
+            (source,t)->{boolean expected=changed[0];changed[0]=false;if(!finish.call(source,t)&&expected)throw new IllegalStateException("unsettled southern mitigation");},retire);
+    }
+    static Writer larvitarBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeLarvitarBraceDebit c){
+        if(c==null)throw new IllegalArgumentException("missing Dirt Brace");
+        return checked(Root.F076_DIRT_BRACE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
+    }
+    static Writer southernSupportWard(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernSupportWardDebit c){
+        if(c==null)throw new IllegalArgumentException("missing shared Southern Support Ward");
+        return checked(Root.SOUTH_SUPPORT_WARD,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
+    }
+    static Writer vulpixFlash(MinecraftServer s,class_3218 w,class_3222 a,NativeVulpixFireDebit c){
+        if(c==null)throw new IllegalArgumentException("missing Flash Fire");
+        return checked(Root.F086_FLASH_FIRE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
+    }
+    static Writer poliwagWater(MinecraftServer s,class_3218 w,class_3222 a,NativePoliwagWaterAbsorb c){
+        if(c==null)throw new IllegalArgumentException("missing Water Absorb");
+        return checked(Root.F088_WATER_ABSORB,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
     }
     static Writer shellGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeOshawottShellDuel c){
         if(c==null)throw new IllegalArgumentException("missing Shell Guard controller");

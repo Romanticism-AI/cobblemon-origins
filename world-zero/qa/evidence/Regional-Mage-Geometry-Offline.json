@@ -1,0 +1,156 @@
+{
+  "schema": "origins/regional-mage-model-review/1",
+  "geometrySHA256": "ecea1779282b4b3a9c039c0794263bdd9fed83233154323ebba6d1a79fb7c4e8",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:zapdos/reedlock_storm_rod": {
+      "namedCuboids": 10,
+      "files": {
+        "reedlock_storm_rod.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e",
+        "reedlock_storm_rod.json": "119386ab20fb51db2465ce06019eea862a9f30a71f5ebad9ec48d076e15e3836",
+        "reedlock_storm_rod.bbmodel": "566ba38ff7f7a5510c9c5330666528dc3affaff0c6ff4372af157462a45c6709"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashford_ember_rod": {
+      "namedCuboids": 10,
+      "files": {
+        "ashford_ember_rod.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722",
+        "ashford_ember_rod.json": "715ed0d30b30e9d6d7090fb884acc2f625db0311013a5da3c52e1194515933e1",
+        "ashford_ember_rod.bbmodel": "a8c1b76478dd6ac84c5d07cf2e707cb393b55c4c92f1a7fc7b0f26aa89218e28"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/moraine_field_scepter": {
+      "namedCuboids": 15,
+      "files": {
+        "moraine_field_scepter.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c",
+        "moraine_field_scepter.json": "b64dbec7c02f1e28dbbcc5eaba030511f5ab4fa97e150efee8ab85d610f55ab2",
+        "moraine_field_scepter.bbmodel": "3d9803c4ccffc21064c72012cc27edc55173b49cb307ae708075e290d6a47a2b"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/fulgar_field_scepter": {
+      "namedCuboids": 14,
+      "files": {
+        "fulgar_field_scepter.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e",
+        "fulgar_field_scepter.json": "55c0addca178798b2497f2b311c2390e7b7fcff8fae483c793d213cd301efe20",
+        "fulgar_field_scepter.bbmodel": "8c88ad4ca87b7f0284646dbbf84676697721072ad9f5806e65aaeca8a7816749"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/blackglass_field_scepter": {
+      "namedCuboids": 14,
+      "files": {
+        "blackglass_field_scepter.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722",
+        "blackglass_field_scepter.json": "e8ebe14924231b95689e0e2246e773dc5ded90cb9a683c9ed5cfe8edee43a7fb",
+        "blackglass_field_scepter.bbmodel": "dbd5be2e76fde0fa9b3e16714c7003cf260b782a5666ca0f81ae26bcc42eef1f"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/iceglass_keeper_focus": {
+      "namedCuboids": 19,
+      "files": {
+        "iceglass_keeper_focus.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c",
+        "iceglass_keeper_focus.json": "5f6d6b4bc83bc75dfd1434ecaec781a6023132f51721e1f7705eaf8ced8e2d17",
+        "iceglass_keeper_focus.bbmodel": "24c0217825e52f2469ecdb57546e513ed1b1343a727cc5e1a2bb7662b691f05a"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_focus": {
+      "namedCuboids": 17,
+      "files": {
+        "thunderhead_keeper_focus.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e",
+        "thunderhead_keeper_focus.json": "82cfb5fdad8c5101afabf0f86e7f2e963c27957b8c311ba2aa4cbb782cc557d4",
+        "thunderhead_keeper_focus.bbmodel": "1e1840ee151c4affdac39507b3dd1221db7f097a2500b48f5ff60f3442382070"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashen_keeper_focus": {
+      "namedCuboids": 17,
+      "files": {
+        "ashen_keeper_focus.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722",
+        "ashen_keeper_focus.json": "18d213983a1df4430ac5860944911892da9d5a540a8558445ca2d5f1e31465a8",
+        "ashen_keeper_focus.bbmodel": "5e346823d0a9445f767c0f01ba7c1d607884492d4f28271f3749bae8b1a7c4e2"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-mage-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:zapdos/reedlock_storm_rod": {
+        "modelSHA256": "119386ab20fb51db2465ce06019eea862a9f30a71f5ebad9ec48d076e15e3836",
+        "elements": 10,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 10 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_ember_rod": {
+        "modelSHA256": "715ed0d30b30e9d6d7090fb884acc2f625db0311013a5da3c52e1194515933e1",
+        "elements": 10,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 10 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/moraine_field_scepter": {
+        "modelSHA256": "b64dbec7c02f1e28dbbcc5eaba030511f5ab4fa97e150efee8ab85d610f55ab2",
+        "elements": 15,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 15 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_field_scepter": {
+        "modelSHA256": "55c0addca178798b2497f2b311c2390e7b7fcff8fae483c793d213cd301efe20",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_field_scepter": {
+        "modelSHA256": "e8ebe14924231b95689e0e2246e773dc5ded90cb9a683c9ed5cfe8edee43a7fb",
+        "elements": 14,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 14 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/iceglass_keeper_focus": {
+        "modelSHA256": "5f6d6b4bc83bc75dfd1434ecaec781a6023132f51721e1f7705eaf8ced8e2d17",
+        "elements": 19,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 19 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_keeper_focus": {
+        "modelSHA256": "82cfb5fdad8c5101afabf0f86e7f2e963c27957b8c311ba2aa4cbb782cc557d4",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_keeper_focus": {
+        "modelSHA256": "18d213983a1df4430ac5860944911892da9d5a540a8558445ca2d5f1e31465a8",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "8770e19fa0a96aade6b4be8071e382aed007a43d2880e2e99095551f8421e5bd",
+  "boardSHA256": "a7db6b5956cdfc5293e912b0fe2c07c3aad206f663d0bb928104fc8b5f5ad7aa",
+  "offlineTests": 3,
+  "geometryFaceParity": 696,
+  "visualApproval": false
+}

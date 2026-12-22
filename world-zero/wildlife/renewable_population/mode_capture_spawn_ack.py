@@ -121,7 +121,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
         retired=tx.execute('SELECT * FROM capture_retirements WHERE slot=? AND generation=?',(slot,generation)).fetchone()
         require(g is not None and p is not None and b is not None and retired is not None and g['mode']==CAPTURE and g['phase']=='RETIRED'
           and g['entity']==e and g['pokemon']==p0 and g['insert_serial']==bound_serial==b['serial'] and g['retire_serial']==retired['serial']
-          and g['terminal_kind'] in ('NATIVE_CAPTURE','NATIVE_CAPTURE_FAILED') and g['terminal_tick']<g['retire_saved_tick']<=g['retired_tick']<=observed,
+          and g['terminal_kind'] in ('NATIVE_CAPTURE','NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_MISSED_RETURN') and g['terminal_tick']<g['retire_saved_tick']<=g['retired_tick']<=observed,
           'actual exact historical capture retirement missing')
         pop._require_retained_stock(tx,g)
         pv=json.loads(p['fields']);bv=json.loads(b['fields']);rv=json.loads(retired['fields']);tv=json.loads(g['terminal_context'])
@@ -130,7 +130,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
         pr=pop.authority.review('SAFE_NATIVE_CAPTURE_PREPARE',pop.scope,pv,ModeEnvelope(p['native_tag'],p['region_payload'],p['region_tag'],p['ball_payload'],p['ball_tag']))
         br=pop.authority.review('EXACT_NATIVE_ADD_AND_LOAD',pop.scope,bv,ModeEnvelope(b['native_tag']))
         require(pr is not None and pr.serial==p['serial'] and br is not None and br.serial==bound_serial,'retained exact P/B signatures missing')
-        success=g['terminal_kind']=='NATIVE_CAPTURE';tk='EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_FAILED';rk='NATIVE_CAPTURE_SAVE_ABSENCE' if success else 'NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'
+        success=g['terminal_kind']=='NATIVE_CAPTURE';missed=g['terminal_kind']=='NATIVE_CAPTURE_MISSED_RETURN';tk='EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_MISSED_RETURN' if missed else 'EXACT_NATIVE_CAPTURE_FAILED';rk='NATIVE_CAPTURE_SAVE_ABSENCE' if success else 'NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE' if missed else 'NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'
         require(tv['reason']==rv['reason']==g['terminal_kind'] and tv['event_tick']==g['terminal_tick'] and rv['now']==g['retired_tick'] and rv['saved_tick']==g['retire_saved_tick'] and rv['terminal_serial']==g['terminal_serial']
           and validhex(rv['savedAbsenceProof'],64) and all(validhex(rv[k],64) for k in (('ownedStorageProof','nativeRestartProof') if success else ('noOwnedStorageProof','actualNativeRemovalProof'))),
           'actual exact retirement source context changed')

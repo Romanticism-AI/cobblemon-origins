@@ -110,4 +110,7 @@ final class NativeGibleEdgeLeap{
     if(server!=s||world!=w||actor!=p||!advance(t)||bound==null||!bound.same(expected))return null;
     return new Chomp(this,bound,mark,mark!=null&&mark.target.e==target&&mark.target.entity.equals(target.method_5667())&&mark.target.pokemon.equals(target.getPokemon().getUuid())&&t<mark.until);}
  boolean still(Chomp c,NativeSouthernDirect.Scope s,PokemonEntity target,int t){var n=chomp(server,world,actor,s,target,t);return n!=null&&c!=null&&n.original==c.original&&n.scope.same(c.scope)&&n.mark==c.mark&&n.bonus==c.bonus;}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

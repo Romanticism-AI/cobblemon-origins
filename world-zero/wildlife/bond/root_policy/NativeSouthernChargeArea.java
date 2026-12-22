@@ -120,4 +120,7 @@ final class NativeSouthernChargeArea{
                 if(!miss){hits++;if(k==Skill.SALVO&&!attemptHeat&&eye.distance2(c.at)<=9){attemptHeat=true;if(!heat.earn(s,a.id,c.e,field,eye.distance2(c.at),t)){retired=true;return no(State.UNKNOWN);}}}}
             return new Result(hits>0?State.HIT:State.CONSUMED,hits,pct,spent);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;pending=null;}}
 }

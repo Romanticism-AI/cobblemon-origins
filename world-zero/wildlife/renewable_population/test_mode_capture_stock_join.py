@@ -24,6 +24,17 @@ try:
 except ImportError:
     CaptureSupplyV2=None;SCHEMA=None
 finally:sys.path[:]=original_path
+def projected_custody(scope,binding,projection,site,t,keys=(fx.N,fx.R,fx.K)):
+    sc=CaptureStageScope(UUID(scope.deployment),UUID(scope.world));actor=UUID(scope.owner).hex;session=UUID(scope.session).hex;entity=UUID(binding.entity).hex;mon=UUID(binding.pokemon).hex;ball=UUID(scope.nonce).hex
+    now=t-20;planned=t-10;g=1
+    p=dict(slot=site.slot,generation=g,entity=entity,pokemon=mon,now=now,day=6000,planned=planned,species=site.species,realm=site.realm,level=site.level,region=site.region,witness=site.witness,mode=CAPTURE,capture_actor=actor,capture_session=session,ball_reservation=ball)
+    gate=dict(schema=REGION,scope=sc.fields(),purpose='SAFE_NATIVE_CAPTURE_PREPARE',slot=site.slot,generation=g,actor=actor,session=session,realm=site.realm,characterLevel=site.level,regionalMilestoneLevel=6,observed=now,expires=t+10,nativeRegionalProofSha='e'*64)
+    paid=dict(schema=BALL,scope=sc.fields(),slot=site.slot,generation=g,actor=actor,session=session,reservation=ball,ballItem='cobblemon:poke_ball',paidBallProofSha=binding.seat.paidBallProofSha,unitFingerprint=binding.seat.modeUnitFingerprint,observed=now,expires=t+10)
+    ps=sha256(canonical([DOMAIN,'SAFE_NATIVE_CAPTURE_PREPARE',sc.fields(),p,sha256(canonical(gate)).hexdigest(),sha256(canonical(paid)).hexdigest()])).hexdigest()
+    b={k:v for k,v in p.items() if k not in ('day','planned')};b.update(now=planned,event_tick=planned,family=site.family)
+    bs=sha256(canonical([DOMAIN,'EXACT_NATIVE_ADD_AND_LOAD',sc.fields(),b,None,None])).hexdigest()
+    from cadence import _digest
+    return _digest([sc.fields(),ps,bs,paid['paidBallProofSha']])
 @unittest.skipUnless(SCHEMA=='origins/capture-supply-ledger/7/cb094-v2-head-paid-target-throw','exact separate v7 stock fixture optional in historical checkout')
 class Cases(unittest.TestCase):
     def exercise(self,stock,plan,binding,native,settled,debit_raw,success=True):
@@ -38,11 +49,11 @@ class Cases(unittest.TestCase):
                 actor,session,entity,pokemon,ball=map(UUID,(plan.owner,plan.session,binding.entity,binding.pokemon,plan.nonce));t=native.actualTick
                 now=t-20;planned=t-10;day=6000
                 e=dict(slot=site.slot,generation=1,entity=entity.hex,pokemon=pokemon.hex,now=now,day=day,planned=planned,species=site.species,realm=site.realm,level=site.level,region=site.region,witness=site.witness,mode=CAPTURE,capture_actor=actor.hex,capture_session=session.hex,ball_reservation=ball.hex)
-                gate=dict(schema=REGION,scope=sc.fields(),purpose='SAFE_NATIVE_CAPTURE_PREPARE',slot=site.slot,generation=1,actor=actor.hex,session=session.hex,realm=site.realm,characterLevel=site.level,regionalMilestoneLevel=10,observed=now,expires=t+10,nativeRegionalProofSha='e'*64)
+                gate=dict(schema=REGION,scope=sc.fields(),purpose='SAFE_NATIVE_CAPTURE_PREPARE',slot=site.slot,generation=1,actor=actor.hex,session=session.hex,realm=site.realm,characterLevel=site.level,regionalMilestoneLevel=6,observed=now,expires=t+10,nativeRegionalProofSha='e'*64)
                 paid=dict(schema=BALL,scope=sc.fields(),slot=site.slot,generation=1,actor=actor.hex,session=session.hex,reservation=ball.hex,ballItem='cobblemon:poke_ball',paidBallProofSha=binding.seat.paidBallProofSha,unitFingerprint=binding.seat.modeUnitFingerprint,observed=now,expires=t+10)
                 pop.reserve_capture(site.slot,entity,pokemon,actor,session,ball,now,day,planned,fx.fixture('SAFE_NATIVE_CAPTURE_PREPARE',sc,e,gate,paid))
                 b=pop._context(pop._slot(pop.db,site.slot),planned,event_tick=planned);pop.bind_spawn(site.slot,1,entity,pokemon,planned,planned,fx.fixture('EXACT_NATIVE_ADD_AND_LOAD',sc,b))
-                actual=dict(scope=sc.fields(),slot=site.slot,generation=1,actor=actor.hex,session=session.hex,entity=entity.hex,pokemon=pokemon.hex,ballReservation=ball.hex,paidBallProofSha=binding.seat.paidBallProofSha,unitFingerprint=binding.seat.modeUnitFingerprint,ballItem='cobblemon:poke_ball',witness=site.witness,projectile=UUID(native.projectile).hex,paidDebitProofSha=native.independentNativeProof,throwTick=t,hitTick=t+4,eventTick=t+20,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
+                actual=dict(scope=sc.fields(),slot=site.slot,generation=1,actor=actor.hex,session=session.hex,entity=entity.hex,pokemon=pokemon.hex,ballReservation=ball.hex,paidBallProofSha=binding.seat.paidBallProofSha,unitFingerprint=binding.seat.modeUnitFingerprint,ballItem='cobblemon:poke_ball',witness=binding.seat.modeWitness,projectile=UUID(native.projectile).hex,paidDebitProofSha=native.independentNativeProof,throwTick=t,hitTick=t+4,eventTick=t+20,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
                 kind=CAPTURED if success else FAILED
                 def write(ev,fields=None):
                     term=pop._context(pop._slot(pop.db,site.slot),t+20,event_tick=t+20,reason='NATIVE_CAPTURE' if success else 'NATIVE_CAPTURE_FAILED',actor=actor.hex,session=session.hex,paidBallProofSha=actual['paidBallProofSha'])
@@ -89,6 +100,18 @@ class Cases(unittest.TestCase):
             sites,_=read_policy(fx.F)
             return Seat(slot,1,scope,fingerprint,paid,sites[slot].witness)
         def bind(stock,host,event,scope,binding):
+            from capture_ball_throw_journal import unpack as unpack_throw
+            projection=unpack_throw(stock.db.execute('SELECT payload FROM throws WHERE nonce=?',(event,)).fetchone()[0])
+            site=read_policy(fx.F)[0][binding.seat.slot]
+            if event not in prepared:
+                binding=replace(binding,seat=replace(binding.seat,modeWitness=projected_custody(scope,binding,projection,site,projection.request.tick+1)))
+                host.projected=binding
+            from mode_v2_native_control import signed_stock_selection
+            paid=dict(schema=BALL,scope=CaptureStageScope(UUID(scope.deployment),UUID(scope.world)).fields(),slot=binding.seat.slot,generation=binding.seat.generation,actor=UUID(scope.owner).hex,session=UUID(scope.session).hex,reservation=UUID(scope.nonce).hex,ballItem='cobblemon:poke_ball',paidBallProofSha=binding.seat.paidBallProofSha,unitFingerprint=binding.seat.modeUnitFingerprint,observed=scope.observed,expires=scope.observed+40)
+            raw=canonical(paid);tag=hmac.digest(b'K'*32,raw,'sha256')
+            permit=signed_stock_selection(stock,scope,raw,tag,scope.observed,scope.observed+20,b'K'*32)
+            self.assertEqual(json.loads(permit.payload)[3],'RESERVED')
+            self.assertEqual(permit.tag,hmac.digest(b'K'*32,permit.payload,'sha256'))
             result=orig_bind(stock,host,event,scope,binding)
             from capture_ball_throw_journal import unpack as unpack_throw
             projection=unpack_throw(stock.db.execute('SELECT payload FROM throws WHERE nonce=?',(event,)).fetchone()[0])

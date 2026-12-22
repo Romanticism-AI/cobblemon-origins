@@ -421,6 +421,21 @@ class NativeStage33Scheduler(Scheduler):
         if not e:return None
         row=self.db.execute('SELECT c.run,c.native_victory,c.return_event,c.completed_at FROM milestone_clears c WHERE c.world=? AND c.dungeon=? AND c.player=? AND c.completed_at<=? AND EXISTS(SELECT 1 '+milestone_links(e['egg'])+')',(WORLD,dungeon,player,now)).fetchone()
         if not row:return None
+        return self._lineage_from_row(actor,dungeon,now,row)
+    def _exact_run_lineage(self,actor,dungeon,run,now):
+        # Exact completed native attempt, independent of first-clear pointer.
+        # Repeat attempts never become equivalent to a personal reward claim.
+        e=self.entries.get(dungeon)
+        if not e:return None
+        player=native_id(actor);stage=5 if e['egg'] else 4
+        row=self.db.execute("SELECT r.id,r.victory_event,w.event,w.observed FROM runs r JOIN roster k ON k.run=r.id AND k.player=? AND k.qualified=1 JOIN return_witness w ON w.run=r.id AND w.player=k.player AND w.settled=1 WHERE r.id=? AND r.world=? AND r.dungeon=? AND r.stage=? AND r.status='complete' AND r.observed<=? AND w.observed<=?",
+            (player,run,WORLD,dungeon,stage,now,now)).fetchone()
+        if not row or row[1] is None:return None
+        if e['egg']:
+            egg=self.db.execute("SELECT e.event FROM egg_seals e JOIN egg_witness h ON h.run=e.run AND h.player=? WHERE e.run=? AND e.sealed=1 AND e.native_victory=?",(player,run,row[1])).fetchone()
+            if not egg:return None
+        return self._lineage_from_row(actor,dungeon,now,row)
+    def _lineage_from_row(self,actor,dungeon,now,row):
         run,victory,returned,completed=row;roster=self._roster(run,now)
         if not roster or actor not in {p['actor'] for p in roster}:return None
         events=self.db.execute('SELECT event,kind,proof_id,purpose,raw,mac,digest,result,approval_digest FROM native33_events WHERE run=? ORDER BY rowid',(run,)).fetchall()
@@ -439,9 +454,16 @@ class NativeStage33Scheduler(Scheduler):
                     hashes.append((identifier,kind,stored,approval_digest,proof_id,proofrow[1]))
                 else:hashes.append((identifier,kind,stored,approval_digest))
                 seen.setdefault(kind,[]).append((proof_id,v))
-            need(all(len(seen.get(k,[]))==1 for k in ('admit','prepare','test','combine','bind','guardian')),'missing original event chain')
+            need(all(len(seen.get(k,[]))==1 for k in ('admit','prepare','test','combine','bind','guardian')) and len(seen.get('egg',[]))==int(self.entries[dungeon]['egg']),'missing original event chain')
             need(seen['guardian'][0][0]==victory and any(pid==returned and v['actor']==actor and v['observed']==completed for pid,v in seen.get('return',[])),'wrong native victory/return lineage')
             need(seen['admit'][0][1]['payload']['roster']==roster and {v['actor'] for _,v in seen.get('return',[])}=={p['actor'] for p in roster} and len(seen.get('return',[]))==len(roster),'changed signed original roster or incomplete returns')
+            returns=sorted((native_id(v['actor']),pid,v['observed'],1) for pid,v in seen['return'])
+            need(self.db.execute('SELECT player,event,observed,settled FROM return_witness WHERE run=? ORDER BY player',(run,)).fetchall()==returns and
+                 self.db.execute('SELECT player FROM roster WHERE run=? AND qualified=1 ORDER BY player',(run,)).fetchall()==[(native_id(x),) for x in sorted(p['actor'] for p in roster)],'lost original settled return seat')
+            if self.entries[dungeon]['egg']:
+                eid,ev=seen['egg'][0]
+                need(self.db.execute('SELECT event,native_victory,sealed FROM egg_seals WHERE run=?',(run,)).fetchone()==(eid,victory,1) and
+                     self.db.execute('SELECT player FROM egg_witness WHERE run=? ORDER BY player',(run,)).fetchall()==[(x[0],) for x in returns],'lost exact sealed egg witness group')
             b=seen['bind'][0][1];g=seen['guardian'][0][1]
             need(b['observed']<=g['observed'] and g['payload']['leads']==[x['lead'] for x in roster] and self._bound_ids(b['payload'],roster)==self._bound_ids(g['payload'],roster),'changed native binding or original linked leads')
             ge,gp=(native_id(b['payload'][k]) for k in ('guardianEntity','guardianPokemon'))

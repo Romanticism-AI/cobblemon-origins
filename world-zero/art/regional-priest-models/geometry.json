@@ -1,0 +1,3452 @@
+{
+  "schema": "origins/regional-priest-model-geometry/1",
+  "conceptOnly": true,
+  "models": [
+    {
+      "label": "Frostpine Hearth Bell",
+      "identity": "origins_equipment:articuno/frostpine_hearth_bell",
+      "realm": "articuno",
+      "role": "Priest",
+      "tier": 1,
+      "parts": [
+        [
+          "cold iron throat",
+          "bell",
+          "gemdark",
+          [
+            8,
+            9.3,
+            8
+          ],
+          [
+            2.2,
+            1.35,
+            2.2
+          ],
+          0
+        ],
+        [
+          "stepped upper bell",
+          "bell",
+          "blade",
+          [
+            8,
+            8.8,
+            8
+          ],
+          [
+            3.05,
+            1.6,
+            2.95
+          ],
+          0
+        ],
+        [
+          "sloping shoulder",
+          "bell",
+          "blade",
+          [
+            8,
+            7.6,
+            8
+          ],
+          [
+            4.2,
+            1.8,
+            3.95
+          ],
+          0
+        ],
+        [
+          "lower bell body",
+          "bell",
+          "blade",
+          [
+            8,
+            6.4,
+            8
+          ],
+          [
+            5.5,
+            1.6,
+            5.15
+          ],
+          0
+        ],
+        [
+          "flared lip",
+          "bell",
+          "edgelight",
+          [
+            8,
+            5.26,
+            8
+          ],
+          [
+            6.35,
+            1.04,
+            5.95
+          ],
+          0
+        ],
+        [
+          "dark mouth underside",
+          "bell",
+          "gemdark",
+          [
+            8,
+            4.86,
+            8
+          ],
+          [
+            5.65,
+            0.45,
+            5.22
+          ],
+          0
+        ],
+        [
+          "handle socket",
+          "handle",
+          "metal",
+          [
+            8,
+            10.25,
+            8
+          ],
+          [
+            1.95,
+            1.4,
+            1.9
+          ],
+          0
+        ],
+        [
+          "weathered wood grip",
+          "handle",
+          "wood",
+          [
+            8,
+            12.3,
+            8
+          ],
+          [
+            1.32,
+            3.3,
+            1.31
+          ],
+          0
+        ],
+        [
+          "grip band",
+          "handle",
+          "cloth",
+          [
+            8,
+            12.9,
+            8
+          ],
+          [
+            1.55,
+            1.8,
+            1.53
+          ],
+          0
+        ],
+        [
+          "grip heel",
+          "handle",
+          "metal",
+          [
+            8,
+            14.05,
+            8
+          ],
+          [
+            1.6,
+            0.5,
+            1.61
+          ],
+          0
+        ],
+        [
+          "internal clapper stem",
+          "clapper",
+          "metal",
+          [
+            8,
+            4.35,
+            8
+          ],
+          [
+            0.5,
+            1.65,
+            0.5
+          ],
+          0
+        ],
+        [
+          "rounded block clapper",
+          "clapper",
+          "gemdark",
+          [
+            8,
+            3.48,
+            8
+          ],
+          [
+            1.18,
+            1.02,
+            1.14
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Reedlock Reed Chime",
+      "identity": "origins_equipment:zapdos/reedlock_reed_chime",
+      "realm": "zapdos",
+      "role": "Priest",
+      "tier": 1,
+      "parts": [
+        [
+          "reedwood handle",
+          "handle",
+          "wood",
+          [
+            8,
+            12.55,
+            8
+          ],
+          [
+            1.18,
+            3.66,
+            1.16
+          ],
+          0
+        ],
+        [
+          "cord grip wrap",
+          "handle",
+          "cloth",
+          [
+            8,
+            13.3,
+            8
+          ],
+          [
+            1.4,
+            1.7,
+            1.43
+          ],
+          0
+        ],
+        [
+          "yoke throat",
+          "yoke",
+          "wood",
+          [
+            8,
+            10.7,
+            8
+          ],
+          [
+            1.8,
+            1.6,
+            1.6
+          ],
+          0
+        ],
+        [
+          "wide brass yoke",
+          "yoke",
+          "metal",
+          [
+            8,
+            9.8,
+            8
+          ],
+          [
+            6.6,
+            0.95,
+            1.25
+          ],
+          0
+        ],
+        [
+          "left reed hanger",
+          "left chime",
+          "cloth",
+          [
+            5.55,
+            9.1,
+            8
+          ],
+          [
+            0.52,
+            1.35,
+            0.52
+          ],
+          0
+        ],
+        [
+          "right reed hanger",
+          "right chime",
+          "cloth",
+          [
+            10.42,
+            9.1,
+            8
+          ],
+          [
+            0.52,
+            1.35,
+            0.53
+          ],
+          0
+        ],
+        [
+          "left upper cap",
+          "left chime",
+          "metal",
+          [
+            5.55,
+            8.18,
+            8
+          ],
+          [
+            1.17,
+            0.65,
+            1.18
+          ],
+          0
+        ],
+        [
+          "left resonance bar",
+          "left chime",
+          "wood",
+          [
+            5.55,
+            6.1,
+            8
+          ],
+          [
+            1.02,
+            4.0,
+            1.05
+          ],
+          0
+        ],
+        [
+          "left bottom brass cap",
+          "left chime",
+          "metal",
+          [
+            5.55,
+            4.12,
+            8
+          ],
+          [
+            1.16,
+            0.54,
+            1.14
+          ],
+          0
+        ],
+        [
+          "right upper cap",
+          "right chime",
+          "metal",
+          [
+            10.42,
+            8.18,
+            8
+          ],
+          [
+            1.17,
+            0.67,
+            1.18
+          ],
+          0
+        ],
+        [
+          "right resonance bar",
+          "right chime",
+          "wood",
+          [
+            10.42,
+            6.8,
+            8
+          ],
+          [
+            1.0,
+            2.86,
+            1.02
+          ],
+          0
+        ],
+        [
+          "right bottom brass cap",
+          "right chime",
+          "metal",
+          [
+            10.42,
+            5.35,
+            8
+          ],
+          [
+            1.15,
+            0.54,
+            1.15
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Ashford Forge Bell",
+      "identity": "origins_equipment:moltres/ashford_forge_bell",
+      "realm": "moltres",
+      "role": "Priest",
+      "tier": 1,
+      "parts": [
+        [
+          "forge bell throat",
+          "bell",
+          "metal",
+          [
+            8,
+            9.3,
+            8
+          ],
+          [
+            3.0,
+            1.35,
+            2.9
+          ],
+          0
+        ],
+        [
+          "bronze upper body",
+          "bell",
+          "metal",
+          [
+            8,
+            8.65,
+            8
+          ],
+          [
+            4.2,
+            1.7,
+            4.0
+          ],
+          0
+        ],
+        [
+          "bronze middle body",
+          "bell",
+          "metal",
+          [
+            8,
+            7.3,
+            8
+          ],
+          [
+            5.2,
+            1.8,
+            4.9
+          ],
+          0
+        ],
+        [
+          "bronze lower body",
+          "bell",
+          "metal",
+          [
+            8,
+            6.0,
+            8
+          ],
+          [
+            6.0,
+            1.5,
+            5.6
+          ],
+          0
+        ],
+        [
+          "heavy bronze mouth rim",
+          "bell",
+          "metal",
+          [
+            8,
+            5.0,
+            8
+          ],
+          [
+            6.7,
+            1.03,
+            6.2
+          ],
+          0
+        ],
+        [
+          "iron mouth underside",
+          "bell",
+          "stonedark",
+          [
+            8,
+            4.59,
+            8
+          ],
+          [
+            6.15,
+            0.48,
+            5.65
+          ],
+          0
+        ],
+        [
+          "iron handle socket",
+          "handle",
+          "stone",
+          [
+            8,
+            10.1,
+            8
+          ],
+          [
+            2.2,
+            1.2,
+            1.9
+          ],
+          0
+        ],
+        [
+          "left loop upright",
+          "handle",
+          "stone",
+          [
+            6.92,
+            11.9,
+            8
+          ],
+          [
+            0.74,
+            2.95,
+            0.8
+          ],
+          0
+        ],
+        [
+          "right loop upright",
+          "handle",
+          "stone",
+          [
+            9.08,
+            11.9,
+            8
+          ],
+          [
+            0.74,
+            2.95,
+            0.82
+          ],
+          0
+        ],
+        [
+          "loop bridge",
+          "handle",
+          "stone",
+          [
+            8,
+            13.1,
+            8
+          ],
+          [
+            2.85,
+            0.85,
+            0.88
+          ],
+          0
+        ],
+        [
+          "bronze stem",
+          "clapper",
+          "metal",
+          [
+            8,
+            4,
+            8
+          ],
+          [
+            0.61,
+            1.45,
+            0.61
+          ],
+          0
+        ],
+        [
+          "blackened clapper",
+          "clapper",
+          "stone",
+          [
+            8,
+            3.3,
+            8
+          ],
+          [
+            1.45,
+            1.03,
+            1.4
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Moraine Aid Bell",
+      "identity": "origins_equipment:articuno/moraine_aid_bell",
+      "realm": "articuno",
+      "role": "Priest",
+      "tier": 2,
+      "parts": [
+        [
+          "neck casting",
+          "bell",
+          "metal",
+          [
+            8,
+            10,
+            8
+          ],
+          [
+            2.15,
+            1.25,
+            2.1
+          ],
+          0
+        ],
+        [
+          "silver shoulder top",
+          "bell",
+          "blade",
+          [
+            8,
+            9.4,
+            8
+          ],
+          [
+            3.3,
+            1.6,
+            3.15
+          ],
+          0
+        ],
+        [
+          "silver mid shoulder",
+          "bell",
+          "blade",
+          [
+            8,
+            8.15,
+            8
+          ],
+          [
+            4.4,
+            1.5,
+            4.15
+          ],
+          0
+        ],
+        [
+          "silver mid body",
+          "bell",
+          "blade",
+          [
+            8,
+            6.85,
+            8
+          ],
+          [
+            5.1,
+            1.5,
+            4.85
+          ],
+          0
+        ],
+        [
+          "silver lower flare",
+          "bell",
+          "blade",
+          [
+            8,
+            5.65,
+            8
+          ],
+          [
+            6.2,
+            1.35,
+            5.85
+          ],
+          0
+        ],
+        [
+          "coldsteel lip",
+          "bell",
+          "edgelight",
+          [
+            8,
+            4.75,
+            8
+          ],
+          [
+            6.95,
+            0.8,
+            6.5
+          ],
+          0
+        ],
+        [
+          "dark mouth lower",
+          "bell",
+          "gemdark",
+          [
+            8,
+            4.37,
+            8
+          ],
+          [
+            6.3,
+            0.42,
+            5.78
+          ],
+          0
+        ],
+        [
+          "engraved upper band",
+          "bell",
+          "metal",
+          [
+            8,
+            8.64,
+            8
+          ],
+          [
+            4.1,
+            0.38,
+            3.8
+          ],
+          0
+        ],
+        [
+          "engraved lower band",
+          "bell",
+          "metal",
+          [
+            8,
+            5.26,
+            8
+          ],
+          [
+            6.48,
+            0.36,
+            6.1
+          ],
+          0
+        ],
+        [
+          "socket",
+          "handle",
+          "metal",
+          [
+            8,
+            10.8,
+            8
+          ],
+          [
+            2.1,
+            1.04,
+            2.0
+          ],
+          0
+        ],
+        [
+          "left brass loop upright",
+          "handle",
+          "bronze",
+          [
+            6.8,
+            12.42,
+            8
+          ],
+          [
+            0.75,
+            2.8,
+            0.81
+          ],
+          0
+        ],
+        [
+          "right brass loop upright",
+          "handle",
+          "bronze",
+          [
+            9.2,
+            12.42,
+            8
+          ],
+          [
+            0.75,
+            2.8,
+            0.83
+          ],
+          0
+        ],
+        [
+          "brass loop bridge",
+          "handle",
+          "bronze",
+          [
+            8,
+            13.62,
+            8
+          ],
+          [
+            3.15,
+            0.75,
+            0.87
+          ],
+          0
+        ],
+        [
+          "loop leather wrap",
+          "handle",
+          "cloth",
+          [
+            8,
+            13.65,
+            8
+          ],
+          [
+            1.3,
+            0.98,
+            1.05
+          ],
+          0
+        ],
+        [
+          "internal clapper shaft",
+          "clapper",
+          "metal",
+          [
+            8,
+            3.95,
+            8
+          ],
+          [
+            0.51,
+            1.6,
+            0.53
+          ],
+          0
+        ],
+        [
+          "faceted clapper",
+          "clapper",
+          "gemdark",
+          [
+            8,
+            3.1,
+            8
+          ],
+          [
+            1.33,
+            1.2,
+            1.27
+          ],
+          45
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Fulgar Aid Bell",
+      "identity": "origins_equipment:zapdos/fulgar_aid_bell",
+      "realm": "zapdos",
+      "role": "Priest",
+      "tier": 2,
+      "parts": [
+        [
+          "yoke center socket",
+          "handle",
+          "metal",
+          [
+            8,
+            11.4,
+            8
+          ],
+          [
+            1.75,
+            1.45,
+            1.75
+          ],
+          0
+        ],
+        [
+          "left loop upright",
+          "handle",
+          "metal",
+          [
+            6.85,
+            12.8,
+            8
+          ],
+          [
+            0.7,
+            2.6,
+            0.75
+          ],
+          0
+        ],
+        [
+          "right loop upright",
+          "handle",
+          "metal",
+          [
+            9.15,
+            12.8,
+            8
+          ],
+          [
+            0.7,
+            2.6,
+            0.77
+          ],
+          0
+        ],
+        [
+          "handle loop bridge",
+          "handle",
+          "metal",
+          [
+            8,
+            13.95,
+            8
+          ],
+          [
+            3.0,
+            0.74,
+            0.86
+          ],
+          0
+        ],
+        [
+          "wide reedwood yoke",
+          "yoke",
+          "wood",
+          [
+            8,
+            10.3,
+            8
+          ],
+          [
+            7.15,
+            1.2,
+            1.24
+          ],
+          0
+        ],
+        [
+          "brass yoke bracing",
+          "yoke",
+          "metal",
+          [
+            8,
+            10.65,
+            8
+          ],
+          [
+            6.55,
+            0.43,
+            1.48
+          ],
+          0
+        ],
+        [
+          "left hanger",
+          "left bell",
+          "cloth",
+          [
+            5.45,
+            9.45,
+            8
+          ],
+          [
+            0.6,
+            1.4,
+            0.6
+          ],
+          0
+        ],
+        [
+          "left cap",
+          "left bell",
+          "metal",
+          [
+            5.45,
+            8.57,
+            8
+          ],
+          [
+            1.3,
+            0.63,
+            1.32
+          ],
+          0
+        ],
+        [
+          "left throat",
+          "left bell",
+          "metal",
+          [
+            5.45,
+            7.8,
+            8
+          ],
+          [
+            1.75,
+            1.15,
+            1.72
+          ],
+          0
+        ],
+        [
+          "left bell body",
+          "left bell",
+          "metal",
+          [
+            5.45,
+            6.7,
+            8
+          ],
+          [
+            2.5,
+            1.3,
+            2.38
+          ],
+          0
+        ],
+        [
+          "left bell lip",
+          "left bell",
+          "bronze",
+          [
+            5.45,
+            5.92,
+            8
+          ],
+          [
+            3.2,
+            0.6,
+            3.12
+          ],
+          0
+        ],
+        [
+          "left stem",
+          "left bell",
+          "metal",
+          [
+            5.45,
+            5.48,
+            8
+          ],
+          [
+            0.4,
+            1.05,
+            0.4
+          ],
+          0
+        ],
+        [
+          "left clapper",
+          "left bell",
+          "bronze",
+          [
+            5.45,
+            4.92,
+            8
+          ],
+          [
+            0.8,
+            0.85,
+            0.81
+          ],
+          0
+        ],
+        [
+          "right hanger",
+          "right bell",
+          "cloth",
+          [
+            10.55,
+            9.45,
+            8
+          ],
+          [
+            0.6,
+            1.4,
+            0.61
+          ],
+          0
+        ],
+        [
+          "right cap",
+          "right bell",
+          "metal",
+          [
+            10.55,
+            8.57,
+            8
+          ],
+          [
+            1.3,
+            0.67,
+            1.31
+          ],
+          0
+        ],
+        [
+          "right throat",
+          "right bell",
+          "metal",
+          [
+            10.55,
+            7.92,
+            8
+          ],
+          [
+            1.6,
+            1.1,
+            1.61
+          ],
+          0
+        ],
+        [
+          "right bell body",
+          "right bell",
+          "metal",
+          [
+            10.55,
+            7.12,
+            8
+          ],
+          [
+            2.3,
+            1.13,
+            2.25
+          ],
+          0
+        ],
+        [
+          "right bell lip",
+          "right bell",
+          "bronze",
+          [
+            10.55,
+            6.42,
+            8
+          ],
+          [
+            2.92,
+            0.58,
+            2.84
+          ],
+          0
+        ],
+        [
+          "right stem",
+          "right bell",
+          "metal",
+          [
+            10.55,
+            6.0,
+            8
+          ],
+          [
+            0.38,
+            0.9,
+            0.4
+          ],
+          0
+        ],
+        [
+          "right clapper",
+          "right bell",
+          "bronze",
+          [
+            10.55,
+            5.6,
+            8
+          ],
+          [
+            0.74,
+            0.68,
+            0.79
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Blackglass Aid Bell",
+      "identity": "origins_equipment:moltres/blackglass_aid_bell",
+      "realm": "moltres",
+      "role": "Priest",
+      "tier": 2,
+      "parts": [
+        [
+          "forge bell upper socket",
+          "bell",
+          "stonedark",
+          [
+            8,
+            10.0,
+            8
+          ],
+          [
+            3.2,
+            1.1,
+            3.2
+          ],
+          0
+        ],
+        [
+          "heavy copper crown",
+          "bell",
+          "metal",
+          [
+            8,
+            9.35,
+            8
+          ],
+          [
+            4.3,
+            1.4,
+            4.18
+          ],
+          0
+        ],
+        [
+          "bronze middle flare",
+          "bell",
+          "bronze",
+          [
+            8,
+            8.1,
+            8
+          ],
+          [
+            5.5,
+            1.55,
+            5.25
+          ],
+          0
+        ],
+        [
+          "bronze lower body",
+          "bell",
+          "bronze",
+          [
+            8,
+            6.9,
+            8
+          ],
+          [
+            6.45,
+            1.5,
+            6.12
+          ],
+          0
+        ],
+        [
+          "dark mouth outer lip",
+          "bell",
+          "stonedark",
+          [
+            8,
+            5.85,
+            8
+          ],
+          [
+            7.14,
+            0.92,
+            6.86
+          ],
+          0
+        ],
+        [
+          "copper lower lip",
+          "bell",
+          "metal",
+          [
+            8,
+            5.24,
+            8
+          ],
+          [
+            6.85,
+            0.54,
+            6.4
+          ],
+          0
+        ],
+        [
+          "dark underside",
+          "bell",
+          "stonedark",
+          [
+            8,
+            4.9,
+            8
+          ],
+          [
+            6.22,
+            0.32,
+            5.85
+          ],
+          0
+        ],
+        [
+          "upper iron reinforcing belt",
+          "bell",
+          "stone",
+          [
+            8,
+            8.75,
+            8
+          ],
+          [
+            4.91,
+            0.41,
+            4.86
+          ],
+          0
+        ],
+        [
+          "lower copper reinforcing belt",
+          "bell",
+          "metal",
+          [
+            8,
+            6.22,
+            8
+          ],
+          [
+            6.65,
+            0.4,
+            6.48
+          ],
+          0
+        ],
+        [
+          "forged socket",
+          "handle",
+          "stone",
+          [
+            8,
+            10.75,
+            8
+          ],
+          [
+            2.65,
+            1.2,
+            2.2
+          ],
+          0
+        ],
+        [
+          "left iron loop upright",
+          "handle",
+          "stone",
+          [
+            6.5,
+            12.33,
+            8
+          ],
+          [
+            1.0,
+            2.73,
+            0.98
+          ],
+          0
+        ],
+        [
+          "right iron loop upright",
+          "handle",
+          "stone",
+          [
+            9.5,
+            12.33,
+            8
+          ],
+          [
+            1.0,
+            2.73,
+            1.0
+          ],
+          0
+        ],
+        [
+          "iron loop bridge",
+          "handle",
+          "stone",
+          [
+            8,
+            13.62,
+            8
+          ],
+          [
+            4.0,
+            0.92,
+            1.2
+          ],
+          0
+        ],
+        [
+          "loop copper grip strip",
+          "handle",
+          "metal",
+          [
+            8,
+            13.68,
+            8
+          ],
+          [
+            1.65,
+            1.1,
+            1.4
+          ],
+          0
+        ],
+        [
+          "heavy clapper stem",
+          "clapper",
+          "metal",
+          [
+            8,
+            4.3,
+            8
+          ],
+          [
+            0.74,
+            1.4,
+            0.75
+          ],
+          0
+        ],
+        [
+          "square dark clapper",
+          "clapper",
+          "stone",
+          [
+            8,
+            3.45,
+            8
+          ],
+          [
+            1.55,
+            1.3,
+            1.5
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Iceglass Keeper Chime",
+      "identity": "origins_equipment:articuno/iceglass_keeper_chime",
+      "realm": "articuno",
+      "role": "Priest",
+      "tier": 3,
+      "parts": [
+        [
+          "keeper handle socket",
+          "handle",
+          "metal",
+          [
+            8,
+            11.9,
+            8
+          ],
+          [
+            1.9,
+            1.4,
+            1.8
+          ],
+          0
+        ],
+        [
+          "left suspended handle",
+          "handle",
+          "metal",
+          [
+            6.85,
+            13.2,
+            8
+          ],
+          [
+            0.75,
+            2.0,
+            0.83
+          ],
+          0
+        ],
+        [
+          "right suspended handle",
+          "handle",
+          "metal",
+          [
+            9.15,
+            13.2,
+            8
+          ],
+          [
+            0.75,
+            2.0,
+            0.85
+          ],
+          0
+        ],
+        [
+          "handle bridge",
+          "handle",
+          "metal",
+          [
+            8,
+            14.18,
+            8
+          ],
+          [
+            3.05,
+            0.66,
+            0.94
+          ],
+          0
+        ],
+        [
+          "silver keeper central gem",
+          "yoke",
+          "gem",
+          [
+            8,
+            10.9,
+            8
+          ],
+          [
+            1.65,
+            1.15,
+            1.48
+          ],
+          45
+        ],
+        [
+          "left angled wing root",
+          "yoke",
+          "blade",
+          [
+            6.8,
+            11.0,
+            8
+          ],
+          [
+            2.65,
+            0.8,
+            1.21
+          ],
+          -22.5
+        ],
+        [
+          "right angled wing root",
+          "yoke",
+          "blade",
+          [
+            9.2,
+            11.0,
+            8
+          ],
+          [
+            2.65,
+            0.8,
+            1.23
+          ],
+          22.5
+        ],
+        [
+          "left wing end",
+          "yoke",
+          "edgelight",
+          [
+            5.15,
+            11.67,
+            8
+          ],
+          [
+            1.7,
+            0.58,
+            0.98
+          ],
+          -22.5
+        ],
+        [
+          "right wing end",
+          "yoke",
+          "edgelight",
+          [
+            10.85,
+            11.67,
+            8
+          ],
+          [
+            1.7,
+            0.58,
+            1.0
+          ],
+          22.5
+        ],
+        [
+          "left chain hinge",
+          "left chime",
+          "metal",
+          [
+            5.0,
+            10.5,
+            8
+          ],
+          [
+            0.53,
+            2.25,
+            0.55
+          ],
+          0
+        ],
+        [
+          "left throat",
+          "left chime",
+          "metal",
+          [
+            5.0,
+            9.08,
+            8
+          ],
+          [
+            1.4,
+            0.8,
+            1.38
+          ],
+          0
+        ],
+        [
+          "left chime outer bar",
+          "left chime",
+          "blade",
+          [
+            5.0,
+            6.84,
+            8
+          ],
+          [
+            1.35,
+            4.1,
+            1.42
+          ],
+          0
+        ],
+        [
+          "left chime ridge",
+          "left chime",
+          "gemdark",
+          [
+            5.0,
+            6.95,
+            8
+          ],
+          [
+            0.62,
+            3.65,
+            1.61
+          ],
+          0
+        ],
+        [
+          "left lower flare",
+          "left chime",
+          "edgelight",
+          [
+            5.0,
+            4.6,
+            8
+          ],
+          [
+            1.9,
+            0.78,
+            1.86
+          ],
+          0
+        ],
+        [
+          "left clapper stem",
+          "left chime",
+          "metal",
+          [
+            5.0,
+            4.08,
+            8
+          ],
+          [
+            0.37,
+            1.1,
+            0.39
+          ],
+          0
+        ],
+        [
+          "left clapper",
+          "left chime",
+          "gem",
+          [
+            5.0,
+            3.48,
+            8
+          ],
+          [
+            0.75,
+            0.84,
+            0.76
+          ],
+          0
+        ],
+        [
+          "right chain hinge",
+          "right chime",
+          "metal",
+          [
+            11.0,
+            10.5,
+            8
+          ],
+          [
+            0.53,
+            2.25,
+            0.56
+          ],
+          0
+        ],
+        [
+          "right throat",
+          "right chime",
+          "metal",
+          [
+            11.0,
+            9.08,
+            8
+          ],
+          [
+            1.4,
+            0.8,
+            1.38
+          ],
+          0
+        ],
+        [
+          "right chime body",
+          "right chime",
+          "blade",
+          [
+            11.0,
+            7.25,
+            8
+          ],
+          [
+            1.35,
+            3.2,
+            1.42
+          ],
+          0
+        ],
+        [
+          "right chime ridge",
+          "right chime",
+          "gemdark",
+          [
+            11.0,
+            7.36,
+            8
+          ],
+          [
+            0.62,
+            2.65,
+            1.61
+          ],
+          0
+        ],
+        [
+          "right lower flare",
+          "right chime",
+          "edgelight",
+          [
+            11.0,
+            5.44,
+            8
+          ],
+          [
+            1.9,
+            0.78,
+            1.86
+          ],
+          0
+        ],
+        [
+          "right clapper stem",
+          "right chime",
+          "metal",
+          [
+            11.0,
+            4.95,
+            8
+          ],
+          [
+            0.37,
+            1.0,
+            0.39
+          ],
+          0
+        ],
+        [
+          "right clapper",
+          "right chime",
+          "gem",
+          [
+            11.0,
+            4.4,
+            8
+          ],
+          [
+            0.75,
+            0.78,
+            0.76
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Thunderhead Keeper Chime",
+      "identity": "origins_equipment:zapdos/thunderhead_keeper_chime",
+      "realm": "zapdos",
+      "role": "Priest",
+      "tier": 3,
+      "parts": [
+        [
+          "keeper shaft",
+          "handle",
+          "metal",
+          [
+            8,
+            12.65,
+            8
+          ],
+          [
+            1.3,
+            3.2,
+            1.35
+          ],
+          0
+        ],
+        [
+          "keeper grip wrap",
+          "handle",
+          "cloth",
+          [
+            8,
+            13.28,
+            8
+          ],
+          [
+            1.62,
+            1.55,
+            1.63
+          ],
+          0
+        ],
+        [
+          "keeper grip cap",
+          "handle",
+          "bronze",
+          [
+            8,
+            14.22,
+            8
+          ],
+          [
+            1.67,
+            0.45,
+            1.69
+          ],
+          0
+        ],
+        [
+          "yoke top socket",
+          "yoke",
+          "metal",
+          [
+            8,
+            11.1,
+            8
+          ],
+          [
+            2.15,
+            1.41,
+            1.8
+          ],
+          0
+        ],
+        [
+          "wide bronze yoke",
+          "yoke",
+          "bronze",
+          [
+            8,
+            10.3,
+            8
+          ],
+          [
+            8.4,
+            0.91,
+            1.45
+          ],
+          0
+        ],
+        [
+          "central decorative stormglass",
+          "yoke",
+          "gem",
+          [
+            8,
+            10.42,
+            8
+          ],
+          [
+            1.52,
+            1.06,
+            1.74
+          ],
+          45
+        ],
+        [
+          "left chain",
+          "left bar",
+          "metal",
+          [
+            4.8,
+            9.58,
+            8
+          ],
+          [
+            0.53,
+            1.55,
+            0.54
+          ],
+          0
+        ],
+        [
+          "left cap",
+          "left bar",
+          "bronze",
+          [
+            4.8,
+            8.67,
+            8
+          ],
+          [
+            1.28,
+            0.68,
+            1.25
+          ],
+          0
+        ],
+        [
+          "left reed resonance",
+          "left bar",
+          "wood",
+          [
+            4.8,
+            6.72,
+            8
+          ],
+          [
+            1.02,
+            3.9,
+            1.07
+          ],
+          0
+        ],
+        [
+          "left metal resonance rib",
+          "left bar",
+          "metal",
+          [
+            4.8,
+            6.76,
+            8
+          ],
+          [
+            0.58,
+            3.3,
+            1.28
+          ],
+          0
+        ],
+        [
+          "left bottom cap",
+          "left bar",
+          "bronze",
+          [
+            4.8,
+            4.72,
+            8
+          ],
+          [
+            1.35,
+            0.62,
+            1.31
+          ],
+          0
+        ],
+        [
+          "left bronze clapper",
+          "left bar",
+          "metal",
+          [
+            4.8,
+            4.02,
+            8
+          ],
+          [
+            0.6,
+            1.0,
+            0.62
+          ],
+          0
+        ],
+        [
+          "mid chain",
+          "center bar",
+          "metal",
+          [
+            8,
+            9.4,
+            8
+          ],
+          [
+            0.53,
+            1.75,
+            0.54
+          ],
+          0
+        ],
+        [
+          "mid cap",
+          "center bar",
+          "bronze",
+          [
+            8,
+            8.36,
+            8
+          ],
+          [
+            1.52,
+            0.73,
+            1.51
+          ],
+          0
+        ],
+        [
+          "mid glass resonance",
+          "center bar",
+          "gem",
+          [
+            8,
+            6.05,
+            8
+          ],
+          [
+            1.29,
+            4.4,
+            1.37
+          ],
+          0
+        ],
+        [
+          "mid ring",
+          "center bar",
+          "metal",
+          [
+            8,
+            6.3,
+            8
+          ],
+          [
+            1.54,
+            0.38,
+            1.55
+          ],
+          0
+        ],
+        [
+          "mid bottom cap",
+          "center bar",
+          "bronze",
+          [
+            8,
+            3.9,
+            8
+          ],
+          [
+            1.67,
+            0.69,
+            1.66
+          ],
+          0
+        ],
+        [
+          "mid bronze clapper",
+          "center bar",
+          "metal",
+          [
+            8,
+            3.17,
+            8
+          ],
+          [
+            0.68,
+            1.0,
+            0.7
+          ],
+          0
+        ],
+        [
+          "right chain",
+          "right bar",
+          "metal",
+          [
+            11.2,
+            9.65,
+            8
+          ],
+          [
+            0.53,
+            1.45,
+            0.54
+          ],
+          0
+        ],
+        [
+          "right cap",
+          "right bar",
+          "bronze",
+          [
+            11.2,
+            8.77,
+            8
+          ],
+          [
+            1.28,
+            0.68,
+            1.25
+          ],
+          0
+        ],
+        [
+          "right reed resonance",
+          "right bar",
+          "wood",
+          [
+            11.2,
+            7.17,
+            8
+          ],
+          [
+            1.02,
+            3.15,
+            1.07
+          ],
+          0
+        ],
+        [
+          "right metal resonance rib",
+          "right bar",
+          "metal",
+          [
+            11.2,
+            7.23,
+            8
+          ],
+          [
+            0.58,
+            2.8,
+            1.28
+          ],
+          0
+        ],
+        [
+          "right bottom cap",
+          "right bar",
+          "bronze",
+          [
+            11.2,
+            5.55,
+            8
+          ],
+          [
+            1.35,
+            0.62,
+            1.31
+          ],
+          0
+        ],
+        [
+          "right bronze clapper",
+          "right bar",
+          "metal",
+          [
+            11.2,
+            4.85,
+            8
+          ],
+          [
+            0.6,
+            1.0,
+            0.62
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    },
+    {
+      "label": "Ashen Keeper Chime",
+      "identity": "origins_equipment:moltres/ashen_keeper_chime",
+      "realm": "moltres",
+      "role": "Priest",
+      "tier": 3,
+      "parts": [
+        [
+          "forged socket",
+          "handle",
+          "stone",
+          [
+            8,
+            11.5,
+            8
+          ],
+          [
+            2.95,
+            1.3,
+            1.9
+          ],
+          0
+        ],
+        [
+          "left iron loop upright",
+          "handle",
+          "stone",
+          [
+            6.4,
+            13.0,
+            8
+          ],
+          [
+            0.88,
+            2.4,
+            0.95
+          ],
+          0
+        ],
+        [
+          "right iron loop upright",
+          "handle",
+          "stone",
+          [
+            9.6,
+            13.0,
+            8
+          ],
+          [
+            0.88,
+            2.4,
+            0.97
+          ],
+          0
+        ],
+        [
+          "iron grip bridge",
+          "handle",
+          "stone",
+          [
+            8,
+            14.1,
+            8
+          ],
+          [
+            4.07,
+            0.8,
+            1.1
+          ],
+          0
+        ],
+        [
+          "center copper grip",
+          "handle",
+          "metal",
+          [
+            8,
+            14.1,
+            8
+          ],
+          [
+            1.3,
+            1.1,
+            1.4
+          ],
+          0
+        ],
+        [
+          "wide basalt arch",
+          "yoke",
+          "stonedark",
+          [
+            8,
+            10.37,
+            8
+          ],
+          [
+            8.38,
+            1.05,
+            1.75
+          ],
+          0
+        ],
+        [
+          "copper face of arch",
+          "yoke",
+          "metal",
+          [
+            8,
+            10.41,
+            8
+          ],
+          [
+            7.6,
+            0.48,
+            2.0
+          ],
+          0
+        ],
+        [
+          "left hanger",
+          "left chime",
+          "metal",
+          [
+            4.85,
+            9.54,
+            8
+          ],
+          [
+            0.7,
+            1.35,
+            0.72
+          ],
+          0
+        ],
+        [
+          "left throat",
+          "left chime",
+          "stonedark",
+          [
+            4.85,
+            8.61,
+            8
+          ],
+          [
+            1.5,
+            1.15,
+            1.48
+          ],
+          0
+        ],
+        [
+          "left upper bell body",
+          "left chime",
+          "bronze",
+          [
+            4.85,
+            7.77,
+            8
+          ],
+          [
+            2.2,
+            1.35,
+            2.11
+          ],
+          0
+        ],
+        [
+          "left lower bell body",
+          "left chime",
+          "bronze",
+          [
+            4.85,
+            6.65,
+            8
+          ],
+          [
+            2.75,
+            1.27,
+            2.62
+          ],
+          0
+        ],
+        [
+          "left copper rim",
+          "left chime",
+          "metal",
+          [
+            4.85,
+            5.88,
+            8
+          ],
+          [
+            3.25,
+            0.72,
+            3.12
+          ],
+          0
+        ],
+        [
+          "left dark underside",
+          "left chime",
+          "stonedark",
+          [
+            4.85,
+            5.46,
+            8
+          ],
+          [
+            3.02,
+            0.35,
+            2.86
+          ],
+          0
+        ],
+        [
+          "left clapper stem",
+          "left chime",
+          "metal",
+          [
+            4.85,
+            4.89,
+            8
+          ],
+          [
+            0.44,
+            1.25,
+            0.45
+          ],
+          0
+        ],
+        [
+          "left clapper",
+          "left chime",
+          "stone",
+          [
+            4.85,
+            4.21,
+            8
+          ],
+          [
+            0.88,
+            0.9,
+            0.89
+          ],
+          0
+        ],
+        [
+          "right hanger",
+          "right chime",
+          "metal",
+          [
+            11.15,
+            9.57,
+            8
+          ],
+          [
+            0.7,
+            1.3,
+            0.74
+          ],
+          0
+        ],
+        [
+          "right throat",
+          "right chime",
+          "stonedark",
+          [
+            11.15,
+            8.63,
+            8
+          ],
+          [
+            1.5,
+            1.12,
+            1.48
+          ],
+          0
+        ],
+        [
+          "right upper bell body",
+          "right chime",
+          "bronze",
+          [
+            11.15,
+            7.95,
+            8
+          ],
+          [
+            2.15,
+            1.1,
+            2.08
+          ],
+          0
+        ],
+        [
+          "right lower bell body",
+          "right chime",
+          "bronze",
+          [
+            11.15,
+            7.08,
+            8
+          ],
+          [
+            2.63,
+            1.1,
+            2.5
+          ],
+          0
+        ],
+        [
+          "right copper rim",
+          "right chime",
+          "metal",
+          [
+            11.15,
+            6.36,
+            8
+          ],
+          [
+            3.08,
+            0.68,
+            2.98
+          ],
+          0
+        ],
+        [
+          "right dark underside",
+          "right chime",
+          "stonedark",
+          [
+            11.15,
+            5.99,
+            8
+          ],
+          [
+            2.86,
+            0.33,
+            2.72
+          ],
+          0
+        ],
+        [
+          "right clapper stem",
+          "right chime",
+          "metal",
+          [
+            11.15,
+            5.45,
+            8
+          ],
+          [
+            0.44,
+            1.1,
+            0.47
+          ],
+          0
+        ],
+        [
+          "right clapper",
+          "right chime",
+          "stone",
+          [
+            11.15,
+            4.89,
+            8
+          ],
+          [
+            0.86,
+            0.8,
+            0.89
+          ],
+          0
+        ]
+      ],
+      "poses": {
+        "gui": [
+          [
+            20,
+            40,
+            -30
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.86
+        ],
+        "firstperson_righthand": [
+          [
+            5,
+            -20,
+            -8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "firstperson_lefthand": [
+          [
+            5,
+            20,
+            8
+          ],
+          [
+            2.5,
+            1,
+            0
+          ],
+          0.72
+        ],
+        "thirdperson_righthand": [
+          [
+            0,
+            90,
+            20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "thirdperson_lefthand": [
+          [
+            0,
+            -90,
+            -20
+          ],
+          [
+            0,
+            1,
+            0
+          ],
+          0.85
+        ],
+        "ground": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0
+          ],
+          0.65
+        ],
+        "fixed": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          0.95
+        ]
+      }
+    }
+  ]
+}

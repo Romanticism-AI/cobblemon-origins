@@ -1,0 +1,1572 @@
+{
+  "archiveSHA256": "b5786d7ffdab562ee1b577b431baff2edc5e979c7ef1b06b57a6eef7de17b840",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "cohorts": {
+    "regional-tier1-auxiliary-gear": {
+      "count": 15,
+      "evidenceSHA256": "b17d1467ccec528cca23379f3a112a78a07e134b4c07ab6a2f9d6d02c44b42c9",
+      "sourceSHA256": "0611e3de30ac81ba5d6f4769bc9a323f879bcd96dff5d5ca81ebc42d803e8b71"
+    },
+    "regional-tier1-gear-concepts": {
+      "count": 15,
+      "evidenceSHA256": "fb1a66984bc7552598024106a89c82016fa38748bedc135c55d02e6adf5184b8",
+      "sourceSHA256": "66bd1d35dd8699b6c61e78f06909cda236954c8635b8f4cb7546505962437860"
+    },
+    "regional-tier1-hunter-rogue-models": {
+      "count": 5,
+      "evidenceSHA256": "fa18677d3a5f7aaf2b106e45a378a58c4adcddd3a66c934e46e09ecda8471065",
+      "sourceSHA256": "e902da1e8dd9395ea19f464171a7e96e4967ec9f576a4333f76e7c0a658c5204"
+    },
+    "regional-tier1-role-weapon-concepts": {
+      "count": 12,
+      "evidenceSHA256": "aa159ee483af2e65956e551a57d918449090dd2eeed0ac3a2b24f815f00b99d3",
+      "sourceSHA256": "3b98ce1f1cfb1b7037289651398a5743f96b0895704fc146bb3828a854a9d945"
+    },
+    "regional-tier1-weapon-models": {
+      "count": 3,
+      "evidenceSHA256": "8c0f8634035ce7e17a70e372f451b5b6353b440988f7ce3fbb338c89bc57196b",
+      "sourceSHA256": "970196c0de3ed95036a04d93d5c549994737e5d3e428fe655a355413650146ab"
+    },
+    "regional-tier2-accessory-concepts": {
+      "count": 15,
+      "evidenceSHA256": "4c879fbd9688b9c155f88297a8454b74ebd586048f41a74ae53aea664a5b396c",
+      "sourceSHA256": "3bced793eaef973a2e4de065c25a99e8c754ba298fe3e3223d193ed9f295f59e"
+    },
+    "regional-tier2-armor-concepts": {
+      "count": 12,
+      "evidenceSHA256": "56e4a2b37bada8db8d4272e10a7f5dbd2b034cda5cdc39ce0e9f4b8614e62b77",
+      "sourceSHA256": "95a0cbefc0b5d61abaa2be01f4a2191bddfd04bcb183e84785e25916784bdf45"
+    },
+    "regional-tier2-bow-models": {
+      "count": 3,
+      "evidenceSHA256": "2e9908642e94cee04aa95e3d9565d9e68ad72a424a1df7267d853795cf9fef8a",
+      "sourceSHA256": "9d6bf909b1acaeae465e9c2f0cab11f22edbb6b527b68e25ef0f170497ec0c7d"
+    },
+    "regional-tier2-rogue-models": {
+      "count": 3,
+      "evidenceSHA256": "caad7088ecb4bb7cf37491b965114d3757124e5ebe9506e9920864624195160b",
+      "sourceSHA256": "bb03bde571d09cb7316ea6706284262d59ed59851e471f9c9e7c55b5037a6aa8"
+    },
+    "regional-tier2-role-weapon-concepts": {
+      "count": 15,
+      "evidenceSHA256": "06d68610216a5d64409b72261d71dc708f2e8a19d807b1f62580486acdd78da8",
+      "sourceSHA256": "e9f6903c0cf58235ffb7fbfb26d7740fcf55793c71efe295b7e9828b13d7eaea"
+    },
+    "regional-tier3-accessory-concepts": {
+      "count": 15,
+      "evidenceSHA256": "1c8fa2660daaf65b0adb9b15db3f6c38e2117aff023b3f79ec116b8419537895",
+      "sourceSHA256": "e6969ecb09e3dbac014fa05aa5b9838dbe8ef18bcba44a9f2eff8d3d143ee427"
+    },
+    "regional-tier3-armor-concepts": {
+      "count": 12,
+      "evidenceSHA256": "9053b5ebcf687ab42edaf24ecd603d766e3dd570c8b5b9779109d8e0f58f513c",
+      "sourceSHA256": "c4aa4d0f308fb2dd2b8333c8e877921a8f1d41cae17b2f98c07797376bdc9c51"
+    },
+    "regional-tier3-bow-models": {
+      "count": 3,
+      "evidenceSHA256": "18cfb7d0753ed1aecebc372aea07616e7e4991a48ea6fe16377081b8903a0347",
+      "sourceSHA256": "748ad6a3daff586eb763ec2189bbf83611f9f95ac09a00895d6e5ae670d37c83"
+    },
+    "regional-tier3-rogue-models": {
+      "count": 3,
+      "evidenceSHA256": "83c064fb7be6cc548cb92cb442fbc7a9687f3656cbaf877ffb63066d701c8c70",
+      "sourceSHA256": "ed77d3706f8e665d603c5a9ec82531f38cc15e56bb628fbe6158159ec4979ba2"
+    },
+    "regional-tier3-role-weapon-concepts": {
+      "count": 15,
+      "evidenceSHA256": "60def93ec886346ca7e9a4807694366bc345ba23a5422f0c7e951e9e6b0bf7fb",
+      "sourceSHA256": "46dd60c380c3b8327ed7b7d78ffb4e26ac7895a518483beac7f40666f9058874"
+    }
+  },
+  "coverageOfWornArmorTextures": 0,
+  "cuboids": 312,
+  "heldModelCount": 20,
+  "heldModelDrafts": {
+    "origins_equipment:articuno/frostpine_needle_knife": {
+      "cuboids": 10,
+      "label": "Frostpine Needle Knife",
+      "nativeJavaModelSHA256": "815f4523f67eef7c0f1b8aa0a90a9740316b641e1ff79c871f6e7005f47fb217",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_runewood_staff": {
+      "cuboids": 17,
+      "label": "Frostpine Runewood Staff",
+      "nativeJavaModelSHA256": "e201afb6a4dac9c2917414c150ec85af54fe5421b637949f3c1c793f45aad502",
+      "negativeParserControls": 2,
+      "roleMask": 8,
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_bow": {
+      "cuboids": 11,
+      "label": "Frostpine Winter Bow",
+      "nativeJavaModelSHA256": "d0aa8c57a3e50a66347c9342d0bcb961ad480e29f677de1b0f78855a725de011",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/iceglass_ranger_blades": {
+      "cuboids": 19,
+      "label": "Iceglass Ranger Blades",
+      "nativeJavaModelSHA256": "15f7d1dd26f14a66a5ed161635159dcef51df78e0c77bc66aa09cd6821dd2d53",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_sky_bow": {
+      "cuboids": 23,
+      "label": "Iceglass Sky Bow",
+      "nativeJavaModelSHA256": "4150f387d8151298a3b85b4495fb01fee219be267571d39b1c033be7c2f34e7d",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/moraine_longbow": {
+      "cuboids": 17,
+      "label": "Moraine Longbow",
+      "nativeJavaModelSHA256": "ca5be24a352cdabacb1242c80a9b04998cbb2ae694fba2c356e98b6a5dc25c3f",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_blades": {
+      "cuboids": 12,
+      "label": "Moraine Trail Blades",
+      "nativeJavaModelSHA256": "e9894fdc1e07ca616d078eb8d8b259c89ba9815df1965cfd420fe1bebe87b634",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/ashen_ranger_blades": {
+      "cuboids": 18,
+      "label": "Ashen Ranger Blades",
+      "nativeJavaModelSHA256": "49a23b912a41a8996a5aa791e8b475769e45983d51f0b9d9cfbd23daf67f1718",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_sky_bow": {
+      "cuboids": 21,
+      "label": "Ashen Sky Bow",
+      "nativeJavaModelSHA256": "b222e89e926236583dd04033315f6e0747de22b18c42fc629582713ef9d857c8",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashford_ashwood_bow": {
+      "cuboids": 11,
+      "label": "Ashford Ashwood Bow",
+      "nativeJavaModelSHA256": "7231fa1120a0099451edd07866895b2936b66af2fdf09507220f7fd108edaf53",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_flint_knives": {
+      "cuboids": 11,
+      "label": "Ashford Flint Knives",
+      "nativeJavaModelSHA256": "7629ac4538cff16f77e93f7578a1be322a4354d2cfb80fbf5a08c4c4872266be",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_headstone_mace": {
+      "cuboids": 14,
+      "label": "Ashford Headstone Mace",
+      "nativeJavaModelSHA256": "135840f9b05bb05afe744ffb44a827fb2317a466c5ac3b8175a0e3afd69de677",
+      "negativeParserControls": 2,
+      "roleMask": 1,
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/blackglass_longbow": {
+      "cuboids": 17,
+      "label": "Blackglass Longbow",
+      "nativeJavaModelSHA256": "2937fb9038b4d9a8dd64fab216908ab2cd4556fa947021655f114ab461c08ad1",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_blades": {
+      "cuboids": 13,
+      "label": "Blackglass Trail Blades",
+      "nativeJavaModelSHA256": "462ef8b4fe54b3cb124c33a06faaa764ae7c92cdd57f5c6df6ce035fb9b4090b",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_longbow": {
+      "cuboids": 17,
+      "label": "Fulgar Longbow",
+      "nativeJavaModelSHA256": "e531694914ad76405b27274776d28351a3faaa90aca401348863bf258b1071b8",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_blades": {
+      "cuboids": 12,
+      "label": "Fulgar Trail Blades",
+      "nativeJavaModelSHA256": "df8099e7466e29c7a455e4b6e6cf9413b7bc8a9aa1237346e5a594a2e6e0bc72",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/reedlock_bramble_knives": {
+      "cuboids": 10,
+      "label": "Reedlock Bramble Knives",
+      "nativeJavaModelSHA256": "fcc81b9b45bc3e9e8741f2bad083d8b29577f9934f390b49c483f3121c5039ce",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbow": {
+      "cuboids": 16,
+      "label": "Reedlock Reedbow",
+      "nativeJavaModelSHA256": "a5da8a7384cc475aa15adf90a69eba76918a1a8356abdb3372eca6f871aa697a",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/thunderhead_ranger_blades": {
+      "cuboids": 19,
+      "label": "Thunderhead Ranger Blades",
+      "nativeJavaModelSHA256": "eab3c1bc7d41d4b8e908efd7af03e8d73145c20d98b025c4ad9b56f3291ce966",
+      "negativeParserControls": 2,
+      "roleMask": 2,
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sky_bow": {
+      "cuboids": 24,
+      "label": "Thunderhead Sky Bow",
+      "nativeJavaModelSHA256": "2750f252ab238e348437e9cd852d469b1f4326d4e828269f471e64b16c56ac24",
+      "negativeParserControls": 2,
+      "roleMask": 4,
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    }
+  },
+  "hunterRogueCoverage": 18,
+  "iconCount": 126,
+  "iconDrafts": {
+    "origins_equipment:articuno/frostpine_fur_hood": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9d3b4c967ed37ef1d79cdc44f56dd1405685c076dc63f0c33c1b1ad4f76c6802",
+      "label": "Frostpine Fur Hood",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_hearth_bell": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "48812bf3e24a97b6eda3a32dc71129e277c277f56c30a76fa2aced18d3f49552",
+      "label": "Frostpine Hearth Bell",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_hearth_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "6459f6cf7dcd15eff782567637285cf26d9768461df1688dc9c1a2d3bf6c409b",
+      "label": "Frostpine Hearth Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_inset_band": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "35f5dfb3fd96b6ebe2483664612cd6a7ed91286d45d3f2d44e3dfe4a6be2813e",
+      "label": "Frostpine Inset Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_mukluks": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "186400d02d231ff5d72c3986e3899416c249129d1834fa147dee6706a1d64592",
+      "label": "Frostpine Mukluks",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_needle_knife": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ec42865e38ca339af9108a7c9be1ea5128e4be76c6bb67372e0594065e44bb3e",
+      "label": "Frostpine Needle Knife",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_pinebone_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "1384a13e6ba80e0eced2ed7fd559e6a095d7056127449d5cdc44d737445bd08c",
+      "label": "Frostpine Pinebone Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_quilted_vest": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "7dc5c843afa55c340fe079aae2ca59bb8caabef97cc923b402749f72ce338515",
+      "label": "Frostpine Quilted Vest",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_rimewood_club": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "e6fe6a8c42bc9516d5c6f3df4f58e6521c6aa2c0d043dcc8e3b73513bfa390a2",
+      "label": "Frostpine Rimewood Club",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_runewood_staff": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a26f6992422677c448b30d3eba295607c4e1a9635f5b004101479dbd30c66d19",
+      "label": "Frostpine Runewood Staff",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_timber_buckler": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a3771d4b926ecca86e52e1861f59c02c4e6e6d7c47d0aad8c0003492aa3650ae",
+      "label": "Frostpine Timber Buckler",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_bow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "3ba2eefd9ecda34fbd67bb2d09ac5c66ed7af5257609e7661e38e69594c73161",
+      "label": "Frostpine Winter Bow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_charm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "4147cf82b2f7da76129866b4529696efe04557a0b01269b7551c8a5af49b1355",
+      "label": "Frostpine Winter Charm",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_wool_trousers": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "866ff0a9257e5f78252df15229a5825164476fca509e97fb407f0266fb3631fa",
+      "label": "Frostpine Wool Trousers",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:articuno/iceglass_keeper_chime": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "bdd37c82d65cf45414001c9d3b44e86aa010170672084435d8876ba19827006c",
+      "label": "Iceglass Keeper Chime",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_keeper_focus": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "e7137c4c6278d7b3cc1d314389f9bde1a8e205e08c5f33452246f9e7d4d80706",
+      "label": "Iceglass Keeper Focus",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_keeper_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "d654238dd2d33bdee27f90cf60549b1bc62b292b7615df5d391ea2a77240c8df",
+      "label": "Iceglass Keeper Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_ranger_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ca590d3843b9e001bb4df6e5e9b8ea8ce5485480083a5d5163d0fe743f153f79",
+      "label": "Iceglass Ranger Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_realm_relic": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "5f4c80cc160b230526c10348d55ad86aeb0e73ddfa9e1a55f480f2b918e0e6d6",
+      "label": "Iceglass Realm Relic",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "9d7b09baa1324470661175be7e226ffb72e1451fb6e34f8c13adfaaf06e55e1c",
+      "label": "Iceglass Sentinel Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_sky_bow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "bba8b961a7dda0c64d1b604f80630c15e707d5ad666996da5a4d1cb2fa16fbd8",
+      "label": "Iceglass Sky Bow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_summit_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "76e54dbca6a2dc908948db22d574f4ce06c54ea049306c6835d1e2b5c3698764",
+      "label": "Iceglass Summit Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_vanguard_hammer": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "c349082c0ef7989e277576fc8f175c84f743e36033c586f36f8cb3ed296ad7d9",
+      "label": "Iceglass Vanguard Hammer",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "bd8c9df9089a96ac9598a15996894c004a6b73696dc9a12a1880562e932d541b",
+      "label": "Iceglass Vanguard Seal",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_coat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "4c70db64806e3c67509eae816d90de70fc5e9a31d173a82fa0351e7d551cf36f",
+      "label": "Iceglass Warden Coat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "b7f77d5217a1db4de444d99a9a6d0bc460f59ca3c69cc8a642f8733b3cc6a74f",
+      "label": "Iceglass Warden Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "0e8e443c6ba5c5dccaeaa0d27abeea4d5d71f8e8aeca601354f471a491b9c0fe",
+      "label": "Iceglass Warden Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_warden_shield": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "7bbe70d4fccb19d8079c09a9db16ef4076d3a3fb8afca4f411ffe2f9540de647",
+      "label": "Iceglass Warden Shield",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:articuno/moraine_aid_bell": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "48547d196c5a9a9b6e1266e05c90e7bf8289a297bb0b79d1b32aeb90a080b785",
+      "label": "Moraine Aid Bell",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_field_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "4f7ca6b40bd37698527b3e2be9cf68ad6e20b7e5b999e78e6978f211352445a8",
+      "label": "Moraine Field Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_field_maul": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a398d528daf55d7c4811bc92b8a12cc5af2673e7e5caab957bf6e573a003620c",
+      "label": "Moraine Field Maul",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_field_scepter": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "c76ae2437952ea291fbc198f05dd483038ade40197e96470c415450bedfb6b0f",
+      "label": "Moraine Field Scepter",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_fieldcoat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "6d5c219d68887b92807161185acb60cf76ea2d7981b5c0f78ec7d93ac85c415e",
+      "label": "Moraine Fieldcoat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_longbow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "85a915a2b9a23da1482adadab73375b5b991b50e2825c4ebde3a4c852fc5899b",
+      "label": "Moraine Longbow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_road_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "6520af3343b5ec5e0ab30de1e1f5aa07bbfa531f65573a4f234e8dddf13abc14",
+      "label": "Moraine Road Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_survey_charm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ae7cf75d794431015517f50516d056e4017f20396c775e9c9fcf709e533fb174",
+      "label": "Moraine Survey Charm",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "8aa2eda357d96c9c9057b174fa20e8a82e4c3ac22668c955af2b2122fec376f8",
+      "label": "Moraine Trail Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ad4b0a29fb67243d0c0ea5cb77cee5ddf66a9c90144eb8cf401e06409e089329",
+      "label": "Moraine Trail Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_guard": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "c2058e4d93851b9c26603c9578437bc468f9879796a2e5e517f3970e0dca7e6d",
+      "label": "Moraine Trail Guard",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "01c2e0710f22f118708cec9fad88f4ea3638408e7924359d2f45486d996a8f39",
+      "label": "Moraine Trail Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_venture_band": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "0d5cd9591735d928a7582d2e09aa4dbd3a5d0671c221b496d5d1add19bda630d",
+      "label": "Moraine Venture Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_watch_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "853cb6993c8e3236745528a540947c710da62c3d3df7161224ba8e47a0c50e25",
+      "label": "Moraine Watch Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/ashen_keeper_chime": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "449c1e6ecad482eca126a183e4d9e07510c2bdb22403f17bb7a281d9ed560e66",
+      "label": "Ashen Keeper Chime",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_focus": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "6ad4061f093c0ae0a8d976259833bb34bd27a9761c18f4eaf23706983ed31ac3",
+      "label": "Ashen Keeper Focus",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "dc3271d6966bc74735edf262b540dd542ed4cfd6ae37b448d48a33afbad9ae64",
+      "label": "Ashen Keeper Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_ranger_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "dcec89a5a6b6cf8e23aacf9261ba70f97849a9fcc8413d91e9c12a32df158b24",
+      "label": "Ashen Ranger Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_realm_relic": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "287b43b4b1ebfb9e845e4380f8b899320eb427d3229ba03a266028ed31d80983",
+      "label": "Ashen Realm Relic",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "e01bd6188186466cabfd35e7fb97b48c2afb824178b1843cd304a9c1c3f28223",
+      "label": "Ashen Sentinel Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_sky_bow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9935469fd624e3eb065806928f7fa96f3f2961a66f44413415ac56c78c5ab892",
+      "label": "Ashen Sky Bow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_summit_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f935e4842c53c7b705827584928cc42bf0dfe2369054acfdbee69b89e4d91a52",
+      "label": "Ashen Summit Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_vanguard_hammer": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "5a49abee5c6215b67fe68da15a64b5ae6f113b89b93db1afa7eb09d73366b551",
+      "label": "Ashen Vanguard Hammer",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "8b07d111ee676df0961ad2cb5c6784c8dcd3149656bc54845e9ded118bb453d5",
+      "label": "Ashen Vanguard Seal",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_coat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "b8924bb3ba09c8be86c7f6b1f986df0eac107bcbd6e034c0df21b81393533976",
+      "label": "Ashen Warden Coat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "24146ecbb94312ebd47b6b7497f877a17c1b18fbc20cf39593cf7b7395d310be",
+      "label": "Ashen Warden Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9ee56f0efebe08b3feecc4b6cbe08f81e134b893582da20fc54943d2a85bb144",
+      "label": "Ashen Warden Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_warden_shield": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "e1fae6bd08dc2a56f93498de284efde471de042b0b2336a5c54706e8ca812626",
+      "label": "Ashen Warden Shield",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashford_ashguard_band": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "8de933e1061fceef7154af2e71d268ac7d1cb853647ccee66fc431fb7102ed12",
+      "label": "Ashford Ashguard Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_ashwood_bow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "7a54fb8436f56e1456523ff529c3fe86735f718b0bb1cb7c1b286bdddb5c2afb",
+      "label": "Ashford Ashwood Bow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_cinder_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "5f81d3c48e298221a8699b430b5989c7b5d36ef4f15edddba8369a240f0bb128",
+      "label": "Ashford Cinder Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_coalheart_charm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f68a16bd23ec1d3812736177980fa360a5620778e54eb979f140599350ea7f24",
+      "label": "Ashford Coalheart Charm",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_copper_clasp": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "8a52be30a91558960c7e37930451f210aa6ec05fb2bac1072adbc0d43bae8c9c",
+      "label": "Ashford Copper Clasp",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_ember_rod": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f4781c913f2b0fe374936395e207cb64548d0247957e2c356af03a8d00f01e7b",
+      "label": "Ashford Ember Rod",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_flint_knives": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "4343a6e20171c9dac892358ecd462ae660229e4633ba93e88ee4e9edf3d6d482",
+      "label": "Ashford Flint Knives",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_forge_bell": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "96af8faa91c1d6bd73fc4316f73bc78e2ed145a335371400b2611266c1c3f835",
+      "label": "Ashford Forge Bell",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_forge_buckler": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "8d0d17513d6f0fa0b72bd2418041a7cbca22f382855e97da0d6e7f285823e9fa",
+      "label": "Ashford Forge Buckler",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_forge_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f89d987cb4b461790ad72c087fc4b75b7f042776026f602f1aa6bed735506f65",
+      "label": "Ashford Forge Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_headstone_mace": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "2581d6ffd17440a3a7722370769fb1b551e07b300ed5328fbfe745025ce3da5c",
+      "label": "Ashford Headstone Mace",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_plate_jacket": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "6e200045aae0266f7a49eb94b4fb02f0fae800a12ff31d747225ec3afce4ae93",
+      "label": "Ashford Plate Jacket",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_soot_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f0064edd515292a8e1e006e45b7644dc6375f16e36c1138fdb903e440cd0a7e7",
+      "label": "Ashford Soot Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_tuff_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "f04ef7d2dacb7beaf9957da2f3fbe4ceeeee025ba74ad533e82d6f2a800c5afa",
+      "label": "Ashford Tuff Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:moltres/blackglass_aid_bell": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "23ba286b60e98b12f2b07f194ddc9b0492c5cbf542c7ecb3e5c31b987a4a8653",
+      "label": "Blackglass Aid Bell",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ffbdc39c33a9d4571564b99a1bc71b05e735ac5f74469f790c9a978f464ec67d",
+      "label": "Blackglass Field Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_maul": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "d58a7b7e121ae5e302c2288695e196798318dcfdbbd69800755c9992ef7e8139",
+      "label": "Blackglass Field Maul",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_scepter": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9188f5598eb2b03642014db6fd3b31db0d9fc04844658ee5172f3a12bfc0df36",
+      "label": "Blackglass Field Scepter",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_fieldcoat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "7d54446bc41ea9a004da459a823e1541b4f9c93ee0be133fc9a4b868e752ecff",
+      "label": "Blackglass Fieldcoat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_longbow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "90c0c0905d32db8adda2c1d1aab136dba18e9623c35dfc3c74b02253262b7f00",
+      "label": "Blackglass Longbow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_road_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ff23c0ea19b1940f63d8b0160415d186a49d170d9faba6a395ca5122a79df700",
+      "label": "Blackglass Road Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_survey_charm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "00ca3e6eae51229530423146214d9f85c307b90b7e2a960d79a3964543956906",
+      "label": "Blackglass Survey Charm",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a82b168f49afba592fced54763a1e5767c62ca452fb622b2623e3e466a591724",
+      "label": "Blackglass Trail Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a89d307cc64cc4bae95aee624604de679dfd5832bda88012827eb7e46af8d4b8",
+      "label": "Blackglass Trail Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_guard": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "70f2f693873c7a49ee6edf6124916421620e8567c756608d76f503b866b284d8",
+      "label": "Blackglass Trail Guard",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "0285772bec6e263ab7964d66dd702f8a96dd4ccd2f7d9a0fa85709c8c2b653b2",
+      "label": "Blackglass Trail Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_venture_band": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "c7901dc3a977ce444fa25ce9149e5a7cdc4d6ef745cdc94d2c98817fd0eeae49",
+      "label": "Blackglass Venture Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_watch_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "33be3529d578c87a18ef2fb5bdd4b6fe1fdca716802e18a14ca6d2424ad58d79",
+      "label": "Blackglass Watch Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_aid_bell": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "42b7f258fc87a54f2842477718bfb55a223f784e40e0a4f7e0821dca06ec303d",
+      "label": "Fulgar Aid Bell",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "1e915eaaf731cb24336f635de86161debce03bea0264c53c97cf671eab5757f4",
+      "label": "Fulgar Field Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_maul": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "b44eae3d67c31ba9427230f415436af12356fd0f74d868e0d9d2e5b8f80612b9",
+      "label": "Fulgar Field Maul",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_scepter": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "642d8558d72add6842595ce682a6698e8b9b972477fb323b254f210acd96d25c",
+      "label": "Fulgar Field Scepter",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_fieldcoat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "1f53639e97b477c076efd2a51be88495a09041193c5e6b85acac1900d7211daa",
+      "label": "Fulgar Fieldcoat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_longbow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "01b64e50d6e4121640b58e45d157e66c63643a6d9d63b70ed9c8ac5df31d00d9",
+      "label": "Fulgar Longbow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_road_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "85e29cb82416c8fac59d65043ccedf7e13d410d40d30764e8dfb454b1204652f",
+      "label": "Fulgar Road Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_survey_charm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9c687f415fc7cb89069e95118943fcd248ba0fbb3927bffaefda5850fd6fcf1d",
+      "label": "Fulgar Survey Charm",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "34a943158deba5f964b0509a53b50fc5820508e7b3159e10ed676017a7e94c82",
+      "label": "Fulgar Trail Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier2-role-weapon-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "9089def8bb3cecb4a36731fd86c25a2e5e92e30695a4bf4d30043c93ec0062f1",
+      "label": "Fulgar Trail Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_guard": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "50a2748f61b934a8e0859622c70f70a53925a6a887c860fc71eb4ed431845619",
+      "label": "Fulgar Trail Guard",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "8383cf62f1c6af4498bc986fe2dc954c99100b72740ca61e3469b2e17a60bccd",
+      "label": "Fulgar Trail Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier2-armor-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_venture_band": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "c88a9e0a9565fbf40ae4b489ab9df2f39f47ad5bb3ec6426900ace0382744de9",
+      "label": "Fulgar Venture Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_watch_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "827fff6dd1b138536f884278f459d7ec8b327afd7827521e7617af51c7d3ebcf",
+      "label": "Fulgar Watch Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier2-accessory-concepts",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/reedlock_braided_band": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "ae3a289b5308c97053211ee4f4370c0343c64baa12f9276e85220c8526753fcc",
+      "label": "Reedlock Braided Band",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_bramble_knives": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "591b90ce7db738023acfca0e714fa1bcf571be9b48c7eaf0d6721a05aa26e652",
+      "label": "Reedlock Bramble Knives",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_brim_hood": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "af642bc20b84524eba431e52b29532fd515cf721b07c2fd49fce92d10e79f17c",
+      "label": "Reedlock Brim Hood",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_high_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "b57f921411be56ab9a94d4da035bf78f638a3b78eb8bacf675a1e4955a798dc3",
+      "label": "Reedlock High Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_lamellar_vest": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "16d13594a28a0c5e134fd1cc1770910eecc53962b4ab6a4ddf39c932a224292b",
+      "label": "Reedlock Lamellar Vest",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_buckler": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "e2696ade6f84b29418d01d4cbfcbf327ccd765dcdc589203c8ae3deda76a387b",
+      "label": "Reedlock Reed Buckler",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_chime": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "fb23b2390b8ec5e760bd515175beacead23798294e1f76f11b98f91c18bf3a54",
+      "label": "Reedlock Reed Chime",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_legwraps": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "80177913a8d93243b99bae2b0266c853f6ede893287e603c1cce9261abd89819",
+      "label": "Reedlock Reed Legwraps",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbound_maul": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "012b24e6ce0955d3ccfcdf49f8b5c3723f7f2e1bf920191d6733b0eac27d7b2e",
+      "label": "Reedlock Reedbound Maul",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "5c306c75c28f4907ae35b603adf02bf7f61a6afe02bee71b62ed2929436a291a",
+      "label": "Reedlock Reedbow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier1-gear-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_river_cord": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "91993c966b1ef2e49e55914ecfd4ab18a5f65a4c968494e4019ff970a85abb84",
+      "label": "Reedlock River Cord",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_storm_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "4abdbd98314d7fb83a605473b4d399c7ab69deac1c056db49c0df92765e53f51",
+      "label": "Reedlock Storm Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_storm_rod": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "4d1336e9f1dac349686a055a3c91bb63a518660eb15f10d311c1c8d3c9e5be0e",
+      "label": "Reedlock Storm Rod",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier1-role-weapon-concepts",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_stormreed_talisman": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ef98dc039d19143298d30a02544c28a1a07dd3b02a9dda8c032ddf4a96f84e54",
+      "label": "Reedlock Stormreed Talisman",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier1-auxiliary-gear",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_chime": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "02f62840e8817ffb282844c061f118acc96ca3aeea433e24e8bd1695dc33ffed",
+      "label": "Thunderhead Keeper Chime",
+      "roleMask": 16,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_focus": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "83a370db4754adef5f697b8d1db12c5f06035d2fba38505cbcd94a5b9be4c6a1",
+      "label": "Thunderhead Keeper Focus",
+      "roleMask": 8,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_pendant": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "088c0077786c1caec39253bd3441344c264ef6bfcb04f9391d5231105f51602b",
+      "label": "Thunderhead Keeper Pendant",
+      "roleMask": 31,
+      "slot": "necklace",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_ranger_blades": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "74c4a401499e2f1ca7ef5d7b6c92c378fe93eb554b50c75902541a79126ea657",
+      "label": "Thunderhead Ranger Blades",
+      "roleMask": 2,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_realm_relic": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "5e792f541233db0b30d3c70eab4f52900d489b05f38816183150df62d0cfa018",
+      "label": "Thunderhead Realm Relic",
+      "roleMask": 31,
+      "slot": "relic",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sentinel_ring": {
+      "affixGroup": "ring_defense",
+      "candidatePNG_SHA256": "ca03945b0adf9ed672217961b6432112ae0769ef527df2cf560772cb0b799f04",
+      "label": "Thunderhead Sentinel Ring",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sky_bow": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "a971139690c7174bc896f040208c9bddff395020016bf99a1d69c07acae97156",
+      "label": "Thunderhead Sky Bow",
+      "roleMask": 4,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_summit_boots": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "ac7c48312d9a8f2c78077d124a473c06dd5a06760668207bfcd166b1cb63a8ee",
+      "label": "Thunderhead Summit Boots",
+      "roleMask": 31,
+      "slot": "feet",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_hammer": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "fffbb4cb2a7e41ce2ed8194b22657dfedeadff541cfc7bb7620215161e0c5cb6",
+      "label": "Thunderhead Vanguard Hammer",
+      "roleMask": 1,
+      "slot": "weapon",
+      "source": "regional-tier3-role-weapon-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_seal": {
+      "affixGroup": "ring_offense",
+      "candidatePNG_SHA256": "4bc16eb27b5a1b371c2256c3cf0d577b08379f9439a827f4fe119cc5aa73d47c",
+      "label": "Thunderhead Vanguard Seal",
+      "roleMask": 31,
+      "slot": "ring",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_coat": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "20d9fd2c530504d16c200e2958c36be5a3ea042907583660d2926aa4d5e697f9",
+      "label": "Thunderhead Warden Coat",
+      "roleMask": 31,
+      "slot": "chest",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_helm": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "bbbf8f28f37ec9152483ee6fbb8636796f44205a2b17e1078b5c87800a309ed0",
+      "label": "Thunderhead Warden Helm",
+      "roleMask": 31,
+      "slot": "head",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_legguards": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "185b5224bd0ac7d6113e13e8480a1abde1a30b17d2128e16c31ef6ca91fa33c0",
+      "label": "Thunderhead Warden Legguards",
+      "roleMask": 31,
+      "slot": "legs",
+      "source": "regional-tier3-armor-concepts",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_warden_shield": {
+      "affixGroup": null,
+      "candidatePNG_SHA256": "cbc2935727a944c56e11744119ce398f0f72e7a2472e429db2a05b80ea56ba39",
+      "label": "Thunderhead Warden Shield",
+      "roleMask": 1,
+      "slot": "shield",
+      "source": "regional-tier3-accessory-concepts",
+      "tier": 3
+    }
+  },
+  "missingRoleHeldModelDrafts": [
+    {
+      "id": "origins_equipment:articuno/frostpine_rimewood_club",
+      "label": "Frostpine Rimewood Club",
+      "roleMask": 1,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:articuno/frostpine_hearth_bell",
+      "label": "Frostpine Hearth Bell",
+      "roleMask": 16,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:articuno/moraine_field_maul",
+      "label": "Moraine Field Maul",
+      "roleMask": 1,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:articuno/moraine_field_scepter",
+      "label": "Moraine Field Scepter",
+      "roleMask": 8,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:articuno/moraine_aid_bell",
+      "label": "Moraine Aid Bell",
+      "roleMask": 16,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:articuno/iceglass_vanguard_hammer",
+      "label": "Iceglass Vanguard Hammer",
+      "roleMask": 1,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:articuno/iceglass_keeper_focus",
+      "label": "Iceglass Keeper Focus",
+      "roleMask": 8,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:articuno/iceglass_keeper_chime",
+      "label": "Iceglass Keeper Chime",
+      "roleMask": 16,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:zapdos/reedlock_reedbound_maul",
+      "label": "Reedlock Reedbound Maul",
+      "roleMask": 1,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:zapdos/reedlock_storm_rod",
+      "label": "Reedlock Storm Rod",
+      "roleMask": 8,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:zapdos/reedlock_reed_chime",
+      "label": "Reedlock Reed Chime",
+      "roleMask": 16,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:zapdos/fulgar_field_maul",
+      "label": "Fulgar Field Maul",
+      "roleMask": 1,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:zapdos/fulgar_field_scepter",
+      "label": "Fulgar Field Scepter",
+      "roleMask": 8,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:zapdos/fulgar_aid_bell",
+      "label": "Fulgar Aid Bell",
+      "roleMask": 16,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:zapdos/thunderhead_vanguard_hammer",
+      "label": "Thunderhead Vanguard Hammer",
+      "roleMask": 1,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:zapdos/thunderhead_keeper_focus",
+      "label": "Thunderhead Keeper Focus",
+      "roleMask": 8,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:zapdos/thunderhead_keeper_chime",
+      "label": "Thunderhead Keeper Chime",
+      "roleMask": 16,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:moltres/ashford_ember_rod",
+      "label": "Ashford Ember Rod",
+      "roleMask": 8,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:moltres/ashford_forge_bell",
+      "label": "Ashford Forge Bell",
+      "roleMask": 16,
+      "tier": 1
+    },
+    {
+      "id": "origins_equipment:moltres/blackglass_field_maul",
+      "label": "Blackglass Field Maul",
+      "roleMask": 1,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:moltres/blackglass_field_scepter",
+      "label": "Blackglass Field Scepter",
+      "roleMask": 8,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:moltres/blackglass_aid_bell",
+      "label": "Blackglass Aid Bell",
+      "roleMask": 16,
+      "tier": 2
+    },
+    {
+      "id": "origins_equipment:moltres/ashen_vanguard_hammer",
+      "label": "Ashen Vanguard Hammer",
+      "roleMask": 1,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:moltres/ashen_keeper_focus",
+      "label": "Ashen Keeper Focus",
+      "roleMask": 8,
+      "tier": 3
+    },
+    {
+      "id": "origins_equipment:moltres/ashen_keeper_chime",
+      "label": "Ashen Keeper Chime",
+      "roleMask": 16,
+      "tier": 3
+    }
+  ],
+  "mounted": false,
+  "nativeClientVisualApprovalCount": 0,
+  "offlineTests": 2,
+  "realmTierCounts": {
+    "articuno/1": 14,
+    "articuno/2": 14,
+    "articuno/3": 14,
+    "moltres/1": 14,
+    "moltres/2": 14,
+    "moltres/3": 14,
+    "zapdos/1": 14,
+    "zapdos/2": 14,
+    "zapdos/3": 14
+  },
+  "schema": "origins/regional-basic-art-coverage-audit/1",
+  "selectorCount": 0
+}

@@ -160,4 +160,7 @@ final class NativePonytaField{
             if(!authority.retainedRecovery(s,a,recoveryToken,recover,t)||!stride.still(strideProof,s,t)||strideProof.active(t)&&!stride.consume(strideProof,s,t)){retired=true;clear();return no(State.UNKNOWN);}
             return new Result(hits>0?State.HIT:State.CONSUMED,hits,gate==null?0:gate.until);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

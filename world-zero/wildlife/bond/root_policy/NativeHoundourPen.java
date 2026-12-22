@@ -125,4 +125,7 @@ final class NativeHoundourPen{
                 clearPen();pen=new Pen(a,a.point,t,t+80);return no(State.PEN);}
             return no(State.REFUSED);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

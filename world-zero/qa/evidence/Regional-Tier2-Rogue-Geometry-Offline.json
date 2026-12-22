@@ -1,0 +1,79 @@
+{
+  "schema": "origins/regional-tier2-rogue-model-review/1",
+  "geometrySHA256": "bb03bde571d09cb7316ea6706284262d59ed59851e471f9c9e7c55b5037a6aa8",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/moraine_trail_blades": {
+      "namedCuboids": 12,
+      "files": {
+        "moraine_trail_blades.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c",
+        "moraine_trail_blades.json": "e9894fdc1e07ca616d078eb8d8b259c89ba9815df1965cfd420fe1bebe87b634",
+        "moraine_trail_blades.bbmodel": "7515e8352d39190749a1751b6e6619f8ffe6aeec7f2277a5c920193aaeae8af0"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:zapdos/fulgar_trail_blades": {
+      "namedCuboids": 12,
+      "files": {
+        "fulgar_trail_blades.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9",
+        "fulgar_trail_blades.json": "df8099e7466e29c7a455e4b6e6cf9413b7bc8a9aa1237346e5a594a2e6e0bc72",
+        "fulgar_trail_blades.bbmodel": "9dbd63c7a42bd8519d6a82f6057e8309c252fafa9e8ee60b413414237a4afc7e"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    },
+    "origins_equipment:moltres/blackglass_trail_blades": {
+      "namedCuboids": 13,
+      "files": {
+        "blackglass_trail_blades.png": "3d80e0003ac49341daf17dd6b0242965cd21ae5d0ecdb504e232e0fe537ddb52",
+        "blackglass_trail_blades.json": "462ef8b4fe54b3cb124c33a06faaa764ae7c92cdd57f5c6df6ce035fb9b4090b",
+        "blackglass_trail_blades.bbmodel": "4041b09ee3d15453f6064643d8a9900f9d543e81e5c7b3ad0c002d428e8b4e32"
+      },
+      "modelSelector": null,
+      "visualApproval": false,
+      "heldRepresentation": "one blade; no dual wield or offhand runtime claim"
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier2-rogue-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/moraine_trail_blades": {
+        "modelSHA256": "e9894fdc1e07ca616d078eb8d8b259c89ba9815df1965cfd420fe1bebe87b634",
+        "elements": 12,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_trail_blades": {
+        "modelSHA256": "df8099e7466e29c7a455e4b6e6cf9413b7bc8a9aa1237346e5a594a2e6e0bc72",
+        "elements": 12,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_trail_blades": {
+        "modelSHA256": "462ef8b4fe54b3cb124c33a06faaa764ae7c92cdd57f5c6df6ce035fb9b4090b",
+        "elements": 13,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 13 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "6c134a44a28ec0e9fa95dd157b8a3db941597b0fdec5370831c06c7bb7afd690",
+  "boardSHA256": "29e54db0a12a8e8eabe002a88e7783ff67626f554436cad5780b10bc7ad14102",
+  "offlineTests": 3,
+  "geometryFaceParity": 222,
+  "visualApproval": false
+}

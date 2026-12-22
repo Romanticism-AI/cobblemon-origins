@@ -1,0 +1,172 @@
+{
+  "schema": "origins/regional-priest-model-review/1",
+  "geometrySHA256": "4341cc118e142537145e85390afb876e08a290b4da0613b5cd49af8412669fdf",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/frostpine_hearth_bell": {
+      "namedCuboids": 12,
+      "files": {
+        "frostpine_hearth_bell.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "frostpine_hearth_bell.json": "b1b07184a1e839dcf6d37640c7f5dea6ee8c3b93f65647507b5855eb82fc4901",
+        "frostpine_hearth_bell.bbmodel": "790bffe0105f81945552a5f14aeb105ddfe767194f30b958fd9f3605f3975449"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/reedlock_reed_chime": {
+      "namedCuboids": 12,
+      "files": {
+        "reedlock_reed_chime.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "reedlock_reed_chime.json": "79ba8a676cbce9cb097ab8bce6cca7d444a099487d6b61304300383123837ebb",
+        "reedlock_reed_chime.bbmodel": "6bba5101e8912f3e92964649c69ef488874c71cf5d55207ad51d184cff970dec"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashford_forge_bell": {
+      "namedCuboids": 12,
+      "files": {
+        "ashford_forge_bell.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9",
+        "ashford_forge_bell.json": "98aceccb7521c28c22a44b24f2eb08b96da5a5983660955aba0c7dd6cac7eae4",
+        "ashford_forge_bell.bbmodel": "1a980ce846bea268aee30ccd0d2f899deb4ede9601a846c439d28821702dbdf0"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/moraine_aid_bell": {
+      "namedCuboids": 16,
+      "files": {
+        "moraine_aid_bell.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "moraine_aid_bell.json": "c91fd7fdef3b16cb968d4c6f875c91bff25528cdad43b087fe88ebe9b06a4805",
+        "moraine_aid_bell.bbmodel": "83ef9191dfe8520c57cb3e8bc21fec710a04cecbb68a0a61957dac74f0614a30"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/fulgar_aid_bell": {
+      "namedCuboids": 20,
+      "files": {
+        "fulgar_aid_bell.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "fulgar_aid_bell.json": "411cb523374fa3eecc85542db31fb1e194d563779732bcd133d3ddb701980481",
+        "fulgar_aid_bell.bbmodel": "5c3ccb575fe741194aa757fb48e606f9de1c0b378052242488ade4f4b0e0890d"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/blackglass_aid_bell": {
+      "namedCuboids": 16,
+      "files": {
+        "blackglass_aid_bell.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9",
+        "blackglass_aid_bell.json": "e601b4b4c7b6c2b529127650c4683fa578f5ee46a202b7284be7f7a15c099dcf",
+        "blackglass_aid_bell.bbmodel": "e1432b93c43fc3c451f00e0b8c294ef3d0da70e53229f72b3fd4868498e49ddb"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:articuno/iceglass_keeper_chime": {
+      "namedCuboids": 23,
+      "files": {
+        "iceglass_keeper_chime.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946",
+        "iceglass_keeper_chime.json": "9465e048b046bc31bfdc0b99e0fc545b909df401d7ad301057002289bec2d16a",
+        "iceglass_keeper_chime.bbmodel": "45aed610304f8b16ffb978243d0b292869079033b1b09fa98b2a6e58ebdae11f"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_chime": {
+      "namedCuboids": 24,
+      "files": {
+        "thunderhead_keeper_chime.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1",
+        "thunderhead_keeper_chime.json": "e2c7c5f6aab5d0928723e75677c8d54f21c6ab0dc6de4da99bfbd4c425996795",
+        "thunderhead_keeper_chime.bbmodel": "7684e4b89100939ddc7ed8b83288e6a90bbd42b1fa630173037aa5d6cef7b31f"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/ashen_keeper_chime": {
+      "namedCuboids": 23,
+      "files": {
+        "ashen_keeper_chime.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9",
+        "ashen_keeper_chime.json": "1ad24a026d27606e24a71d92cd3156ad60acf4601e216e04fda98fc326eb7159",
+        "ashen_keeper_chime.bbmodel": "aac04118a8ac5fa48741a40a23df4136a051825dc057ce8c725eb8fb4061d6e9"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-priest-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/frostpine_hearth_bell": {
+        "modelSHA256": "b1b07184a1e839dcf6d37640c7f5dea6ee8c3b93f65647507b5855eb82fc4901",
+        "elements": 12,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/reedlock_reed_chime": {
+        "modelSHA256": "79ba8a676cbce9cb097ab8bce6cca7d444a099487d6b61304300383123837ebb",
+        "elements": 12,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashford_forge_bell": {
+        "modelSHA256": "98aceccb7521c28c22a44b24f2eb08b96da5a5983660955aba0c7dd6cac7eae4",
+        "elements": 12,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 12 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/moraine_aid_bell": {
+        "modelSHA256": "c91fd7fdef3b16cb968d4c6f875c91bff25528cdad43b087fe88ebe9b06a4805",
+        "elements": 16,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_aid_bell": {
+        "modelSHA256": "411cb523374fa3eecc85542db31fb1e194d563779732bcd133d3ddb701980481",
+        "elements": 20,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 20 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_aid_bell": {
+        "modelSHA256": "e601b4b4c7b6c2b529127650c4683fa578f5ee46a202b7284be7f7a15c099dcf",
+        "elements": 16,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 16 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:articuno/iceglass_keeper_chime": {
+        "modelSHA256": "9465e048b046bc31bfdc0b99e0fc545b909df401d7ad301057002289bec2d16a",
+        "elements": 23,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 23 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/thunderhead_keeper_chime": {
+        "modelSHA256": "e2c7c5f6aab5d0928723e75677c8d54f21c6ab0dc6de4da99bfbd4c425996795",
+        "elements": 24,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 24 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/ashen_keeper_chime": {
+        "modelSHA256": "1ad24a026d27606e24a71d92cd3156ad60acf4601e216e04fda98fc326eb7159",
+        "elements": 23,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 23 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "e7c0f5eb05286b9bc2d2e1b80f1e7781784eb71f49b39e02ad83df20ea742dfb",
+  "boardSHA256": "a10557c718ba6c1fe6499cbfd34edcf55b1ef0a9034c46be00ad184747149e46",
+  "offlineTests": 3,
+  "geometryFaceParity": 948,
+  "visualApproval": false
+}

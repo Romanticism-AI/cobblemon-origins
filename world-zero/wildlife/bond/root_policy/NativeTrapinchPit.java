@@ -156,4 +156,7 @@ final class NativeTrapinchPit{
                 if(!miss)hits++;}
             return new Result(hits>0?State.HIT:State.CONSUMED,hits,pit==null?0:pit.until,mark!=null);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }

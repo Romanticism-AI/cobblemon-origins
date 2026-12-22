@@ -114,4 +114,7 @@ final class NativeLarvitarScree{
                 if(!miss)hits++;if(control==Control.APPLIED||control==Control.KEPT)slowed=true;}
             return new Result(hits>0?State.HIT:State.CONSUMED,hits,slowed);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;pending=null;}}
 }

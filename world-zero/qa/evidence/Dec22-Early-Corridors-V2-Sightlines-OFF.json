@@ -1,0 +1,72 @@
+{
+  "archive": "723e9b1b9cd8981648bf96be22c3784fb0a1f083b83a43361fa53929ac586a3a",
+  "base": "41850ef902fabff4d4a7724025c59e44319995e19a267d72e594305cb2cee55a",
+  "nativeClient": false,
+  "realms": {
+    "articuno": {
+      "actualNewDryTargets": 330,
+      "clearNewNativeRays": 312,
+      "furthestClearActualTarget": {
+        "actualDrySteps": 35,
+        "firstHit": null,
+        "forwardBlocks": 35,
+        "lateralBlocks": 0,
+        "targetFeet": [
+          -1525,
+          83,
+          -638
+        ]
+      },
+      "occludedTargets": 18,
+      "oldStandingEye": [
+        -1524.5,
+        81.62,
+        -602.5
+      ]
+    },
+    "moltres": {
+      "actualNewDryTargets": 330,
+      "clearNewNativeRays": 269,
+      "furthestClearActualTarget": {
+        "actualDrySteps": 35,
+        "firstHit": null,
+        "forwardBlocks": 35,
+        "lateralBlocks": 0,
+        "targetFeet": [
+          -1736,
+          73,
+          1067
+        ]
+      },
+      "occludedTargets": 61,
+      "oldStandingEye": [
+        -1735.5,
+        73.62,
+        1032.5
+      ]
+    },
+    "zapdos": {
+      "actualNewDryTargets": 330,
+      "clearNewNativeRays": 260,
+      "furthestClearActualTarget": {
+        "actualDrySteps": 32,
+        "firstHit": null,
+        "forwardBlocks": 30,
+        "lateralBlocks": 2,
+        "targetFeet": [
+          1186,
+          67,
+          533
+        ]
+      },
+      "occludedTargets": 70,
+      "oldStandingEye": [
+        1156.5,
+        63.62,
+        535.5
+      ]
+    }
+  },
+  "scope": "Full-block slab visibility to actually reachable new native stances; old world empty void not counted as a visible destination.",
+  "visualApproval": false
+}

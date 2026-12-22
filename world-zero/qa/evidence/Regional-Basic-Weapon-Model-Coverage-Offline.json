@@ -1,0 +1,668 @@
+{
+  "archiveSHA256": "48261af208552169a8180b8268d6099062c7cebcaa7f8b1ce94488806d3a2968",
+  "bowDrawAnimationVerified": false,
+  "cohorts": {
+    "regional-mage-models": {
+      "evidenceSHA256": "8af9f1e68e4fb6f387914d230b2a0ac00646123494a15cf7d08320a6a186208b",
+      "geometrySHA256": "ecea1779282b4b3a9c039c0794263bdd9fed83233154323ebba6d1a79fb7c4e8",
+      "models": 8,
+      "sourceBuilderSHA256": "1760f6c8542a4b276eb08c6ccba4e3c56693639e6333a7d0e4c10f4242c09670"
+    },
+    "regional-priest-models": {
+      "evidenceSHA256": "94ce240a12d5b1722f767879e9b038d840ec94ccafc195ec5032ccf59ef255a5",
+      "geometrySHA256": "4341cc118e142537145e85390afb876e08a290b4da0613b5cd49af8412669fdf",
+      "models": 9,
+      "sourceBuilderSHA256": "9cedd7d6ec10a5b580bd96591d39a269991c551a0c320400e616ac23aa4e6900"
+    },
+    "regional-tier1-hunter-rogue-models": {
+      "evidenceSHA256": "fa18677d3a5f7aaf2b106e45a378a58c4adcddd3a66c934e46e09ecda8471065",
+      "geometrySHA256": "e902da1e8dd9395ea19f464171a7e96e4967ec9f576a4333f76e7c0a658c5204",
+      "models": 5,
+      "sourceBuilderSHA256": "d30ec67762f1c82f0dec6a764e1f627a9eb8afa5054794292dd7df863d27926b"
+    },
+    "regional-tier1-weapon-models": {
+      "evidenceSHA256": "8c0f8634035ce7e17a70e372f451b5b6353b440988f7ce3fbb338c89bc57196b",
+      "geometrySHA256": "970196c0de3ed95036a04d93d5c549994737e5d3e428fe655a355413650146ab",
+      "models": 3,
+      "sourceBuilderSHA256": "4e5c39c0f8d12034fbe8f9d6b0dcee744067acd1818d3c72845314813fa49fbe"
+    },
+    "regional-tier2-bow-models": {
+      "evidenceSHA256": "2e9908642e94cee04aa95e3d9565d9e68ad72a424a1df7267d853795cf9fef8a",
+      "geometrySHA256": "9d6bf909b1acaeae465e9c2f0cab11f22edbb6b527b68e25ef0f170497ec0c7d",
+      "models": 3,
+      "sourceBuilderSHA256": "0e7ed80d94d64c82fb1fbde7d0963f5616542f34db8b09b52d8ffcbf740d73f0"
+    },
+    "regional-tier2-rogue-models": {
+      "evidenceSHA256": "caad7088ecb4bb7cf37491b965114d3757124e5ebe9506e9920864624195160b",
+      "geometrySHA256": "bb03bde571d09cb7316ea6706284262d59ed59851e471f9c9e7c55b5037a6aa8",
+      "models": 3,
+      "sourceBuilderSHA256": "072a135d0b858fc27ed5386fdf954bd1505de88e7a52495f9b540ea1bd196b4b"
+    },
+    "regional-tier3-bow-models": {
+      "evidenceSHA256": "18cfb7d0753ed1aecebc372aea07616e7e4991a48ea6fe16377081b8903a0347",
+      "geometrySHA256": "748ad6a3daff586eb763ec2189bbf83611f9f95ac09a00895d6e5ae670d37c83",
+      "models": 3,
+      "sourceBuilderSHA256": "44f06aaff6708b691398be5c0813cdbf72656d060b5804c5393f730d4baa5ad1"
+    },
+    "regional-tier3-rogue-models": {
+      "evidenceSHA256": "83c064fb7be6cc548cb92cb442fbc7a9687f3656cbaf877ffb63066d701c8c70",
+      "geometrySHA256": "ed77d3706f8e665d603c5a9ec82531f38cc15e56bb628fbe6158159ec4979ba2",
+      "models": 3,
+      "sourceBuilderSHA256": "8e13f9f263c65bb34ba9bfbbd1b8bac23a32afc6bb95ff4c184d844f6388c14d"
+    },
+    "regional-warrior-models": {
+      "evidenceSHA256": "0139953eedddc8013ce66e8995be71248afbbe74a2ca9f97be6d58d7d0f3caa4",
+      "geometrySHA256": "85cfd7039730975067ce5e0de9730b96cd6eb1d050fe785296c3337268ac93d0",
+      "models": 8,
+      "sourceBuilderSHA256": "1e2a8992f9f1c04754407e4b58b57b99d15349a32417e9e96752dde28bc1f93c"
+    }
+  },
+  "cuboidCount": 703,
+  "dualWieldRuntimeVerified": false,
+  "inactiveBasicIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "javaEditorFaceParity": 4218,
+  "modelCount": 45,
+  "modelSelectorCount": 0,
+  "models": {
+    "origins_equipment:articuno/frostpine_hearth_bell": {
+      "cuboids": 12,
+      "files": {
+        "frostpine_hearth_bell.bbmodel": "790bffe0105f81945552a5f14aeb105ddfe767194f30b958fd9f3605f3975449",
+        "frostpine_hearth_bell.json": "b1b07184a1e839dcf6d37640c7f5dea6ee8c3b93f65647507b5855eb82fc4901",
+        "frostpine_hearth_bell.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Frostpine Hearth Bell",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_needle_knife": {
+      "cuboids": 10,
+      "files": {
+        "frostpine_needle_knife.bbmodel": "020431eec4f9c28802345092d068e7bdf8dce6508693ae4a418fda580fb9b81d",
+        "frostpine_needle_knife.json": "815f4523f67eef7c0f1b8aa0a90a9740316b641e1ff79c871f6e7005f47fb217",
+        "frostpine_needle_knife.png": "2409955e21c6e56f380fed7fc35b4bece67dfc816bae10c5739bac9d7809b14f"
+      },
+      "label": "Frostpine Needle Knife",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_rimewood_club": {
+      "cuboids": 10,
+      "files": {
+        "frostpine_rimewood_club.bbmodel": "4d77e09f7839a2dfbf2f02e3f46a8411c6a065a41454bd171f2b0bddb7436b8f",
+        "frostpine_rimewood_club.json": "2c45267f8c51d7c589147c31995ca51560ade986c71a817eb0da9296af4c9344",
+        "frostpine_rimewood_club.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Frostpine Rimewood Club",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_runewood_staff": {
+      "cuboids": 17,
+      "files": {
+        "frostpine_runewood_staff.bbmodel": "8c7a15687a897fd362155186f184a63c817033b0660bc3503409aa86977b684c",
+        "frostpine_runewood_staff.json": "e201afb6a4dac9c2917414c150ec85af54fe5421b637949f3c1c793f45aad502",
+        "frostpine_runewood_staff.png": "6a8f2cacb6fa87086a291ae3311dbb9f58e30031c0c9620fa5f1b4153bb70266"
+      },
+      "label": "Frostpine Runewood Staff",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/frostpine_winter_bow": {
+      "cuboids": 11,
+      "files": {
+        "frostpine_winter_bow.bbmodel": "8e6293d738f7a258dcd48a0e3dd858ef430e669c4451ef6150d5f643e2aec872",
+        "frostpine_winter_bow.json": "d0aa8c57a3e50a66347c9342d0bcb961ad480e29f677de1b0f78855a725de011",
+        "frostpine_winter_bow.png": "2409955e21c6e56f380fed7fc35b4bece67dfc816bae10c5739bac9d7809b14f"
+      },
+      "label": "Frostpine Winter Bow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:articuno/iceglass_keeper_chime": {
+      "cuboids": 23,
+      "files": {
+        "iceglass_keeper_chime.bbmodel": "45aed610304f8b16ffb978243d0b292869079033b1b09fa98b2a6e58ebdae11f",
+        "iceglass_keeper_chime.json": "9465e048b046bc31bfdc0b99e0fc545b909df401d7ad301057002289bec2d16a",
+        "iceglass_keeper_chime.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Iceglass Keeper Chime",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_keeper_focus": {
+      "cuboids": 19,
+      "files": {
+        "iceglass_keeper_focus.bbmodel": "24c0217825e52f2469ecdb57546e513ed1b1343a727cc5e1a2bb7662b691f05a",
+        "iceglass_keeper_focus.json": "5f6d6b4bc83bc75dfd1434ecaec781a6023132f51721e1f7705eaf8ced8e2d17",
+        "iceglass_keeper_focus.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c"
+      },
+      "label": "Iceglass Keeper Focus",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_ranger_blades": {
+      "cuboids": 19,
+      "files": {
+        "iceglass_ranger_blades.bbmodel": "497149a2dd18241276830a95ce1c8d25743fbd2c7639721fe8773021ccc6fc89",
+        "iceglass_ranger_blades.json": "15f7d1dd26f14a66a5ed161635159dcef51df78e0c77bc66aa09cd6821dd2d53",
+        "iceglass_ranger_blades.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c"
+      },
+      "label": "Iceglass Ranger Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_sky_bow": {
+      "cuboids": 23,
+      "files": {
+        "iceglass_sky_bow.bbmodel": "87cfa0a7b7087643b5976f1f6ef6c5a7fad05f6f6defbe86df3e14c0de4b65c5",
+        "iceglass_sky_bow.json": "4150f387d8151298a3b85b4495fb01fee219be267571d39b1c033be7c2f34e7d",
+        "iceglass_sky_bow.png": "726a137237ef89135a087b044c97233035737b0c31174e438a49317091702fd2"
+      },
+      "label": "Iceglass Sky Bow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/iceglass_vanguard_hammer": {
+      "cuboids": 18,
+      "files": {
+        "iceglass_vanguard_hammer.bbmodel": "620220d4c4c64e4f7b233f3d10cc2362405b2de6f4bbff77512053c7041a8d5b",
+        "iceglass_vanguard_hammer.json": "f0631ad15acfc639f9b42785472bd2b9239920acb15592c7ac81432bd93126f3",
+        "iceglass_vanguard_hammer.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Iceglass Vanguard Hammer",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 3
+    },
+    "origins_equipment:articuno/moraine_aid_bell": {
+      "cuboids": 16,
+      "files": {
+        "moraine_aid_bell.bbmodel": "83ef9191dfe8520c57cb3e8bc21fec710a04cecbb68a0a61957dac74f0614a30",
+        "moraine_aid_bell.json": "c91fd7fdef3b16cb968d4c6f875c91bff25528cdad43b087fe88ebe9b06a4805",
+        "moraine_aid_bell.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Moraine Aid Bell",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_field_maul": {
+      "cuboids": 14,
+      "files": {
+        "moraine_field_maul.bbmodel": "25b3215b267220590a417e6cd1a42c8cca89753bb5bb6a07f27f195187db3203",
+        "moraine_field_maul.json": "caf38e2f884e841b5ec65b01fb7603bde5b23a3a608d593cf245cf9b7e2b1f3d",
+        "moraine_field_maul.png": "7fe421466e160cb8563f73d0524a45536583158f224b175bc7a6d608c4ccf946"
+      },
+      "label": "Moraine Field Maul",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_field_scepter": {
+      "cuboids": 15,
+      "files": {
+        "moraine_field_scepter.bbmodel": "3d9803c4ccffc21064c72012cc27edc55173b49cb307ae708075e290d6a47a2b",
+        "moraine_field_scepter.json": "b64dbec7c02f1e28dbbcc5eaba030511f5ab4fa97e150efee8ab85d610f55ab2",
+        "moraine_field_scepter.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c"
+      },
+      "label": "Moraine Field Scepter",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_longbow": {
+      "cuboids": 17,
+      "files": {
+        "moraine_longbow.bbmodel": "3075a151d672cb8b992b737ce8d4366080ac680ae752196f2915527c3469e223",
+        "moraine_longbow.json": "ca5be24a352cdabacb1242c80a9b04998cbb2ae694fba2c356e98b6a5dc25c3f",
+        "moraine_longbow.png": "726a137237ef89135a087b044c97233035737b0c31174e438a49317091702fd2"
+      },
+      "label": "Moraine Longbow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:articuno/moraine_trail_blades": {
+      "cuboids": 12,
+      "files": {
+        "moraine_trail_blades.bbmodel": "7515e8352d39190749a1751b6e6619f8ffe6aeec7f2277a5c920193aaeae8af0",
+        "moraine_trail_blades.json": "e9894fdc1e07ca616d078eb8d8b259c89ba9815df1965cfd420fe1bebe87b634",
+        "moraine_trail_blades.png": "eb24600801259abeab4aec9cb19fc10d6b142a763028cf343027d691147de22c"
+      },
+      "label": "Moraine Trail Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/ashen_keeper_chime": {
+      "cuboids": 23,
+      "files": {
+        "ashen_keeper_chime.bbmodel": "aac04118a8ac5fa48741a40a23df4136a051825dc057ce8c725eb8fb4061d6e9",
+        "ashen_keeper_chime.json": "1ad24a026d27606e24a71d92cd3156ad60acf4601e216e04fda98fc326eb7159",
+        "ashen_keeper_chime.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9"
+      },
+      "label": "Ashen Keeper Chime",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_keeper_focus": {
+      "cuboids": 17,
+      "files": {
+        "ashen_keeper_focus.bbmodel": "5e346823d0a9445f767c0f01ba7c1d607884492d4f28271f3749bae8b1a7c4e2",
+        "ashen_keeper_focus.json": "18d213983a1df4430ac5860944911892da9d5a540a8558445ca2d5f1e31465a8",
+        "ashen_keeper_focus.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722"
+      },
+      "label": "Ashen Keeper Focus",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_ranger_blades": {
+      "cuboids": 18,
+      "files": {
+        "ashen_ranger_blades.bbmodel": "ca994909ec75cda01f79d4d49bf393911d5d7605cb184762aeaee189523c4ca0",
+        "ashen_ranger_blades.json": "49a23b912a41a8996a5aa791e8b475769e45983d51f0b9d9cfbd23daf67f1718",
+        "ashen_ranger_blades.png": "3d80e0003ac49341daf17dd6b0242965cd21ae5d0ecdb504e232e0fe537ddb52"
+      },
+      "label": "Ashen Ranger Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_sky_bow": {
+      "cuboids": 21,
+      "files": {
+        "ashen_sky_bow.bbmodel": "62c39efc5b3402e175c292c39492ba99e3d2276581f67ac001c38faeda053cf3",
+        "ashen_sky_bow.json": "b222e89e926236583dd04033315f6e0747de22b18c42fc629582713ef9d857c8",
+        "ashen_sky_bow.png": "f75d4c4525b8045f90609e51a71fb85343a077215c3603193e9a5e794e61978c"
+      },
+      "label": "Ashen Sky Bow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashen_vanguard_hammer": {
+      "cuboids": 18,
+      "files": {
+        "ashen_vanguard_hammer.bbmodel": "71ebb81d483bda04b5c533d7ebe4dd09e9d2e6ac3e9e4ad16590cd11380e2b5e",
+        "ashen_vanguard_hammer.json": "074a8bc9b32f3e2dc7dbbcac27aba527ca871028adf6954c2da38dbd58606112",
+        "ashen_vanguard_hammer.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9"
+      },
+      "label": "Ashen Vanguard Hammer",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 3
+    },
+    "origins_equipment:moltres/ashford_ashwood_bow": {
+      "cuboids": 11,
+      "files": {
+        "ashford_ashwood_bow.bbmodel": "5f27d783bff679c6ea28cd2a3e73bba664769664ac89228a8319ab3afd1bf469",
+        "ashford_ashwood_bow.json": "7231fa1120a0099451edd07866895b2936b66af2fdf09507220f7fd108edaf53",
+        "ashford_ashwood_bow.png": "4c254c879928de2a306db7359a2cabf8e28d03bb93e66ee7eb7d6650f655a24f"
+      },
+      "label": "Ashford Ashwood Bow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_ember_rod": {
+      "cuboids": 10,
+      "files": {
+        "ashford_ember_rod.bbmodel": "a8c1b76478dd6ac84c5d07cf2e707cb393b55c4c92f1a7fc7b0f26aa89218e28",
+        "ashford_ember_rod.json": "715ed0d30b30e9d6d7090fb884acc2f625db0311013a5da3c52e1194515933e1",
+        "ashford_ember_rod.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722"
+      },
+      "label": "Ashford Ember Rod",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_flint_knives": {
+      "cuboids": 11,
+      "files": {
+        "ashford_flint_knives.bbmodel": "72e395dddd14bd2e735ad47e8162c43637631ed17eb43604649942243a57c83b",
+        "ashford_flint_knives.json": "7629ac4538cff16f77e93f7578a1be322a4354d2cfb80fbf5a08c4c4872266be",
+        "ashford_flint_knives.png": "4c254c879928de2a306db7359a2cabf8e28d03bb93e66ee7eb7d6650f655a24f"
+      },
+      "label": "Ashford Flint Knives",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_forge_bell": {
+      "cuboids": 12,
+      "files": {
+        "ashford_forge_bell.bbmodel": "1a980ce846bea268aee30ccd0d2f899deb4ede9601a846c439d28821702dbdf0",
+        "ashford_forge_bell.json": "98aceccb7521c28c22a44b24f2eb08b96da5a5983660955aba0c7dd6cac7eae4",
+        "ashford_forge_bell.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9"
+      },
+      "label": "Ashford Forge Bell",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/ashford_headstone_mace": {
+      "cuboids": 14,
+      "files": {
+        "ashford_headstone_mace.bbmodel": "4cf11843be84f27f311bd6935b1864fee8fc5e9c23836452e9f9e5ed86599d02",
+        "ashford_headstone_mace.json": "135840f9b05bb05afe744ffb44a827fb2317a466c5ac3b8175a0e3afd69de677",
+        "ashford_headstone_mace.png": "e84f940196e7a05c9b2dcc9980d6fcb091a5ecf0f7ee35bb94dc9e54c8dedf95"
+      },
+      "label": "Ashford Headstone Mace",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:moltres/blackglass_aid_bell": {
+      "cuboids": 16,
+      "files": {
+        "blackglass_aid_bell.bbmodel": "e1432b93c43fc3c451f00e0b8c294ef3d0da70e53229f72b3fd4868498e49ddb",
+        "blackglass_aid_bell.json": "e601b4b4c7b6c2b529127650c4683fa578f5ee46a202b7284be7f7a15c099dcf",
+        "blackglass_aid_bell.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9"
+      },
+      "label": "Blackglass Aid Bell",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_maul": {
+      "cuboids": 14,
+      "files": {
+        "blackglass_field_maul.bbmodel": "e983c642ffd841b9ab6afd5f3cb9bfc232a8bcfb9b3db3fa7acf19b7a452729b",
+        "blackglass_field_maul.json": "395d9d9482f1c133935c415273085c442955c984ad36716af759908ff03e8539",
+        "blackglass_field_maul.png": "340090df3496bd2e9a6d9bf9c6f50727fd2b32811d37bb3184c479f6da265cc9"
+      },
+      "label": "Blackglass Field Maul",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_field_scepter": {
+      "cuboids": 14,
+      "files": {
+        "blackglass_field_scepter.bbmodel": "dbd5be2e76fde0fa9b3e16714c7003cf260b782a5666ca0f81ae26bcc42eef1f",
+        "blackglass_field_scepter.json": "e8ebe14924231b95689e0e2246e773dc5ded90cb9a683c9ed5cfe8edee43a7fb",
+        "blackglass_field_scepter.png": "50617d408e2a32eff131c385cda724231ea5c0b1780523d03fefa25da9995722"
+      },
+      "label": "Blackglass Field Scepter",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_longbow": {
+      "cuboids": 17,
+      "files": {
+        "blackglass_longbow.bbmodel": "dfe9ade76d84099834eb93bdb101bbd0e44ffe532a4b2d2209f8b583c1c73078",
+        "blackglass_longbow.json": "2937fb9038b4d9a8dd64fab216908ab2cd4556fa947021655f114ab461c08ad1",
+        "blackglass_longbow.png": "f75d4c4525b8045f90609e51a71fb85343a077215c3603193e9a5e794e61978c"
+      },
+      "label": "Blackglass Longbow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:moltres/blackglass_trail_blades": {
+      "cuboids": 13,
+      "files": {
+        "blackglass_trail_blades.bbmodel": "4041b09ee3d15453f6064643d8a9900f9d543e81e5c7b3ad0c002d428e8b4e32",
+        "blackglass_trail_blades.json": "462ef8b4fe54b3cb124c33a06faaa764ae7c92cdd57f5c6df6ce035fb9b4090b",
+        "blackglass_trail_blades.png": "3d80e0003ac49341daf17dd6b0242965cd21ae5d0ecdb504e232e0fe537ddb52"
+      },
+      "label": "Blackglass Trail Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_aid_bell": {
+      "cuboids": 20,
+      "files": {
+        "fulgar_aid_bell.bbmodel": "5c3ccb575fe741194aa757fb48e606f9de1c0b378052242488ade4f4b0e0890d",
+        "fulgar_aid_bell.json": "411cb523374fa3eecc85542db31fb1e194d563779732bcd133d3ddb701980481",
+        "fulgar_aid_bell.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Fulgar Aid Bell",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_maul": {
+      "cuboids": 14,
+      "files": {
+        "fulgar_field_maul.bbmodel": "55177072f2810ecb9f5b97b7d11bffa803163cdd60b5c7d77e727418310c64ac",
+        "fulgar_field_maul.json": "b8519053ff3a66a83cb340afc975341fe1207c25436d8d0246b536d46700294a",
+        "fulgar_field_maul.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Fulgar Field Maul",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_field_scepter": {
+      "cuboids": 14,
+      "files": {
+        "fulgar_field_scepter.bbmodel": "8c88ad4ca87b7f0284646dbbf84676697721072ad9f5806e65aaeca8a7816749",
+        "fulgar_field_scepter.json": "55c0addca178798b2497f2b311c2390e7b7fcff8fae483c793d213cd301efe20",
+        "fulgar_field_scepter.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e"
+      },
+      "label": "Fulgar Field Scepter",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_longbow": {
+      "cuboids": 17,
+      "files": {
+        "fulgar_longbow.bbmodel": "9aa09b0774c421210ee1c540cc7ba4bfe0abe455993eacaf360881011e5ed906",
+        "fulgar_longbow.json": "e531694914ad76405b27274776d28351a3faaa90aca401348863bf258b1071b8",
+        "fulgar_longbow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c"
+      },
+      "label": "Fulgar Longbow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier2-bow-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/fulgar_trail_blades": {
+      "cuboids": 12,
+      "files": {
+        "fulgar_trail_blades.bbmodel": "9dbd63c7a42bd8519d6a82f6057e8309c252fafa9e8ee60b413414237a4afc7e",
+        "fulgar_trail_blades.json": "df8099e7466e29c7a455e4b6e6cf9413b7bc8a9aa1237346e5a594a2e6e0bc72",
+        "fulgar_trail_blades.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9"
+      },
+      "label": "Fulgar Trail Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier2-rogue-models",
+      "tier": 2
+    },
+    "origins_equipment:zapdos/reedlock_bramble_knives": {
+      "cuboids": 10,
+      "files": {
+        "reedlock_bramble_knives.bbmodel": "bd45a9bed2241ef76322d53fbb43d23e8d7f05250d3d9d319528cf7c2b01f6c8",
+        "reedlock_bramble_knives.json": "fcc81b9b45bc3e9e8741f2bad083d8b29577f9934f390b49c483f3121c5039ce",
+        "reedlock_bramble_knives.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9"
+      },
+      "label": "Reedlock Bramble Knives",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier1-hunter-rogue-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reed_chime": {
+      "cuboids": 12,
+      "files": {
+        "reedlock_reed_chime.bbmodel": "6bba5101e8912f3e92964649c69ef488874c71cf5d55207ad51d184cff970dec",
+        "reedlock_reed_chime.json": "79ba8a676cbce9cb097ab8bce6cca7d444a099487d6b61304300383123837ebb",
+        "reedlock_reed_chime.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Reedlock Reed Chime",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbound_maul": {
+      "cuboids": 11,
+      "files": {
+        "reedlock_reedbound_maul.bbmodel": "14ac5abda2b19aaf2b294e0a9092cec91dc3c72fc19836497d07a03e8d2fe90d",
+        "reedlock_reedbound_maul.json": "e44d506599b7652ec06c86bc78d9e5d9a85a6a1010a899d9e653b33eef1bb55d",
+        "reedlock_reedbound_maul.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Reedlock Reedbound Maul",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_reedbow": {
+      "cuboids": 16,
+      "files": {
+        "reedlock_reedbow.bbmodel": "93552926c5207d2bf4d6c3b8b83738189035bd8c29acbe64eebc967a386e6402",
+        "reedlock_reedbow.json": "a5da8a7384cc475aa15adf90a69eba76918a1a8356abdb3372eca6f871aa697a",
+        "reedlock_reedbow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c"
+      },
+      "label": "Reedlock Reedbow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier1-weapon-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/reedlock_storm_rod": {
+      "cuboids": 10,
+      "files": {
+        "reedlock_storm_rod.bbmodel": "566ba38ff7f7a5510c9c5330666528dc3affaff0c6ff4372af157462a45c6709",
+        "reedlock_storm_rod.json": "119386ab20fb51db2465ce06019eea862a9f30a71f5ebad9ec48d076e15e3836",
+        "reedlock_storm_rod.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e"
+      },
+      "label": "Reedlock Storm Rod",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 1
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_chime": {
+      "cuboids": 24,
+      "files": {
+        "thunderhead_keeper_chime.bbmodel": "7684e4b89100939ddc7ed8b83288e6a90bbd42b1fa630173037aa5d6cef7b31f",
+        "thunderhead_keeper_chime.json": "e2c7c5f6aab5d0928723e75677c8d54f21c6ab0dc6de4da99bfbd4c425996795",
+        "thunderhead_keeper_chime.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Thunderhead Keeper Chime",
+      "negativeParserControls": 2,
+      "role": "Priest",
+      "source": "regional-priest-models",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_keeper_focus": {
+      "cuboids": 17,
+      "files": {
+        "thunderhead_keeper_focus.bbmodel": "1e1840ee151c4affdac39507b3dd1221db7f097a2500b48f5ff60f3442382070",
+        "thunderhead_keeper_focus.json": "82cfb5fdad8c5101afabf0f86e7f2e963c27957b8c311ba2aa4cbb782cc557d4",
+        "thunderhead_keeper_focus.png": "129f87b69974d1e39e53705b9c36467c32be0bf6c4b21e6a1755c73952fc966e"
+      },
+      "label": "Thunderhead Keeper Focus",
+      "negativeParserControls": 2,
+      "role": "Mage",
+      "source": "regional-mage-models",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_ranger_blades": {
+      "cuboids": 19,
+      "files": {
+        "thunderhead_ranger_blades.bbmodel": "b12daba76f3dfb377908f2b1959a00e8456e1890e6607b215dfe431b8514cdb1",
+        "thunderhead_ranger_blades.json": "eab3c1bc7d41d4b8e908efd7af03e8d73145c20d98b025c4ad9b56f3291ce966",
+        "thunderhead_ranger_blades.png": "4a3d4923abea3567a587edec1597deb1be2280cf276533f3cf6cf094b28523b9"
+      },
+      "label": "Thunderhead Ranger Blades",
+      "negativeParserControls": 2,
+      "role": "Rogue",
+      "source": "regional-tier3-rogue-models",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_sky_bow": {
+      "cuboids": 24,
+      "files": {
+        "thunderhead_sky_bow.bbmodel": "2114090783f0bee7f9975b53991ad589c81802698a7c2b1f72b77f42d0112dab",
+        "thunderhead_sky_bow.json": "2750f252ab238e348437e9cd852d469b1f4326d4e828269f471e64b16c56ac24",
+        "thunderhead_sky_bow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c"
+      },
+      "label": "Thunderhead Sky Bow",
+      "negativeParserControls": 2,
+      "role": "Hunter",
+      "source": "regional-tier3-bow-models",
+      "tier": 3
+    },
+    "origins_equipment:zapdos/thunderhead_vanguard_hammer": {
+      "cuboids": 18,
+      "files": {
+        "thunderhead_vanguard_hammer.bbmodel": "f11063d223e9ffafae5909748d3c8ab8ffc6cf4bef0336a6e83bbec969434b7a",
+        "thunderhead_vanguard_hammer.json": "60e1921503092da6123b9f950e452ab8748ab41c472d52cb4010ed76cc7fe340",
+        "thunderhead_vanguard_hammer.png": "e83a07bc902ab0cc846e23e55e6c80fbd100d794231164e6ed0893433e2bbcb1"
+      },
+      "label": "Thunderhead Vanguard Hammer",
+      "negativeParserControls": 2,
+      "role": "Warrior",
+      "source": "regional-warrior-models",
+      "tier": 3
+    }
+  },
+  "mounted": false,
+  "nativeClientObserved": false,
+  "negativeParserControls": 90,
+  "offlineTests": 2,
+  "schema": "origins/regional-basic-weapon-model-coverage-audit/1",
+  "shieldModelCount": 0,
+  "visualApprovalCount": 0,
+  "weaponRoleCoverage": {
+    "Hunter": 9,
+    "Mage": 9,
+    "Priest": 9,
+    "Rogue": 9,
+    "Warrior": 9
+  },
+  "wornArmorModelCount": 0
+}

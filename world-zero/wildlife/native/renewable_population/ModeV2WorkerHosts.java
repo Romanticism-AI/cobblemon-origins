@@ -29,6 +29,7 @@ public final class ModeV2WorkerHosts {
   @Override public final void outcome(ModeCaptureNativeObserver.Token token){offered(worker.submitCapture(token));}
   @Override public final void missedPickup(ModeCaptureNativeObserver.MissToken token){offered(worker.submitMiss(token));}
   @Override public final void observedFailedRemoval(ModeCaptureNativeObserver.RemovalToken token){offered(worker.submitRemoval(token));}
+  @Override public final void observedMissRemoval(ModeCaptureNativeObserver.MissRemovalToken token){offered(worker.submitMissRemoval(token));}
   @Override public final void retired(ModeCaptureSpawnHost.Prepared p,ModeCaptureSpawnHost.Bound b){worker.retiredGeneration(p.receiptFields());}
  }
  public abstract static class CaptureStockSpawn extends CaptureSpawn {
@@ -40,7 +41,7 @@ public final class ModeV2WorkerHosts {
   protected OrdinaryEngagement(ModeV2ReceiptWorker w){worker=Objects.requireNonNull(w);}
   @Override public final void observedReservation(ModeOrdinaryFirstEngagementHost.Claim c){offered(worker.submitClaim(c));}
   @Override public final boolean durableReservation(MinecraftServer s,class_3218 w,ModeOrdinaryFirstEngagementHost.Claim c,long t){return worker.durableClaim(c);}
-  @Override public final boolean acceptedBattleRecorded(MinecraftServer s,class_3218 w,ModeOrdinaryFirstEngagementHost.Claim c,long t){if(!worker.acceptedClaim(c))return false;worker.forget(c);return true;}
+  @Override public final boolean acceptedBattleRecorded(MinecraftServer s,class_3218 w,ModeOrdinaryFirstEngagementHost.Claim c,long t){return worker.acceptedClaim(c);}
   @Override public final void observedExpired(ModeOrdinaryFirstEngagementHost.Expired e){offered(worker.submitExpired(e));}
   @Override public final boolean expiredReleaseRecorded(MinecraftServer s,class_3218 w,ModeOrdinaryFirstEngagementHost.Expired e,long t){if(!worker.durableExpired(e))return false;worker.forget(e.claim());worker.forget(e);return true;}
  }

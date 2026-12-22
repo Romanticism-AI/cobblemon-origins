@@ -14,6 +14,25 @@ public final class PrivateCombatInputSchedulerTest{
         public void cancel(){cancel++;}
     }
     public static void main(String[] ignored)throws Exception{
+        int southern=0,backgrounds=0;
+        for(var k:Skill.values())if(k.southern()){
+            southern++;ok(k.windup>0&&k.role!=Role.GUARDIAN_RESERVED);
+            var sc=scope(k);var rq=req(k);var sink=new Sink(k);var engine=new PrivateCombatInputScheduler(true);
+            var wrong=new Scope(sc.server(),sc.world(),sc.actor(),sc.connection(),sc.session(),sc.life(),sc.profile(),sc.room(),sc.bond(),sc.account(),sc.specimen(),"F001",sc.role(),sc.affinity());
+            ok(engine.stage(wrong,rq,sink,1).state()==State.INVALID);
+            ok(engine.stage(sc,new Request(UUID.randomUUID(),new Object(),k,Direction.LEFT),sink,1).state()==State.INVALID);
+            var cue=engine.stage(sc,rq,sink,2).cue();ok(cue!=null&&cue.due()==2+k.windup);
+            ok(engine.dispatch(cue,sc,rq,Phase.START,2)==State.STARTED);
+            sink.last=k.background()?Effect.ARMED_BACKGROUND:Effect.CONSUMED;
+            if(k.background())backgrounds++;
+            ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due()-1)==State.WAIT);
+            ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==(k.background()?State.ARMED_BACKGROUND:State.CONSUMED));
+            ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==State.REPLAY&&sink.finish==1);
+        }
+        ok(southern==62&&backgrounds==9);
+        var falseArm=Skill.SOUTH_CHOMP;var falsescope=scope(falseArm);var falser=req(falseArm);var falseSink=new Sink(falseArm);var falseEngine=new PrivateCombatInputScheduler(true);
+        var falseCue=falseEngine.stage(falsescope,falser,falseSink,1).cue();ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.START,1)==State.STARTED);
+        falseSink.last=Effect.ARMED_BACKGROUND;ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.FINISH,falseCue.due())==State.UNKNOWN);
         var s=scope(Skill.TIDE_SLIDE);var r=req(Skill.TIDE_SLIDE);var h=new Sink(Skill.TIDE_SLIDE);var q=new PrivateCombatInputScheduler(true);
         ok(new PrivateCombatInputScheduler(false).stage(s,r,h,0).state()==State.OFF);
         var stage=q.stage(s,r,h,10);var c=stage.cue();ok(stage.state()==State.STAGED&&c.start()==10&&c.due()==17);

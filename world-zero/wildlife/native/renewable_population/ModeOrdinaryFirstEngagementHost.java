@@ -99,6 +99,20 @@ public final class ModeOrdinaryFirstEngagementHost implements AutoCloseable{
    }catch(GeneralSecurityException|RuntimeException|LinkageError denied){return false;}
  }
 
+ /** Actual private already-permitted one repeated native packet only. */
+ static ModeOrdinaryNativeBattleBridge.Seat currentPermittedSeat(MinecraftServer server,class_3222 actor,PokemonEntity original,long tick){
+   var x=active(server);if(x==null||actor==null||original==null||!server.method_18854()||!x.current(tick))return null;
+   try{
+    var session=actor.method_45163();if(session==null)return null;
+    for(var w:x.pending.values()){
+     var c=w.claim;var m=c.seat;if(!w.permitted||w.rejected||w.permittedTick!=tick||m.entity()!=original||m.original()!=original.getPokemon()
+       ||!c.actor.equals(actor.method_5667())||!c.session.equals(session.comp_1085())||!x.host.durableReservation(server,x.world,c,tick))continue;
+     int level=c.gate.issuedLevel();String realm=c.gate.issuedRealm();
+     return new ModeOrdinaryNativeBattleBridge.Seat(x.scope,m.slot(),m.generation(),c.entityId,c.pokemonId,c.actor,c.session,realm,level,c,c.serial(),m.original(),session);
+    }
+   }catch(Exception|LinkageError denied){return null;}
+   return null;
+ }
  public static synchronized ModeOrdinaryFirstEngagementHost arm(boolean requested,MinecraftServer s,class_3218 w,Host h,SecretKey key,FiftyStage33NativeInventory.Witness files){
    if(!requested||h==null||key==null||files==null||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!transformed()||ACTIVE.containsKey(s)||hooks==Hooks.POISONED)return null;
    try{

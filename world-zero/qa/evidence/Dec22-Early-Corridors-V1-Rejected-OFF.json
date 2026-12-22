@@ -1,0 +1,32 @@
+{
+  "archive": "c90d8217789ef7ccf790572ffcbd71e6eacd5fe4b239a7ff5505c03c72c3eec7",
+  "rejected": true,
+  "officialNativeCodecWasNotSufficient": true,
+  "reason": "Old actual Moltres seam fringe pair required 9 steps, horizontal Manhattan lower bound 7, so no structural guarantee of preserving original routes",
+  "oldPair": [
+    [
+      -1758,
+      77,
+      1029
+    ],
+    [
+      -1751,
+      76,
+      1029
+    ]
+  ],
+  "oldNativeSteps": 9,
+  "horizontalManhattan": 7,
+  "diagnosedExtraNewEndpointColumns": [
+    [
+      -1714,
+      1026
+    ],
+    [
+      -1757,
+      1029
+    ]
+  ],
+  "V2SealedOnlyTheseNewColumns": true,
+  "runtimeActivated": false
+}

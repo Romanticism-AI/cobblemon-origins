@@ -17,6 +17,7 @@ RESTART='ORIGINS-STAGE33-MODE-CAPTURE-RESTART-READBACK-V2'
 RESTART_PERMIT='ORIGINS-STAGE33-MODE-CAPTURE-RESTART-PERMIT-V2'
 REMOVAL='ORIGINS-STAGE33-MODE-CAPTURE-RELEASED-ORIGINAL-REMOVAL-V2'
 SUCCESS='NATIVE_CAPTURE_SAVE_ABSENCE';FAILURE='NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE'
+from mode_capture_missed_return import SAVE as MISSED_SAVE,REASON as MISSED_REASON,REMOVAL as MISSED_REMOVAL
 @dataclass(frozen=True)
 class CaptureSnapshot:
     root:Path;flush:bytes;manifest:bytes;tag:bytes
@@ -74,11 +75,11 @@ class ModeCaptureSavedAbsenceAuthority:
         if not all(type(k) is bytes and len(k)==32 and any(k) for k in self.keys) or len(set(self.keys))!=4:raise ValueError('four separate capture save keys required')
     def review(self,kind,scope,e,x):
         from capture_generation_scope import CaptureStageScope
-        if type(scope) is not CaptureStageScope or kind not in (SUCCESS,FAILURE) or type(x) is not CaptureSnapshot:return None
+        if type(scope) is not CaptureStageScope or kind not in (SUCCESS,FAILURE,MISSED_SAVE) or type(x) is not CaptureSnapshot:return None
         try:return self._verify(kind,scope,e,x)
         except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError,zlib.error,struct.error):return None
     def _verify(self,kind,scope,e,x,*,permit_only=False):
-        success=kind==SUCCESS;reason='NATIVE_CAPTURE' if success else 'NATIVE_CAPTURE_FAILED';sc=scope.fields()
+        success=kind==SUCCESS;missed=kind==MISSED_SAVE;reason='NATIVE_CAPTURE' if success else MISSED_REASON if missed else 'NATIVE_CAPTURE_FAILED';sc=scope.fields()
         need(e['mode']=='CAPTURE_ONLY' and e['reason']==reason,'wrong capture mode/terminal')
         need(type(x.manifest) is bytes and 0<len(x.manifest)<4_000_000 and type(x.tag) is bytes and hmac.compare_digest(hmac.digest(self.keys[1],x.manifest,'sha256'),x.tag),'wrong independent stopped export seal')
         m=json.loads(x.manifest);need(canonical(m)==x.manifest and set(m)=={'schema','scope','flush','fields','levelSha256','entityRegions','storagePrimaries'},'wrong capture stopped manifest')
@@ -132,7 +133,7 @@ class ModeCaptureSavedAbsenceAuthority:
               and hex64(follow['nativeReadbackSha']) and type(follow['observedTick']) is int and f['saved_tick']<=follow['observedTick']<=e['now'],'wrong native authenticated restarted owner read-back')
             need(e['nativeRestartProof']==sha256(x.followup+x.followup_tag).hexdigest(),'wrong actual restart evidence digest')
         else:
-            need(set(follow)==set(common)|{'schema','session','observedTick','removed','noOwnedReadbackSha'} and all(follow[k]==v for k,v in common.items()) and follow['schema']==REMOVAL
+            need(set(follow)==set(common)|{'schema','session','observedTick','removed','noOwnedReadbackSha'} and all(follow[k]==v for k,v in common.items()) and follow['schema']==(MISSED_REMOVAL if missed else REMOVAL)
                and follow['session']==f['capture_session'] and follow['removed']=='ORIGINAL_DISCARDED' and hex64(follow['noOwnedReadbackSha']) and type(follow['observedTick']) is int
                and f['terminal_tick']<=follow['observedTick']<f['saved_tick'],'wrong actual failed native removal/readback')
             need(e['actualNativeRemovalProof']==sha256(x.followup+x.followup_tag).hexdigest(),'wrong actual removal evidence digest')
@@ -194,14 +195,14 @@ def _read_evidence(root,serial,kind,scope,key):
     need(serial==sha256(payload).hexdigest() and len(tag)==32 and hmac.compare_digest(tag,hmac.digest(key,payload,'sha256')),'actual native follow-up HMAC/serial mismatch')
     return payload,tag
 
-def snapshot_from_spool(authority,scope,root,receipt_root,manifest,manifest_tag,flush_serial,followup_serial,success):
+def snapshot_from_spool(authority,scope,root,receipt_root,manifest,manifest_tag,flush_serial,followup_serial,success,missed=False):
     """Exact immutable native evidence files; exporter must independently sign stopped world manifest."""
-    need(type(authority) is ModeCaptureSavedAbsenceAuthority and type(success) is bool,'independent capture save authority required')
+    need(type(authority) is ModeCaptureSavedAbsenceAuthority and type(success) is bool and type(missed) is bool and not (success and missed),'independent capture save authority required')
     sc=scope.fields();m=json.loads(manifest)
     need(canonical(m)==manifest and m['scope']==sc and m['flush']==flush_serial and hmac.compare_digest(hmac.digest(authority.keys[1],manifest,'sha256'),manifest_tag),'wrong independent export manifest')
     fields,flush=_read_evidence(receipt_root,flush_serial,'NATIVE_CAPTURE_SAVE_FLUSH',sc,authority.keys[0])
     need(fields==m['fields'],'native flush fields differ from independent manifest')
-    follow,tag=_read_evidence(receipt_root,followup_serial,'EXACT_CAPTURE_RESTART_READBACK' if success else 'EXACT_RELEASED_ORIGINAL_REMOVAL',sc,authority.keys[2 if success else 3])
+    follow,tag=_read_evidence(receipt_root,followup_serial,'EXACT_CAPTURE_RESTART_READBACK' if success else 'EXACT_MISSED_ORIGINAL_REMOVAL' if missed else 'EXACT_RELEASED_ORIGINAL_REMOVAL',sc,authority.keys[2 if success else 3])
     return CaptureSnapshot(root,flush,manifest,manifest_tag,follow,tag)
 
 def retire_from_spool(pop,slot,generation,root,receipt_root,manifest,manifest_tag,flush_serial,followup_serial,retirement_key):
@@ -214,8 +215,8 @@ def retire_from_spool(pop,slot,generation,root,receipt_root,manifest,manifest_ta
     authority=pop.outcomes.capture_saved;pop.capture_mode_witness(slot,generation)
     with pop._lock:
         pop._stable();r=pop._slot(pop.db,slot);g=pop.db.execute('SELECT * FROM generations WHERE slot=? AND generation=?',(slot,generation)).fetchone()
-        require(g is not None and r['generation']==generation and g['phase']==r['state']=='TERMINAL' and g['terminal_kind'] in ('NATIVE_CAPTURE','NATIVE_CAPTURE_FAILED'),'no exact current capture terminal')
-        success=g['terminal_kind']=='NATIVE_CAPTURE';x=snapshot_from_spool(authority,pop.scope,root,receipt_root,manifest,manifest_tag,flush_serial,followup_serial,success)
+        require(g is not None and r['generation']==generation and g['phase']==r['state']=='TERMINAL' and g['terminal_kind'] in ('NATIVE_CAPTURE','NATIVE_CAPTURE_FAILED',MISSED_REASON),'no exact current capture terminal')
+        success=g['terminal_kind']=='NATIVE_CAPTURE';missed=g['terminal_kind']==MISSED_REASON;x=snapshot_from_spool(authority,pop.scope,root,receipt_root,manifest,manifest_tag,flush_serial,followup_serial,success,missed)
         m=json.loads(manifest);f=m['fields'];follow=json.loads(x.followup)
         now=follow['observedTick'] if success else f['saved_tick'];e=pop._context(r,now,saved_tick=f['saved_tick'],reason=g['terminal_kind'],terminal_serial=g['terminal_serial'])
         ids=('slot','generation','entity','pokemon','terminal_serial','reason','saved_tick','capture_actor','capture_session','ball_reservation')
@@ -223,7 +224,7 @@ def retire_from_spool(pop,slot,generation,root,receipt_root,manifest,manifest_ta
         storage=sha256(canonical([MANIFEST,pop.scope_fields,{k:f[k] for k in ids},m['storagePrimaries'],where])).hexdigest()
         absence=sha256(x.manifest+x.tag).hexdigest();proof=sha256(x.followup+x.followup_tag).hexdigest()
         e['savedAbsenceProof']=absence;e['ownedStorageProof' if success else 'noOwnedStorageProof']=storage;e['nativeRestartProof' if success else 'actualNativeRemovalProof']=proof
-        kind=SUCCESS if success else FAILURE;require(authority.review(kind,pop.scope,e,x) is not None,'actual independently reviewed capture artifact refused')
+        kind=SUCCESS if success else MISSED_SAVE if missed else FAILURE;require(authority.review(kind,pop.scope,e,x) is not None,'actual independently reviewed capture artifact refused')
         opaque=CaptureRetirement(OutcomeEnvelope(hmac.digest(retirement_key,native_canonical([OUTCOME,kind,pop.scope_fields,e]),'sha256')),x)
         args=(slot,generation,UUID(hex=g['entity']),UUID(hex=g['pokemon']),now,f['saved_tick'],storage,proof,absence,opaque)
-        return (pop.confirm_capture_absence if success else pop.confirm_failed_capture_absence)(*args)
+        return (pop.confirm_capture_absence if success else pop.confirm_missed_capture_absence if missed else pop.confirm_failed_capture_absence)(*args)

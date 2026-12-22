@@ -111,8 +111,13 @@ jobs:
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
           python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
           python3 -B world-zero/runtime/test_stage33_basic_craft_bridge.py
+          python3 -B world-zero/runtime/test_stage33_nine_talent_bridge.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_drop_lane_bridge.py
+          ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_hunt_xp_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py
           python3 -B world-zero/economy/test_capture_stock_barter.py
+          python3 -B world-zero/economy/test_stage33_workshop_paid.py
+          python3 -B world-zero/economy/test_stage33_gather_continuity.py
           python3 -B world-zero/economy/test_capture_nursery_native_design.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py

@@ -1,0 +1,68 @@
+{
+  "allWaterForbiddenAsDryFooting": true,
+  "archive": "26c2773e3a4fa7be5825e8bdd3032dbea3249d426052eaef13268988c0d14d1a",
+  "broadDestinationDistancesUnchanged": 18,
+  "courtProfessionGuards": 276,
+  "earlyWorld": "723e9b1b9cd8981648bf96be22c3784fb0a1f083b83a43361fa53929ac586a3a",
+  "emptyEyeRayCells": 20,
+  "emptyNativeCropSockets": 61,
+  "exactBroadDistances": {
+    "articuno": {
+      "Firwind Meadow": 601,
+      "Frostpine Upland": 705,
+      "Glacial Runoff Meadow": 2560,
+      "North Driftwood Grove": 2690,
+      "Snowmelt Crossing": 726,
+      "Upper Moraine Shoulder": 2732
+    },
+    "moltres": {
+      "Ash Scour Floor": 2540,
+      "Basalt Dike Shoulder": 2670,
+      "Cinder Shoulder": 1671,
+      "Cooled Clinker Shelf": 2690,
+      "Lower Emberwash": 1521,
+      "Red Ash Bench": 1691
+    },
+    "zapdos": {
+      "Dry Floodplain Channel": 4032,
+      "Low March Grove": 1356,
+      "Rainreed Verge": 1016,
+      "Sedge Terrace": 3916,
+      "Sedgewater Hollow": 1211,
+      "Windbank Grove": 3992
+    }
+  },
+  "exactNurseryChangedPackets": 15,
+  "marshBankDistances": [
+    637,
+    656
+  ],
+  "nativeApricornBlocksPlaced": 0,
+  "nativeChunks": 18815,
+  "nativePacketOverlap": 0,
+  "nursery": "564377487920d0320d994324ef255a5154a72afce8f6817ee5972a9bd99d4d26",
+  "nurseryRouteEnvelopeCells": 1452,
+  "originalFishingBankDistances": [
+    1673,
+    1670
+  ],
+  "physicalCopperNodes": 3,
+  "physicalSlotsByRealm": {
+    "Articuno": 24,
+    "Moltres": 24,
+    "Zapdos": 24
+  },
+  "priorHomeSiteDistancesUnchanged": 144,
+  "priorProtectedNativeRawCells": 19141,
+  "resourceCreditAuthorized": false,
+  "rimewoodBankDistances": [
+    3178,
+    3183
+  ],
+  "runtimeActivated": false,
+  "sharedAncestor": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "signedDistancesUnchanged": 42,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false,
+  "waterSourcesUnchanged": 228
+}

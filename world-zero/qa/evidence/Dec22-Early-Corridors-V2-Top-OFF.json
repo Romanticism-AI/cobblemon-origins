@@ -1,0 +1,42 @@
+{
+  "candidate": "723e9b1b9cd8981648bf96be22c3784fb0a1f083b83a43361fa53929ac586a3a",
+  "nativeClient": false,
+  "parent": "41850ef902fabff4d4a7724025c59e44319995e19a267d72e594305cb2cee55a",
+  "realms": {
+    "articuno": {
+      "bounds": [
+        -1720,
+        -1240,
+        -880,
+        -480
+      ],
+      "imageSha256": "476809d997131f0daa42d605cb24aee510e31d92dbede3f5865685581ca82de0",
+      "newActualTopColumns": 77704,
+      "oldActualTopColumnsExact": 35698
+    },
+    "moltres": {
+      "bounds": [
+        -1930,
+        -1350,
+        860,
+        1225
+      ],
+      "imageSha256": "5f2e3bf22aa997bfcc9aa9494e622b775493e964324939230b90f040d638f37c",
+      "newActualTopColumns": 84806,
+      "oldActualTopColumnsExact": 28810
+    },
+    "zapdos": {
+      "bounds": [
+        1060,
+        1580,
+        310,
+        670
+      ],
+      "imageSha256": "77176d9f6c5e3d29c972ebe0f9df3d134186c761c3cfbdbcde530f3bb3e267f5",
+      "newActualTopColumns": 74515,
+      "oldActualTopColumnsExact": 31173
+    }
+  },
+  "sourceClientTextureArchive": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

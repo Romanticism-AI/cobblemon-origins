@@ -83,4 +83,7 @@ final class NativePetililWard{
             if(r==null||r.observer==null||r.observer==op||r.observer==power.evaluator||r.operation!=op||r.cue!=cue||!same(a,r.target)||r.tick!=t||r.pct!=pct||r.grains!=count||r.head!=head||!r.exactNoProc||!target(s,party,a,cue,k,step,t)||bank.exact(seat,t)!=head||!ledger.retains(cd,now)){retired=true;return no(State.UNKNOWN);}
             unsettled=null;return new Result(State.WARD,pct,count,head.expires());
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;pending=null;return no(State.UNKNOWN);}finally{if(unsettled!=null)bank.discard(unsettled);busy=false;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&priest==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;pending=null;}}
 }

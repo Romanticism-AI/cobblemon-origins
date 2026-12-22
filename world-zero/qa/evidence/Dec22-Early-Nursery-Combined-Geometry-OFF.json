@@ -1,0 +1,71 @@
+{
+  "archive": "26c2773e3a4fa7be5825e8bdd3032dbea3249d426052eaef13268988c0d14d1a",
+  "dryBlocks": 56368516,
+  "earlyWorldReview": "723e9b1b9cd8981648bf96be22c3784fb0a1f083b83a43361fa53929ac586a3a",
+  "nativeApricornBlocksPlaced": 0,
+  "nativeChunks": 18815,
+  "nativePacketOverlap": 0,
+  "nurseryDryAdditions": 26,
+  "nurseryReview": "564377487920d0320d994324ef255a5154a72afce8f6817ee5972a9bd99d4d26",
+  "regions": {
+    "region/r.-2.1.mca": {
+      "ancestorRegionSha256": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c",
+      "dryAdditions": 10,
+      "mergedRegionSha256": "6c77540798415c9b04cab451b84d37430b58f9bf2c74f0a4e6d620010ec05d83",
+      "nurseryChangedPackets": [
+        169,
+        170,
+        199,
+        201
+      ],
+      "nurseryRegionSha256": "6c77540798415c9b04cab451b84d37430b58f9bf2c74f0a4e6d620010ec05d83",
+      "overlappingChangedPackets": [],
+      "worldChangedPackets": [],
+      "worldRegionSha256": "031ffae522d2dbc94a3a02d9694b1989502b1a2f8663fae9ea4b4fb1eb8f442c"
+    },
+    "region/r.-3.-1.mca": {
+      "ancestorRegionSha256": "8d36974de4e3aeed73ed6c33b29ff2f54349c1a8657ba0872314e9dd15ef7777",
+      "dryAdditions": 9,
+      "mergedRegionSha256": "3ccf34a561fc8d7e9b6854cb9f34405a2ac5b8c539861703fa9892ded1018f34",
+      "nurseryChangedPackets": [
+        17,
+        18,
+        48,
+        49,
+        80,
+        81
+      ],
+      "nurseryRegionSha256": "94dc40293e9ff8fb5436d1199152592de96e86f1081bfdb6aad82b3589adc7a5",
+      "overlappingChangedPackets": [],
+      "worldChangedPackets": [
+        15,
+        16
+      ],
+      "worldRegionSha256": "340a5f7f84720148982892a126d3c5e4de01451f9021264020bc7224b2a73db4"
+    },
+    "region/r.1.0.mca": {
+      "ancestorRegionSha256": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587",
+      "dryAdditions": 7,
+      "mergedRegionSha256": "19b9cede636602f4bf71601d19008c943e11302fbaeda04739fcfc033902ea6e",
+      "nurseryChangedPackets": [
+        651,
+        683,
+        684,
+        716,
+        748
+      ],
+      "nurseryRegionSha256": "19b9cede636602f4bf71601d19008c943e11302fbaeda04739fcfc033902ea6e",
+      "overlappingChangedPackets": [],
+      "worldChangedPackets": [],
+      "worldRegionSha256": "51c157f2acbdddd7b8912e2623642bc2e04cab830ca33d7928d91a918dce1587"
+    }
+  },
+  "resourceCreditAuthorized": false,
+  "runtimeActivated": false,
+  "schema": "origins/early-corridor-nursery-composition/1",
+  "sharedRimewoodAncestor": "e56e586c893360f3008653ddf42cd964f43aefd5d36e1dd6b3c5fc35c674388e",
+  "stage33AuthorityRepinned": false,
+  "unrelatedWorldRegionsByteExact": 53,
+  "visualApproval": false,
+  "waterSources": 228
+}

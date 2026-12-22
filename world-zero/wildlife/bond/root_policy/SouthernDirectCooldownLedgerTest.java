@@ -21,6 +21,6 @@ final class SouthernDirectCooldownLedgerTest{
         try{SouthernDirectCooldownLedger.open(path,world,false);throw new AssertionError();}catch(java.io.IOException expected){}
         ok(!Files.exists(home.resolve("clock.lock")));
     } finally{try(var f=Files.list(home)){for(var p:f.toList())Files.deleteIfExists(p);}Files.delete(home);}
-    System.out.println("PASS F072–F076 saved world clock seventy-one independent lanes, reopen >2^33, no specimen or missing sentinel reset");
+    System.out.println("PASS F072–F076 saved world clock seventy-five independent lanes, reopen >2^33, no specimen or missing sentinel reset");
  }
 }

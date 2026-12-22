@@ -10,14 +10,78 @@ final class PrivateCombatInputScheduler {
     enum Skill {
         SUCKER_PUNCH("F006",Role.ROGUE,0), WICKLIGHT("F014",Role.MAGE,6), ASTONISH("F015",Role.ROGUE,0),
         SHELL_GUARD("F016",Role.WARRIOR,0), TIDE_SLIDE("F017",Role.HUNTER,7), RALTS_WARD("F018",Role.PRIEST,6),
-        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9), DRAIN_PUNCH("F039",Role.WARRIOR,6), LOW_SWEEP("F039",Role.WARRIOR,5), DRIFTLINE("F040",Role.HUNTER,7), RETURN_LANE("F040",Role.HUNTER,7), RALLY_CHIRP("F042",Role.HUNTER,4), GALE_PECK("F042",Role.HUNTER,4), CLOSING_PASS("F042",Role.HUNTER,8), FOG_LENS("F043",Role.MAGE,8), GASTLY_NIGHT_SHADE("F043",Role.MAGE,6), FOGFOLD("F043",Role.MAGE,11), CLING_THREAD("F044",Role.ROGUE,4), VOLT_TAP("F044",Role.ROGUE,6), LILY_FLOAT("F045",Role.PRIEST,7), LEAF_RILL("F045",Role.PRIEST,6), POND_RETURN("F045",Role.PRIEST,8), MACHOP_FOCUS("F046",Role.WARRIOR,5), MACHOP_LOW_KICK("F046",Role.WARRIOR,5), GUARDBREAKER("F046",Role.WARRIOR,7), POLAR_PIN("F047",Role.MAGE,5), MAGNEMITE_THUNDER_SHOCK("F047",Role.MAGE,5), FLUX_BRIDGE("F047",Role.MAGE,10), COTTON_SPORE("F048",Role.PRIEST,6), WOOL_DRESSING("F048",Role.PRIEST,4), NIGHT_POWDER("F049",Role.MAGE,6), ODDISH_ABSORB("F049",Role.MAGE,5), ACID_VEIL("F049",Role.MAGE,7), SPARK_SHOT("F050",Role.MAGE,4), PICHU_NUZZLE("F050",Role.MAGE,3), SHORTOUT("F050",Role.MAGE,8), RIOLU_FORCE_PALM("F051",Role.WARRIOR,3), VACUUM_WAVE("F051",Role.WARRIOR,5), AURA_HAMMER("F051",Role.WARRIOR,8), ROOKIDEE_PECK("F052",Role.WARRIOR,0), FEATHER_RUSH("F052",Role.WARRIOR,9), POWER_TRIP("F052",Role.WARRIOR,7), FEATHER_STAKE("F053",Role.HUNTER,6), ROWLET_LEAF_DART("F053",Role.HUNTER,5), FAN_OF_LEAVES("F053",Role.HUNTER,7), RETURN_QUILL("F053",Role.HUNTER,9), CROSS_CUT("F054",Role.ROGUE,0), COUNTER_CUT("F054",Role.ROGUE,3), CARVE_ARC("F054",Role.ROGUE,10), SIGNAL_FLASH("F056",Role.ROGUE,3), SPARK_RAKE("F056",Role.ROGUE,3), PURSUIT_CURRENT("F056",Role.ROGUE,7), STUN_SPORE("F057",Role.PRIEST,5), SPORE_BED("F057",Role.PRIEST,6), PSYSHOCK("F058",Role.MAGE,5), CELL_SPLIT("F058",Role.MAGE,6), VISCOUS_LENS("F058",Role.MAGE,4), PRESSURE_COLLAPSE("F058",Role.MAGE,9), SCREE_PECK("F059",Role.HUNTER,4), FEATHER_WAKE("F059",Role.HUNTER,5), TALON_HALT("F059",Role.HUNTER,2), TERRITORY_SWEEP("F059",Role.HUNTER,8), RECLAIM_SHOT("F059",Role.HUNTER,9), TWIN_TAIL_CUT("F060",Role.ROGUE,7), GUARDIAN_RAZOR_LEAF("F061",Role.GUARDIAN_RESERVED,4), WEEDLE_POISON_STING("F062",Role.ROGUE,3), VENOM_SILK_SLASH("F062",Role.ROGUE,4), SPLIT_DOSE("F062",Role.ROGUE,5), PINPOINT_VENOM("F062",Role.ROGUE,7), DRAGON_CLAW("F063",Role.WARRIOR,5), ROCK_FURROW("F063",Role.WARRIOR,7), NOTCHED_CLEAVE("F063",Role.WARRIOR,11), CLIFF_RAM_STRIKE("F064",Role.WARRIOR,6), CHARMANDER_EMBER_BASE("F065",Role.MAGE,5), CHARMANDER_EMBER_HOT("F065",Role.MAGE,8), CHARMANDER_FIRELINE_BASE("F065",Role.MAGE,7), CHARMANDER_FIRELINE_HOT("F065",Role.MAGE,10), CHARMANDER_HEAT_VENT("F065",Role.MAGE,4), CHARMANDER_TAILFLARE("F065",Role.MAGE,11), CHERUBI_FRUIT_MEND("F066",Role.PRIEST,4), CYNDAQUIL_EMBER_QUILLS("F067",Role.ROGUE,3), DEINO_PROBE_BASE("F068",Role.WARRIOR,7), DEINO_PROBE_READ("F068",Role.WARRIOR,4), DEINO_CLAMP_BASE("F068",Role.WARRIOR,11), DEINO_CLAMP_READ("F068",Role.WARRIOR,8), GUARDIAN_RUBBLE_FAN("F069",Role.GUARDIAN_RESERVED,8), EKANS_NEEDLE_FANG("F070",Role.ROGUE,4), EKANS_CONSTRICT("F070",Role.ROGUE,8), EKANS_VENOM_TURN("F070",Role.ROGUE,5), FUECOCO_SPARK_SYLLABLE("F071",Role.MAGE,5), ANSWERING_ARC("F071",Role.MAGE,8), SCALDING_REST("F071",Role.MAGE,6), FURNACE_CHORUS("F071",Role.MAGE,13);
+        BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9), DRAIN_PUNCH("F039",Role.WARRIOR,6), LOW_SWEEP("F039",Role.WARRIOR,5), DRIFTLINE("F040",Role.HUNTER,7), RETURN_LANE("F040",Role.HUNTER,7), RALLY_CHIRP("F042",Role.HUNTER,4), GALE_PECK("F042",Role.HUNTER,4), CLOSING_PASS("F042",Role.HUNTER,8), FOG_LENS("F043",Role.MAGE,8), GASTLY_NIGHT_SHADE("F043",Role.MAGE,6), FOGFOLD("F043",Role.MAGE,11), CLING_THREAD("F044",Role.ROGUE,4), VOLT_TAP("F044",Role.ROGUE,6), LILY_FLOAT("F045",Role.PRIEST,7), LEAF_RILL("F045",Role.PRIEST,6), POND_RETURN("F045",Role.PRIEST,8), MACHOP_FOCUS("F046",Role.WARRIOR,5), MACHOP_LOW_KICK("F046",Role.WARRIOR,5), GUARDBREAKER("F046",Role.WARRIOR,7), POLAR_PIN("F047",Role.MAGE,5), MAGNEMITE_THUNDER_SHOCK("F047",Role.MAGE,5), FLUX_BRIDGE("F047",Role.MAGE,10), COTTON_SPORE("F048",Role.PRIEST,6), WOOL_DRESSING("F048",Role.PRIEST,4), NIGHT_POWDER("F049",Role.MAGE,6), ODDISH_ABSORB("F049",Role.MAGE,5), ACID_VEIL("F049",Role.MAGE,7), SPARK_SHOT("F050",Role.MAGE,4), PICHU_NUZZLE("F050",Role.MAGE,3), SHORTOUT("F050",Role.MAGE,8), RIOLU_FORCE_PALM("F051",Role.WARRIOR,3), VACUUM_WAVE("F051",Role.WARRIOR,5), AURA_HAMMER("F051",Role.WARRIOR,8), ROOKIDEE_PECK("F052",Role.WARRIOR,0), FEATHER_RUSH("F052",Role.WARRIOR,9), POWER_TRIP("F052",Role.WARRIOR,7), FEATHER_STAKE("F053",Role.HUNTER,6), ROWLET_LEAF_DART("F053",Role.HUNTER,5), FAN_OF_LEAVES("F053",Role.HUNTER,7), RETURN_QUILL("F053",Role.HUNTER,9), CROSS_CUT("F054",Role.ROGUE,0), COUNTER_CUT("F054",Role.ROGUE,3), CARVE_ARC("F054",Role.ROGUE,10), SIGNAL_FLASH("F056",Role.ROGUE,3), SPARK_RAKE("F056",Role.ROGUE,3), PURSUIT_CURRENT("F056",Role.ROGUE,7), STUN_SPORE("F057",Role.PRIEST,5), SPORE_BED("F057",Role.PRIEST,6), PSYSHOCK("F058",Role.MAGE,5), CELL_SPLIT("F058",Role.MAGE,6), VISCOUS_LENS("F058",Role.MAGE,4), PRESSURE_COLLAPSE("F058",Role.MAGE,9), SCREE_PECK("F059",Role.HUNTER,4), FEATHER_WAKE("F059",Role.HUNTER,5), TALON_HALT("F059",Role.HUNTER,2), TERRITORY_SWEEP("F059",Role.HUNTER,8), RECLAIM_SHOT("F059",Role.HUNTER,9), TWIN_TAIL_CUT("F060",Role.ROGUE,7), GUARDIAN_RAZOR_LEAF("F061",Role.GUARDIAN_RESERVED,4), WEEDLE_POISON_STING("F062",Role.ROGUE,3), VENOM_SILK_SLASH("F062",Role.ROGUE,4), SPLIT_DOSE("F062",Role.ROGUE,5), PINPOINT_VENOM("F062",Role.ROGUE,7), DRAGON_CLAW("F063",Role.WARRIOR,5), ROCK_FURROW("F063",Role.WARRIOR,7), NOTCHED_CLEAVE("F063",Role.WARRIOR,11), CLIFF_RAM_STRIKE("F064",Role.WARRIOR,6), CHARMANDER_EMBER_BASE("F065",Role.MAGE,5), CHARMANDER_EMBER_HOT("F065",Role.MAGE,8), CHARMANDER_FIRELINE_BASE("F065",Role.MAGE,7), CHARMANDER_FIRELINE_HOT("F065",Role.MAGE,10), CHARMANDER_HEAT_VENT("F065",Role.MAGE,4), CHARMANDER_TAILFLARE("F065",Role.MAGE,11), CHERUBI_FRUIT_MEND("F066",Role.PRIEST,4), CYNDAQUIL_EMBER_QUILLS("F067",Role.ROGUE,3), DEINO_PROBE_BASE("F068",Role.WARRIOR,7), DEINO_PROBE_READ("F068",Role.WARRIOR,4), DEINO_CLAMP_BASE("F068",Role.WARRIOR,11), DEINO_CLAMP_READ("F068",Role.WARRIOR,8), GUARDIAN_RUBBLE_FAN("F069",Role.GUARDIAN_RESERVED,8), EKANS_NEEDLE_FANG("F070",Role.ROGUE,4), EKANS_CONSTRICT("F070",Role.ROGUE,8), EKANS_VENOM_TURN("F070",Role.ROGUE,5), FUECOCO_SPARK_SYLLABLE("F071",Role.MAGE,5), ANSWERING_ARC("F071",Role.MAGE,8), SCALDING_REST("F071",Role.MAGE,6), FURNACE_CHORUS("F071",Role.MAGE,13),
+        SOUTH_CHOMP("F72",Role.ROGUE,5),
+        SOUTH_SCENT_SHOT("F73",Role.HUNTER,5),
+        SOUTH_CAUTERIZING_SHOT("F73",Role.HUNTER,9),
+        SOUTH_PEBBLE_TAP("F74",Role.PRIEST,4),
+        SOUTH_CALL_QUARRY("F75",Role.HUNTER,6),
+        SOUTH_PACK_BOLT("F75",Role.HUNTER,4),
+        SOUTH_GRAVEL_FIST("F76",Role.WARRIOR,5),
+        SOUTH_SALT_FLICK("F77",Role.PRIEST,5),
+        SOUTH_KILN_SHOT("F78",Role.MAGE,5),
+        SOUTH_LEAF_DART("F79",Role.PRIEST,5),
+        SOUTH_CINDER_SHOT("F80",Role.HUNTER,6),
+        SOUTH_SANDILE_BITE("F82",Role.ROGUE,5),
+        SOUTH_ASSURANCE("F82",Role.ROGUE,8),
+        SOUTH_TORCHIC_PECK("F84",Role.WARRIOR,5),
+        SOUTH_POLIWAG_POUND("F88",Role.WARRIOR,5),
+        SOUTH_WATER_GUN("F88",Role.WARRIOR,6),
+        SOUTH_SAND_SPIT("F85",Role.HUNTER,5),
+        SOUTH_VULPIX_EMBER("F86",Role.MAGE,5),
+        SOUTH_LEECH_LIFE("F87",Role.PRIEST,6),
+        SOUTH_POLLEN_HOSTILE("F87",Role.PRIEST,7),
+        SOUTH_MUD_SLAP("F90",Role.ROGUE,5),
+        SOUTH_DIGLETT_SCRATCH("F90",Role.ROGUE,5),
+        SOUTH_DUST_BANK("F72",Role.ROGUE,6),
+        SOUTH_GIBLE_CROSSCUT("F72",Role.ROGUE,9),
+        SOUTH_TRAIL_SWEEP("F73",Role.HUNTER,7),
+        SOUTH_KEEPER_VOLLEY("F73",Role.HUNTER,10),
+        SOUTH_DUSK_PEN("F75",Role.HUNTER,8),
+        SOUTH_DIRT_BRACE("F76",Role.WARRIOR,13),
+        SOUTH_ROCK_MAUL("F76",Role.WARRIOR,11),
+        SOUTH_SCREE_BELLOW("F76",Role.WARRIOR,7),
+        SOUTH_RINSE_STONE("F77",Role.PRIEST,6),
+        SOUTH_SUNLIT_REMEDY("F79",Role.PRIEST,10),
+        SOUTH_POLLEN_ALLY("F87",Role.PRIEST,7),
+        SOUTH_STERILE_MYCELIUM("F87",Role.PRIEST,11),
+        SOUTH_MAGMA_PIN("F78",Role.MAGE,7),
+        SOUTH_PRESSURE_CHECK("F78",Role.MAGE,12),
+        SOUTH_PRESSURE_RELEASE("F78",Role.MAGE,14),
+        SOUTH_AROMATIC_GUARD("F79",Role.PRIEST,7),
+        SOUTH_SUNLEAF_INFUSION("F79",Role.PRIEST,12),
+        SOUTH_HOOF_SPARK("F80",Role.HUNTER,8),
+        SOUTH_TRAIL_GATE("F80",Role.HUNTER,8),
+        SOUTH_CROSSING_BITE("F82",Role.ROGUE,10),
+        SOUTH_EMBER_SALVO("F84",Role.WARRIOR,8),
+        SOUTH_HEARTH_KICK("F84",Role.WARRIOR,11),
+        SOUTH_BUBBLE_RING("F88",Role.WARRIOR,9),
+        SOUTH_EDDY_RUSH("F88",Role.WARRIOR,11),
+        SOUTH_PIT_MARKER("F85",Role.HUNTER,7),
+        SOUTH_JAW_SIGNAL("F85",Role.HUNTER,8),
+        SOUTH_SAND_TOMB("F85",Role.HUNTER,11),
+        SOUTH_BRUSHFIRE("F86",Role.MAGE,7),
+        SOUTH_FOXFIRE("F86",Role.MAGE,12),
+        SOUTH_SPORE_PATCH("F87",Role.PRIEST,8),
+        SOUTH_FUNGAL_BLOOM("F87",Role.PRIEST,13),
+        SOUTH_RIFT_SCRATCH("F90",Role.ROGUE,8),
+        SOUTH_AFTERCUT("F90",Role.ROGUE,9),
+        SOUTH_FISSURE_LINE("F72",Role.ROGUE,7),
+        SOUTH_EDGE_LEAP("F72",Role.ROGUE,5),
+        SOUTH_PATCH_UP("F74",Role.PRIEST,7),
+        SOUTH_TRIAGE_WRAP("F74",Role.PRIEST,8),
+        SOUTH_POCKET_RECOVERY("F74",Role.PRIEST,12),
+        SOUTH_BRINE_DRAW("F77",Role.PRIEST,8),
+        SOUTH_BURROW_SLIP("F90",Role.ROGUE,6);
+        boolean southern(){return name().startsWith("SOUTH_");}
+        boolean background(){return this==SOUTH_FISSURE_LINE||this==SOUTH_POCKET_RECOVERY||this==SOUTH_DUSK_PEN||this==SOUTH_MAGMA_PIN||this==SOUTH_TRAIL_GATE||this==SOUTH_PIT_MARKER||this==SOUTH_BRUSHFIRE||this==SOUTH_FOXFIRE||this==SOUTH_SPORE_PATCH;}
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }
     enum Direction { NONE, LEFT, RIGHT, BACK }
     enum Phase { START, FINISH, PULSE, DELIVERY }
-    enum Effect { STARTED, MORE_PULSES, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
-    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, HIT_WITH_RETURN, MARKED, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum Effect { STARTED, MORE_PULSES, DELAYED, HIT_WITH_RETURN, MARKED, ARMED_BACKGROUND, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
+    enum State { OFF, INVALID, BUSY, REPLAY, STALE, WAIT, EXPIRED, STAGED, STARTED, PULSING, DELAYED, HIT_WITH_RETURN, MARKED, ARMED_BACKGROUND, CLOSED_POLICY, CONSUMED, APPLIED, NO_CHANGE, REFUSED, UNKNOWN }
     record Scope(Object server,Object world,Object actor,Object connection,Object session,Object life,Object profile,
                  Object room,Object bond,UUID account,UUID specimen,String family,Role role,Object affinity){
         boolean valid(){return server!=null&&world!=null&&actor!=null&&connection!=null&&session!=null&&life!=null&&profile!=null&&room!=null
@@ -40,7 +104,7 @@ final class PrivateCombatInputScheduler {
     static final class Cue{
         private final Scope scope;private final Request request;private final Handler handler;private final int start,due;
         private Cue(Scope s,Request r,Handler h,int t){scope=s;request=r;handler=h;start=t;due=t+r.skill.windup;}
-        Scope scope(){return scope;} Request request(){return request;} int start(){return start;} int due(){return due;}
+        Scope scope(){return scope;} Request request(){return request;} Handler handler(){return handler;} int start(){return start;} int due(){return due;}
     }
     record Stage(State state,Cue cue){}
     private final Thread worker=Thread.currentThread();private final boolean enabled;
@@ -125,6 +189,8 @@ final class PrivateCombatInputScheduler {
             if(effect==Effect.CONSUMED&&cue.request.skill==Skill.TWIN_TAIL_CUT&&phase==Phase.PULSE&&pulseOrdinal==1){release(false);return State.CONSUMED;}
             if(effect==Effect.CONSUMED&&(cue.request.skill==Skill.ROOKIDEE_PECK||cue.request.skill==Skill.CROSS_CUT)&&phase==Phase.START){release(false);return State.CONSUMED;}
             if(effect==Effect.CONSUMED&&cue.request.skill==Skill.TWIN_TAIL_CUT&&phase==Phase.PULSE&&pulseOrdinal==1){release(false);return State.CONSUMED;}
+            if(effect==Effect.ARMED_BACKGROUND&&cue.request.skill.background()&&phase==Phase.FINISH){release(false);return State.ARMED_BACKGROUND;}
+            if(effect==Effect.CONSUMED&&cue.request.skill.southern()&&phase==Phase.FINISH){release(false);return State.CONSUMED;}
             if(effect==Effect.CONSUMED&&(cue.request.skill==Skill.PRESSURE_VENT||cue.request.skill==Skill.DRAIN_PUNCH||cue.request.skill==Skill.LOW_SWEEP||cue.request.skill==Skill.DRIFTLINE||cue.request.skill==Skill.RETURN_LANE||cue.request.skill==Skill.GALE_PECK||cue.request.skill==Skill.CLOSING_PASS||cue.request.skill==Skill.FOG_LENS||cue.request.skill==Skill.GASTLY_NIGHT_SHADE||cue.request.skill==Skill.FOGFOLD||cue.request.skill==Skill.CLING_THREAD||cue.request.skill==Skill.VOLT_TAP||cue.request.skill==Skill.LILY_FLOAT||cue.request.skill==Skill.LEAF_RILL||cue.request.skill==Skill.POND_RETURN||cue.request.skill==Skill.MACHOP_FOCUS||cue.request.skill==Skill.MACHOP_LOW_KICK||cue.request.skill==Skill.GUARDBREAKER||cue.request.skill==Skill.POLAR_PIN||cue.request.skill==Skill.MAGNEMITE_THUNDER_SHOCK||cue.request.skill==Skill.FLUX_BRIDGE||cue.request.skill==Skill.COTTON_SPORE||cue.request.skill==Skill.WOOL_DRESSING||cue.request.skill==Skill.NIGHT_POWDER||cue.request.skill==Skill.ODDISH_ABSORB||cue.request.skill==Skill.ACID_VEIL||cue.request.skill==Skill.SPARK_SHOT||cue.request.skill==Skill.PICHU_NUZZLE||cue.request.skill==Skill.SHORTOUT||cue.request.skill==Skill.RIOLU_FORCE_PALM||cue.request.skill==Skill.VACUUM_WAVE||cue.request.skill==Skill.AURA_HAMMER||cue.request.skill==Skill.FEATHER_RUSH||cue.request.skill==Skill.POWER_TRIP||cue.request.skill==Skill.FEATHER_STAKE||cue.request.skill==Skill.ROWLET_LEAF_DART||cue.request.skill==Skill.FAN_OF_LEAVES||cue.request.skill==Skill.RETURN_QUILL||cue.request.skill==Skill.COUNTER_CUT||cue.request.skill==Skill.CARVE_ARC||cue.request.skill==Skill.SIGNAL_FLASH||cue.request.skill==Skill.SPARK_RAKE||cue.request.skill==Skill.PURSUIT_CURRENT||cue.request.skill==Skill.STUN_SPORE||cue.request.skill==Skill.SPORE_BED||cue.request.skill==Skill.PSYSHOCK||cue.request.skill==Skill.CELL_SPLIT||cue.request.skill==Skill.VISCOUS_LENS||cue.request.skill==Skill.PRESSURE_COLLAPSE||cue.request.skill==Skill.SCREE_PECK||cue.request.skill==Skill.FEATHER_WAKE||cue.request.skill==Skill.TALON_HALT||cue.request.skill==Skill.TERRITORY_SWEEP||cue.request.skill==Skill.RECLAIM_SHOT||cue.request.skill==Skill.GUARDIAN_RAZOR_LEAF||cue.request.skill==Skill.WEEDLE_POISON_STING||cue.request.skill==Skill.VENOM_SILK_SLASH||cue.request.skill==Skill.SPLIT_DOSE||cue.request.skill==Skill.PINPOINT_VENOM||cue.request.skill==Skill.DRAGON_CLAW||cue.request.skill==Skill.ROCK_FURROW||cue.request.skill==Skill.NOTCHED_CLEAVE||cue.request.skill==Skill.CLIFF_RAM_STRIKE||cue.request.skill==Skill.CHARMANDER_EMBER_BASE||cue.request.skill==Skill.CHARMANDER_EMBER_HOT||cue.request.skill==Skill.CHARMANDER_FIRELINE_BASE||cue.request.skill==Skill.CHARMANDER_FIRELINE_HOT||cue.request.skill==Skill.CHARMANDER_HEAT_VENT||cue.request.skill==Skill.CHARMANDER_TAILFLARE||cue.request.skill==Skill.CYNDAQUIL_EMBER_QUILLS||cue.request.skill==Skill.DEINO_PROBE_BASE||cue.request.skill==Skill.DEINO_PROBE_READ||cue.request.skill==Skill.DEINO_CLAMP_BASE||cue.request.skill==Skill.DEINO_CLAMP_READ||cue.request.skill==Skill.GUARDIAN_RUBBLE_FAN||cue.request.skill==Skill.EKANS_NEEDLE_FANG||cue.request.skill==Skill.EKANS_CONSTRICT||cue.request.skill==Skill.EKANS_VENOM_TURN||cue.request.skill==Skill.FUECOCO_SPARK_SYLLABLE||cue.request.skill==Skill.ANSWERING_ARC||cue.request.skill==Skill.SCALDING_REST||cue.request.skill==Skill.FURNACE_CHORUS)&&phase==Phase.FINISH){
                 release(false);return State.CONSUMED; // exact cast/cooldown/Pressure release, no proven native HP hit
             }

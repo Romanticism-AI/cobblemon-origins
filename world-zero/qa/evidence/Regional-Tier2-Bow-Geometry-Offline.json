@@ -1,0 +1,76 @@
+{
+  "schema": "origins/regional-tier2-bow-model-review/1",
+  "geometrySHA256": "9d6bf909b1acaeae465e9c2f0cab11f22edbb6b527b68e25ef0f170497ec0c7d",
+  "basicNativeIndexSHA256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "models": {
+    "origins_equipment:articuno/moraine_longbow": {
+      "namedCuboids": 17,
+      "files": {
+        "moraine_longbow.png": "726a137237ef89135a087b044c97233035737b0c31174e438a49317091702fd2",
+        "moraine_longbow.json": "ca5be24a352cdabacb1242c80a9b04998cbb2ae694fba2c356e98b6a5dc25c3f",
+        "moraine_longbow.bbmodel": "3075a151d672cb8b992b737ce8d4366080ac680ae752196f2915527c3469e223"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:zapdos/fulgar_longbow": {
+      "namedCuboids": 17,
+      "files": {
+        "fulgar_longbow.png": "2e6f3dd4f04ea1276349dcb25f274867b6cf598a0540890a245d8836a471229c",
+        "fulgar_longbow.json": "e531694914ad76405b27274776d28351a3faaa90aca401348863bf258b1071b8",
+        "fulgar_longbow.bbmodel": "9aa09b0774c421210ee1c540cc7ba4bfe0abe455993eacaf360881011e5ed906"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    },
+    "origins_equipment:moltres/blackglass_longbow": {
+      "namedCuboids": 17,
+      "files": {
+        "blackglass_longbow.png": "f75d4c4525b8045f90609e51a71fb85343a077215c3603193e9a5e794e61978c",
+        "blackglass_longbow.json": "2937fb9038b4d9a8dd64fab216908ab2cd4556fa947021655f114ab461c08ad1",
+        "blackglass_longbow.bbmodel": "dfe9ade76d84099834eb93bdb101bbd0e44ffe532a4b2d2209f8b583c1c73078"
+      },
+      "modelSelector": null,
+      "visualApproval": false
+    }
+  },
+  "mounted": false,
+  "nativeClientVerified": false,
+  "customModelDataAssigned": false,
+  "officialCodec": {
+    "schema": "origins/regional-tier2-bow-stock-model-codec/1",
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "verifiedLibraries": 30,
+    "models": {
+      "origins_equipment:articuno/moraine_longbow": {
+        "modelSHA256": "ca5be24a352cdabacb1242c80a9b04998cbb2ae694fba2c356e98b6a5dc25c3f",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:zapdos/fulgar_longbow": {
+        "modelSHA256": "e531694914ad76405b27274776d28351a3faaa90aca401348863bf258b1071b8",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      },
+      "origins_equipment:moltres/blackglass_longbow": {
+        "modelSHA256": "2937fb9038b4d9a8dd64fab216908ab2cd4556fa947021655f114ab461c08ad1",
+        "elements": 17,
+        "negativeRefusals": 2,
+        "officialReceipt": "Official 1.21.1 client model parser: 17 elements, angle and extent negatives; no GPU or client opened"
+      }
+    },
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "nativeClientVerified": false,
+    "serverStarted": false,
+    "clientStarted": false,
+    "mounted": false
+  },
+  "archiveSHA256": "4181d33490b4aae9239009966c74064bdf1504078138343c0a3c2f4fcc7d24c9",
+  "boardSHA256": "3ceae2618c8dc2be4cad6a751f04a1ba9f5a985d3bdde11221f359c219d19d2b",
+  "offlineTests": 3,
+  "geometryFaceParity": 306,
+  "visualApproval": false
+}

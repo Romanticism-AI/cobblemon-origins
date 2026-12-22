@@ -1,0 +1,43 @@
+{
+  "accessMarkers": 119,
+  "broadNewTerrainColumns": 476567,
+  "geometry": "26c2773e3a4fa7be5825e8bdd3032dbea3249d426052eaef13268988c0d14d1a",
+  "htmlSHA256": "1a675c098ef492e225486f34b4da7950033961ed6f801121ca0c0cc3a1c4eeb7",
+  "maxTileColumns": 243642,
+  "modeColumns": {
+    "new": 4216038,
+    "old": 1069315
+  },
+  "nativeApricornBlocksPlaced": 0,
+  "nativeClient": false,
+  "nativeCopperNodes": 3,
+  "nativeVisualApproval": false,
+  "newWalkDestinations": 18,
+  "nurseryCropSocketsReserved": 61,
+  "nurseryGroundworks": 3,
+  "physicalHunts": 72,
+  "realChromium": {
+    "desktop": [
+      1280,
+      820
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "nativeMinecraftClient": false,
+    "passed": true
+  },
+  "realmCounts": {
+    "articuno": 1450178,
+    "moltres": 1403195,
+    "neutral": 17946,
+    "zapdos": 1344719
+  },
+  "regionTiles": 56,
+  "rootSpecies": 43,
+  "sourceWater": 228,
+  "visualApproval": false,
+  "visualHold": "top-level large voids and narrow inter-zone connectors remain; visual quality not approved",
+  "waypoints": 21
+}

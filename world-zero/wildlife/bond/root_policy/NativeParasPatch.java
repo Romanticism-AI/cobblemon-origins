@@ -10,7 +10,7 @@ import static origins.partybond.root.PidgeyKeenEye.*;
 final class NativeParasPatch{
  enum Skill{PATCH(8,200,SouthernDirectCooldownLedger.Lane.SPORE_PATCH),BLOOM(13,400,SouthernDirectCooldownLedger.Lane.FUNGAL_BLOOM);
    final int cast,cd;final SouthernDirectCooldownLedger.Lane lane;Skill(int c,int d,SouthernDirectCooldownLedger.Lane l){cast=c;cd=d;lane=l;}}
- enum State{OFF,REFUSED,WINDUP,PLACED,HEALED,UNKNOWN}
+ enum State{OFF,REFUSED,WINDUP,PLACED,HEALED,CONSUMED,UNKNOWN}
  record Input(UUID id,Object cue,Skill skill,V point,int milliH,Object evaluator){boolean valid(){return id!=null&&!id.equals(new UUID(0,0))&&cue!=null&&skill!=null&&(skill==Skill.PATCH?point!=null&&point.valid():point==null)&&milliH>0&&milliH<=1_000_000&&evaluator!=null&&evaluator!=cue;} boolean same(Input a){return a!=null&&valid()&&a.valid()&&id.equals(a.id)&&cue==a.cue&&skill==a.skill&&Objects.equals(point,a.point)&&milliH==a.milliH&&evaluator==a.evaluator;}}
  record Recipient(class_3222 actor,Object session,Object life,Object party,Object revision,Object consent,Object room,boolean eligible){}
  record Admission(boolean complete,Recipient recipient){}
@@ -35,7 +35,7 @@ final class NativeParasPatch{
  // All candidate instances in one native world share one bank, naturally empty after restart because no patches are restored.
  private static final Map<class_3218,PulseWindow> WINDOWS=new WeakHashMap<>();
  private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final NativeRootBondEligibility.PrivateAdmission admission;private final NativeRootBondEligibility eligibility;private final SouthernDirectCooldownLedger ledger;private final Authority authority;private final PulseWindow window;
- private NativeSouthernDirect.Scope bound;private Object connection;private Pending pending;private Patch patch;private int last=-1;private boolean busy,retired;
+ private NativeSouthernDirect.Scope bound;private Object connection;private Pending pending;private Patch patch;private int last=-1,lastHealed;private boolean busy,retired;
  private final Set<Object> cues=Collections.newSetFromMap(new IdentityHashMap<>()),ops=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> ids=new HashSet<>();
  private NativeParasPatch(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility.PrivateAdmission a,NativeRootBondEligibility e,SouthernDirectCooldownLedger l,Authority h,PulseWindow b){server=s;world=w;actor=p;admission=a;eligibility=e;ledger=l;authority=h;window=b;}
  static NativeParasPatch candidateOnly(boolean on,MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility.PrivateAdmission a,Authority h,SouthernDirectCooldownLedger l,UUID worldId,Path roots,Path catalog)throws IOException{
@@ -72,20 +72,26 @@ final class NativeParasPatch{
  private static boolean equal(List<Recipient> a,List<Recipient> b){if(a==null||b==null||a.size()!=b.size())return false;for(int i=0;i<a.size();i++)if(!same(a.get(i),b.get(i)))return false;return true;}
  static int amount(int milliH,int pct,int missing){return milliH>0&&milliH<=1_000_000&&missing>0?(int)Math.min(missing,(long)milliH*pct/100):0;}
  private boolean heal(NativeSouthernDirect.Scope s,Input input,V center,double radius,int pct,int ordinal,int t){
-    var candidates=survey(s,center,radius,t);if(candidates==null||!equal(candidates,survey(s,center,radius,t)))return false;long now=world.method_8510();
+    lastHealed=0;var candidates=survey(s,center,radius,t);if(candidates==null||!equal(candidates,survey(s,center,radius,t)))return false;long now=world.method_8510();
     for(var a:candidates){if(!scope(s,t)||!same(a,eligible(s,a.actor,t))||!inside(v(a.actor.method_19538()),center,radius)||!ray(s,new V(center.x(),center.y()+.1,center.z()),v(a.actor.method_33571())))return false;
         float before=a.actor.method_6032(),max=a.actor.method_6063();int hp=NativeHoothootDreamEater.milliCeil(before),cap=NativeHoothootDreamEater.milliFloor(max);
         float grant=NativeSeelDivingRescue.healFloat(amount(input.milliH,pct,cap-hp),before,max);if(grant<=0)continue;if(ordinal>0&&!window.ready(a.actor.method_5667(),now))continue;
         var op=authority.reserve(s,input,a,ordinal,grant,t);if(op==null||op==input.cue||op==input.evaluator||ops.size()>=65536||!ops.add(op)||!authority.retained(op,t)||!scope(s,t)||!same(a,eligible(s,a.actor,t))||before!=a.actor.method_6032()||max!=a.actor.method_6063()||world.method_8510()!=now)return false;
         if(ordinal>0&&!window.reserve(a.actor.method_5667(),now))return false;
         a.actor.method_6025(grant);float after=a.actor.method_6032();var r=authority.settled(s,input,a,op,ordinal,t,before,after,max,grant);
-        if(r==null||r.observer==null||r.observer==op||r.observer==input.evaluator||r.operation!=op||r.input!=input||!same(r.target,a)||r.tick!=t||r.ordinal!=ordinal||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||!r.noProc||!NativeSeelDivingRescue.exactHeal(before,after,max,grant)||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!scope(s,t)||!authority.retained(op,t))return false;}
+        if(r==null||r.observer==null||r.observer==op||r.observer==input.evaluator||r.operation!=op||r.input!=input||!same(r.target,a)||r.tick!=t||r.ordinal!=ordinal||r.before!=before||r.after!=after||r.max!=max||r.grant!=grant||!r.noProc||!NativeSeelDivingRescue.exactHeal(before,after,max,grant)||after!=a.actor.method_6032()||max!=a.actor.method_6063()||!scope(s,t)||!authority.retained(op,t))return false;lastHealed++;}
     return true;}
  private void emit(NativeSouthernDirect.Scope s,V center,int t){
     var recipients=survey(s,center,2.6,t);if(recipients==null)return;var seen=new HashSet<UUID>();
     var players=new ArrayList<class_3222>();players.add(actor);for(var a:recipients)players.add(a.actor);
     for(var p:players){if(!seen.add(p.method_5667()))continue;var eye=v(p.method_33571());for(int i=0;i<12;i++){double angle=i*Math.PI/6;var q=new V(center.x()+2.6*Math.cos(angle),center.y()+.12,center.z()+2.6*Math.sin(angle));if(eye.distance2(q)<=144&&ray(s,eye,q))world.method_14166(p,class_2398.field_11219,false,q.x(),q.y(),q.z(),1,0,0,0,0);}}
  }
+ record Share(NativeParasPatch original,NativeSouthernDirect.Scope scope,Patch patch,class_3222 target){}
+ boolean boundLedger(SouthernDirectCooldownLedger l){return l!=null&&l==ledger;}
+ Share share(MinecraftServer s,class_3218 w,class_3222 p,NativeSouthernDirect.Scope expected,class_3222 target,int t){
+    if(server!=s||world!=w||actor!=p||expected==null||target==null||!advance(t)||bound==null||!bound.same(expected)||patch==null||!present(target)||!inside(v(target.method_19538()),patch.center,2.6)||!ray(bound,new V(patch.center.x(),patch.center.y()+.1,patch.center.z()),v(target.method_33571())))return null;
+    var a=eligible(bound,target,t);return a==null?null:new Share(this,bound,patch,target);}
+ boolean still(Share old,NativeSouthernDirect.Scope s,int t){if(old==null)return false;var n=share(server,world,actor,s,old.target,t);return n!=null&&n.original==old.original&&n.scope.same(old.scope)&&n.patch==old.patch&&n.target==old.target;}
  private void clear(){bound=null;connection=null;pending=null;patch=null;}
  boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)){clear();return false;}busy=true;
     try{var s=authority.current(server,world,actor,t);if(!scope(s,t)){clear();return false;}if(bound==null||!bound.same(s)||connection!=actor.field_13987||last>=0&&(t<last||t>last+1)){clear();bound=s;connection=actor.field_13987;}
@@ -101,6 +107,9 @@ final class NativeParasPatch{
         var old=pending;pending=null;if(!old.scope.same(s)||!old.input.same(a)||old.connection!=connection||old.old!=patch||cues.size()>=65536||ids.size()>=65536||!cues.add(cue)||!ids.add(a.id))return State.REFUSED;
         boolean has=patch!=null;var center=k==Skill.PATCH?a.point:has?patch.center:v(actor.method_19538());if(!visible(s,center))return State.REFUSED;
         var cd=ledger.reserve(own,s.root(),k.lane,now);if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.input(s,cue,k,t,finish))||!authority.accepted(s,a,t,finish)||!visible(s,center)){retired=true;clear();return State.UNKNOWN;}
-        if(k==Skill.PATCH){patch=new Patch(a,center,t);emit(s,center,t);return State.PLACED;}patch=null;if(!heal(s,a,center,has?3.5:2,has?65:50,0,t)){retired=true;clear();return State.UNKNOWN;}return State.HEALED;
+        if(k==Skill.PATCH){patch=new Patch(a,center,t);emit(s,center,t);return State.PLACED;}patch=null;if(!heal(s,a,center,has?3.5:2,has?65:50,0,t)){retired=true;clear();return State.UNKNOWN;}return lastHealed>0?State.HEALED:State.CONSUMED;
     }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return State.UNKNOWN;}finally{busy=false;}}
+
+    boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p;}
+    void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
 }
