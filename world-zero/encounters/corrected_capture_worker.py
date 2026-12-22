@@ -1,0 +1,93 @@
+"""Private actual corrected native callback transport. No automatic activation.
+The same native bytes are authenticated by the typed reducer, and worker
+receipt publication is not a capture, stock refund or native insertion ACK."""
+import json,hmac,os,stat,re
+from pathlib import Path
+from uuid import UUID
+from corrected_capture_population import *
+from corrected_owner_fence import Plan
+from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact
+from saved_absence import read
+DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
+ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
+KEY={'PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush'}
+ORDER={k:i for i,k in enumerate(KEY)}
+class Worker:
+ def __init__(self,population,root,host,*,explicit=False):
+  need(explicit is True and type(population)is CorrectedCapturePopulation and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'exact private corrected worker')
+  st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private corrected native receipt spool')
+  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino)
+  population.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_transport(serial TEXT PRIMARY KEY,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,accepted INTEGER NOT NULL,ack BLOB NOT NULL,ack_mac TEXT NOT NULL)')
+ def _root(self):
+  st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino)==self.root_pin and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'changed actual native transport root')
+ def read(self,serial):
+  self._root();hashid(serial);p=self.root/(serial+'.receipt');need(stat.S_IMODE(p.lstat().st_mode)==0o600,'private native receipt mode')
+  envelope=read(self.root,p.name,8192);x=json.loads(envelope);need(type(x)is list and len(x)==2 and x[0]==DOMAIN and canonical(x)==envelope,'wrong corrected native transport envelope')
+  v=x[1];need(type(v)is dict and set(v)=={'kind','serial','raw','tag'} and v['serial']==serial and v['kind'] in KEY and type(v['raw'])is str and 0<len(v['raw'])<=7000 and re.fullmatch('[0-9a-f]+',v['raw']) and len(v['raw'])%2==0 and hashid(v['tag']),'wrong exact native receipt')
+  raw=bytes.fromhex(v['raw']);need(digest(raw)==serial,'wrong native serial');value=raw_auth(raw,v['tag'],self.pop.keys[KEY[v['kind']]])
+  if v['kind']=='TERMINAL':need(type(value)is list and len(value)==4 and value[0]==OUTCOME,'wrong native terminal wire');fields=value[3]
+  elif v['kind'] in ('REMOVAL','STORE'):need(type(value)is dict,'wrong native raw object');fields=value
+  else:need(type(value)is list and len(value)==2 and value[0]==dict(PREPARED=PREPARED,BOUND=GEN,DEBIT=DEBIT,MISS=MISS,FLUSH=FLUSH)[v['kind']],'wrong exact native event domain');fields=value[1]
+  need(type(fields)is dict and fields['scope']==self.pop.scope and type(fields['generation'])is int and fields['generation']>0 and fields['slot'] in self.pop.sites,'wrong corrected event scope')
+  return v['kind'],raw,v['tag'],fields
+ def _plan(self,fields):
+  raw=self.pop.stock.db.execute('SELECT plan FROM orders WHERE nonce=?',(str(UUID(hex=fields['ballReservation'])),)).fetchone()
+  need(raw is not None,'actual paid stock plan missing');v=json.loads(raw[0]);v.pop('schema');p=Plan(**v);need(p.valid() and canonical(p.body())==raw[0] and UUID(p.owner).hex==fields['actor'] and UUID(p.session).hex==fields['session'] and p.intent==fields['paidBallProofSha'],'wrong exact native stock plan')
+  return p
+ def _retained(self,slot,gen,now):
+  with self.pop.j.txn():
+   self.pop._gate(now);exists=self.pop.j.db.execute('SELECT 1 FROM corrected_capture_generation WHERE slot=? AND generation=?',(slot,gen)).fetchone()
+   return self.pop._row(slot,gen) if exists else (None,None)
+ def ingest(self,serial,now):
+  k,raw,tag,v=self.read(serial);slot,gen=v['slot'],v['generation'];ticks(now)
+  with self.pop.j.txn():
+   self.pop._gate(now);past=self.pop.j.db.execute('SELECT kind,raw,mac,ack,ack_mac FROM corrected_capture_transport WHERE serial=?',(serial,)).fetchone()
+   if past is not None:
+    need(past[:3]==(k,raw,tag),'changed immutable actual receipt');a=auth(past[3],past[4],self.pop.keys['witness'],ACK);need(a['serial']==serial and a['kind']==k and a['slot']==slot and a['generation']==gen,'wrong retained worker ACK');return past[3:]
+  r,p=self._retained(slot,gen,now)
+  # Each crash-recovery shortcut rechecks the retained signed raw proof.
+  if k=='PREPARED':
+   if r is None:self.pop.prepare(raw,tag,self._plan(v),self.host,now)
+   else:need((r[2],r[3])==(raw,tag),'different retained actual prepare')
+  elif k=='BOUND':
+   need(r is not None,'actual prepared seat not yet durable')
+   if r[5] is None:self.pop.bound(raw,tag,self.host,now)
+   else:need((r[5],r[6])==(raw,tag),'different retained actual B')
+   r,p=self._retained(slot,gen,now)
+   if r[7] is None:self.pop.bind_seat(slot,gen,self.host,now)
+  elif k=='DEBIT':
+   need(r is not None and r[7] is not None,'actual durable native seat missing')
+   plan=self.pop._stock_plan(r,p);stockrow,_=self.pop.stock._row(plan)
+   if stockrow[8] is None:self.pop.stock.debit(plan,raw,tag)
+   else:need((stockrow[8],stockrow[9])==(raw,tag),'different independently retained native debit')
+   self.pop.paid_debit(raw,tag,now)
+  elif k=='TERMINAL':self.pop.terminal(raw,tag,now)
+  elif k=='MISS':self.pop.missed(raw,tag,now)
+  elif k=='REMOVAL':self.pop.removed(raw,tag,now)
+  elif k=='STORE':self.pop.storage(raw,tag,now)
+  elif k=='FLUSH':
+   prior=None if r is None or r[20] is None else digest(r[20])
+   self.pop.flush(raw,tag,now,previous_sha=prior)
+  r,p=self._retained(slot,gen,now);need(r is not None,'no actual retained capture result')
+  ack,mac=wrap(ACK,dict(scope=self.pop.scope,serial=serial,kind=k,slot=slot,generation=gen,entity=p['entity'],pokemon=p['pokemon'],state=r[0],accepted=now),self.pop.keys['witness'])
+  with self.pop.j.txn():
+   self.pop._gate(now);self.pop.j.db.execute('INSERT INTO corrected_capture_transport VALUES(?,?,?,?,?,?,?)',(serial,k,raw,tag,now,ack,mac))
+  return ack,mac
+ def drain(self,now,*,limit=16):
+  need(type(limit)is int and 1<=limit<=64,'bounded corrected native worker');self._root();candidates=[]
+  for p in sorted(self.root.iterdir()):
+   if p.name.startswith('.origins-receipt-work-') and p.name.endswith('.tmp'):continue
+   need(re.fullmatch('[0-9a-f]{64}\\.receipt',p.name) is not None,'foreign corrected native receipt spool file')
+   serial=p.stem
+   if self.pop.j.db.execute('SELECT 1 FROM corrected_capture_transport WHERE serial=?',(serial,)).fetchone():continue
+   try:
+    k,raw,tag,fields=self.read(serial);tick=fields.get('eventTick',fields.get('throwTick',fields.get('pickupTick',fields.get('observed',fields.get('flushTick',fields.get('queuedTick',fields.get('observedTick',0)))))))
+    candidates.append((ORDER[k],ticks(tick),serial))
+   except (OSError,ValueError,KeyError,TypeError):continue # immutable invalid source held; no ACK
+   need(len(candidates)<=4096,'actual pending native callback roster unbounded')
+  out=[]
+  # At most limit attempted, but one held late stock outcome must not block unrelated sites.
+  for _,_,s in sorted(candidates)[:limit]:
+   try:out.append((s,'accepted',self.ingest(s,now)))
+   except (OSError,ValueError,KeyError,TypeError) as e:out.append((s,'held',str(e)))
+  return tuple(out)
