@@ -17,6 +17,7 @@ from corrected_capture_worker import Worker,DOMAIN as TRANSPORT,ACK as TRANSPORT
 sys.path.insert(0,str(WORLD/'wildlife/native'))
 from test_saved_absence import root,compound,integer,long,region,ordinary
 from test_capture_save_artifact import party,pc,member,field as nfield,num,string as nstring,compound as ncompound
+from corrected_capture_request_journal import Journal as Requests,REQUEST as PLAYER_REQUEST
 from corrected_capture_custody_clear import Journal as Custody,MARKER,marker_fields,CLEAR_PERMIT,CLEAR_STORE,CLEAR_ACK
 U=lambda n:str(UUID(int=n));X=lambda n:UUID(int=n).hex;H=lambda n:format(n,'064x');K=lambda n:bytes([n])*32
 class Host:
@@ -35,6 +36,7 @@ class Host:
  def exact_native_capture_insertion(self,*a):return True
  def exact_native_capture_bound(self,*a):return True
  def current_native_custody_clear_actor(self,*a):return True
+ def current_capture_request(self,*a):return True
 class Test(unittest.TestCase):
  def test_failure_actual_debit_to_physical_retirement(self):self.exercise(False)
  def test_success_actual_custody_marker_clear(self):self.exercise(True)
@@ -73,15 +75,19 @@ class Test(unittest.TestCase):
    capture=CorrectedCapturePopulation(j,physical,ledger,POLICY_PATH.read_bytes(),a,at,K(169),keys,100,explicit=True)
    worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
    custody=Custody(capture,worker,K(182),K(183),K(184),explicit=True) if success else None
+   requests=Requests(capture,K(185),explicit=True);host.authorize_capture_stock_plan=lambda plan,o,raw:hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\0'+stock.canonical(plan.body()),'sha256')
    spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,insertion_lead=2,explicit=True)
    def receipt(kind,raw,tag,now):
     ser=digest(raw);path=spool/(ser+'.receipt');body=canonical([TRANSPORT,dict(kind=kind,serial=ser,raw=raw.hex(),tag=macstr(tag))])
     if path.exists():self.assertEqual(path.read_bytes(),body)
     else:path.write_bytes(body);path.chmod(0o600)
     return transport.ingest(ser,now)
-   slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno');site=capture.sites[slot];p,o,k=prepare_action('ball_throw',H(33),U(202),520,8,stock.Target(slot,1,stock.MODE_UNIT))
+   slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno' and v['level']<=3);site=capture.sites[slot]
+   request=dict(scope=ledger.scope,slot=slot,generation=1,actor=X(1),session=X(3),request=X(202),selected=0,ballCount=4,unitFingerprint=stock.MODE_UNIT,ballItem=stock.BALL,observed=520,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802),characterLevel=3,regionalMilestoneLevel=10)
+   req,reqTag=wrap(PLAYER_REQUEST,request,K(185));ack=receipt('REQUEST',req,reqTag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'reserved-stock')
+   pb=json.loads(j.db.execute('SELECT plan FROM corrected_capture_request WHERE request=?',(X(202),)).fetchone()[0]);pb.pop('schema');p=stock.Plan(**pb);_,o=ledger._row(p);k=requests.plan_tag(p)
    rr,rt=ledger.reservation_wire(p);paid=stock.auth(rr,rt,sk['ball'],stock.RESERVATION)
-   v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=10,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
+   v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=3,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
    raw,tag=wrap(PREPARED,v,keys['prepared']);ps=digest(raw);ack=receipt('PREPARED',raw,tag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'inserting');self.assertEqual(ack,receipt('PREPARED',raw,tag,520))
    with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,slot,1,X(600),X(601),H(800),521)
    permitRaw,permitTag=transport.schedule_insertion(slot,1,ps,520,lead=2) # exact retained planned attempt
