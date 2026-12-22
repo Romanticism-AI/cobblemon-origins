@@ -1,0 +1,21 @@
+{
+  "actualBedToExitSteps": 16,
+  "actualCaveD8SupportProbes": 816,
+  "actualCaveStances": 102,
+  "actualDryMaterialChanges": 183,
+  "actualLocalPortalCount": 164,
+  "actualObserverToExitSteps": 8,
+  "actualOrderedPortalPairChecks": 26896,
+  "actualRemovedBlocks": 287,
+  "allPriorSigned42Habitat144Broad18Macro32Preserved": true,
+  "archive": "ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5",
+  "conservativeSurfaceRemovedColumns": 104,
+  "exactMacroMarkerToGateDistances": 63,
+  "longerPriorPairs": 290,
+  "lostPriorPairs": 0,
+  "priorMacroBasin": 4,
+  "runtimeActivated": false,
+  "shorterPriorPairs": 0,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

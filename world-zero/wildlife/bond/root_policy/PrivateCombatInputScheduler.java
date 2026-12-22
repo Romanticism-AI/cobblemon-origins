@@ -13,6 +13,7 @@ final class PrivateCombatInputScheduler {
         BRAVE_STANCE("F019",Role.WARRIOR,0), DIVING_RESCUE("F020",Role.PRIEST,7), SPIKE_VOLLEY("F021",Role.HUNTER,7), SHADOW_OUT("F022",Role.ROGUE,4), SILK_LINE("F023",Role.MAGE,7), SNOW_HOLLOW("F024",Role.MAGE,8), WISH("F029",Role.PRIEST,8), ICE_BEAM("F030",Role.MAGE,9), ICE_BEAM_NOZZLE("F030",Role.MAGE,6), SUPERSONIC("F032",Role.HUNTER,4), ECHO_LOCK("F032",Role.HUNTER,8), IRON_BRACE("F033",Role.GUARDIAN_RESERVED,3), POSITIVE_CHARGE("F034",Role.MAGE,5), NEGATIVE_CHARGE("F034",Role.MAGE,5), FIELD_BREAK("F034",Role.MAGE,11), DEWBUD_MEND("F035",Role.PRIEST,5), SEED_SHOT("F036",Role.MAGE,5), HARVEST("F036",Role.MAGE,11), STRING_SHOT("F037",Role.HUNTER,5), THREAD_REEL("F037",Role.HUNTER,8), SOOTHE_WIND("F038",Role.PRIEST,7), PRESSURE_VENT("F039",Role.WARRIOR,9), DRAIN_PUNCH("F039",Role.WARRIOR,6), LOW_SWEEP("F039",Role.WARRIOR,5), DRIFTLINE("F040",Role.HUNTER,7), RETURN_LANE("F040",Role.HUNTER,7), RALLY_CHIRP("F042",Role.HUNTER,4), GALE_PECK("F042",Role.HUNTER,4), CLOSING_PASS("F042",Role.HUNTER,8), FOG_LENS("F043",Role.MAGE,8), GASTLY_NIGHT_SHADE("F043",Role.MAGE,6), FOGFOLD("F043",Role.MAGE,11), CLING_THREAD("F044",Role.ROGUE,4), VOLT_TAP("F044",Role.ROGUE,6), LILY_FLOAT("F045",Role.PRIEST,7), LEAF_RILL("F045",Role.PRIEST,6), POND_RETURN("F045",Role.PRIEST,8), MACHOP_FOCUS("F046",Role.WARRIOR,5), MACHOP_LOW_KICK("F046",Role.WARRIOR,5), GUARDBREAKER("F046",Role.WARRIOR,7), POLAR_PIN("F047",Role.MAGE,5), MAGNEMITE_THUNDER_SHOCK("F047",Role.MAGE,5), FLUX_BRIDGE("F047",Role.MAGE,10), COTTON_SPORE("F048",Role.PRIEST,6), WOOL_DRESSING("F048",Role.PRIEST,4), NIGHT_POWDER("F049",Role.MAGE,6), ODDISH_ABSORB("F049",Role.MAGE,5), ACID_VEIL("F049",Role.MAGE,7), SPARK_SHOT("F050",Role.MAGE,4), PICHU_NUZZLE("F050",Role.MAGE,3), SHORTOUT("F050",Role.MAGE,8), RIOLU_FORCE_PALM("F051",Role.WARRIOR,3), VACUUM_WAVE("F051",Role.WARRIOR,5), AURA_HAMMER("F051",Role.WARRIOR,8), ROOKIDEE_PECK("F052",Role.WARRIOR,0), FEATHER_RUSH("F052",Role.WARRIOR,9), POWER_TRIP("F052",Role.WARRIOR,7), FEATHER_STAKE("F053",Role.HUNTER,6), ROWLET_LEAF_DART("F053",Role.HUNTER,5), FAN_OF_LEAVES("F053",Role.HUNTER,7), RETURN_QUILL("F053",Role.HUNTER,9), CROSS_CUT("F054",Role.ROGUE,0), COUNTER_CUT("F054",Role.ROGUE,3), CARVE_ARC("F054",Role.ROGUE,10), SIGNAL_FLASH("F056",Role.ROGUE,3), SPARK_RAKE("F056",Role.ROGUE,3), PURSUIT_CURRENT("F056",Role.ROGUE,7), STUN_SPORE("F057",Role.PRIEST,5), SPORE_BED("F057",Role.PRIEST,6), PSYSHOCK("F058",Role.MAGE,5), CELL_SPLIT("F058",Role.MAGE,6), VISCOUS_LENS("F058",Role.MAGE,4), PRESSURE_COLLAPSE("F058",Role.MAGE,9), SCREE_PECK("F059",Role.HUNTER,4), FEATHER_WAKE("F059",Role.HUNTER,5), TALON_HALT("F059",Role.HUNTER,2), TERRITORY_SWEEP("F059",Role.HUNTER,8), RECLAIM_SHOT("F059",Role.HUNTER,9), TWIN_TAIL_CUT("F060",Role.ROGUE,7), GUARDIAN_RAZOR_LEAF("F061",Role.GUARDIAN_RESERVED,4), WEEDLE_POISON_STING("F062",Role.ROGUE,3), VENOM_SILK_SLASH("F062",Role.ROGUE,4), SPLIT_DOSE("F062",Role.ROGUE,5), PINPOINT_VENOM("F062",Role.ROGUE,7), DRAGON_CLAW("F063",Role.WARRIOR,5), ROCK_FURROW("F063",Role.WARRIOR,7), NOTCHED_CLEAVE("F063",Role.WARRIOR,11), CLIFF_RAM_STRIKE("F064",Role.WARRIOR,6), CHARMANDER_EMBER_BASE("F065",Role.MAGE,5), CHARMANDER_EMBER_HOT("F065",Role.MAGE,8), CHARMANDER_FIRELINE_BASE("F065",Role.MAGE,7), CHARMANDER_FIRELINE_HOT("F065",Role.MAGE,10), CHARMANDER_HEAT_VENT("F065",Role.MAGE,4), CHARMANDER_TAILFLARE("F065",Role.MAGE,11), CHERUBI_FRUIT_MEND("F066",Role.PRIEST,4), CYNDAQUIL_EMBER_QUILLS("F067",Role.ROGUE,3), DEINO_PROBE_BASE("F068",Role.WARRIOR,7), DEINO_PROBE_READ("F068",Role.WARRIOR,4), DEINO_CLAMP_BASE("F068",Role.WARRIOR,11), DEINO_CLAMP_READ("F068",Role.WARRIOR,8), GUARDIAN_RUBBLE_FAN("F069",Role.GUARDIAN_RESERVED,8), EKANS_NEEDLE_FANG("F070",Role.ROGUE,4), EKANS_CONSTRICT("F070",Role.ROGUE,8), EKANS_VENOM_TURN("F070",Role.ROGUE,5), FUECOCO_SPARK_SYLLABLE("F071",Role.MAGE,5), ANSWERING_ARC("F071",Role.MAGE,8), SCALDING_REST("F071",Role.MAGE,6), FURNACE_CHORUS("F071",Role.MAGE,13),
         SOUTH_CHOMP("F72",Role.ROGUE,5),
         SOUTH_SCENT_SHOT("F73",Role.HUNTER,5),
+        SOUTH_WATCHFIRE_STEP("F73",Role.HUNTER,2),
         SOUTH_CAUTERIZING_SHOT("F73",Role.HUNTER,9),
         SOUTH_PEBBLE_TAP("F74",Role.PRIEST,4),
         SOUTH_CALL_QUARRY("F75",Role.HUNTER,6),
@@ -25,6 +26,7 @@ final class PrivateCombatInputScheduler {
         SOUTH_FLAME_WHEEL("F80",Role.HUNTER,7),
         SOUTH_BLAZE_RUN("F80",Role.HUNTER,11),
         SOUTH_FLAME_CHARGE("F84",Role.WARRIOR,9),
+        SOUTH_HEARTH_STANCE("F84",Role.WARRIOR,6),
         SOUTH_FLAME_FEINT("F86",Role.MAGE,6),
         SOUTH_SANDILE_BITE("F82",Role.ROGUE,5),
         SOUTH_ASSURANCE("F82",Role.ROGUE,8),
@@ -43,6 +45,7 @@ final class PrivateCombatInputScheduler {
         SOUTH_KEEPER_VOLLEY("F73",Role.HUNTER,10),
         SOUTH_DUSK_PEN("F75",Role.HUNTER,8),
         SOUTH_GATHERING_VOICE("F75",Role.HUNTER,10),
+        SOUTH_FENCE_FLARE("F75",Role.HUNTER,7),
         SOUTH_DIRT_BRACE("F76",Role.WARRIOR,13),
         SOUTH_ROCK_MAUL("F76",Role.WARRIOR,11),
         SOUTH_SCREE_BELLOW("F76",Role.WARRIOR,7),
@@ -111,13 +114,14 @@ final class PrivateCombatInputScheduler {
     }
     interface Handler{
         Skill skill();
+        default int windup(Scope s,int t){return skill().windup;}
         Effect execute(Cue cue,Phase phase,int tick);
         /** Windup abandoned or ambiguous effect: retire private controller, no refund/retry. */
         void cancel();
     }
     static final class Cue{
         private final Scope scope;private final Request request;private final Handler handler;private final int start,due;
-        private Cue(Scope s,Request r,Handler h,int t){scope=s;request=r;handler=h;start=t;due=t+r.skill.windup;}
+        private Cue(Scope s,Request r,Handler h,int t,int windup){scope=s;request=r;handler=h;start=t;due=t+windup;}
         Scope scope(){return scope;} Request request(){return request;} Handler handler(){return handler;} int start(){return start;} int due(){return due;}
     }
     record Stage(State state,Cue cue){}
@@ -165,8 +169,11 @@ final class PrivateCombatInputScheduler {
         if(deferred!=null&&r.skill==deferred.request.skill)return no(State.BUSY);
         if(ids.contains(r.id)||events.containsKey(r.nativeAcceptedEvent))return no(State.REPLAY);
         if(ids.size()>=65536){close();return no(State.OFF);}
+        int windup;busy=true;try{windup=h.windup(s,t);}catch(RuntimeException|LinkageError ex){close();return no(State.OFF);}finally{busy=false;}
+        if(closed)return no(State.OFF);
+        if(windup!=r.skill.windup&&!(r.skill==Skill.SOUTH_SCENT_SHOT&&windup==3))return no(State.INVALID);
         ids.add(r.id);events.put(r.nativeAcceptedEvent,Boolean.TRUE);
-        pending=new Cue(s,r,h,t);return new Stage(State.STAGED,pending);
+        pending=new Cue(s,r,h,t,windup);return new Stage(State.STAGED,pending);
     }
     State dispatch(Cue cue,Scope s,Request currentRequest,Phase phase,int t){
         if(!current(t))return State.OFF;if(busy)return State.BUSY;

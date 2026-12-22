@@ -1,0 +1,11 @@
+{
+  "logSha256": "88abfcfb7eb565af8e7c74742c8ecceb8d26e07b77b49e29c0811357a2c6a2ea",
+  "nativeHostMounted": false,
+  "nativeIssued": false,
+  "schema": "origins/complete-visual-authority-native-detached/1",
+  "sourceProfile": "separate combined all126 with three independent authority signatures",
+  "testResults": [
+    "[13:16:53] [main/INFO]: [STDOUT]: PASS 6069 exact combined 126 title/stack/craft checks: three independent Ed25519 authorities, old V2 and plain fingerprints rejected, complete registry and no native issue/mount",
+    "[13:16:58] [main/INFO]: [STDOUT]: PASS 7032 exact all126 visual-stack, 36 registered trim/dye, plain/visual projection isolation and all126 visual craft conservation checks; no native issuance or mount"
+  ]
+}

@@ -79,7 +79,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
                 p.getMoveSet().setMove(i,t.create());
             }
             p.setScaleModifier(1f);p.setAlpha(spec.alpha());p.setCurrentHealth(p.getMaxHealth());UncatchableProperty.INSTANCE.uncatchable().apply(entity);
-            entity.method_5814(spec.seat().x()+.5,spec.seat().y(),spec.seat().z()+.5);entity.method_5971();
+            entity.method_5814(spec.seat().x()+.5,spec.seat().y(),spec.seat().z()+.5);entity.method_5977(true);entity.method_5971();
             return specimen(world,spec,entity,false)?entity:null;
         }catch(RuntimeException|LinkageError denied){return null;}
     }
@@ -92,8 +92,8 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
         }catch(RuntimeException|LinkageError denied){return false;}
     }
     static boolean specimen(class_3218 w,GuardianSelectedNativeScope.Profile spec,PokemonEntity e,boolean inserted){
-        if(e==null||e.method_37908()!=w||!e.method_5805()||e.method_31481()||e.isBattleClone()||e.isBattling()||e.getBattleId()!=null||!e.isUncatchable())return false;
-        var p=e.getPokemon();if(p==null||(inserted?p.getEntity()!=e:p.getEntity()!=null&&p.getEntity()!=e)||p.getOwnerUUID()!=null||p.isBattleClone()||p.getOriginalTrainer()!=null||p.getOriginalTrainerType()!=OriginalTrainerType.NONE||p.getStoreCoordinates().get()!=null||!p.isUncatchable()||!shape(spec,p))return false;
+        if(e==null||e.method_37908()!=w||!e.method_5805()||e.method_31481()||e.isBattleClone()||e.isBattling()||e.getBattleId()!=null||!e.isUncatchable()||!e.method_5987())return false;
+        var p=e.getPokemon();if(p==null||!GuardianSelectedNativeScope.stockAssociation(p.getEntity()==e,p.getEntity()==null,false,false,0,0)||p.getOwnerUUID()!=null||p.isBattleClone()||p.getOriginalTrainer()!=null||p.getOriginalTrainerType()!=OriginalTrainerType.NONE||p.getStoreCoordinates().get()!=null||!p.isUncatchable()||!shape(spec,p))return false;
         if(!FiftyRegionalAdmission.real(e.method_5667())||!FiftyRegionalAdmission.real(p.getUuid())||e.method_5667().equals(p.getUuid())||(inserted?w.method_14190(e.method_5667())!=e:w.method_14190(e.method_5667())!=null))return false;
         var c=spec.seat();var b=e.method_5829();
         return Math.abs(e.method_23317()-c.x()-.5)<=.125&&Math.abs(e.method_23318()-c.y())<=.125&&Math.abs(e.method_23321()-c.z()-.5)<=.125&&b.field_1323>=c.x()-1&&b.field_1320<=c.x()+2&&b.field_1321>=c.z()-1&&b.field_1324<=c.z()+2&&b.field_1322>=c.y()-.075&&b.field_1325<=c.y()+3&&w.method_8587(e,b)
@@ -164,7 +164,12 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
     }
     boolean ready(Bound b){try{
         if(closed||b==null||bounds.get(b.prepared.permit.run())!=b||!host.durableBound(b,world.method_8510())||!exactActors(b.prepared.permit,b.prepared.actors,world.method_8510())||!sameSessions(b.prepared)||!raw(b.prepared.selected)||!aliases(b.prepared,true))return false;
-        for(int i=0;i<b.entities().size();i++)if(!specimen(world,b.prepared.selected.profiles().get(i),b.entities().get(i),true))return false;
+        long now=world.method_8510();
+        for(int i=0;i<b.entities().size();i++){
+            var e=b.entities().get(i);if(!specimen(world,b.prepared.selected.profiles().get(i),e,true))return false;
+            var association=e.getPokemon().getEntity();
+            if(!GuardianSelectedNativeScope.stockAssociation(association==e,association==null,true,e.method_24828(),b.tick(),now))return false;
+        }
         return true;
     }catch(RuntimeException|LinkageError denied){return false;}}
     @Override public void close(){if(!world.method_8503().method_18854())throw new IllegalStateException("native thread");closed=true;ACTIVE.remove(world.method_8503());for(var p:pending.values())host.uncertain(p);pending.clear();}

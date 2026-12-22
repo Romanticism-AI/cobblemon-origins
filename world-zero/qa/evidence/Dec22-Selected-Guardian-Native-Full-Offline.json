@@ -1,0 +1,58 @@
+{
+  "activation": false,
+  "actualAuthenticatedClient": false,
+  "actualNativeBattle": false,
+  "actualNativeServer": false,
+  "actualNativeSpawn": false,
+  "checks": {
+    "FactionHealthNativeLeaseTest": "[13:21:47] [main/INFO]: [STDOUT]: Exact detached native +2% max health nonstacking transient modifier; signed saved-clock lease and foreign-safe expiry passed; no live buff",
+    "GuardianSelectedNativeScopeTest": "Selected 15 native solo/pair profile scopes, 60 exact permit and witness checks; historical packset denied; 9 stock first-tick association cases; spawn OFF",
+    "GuardianStage33LaterSelectionReviewTest": "Selected six later guardian profiles: 89 strict checks pass",
+    "GuardianStage33SoloSelectionReviewTest": "Exact six selected solo profiles, 48 strict source/geometry/move checks; no capstone solo or activation",
+    "SelectedFactionHealthLeaseTest": "Corrected selected faction lease scope and expiry exact; same nonstacking modifier primitive; no actual buff"
+  },
+  "exactNativeSaveFlushAbi": {
+    "flushAloneIsNotAbsence": true,
+    "intermediaryClassBytes": {
+      "net.minecraft.class_3218": "039a94e72b1b0b7276bef0643023244197b8fc9c6f648e4cf3a1d3bd49c88230",
+      "net.minecraft.class_5565": "8f7b7509bfda5f7c7f1e1cbbfbfb79488aea4ccff7ced3228e51b995b97b9e85",
+      "net.minecraft.class_5579": "64867b7231825ada45d89edea65ed491f0319546e470425dd33bbf3899a7419b",
+      "net.minecraft.class_9172": "9d3cb00a4ef483f09609a20f7e34609520c0c48b2af70006549861112f677162",
+      "net.minecraft.server.MinecraftServer": "b5aa6e85cebdfecdfcf658290d45b62491d78a487d4998c96fc183bc2f681815"
+    },
+    "live": false,
+    "ordinarySaveNotFlush": true,
+    "passiveActualNativeFlush": true,
+    "storageWriteFailureCanBeLogged": true
+  },
+  "packagedIntoHistoricalLibrary": false,
+  "registered": false,
+  "schema": "origins/selected-guardian-native-typed-abi/1",
+  "selectedUsesNativeAlphaIdentity": true,
+  "selectedUsesStockRandomWildAlphaRule": false,
+  "separateClasses": true,
+  "source": {
+    "FactionHealthNativeLease.java": "a256dcb5d67de2c4f3e8f695be852c76232590a7f8c96b71e9008e355df323c7",
+    "FactionHealthNativeLeaseTest.java": "da21f8a863f9041d2d73a7fe8ae40ce5a0cda7e72bf9ed835007d3ba0333bf82",
+    "FiftyRegionalAdmission.java": "e870317bc3b0d930da54f7b21a5d427e02b4033dacc20b406d5ce51109e231a8",
+    "FiftyStage33NativeInventory.java": "5a745fa1b5caa2a3f2c6507128a2e59f4bbe0109008ca94287fed132d67d2f8e",
+    "FiftyStage33Roster.java": "a8d2d4040e6bb41fefab63f380e659f5efc27a65f3d043626a5a770041e0ed3e",
+    "GuardianSelectedBattleSession.java": "337a341c8d400cbdd8e2cdc7f5d3163080fa98d8c0a1b2860f0b20612d99939e",
+    "GuardianSelectedChoiceAI.java": "ec28c9ecab57d0eb5cd3d13d1749fdfb5a4c6674cf7bcd81437ccd24540d0c62",
+    "GuardianSelectedCompletion.java": "1beced1316c8c7204bb049c82b81992e7c95623adf7f70c3480268d576e37426",
+    "GuardianSelectedNativeScope.java": "7820c03206fc89f09b68cf201d60f23e19dace862ff2a180d94644dd34791f6a",
+    "GuardianSelectedNativeScopeTest.java": "e5aff7f8dd43a9d8fb82c5670751a24f6d3146d64c0afaddb0095b16ead4b0c5",
+    "GuardianSelectedRetirement.java": "1f02cf58b5db039809fe21ba0d50e80aca8ad99c70521f080e9d219634615396",
+    "GuardianSelectedRuntimeBridge.java": "c84a5bfef901fe1db1cbf367cd023f558ee6b68d1be98ff965bb5707bd7a9ca3",
+    "GuardianSelectedSpawnHost.java": "00f8e77111b515b493bae3361ba8103cd8adf9c1ccaf428ed717fb6d47296e59",
+    "GuardianStage33LaterSelectionReview.java": "c5e888d68142f31675d04e04cc8c9cb4b71713ba620056bef3d7f3e1af58d07c",
+    "GuardianStage33LaterSelectionReviewTest.java": "a10dee426289c4c3ad5eab4e0fe8545d40ba66cec83d352fe60a528979ed42de",
+    "GuardianStage33SoloSelectionReview.java": "ffdde79b7faff76408df50914def7286a25bf0d018a16dabdab40ffb24259d68",
+    "GuardianStage33SoloSelectionReviewTest.java": "4d195f0c492ea726c47a91b2a216beb12cb66dace80f27de4639676e61597246",
+    "SelectedFactionHealthLease.java": "cea468cc6b4e11342799affeb4ad66195a516f594571caa7b40323e1ad626e1d",
+    "SelectedFactionHealthLeaseTest.java": "e39e58320a701c1c4970f1746445ee392da619ed0fc25a76e9e97a233fb2396f"
+  },
+  "stockAlphaConditionsSha256": "c40fb802b64f796dbd41ea4d0e45c0ed11df28b9c49eca036fbd50f58728351d",
+  "stockAlphaRuleSha256": "524d657a27f4076b5b98e903419b6feec6a7e067e345e49e7888cc47137dd4d7",
+  "stockFirstEntityTickAssociation": true
+}

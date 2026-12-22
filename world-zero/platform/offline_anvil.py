@@ -28,6 +28,8 @@ MAX_CELLS=8_000_000
 MAX_JOBS=256
 MAX_REGION_BYTES=(1024*64+2)*SECTOR
 AIR='minecraft:air'
+MACRO_WOODLAND_LOGS={'minecraft:spruce_log','minecraft:oak_log','minecraft:acacia_log'}
+MACRO_WOODLAND_LEAVES={'minecraft:spruce_leaves','minecraft:oak_leaves','minecraft:acacia_leaves'}
 WETLAND_PLANTS={'minecraft:short_grass','minecraft:fern'}
 COOK_PLANTS={'minecraft:brown_mushroom'}
 COOK_SOILS={'minecraft:podzol'}
@@ -131,7 +133,7 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
@@ -156,7 +158,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         if not ((wetland_plants and material in WETLAND_PLANTS) or (cook_plants and material in COOK_PLANTS)):
             blocking_height[col]=max(blocking_height[col],y-MIN_Y+1)
             if material!="minecraft:water":ocean_height[col]=max(ocean_height[col],y-MIN_Y+1)
-            if not (persistent_spruce and material=='minecraft:spruce_leaves'):
+            if not ((persistent_spruce and material=='minecraft:spruce_leaves') or (macro_woodland and material in MACRO_WOODLAND_LEAVES)):
                 solid_height[col]=max(solid_height[col],y-MIN_Y+1)
     encoded=[]
     for sy,voxels in sorted(sections.items()):
@@ -170,7 +172,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
                 props=[field(10,'Properties',compound([field(8,'level',string('0'))]))]
             if v=='minecraft:podzol' and cook_plants:
                 props=[field(10,'Properties',compound([field(8,'snowy',string('false'))]))]
-            if v=='minecraft:spruce_leaves' and persistent_spruce:
+            if (v=='minecraft:spruce_leaves' and persistent_spruce) or (macro_woodland and v in MACRO_WOODLAND_LEAVES):
                 props=[field(10,'Properties',compound([field(8,k,string(val))
                     for k,val in (('distance','7'),('persistent','true'),('waterlogged','false'))]))]
             return compound([field(8,'Name',string('minecraft:spruce_log' if v==RUSHWATER_LOG_X else v)),*props])
@@ -183,7 +185,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         biome=compound([field(9,'palette',tag_list(8,[string('minecraft:plains')]))])
         encoded.append(compound([field(1,'Y',struct.pack('>b',sy)),field(10,'block_states',states),field(10,'biomes',biome)]))
     hm=tag_array(padded_words(height,9))
-    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce or wetland_plants or cook_plants or wet_mode else hm
+    below_leaves=tag_array(padded_words(solid_height,9)) if persistent_spruce or macro_woodland or wetland_plants or cook_plants or wet_mode else hm
     blocking=tag_array(padded_words(blocking_height,9)) if wetland_plants or cook_plants or wet_mode else hm
     return root([
         field(3,'DataVersion',i32(VERSION)),field(3,'xPos',i32(cx)),field(3,'zPos',i32(cz)),
@@ -206,7 +208,7 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
@@ -214,6 +216,8 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
     if not extra<={'moss_block'}:
         raise ValueError('Unreviewed opt-in full-cube palette')
     allowed=sparse.DRY|extra|({'spruce_leaves','spruce_log'} if persistent_spruce else set())
+    if macro_woodland:
+        allowed=allowed|{v.removeprefix('minecraft:') for v in MACRO_WOODLAND_LOGS|MACRO_WOODLAND_LEAVES}
     if wetland_plants:
         allowed=allowed|{v.removeprefix('minecraft:') for v in WETLAND_PLANTS}
     if cook_plants:
@@ -254,7 +258,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
                 raise ValueError('Cook podzol must be explicit dry unsnowed support')
             if entry['Name']=='minecraft:brown_mushroom' and (not cook_plants or entry.get('Properties',{})!={}):
                 raise ValueError('Cook mushroom must be exact propertyless flora')
-            if entry['Name']=='minecraft:spruce_leaves' and (not persistent_spruce or
+            if entry['Name'] in MACRO_WOODLAND_LEAVES and (not (macro_woodland or (persistent_spruce and entry['Name']=='minecraft:spruce_leaves')) or
                     entry.get('Properties')!={'distance':'7','persistent':'true','waterlogged':'false'}):
                 raise ValueError('New spruce leaves must be persistent, dry and fully specified')
         if len(pal)==1:
@@ -280,7 +284,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         if not ((wetland_plants and m in WETLAND_PLANTS) or (cook_plants and m in COOK_PLANTS)):
             blocking_heights[i]=max(blocking_heights[i],y-MIN_Y+1)
             if m!="minecraft:water":ocean_heights[i]=max(ocean_heights[i],y-MIN_Y+1)
-            if not (persistent_spruce and m=='minecraft:spruce_leaves'):
+            if not ((persistent_spruce and m=='minecraft:spruce_leaves') or (macro_woodland and m in MACRO_WOODLAND_LEAVES)):
                 solid_heights[i]=max(solid_heights[i],y-MIN_Y+1)
     if set(c['Heightmaps'])!=set(HEIGHTS):
         raise ValueError('Incomplete heightmaps')

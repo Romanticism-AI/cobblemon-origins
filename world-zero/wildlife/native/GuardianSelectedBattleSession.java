@@ -59,7 +59,9 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         for(int i=0;i<specs.size();i++){var e=bound.entities().get(i);var m=e.getPokemon();var ai=new GuardianSelectedChoiceAI(specs.get(i),this::active);choices.add(ai);opponents.add(new PokemonBattleActor(m.getUuid(),new BattlePokemon(m,m,new ArrayList<>(),new ArrayList<>()),distance,ai));}
         var std=p.mode()==GuardianSelectedNativeScope.Mode.pair?BattleFormat.Companion.getGEN_9_MULTI():BattleFormat.Companion.getGEN_9_SINGLES();
         format=std.copy(std.getMod(),std.getBattleType(),new HashSet<>(std.getRuleSet()),std.getGen(),std.getAdjustLevel());
-        if(format.getBattleType().getActorsPerSide()!=people.size()||format.getBattleType().getSlotsPerActor()!=1)return false;
+        // Selected fixed-seed studies were base Cobblemon formats. Native Alpha mark is
+        // retained, but untested stock random Alpha stat boosts are forbidden here.
+        if(format.getRuleSet().stream().anyMatch(x->x.toLowerCase(Locale.ROOT).replaceAll("[^a-z]","").contains("wildalpha"))||format.getBattleType().getActorsPerSide()!=people.size()||format.getBattleType().getSlotsPerActor()!=1)return false;
         human=new BattleSide(people.toArray(PlayerBattleActor[]::new));wild=new BattleSide(opponents.toArray(PokemonBattleActor[]::new));
         if(people.size()==2){
             var first=new GuardianMultiEvidence.Seat(leads.get(0).player(),leads.get(0).player().method_45163());var second=new GuardianMultiEvidence.Seat(leads.get(1).player(),leads.get(1).player().method_45163());

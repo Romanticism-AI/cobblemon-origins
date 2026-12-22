@@ -64,6 +64,7 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
         }
         for(var q:List.copyOf(bound.entrySet())){
             var b=q.getValue();if(now>=b.prepared().permit().expires()){bound.remove(q.getKey(),b);host.retired(q.getKey());continue;}
+            if(!spawn.ready(b))continue; // native first entity tick + durable bound, never same-tick battle
             var session=host.battle(b,now);if(session==null)continue;
             if(!session.belongs(b)){bound.remove(q.getKey(),b);host.retired(q.getKey());continue;}
             bound.remove(q.getKey(),b);if(session.dispatch()==GuardianSelectedBattleSession.Dispatch.STARTED)active.put(q.getKey(),new Work(q.getKey(),session,null,new AtomicBoolean()));else host.retired(q.getKey());

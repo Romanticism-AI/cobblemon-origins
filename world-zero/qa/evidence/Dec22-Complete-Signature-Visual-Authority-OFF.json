@@ -1,0 +1,9 @@
+{
+  "artifactLogSha256": "41c9402e18918ade4f78e0a1bd3820b3b6e99dff705e0591e21a43dca94d9de0",
+  "nativeIssued": false,
+  "nativeMount": false,
+  "schema": "origins/complete-signature-visual-native-detached/1",
+  "tests": [
+    "[13:19:48] [main/INFO]: [STDOUT]: PASS 358 exact complete signature authority checks: 79 detached eligible visual titles, 27 refused incl Guardian and unresolved; one F028 registered outer trim, old title fingerprint refused, no native issue/mount"
+  ]
+}

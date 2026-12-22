@@ -5,7 +5,7 @@ Called from the existing remapped guardian ABI verifier with its pinned outputs.
 from pathlib import Path
 from zipfile import ZipFile
 from hashlib import sha256
-import os,subprocess,json,importlib.util
+import os,subprocess,json,importlib.util,io
 PINS={'fabric-api-base-0.116.19.jar':'1545568e9d0cc22df4e9e37938e69cac5690bfaf8120e05b44d9f3b0e2efb800',
       'fabric-lifecycle-events-v1-0.116.19.jar':'e08712317c3040d5f7d6fe094a15a23df670947d9386b511f9ed9fdffc9b6704',
       'fabric-events-interaction-v0-0.116.19.jar':'0c1d9c2a195f71d4afa9f7095f74d44131cdd0aa504ca21c12b5270c7751920a'}
@@ -16,6 +16,11 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     root=Path(root);work=Path(work);artifacts=Path(artifacts);out=work/'selected-classes';out.mkdir()
     fabric=artifacts/'fabric.jar';cobblemon=artifacts/'cobblemon.jar'
     if h(fabric.read_bytes())!=FABRIC or h(cobblemon.read_bytes())!=COBBLEMON:raise ValueError('wrong selected native released input')
+    with ZipFile(cobblemon) as released:
+        with ZipFile(io.BytesIO(released.read('data/cobblemon/showdown.zip'))) as stock:
+            alpha_rules=stock.read('data/mods/cobblemon/rulesets.js')
+            alpha_conditions=stock.read('data/mods/cobblemon/conditions.js')
+            if b'pokemon === this.sides[1].active[0]' not in alpha_rules or b'pokemon.addVolatile("alphaboost")' not in alpha_rules or b'Math.floor(target.level / 10) + 1' not in alpha_conditions:raise ValueError('stock random Alpha rule changed')
     extra=[]
     with ZipFile(fabric) as z:
         for name,pin in PINS.items():
@@ -27,6 +32,14 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     props=javap('com.cobblemon.mod.common.api.pokemon.PokemonProperties')
     for token in ('Pokemon.initialize:','createEntity(net.minecraft.class_1937, net.minecraft.class_3222)','PokemonEntity."<init>"','applyCustomProperties:'):
         if token not in props:raise ValueError('selected native factory ABI changed: '+token)
+    pokemon=javap('com.cobblemon.mod.common.pokemon.Pokemon')
+    entity=javap('com.cobblemon.mod.common.entity.pokemon.PokemonEntity')
+    delegate=javap('com.cobblemon.mod.common.entity.pokemon.PokemonServerDelegate')
+    active=pokemon.split('PokemonEntity getEntity();',1)[1].split('public final',1)[0]
+    delegate_tick=delegate.split('void tick(com.cobblemon.mod.common.entity.pokemon.PokemonEntity);',1)[1].split('public ',1)[0]
+    for token in ('ActivePokemonState','aconst_null'):
+        if token not in active:raise ValueError('native guardian association ABI changed: '+token)
+    if not all(token in delegate_tick for token in ('55: new','SentOutState','66: invokevirtual','Pokemon.setState:')) or 'PokemonSideDelegate.tick:' not in entity:raise ValueError('native guardian first-entity-tick lifecycle changed')
     move=javap('com.cobblemon.mod.common.api.moves.MoveSet')
     if 'setMove(int, com.cobblemon.mod.common.api.moves.Move)' not in move:raise ValueError('selected exact native move slot ABI')
     battle=javap('com.cobblemon.mod.common.battles.BattleRegistry')
@@ -48,4 +61,4 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     for test,args in rows:
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',run_cp,'origins.nativeproof.'+test,*map(str,args)],text=True,timeout=30)
         checks[test]=result.strip()
-    return dict(schema='origins/selected-guardian-native-typed-abi/1',source={f.name:h(f.read_bytes()) for f in files},checks=checks,exactNativeSaveFlushAbi=flush,actualNativeServer=False,actualNativeSpawn=False,actualNativeBattle=False,actualAuthenticatedClient=False,registered=False,activation=False,separateClasses=True,packagedIntoHistoricalLibrary=False)
+    return dict(schema='origins/selected-guardian-native-typed-abi/1',source={f.name:h(f.read_bytes()) for f in files},checks=checks,exactNativeSaveFlushAbi=flush,stockFirstEntityTickAssociation=True,selectedUsesNativeAlphaIdentity=True,selectedUsesStockRandomWildAlphaRule=False,stockAlphaRuleSha256=h(alpha_rules),stockAlphaConditionsSha256=h(alpha_conditions),actualNativeServer=False,actualNativeSpawn=False,actualNativeBattle=False,actualAuthenticatedClient=False,registered=False,activation=False,separateClasses=True,packagedIntoHistoricalLibrary=False)

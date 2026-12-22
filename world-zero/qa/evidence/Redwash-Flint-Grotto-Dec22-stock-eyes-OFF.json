@@ -1,0 +1,65 @@
+{
+  "archive": "ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5",
+  "images": {
+    "entrance": {
+      "actualFeet": [
+        -1391,
+        123,
+        548
+      ],
+      "actualStockFaces": 5859,
+      "inspectionLampNotInWorld": false,
+      "sha256": "77468703cc229916bf0a21751274bfd2e07efb6bc754b6ed55c82d2127d91596",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "interior": {
+      "actualFeet": [
+        -1398,
+        123,
+        549
+      ],
+      "actualStockFaces": 5859,
+      "inspectionLampNotInWorld": true,
+      "sha256": "193743a4bbca249ecc8f7d06c5cc4949bc49a5dd6a8a05ccfcdb3568d6f702cc",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "retreat": {
+      "actualFeet": [
+        -1404,
+        123,
+        551
+      ],
+      "actualStockFaces": 5859,
+      "inspectionLampNotInWorld": true,
+      "sha256": "36d575bd756cbe8a831675594cd7d3541bafcb4231bdcc695a3c4c5acff6370b",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

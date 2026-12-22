@@ -139,7 +139,7 @@ class SelectedJournal:
         with self.txn():
             self._gate(now);p,row=self._row(run,now);need(row[4]=='bound' and now<p['expires'],'already started or unbound')
             a=self._part(p,row[5],row[6],'prepared',now);b=self._part(p,row[7],row[8],'bound',now)
-            need(self._same(a,b) and a['permitSha']==digest(row[0]) and b['observed']==row[9] and self._burns(run,b),'damaged selected bound')
+            need(self._same(a,b) and a['permitSha']==digest(row[0]) and b['observed']==row[9] and self._burns(run,b) and b['observed']<now,'damaged selected bound or native first entity tick not elapsed')
             self.db.execute('UPDATE selected_run SET state=\'started\',dispatch_tick=? WHERE run=?',(now,run));return True
     @staticmethod
     def contribution(v):
@@ -158,7 +158,7 @@ class SelectedJournal:
         v=_signed_large(raw,tag,self.keys['terminal'],TERMINAL);b=self._part(p,row[7],row[8],'bound',now);a=self._part(p,row[5],row[6],'prepared',now)
         need(set(v)=={'scope','run','site','mode','nonce','permitSha','selection','geometry','battle','seats','specimens','spawned','started','ended','observed','faints','modes','changes'} and all(v[k]==p[k] for k in ('scope','run','site','mode','nonce','seats')) and all(v[k]==b[k] for k in ('permitSha','selection','geometry','specimens')) and v['permitSha']==digest(row[0]) and self._same(a,b) and self._burns(p['run'],b),'wrong signed selected terminal lineage')
         ids={self.scope['world'],self.scope['deployment'],p['run'],p['nonce'],*(x for a in p['seats'] for x in a),*(x for a in b['specimens'] for x in a)}
-        need(hexid(v['battle']) not in ids and v['spawned']==b['observed']==row[9] and v['started']==row[10] and p['issued']<=ticks(v['spawned'])<=ticks(v['started'])<=ticks(v['ended'])<=ticks(v['observed'])<=now and v['observed']-v['ended']<=40 and v['observed']<p['expires'],'wrong terminal saved tick sequence')
+        need(hexid(v['battle']) not in ids and v['spawned']==b['observed']==row[9] and v['started']==row[10] and p['issued']<=ticks(v['spawned'])<ticks(v['started'])<=ticks(v['ended'])<=ticks(v['observed'])<=now and v['observed']-v['ended']<=40 and v['observed']<p['expires'],'wrong terminal saved tick sequence')
         need(type(v['faints']) is list and len(v['faints'])==len(p['seats']) and all(type(x) is int and x>=0 for x in v['faints']),'missing actual opposing faint markers')
         self.contribution(v);return v
     def terminal(self,raw,tag,now):

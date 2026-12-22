@@ -62,7 +62,7 @@ def verify(base,java):
         # All new current V2 sources and their real compiled dependency closure
         # (including exact Stage33 owner-freeze, native store and battle code).
         owner=WORLD/'qa/native/private_lifecycle'
-        v2=sorted(HERE.glob('Mode*.java'))+sorted((HERE/'mixin').glob('Mode*.java'))+[HERE/'offline/ModeCaptureSpawnTransformCheck.java']+[owner/'Stage33OwnerFreezeHooks.java']+sorted((owner/'mixin').glob('Stage33Owner*.java'))+[owner/'offline/Stage33OwnerFreezeTransformCheck.java']
+        v2=sorted(HERE.glob('Mode*.java'))+sorted(HERE.glob('Full43*.java'))+sorted((HERE/'mixin').glob('Mode*.java'))+[HERE/'offline/ModeCaptureSpawnTransformCheck.java']+[owner/'Stage33OwnerFreezeHooks.java']+sorted((owner/'mixin').glob('Stage33Owner*.java'))+[owner/'offline/Stage33OwnerFreezeTransformCheck.java']
         need(len(v2)>=25,'missing exact V2 native source closure')
         typed_cp=cp(native,root/'kotlin.jar',artifacts['cobblemon'],artifacts['loader'],*sorted(fabric.glob('*.jar')))
         run([*vm,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-sourcepath',str(source),'-cp',typed_cp,'-d',str(classes),*map(str,v2)])
@@ -84,7 +84,7 @@ def verify(base,java):
         sig=deployment/'config/deployment.sig';tampered=bytearray(sig.read_bytes());tampered[0]^=1;sig.write_bytes(tampered)
         denied=capture([*command,'probe-off']).strip();need('PASS' in denied,'actual candidate JAR gate failed closed')
         results['deploymentJarGate']=good+'\n'+denied
-        for name in ('ModeCaptureNativeObserverTest','ModeCaptureMissInventoryTest','ModeV2NativeControlTest','ModeCaptureOnlineStoreWitnessTest','ModeV2DeploymentPermitTest'):
+        for name in ('ModeCaptureNativeObserverTest','ModeCaptureMissInventoryTest','ModeV2NativeControlTest','ModeCaptureOnlineStoreWitnessTest','ModeV2DeploymentPermitTest','Full43NativeInventoryTest'):
             out=capture([*vm,'-ea','-cp',fixture_cp,'origins.nativeproof.'+name]);need('PASS' in out,'exact native detached fixture missing '+name);results[name]=[x for x in out.splitlines() if 'PASS' in x][-1]
         py=HERE.parents[1]/'renewable_population'
         # Output exact cross-language canonical/HMAC structural P/B/ordinary wires.

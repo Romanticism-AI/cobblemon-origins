@@ -133,6 +133,7 @@ jobs:
           python3 -B world-zero/economy/test_stage33_alchemy_paid.py
           python3 -B world-zero/economy/test_stage33_food_nodes.py
           python3 -B world-zero/economy/test_stage33_alchemy_use.py
+          python3 -B world-zero/economy/test_stage33_fishing_paid.py
           python3 -B world-zero/economy/test_capture_nursery_native_design.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py

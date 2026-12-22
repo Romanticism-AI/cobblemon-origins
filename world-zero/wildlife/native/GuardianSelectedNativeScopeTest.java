@@ -4,6 +4,16 @@ import java.util.*;
 final class GuardianSelectedNativeScopeTest{
  static String id(int n){return String.format("%032x",n);}
  public static void main(String[] args)throws Exception{
+    // Stock insertion may precede the real delegate's first active association.
+    assert GuardianSelectedNativeScope.stockAssociation(false,true,false,false,100,100);
+    assert GuardianSelectedNativeScope.stockAssociation(true,false,false,false,100,100);
+    assert !GuardianSelectedNativeScope.stockAssociation(false,false,false,false,100,100);
+    assert !GuardianSelectedNativeScope.stockAssociation(true,true,false,false,100,100);
+    assert !GuardianSelectedNativeScope.stockAssociation(false,true,true,true,100,101);
+    assert !GuardianSelectedNativeScope.stockAssociation(true,false,true,true,100,100);
+    assert !GuardianSelectedNativeScope.stockAssociation(true,false,true,false,100,101);
+    assert !GuardianSelectedNativeScope.stockAssociation(true,false,true,true,100,99);
+    assert GuardianSelectedNativeScope.stockAssociation(true,false,true,true,100,101);
     Path p=Path.of(args[0]);byte[] pair=Files.readAllBytes(p.resolve("stage33-nine-guardian-development-selection.json")),solo=Files.readAllBytes(p.resolve("stage33-six-accessible-solo-development-selection.json"));
     var scope=new TreeMap<String,String>();scope.put("deployment",id(1));scope.put("world",id(2));scope.put("archive","a".repeat(64));scope.put("stage","b".repeat(64));scope.put("packset",GuardianSelectedNativeScope.CORRECTED_PACKSET);scope.put("policy",Stage33NativeEventSpool.POLICY);scope.put("geometryBasis",Stage33NativeEventSpool.ARCHIVE);scope.put("pairSelection",GuardianSelectedNativeScope.PAIR);scope.put("soloSelection",GuardianSelectedNativeScope.SOLO);
     assert SelectedFactionHealthLease.CORRECTED_PACKSET.equals(GuardianSelectedNativeScope.CORRECTED_PACKSET)&&SelectedFactionHealthLease.PAIR.equals(GuardianSelectedNativeScope.PAIR)&&SelectedFactionHealthLease.SOLO.equals(GuardianSelectedNativeScope.SOLO)&&SelectedFactionHealthLease.POLICY.equals(Stage33NativeEventSpool.POLICY)&&SelectedFactionHealthLease.GEOMETRY_BASIS.equals(Stage33NativeEventSpool.ARCHIVE);
@@ -23,6 +33,6 @@ final class GuardianSelectedNativeScopeTest{
       var old=new TreeMap<>(scope);old.put("packset",Stage33NativeEventSpool.PACKSET);assert GuardianSelectedNativeScope.verify(old,raw,tag,key,101)==null;
       assert GuardianSelectedNativeScope.verify(scope,raw,tag,key,200)==null;n+=4;
     }
-    System.out.println("Selected 15 native solo/pair profile scopes, "+n+" exact permit and witness checks; historical packset denied; spawn OFF");
+    System.out.println("Selected 15 native solo/pair profile scopes, "+n+" exact permit and witness checks; historical packset denied; 9 stock first-tick association cases; spawn OFF");
  }
 }

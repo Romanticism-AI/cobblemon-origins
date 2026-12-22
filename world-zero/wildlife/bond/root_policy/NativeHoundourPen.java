@@ -10,7 +10,7 @@ import static origins.partybond.root.PidgeyKeenEye.*;
 
 /** OFF F075 native Dusk Pen first swept-entry Fire65 and finite slow, no forced movement. */
 final class NativeHoundourPen{
-    enum Skill{PEN(8,220,SouthernDirectCooldownLedger.Lane.DUSK_PEN),VOICE(10,400,SouthernDirectCooldownLedger.Lane.GATHERING_VOICE);
+    enum Skill{PEN(8,220,SouthernDirectCooldownLedger.Lane.DUSK_PEN),VOICE(10,400,SouthernDirectCooldownLedger.Lane.GATHERING_VOICE),FENCE(7,200,SouthernDirectCooldownLedger.Lane.FENCE_FLARE);
         final int cast,cd;final SouthernDirectCooldownLedger.Lane lane;Skill(int c,int d,SouthernDirectCooldownLedger.Lane l){cast=c;cd=d;lane=l;}}
     enum Step{AIM,FINISH}
     enum State{OFF,REFUSED,WINDUP,PEN,ENTRY,HIT,PACED,CONSUMED,UNKNOWN}
@@ -39,6 +39,8 @@ final class NativeHoundourPen{
         boolean exclusive(NativeSouthernDirect.Scope s,NativeF023SlowLeaseBank bank,int t);
         Permit reserve(NativeSouthernDirect.Scope s,Action a,Contact c,class_1282 source,float amount,int t);
         boolean stillReserved(Permit p,int t);
+        default NativeFenceInterruptBank fence(NativeSouthernDirect.Scope s,int t){return null;}
+        default boolean exactFence(NativeSouthernDirect.Scope s,NativeFenceInterruptBank b,int t){return false;}
         default NativeStage33ClassPaceBank voicePace(NativeSouthernDirect.Scope s,int t){return null;}
         default boolean exactVoicePace(NativeSouthernDirect.Scope s,NativeStage33ClassPaceBank p,int t){return false;}
         default VoiceAdmission voiceAlly(NativeSouthernDirect.Scope s,class_3222 p,int t){return null;}
@@ -48,7 +50,7 @@ final class NativeHoundourPen{
         Receipt settled(NativeSouthernDirect.Scope s,Permit p,boolean accepted,NativeWildDamageEvidence.Evidence field,Control control,int t);
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final NativeRootBondEligibility eligibility;private final Authority authority;private final SouthernDirectCooldownLedger ledger;private final NativeF023SlowLeaseBank bank;
-    private Pending pending;private Pen pen;private NativeStage33ClassPaceBank voicePace;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired;
+    private Pending pending;private Pen pen;private NativeStage33ClassPaceBank voicePace;private NativeFenceInterruptBank fenceBank;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired;
     private final Set<Object> cues=Collections.newSetFromMap(new IdentityHashMap<>()),ops=Collections.newSetFromMap(new IdentityHashMap<>()),movements=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> permits=new HashSet<>(),casts=new HashSet<>(),moves=new HashSet<>();
     private final Map<UUID,Target> entered=new HashMap<>();private final Set<PokemonEntity> enteredObjects=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> enteredPokemon=new HashSet<>();
     private NativeHoundourPen(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a,SouthernDirectCooldownLedger l,NativeF023SlowLeaseBank b){server=s;world=w;actor=p;eligibility=e;authority=a;ledger=l;bank=b;}
@@ -62,10 +64,11 @@ final class NativeHoundourPen{
     private boolean owned(NativeSouthernDirect.Scope s,int t){var e=eligibility.observe(world,actor,t,s.root());return e.role()==PlayerClass.HUNTER&&e.decision().reason()==Reason.BASE_ELIGIBLE&&"F075".equals(e.decision().family())&&e.ownership()!=null&&e.ownership().session()==s.session();}
     private static V v(class_243 p){return new V(p.field_1352,p.field_1351,p.field_1350);}
     private void clearPen(){pen=null;entered.clear();enteredObjects.clear();enteredPokemon.clear();}
-    private void clear(){if(voicePace!=null&&bound!=null)voicePace.retireDonor(NativeStage33ClassPaceBank.Source.F075_VOICE,actor,bound.session());voicePace=null;pending=null;clearPen();bound=null;boundConnection=null;}
+    private void clear(){if(fenceBank!=null&&bound!=null)fenceBank.retireDonor(actor,bound.session());fenceBank=null;if(voicePace!=null&&bound!=null)voicePace.retireDonor(NativeStage33ClassPaceBank.Source.F075_VOICE,actor,bound.session());voicePace=null;pending=null;clearPen();bound=null;boundConnection=null;}
     boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)||t>Integer.MAX_VALUE-400){clear();return false;}busy=true;connection=actor.field_13987;
         try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)){clear();return false;}
             if(bound==null||!bound.same(s)||boundConnection!=connection||last>=0&&(t<last||t>last+1)){clear();bound=s;boundConnection=connection;}last=t;
+            if(fenceBank!=null&&(!authority.exactFence(s,fenceBank,t)||authority.fence(s,t)!=fenceBank||!fenceBank.advance(t))){clear();return false;}
             if(voicePace!=null&&(!authority.exactVoicePace(s,voicePace,t)||authority.voicePace(s,t)!=voicePace||!voicePace.advance(t))){clear();return false;}
             if(pen!=null&&(t>=pen.until||!legal(s,pen.point)))clearPen();
             if(pen!=null&&t%10==0&&lastVisual!=t){lastVisual=t;var eye=v(actor.method_33571());for(int i=0;i<12;i++){double rad=i*Math.PI/6;var q=new V(pen.point.x()+3*Math.cos(rad),pen.point.y()+.1,pen.point.z()+3*Math.sin(rad));if(eye.distance2(q)<=144&&ray(s,eye,q))world.method_14166(actor,class_2398.field_27783,false,q.x(),q.y(),q.z(),1,0,0,0,0);}}
@@ -120,6 +123,37 @@ final class NativeHoundourPen{
             if(r==null||r.observer==null||r.observer==p.operation||r.observer==a.evaluator||r.permit!=p||r.source!=src||r.target!=m.original||r.tick!=t||r.amount!=amount||r.accepted!=did||r.field!=field||r.control!=result||!r.fire||!r.noProc||!scope(s,t)||!authority.stillReserved(p,t)){retired=true;clear();return no(State.UNKNOWN);}
             return new Result(miss?State.ENTRY:State.HIT,miss?0:1,pen.until);
         }catch(RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
+    private Contact fenceContact(NativeSouthernDirect.Scope s,PokemonEntity e,V eye,V end,int t){
+        var k=target(e);if(k==null)return null;var b=body(e);double dx=(end.x()-eye.x())/7,dz=(end.z()-eye.z())/7;double min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;for(double x:new double[]{b.min().x(),b.max().x()})for(double z:new double[]{b.min().z(),b.max().z()}){double q=(x-eye.x())*dx+(z-eye.z())*dz;min=Math.min(min,q);max=Math.max(max,q);}if(max<0||min>7)return null;var c=SouthernDashGeometry.closest(eye,end,b);if(c==null||c.horizontalSquared()>1+1e-10||Math.abs(c.center().y()-c.at().y())>1.5||!ray(s,eye,c.at()))return null;
+        var kind=authority.classify(s,e,t);return kind==Kind.EXCLUDED?null:new Contact(k,kind==null?Kind.UNKNOWN:kind,c.at());}
+    private List<Contact> fenceSurvey(NativeSouthernDirect.Scope s,V eye,V end,int t){
+        var bounds=box(eye,end,2);if(!loaded(s,bounds))return null;var union=new TreeMap<UUID,Contact>();var specimens=new HashSet<UUID>();
+        for(var any:world.method_8333(actor,bounds,e->e instanceof PokemonEntity)){var c=fenceContact(s,(PokemonEntity)any,eye,end,t);if(c==null)continue;if(c.kind==Kind.UNKNOWN||union.size()>=128||union.putIfAbsent(c.target.entity,c)!=null||!specimens.add(c.target.pokemon))return null;}return List.copyOf(union.values());}
+    static final class FenceHit{
+        private final NativeHoundourPen issuer;private final NativeFenceInterruptBank.Origin origin;private final NativeWildDamageEvidence.Evidence field;private final int tick;
+        private FenceHit(NativeHoundourPen issuer,NativeFenceInterruptBank.Origin origin,NativeWildDamageEvidence.Evidence field,int t){this.issuer=issuer;this.origin=origin;this.field=field;tick=t;}
+        boolean exact(MinecraftServer s,class_3218 w,NativeFenceInterruptBank.Origin o,int t){
+            return issuer.server==s&&issuer.world==w&&issuer.busy&&origin==o&&t==tick&&issuer.live(t)&&issuer.scope(o.scope(),t)&&o.donor()==issuer.actor&&issuer.authority.classify(o.scope(),o.target().original(),t)==Kind.NORMAL&&field.confirmedTarget(w,o.target().original(),t);}}
+    private record FencePrepared(Permit permit,NativeFenceInterruptBank.Origin interrupt){}
+    private Result fence(NativeSouthernDirect.Scope s,Action a,Object cue,int t,long now,UUID owner)throws IOException{
+        var interrupt=authority.fence(s,t);if(interrupt==null||!interrupt.bound(server,world)||!authority.exactFence(s,interrupt,t)||fenceBank!=null&&fenceBank!=interrupt||!interrupt.advance(t))return no(State.REFUSED);fenceBank=interrupt;
+        var eye=v(actor.method_33571());float yaw=actor.method_36454();if(!Float.isFinite(yaw))return no(State.REFUSED);double rad=Math.toRadians(yaw);var end=new V(eye.x()-Math.sin(rad)*7,eye.y(),eye.z()+Math.cos(rad)*7);
+        var targets=fenceSurvey(s,eye,end,t);if(targets==null||!targets.equals(fenceSurvey(s,eye,end,t)))return no(State.REFUSED);
+        var prepared=new ArrayList<FencePrepared>();double raw=(double)a.milliB*105/100000;float amount=(float)raw;if(amount>raw)amount=Math.nextDown(amount);
+        for(var c:targets){var src=actor.method_48923().method_48802(actor);if(!NativePackCueObservation.directSource(src,actor))return no(State.REFUSED);var p=authority.reserve(s,a,c,src,amount,t);
+            if(p==null||p.id==null||p.id.equals(new UUID(0,0))||p.operation==null||p.operation==cue||p.action!=a||p.contact!=c||p.source!=src||p.amount!=amount||p.tick!=t||!p.exclusive||permits.size()>=65536||!permits.add(p.id)||ops.size()>=65536||!ops.add(p.operation)||!authority.stillReserved(p,t))return no(State.REFUSED);
+            var origin=c.kind==Kind.NORMAL?new NativeFenceInterruptBank.Origin(s,actor,new NativeFenceInterruptBank.Target(c.target.original,c.target.entity,c.target.pokemon,s.room().generation()),cue,t):null;
+            if(origin!=null&&!interrupt.canArm(origin,t))return no(State.REFUSED);prepared.add(new FencePrepared(p,origin));}
+        cues.add(cue);casts.add(a.id);var cd=ledger.reserve(owner,s.root(),Skill.FENCE.lane,now);
+        if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.action(s,cue,Skill.FENCE,Step.FINISH,t))||!authority.accepted(s,a,cue,Step.FINISH,t)||!eye.equals(v(actor.method_33571()))||yaw!=actor.method_36454()||!targets.equals(fenceSurvey(s,eye,end,t))||!authority.exactFence(s,interrupt,t)){revoke();return no(State.UNKNOWN);}
+        int hits=0;for(var q:prepared){var p=q.permit;var e=p.contact.target.original;
+            if(!scope(s,t)||!eye.equals(v(actor.method_33571()))||yaw!=actor.method_36454()||!p.contact.equals(fenceContact(s,e,eye,end,t))||!authority.stillReserved(p,t)){revoke();return no(State.UNKNOWN);}
+            var before=NativeWildDamageEvidence.observe(world,e,t,true);if(before==null){revoke();return no(State.UNKNOWN);}boolean did=e.method_5643(p.source,p.amount);var after=NativeWildDamageEvidence.observe(world,e,t,false);var field=NativeWildDamageEvidence.settle(before,after);if(field==null){revoke();return no(State.UNKNOWN);}
+            boolean miss=!did&&before.worldHealth()==after.worldHealth()&&before.worldAbsorption()==after.worldAbsorption();if(!miss&&!NativeRattataSuckerPunch.confirmed(did,before.worldHealth(),before.worldAbsorption(),after.worldHealth(),after.worldAbsorption(),p.amount)){revoke();return no(State.UNKNOWN);}
+            var receipt=authority.settled(s,p,did,field,Control.NONE,t);
+            if(receipt==null||receipt.observer==null||receipt.observer==p.operation||receipt.observer==a.evaluator||receipt.permit!=p||receipt.source!=p.source||receipt.target!=e||receipt.tick!=t||receipt.amount!=p.amount||receipt.accepted!=did||receipt.field!=field||receipt.control!=Control.NONE||!receipt.fire||!receipt.noProc||!scope(s,t)||!ledger.retains(cd,now)){revoke();return no(State.UNKNOWN);}
+            if(!miss){hits++;if(q.interrupt!=null&&after.worldHealth()>0){if(!wild(e)||authority.classify(s,e,t)!=Kind.NORMAL||!authority.exactFence(s,interrupt,t)){revoke();return no(State.UNKNOWN);}var r=interrupt.arm(q.interrupt,new FenceHit(this,q.interrupt,field,t),t);if(r!=NativeFenceInterruptBank.State.ARMED&&r!=NativeFenceInterruptBank.State.INTERRUPTED){revoke();return no(State.UNKNOWN);}}}}
+        return new Result(hits>0?State.HIT:State.CONSUMED,hits,pen==null?0:pen.until);}
     static double voiceRadius(boolean pen){return pen?4:3;}
     static boolean voiceWithin(V center,V at,double radius){return center!=null&&at!=null&&center.valid()&&at.valid()&&(radius==3||radius==4)&&Math.abs(at.y()-center.y())<=2&&Math.hypot(at.x()-center.x(),at.z()-center.z())<=radius;}
     private static Body body(PokemonEntity e){var b=e.method_5829();return new Body(new V(b.field_1323,b.field_1322,b.field_1321),new V(b.field_1320,b.field_1325,b.field_1324));}
@@ -175,7 +209,7 @@ final class NativeHoundourPen{
             if(k==Skill.PEN){cues.add(cue);casts.add(a.id);var cd=ledger.reserve(owner,s.root(),k.lane,now);
                 if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t)||!visible(s,a.point)){retired=true;clear();return no(State.UNKNOWN);}
                 clearPen();pen=new Pen(a,a.point,t,t+80);return no(State.PEN);}
-            if(k==Skill.VOICE)return voice(s,a,cue,t,now,owner);
+            if(k==Skill.VOICE)return voice(s,a,cue,t,now,owner);if(k==Skill.FENCE)return fence(s,a,cue,t,now,owner);
             return no(State.REFUSED);
         }catch(IOException|RuntimeException|LinkageError ex){retired=true;clear();return no(State.UNKNOWN);}finally{busy=false;connection=null;}}
 

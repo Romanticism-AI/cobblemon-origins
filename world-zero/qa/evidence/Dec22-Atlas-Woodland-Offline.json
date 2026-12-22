@@ -1,0 +1,14 @@
+{
+  "atlasSha256": "87bf53faadde241470911d17227096ebaffb24da02c7fe10050f87007b5a2f41",
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "nativeAddedVoxels": 168477,
+  "nativeTopColumns": 13154941,
+  "nativeTrees": 1060,
+  "realChromiumDesktopMobilePass": [
+    "1280 \u00d7 820 PASS real Chromium: 72 native hunt points, realm and level filters, species search, focus, zoom, old/new layers and reserve",
+    "390 \u00d7 844 PASS real Chromium: 72 native hunt points, realm and level filters, species search, focus, zoom, old/new layers and reserve"
+  ],
+  "runtimeActivated": false,
+  "visualApproval": false,
+  "woodlandGroves": 12
+}

@@ -1,0 +1,46 @@
+{
+  "archive": "ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5",
+  "base": "146bde2498a3437c426bf59ad0c3c8bb5b3093f51b2d959a4813e88e089e2306",
+  "bed": [
+    -1404,
+    123,
+    551
+  ],
+  "candidateLevel": 5,
+  "candidateRoot": "F069",
+  "caveFootColumns": 102,
+  "changes": {
+    "dryMaterialChanged": 183,
+    "dryRemoved": 287
+  },
+  "exit": [
+    -1391,
+    123,
+    548
+  ],
+  "name": "Redwash Flint Grotto",
+  "observer": [
+    -1398,
+    123,
+    549
+  ],
+  "openEntranceColumns": 41,
+  "regions": {
+    "region/r.-3.1.mca": {
+      "dryMaterialChanged": 183,
+      "dryRemoved": 287,
+      "packets": [
+        40,
+        72,
+        73
+      ],
+      "sourceRegion": "b82a3d0b292e725ef12ab25fb604b8da730ef8b05fcc6567320fb8aa326dd7f4",
+      "targetRegion": "627882dd967910aa830f2fdc7b3373a692644eb5236cb646bac4a4663d8d2a82"
+    }
+  },
+  "roofedColumns": 61,
+  "runtimeActivated": false,
+  "schema": "origins/redwash-flint-grotto/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

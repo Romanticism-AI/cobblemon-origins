@@ -1,0 +1,48 @@
+{
+  "schema": "origins/hunt-xp-native-detached-save/1",
+  "inputs": {
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d"
+  },
+  "nativeDerived": "0e606bd2b7edf85323a5cec1398bee8a1892fb0e4a932990b1b4bcbed8844229",
+  "source": {
+    "DungeonRewardCommitWire.java": "54b9eed374f78d8198e7ade61d11247a9b842acadbb1d0dd48b1dc1ef5016c37",
+    "FiftyCurrentHuntProfileProof.java": "140e77f069ff134307b8abec5d372d5ba9b04811dc248f543a1a74b7b5561eaf",
+    "FiftyHuntXpCommitWire.java": "1b637d015279a068ef634b1520f9b4724b94613ca464bf707e624ffbe24418a1",
+    "FiftyHuntXpNativeSave.java": "3a876a8075479243d674ae4ed9065118e95931d0629cc99d65b66df8b384beee",
+    "FiftyHuntXpNativeTest.java": "bcf312175bc2dbd9097c27c901d13c98f22dec2e3a71342199822af1f64bc127",
+    "FiftyHuntXpPersistentProfile.java": "e733332223945238e89f4a37431ba8285e9c358d34e180630b3b83bfa16a9e67",
+    "FiftyHuntXpScoreMirror.java": "536a257998674103b9af1045acff0db1f1f386d36bd11909c0f151e8a2ea2a35",
+    "HuntXpCommitWire.java": "bd933d75291a117327ace24f4341d4bf7562a8d5cbfee84d338df808a0564795",
+    "HuntXpCommitWireTest.java": "578335522cb3100517f68ef5ebd007f4b7882c448c456545e33128a622176d28",
+    "HuntXpNativeSave.java": "8e6bc71b7e1365fcad1836d99dd578105c2b5c8f1c3e6f6be00bc6e6b2a8086b",
+    "HuntXpNativeSaveTest.java": "418708489cd255531285e7f7e1fe8d4736d1994736bd99352fb545e7f78f1aba",
+    "HuntXpPersistentProfile.java": "d0ad6be33ded040d10aff6b7448ad35286191929ff54f6ccbb01dae707ea53b4",
+    "HuntXpScoreMirror.java": "88936db75edf7b283f3392cb81955b4263f6fddf7cdd37137a2d700c5d45533f",
+    "HuntXpScoreMirrorTest.java": "e98db3de7199d62b32a74d54642f7f211d9cf5c95d892bb8dfd74abc99c68822",
+    "SelectedScopeMigration.java": "cc61e4fbab4dc8aa06668c1662dd068d7b3119fbfa2bcf16f0ccdefda9ca7b71",
+    "SelectedScopeMigrationTest.java": "4c462541984abbfba6fca40cb8ec61a20cdfd2dff19c38050213699a4e7e6ce6",
+    "Stage33NineTalentBudget.java": "ca316238455ef371d8a9158085bfacf665096b17ff694f71f121874af91565ed",
+    "Stage33NineTalentBudgetTest.java": "4fab854a1109d158c6e7a86f7de8820888367b437cefe780e5f617c412e24e83",
+    "Stage33NineTalentMenu.java": "8cb033ebb1b5d416bc109417235a99b9778a1d8c97573b2ba7c25c9a6c568133",
+    "Stage33NineTalentSave.java": "043b2ea0550382e74e5c3a4054ddef058ce959ac92e967ffa69cac874fb9babe"
+  },
+  "coupledSourcesVerifiedByFullNativeRunner": [
+    "Stage33ClassProfileView.java",
+    "Stage33NineTalentCombatView.java",
+    "Stage33NineTalentCombatViewTest.java",
+    "Stage33NineTalentCommonHost.java",
+    "Stage33OriginCombatView.java"
+  ],
+  "test": "[13:18:38] [main/INFO]: [STDOUT]: PASS 17 exact native XP curve/milestone/receipt/Fabric compressed same-player fixture and no inventory change; no live save",
+  "mirrorTest": "PASS 12 native absolute XP mirror and partial-write repeat without extra point/XP; no live scoreboard write",
+  "wireTest": "PASS 3 exact native HMAC wire/opaque mirror/default-key cases",
+  "fiftyTest": "[13:18:43] [main/INFO]: [STDOUT]: PASS 32 native stage33 separate attachment, exact site progression, save readback, wire and old scope refusal; no live save",
+  "selectedScopeMigrationTest": "[13:18:48] [main/INFO]: [STDOUT]: Exact detached historical\u2192corrected scope migration same sole earned attachment, native readback and independent permit/receipt; no actual migration",
+  "nativeEffect": false,
+  "serverStarted": false,
+  "hostRegistered": false,
+  "nativeXpAwarded": false
+}

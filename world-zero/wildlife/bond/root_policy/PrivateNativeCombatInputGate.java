@@ -57,6 +57,7 @@ final class PrivateNativeCombatInputGate {
         }
         boolean bound(MinecraftServer s,class_3218 w,class_3222 a){return server==s&&world==w&&actor==a&&binding.current(s,w,a);}
         public Skill skill(){return skill;}
+        public int windup(Scope scope,int t){return skill==Skill.SOUTH_SCENT_SHOT&&controller instanceof NativeSouthernDirect direct?direct.previewScent(t):skill.windup;}
         public Effect execute(Cue cue,Phase phase,int tick){
             if(!bound(server,world,actor))return Effect.UNKNOWN;
             return execute.run(cue,phase,tick);
@@ -86,7 +87,7 @@ final class PrivateNativeCombatInputGate {
     static Skill southernRoute(NativeDiglettArea.Skill ability){return ability==null?null:switch(ability){case RIFT->Skill.SOUTH_RIFT_SCRATCH;case AFTER->Skill.SOUTH_AFTERCUT;};}
     static Skill southernRoute(NativeGibleArea.Skill ability){return ability==null?null:switch(ability){case DUST->Skill.SOUTH_DUST_BANK;case CROSS->Skill.SOUTH_GIBLE_CROSSCUT;};}
     static Skill southernRoute(NativeGrowlitheArea.Skill ability){return ability==null?null:switch(ability){case TRAIL->Skill.SOUTH_TRAIL_SWEEP;case VOLLEY->Skill.SOUTH_KEEPER_VOLLEY;};}
-    static Skill southernRoute(NativeHoundourPen.Skill ability){return ability==null?null:switch(ability){case PEN->Skill.SOUTH_DUSK_PEN;case VOICE->Skill.SOUTH_GATHERING_VOICE;};}
+    static Skill southernRoute(NativeHoundourPen.Skill ability){return ability==null?null:switch(ability){case PEN->Skill.SOUTH_DUSK_PEN;case VOICE->Skill.SOUTH_GATHERING_VOICE;case FENCE->Skill.SOUTH_FENCE_FLARE;};}
     static Skill southernRoute(NativeLarvitarBraceMaul.Skill ability){return ability==null?null:switch(ability){case BRACE->Skill.SOUTH_DIRT_BRACE;case MAUL->Skill.SOUTH_ROCK_MAUL;};}
     static Skill southernRoute(NativeLarvitarScree.Skill ability){return ability==null?null:switch(ability){case SCREE->Skill.SOUTH_SCREE_BELLOW;};}
     static Skill southernRoute(NativeNumelPinArea.Skill ability){return ability==null?null:switch(ability){case PIN->Skill.SOUTH_MAGMA_PIN;case CHECK->Skill.SOUTH_PRESSURE_CHECK;case RELEASE->Skill.SOUTH_PRESSURE_RELEASE;case STEAM->Skill.SOUTH_STEAM_LEAK;};}
@@ -142,9 +143,10 @@ final class PrivateNativeCombatInputGate {
         if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern weakness");var sk=southernRoute(ability);if(sk.windup!=ability.cast)throw new IllegalStateException();
         return bindSouthern(sk,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernWeakenCast.Step.AIM:NativeSouthernWeakenCast.Step.FINISH,ability).state().name(),"HIT"),c::revoke,c,c::advance);
     }
+    static Handler southernTorchicHearth(MinecraftServer s,class_3218 w,class_3222 a,NativeTorchicHearth c){if(c==null)throw new IllegalArgumentException("missing Hearth Stance");return bindSouthern(Skill.SOUTH_HEARTH_STANCE,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.FINISH).name(),"HELD"),c::revoke,c,c::advance);}
     static Skill southernRoute(NativeSouthernDashStrike.Skill k){return k==null?null:switch(k){case WHEEL->Skill.SOUTH_FLAME_WHEEL;case BLAZE->Skill.SOUTH_BLAZE_RUN;case CHARGE->Skill.SOUTH_FLAME_CHARGE;case FEINT->Skill.SOUTH_FLAME_FEINT;};}
     static Handler southernDashStrike(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernDashStrike c){if(c==null||c.skill()==null)throw new IllegalArgumentException("missing exact southern dash");var sk=southernRoute(c.skill());if(sk.windup!=c.skill().cast)throw new IllegalStateException();return bindSouthern(sk,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,(p==Phase.START?c.begin(cue,t):c.finish(cue,t)).name(),"MOVED","HIT"),c::revoke,c,c::advance);}
-    static Skill southernRoute(NativeSouthernPaceStep.Skill k){return k==null?null:switch(k){case DUNE->Skill.SOUTH_DUNE_SIDESTEP;case SLIPSTREAM->Skill.SOUTH_SLIPSTREAM_STEP;case RETREAT->Skill.SOUTH_RETREAT_LINE;};}
+    static Skill southernRoute(NativeSouthernPaceStep.Skill k){return k==null?null:switch(k){case DUNE->Skill.SOUTH_DUNE_SIDESTEP;case SLIPSTREAM->Skill.SOUTH_SLIPSTREAM_STEP;case RETREAT->Skill.SOUTH_RETREAT_LINE;case WATCHFIRE->Skill.SOUTH_WATCHFIRE_STEP;};}
     static Handler southernPaceStep(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernPaceStep c){
         if(c==null||c.skill()==null)throw new IllegalArgumentException("missing exact southern pace step");var sk=southernRoute(c.skill());if(sk.windup!=c.skill().cast)throw new IllegalStateException("cast discrepancy");
         return bindSouthern(sk,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,(p==Phase.START?c.begin(cue,t):c.finish(cue,t)).name(),"MOVED"),c::revoke,c,c::advance);

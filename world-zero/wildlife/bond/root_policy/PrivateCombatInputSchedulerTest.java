@@ -7,9 +7,10 @@ public final class PrivateCombatInputSchedulerTest{
         new Object(),new Object(),UUID.randomUUID(),UUID.randomUUID(),sk.family,sk.role,new Object());}
     private static Request req(Skill sk){return new Request(UUID.randomUUID(),new Object(),sk,sk==Skill.TIDE_SLIDE?Direction.LEFT:Direction.NONE);}
     private static final class Sink implements Handler{
-        final Skill skill;int start,finish,cancel;Runnable reenter;Effect first,last=Effect.APPLIED;
+        final Skill skill;int start,finish,cancel;Integer customWindup;Runnable reenter;Effect first,last=Effect.APPLIED;
         Sink(Skill s){skill=s;first=s.windup==0?Effect.APPLIED:Effect.STARTED;}
         public Skill skill(){return skill;}
+        public int windup(Scope s,int t){return customWindup==null?skill.windup:customWindup;}
         public Effect execute(Cue c,Phase p,int t){if(p==Phase.START){start++;if(reenter!=null)reenter.run();return first;}finish++;return last;}
         public void cancel(){cancel++;}
     }
@@ -29,7 +30,11 @@ public final class PrivateCombatInputSchedulerTest{
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==(k.background()?State.ARMED_BACKGROUND:State.CONSUMED));
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==State.REPLAY&&sink.finish==1);
         }
-        ok(southern==76&&backgrounds==10);
+        ok(southern==79&&backgrounds==10);
+        var scent=Skill.SOUTH_SCENT_SHOT;var scentScope=scope(scent);var scentRequest=req(scent);var scentSink=new Sink(scent);var scentEngine=new PrivateCombatInputScheduler(true);scentSink.customWindup=2;
+        ok(scentEngine.stage(scentScope,scentRequest,scentSink,1).state()==State.INVALID);scentSink.customWindup=3;
+        var shortScent=scentEngine.stage(scentScope,scentRequest,scentSink,1).cue();ok(shortScent!=null&&shortScent.due()==4&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.START,1)==State.STARTED&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,3)==State.WAIT&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,4)==State.APPLIED);
+        var invalidShort=new Sink(Skill.SOUTH_CHOMP);invalidShort.customWindup=3;ok(new PrivateCombatInputScheduler(true).stage(scope(Skill.SOUTH_CHOMP),req(Skill.SOUTH_CHOMP),invalidShort,1).state()==State.INVALID);
         var falseArm=Skill.SOUTH_CHOMP;var falsescope=scope(falseArm);var falser=req(falseArm);var falseSink=new Sink(falseArm);var falseEngine=new PrivateCombatInputScheduler(true);
         var falseCue=falseEngine.stage(falsescope,falser,falseSink,1).cue();ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.START,1)==State.STARTED);
         falseSink.last=Effect.ARMED_BACKGROUND;ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.FINISH,falseCue.due())==State.UNKNOWN);

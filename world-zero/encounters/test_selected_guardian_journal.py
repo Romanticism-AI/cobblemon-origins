@@ -30,6 +30,8 @@ class Test(unittest.TestCase):
         self.j.prepared(*sign(PARTS['prepared'],v,self.keys['spawn']),start+1)
         self.j.start_insertion(p['run'],start+2)
         b=dict(v,observed=start+2);self.j.bound(*sign(PARTS['bound'],b,self.keys['spawn']),start+2)
+        with self.assertRaises(ValueError):self.j.start_battle(p['run'],start+2) # native active association cannot be instant
+        self.assertEqual(self.j.db.execute('SELECT state,dispatch_tick FROM selected_run WHERE run=?',(p['run'],)).fetchone(),('bound',None))
         self.j.start_battle(p['run'],start+3)
         changes=[['attack','first','guardian','tackle',1,20,0]]
         if mode=='pair':changes.append(['attack','second','support','vinewhip',1,20,0])
@@ -87,6 +89,11 @@ class Test(unittest.TestCase):
         self.assertEqual(self.j.retire(*sign(RETIRE,retirement,self.keys['completion']),now+10),'retired')
         self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat').fetchone(),(0,))
         self.prepare('reedglass','solo',0,100,30)
+    def test_even_signed_same_tick_terminal_denied(self):
+        v=self.prepare('reedglass','solo');v['started']=v['spawned']
+        self.j.db.execute('UPDATE selected_run SET dispatch_tick=? WHERE run=?',(v['started'],v['run']))
+        with self.assertRaises(ValueError):self.j.terminal(*sign(TERMINAL,v,self.keys['terminal']),v['observed'])
+        self.assertEqual(self.j.db.execute('SELECT state,terminal FROM selected_run WHERE run=?',(v['run'],)).fetchone(),('started',None))
     def test_old_scope_and_capstone_solo(self):
         with self.assertRaises(ValueError):scope(dict(self.scope,packset='0'*64))
         with self.assertRaises(ValueError):self.prepare('thunderhead','solo')

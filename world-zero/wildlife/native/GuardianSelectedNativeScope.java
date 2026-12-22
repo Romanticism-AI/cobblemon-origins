@@ -19,6 +19,12 @@ final class GuardianSelectedNativeScope {
     record Selected(String site,Mode mode,List<Profile> profiles,Map<GuardianMultiArena.Cell,String> witnesses,String geometryManifest,String selectionManifest){
         Selected{profiles=List.copyOf(profiles);witnesses=Map.copyOf(witnesses);}
     }
+    /** Native PokemonServerDelegate only links the stock active state on an entity tick.
+     * A newly inserted entity may be unassociated, but a battle cannot be. */
+    static boolean stockAssociation(boolean same,boolean absent,boolean ready,boolean grounded,long inserted,long now){
+        if(same==absent)return false; // foreign association or contradictory observation
+        return !ready||same&&grounded&&inserted>=0&&now>inserted;
+    }
     static boolean exactScope(Map<String,String> scope){
         try{
             if(scope==null||!scope.keySet().equals(Set.of("deployment","world","archive","stage","packset","policy","geometryBasis","pairSelection","soloSelection")))return false;

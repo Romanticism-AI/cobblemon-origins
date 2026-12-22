@@ -627,7 +627,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
         fact=subprocess.check_output([java,'-ea','-cp',
             os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
             'origins.fishing.ClosedWorldClockFactoryTest'],cwd=root,text=True,timeout=15).strip()
-        frostpine={}
+        paid_fishing_entity_fixture=subprocess.check_output([java,'-Xmx320m','-XX:+UseSerialGC','-ea','-cp',
+            os.pathsep.join(map(str,(out,runtime,paths['cobblemon'],paths['loader'],root/'kotlin.jar',*fabric_modules,classpath))),
+            'origins.fishing.Stage33FishingEntityReadbackTest'],cwd=root,text=True,timeout=60).strip()
+        if 'PASS native RegionFile exact detached entity and Pokémon NBT' not in paid_fishing_entity_fixture:raise ValueError('missing exact detached native Fishing entity-save proof')
+        frostpine={'stage33FishingEntityReadback':paid_fishing_entity_fixture}
         if include_root_bond:
             name='origins.frostpine.defense.FrostpineNativeWarning'
             bytecode=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c',
@@ -2097,6 +2101,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if southern_charge_area.count('method_5643:')!=1 or southern_charge_area.count('NativeWildDamageEvidence.settle:')!=1 or 'NativeTorchicHeat.spend:' not in southern_charge_area or 'NativePoliwagEddy.spend:' not in southern_charge_area:
                 raise ValueError('F084/F088 exact native area charge settlement drift')
             warrior_transform['southernChargeMounted']=False
+            warrior_transform['torchicHearthStanceClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeTorchicHearthTest'],cwd=root,text=True,timeout=15).strip()
+            hearth=combat_native('NativeTorchicHearth')
+            hearth_debit=combat_native('NativeTorchicHearthDebit')
+            hearth_heat=combat_native('NativeTorchicHeat')
+            if not combat_calls(combat_method(hearth,'cast'),{'method_26835:':1,'NativeTorchicHeat.armHearth:':1},('SouthernDirectCooldownLedger.reserve:','Method exactRatio:'),('method_5643:','method_5859:')) or not combat_calls(combat_method(hearth,'remove'),{'method_6202:':1},('Method exactRatio:',)) or not combat_calls(combat_method(hearth_debit,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1}) or not combat_calls(combat_method(hearth_heat,'completePeck'),{'NativeChargeWindow.preserve:':1,'NativeWildDamageEvidence$Evidence.confirmedTarget:':1}) or not combat_calls(combat_method(southern_writer,'cast'),{'NativeTorchicHeat.startPeck:':1,'NativeTorchicHeat.completePeck:':1,'NativeTorchicHeat.earn:':1}) or 'F084_HEARTH_STANCE' not in southern_dispatch or 'NativeTorchicHearthDebit' not in southern_dispatch:
+                raise ValueError('F084 exact native Hearth movement penalty, mitigation and one stationary Peck Heat preservation drift')
+            warrior_transform['torchicHearthStanceMounted']=False
             warrior_transform['parasNativeMyceliumClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeParasMyceliumTest'],cwd=root,text=True,timeout=15).strip()
             paras_mycelium=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
                 'origins.partybond.root.NativeParasMycelium'],text=True,timeout=15)
@@ -2128,9 +2139,14 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             houndour_pen=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeHoundourPen'],text=True,timeout=15)
             houndour_entry=combat_method(houndour_pen,'entry')
             houndour_voice=combat_method(houndour_pen,'voice')
-            if not combat_calls(houndour_pen,{'method_5643:':2,'NativeWildDamageEvidence.settle:':2},('method_14166:',)) or not combat_calls(houndour_entry,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1},('NativePackCueObservation.directSource:',),('NativeStage33ClassPaceBank.apply:',)) or not combat_calls(houndour_voice,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeStage33ClassPaceBank.apply:':1,'voiceSettled:':1,'Method clearPen:':1,'retainVoicePace:':3},('SouthernDirectCooldownLedger.reserve:','NativePackCueObservation.directSource:'),('NativeF023SlowLeaseBank.apply:','HoundourPackCueWindow.')) or not combat_calls(combat_method(houndour_pen,'cast'),{'Method voice:':1},(),('method_5643:',)):
+            if not combat_calls(houndour_pen,{'method_5643:':3,'NativeWildDamageEvidence.settle:':3},('method_14166:',)) or not combat_calls(houndour_entry,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1},('NativePackCueObservation.directSource:',),('NativeStage33ClassPaceBank.apply:',)) or not combat_calls(houndour_voice,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeStage33ClassPaceBank.apply:':1,'voiceSettled:':1,'Method clearPen:':1,'retainVoicePace:':3},('SouthernDirectCooldownLedger.reserve:','NativePackCueObservation.directSource:'),('NativeF023SlowLeaseBank.apply:','HoundourPackCueWindow.')) or not combat_calls(combat_method(houndour_pen,'cast'),{'Method voice:':1},(),('method_5643:',)):
                 raise ValueError('F075 original exact Dusk sweep/Fire/slow and separate Gathering Voice/Dark/pace/consume custody drift')
             warrior_transform['houndourGatheringVoiceMounted']=False
+            fence=combat_method(houndour_pen,'fence')
+            fence_bank=combat_native('NativeFenceInterruptBank')
+            if not combat_calls(fence,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeFenceInterruptBank.arm:':1,'NativeFenceInterruptBank.canArm:':1},('NativePackCueObservation.directSource:','SouthernDirectCooldownLedger.reserve:','NativeHoundourPen$FenceHit'),('NativeStage33ClassPaceBank.apply:','NativeF023SlowLeaseBank.apply:')) or not combat_calls(combat_method(fence_bank,'arm'),{'NativeHoundourPen$FenceHit.exact:':1,'Method eligible:':1},('exactManagedCast:',)) or not combat_calls(combat_method(fence_bank,'admit'),{'Method eligible:':1},('exactManagedCast:',)) or not combat_calls(combat_method(fence_bank,'claimDue'),{'exactManagedCast:':1},('INTERRUPTED','DUE')):
+                raise ValueError('F075 exact Fence line damage and owner-bound managed interrupt scheduling drift')
+            warrior_transform['houndourFenceFlareMounted']=False
             warrior_transform['houndourNativePenMounted']=False
             # Independently test all later source-only closed candidates, not a gameplay claim.
             for key,test in (
@@ -2171,6 +2187,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['petililSproutStepMounted']=False
             warrior_transform['whiteSealApplicationMounted']=False
             warrior_transform['southernPaceStepMounted']=False
+            scent_direct=combat_native('NativeSouthernDirect')
+            scheduler=combat_native('PrivateCombatInputScheduler')
+            bound_handler=combat_native('PrivateNativeCombatInputGate$BoundHandler')
+            if not combat_calls(combat_method(pace_step,'finish'),{'NativeSouthernDirect.armWatchfire:':1,'watchfireObserved:':1},('NativeSouthernPaceStep$WatchfireMotion.current:',)) or not combat_calls(combat_method(scent_direct,'armWatchfire'),{'NativeSouthernPaceStep$WatchfireMotion.current:':2,'NativeBeldumPolarity.nearest:':2,'NativeHoothootDreamEater.intersects:':1},('Method stillScent:','Method ray:'),('method_5643:','method_5859:')) or not combat_calls(combat_method(scent_direct,'cast'),{'Method scentWindup:':1,'PrivateCombatInputScheduler$Cue.due:':1,'PrivateCombatInputScheduler$Cue.start:':1}) or not combat_calls(combat_method(bound_handler,'windup'),{'NativeSouthernDirect.previewScent:':1}) or not combat_calls(combat_method(scheduler,'stage'),{'PrivateCombatInputScheduler$Handler.windup:':1}):
+                raise ValueError('F073 Watchfire exact movement/Scent visibility and constrained shared scheduler 3/5t preparation drift')
+            warrior_transform['growlitheWatchfireMounted']=False
             warrior_transform['southernOrdinaryBasicWeakenMounted']=False
             warrior_transform['southernDashStrikeMounted']=False
 

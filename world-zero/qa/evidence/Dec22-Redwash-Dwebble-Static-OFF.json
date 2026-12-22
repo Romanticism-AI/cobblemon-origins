@@ -1,0 +1,570 @@
+{
+  "actualBboxRecheckRequired": true,
+  "actualConservativeBodyHeight": 0.7,
+  "actualConservativeBodyWidth": 0.9,
+  "actualDryRoofColumns": 25,
+  "canonical": {
+    "district": "Redwash Quarry",
+    "family": "F069",
+    "level": "5",
+    "niche": "Loose stone and dry cave apron",
+    "realm": "Moltres",
+    "source": "proposal",
+    "temperament": "defensive"
+  },
+  "canonicalApproval": "agent_reviewed",
+  "dryBedToExitSteps": 16,
+  "dryObserverToExitSteps": 9,
+  "exactBodyAndSupport": [
+    [
+      [
+        -1405,
+        122,
+        550
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1405,
+        122,
+        551
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        -1405,
+        122,
+        552
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1405,
+        123,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1405,
+        123,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1405,
+        123,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1405,
+        124,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1405,
+        124,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1405,
+        124,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        122,
+        550
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        -1404,
+        122,
+        551
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        -1404,
+        122,
+        552
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1404,
+        123,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        123,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        123,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        124,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        124,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1404,
+        124,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        122,
+        550
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        -1403,
+        122,
+        551
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1403,
+        122,
+        552
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1403,
+        123,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        123,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        123,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        124,
+        550
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        124,
+        551
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ],
+    [
+      [
+        -1403,
+        124,
+        552
+      ],
+      {
+        "Name": "minecraft:air"
+      }
+    ]
+  ],
+  "exitFeet": [
+    -1391,
+    123,
+    548
+  ],
+  "family": "F069",
+  "feetCenter": [
+    -1403.5,
+    123,
+    551.5
+  ],
+  "geometry": "ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5",
+  "nativeBehaviorApproved": false,
+  "nativeSpeciesSha256": "c13f36af88d1d82ac1e21e47c0c4ab944a74c465b0e690d34ae2d47e4889c7d4",
+  "observerFeet": [
+    -1398,
+    123,
+    550
+  ],
+  "originalObserverBlockedSampledRay": true,
+  "raySamplingOnly": true,
+  "regionalMilestoneRequirement": 3,
+  "roofRaw": [
+    [
+      [
+        -1406,
+        127,
+        549
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1406,
+        127,
+        550
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1406,
+        127,
+        551
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1406,
+        126,
+        552
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1406,
+        125,
+        553
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1405,
+        127,
+        549
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1405,
+        127,
+        550
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1405,
+        127,
+        551
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1405,
+        126,
+        552
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1405,
+        125,
+        553
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1404,
+        127,
+        549
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1404,
+        127,
+        550
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1404,
+        127,
+        551
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1404,
+        126,
+        552
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1404,
+        125,
+        553
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1403,
+        127,
+        549
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1403,
+        127,
+        550
+      ],
+      {
+        "Name": "minecraft:tuff"
+      }
+    ],
+    [
+      [
+        -1403,
+        127,
+        551
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1403,
+        126,
+        552
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1403,
+        125,
+        553
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1402,
+        125,
+        549
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1402,
+        125,
+        550
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1402,
+        127,
+        551
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1402,
+        126,
+        552
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ],
+    [
+      [
+        -1402,
+        125,
+        553
+      ],
+      {
+        "Name": "minecraft:basalt"
+      }
+    ]
+  ],
+  "runtimeActivated": false,
+  "sampledEyeDistance": 6.2,
+  "schema": "origins/redwash-dwebble-static-candidate/1",
+  "species": "Dwebble",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

@@ -1,0 +1,132 @@
+package origins.fishing;
+import com.google.gson.*;
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity;
+import java.util.*;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.nio.ByteBuffer;
+import java.nio.file.*;
+import java.nio.channels.FileChannel;
+import java.nio.file.attribute.BasicFileAttributes;
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import net.minecraft.*;
+/** Opaque exact native READY and actual post-discard F005 spawn proofs. OFF. */
+final class Stage33FishingNativeProof{
+ static final String STAGE=FinalMeltwaterPhysicalReview.STAGE,GEOMETRY=FinalMeltwaterPhysicalReview.GEOMETRY,PACKSET="27f7a1e54471d5f8c13b428e946c6a40fc538e920029bba175592ddf6af1f4bc",PHYSICAL="c545c9ef5039c9072570f201faf80d2f9d07ed86c568ec42166da2cce3152168",SITE="lower-meltwater-pocket",READY="origins/stage33-native-fishing-ready/1",SPAWN="origins/stage33-native-fishing-spawn/1",ENTITY="origins/stage33-native-fishing-entity-save/1",EMPTY="origins/stage33-native-fishing-known-empty/1";
+ private static final String ACTIVE_RUNTIME=null;
+ record Seat(UUID owner,UUID world,UUID deployment,UUID session,UUID nonce,UUID bobber,String leaseSha,String cueSha,String runtime){}
+ interface Host extends FinalMeltwaterPhysicalReview.Custody{
+  Seat exactCurrentReady(class_3218 w,class_3222 p,class_1536 hook,PrivateMeltwaterLeaseService.Frame frame);
+  boolean exactDurableReadyLease(class_3218 w,Seat seat,PrivateMeltwaterLeaseService.Frame frame);
+  boolean exactGlobalFreshEntityIdentity(class_3218 w,Seat seat,PokemonEntity entity);
+ }
+ static boolean uuid(UUID id){return id!=null&&(id.getMostSignificantBits()!=0||id.getLeastSignificantBits()!=0);}
+ static boolean sh(String s){return s!=null&&s.matches("[0-9a-f]{64}")&&!s.equals("0".repeat(64));}
+ static String sha(byte[] data){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(data));}catch(Exception e){throw new IllegalStateException(e);}}
+ static byte[] json(Map<String,Object> map){return new GsonBuilder().disableHtmlEscaping().serializeNulls().create().toJson(new TreeMap<>(map)).getBytes(StandardCharsets.US_ASCII);}
+ static byte[] sign(String schema,byte[] raw,byte[] key)throws Exception{if(key==null||key.length!=32||Arrays.equals(key,new byte[32]))throw new IllegalArgumentException("independent native fishing proof key");var mac=Mac.getInstance("HmacSHA256");mac.init(new SecretKeySpec(key,"HmacSHA256"));mac.update((schema+"\0").getBytes(StandardCharsets.US_ASCII));return mac.doFinal(raw);}
+ static String rod(class_1799 item,class_5455 reg){if(item==null||item.method_7960()||item.method_7947()!=1||!item.method_31574(class_1802.field_8378))return null;try{var tag=class_1799.field_24671.encodeStart(reg.method_57093(class_2509.field_11560),item.method_46651(1)).getOrThrow();return sha(("origins/iceglass-native-unit/1\n"+tag.toString()).getBytes(StandardCharsets.UTF_8));}catch(RuntimeException|LinkageError failure){return null;}}
+ static final class ReadyToken{
+  private final Seat seat;private final long worldTick;private final int callbackTick;private final String rod;private final class_3222 actor;private final class_1536 hook;private final class_3218 world;
+  private ReadyToken(Seat s,long t,int c,String rod,class_3222 p,class_1536 hook,class_3218 world){seat=s;worldTick=t;callbackTick=c;this.rod=rod;actor=p;this.hook=hook;this.world=world;}
+  private Map<String,Object> identity(String schema){var o=new TreeMap<String,Object>();o.put("schema",schema);o.put("stage",STAGE);o.put("geometry",GEOMETRY);o.put("site",SITE);o.put("source",PHYSICAL);o.put("owner",seat.owner.toString());o.put("world",seat.world.toString());o.put("deployment",seat.deployment.toString());o.put("session",seat.session.toString());o.put("nonce",seat.nonce.toString());o.put("bobber",seat.bobber.toString());return o;}
+  byte[] canonical(){var o=identity(READY);o.put("packset",PACKSET);o.put("root","F005");o.put("world_tick",worldTick);o.put("callback_tick",callbackTick);o.put("rod_digest",rod);o.put("lease_sha",seat.leaseSha);o.put("cue_sha",seat.cueSha);return json(o);}
+  String proofSha(){return sha(canonical());}byte[] seal(byte[] key)throws Exception{return sign(READY,canonical(),key);}
+ }
+ static ReadyToken observe(Host host,class_3218 w,class_3222 p,class_1536 hook,PrivateMeltwaterLeaseService.Frame f){
+  if(host==null||w==null||p==null||hook==null||f==null)return null;
+  try{var server=w.method_8503();if(!server.method_18854()||server.method_30002()!=w||p.method_37908()!=w||hook.method_37908()!=w||p.field_7513!=hook||hook.method_6947()!=p||hook.method_31481()||hook.method_26957()!=null||!hook.method_5799()||!p.method_5805()||!p.method_24828()||!FabricFrostpineReel.onAuthenticatedAdventure(FabricFrostpineReel.exactConnectionField(),p,w)||!FinalMeltwaterPhysicalReview.inspect(w,host))return null;
+   long tick=w.method_8510();int callback=server.method_3780();if(tick<0||tick>Long.MAX_VALUE-601||callback<0||f.world()!=w||f.owner()!=p||f.hook()!=hook||!f.actor().equals(p.method_5667())||!f.bobber().equals(hook.method_5667())||f.tick()!=callback||f.worldTick()!=tick||FrostpineNativeBite.readyFromNative(p,hook)<1||!f.shape())return null;
+   var s=host.exactCurrentReady(w,p,hook,f);if(s==null||!s.owner.equals(p.method_5667())||!s.bobber.equals(hook.method_5667())||!s.deployment.equals(f.deployment())||!s.session.equals(f.admission())||!Arrays.asList(s.owner,s.world,s.deployment,s.session,s.nonce,s.bobber).stream().allMatch(Stage33FishingNativeProof::uuid)||new HashSet<>(List.of(s.owner,s.world,s.deployment,s.session,s.nonce,s.bobber)).size()!=6||!sh(s.leaseSha)||!sh(s.cueSha)||ACTIVE_RUNTIME==null||!ACTIVE_RUNTIME.equals(s.runtime)||!host.exactDurableReadyLease(w,s,f)||!s.equals(host.exactCurrentReady(w,p,hook,f)))return null;
+   var cell=new FrostpineReelGate.Cell((int)Math.floor(hook.method_23317()),(int)Math.floor(hook.method_23318()),(int)Math.floor(hook.method_23321()));if(!FrostpineReelGate.POOL.contains(cell))return null;String rod=rod(p.method_31548().method_5438(p.method_31548().field_7545),w.method_30349());if(!sh(rod))return null;return new ReadyToken(s,tick,callback,rod,p,hook,w);
+  }catch(ReflectiveOperationException|RuntimeException|LinkageError refusal){return null;}
+ }
+ static boolean sameReady(ReadyToken r,F005ManagedHandoff.Offer offer){if(r==null||offer==null)return false;var k=offer.key();return k.world()==r.world&&k.player()==r.actor&&k.hook()==r.hook&&k.actor().equals(r.seat.owner)&&k.bobber().equals(r.seat.bobber)&&k.tick()>=r.callbackTick&&k.tick()-r.callbackTick<=40&&r.world.method_8510()>=r.worldTick&&r.world.method_8510()-r.worldTick<=40&&offer.lease().deployment().equals(r.seat.deployment)&&r.hook.method_31481()&&r.hook.method_35049()==class_1297.class_5529.field_26999&&r.hook.method_6947()==r.actor&&r.actor.field_7513==null;}
+ static final class SpawnToken{
+  private final ReadyToken ready;private final PokemonEntity entity;private final UUID entityId,pokemonId;private final long worldTick;private final int callbackTick;
+  private SpawnToken(ReadyToken r,PokemonEntity e){ready=r;entity=e;entityId=e.method_5667();pokemonId=e.getPokemon().getUuid();worldTick=r.world.method_8510();callbackTick=r.world.method_8503().method_3780();}
+  byte[] canonical(){var o=ready.identity(SPAWN);o.put("root","F005");o.put("species","cobblemon:psyduck");o.put("form","standard");o.put("level",3);o.put("mode","FISHING_WILD_REVIEW_NO_CAPTURE");o.put("ready_sha",ready.proofSha());o.put("lease_sha",ready.seat.leaseSha);o.put("entity",entityId.toString());o.put("pokemon",pokemonId.toString());o.put("world_tick",worldTick);o.put("callback_tick",callbackTick);o.put("ordinary_discard",true);o.put("native_inserted",true);return json(o);}
+  String proofSha(){return sha(canonical());}byte[] seal(byte[] key)throws Exception{return sign(SPAWN,canonical(),key);}
+  PokemonEntity entity(){return entity;}UUID entityId(){return entityId;}UUID pokemonId(){return pokemonId;}ReadyToken ready(){return ready;}long worldTick(){return worldTick;}
+ }
+ static boolean exactSpecimen(class_3218 w,PokemonEntity e){try{var p=e.getPokemon();var species=p.getSpecies();return !e.method_31481()&&e.method_37908()==w&&w.method_14190(e.method_5667())==e&&species!=null&&"cobblemon:psyduck".equals(species.getResourceIdentifier().toString())&&e.getForm()==species.getStandardForm()&&p.getLevel()==3&&e.isUncatchable()&&!e.isBattleClone()&&e.getBattleId()==null&&p.getOwnerUUID()==null&&p.getOriginalTrainer()==null&&uuid(p.getUuid());}catch(RuntimeException|LinkageError refusal){return false;}}
+ static SpawnToken afterActualInsertion(Host host,ReadyToken r,F005ManagedHandoff.Offer offer,PokemonEntity e){
+  if(host==null||e==null||!sameReady(r,offer)||!offer.current()||!r.world.method_8503().method_18854()||!FinalMeltwaterPhysicalReview.inspect(r.world,host)||!exactSpecimen(r.world,e)||e.method_23317()!=FrostpinePsyduckReadiness.X||e.method_23318()!=FrostpinePsyduckReadiness.Y||e.method_23321()!=FrostpinePsyduckReadiness.Z||!MeltwaterF005Spawn.contained(e.method_5829())||!host.exactGlobalFreshEntityIdentity(r.world,r.seat,e))return null;
+  if(new HashSet<>(List.of(r.seat.owner,r.seat.world,r.seat.deployment,r.seat.session,r.seat.nonce,r.seat.bobber,e.method_5667(),e.getPokemon().getUuid())).size()!=8)return null;return new SpawnToken(r,e);
+ }
+ static final class SavedToken{
+  private final SpawnToken spawn;private final long flushTick;private final String file,nbt;
+  private SavedToken(SpawnToken s,long tick,String file,String nbt){spawn=s;flushTick=tick;this.file=file;this.nbt=nbt;}
+  byte[] canonical(){var o=spawn.ready.identity(ENTITY);o.put("species","cobblemon:psyduck");o.put("form","standard");o.put("level",3);o.put("entity",spawn.entityId.toString());o.put("pokemon",spawn.pokemonId.toString());o.put("spawn_sha",spawn.proofSha());o.put("flush_tick",flushTick);o.put("entity_file_sha",file);o.put("entity_nbt_sha",nbt);o.put("presence_verified",true);return json(o);}
+  String proofSha(){return sha(canonical());}byte[] seal(byte[] key)throws Exception{return sign(ENTITY,canonical(),key);}
+ }
+ interface SaveHost{
+  boolean exactNativeEntityStillFrozen(class_3218 world,SpawnToken spawn);
+  Path exactEntityDirectory(class_3218 world);
+  boolean stillFrozen(SaveTicket ticket);
+ }
+ static final class SaveTicket{
+  private final SpawnToken spawn;private final long tick;private final int cx,cz;private final Path directory;private final class_2487 pokemon;private final Thread nativeThread;
+  private SaveTicket(SpawnToken s,long tick,int cx,int cz,Path directory,class_2487 pokemon){spawn=s;this.tick=tick;this.cx=cx;this.cz=cz;this.directory=directory;this.pokemon=pokemon.method_10553();nativeThread=Thread.currentThread();}
+ }
+ static SaveTicket flushExact(SpawnToken spawn,SaveHost host){
+  if(spawn==null||host==null)return null;var w=spawn.ready.world;var e=spawn.entity;
+  try{
+   if(!w.method_8503().method_18854()||!exactSpecimen(w,e)||!spawn.entityId.equals(e.method_5667())||!spawn.pokemonId.equals(e.getPokemon().getUuid())||!host.exactNativeEntityStillFrozen(w,spawn))return null;
+   long tick=w.method_8510();if(tick<spawn.worldTick||tick>spawn.ready.worldTick+80)return null;int cx=(int)Math.floor(e.method_23317())>>4,cz=(int)Math.floor(e.method_23321())>>4;
+   if(cx!=-81||cz!=-28)return null; // exact local source entity chunk only; do not force-load or search arbitrary chunks
+   var directory=host.exactEntityDirectory(w);if(directory==null||!directory.isAbsolute()||!directory.equals(directory.normalize())||!"entities".equals(directory.getFileName().toString()))return null;
+   var nativeTag=e.method_5647(new class_2487());if(!nativeTag.method_10573("Pokemon",10)||nativeTag.method_10573("Tethering",10)||nativeTag.method_10573("BattleId",11))return null;var pokemon=nativeTag.method_10562("Pokemon");
+   w.method_14176(null,true,false); // actual synchronous server entity-manager flush; ordinary autosave not evidence
+   if(!exactSpecimen(w,e)||!host.exactNativeEntityStillFrozen(w,spawn)||w.method_8510()!=tick||((int)Math.floor(e.method_23317())>>4)!=cx||((int)Math.floor(e.method_23321())>>4)!=cz)return null;
+   return new SaveTicket(spawn,tick,cx,cz,directory,pokemon);
+  }catch(RuntimeException|LinkageError refused){return null;}
+ }
+ static SavedToken readback(SaveTicket ticket,SaveHost host)throws Exception{
+  if(ticket==null||host==null||Thread.currentThread()==ticket.nativeThread||!host.stillFrozen(ticket))return null;var dir=ticket.directory;
+  if(!dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
+  Path file=dir.resolve("r."+Math.floorDiv(ticket.cx,32)+"."+Math.floorDiv(ticket.cz,32)+".mca");if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)||!file.toRealPath().equals(file)||!Integer.valueOf(1).equals(Files.getAttribute(file,"unix:nlink",LinkOption.NOFOLLOW_LINKS)))return null;
+  var a=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(a.fileKey()==null||a.size()<8192||a.size()>64L*1024*1024)return null;byte[] bytes;
+  try(var ch=FileChannel.open(file,StandardOpenOption.READ,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){ch.force(true);var b=ByteBuffer.allocate((int)a.size());while(b.hasRemaining())if(ch.read(b)<0)return null;if(ch.size()!=a.size())return null;bytes=b.array();}
+  try(var d=FileChannel.open(dir,StandardOpenOption.READ)){d.force(true);}var b=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(!a.fileKey().equals(b.fileKey())||a.size()!=b.size()||!a.lastModifiedTime().equals(b.lastModifiedTime())||!Arrays.equals(bytes,Files.readAllBytes(file))||!host.stillFrozen(ticket))return null;
+  var found=readImmutableEntity(bytes,file.getFileName(),ticket.cx,ticket.cz,ticket.spawn.entityId,ticket.pokemon);
+  if(found==null||!host.stillFrozen(ticket))return null;return new SavedToken(ticket.spawn,ticket.tick,sha(bytes),sha(found.toString().getBytes(StandardCharsets.UTF_8)));
+ }
+ /** Actual native RegionFile/NBT parser; no native token may be minted here. */
+ static class_2487 readImmutableEntity(byte[] bytes,Path fileName,int cx,int cz,UUID entityId,class_2487 pokemon)throws Exception{
+  if(bytes==null||bytes.length<8192||fileName==null||!fileName.toString().equals("r."+Math.floorDiv(cx,32)+"."+Math.floorDiv(cz,32)+".mca")||!uuid(entityId)||pokemon==null)return null;
+  int i=Math.floorMod(cx,32)+32*Math.floorMod(cz,32);int loc=ByteBuffer.wrap(bytes).getInt(i*4);long offset=4096L*(loc>>>8);if(offset<8192||offset+5>bytes.length||(bytes[(int)offset+4]&128)!=0)return null; // no external .mcc alias
+  var tmp=Files.createTempDirectory("origins-fishing-immutable-entity-");Path copy=tmp.resolve(fileName);class_2487 found=null;
+  try{
+   Files.write(copy,bytes,StandardOpenOption.CREATE_NEW,StandardOpenOption.WRITE);
+   try(var region=new class_2861(new class_9240("origins-fishing-readonly-copy",class_1937.field_25179,"entities"),copy,tmp,false)){
+    var pos=new class_1923(cx,cz);if(!region.method_21879(pos))return null;try(var stream=region.method_21873(pos)){if(stream==null)return null;var root=class_2507.method_10625(stream,class_2505.method_53899(8*1024*1024));if(root.method_10550("DataVersion")!=3955||!root.method_10573("Position",11)||!Arrays.equals(root.method_10561("Position"),new int[]{cx,cz})||!(root.method_10580("Entities") instanceof class_2499 list)||list.size()>4096)return null;
+     for(var n:list){if(!(n instanceof class_2487 m))return null;if(!m.method_25928("UUID")||!entityId.equals(m.method_25926("UUID")))continue;if(found!=null||!"cobblemon:pokemon".equals(m.method_10558("id"))||!m.method_10573("Pokemon",10)||m.method_10573("BattleId",11)||m.method_10573("Tethering",10)||!pokemon.equals(m.method_10562("Pokemon")))return null;found=m;}
+    }
+   }
+   return found;
+  }finally{Files.deleteIfExists(copy);Files.deleteIfExists(tmp);}
+ }
+ static final class EmptyObservation{
+  private final ReadyToken ready;private final long tick;private final int callback;private final UUID disposed;
+  private EmptyObservation(ReadyToken r,PokemonEntity entity){ready=r;tick=r.world.method_8510();callback=r.world.method_8503().method_3780();disposed=entity==null?new UUID(0,0):entity.method_5667();}
+  UUID bobber(){return ready.seat.bobber;}UUID disposed(){return disposed;}long tick(){return tick;}
+ }
+ static final class EmptyToken{
+  private final EmptyObservation observation;private final String terminalSha;
+  private EmptyToken(EmptyObservation o,String terminal){observation=o;terminalSha=terminal;}
+  byte[] canonical(){var r=observation.ready;var o=r.identity(EMPTY);o.put("ready_sha",r.proofSha());o.put("lease_sha",r.seat.leaseSha);o.put("world_tick",observation.tick);o.put("callback_tick",observation.callback);o.put("original_discard",true);o.put("durable_empty_site",true);o.put("definitely_no_live_specimen",true);o.put("terminal_sha",terminalSha);return json(o);}
+  byte[] seal(byte[] key)throws Exception{return sign(EMPTY,canonical(),key);}
+ }
+ static EmptyObservation observeEmpty(ReadyToken r,F005ManagedHandoff.Offer offer,PokemonEntity entity){
+  if(!sameReady(r,offer)||!offer.current()||!r.world.method_8503().method_18854()||entity!=null&&(!entity.method_31481()||r.world.method_14190(entity.method_5667())!=null))return null;
+  return new EmptyObservation(r,entity);
+ }
+ interface EmptyHost{String exactDurableKnownEmptySite(EmptyObservation observation);}
+ /** Worker-side durable terminal join; never call game-state APIs from this method. */
+ static EmptyToken settleEmpty(EmptyObservation observation,EmptyHost host){
+  if(observation==null||host==null)return null;String terminal=host.exactDurableKnownEmptySite(observation);return sh(terminal)?new EmptyToken(observation,terminal):null;
+ }
+ private Stage33FishingNativeProof(){}
+}

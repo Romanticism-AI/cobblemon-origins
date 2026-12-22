@@ -10,7 +10,7 @@ async function run(browser,size,shot){
  assert.equal(await page.evaluate(()=>DATA.access.filter(p=>p.slot&&p.realm==='articuno').length),24);
  assert.match(await page.locator('#coverage').textContent(),process.env.EXPECT_NEUTRAL==='1'?/13\.154\.941/:process.env.EXPECT_MACRO==='1'?/12\.720\.209/:/4\.216\.0[0-9]{2}/);
  assert.equal(await page.evaluate(()=>DATA.newWalkDestinations),18);
- assert.equal(await page.evaluate(()=>DATA.geometrySourceWater),228);
+ assert.equal(await page.evaluate(()=>DATA.geometrySourceWater),process.env.EXPECT_WATER==='1'?1987:228);
  assert.match(await page.locator('#visible').textContent(),/72 hunt beds/);
  await page.getByRole('button',{name:'Articuno',exact:true}).click();
  assert.match(await page.locator('#visible').textContent(),/24 hunt beds/);
@@ -41,6 +41,16 @@ async function run(browser,size,shot){
   assert.match(await page.locator('#distribution').textContent(),/Archive/);
   await page.locator('#search').fill('Northern Terrace');assert.equal(await page.locator('.node').count(),1);
   await page.locator('.node').first().click();assert.match(await page.locator('#selectedDetail').textContent(),/125 dry steps/);
+  await page.locator('#search').fill('');await page.getByRole('button',{name:'Restablecer',exact:true}).click();
+ }
+ if(process.env.EXPECT_WATER==='1'){
+  await page.locator('#search').fill('Redwash Mineral Spring');assert.equal(await page.locator('.node').count(),1);
+  await page.locator('.node').first().click();assert.match(await page.locator('#selectedDetail').textContent(),/Psyduck Lv 4/);
+  await page.locator('#search').fill('');await page.getByRole('button',{name:'Restablecer',exact:true}).click();
+ }
+ if(process.env.EXPECT_WOODLAND==='1'){
+  await page.locator('#search').fill('Rimeglass Firwood');assert.equal(await page.locator('.node').count(),1);
+  await page.locator('.node').first().click();assert.match(await page.locator('#selectedDetail').textContent(),/native custom trees/);
   await page.locator('#search').fill('');await page.getByRole('button',{name:'Restablecer',exact:true}).click();
  }
  await page.getByRole('button',{name:'Resources',exact:true}).click();
