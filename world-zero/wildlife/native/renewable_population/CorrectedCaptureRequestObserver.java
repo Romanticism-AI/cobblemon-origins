@@ -30,7 +30,7 @@ public final class CorrectedCaptureRequestObserver implements AutoCloseable {
  private record Pending(Choice choice,class_7472 packet,long tick,int serverTick){}
  private static CorrectedCaptureRequestObserver active;private static boolean mountedOnce;
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final CorrectedOrdinarySiteCatalog catalog;private final SecretKey key;private final Host host;private final Field transport;
- private final Map<UUID,Long> debounced=new HashMap<>();private Pending pending;private boolean closed;
+ private final Map<UUID,Long> debounced=new HashMap<>();private final Map<UUID,Request> issued=new HashMap<>();private Pending pending;private boolean closed;
  private CorrectedCaptureRequestObserver(MinecraftServer s,class_3218 w,CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog c,SecretKey key,Host h,Field transport){server=s;world=w;this.scope=scope;catalog=c;this.key=key;host=h;this.transport=transport;}
  public static synchronized CorrectedCaptureRequestObserver arm(boolean explicit,MinecraftServer server,class_3218 world,CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog catalog,SecretKey key,String keyPin,Host host){
   try{if(!explicit||mountedOnce||active!=null||server==null||world==null||scope==null||!scope.exact()||catalog==null||catalog.slots().size()!=40||host==null||!FiftyRegionalAdmission.runtime(server,world)||server.method_3788()!=0||!Mounted.class.isAssignableFrom(class_3244.class)||!ModeCaptureSpawnProof.key(key)||!ModeCaptureSpawnProof.serial(key.getEncoded()).equals(keyPin)||!host.current(scope,server,world,world.method_8510()))return null;
@@ -42,7 +42,7 @@ public final class CorrectedCaptureRequestObserver implements AutoCloseable {
  private boolean available(class_2168 src){try{return live()&&src!=null&&src.method_9211()==server&&src.method_9225()==world&&src.method_9228() instanceof class_3222 p&&p.field_13987!=null&&p.method_45163()!=null&&FiftyRegionalAdmission.actor(server,world,p,p.method_45163(),(class_2535)transport.get(p.field_13987));}catch(Exception denied){return false;}}
  private Choice choice(class_3222 p)throws Exception{
   if(!live()||p==null||p.field_13987==null||p.method_45163()==null||CorrectedCaptureSpawnHost.knownActor(server,p))return null;
-  long t=world.method_8510();if(debounced.getOrDefault(p.method_5667(),Long.MIN_VALUE)>t-40)return null;var h=p.field_13987;var ses=p.method_45163();var ch=(class_2535)transport.get(h);
+  long t=world.method_8510();if(debounced.getOrDefault(p.method_5667(),Long.MIN_VALUE)>t-80)return null;var h=p.field_13987;var ses=p.method_45163();var ch=(class_2535)transport.get(h);
   if(!FiftyRegionalAdmission.actor(server,world,p,ses,ch))return null;var inv=p.method_31548();int selected=inv.field_7545;if(selected<0||selected>8)return null;var stack=inv.method_5438(selected);String f=CorrectedCaptureBallFingerprint.fingerprint(stack,world.method_30349());if(!MODE_UNIT.equals(f)||stack.method_7947()<1)return null;
   var frame=host.control(scope,t);if(frame==null||!frame.current(scope,t))return null;Choice chosen=null;
   for(var slot:catalog.slots()){
@@ -62,9 +62,11 @@ public final class CorrectedCaptureRequestObserver implements AutoCloseable {
   if(!live()||pending==null||cmd==null)return 0;var p=pending;pending=null;var old=p.choice();var actor=old.actor();
   try{var source=cmd.getSource();var now=world.method_8510();if(source.method_9211()!=server||source.method_9225()!=world||source.method_9228()!=actor||!COMMAND.equals(cmd.getInput())||!COMMAND.equals(p.packet().comp_808())||now!=p.tick()||server.method_3780()!=p.serverTick())return 0;
    var q=choice(actor);if(q==null||q.site()!=old.site()||q.generation()!=old.generation()||!q.gate().equals(old.gate())||q.handler()!=old.handler()||q.channel()!=old.channel()||q.session()!=old.session()||q.selectedStack()!=old.selectedStack()||q.selected()!=old.selected()||q.count()!=old.count()||!q.fingerprint().equals(old.fingerprint()))return 0;
-   long t=world.method_8510();debounced.entrySet().removeIf(e->t-e.getValue()>1200);if(debounced.size()>=200&&!debounced.containsKey(actor.method_5667()))return 0;
-   var request=new Request(scope,q,UUID.randomUUID(),t,key);if(!host.request(request))return 0;debounced.put(actor.method_5667(),t);actor.method_7353(class_2561.method_43470("Capture encounter requested. Stay on the observation path with your Poké Ball selected."),true);return 1;
+   long t=world.method_8510();debounced.entrySet().removeIf(e->t-e.getValue()>1200);issued.entrySet().removeIf(e->t-(Long)e.getValue().fields().get("observed")>80);if(debounced.size()>=200&&!debounced.containsKey(actor.method_5667()))return 0;
+   var request=new Request(scope,q,UUID.randomUUID(),t,key);if(!host.request(request))return 0;debounced.put(actor.method_5667(),t);issued.put(actor.method_5667(),request);actor.method_7353(class_2561.method_43470("Capture encounter requested. Stay on the observation path with your Poké Ball selected."),true);return 1;
   }catch(Exception|LinkageError denied){return 0;}
  }
- @Override public void close(){if(server.method_18854()){closed=true;pending=null;active=null;debounced.clear();}}
+ public boolean exactAck(CorrectedCaptureRequestAck ack,class_3222 actor,long now){return live()&&ack!=null&&actor!=null&&ack.actor().equals(actor.method_5667())&&actor.method_45163()!=null&&ack.session().equals(actor.method_45163().comp_1085())&&ack.matches(issued.get(actor.method_5667()),now);}
+ public boolean consumeAck(CorrectedCaptureRequestAck ack,class_3222 actor,long now){if(!exactAck(ack,actor,now))return false;return issued.remove(actor.method_5667())!=null;}
+ @Override public void close(){if(server.method_18854()){closed=true;pending=null;active=null;debounced.clear();issued.clear();}}
 }
