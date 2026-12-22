@@ -129,9 +129,9 @@ class Test(unittest.TestCase):
     self.assertFalse(q['recoverAbsent'])
     for kind,data in (('PARTY',clear_party),('PC',pc())):
      s=dict(schema=CLEAR_STORE,scope=ledger.scope,slot=slot,generation=1,actor=X(1),entity=X(500),pokemon=X(501),session=X(3),nonce=X(910),permitSha=digest(permit),clearTick=536,location='PARTY',store=kind,presence='PRESENT_CLEARED' if kind=='PARTY' else 'ABSENT',serializedPrimarySha=digest(data));raw=canonical(s);receipt('CUSTODY_CLEAR_STORE',raw,hmac.digest(K(183),raw,'sha256'),537)
+    ep.write_bytes(before)
     with self.assertRaises(ValueError):custody.complete(slot,1,live,d/'still-marked',stageRaw,stageTag,537)
     self.assertTrue(capture.pending_owned(X(501),537))
-    ep.write_bytes(before)
     (live/'pokemon/playerpartystore'/U(1)[:2]/(U(1)+'.dat')).write_bytes(clear_party)
     clearance=custody.complete(slot,1,live,d/'clear-export',stageRaw,stageTag,537)
     self.assertEqual(clearance['outcome'],'ACTUAL_MARKER_FREE_NATIVE_OWNED_DURABLE');self.assertFalse(capture.pending_owned(X(501),537));self.assertEqual(auth(*custody.ack(slot,1,538),K(184),CLEAR_ACK)['nonce'],X(910))
