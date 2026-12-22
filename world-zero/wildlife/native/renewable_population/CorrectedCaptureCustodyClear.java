@@ -28,7 +28,7 @@ public final class CorrectedCaptureCustodyClear {
   void completed(Token q);
   void uncertain(Permit q);
  }
- private record Pending(Permit permit,String permitSha,long clearTick,String location,Object adapter,SecretKey key,Consumer<Token> callback){}
+ private record Pending(Permit permit,CorrectedOrdinarySiteCatalog.Site site,String permitSha,long clearTick,String location,Object adapter,SecretKey key,Consumer<Token> callback){}
  private static final Map<UUID,Pending> PENDING=new ConcurrentHashMap<>();
  private static final StackWalker WALK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
  private CorrectedCaptureCustodyClear(){}
@@ -39,9 +39,9 @@ public final class CorrectedCaptureCustodyClear {
   public Map<String,Object> fields(){return fields;}
   public byte[] seal(SecretKey k)throws Exception{if(!ModeCaptureSpawnProof.key(k)||!java.security.MessageDigest.isEqual(key,k.getEncoded()))throw new IllegalArgumentException("exact independent clear storage signer");return ModeCaptureSpawnProof.mac(k,payload());}
  }
- public static boolean clear(Permit q,class_3218 w,class_3222 p,SecretKey permitKey,SecretKey storeKey,Host host){
+ public static boolean clear(Permit q,CorrectedOrdinarySiteCatalog.Site site,class_3218 w,class_3222 p,SecretKey permitKey,SecretKey storeKey,Host host){
   boolean changed=false;try{
-   if(q==null||w==null||p==null||host==null||!w.method_8503().method_18854()||p.method_37908()!=w||p.method_45163()==null||!q.currentSession().equals(p.method_45163().comp_1085())||!q.seat().actor().equals(p.method_5667())||!ModeCaptureSpawnProof.distinct(permitKey,storeKey)||!q.exact(w.method_8510(),permitKey)||!host.current(q,w,p,w.method_8510())||!CorrectedCaptureOnlineStoreWitness.transformed())return false;
+   if(q==null||site==null||!site.slot().equals(q.seat().slot())||!site.species().equals(q.species())||site.level()!=q.level()||w==null||p==null||host==null||!w.method_8503().method_18854()||p.method_37908()!=w||p.method_45163()==null||!q.currentSession().equals(p.method_45163().comp_1085())||!q.seat().actor().equals(p.method_5667())||!ModeCaptureSpawnProof.distinct(permitKey,storeKey)||!q.exact(w.method_8510(),permitKey)||!host.current(q,w,p,w.method_8510())||!CorrectedCaptureOnlineStoreWitness.transformed())return false;
    var actor=q.seat().actor();var manager=Cobblemon.INSTANCE.getStorage();var stores=NativeOwnedStorageWitness.cached(manager,actor);
    var first=NativeOwnedStorageWitness.inspectOwned(manager,p,null,actor,q.seat().pokemon(),q.species()).orElse(null);var second=NativeOwnedStorageWitness.inspectOwned(manager,p,null,actor,q.seat().pokemon(),q.species()).orElse(null);
    if(stores==null||!stores.same(NativeOwnedStorageWitness.cached(manager,actor))||!NativeOwnedStorageWitness.sameOwned(first,second)||!NativeOwnedStorageWitness.exactCaptured(first,actor,q.level(),q.seat().ballItem()))return false;
@@ -49,7 +49,7 @@ public final class CorrectedCaptureCustodyClear {
    if(mon==null||mon.getEntity()!=null&&mon.getEntity().method_5805()||!host.current(q,w,p,w.method_8510()))return false;
    var factory=(FileBackedPokemonStoreFactory<?>)stores.factory();var f=FileBackedPokemonStoreFactory.class.getDeclaredField("adapter");if(!f.trySetAccessible())return false;var adapter=f.get(factory);if(adapter==null||adapter.getClass()!=NBTStoreAdapter.class)return false;
    long tick=w.method_8510();var prior=PENDING.get(actor);if(prior!=null&&(prior.permit().nonce().equals(q.nonce())||tick-prior.clearTick()<100))return false;
-   var pending=new Pending(q,ModeCaptureSpawnProof.serial(q.payload()),tick,first.location().name(),adapter,storeKey,host::completed);
+   var pending=new Pending(q,site,ModeCaptureSpawnProof.serial(q.payload()),tick,first.location().name(),adapter,storeKey,host::completed);
    if(!CorrectedCaptureCustodyMarker.clear(mon,q.seat(),q.preparedSha(),q.recoverAbsent()))return false;changed=true;PENDING.put(actor,pending);
    var after=NativeOwnedStorageWitness.inspectOwned(manager,p,mon,actor,q.seat().pokemon(),q.species()).orElse(null);
    if(!NativeOwnedStorageWitness.sameOwned(first,after)||!NativeOwnedStorageWitness.exactCaptured(after,actor,q.level(),q.seat().ballItem())||CorrectedCaptureCustodyMarker.present(mon)||!host.current(q,w,p,tick))throw new IllegalStateException("actual custody clear readback failed");
@@ -66,7 +66,7 @@ public final class CorrectedCaptureCustodyClear {
  public static void completed(Object adapter,Class<?> store,UUID owner,Object detached){
   if(adapter==null||adapter.getClass()!=NBTStoreAdapter.class||owner==null||!(detached instanceof class_2487 n)||!actualSavePath())return;
   var q=PENDING.get(owner);if(q==null||q.adapter()!=adapter)return;try{
-   var p=q.permit();var slot=p.seat().slot();var site=new CorrectedOrdinarySiteCatalog.Site(slot,"F000",p.species(),"Articuno",p.level(),"a".repeat(64),"b".repeat(64),"c".repeat(64),"d".repeat(64),0,0,0,1,1,1,1,1,100,200,"any",0,List.of(),List.of());
+   var p=q.permit();var site=q.site();
    String label=store==PlayerPartyStore.class?"PARTY":store==PCStore.class?"PC":null;if(label==null)return;
    String presence=CorrectedCaptureOnlineStoreWitness.presence(n,label,p.seat(),site,q.location());if(presence==null||!markerAbsent(n,label,p.seat().pokemon()))return;
    var out=new ByteArrayOutputStream();class_2507.method_10634(n,out);var bytes=out.toByteArray();if(bytes.length==0||bytes.length>24_000_000||PENDING.get(owner)!=q)return;
