@@ -1,0 +1,26 @@
+{
+  "boardSha": "1faba95552a23f403a84502634c87c189fda0927ee42efa5da4c7032724ee798",
+  "reviewOnly": true,
+  "schema": "origins/quarry-float-art-v4-receipt/1",
+  "sourceSha": "0da599711f44a00310c776ef8be03b809403d569dc5aec89e655c1adcad8b674",
+  "studies": [
+    {
+      "active": false,
+      "identity": "origins_signature:f046/quarry_knuckles",
+      "judgment": "PREFER 32 FOR NEXT REVIEW / KEEP OLD SELECTED",
+      "new16Sha": "e765f5cf223f921c1c21de93ec1f7186ab8c3ee77e289ec936dd0747db4c2d99",
+      "new32Sha": "b8076e0c3937a9f154686455ebb43cb55d8b5beae8515963a9556bde3a1b0a58",
+      "priorHeldSha": "a55369868d8d2c5a632b1a0c76d2f00a467415c0757ce7d8e87d32ca3569d33d",
+      "reason": "Prior held pair reads two separated tiny fists. Large overlapping lead stone-backed gauntlet, smaller rear gauntlet, explicit thumb, grouped knuckles and leather cuffs; 16 source is a distinct hand drawing and remains less clear."
+    },
+    {
+      "active": false,
+      "identity": "origins:drop_f009_float_sac",
+      "judgment": "PREFER 32 FOR NEXT REVIEW / KEEP OLD SELECTED",
+      "new16Sha": "a8c7c2f7b474643d95c39892eda244afa6cfed85d3a62c4f626aa3babc8831df",
+      "new32Sha": "14d15db6f8aecfd15d7d55314305e6627fe9a7fd11c32eac106a6f5db8d7e1d0",
+      "priorHeldSha": "410bc864b0ccf0873003dd2580f97d71cc808807028b9dccb01379be752dbd11",
+      "reason": "Prior held oval resembles cooked meat. Near-round inflated golden membrane, broad light transmitted panel and pinched tissue duct; no crimson flesh, flask cap or metal accessory. 16 remains more abstract."
+    }
+  ]
+}
