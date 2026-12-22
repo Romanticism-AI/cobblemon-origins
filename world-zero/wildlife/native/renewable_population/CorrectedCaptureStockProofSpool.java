@@ -25,6 +25,6 @@ public final class CorrectedCaptureStockProofSpool implements CorrectedCaptureRu
   var body=new JsonObject();body.addProperty("returned",proof.returned());body.addProperty("raw",HexFormat.of().formatHex(proof.raw()));body.addProperty("tag",HexFormat.of().formatHex(proof.tag()));var envelope=new JsonArray();envelope.add(DOMAIN);envelope.add(body);
   byte[] bytes=CorrectedCaptureBallFingerprint.canonical(envelope).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
   if(bytes.length>8192)return false;
-  RenewableNativeReceiptSpool.publishModeV2Exact(root,FiftyRegionalAdmission.hex(actual.nonce()),bytes);return current();
+  RenewableNativeReceiptSpool.publishModeV2Exact(root,ModeCaptureSpawnProof.serial(("origins-corrected-stock-proof/"+actual.nonce()).getBytes(java.nio.charset.StandardCharsets.US_ASCII)),bytes);return current();
  }
 }
