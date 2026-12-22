@@ -134,7 +134,7 @@ class Test(unittest.TestCase):
     mr.update(pickupTick=startTick+1,beforeInventory=drop['modeBefore'],afterInventory=drop['modeAfter'],outcome='MISSED_NATIVE_RETURN_PICKUP');mraw,mt=wrap(MISS,mr,keys['miss'])
     row,ro,_=returns.row(return_plan);host.state=ro.after
     save=returns.save_fields(return_plan,ro,digest(mraw),startTick+1,startTick+2);host.return_wire=stock.sign(RETURN_SAVE,dict(save,nativeFileSha=H(1200)),K(187));receipt('MISS',mraw,mt,startTick+2)
-    pr,pt=capture.miss_permit(slot,1,startTick+2);pv=auth(pr,pt,keys['permit'],MREMOVE)
+    pr,pt=capture.miss_permit(slot,1,return_plan,startTick+2);pv=auth(pr,pt,keys['permit'],MREMOVE)
     terminalSerial=pv['terminalSerial'];terminalTick=startTick+1;flushTick=startTick+4;reviewTick=startTick+5
     removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=MREMOVED,terminalSerial=terminalSerial,observedTick=startTick+3,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1',seat,terminalSerial,startTick+3,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
     raw=canonical(removed);receipt('REMOVAL',raw,hmac.digest(keys['removal'],raw,'sha256'),startTick+3)
