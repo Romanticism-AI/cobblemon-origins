@@ -15,7 +15,6 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public interface Profiles{
   boolean ready(CorrectedOriginScope scope,MinecraftServer server,class_3218 world);
   CorrectedCaptureActorGate.Profile currentNativeProfile(class_3222 actor,long tick);
-  CorrectedCaptureActorGate signedRegionalGate(class_3222 actor,long tick);
   default void joined(class_3222 actor){}
   default void left(class_3222 actor){}
  }
@@ -38,7 +37,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public List<CorrectedCaptureNativeSaveBoundary.Pending> pending(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.pending():List.of();}
  public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,long t){
   if(!current(sc,server,world,t)||actor==null||active==null||!economy.actorReady(actor,active))return null;
-  var p=profiles.currentNativeProfile(actor,t);var g=profiles.signedRegionalGate(actor,t);return g==null?null:g.gate(sc,server,world,actor,p,site,t);
+  var p=profiles.currentNativeProfile(actor,t);var b=bundle(t);var g=b==null?null:b.actorGate(actor.method_5667());return g==null?null:g.gate(sc,server,world,actor,p,site,t);
  }
  public boolean stillGate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,CorrectedCaptureSpawnHost.Gate old,CorrectedCaptureSpawnHost.Gate next,long t){
   var actual=gate(sc,site,a,t);return old!=null&&next!=null&&next.equals(actual)&&old.characterLevel()==next.characterLevel()&&old.regionalMilestoneLevel()==next.regionalMilestoneLevel()&&old.profileProofSha().equals(next.profileProofSha())&&old.regionalProofSha().equals(next.regionalProofSha())&&old.authProofSha().equals(next.authProofSha());
