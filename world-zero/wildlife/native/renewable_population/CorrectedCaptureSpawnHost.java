@@ -48,6 +48,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   default CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 actual,long tick){return null;}
   default boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void missedPickup(CorrectedCaptureNativeObserver.MissToken token,CorrectedNativeOwnerFence.WriteToken claim){}
+  default void missedDropOffer(CorrectedCaptureNativeObserver.DropOffer token){}
   default void failedRemoval(CorrectedCaptureNativeObserver.RemovalToken token){}
   default void missRemoval(CorrectedCaptureNativeObserver.MissRemovalToken token){}
   default void onlineStore(CorrectedCaptureOnlineStoreWitness.Token token){}
@@ -173,6 +174,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
     x.entity().method_5977(false);if(x.entity().method_5987()){observer.stopFence();active.remove(q.getKey(),r);observers.remove(q.getKey());fail(x);continue;}
    }catch(RuntimeException|LinkageError denied){awaiting.remove(q.getKey(),r);fail(x);}
   }
+  if(now%5==0)for(var o:List.copyOf(observers.values()))o.reofferMissDrop();
   for(var entry:List.copyOf(active.entrySet()))if(host.durableRetired(entry.getValue().bound(),now))release(entry.getKey(),entry.getValue().pending().p().generation());
  }
  public static String seatWitness(Bound b){try{if(b==null)return null;var p=b.prepared();return CorrectedOrdinarySiteCatalog.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-CAPTURE-SEAT-BINDING-V1",p.sha(),b.sha(),hex(p.entity()),hex(p.pokemon()),hex(p.actor()),hex(p.session()),hex(p.paid().reservation()))));}catch(GeneralSecurityException|RuntimeException e){return null;}}
@@ -190,7 +192,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeThrow(q,a,selected,stack,t):null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeThrow(q,a,token,t);}
    public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken claim){host.quarantineNativeClaim(claim);}
-   public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeReturn(q,a,actual,t):null;}public boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeReturn(q,a,token,t);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t,CorrectedNativeOwnerFence.WriteToken claim){host.missedPickup(t,claim);}
+   public void observedPaidDebit(CorrectedCaptureNativeObserver.PaidDebitToken t,CorrectedNativeOwnerFence.WriteToken claim){host.paidDebit(t,claim);}public CorrectedNativeOwnerFence.WriteToken claimNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeReturn(q,a,actual,t):null;}public boolean retainsNativeReturn(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeReturn(q,a,token,t);}public void missedPickup(CorrectedCaptureNativeObserver.MissToken t,CorrectedNativeOwnerFence.WriteToken claim){host.missedPickup(t,claim);}public void missedDropOffer(CorrectedCaptureNativeObserver.DropOffer t){host.missedDropOffer(t);}
    public boolean independentlyRetired(CorrectedCaptureNativeObserver.Seat q,long t){return seatIdentity(r,q)&&host.durableRetired(r.bound(),t);}
    public void observedFailedRemoval(CorrectedCaptureNativeObserver.RemovalToken t){host.failedRemoval(t);}public void observedMissRemoval(CorrectedCaptureNativeObserver.MissRemovalToken t){host.missRemoval(t);}public void observedOnlineStore(CorrectedCaptureOnlineStoreWitness.Token t){host.onlineStore(t);}
   };}
@@ -216,7 +218,7 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
  }
  public boolean removeFailed(String slot,long generation,CorrectedCaptureNativeObserver.RemovalPermit permit,SecretKey ledger)throws Exception{var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.removeFailed(permit,ledger);return o.failedRemoval()!=null;}
  public boolean removeMiss(String slot,long generation,CorrectedCaptureNativeObserver.MissRemovalPermit permit,SecretKey ledger)throws Exception{var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.removeMiss(permit,ledger);return o.missedRemoval()!=null;}
- public boolean reoffer(String slot,long generation){var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.reofferPaidDebit();o.reofferTerminal();o.reofferMiss();return true;}
+ public boolean reoffer(String slot,long generation){var r=active.get(slot);var o=observers.get(slot);if(!server.method_18854()||r==null||o==null||r.pending().p().generation()!=generation)return false;o.reofferPaidDebit();o.reofferTerminal();o.reofferMiss();o.reofferMissDrop();return true;}
  static boolean known(MinecraftServer s,PokemonEntity e){if(e==null)return false;var x=ACTIVE.get(s);return e.method_5752().contains(MARKER)||x!=null&&(x.active.values().stream().anyMatch(r->r.pending().entity()==e)||x.awaiting.values().stream().anyMatch(r->r.pending().entity()==e));}
  static boolean retainedIdentity(MinecraftServer server,CorrectedOriginScope scope,String slot,long generation,UUID entity,UUID pokemon){
   var x=ACTIVE.get(server);if(x==null||!x.scope.equals(scope)||!x.current(x.world.method_8510()))return false;
