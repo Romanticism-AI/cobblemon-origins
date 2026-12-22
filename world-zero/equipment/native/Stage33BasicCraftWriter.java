@@ -43,6 +43,7 @@ final class Stage33BasicCraftWriter {
         Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receipt,SecretKey rank,Method save,boolean visualOnly){
         shared=f;host=h;virtualType=v;craftType=t;this.recipes=recipes;this.gear=gear;qualityKey=quality;receiptKey=receipt;rankKey=rank;this.save=save;this.visualOnly=visualOnly;
     }
+    static boolean changedStack(class_1799 before,class_1799 after){return !class_1799.method_7973(before,after);}
     static boolean descriptor(AttachmentType<Stage33BasicCraftReceipt.Mark> type){
         return type!=null&&Stage33BasicCraftReceipt.ID.equals(type.identifier().toString())&&type.isPersistent()&&!type.isSynced()&&type.copyOnDeath()&&type.persistenceCodec()==Stage33BasicCraftReceipt.CODEC;
     }
@@ -102,7 +103,7 @@ final class Stage33BasicCraftWriter {
             if(expected==null||dir==null||!held(token,m,intent)||!Stage33GearSavedProjection.same(before,capture(p,fresh))||!host.exactPaidCraftAtWorkshop(world,p,m,intent)||!rank.same(Stage33BasicCraftRankProof.verify(host.earnedRank(world,p,m),m,world.method_8510(),rankKey))){quarantine(token,m);return null;}
             var inv=p.method_31548();
             // Only changed bag slots. Armor, offhand, selected slot and actual virtual stacks remain exact.
-            for(int n=0;n<36;n++)if(!class_1799.method_31577(before.stack(n),expected.expected().stack(n)))inv.method_5447(n,expected.expected().stack(n));
+            for(int n=0;n<36;n++)if(changedStack(before.stack(n),expected.expected().stack(n)))inv.method_5447(n,expected.expected().stack(n));
             if(fresh)actor.setAttached(virtualType,Map.of());
             inv.method_5431();
             if(!Stage33GearSavedProjection.same(expected.expected(),capture(p,false))||!held(token,m,intent))throw new IllegalStateException("native basic craft conservation uncertain");

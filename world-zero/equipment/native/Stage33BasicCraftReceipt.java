@@ -75,7 +75,7 @@ final class Stage33BasicCraftReceipt {
         if(!valid(mark)||expected==null||!mark.equals(read(root,reg)))return false;
         var actual=Stage33GearSavedProjection.read(root,mark.scope.owner(),reg);
         if(actual==null||!Stage33GearSavedProjection.same(expected.expected,actual)||!mark.detail.after.equals(Stage33GearOperationReceipt.digest(actual,reg)))return false;
-        return class_1799.method_31577(actual.stack(mark.detail.outputSlot),expected.output)&&mark.detail.outputFingerprint.equals(Stage33GearOperationReceipt.itemDigest(actual.stack(mark.detail.outputSlot),reg));
+        return class_1799.method_7973(actual.stack(mark.detail.outputSlot),expected.output)&&mark.detail.outputFingerprint.equals(Stage33GearOperationReceipt.itemDigest(actual.stack(mark.detail.outputSlot),reg));
     }
     static byte[] canonical(Mark m,String fileSha){
         if(!valid(m)||fileSha!=null&&!Stage33GearOperationReceipt.hash(fileSha))throw new IllegalArgumentException("invalid basic craft evidence");

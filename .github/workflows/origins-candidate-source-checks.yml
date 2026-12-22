@@ -123,6 +123,7 @@ jobs:
           python3 -B world-zero/encounters/test_selected_guardian_rewards.py
           python3 -B world-zero/encounters/test_selected_guardian_retirement.py
           python3 -B world-zero/encounters/test_selected_scope_migration.py
+          python3 -B world-zero/encounters/test_selected_hunt_xp.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_drop_lane_bridge.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_hunt_xp_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py

@@ -96,7 +96,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
         var p=e.getPokemon();if(p==null||!GuardianSelectedNativeScope.stockAssociation(p.getEntity()==e,p.getEntity()==null,false,false,0,0)||p.getOwnerUUID()!=null||p.isBattleClone()||p.getOriginalTrainer()!=null||p.getOriginalTrainerType()!=OriginalTrainerType.NONE||p.getStoreCoordinates().get()!=null||!p.isUncatchable()||!shape(spec,p))return false;
         if(!FiftyRegionalAdmission.real(e.method_5667())||!FiftyRegionalAdmission.real(p.getUuid())||e.method_5667().equals(p.getUuid())||(inserted?w.method_14190(e.method_5667())!=e:w.method_14190(e.method_5667())!=null))return false;
         var c=spec.seat();var b=e.method_5829();
-        return Math.abs(e.method_23317()-c.x()-.5)<=.125&&Math.abs(e.method_23318()-c.y())<=.125&&Math.abs(e.method_23321()-c.z()-.5)<=.125&&b.field_1323>=c.x()-1&&b.field_1320<=c.x()+2&&b.field_1321>=c.z()-1&&b.field_1324<=c.z()+2&&b.field_1322>=c.y()-.075&&b.field_1325<=c.y()+3&&w.method_8587(e,b)
+        return Math.abs(e.method_23317()-c.x()-.5)<=.125&&Math.abs(e.method_23318()-c.y())<=.125&&Math.abs(e.method_23321()-c.z()-.5)<=.125&&GuardianSelectedNativeScope.bodyEnvelope(spec,b.field_1323,b.field_1322,b.field_1321,b.field_1320,b.field_1325,b.field_1324,false)&&w.method_8587(e,b)
             &&w.method_8333(e,b,x->x instanceof class_1309&&x.method_5805()).isEmpty();
     }
     private boolean raw(GuardianSelectedNativeScope.Selected s){
@@ -167,6 +167,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
         long now=world.method_8510();
         for(int i=0;i<b.entities().size();i++){
             var e=b.entities().get(i);if(!specimen(world,b.prepared.selected.profiles().get(i),e,true))return false;
+            var bBox=e.method_5829();if(!GuardianSelectedNativeScope.bodyEnvelope(b.prepared.selected.profiles().get(i),bBox.field_1323,bBox.field_1322,bBox.field_1321,bBox.field_1320,bBox.field_1325,bBox.field_1324,true))return false;
             var association=e.getPokemon().getEntity();
             if(!GuardianSelectedNativeScope.stockAssociation(association==e,association==null,true,e.method_24828(),b.tick(),now))return false;
         }

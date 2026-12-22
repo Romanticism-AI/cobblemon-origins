@@ -25,6 +25,25 @@ final class GuardianSelectedNativeScope {
         if(same==absent)return false; // foreign association or contradictory observation
         return !ready||same&&grounded&&inserted>=0&&now>inserted;
     }
+    // Stock faint may remove the entity association before partner is defeated.
+    // Original BattlePokemon object/identity must still be held by the caller.
+    static boolean stockBattleAssociation(boolean same,boolean absent,boolean nativeFainted){return same&&!absent||absent&&!same&&nativeFainted;}
+    static boolean ashenAlpha(Profile p){return p!=null&&p.alpha()&&p.level()==10&&"cobblemon:camerupt".equals(p.species())&&p.seat().equals(new GuardianMultiArena.Cell(198,161,2140));}
+    static Map<GuardianMultiArena.Cell,String> ashenAlphaWitness(){
+        var cells=new HashMap<GuardianMultiArena.Cell,String>();
+        for(int x=196;x<=200;x++)for(int z=2138;z<=2142;z++)for(int y=160;y<=163;y++)cells.put(new GuardianMultiArena.Cell(x,y,z),y==160?"minecraft:smooth_basalt":"minecraft:air");
+        return Map.copyOf(cells);
+    }
+    static boolean bodyEnvelope(Profile p,double minX,double minY,double minZ,double maxX,double maxY,double maxZ,boolean ready){
+        if(p==null||!(minX<maxX&&minY<maxY&&minZ<maxZ))return false;
+        var c=p.seat();boolean a=ashenAlpha(p);double width=maxX-minX,depth=maxZ-minZ,height=maxY-minY;
+        // Native released Camerupt Alpha width 3.00377, height 2.25283.
+        // Only this exact anchor has independently verified 5x5 support/headroom;
+        // no other guardian gets a broader footprint, or arbitrary overscaling.
+        int r=a?2:1;
+        return minX>=c.x()-r&&maxX<=c.x()+r+1&&minZ>=c.z()-r&&maxZ<=c.z()+r+1&&minY>=c.y()-.075&&maxY<=c.y()+3
+            &&(!a||width<=3.05&&depth<=3.05&&height<=2.30&&(!ready||width>3&&depth>3&&height>=2.20));
+    }
     static boolean exactScope(Map<String,String> scope){
         try{
             if(scope==null||!scope.keySet().equals(Set.of("deployment","world","archive","stage","packset","policy","geometryBasis","pairSelection","soloSelection")))return false;
@@ -79,7 +98,14 @@ final class GuardianSelectedNativeScope {
                 profiles=List.of(new Profile(g.species(),g.level(),g.ability(),g.moves(),g.seat(),d.basic(),d.signature(),d.opening(),d.openingTurn(),d.rhythm(),d.pressure(),true),new Profile(h.species(),h.level(),h.ability(),h.moves(),h.seat(),d.help(),d.help(),null,0,1,1,false));
             }
             if(!profiles.get(0).seat().equals(row.guardian())||!profiles.get(1).seat().equals(row.support()))return null;
-            return new Selected(p.site(),p.mode(),profiles,row.witnesses(),GuardianMultiArena.stage33PairScope(p.site()).manifest(),PAIR);
+            var witnesses=new HashMap<>(row.witnesses());
+            if("ashencrown".equals(p.site())){
+                if(!ashenAlpha(profiles.getFirst()))return null;
+                for(var cell:ashenAlphaWitness().entrySet()){
+                    var existing=witnesses.putIfAbsent(cell.getKey(),cell.getValue());if(existing!=null&&!existing.equals(cell.getValue()))return null;
+                }
+            }
+            return new Selected(p.site(),p.mode(),profiles,witnesses,GuardianMultiArena.stage33PairScope(p.site()).manifest(),PAIR);
         }catch(java.io.IOException|java.security.NoSuchAlgorithmException|RuntimeException|LinkageError denied){return null;}
     }
 }

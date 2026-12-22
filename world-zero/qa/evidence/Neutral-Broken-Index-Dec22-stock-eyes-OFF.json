@@ -1,0 +1,65 @@
+{
+  "archive": "dcc5d17d8b53bb4549a5f59899e5e07e9d8833e19f477cb1f9fcf095494d5de0",
+  "images": {
+    "courtyard": {
+      "actualFeet": [
+        42,
+        82,
+        -1
+      ],
+      "actualStockFaces": 6198,
+      "inspectionLampNotInWorld": false,
+      "sha256": "8f2177a8d1a232f1870759780fd8df5ccce106cb3f24a29c1c06bf2b70d21575",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    },
+    "entrance": {
+      "actualFeet": [
+        42,
+        82,
+        10
+      ],
+      "actualStockFaces": 6198,
+      "inspectionLampNotInWorld": false,
+      "sha256": "34c4e2967a864c3de6c7545b9e837a854036966024c3b236d29895dfc8375d41",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    },
+    "north-exit": {
+      "actualFeet": [
+        42,
+        82,
+        -19
+      ],
+      "actualStockFaces": 6198,
+      "inspectionLampNotInWorld": false,
+      "sha256": "e76842154adce3cd1a3b63d4a81e52b21a187852602a64a1b3ae1342262ec1e9",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

@@ -1,0 +1,77 @@
+{
+  "actualNativeChanges": {
+    "dryMaterialChanged": 635,
+    "dryRemoved": 1086
+  },
+  "actualProtectedColumnsTouched": 0,
+  "archive": "8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316",
+  "caves": {
+    "Ashen Basalt Rift": {
+      "actualBed": [
+        220,
+        158,
+        2112
+      ],
+      "actualBedExitDrySteps": 16,
+      "actualCaveColumns": 182,
+      "actualCaveD8SafetyProbes": 1456,
+      "actualExit": [
+        236,
+        158,
+        2112
+      ],
+      "actualObserver": [
+        227,
+        158,
+        2112
+      ],
+      "actualObserverExitDrySteps": 9,
+      "actualObserverRayClear": true,
+      "actualPortalPairs": 36864,
+      "actualRayObstructions": [],
+      "actualStaticBodyAirProbes": 125,
+      "candidateRoot": "F089",
+      "level": 10,
+      "longerPriorPairs": 822,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Ashen Fault Den": {
+      "actualBed": [
+        119,
+        154,
+        2204
+      ],
+      "actualBedExitDrySteps": 13,
+      "actualCaveColumns": 82,
+      "actualCaveD8SafetyProbes": 656,
+      "actualExit": [
+        119,
+        154,
+        2217
+      ],
+      "actualObserver": [
+        119,
+        154,
+        2210
+      ],
+      "actualObserverExitDrySteps": 7,
+      "actualObserverRayClear": true,
+      "actualPortalPairs": 36864,
+      "actualRayObstructions": [],
+      "actualStaticBodyAirProbes": 27,
+      "candidateRoot": "F068",
+      "level": 10,
+      "longerPriorPairs": 84,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    }
+  },
+  "oldProofArchive": "36bf1562b2f63f800727c6976f231e20be04c594b0ec1eec89f56c11dd5a6acf",
+  "otherRawStatesExact": 19687,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

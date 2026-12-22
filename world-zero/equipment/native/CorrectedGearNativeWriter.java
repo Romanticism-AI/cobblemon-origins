@@ -1,0 +1,128 @@
+package origins.equipment;
+
+import java.io.ByteArrayInputStream;
+import java.lang.reflect.Method;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.security.MessageDigest;
+import java.util.*;
+import javax.crypto.Mac;
+import javax.crypto.SecretKey;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentTarget;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.minecraft.class_1799;
+import net.minecraft.class_2505;
+import net.minecraft.class_2507;
+import net.minecraft.class_3218;
+import net.minecraft.class_3222;
+import net.minecraft.class_3324;
+import net.minecraft.class_7225;
+import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
+import origins.nativeproof.Full43RuntimeCodeWitness;
+
+/** Concrete corrected Woodland craft/equip writer, not registered. One corrected owner token,
+ * native-thread mutation+save, off-thread forced primary readback, distinct receipt/profile. */
+final class CorrectedGearNativeWriter{
+ interface Host{
+  boolean exactWriterDeployment(CorrectedNativeOwnerFence.Scope scope,Full43RuntimeCodeWitness.Witness code);
+  boolean exactCorrectedRequest(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark m,String intent);
+  boolean legacyMetadataAbsent(class_3218 world,class_3222 p);
+  boolean priorSettled(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark prior,CorrectedGearReceipt.Mark next);
+  boolean freshVirtualInventory(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  Stage33GearSlotProjection.Authority correctedTitles(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  CorrectedGearAdmissionProof.Signed earnedRank(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  CorrectedGearAdmissionProof.Signed exactCurrentTitle(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  /** Separate independently configured expanded loaded visual profile approval; core packset alone is never enough. */
+  default String reviewedLoadedVisualProfile(CorrectedNativeOwnerFence.Scope scope){return null;}
+  default CorrectedGearAdmissionProof.Signed loadedVisualProof(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
+  default Stage33BasicVisualStackFactory.Seat completeVisualSeat(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
+  Path playerdata(class_3218 world);
+  /** Worker-safe exact durable STARTED observation; cannot touch a native actor from verification worker. */
+  boolean durableStillFrozen(CorrectedGearReceipt.Mark mark,String intent);
+  boolean commitNativeGear(Proof proof);
+  void quarantine(CorrectedGearReceipt.Mark mark);
+ }
+ private final CorrectedNativeOwnerFence fence;private final Host host;private final AttachmentType<Map<String,class_1799>> virtual;private final AttachmentType<CorrectedGearReceipt.Mark> receipt;
+ private final Stage33BasicCraftProjection.Index recipes;private final Stage33BasicNativeGear.Index gear;private final SecretKey quality,receiptKey,rankKey,titleKey,visualKey;private final Method save;
+ private CorrectedGearNativeWriter(CorrectedNativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey q,SecretKey rc,SecretKey rank,SecretKey title,SecretKey visual,Method save){fence=f;host=h;virtual=v;receipt=r;this.recipes=recipes;this.gear=gear;quality=q;receiptKey=rc;rankKey=rank;titleKey=title;visualKey=visual;this.save=save;}
+ static boolean changedStack(class_1799 before,class_1799 after){return !class_1799.method_7973(before,after);}
+ static boolean virtualDescriptor(AttachmentType<Map<String,class_1799>> t){return t!=null&&CorrectedGearSavedProjection.VIRTUAL.equals(t.identifier().toString())&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==Stage33GearSlotProjection.VIRTUAL_CODEC;}
+ static boolean receiptDescriptor(AttachmentType<CorrectedGearReceipt.Mark> t){return t!=null&&CorrectedGearReceipt.ID.equals(t.identifier().toString())&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&t.persistenceCodec()==CorrectedGearReceipt.CODEC;}
+ private static boolean keys(SecretKey... keys){var set=new HashSet<String>();for(var k:keys){if(k==null||!CorrectedGearAdmissionProof.key(k)||!set.add(HexFormat.of().formatHex(k.getEncoded())))return false;}return true;}
+ private static boolean codeScope(CorrectedNativeOwnerFence.Scope s,Full43RuntimeCodeWitness.Witness code){
+  if(s==null||!s.valid()||!CorrectedGearScope.STAGE.equals(s.stage())||code==null||!code.matchesActualClassOrigin(CorrectedGearNativeWriter.class))return false;
+  var f=code.fields();if(!(f.get("scope") instanceof Map<?,?> m))return false;return "WOODLAND_43_CORE_OFF".equals(f.get("profile"))&&s.world().toString().replace("-","").equals(m.get("world"))&&s.deployment().toString().replace("-","").equals(m.get("deployment"))&&s.stage().equals(m.get("reviewStage"))&&s.geometry().equals(m.get("geometry"))&&s.packset().equals(m.get("providerPackset"))&&s.runtime().equals(f.get("runtimeJarSha"));
+ }
+ static CorrectedGearNativeWriter candidate(boolean requested,CorrectedNativeOwnerFence fence,Host host,Full43RuntimeCodeWitness.Witness code,AttachmentType<Map<String,class_1799>> virtual,AttachmentType<CorrectedGearReceipt.Mark> receipt,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receiptKey,SecretKey rank,SecretKey title,SecretKey visual)throws Exception{
+  if(!requested)return null;
+  if(fence==null||host==null||!codeScope(fence.scope(),code)||!host.exactWriterDeployment(fence.scope(),code)||!virtualDescriptor(virtual)||!receiptDescriptor(receipt)||recipes==null||gear==null||!(visual==null?keys(quality,receiptKey,rank,title):keys(quality,receiptKey,rank,title,visual)))throw new IllegalStateException("no independently reviewed corrected gear writer deployment");
+  var m=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!m.trySetAccessible()||m.getReturnType()!=Void.TYPE)throw new IllegalStateException("native player save ABI changed");return new CorrectedGearNativeWriter(fence,host,virtual,receipt,recipes,gear,quality,receiptKey,rank,title,visual,m);
+ }
+ private Stage33GearSlotProjection.Snapshot capture(class_3222 p,boolean fresh){var actor=(AttachmentTarget)p;var map=actor.getAttached(virtual);if(map==null&&!fresh)return null;try{var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(map!=null)map.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var items=new class_1799[41];for(int i=0;i<41;i++)items[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,items,v);}catch(RuntimeException|LinkageError refused){return null;}}
+ private static Map<String,class_1799> packed(Stage33GearSlotProjection.Snapshot s){var m=new TreeMap<String,class_1799>();s.virtual().forEach((k,v)->m.put(k.name(),v));return Collections.unmodifiableMap(m);}
+ private record Admission(CorrectedGearAdmissionProof required,CorrectedGearAdmissionProof visual){}
+ private Admission admission(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection projection){
+  long now=w.method_8510();String kind=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearAdmissionProof.RANK:CorrectedGearAdmissionProof.TITLE;
+  var required=CorrectedGearAdmissionProof.verify(CorrectedGearReceipt.CRAFT.equals(m.lane())?host.earnedRank(w,p,m):host.exactCurrentTitle(w,p,m),m,kind,now,CorrectedGearReceipt.CRAFT.equals(m.lane())?rankKey:titleKey,projection.legacyTitle(),null);
+  if(required==null)return null;CorrectedGearAdmissionProof v=null;
+  if(!CorrectedGearReceipt.NONE.equals(m.loadedVisualProfile())){String reviewed=host.reviewedLoadedVisualProfile(fence.scope());v=CorrectedGearAdmissionProof.verify(host.loadedVisualProof(w,p,m),m,CorrectedGearAdmissionProof.VISUAL,now,visualKey,false,reviewed);if(v==null)return null;}
+  return new Admission(required,v);
+ }
+ private static boolean same(Admission a,Admission b){return a!=null&&b!=null&&a.required.same(b.required)&&(a.visual==null?b.visual==null:a.visual.same(b.visual));}
+ private boolean held(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m,String intent){return fence.stillFrozen(t)&&host.durableStillFrozen(m,intent);}
+ private void quarantine(CorrectedNativeOwnerFence.WriteToken t,CorrectedGearReceipt.Mark m){fence.quarantine(t);host.quarantine(m);}
+ static final class Work{
+  private final CorrectedGearNativeWriter writer;private final CorrectedGearReceipt.Mark mark;private final CorrectedGearReceipt.Projection expected;private final CorrectedNativeOwnerFence.WriteToken token;private final String intent;private final Path directory;private final class_7225.class_7874 registry;private final Thread nativeThread;private final long committedTick;private boolean checked;
+  private Work(CorrectedGearNativeWriter w,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection p,CorrectedNativeOwnerFence.WriteToken t,String i,Path d,class_7225.class_7874 r,long tick){writer=w;mark=m;expected=p;token=t;intent=i;directory=d;registry=r;nativeThread=Thread.currentThread();committedTick=tick;}
+  private synchronized boolean begin(){if(checked)return false;checked=true;return true;}
+ }
+ static final class Proof{
+  private final CorrectedGearReceipt.Mark mark;private final String nativeFile;private final byte[] payload,tag;
+  private Proof(CorrectedGearReceipt.Mark m,String f,byte[] p,byte[] t){mark=m;nativeFile=f;payload=p.clone();tag=t.clone();}
+  CorrectedGearReceipt.Mark mark(){return mark;}String nativeFile(){return nativeFile;}byte[] payload(){return payload.clone();}byte[] tag(){return tag.clone();}
+ }
+ Work dispatch(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m)throws Exception{
+  if(w==null||p==null||!CorrectedGearReceipt.valid(m)||!m.scope().deployment(fence.scope())||!m.scope().owner().equals(p.method_5667())||p.method_37908()!=w||!p.method_5805()||p.method_45163()==null||!m.scope().session().equals(p.method_45163().comp_1085()))return null;
+  var server=w.method_8503();long now=w.method_8510();if(!server.method_18854()||!Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence)||server.method_3760().method_14602(p.method_5667())!=p||now<m.scope().observed()||now>m.scope().expires()||now-m.scope().observed()>40||!host.legacyMetadataAbsent(w,p))return null;
+  String intent=CorrectedGearReceipt.planSha(m);if(intent==null||!host.exactCorrectedRequest(w,p,m,intent)||!host.durableStillFrozen(m,intent))return null;
+  var token=fence.claim(p,m.lane(),m.scope().nonce(),intent);if(token==null)return null;
+  try{
+   if(!m.scope().matches(token.plan(),m.lane(),intent)){quarantine(token,m);return null;}var actor=(AttachmentTarget)p;var previous=actor.getAttached(receipt);
+   if(!CorrectedGearReceipt.previous(previous,m)||!host.priorSettled(w,p,previous,m)){quarantine(token,m);return null;}
+   boolean fresh=actor.getAttached(virtual)==null&&previous==null&&host.freshVirtualInventory(w,p,m);var before=capture(p,fresh);var titles=CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null;
+   var visuals=CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null;
+   var projected=CorrectedGearReceipt.project(m,before,recipes,gear,titles,w.method_30349(),quality,visuals);Path dir=host.playerdata(w);
+   if(projected==null||dir==null){quarantine(token,m);return null;}var a=admission(w,p,m,projected);
+   var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
+   if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
+   var inv=p.method_31548();var after=projected.expected();
+   // Clear physical source cells before filling destinations; remove virtual source before bag fill.
+   if(CorrectedGearReceipt.MOVE.equals(m.lane())&&!m.move().get().equip()&&CorrectedGearReceipt.slot(m).virtual())actor.setAttached(virtual,packed(after));
+   for(int n=0;n<41;n++)if(!before.stack(n).method_7960()&&after.stack(n).method_7960())inv.method_5447(n,after.stack(n));
+   for(int n=0;n<41;n++)if(!after.stack(n).method_7960()&&changedStack(before.stack(n),after.stack(n)))inv.method_5447(n,after.stack(n));
+   actor.setAttached(virtual,packed(after));inv.method_5431();
+   if(!CorrectedGearSavedProjection.same(after,capture(p,false))||!held(token,m,intent))throw new IllegalStateException("corrected native gear conservation uncertain");
+   actor.setAttached(receipt,m);if(!m.equals(actor.getAttached(receipt))||!held(token,m,intent))throw new IllegalStateException("corrected gear marker uncertain");
+   save.invoke(server.method_3760(),p);long committed=w.method_8510();if(committed<m.scope().observed()||committed>m.scope().expires()||committed-m.scope().observed()>40)throw new IllegalStateException("corrected native save clock uncertain");
+   return new Work(this,m,projected,token,intent,dir,w.method_30349(),committed);
+  }catch(Exception|LinkageError failure){quarantine(token,m);throw failure;}
+ }
+ private byte[] durableRead(Work w)throws Exception{
+  Path dir=w.directory;if(dir==null||!dir.isAbsolute()||!dir.equals(dir.normalize())||!"playerdata".equals(dir.getFileName().toString())||!dir.toRealPath().equals(dir)||!Files.isDirectory(dir,LinkOption.NOFOLLOW_LINKS))return null;
+  Path file=dir.resolve(w.mark.scope().owner()+".dat");if(!Files.isRegularFile(file,LinkOption.NOFOLLOW_LINKS)||!file.toRealPath().equals(file)||!Integer.valueOf(1).equals(Files.getAttribute(file,"unix:nlink",LinkOption.NOFOLLOW_LINKS)))return null;
+  var before=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(before.fileKey()==null||before.size()<1||before.size()>8*1024*1024)return null;byte[] raw;
+  try(var ch=FileChannel.open(file,StandardOpenOption.READ,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){ch.force(true);var b=ByteBuffer.allocate((int)before.size());while(b.hasRemaining())if(ch.read(b)<0)return null;if(ch.size()!=before.size())return null;raw=b.array();}
+  try(var parent=FileChannel.open(dir,StandardOpenOption.READ)){parent.force(true);}var after=Files.readAttributes(file,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);
+  return before.fileKey().equals(after.fileKey())&&before.size()==after.size()&&before.lastModifiedTime().equals(after.lastModifiedTime())&&Arrays.equals(raw,Files.readAllBytes(file))&&held(w.token,w.mark,w.intent)?raw:null;
+ }
+ boolean verifyAndCommit(Work w)throws Exception{
+  if(w==null||w.writer!=this||Thread.currentThread()==w.nativeThread||!w.begin())return false;
+  try{if(!held(w.token,w.mark,w.intent)){quarantine(w.token,w.mark);return false;}byte[] raw=durableRead(w);if(raw==null||!CorrectedGearReceipt.readback(w.mark,class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(8*1024*1024)),w.expected,w.registry)){quarantine(w.token,w.mark);return false;}
+   String h=HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(raw));byte[] payload=CorrectedGearReceipt.canonical(w.mark,h,w.committedTick);var mac=Mac.getInstance("HmacSHA256");mac.init(receiptKey);mac.update((CorrectedGearReceipt.SCHEMA+"\0").getBytes(java.nio.charset.StandardCharsets.US_ASCII));var proof=new Proof(w.mark,h,payload,mac.doFinal(payload));
+   if(!held(w.token,w.mark,w.intent)||!host.commitNativeGear(proof)){quarantine(w.token,w.mark);return false;}return true;
+  }catch(Exception|LinkageError failure){quarantine(w.token,w.mark);throw failure;}
+ }
+}

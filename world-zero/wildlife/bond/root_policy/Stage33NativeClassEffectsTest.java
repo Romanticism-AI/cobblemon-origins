@@ -6,6 +6,7 @@ final class Stage33NativeClassEffectsTest{
  static void ok(boolean x){if(!x)throw new AssertionError();}
  public static void main(String[] args)throws Exception{
   class_155.method_36208();class_2966.method_12851();
+  ok(Stage33ClassGearProof.exact(null,null,null)==null);
   for(int pct:new int[]{8,10,12,14,15,16}){
    var a=new class_1324(class_5134.field_23719,x->{});a.method_6192(.3);
    var foreign=new class_1322(class_2960.method_60654("origins_private:class_pace_fixture"),.5,class_1322.class_1323.field_6331);a.method_26837(foreign);

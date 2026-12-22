@@ -1,0 +1,13 @@
+{
+  "actualPhysicalSiteCount": 72,
+  "actualProtectedNativeRawCells": 19141,
+  "archive": "8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316",
+  "realmCounts": {
+    "Articuno": 24,
+    "Moltres": 24,
+    "Zapdos": 24
+  },
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

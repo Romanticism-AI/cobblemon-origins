@@ -1,0 +1,80 @@
+{
+  "archive": "3b428215d34a536361104fa59670115265d1e26c3139850e605e005e490d1afe",
+  "images": {
+    "Reedglass Underbough": {
+      "actualFeet": [
+        1727,
+        52,
+        608
+      ],
+      "actualNativeFaces": 4325,
+      "aim": [
+        1727,
+        54,
+        598
+      ],
+      "sha256": "e8c9bb8f5cbceb9c93116a0ce7bde3dcade286e1529fe4179c172fd118dffcc6",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+        "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Scoria Oasis Fringe": {
+      "actualFeet": [
+        -940,
+        87,
+        871
+      ],
+      "actualNativeFaces": 5922,
+      "aim": [
+        -940,
+        88,
+        861
+      ],
+      "sha256": "2ecbe6b28e7a6d27690afb702b2d4489c1c7cfb872bea8d7dc8e7dbbd348d333",
+      "textures": {
+        "acacia_leaves": "e9578d4e462ca2865a6f8db3492a783705844d2748fb030a53e1964d664e9b57",
+        "acacia_log": "3761f4cfc02c88215da85259a2069f7ac43ab647f100fd68a94a22af7c209f9d",
+        "acacia_log_top": "31d0c54f61b5829cc725f5ddf7c4017acd8f99b368a7339d61e9d74ea89324fb",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Willowreed Rotwood Fringe": {
+      "actualFeet": [
+        896,
+        74,
+        406
+      ],
+      "actualNativeFaces": 4158,
+      "aim": [
+        896,
+        75,
+        396
+      ],
+      "sha256": "dc01ecf063400ef5ed1c10d557aa33bd36110f40c23d174dc44e75253f682fe1",
+      "textures": {
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

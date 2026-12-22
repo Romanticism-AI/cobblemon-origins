@@ -14,6 +14,12 @@ final class GuardianSelectedNativeScopeTest{
     assert !GuardianSelectedNativeScope.stockAssociation(true,false,true,false,100,101);
     assert !GuardianSelectedNativeScope.stockAssociation(true,false,true,true,100,99);
     assert GuardianSelectedNativeScope.stockAssociation(true,false,true,true,100,101);
+    assert GuardianSelectedNativeScope.stockBattleAssociation(true,false,false);
+    assert GuardianSelectedNativeScope.stockBattleAssociation(true,false,true);
+    assert GuardianSelectedNativeScope.stockBattleAssociation(false,true,true);
+    assert !GuardianSelectedNativeScope.stockBattleAssociation(false,true,false);
+    assert !GuardianSelectedNativeScope.stockBattleAssociation(false,false,true);
+    assert !GuardianSelectedNativeScope.stockBattleAssociation(true,true,true);
     Path p=Path.of(args[0]);byte[] pair=Files.readAllBytes(p.resolve("stage33-nine-guardian-development-selection.json")),solo=Files.readAllBytes(p.resolve("stage33-six-accessible-solo-development-selection.json"));
     var scope=new TreeMap<String,String>();scope.put("deployment",id(1));scope.put("world",id(2));scope.put("archive","a".repeat(64));scope.put("stage","b".repeat(64));scope.put("packset",GuardianSelectedNativeScope.CORRECTED_PACKSET);scope.put("policy",Stage33NativeEventSpool.POLICY);scope.put("geometryBasis",Stage33NativeEventSpool.ARCHIVE);scope.put("pairSelection",GuardianSelectedNativeScope.PAIR);scope.put("soloSelection",GuardianSelectedNativeScope.SOLO);
     assert SelectedFactionHealthLease.CORRECTED_PACKSET.equals(GuardianSelectedNativeScope.CORRECTED_PACKSET)&&SelectedFactionHealthLease.PAIR.equals(GuardianSelectedNativeScope.PAIR)&&SelectedFactionHealthLease.SOLO.equals(GuardianSelectedNativeScope.SOLO)&&SelectedFactionHealthLease.POLICY.equals(Stage33NativeEventSpool.POLICY)&&SelectedFactionHealthLease.GEOMETRY_BASIS.equals(Stage33NativeEventSpool.ARCHIVE);
@@ -29,10 +35,18 @@ final class GuardianSelectedNativeScopeTest{
       byte[] lowerRaw=lower==null?null:Files.readAllBytes(p.resolve(lower));byte[] g=Files.readAllBytes(p.resolve(geo));
       var selected=GuardianSelectedNativeScope.select(permit,pair,solo,lowerRaw,g);
       assert selected!=null&&selected.profiles().size()==permit.seats().size()&&selected.profiles().getFirst().alpha()&&!selected.witnesses().isEmpty();
+      if(site.equals("ashencrown")){
+        var alpha=selected.profiles().getFirst();var helper=selected.profiles().get(1);
+        assert GuardianSelectedNativeScope.ashenAlpha(alpha)&&!GuardianSelectedNativeScope.ashenAlpha(helper)&&GuardianSelectedNativeScope.ashenAlphaWitness().size()==100&&selected.witnesses().entrySet().containsAll(GuardianSelectedNativeScope.ashenAlphaWitness().entrySet());
+        assert GuardianSelectedNativeScope.bodyEnvelope(alpha,196.998,161,2138.998,200.002,163.253,2142.002,true);
+        assert !GuardianSelectedNativeScope.bodyEnvelope(alpha,196.9,161,2138.9,200.1,163.253,2142.1,true);
+        assert !GuardianSelectedNativeScope.bodyEnvelope(alpha,197,161,2139,200,163.253,2142,true);
+        assert !GuardianSelectedNativeScope.bodyEnvelope(helper,192.998,161,2133.998,196.002,163.253,2137.002,true);
+      }
       assert GuardianSelectedNativeScope.select(permit,pair,solo,lowerRaw,new byte[]{1})==null;
       var old=new TreeMap<>(scope);old.put("packset",Stage33NativeEventSpool.PACKSET);assert GuardianSelectedNativeScope.verify(old,raw,tag,key,101)==null;
       assert GuardianSelectedNativeScope.verify(scope,raw,tag,key,200)==null;n+=4;
     }
-    System.out.println("Selected 15 native solo/pair profile scopes, "+n+" exact permit and witness checks; historical packset denied; 9 stock first-tick association cases; spawn OFF");
+    System.out.println("Selected 15 native solo/pair profile scopes, "+n+" exact permit and witness checks; historical packset denied; 9 stock first-tick association cases; 6 stock faint association cases; exact Ashen Alpha 100-cell footprint and native bounds; spawn OFF");
  }
 }

@@ -1,0 +1,78 @@
+{
+  "archive": "0a24048be52707d2acf3729dc48e8da0f09281dd3b4dcc14f5f0b52f2ab6683e",
+  "images": {
+    "iceglass-echo-cavern-inside.png": {
+      "actualFeet": [
+        -2071,
+        168,
+        -1956
+      ],
+      "actualNativeFaces": 7341,
+      "inspectionLampNotInWorld": true,
+      "sha256": "835cc3a9e33151b6c01b45bde622867e72f386f5367a847c52c87f719663ba32",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "iceglass-echo-cavern-mouth.png": {
+      "actualFeet": [
+        -2063,
+        168,
+        -1956
+      ],
+      "actualNativeFaces": 7341,
+      "inspectionLampNotInWorld": false,
+      "sha256": "aa4d1210690a2b1e92f4253c42c6b9ccf4113d1af9b43be1ac2f419daa68c0d4",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "thunderhead-siltvault-inside.png": {
+      "actualFeet": [
+        1926,
+        77,
+        -417
+      ],
+      "actualNativeFaces": 6247,
+      "inspectionLampNotInWorld": true,
+      "sha256": "77188268ddf3e9e22a8e5792f689663937bc1a8eb855959fccb028711abb5a49",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "thunderhead-siltvault-mouth.png": {
+      "actualFeet": [
+        1933,
+        77,
+        -419
+      ],
+      "actualNativeFaces": 6247,
+      "inspectionLampNotInWorld": false,
+      "sha256": "c9e8aac2846684057e5527e8ffa86e4329c1431a1859d87a296c4b88e04eb132",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

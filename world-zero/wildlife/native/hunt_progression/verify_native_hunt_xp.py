@@ -4,7 +4,7 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from zipfile import ZipFile
-import json,os,subprocess,sys
+import json,os,subprocess,sys,hmac
 HERE=Path(__file__).resolve().parent;WORLD=HERE.parents[2]
 sys.path.insert(0,str(WORLD/'fishing/native/settlement'))
 from compile_rebuilt_reference import REMAPPER,PINS
@@ -32,7 +32,7 @@ def verify(base,java):
         native=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
         # Detached codec runner deliberately has no Cobblemon, origin-native or common-owner host.
         # Those coupled classes are compiled by compile_rebuilt_reference, not silently stubbed.
-        coupled={'Stage33ClassProfileView.java','Stage33OriginCombatView.java','Stage33NineTalentCombatView.java','Stage33NineTalentCombatViewTest.java','Stage33NineTalentCommonHost.java'}
+        coupled={'Stage33ClassProfileView.java','Stage33OriginCombatView.java','Stage33NineTalentCombatView.java','Stage33NineTalentCombatViewTest.java','Stage33NineTalentCommonHost.java','CorrectedNineTalentSave.java','CorrectedNineTalentCombatProof.java','CorrectedNineTalentBudgetTest.java'}
         sources=sorted(p for p in HERE.glob('*.java') if p.name not in coupled)
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(native,root/'attachments.jar'),'-d',str(out),*map(str,sources)],cwd=root,check=True,timeout=70)
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpNativeSaveTest'],cwd=root,text=True,timeout=70)
@@ -45,6 +45,13 @@ def verify(base,java):
         need('native stage33 separate attachment' in fifty,'missing independent stage33 native fixture')
         selected=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.SelectedScopeMigrationTest'],cwd=root,text=True,timeout=70)
         need('same sole earned attachment' in selected,'missing independent selected same-file migration fixture')
-        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in sources},'coupledSourcesVerifiedByFullNativeRunner':sorted(coupled),'test':result.strip(),'mirrorTest':mirror.strip(),'wireTest':wire.strip(),'fiftyTest':fifty.strip(),'selectedScopeMigrationTest':selected.strip(),'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
+        selected_fixture=root/'selected-ordinary-xp-fixture'
+        selected_hunt=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.SelectedHuntXpCommitWireTest',str(selected_fixture)],cwd=root,text=True,timeout=70)
+        need('live mirror absent and signer denied' in selected_hunt,'missing selected native mirror refusal')
+        marker_raw=(selected_fixture/'marker.json').read_bytes();marker=json.loads(marker_raw);receipt_raw=(selected_fixture/'detached-receipt.json').read_bytes();domain,receipt=json.loads(receipt_raw)
+        canonical=lambda v:json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
+        need(marker_raw==canonical(marker) and receipt_raw==canonical([domain,receipt]) and domain=='ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-XP-SAVED-V1' and receipt['markerSha']==sha256(marker_raw).hexdigest() and receipt['after']=={k:marker[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','outcome')} and marker['claim']==sha256(canonical(['ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-XP-POLICY-V1',marker['scope'],marker['terminal']])).hexdigest() and hmac.compare_digest(hmac.digest(bytes([71])*32,receipt_raw,'sha256').hex(),(selected_fixture/'detached-receipt.hmac').read_text()),'selected detached native/Python canonical XP wire mismatch')
+
+        return {'schema':'origins/hunt-xp-native-detached-save/1','inputs':{n:h(p) for n,p in pins.items()},'nativeDerived':h(native),'source':{p.name:h(p) for p in sources},'coupledSourcesVerifiedByFullNativeRunner':sorted(coupled),'test':result.strip(),'mirrorTest':mirror.strip(),'wireTest':wire.strip(),'fiftyTest':fifty.strip(),'selectedScopeMigrationTest':selected.strip(),'selectedHuntXpTest':selected_hunt.strip(),'selectedDetachedNativePythonWireMatch':True,'nativeEffect':False,'serverStarted':False,'hostRegistered':False,'nativeXpAwarded':False}
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('--java',default='java');a=p.parse_args();print(json.dumps(verify(a.inputs.resolve(),a.java),indent=2))

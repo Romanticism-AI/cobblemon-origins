@@ -62,6 +62,7 @@ final class PrivateNativeMitigationCoordinator {
         if(c==null)throw new IllegalArgumentException("missing Water Absorb");
         return checked(Root.F088_WATER_ABSORB,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
     }
+    static Writer correctedGuardian(MinecraftServer s,class_3218 w,class_3222 a,NativeStage33GuardianDebit c){if(c==null)throw new IllegalArgumentException("missing corrected Guardian class mitigation");return checked(Root.STAGE33_CORRECTED_GUARDIAN,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);}
     static Writer grainCircleDot(MinecraftServer s,class_3218 w,class_3222 a,NativeGrainDotDebit c){if(c==null)throw new IllegalArgumentException("missing Grain Circle exact DoT");return checked(Root.F077_GRAIN_DOT,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);}
     static Writer torchicHearth(MinecraftServer s,class_3218 w,class_3222 a,NativeTorchicHearthDebit c){if(c==null)throw new IllegalArgumentException("missing Hearth Stance native debit");return checked(Root.F084_HEARTH_STANCE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);}
     static Writer southernBasicWeaken(MinecraftServer s,class_3218 w,class_3222 a,NativeSouthernWeakenDebit c){

@@ -1,0 +1,1700 @@
+{
+  "actualTopChangedColumns": 141,
+  "archive": "8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316",
+  "rows": [
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 157,
+      "x": 116,
+      "z": 2207
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 157,
+      "x": 116,
+      "z": 2208
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 155,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 116,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:tuff"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 157,
+      "x": 117,
+      "z": 2207
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:tuff"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 117,
+      "z": 2210
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:tuff"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 117,
+      "z": 2211
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:tuff"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 117,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 155,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 117,
+      "z": 2213
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 117,
+      "z": 2214
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 117,
+      "z": 2215
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 117,
+      "z": 2216
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 118,
+      "z": 2210
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 118,
+      "z": 2211
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 118,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 118,
+      "z": 2213
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 118,
+      "z": 2214
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 118,
+      "z": 2215
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 118,
+      "z": 2216
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 119,
+      "z": 2210
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 119,
+      "z": 2211
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 119,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 119,
+      "z": 2213
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 119,
+      "z": 2214
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 119,
+      "z": 2215
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 119,
+      "z": 2216
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 120,
+      "z": 2210
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 120,
+      "z": 2211
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 120,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 120,
+      "z": 2213
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 120,
+      "z": 2214
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 120,
+      "z": 2215
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 120,
+      "z": 2216
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:tuff"
+      },
+      "candidateY": 153,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 156,
+      "x": 121,
+      "z": 2210
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 155,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 121,
+      "z": 2212
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 155,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 155,
+      "x": 121,
+      "z": 2213
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 121,
+      "z": 2214
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 154,
+      "sourceState": {
+        "Name": "minecraft:blackstone"
+      },
+      "sourceY": 154,
+      "x": 121,
+      "z": 2215
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 215,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 215,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 216,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 216,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 216,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 161,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 217,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 217,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 217,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 217,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 160,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 218,
+      "z": 2106
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 218,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 218,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 218,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 218,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 219,
+      "z": 2106
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 219,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 219,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 219,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 219,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 220,
+      "z": 2106
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 220,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 220,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 220,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 220,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 221,
+      "z": 2106
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 221,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 221,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 221,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 221,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 221,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 222,
+      "z": 2106
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 222,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 222,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 222,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 222,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 222,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 223,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 223,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 223,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 223,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 223,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 224,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 224,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 224,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 224,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 224,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 164,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 164,
+      "x": 224,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 225,
+      "z": 2107
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 225,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 225,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 225,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 225,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 226,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 226,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 226,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 226,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 226,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 227,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 227,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 227,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 227,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 227,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 228,
+      "z": 2108
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 228,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 228,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 228,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 228,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 228,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 229,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 229,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 229,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 229,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 163,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 163,
+      "x": 229,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 230,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 230,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 230,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 230,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 230,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 231,
+      "z": 2109
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 231,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 231,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 231,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 231,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 231,
+      "z": 2114
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 232,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 232,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 232,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 232,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 232,
+      "z": 2114
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 233,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 233,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 233,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 233,
+      "z": 2114
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 162,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 162,
+      "x": 233,
+      "z": 2115
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 157,
+      "x": 234,
+      "z": 2110
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 234,
+      "z": 2111
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 234,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 234,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 234,
+      "z": 2114
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 161,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 161,
+      "x": 234,
+      "z": 2115
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 158,
+      "x": 235,
+      "z": 2112
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:andesite"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 159,
+      "x": 235,
+      "z": 2113
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:basalt"
+      },
+      "candidateY": 157,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 235,
+      "z": 2114
+    },
+    {
+      "candidateState": {
+        "Name": "minecraft:blackstone"
+      },
+      "candidateY": 160,
+      "sourceState": {
+        "Name": "minecraft:basalt"
+      },
+      "sourceY": 160,
+      "x": 235,
+      "z": 2115
+    }
+  ],
+  "runtimeActivated": false,
+  "visualApproval": false
+}

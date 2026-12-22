@@ -74,7 +74,9 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
     private boolean sides(PokemonBattle b){
         if(b==null||b.getFormat()!=format||b.getSide1()!=human||b.getSide2()!=wild||!b.isPvW()||human.getActors().length!=leads.size()||wild.getActors().length!=bound.entities().size())return false;
         for(int i=0;i<leads.size();i++){
-            if(!(human.getActors()[i] instanceof PlayerBattleActor a)||!(wild.getActors()[i] instanceof PokemonBattleActor w)||a.getEntity()!=leads.get(i).player()||a.getPokemonList().size()!=1||a.getPokemonList().getFirst().getOriginalPokemon()!=leads.get(i).pokemon()||w.getEntity()!=bound.entities().get(i)||w.getPokemon().getOriginalPokemon()!=bound.entities().get(i).getPokemon())return false;
+            if(!(human.getActors()[i] instanceof PlayerBattleActor a)||!(wild.getActors()[i] instanceof PokemonBattleActor w)||a.getEntity()!=leads.get(i).player()||a.getPokemonList().size()!=1||a.getPokemonList().getFirst().getOriginalPokemon()!=leads.get(i).pokemon())return false;
+            var original=bound.entities().get(i);var member=w.getPokemon();var association=w.getEntity();
+            if(member==null||member.getOriginalPokemon()!=original.getPokemon()||!GuardianSelectedNativeScope.stockBattleAssociation(association==original,association==null,member.getHealth()==0&&member.getFaintedAt()!=null))return false;
         }return true;
     }
     private boolean active(PokemonBattle b,PokemonBattleActor a){return phase==Phase.ACTIVE&&battle==b&&current()&&sides(b)&&BattleRegistry.getBattle(b.getBattleId())==b&&Arrays.stream(wild.getActors()).anyMatch(x->x==a);}

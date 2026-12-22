@@ -37,8 +37,8 @@ final class Stage33GearSavedProjection {
     }
     static boolean same(Stage33GearSlotProjection.Snapshot a,Stage33GearSlotProjection.Snapshot b){
         if(a==null||b==null||!a.owner().equals(b.owner())||a.selected()!=b.selected())return false;
-        for(int i=0;i<41;i++)if(!class_1799.method_31577(a.stack(i),b.stack(i)))return false;
-        for(var s:Stage33GearSlotProjection.Slot.values())if(s.virtual()&&!class_1799.method_31577(a.slot(s),b.slot(s)))return false;
+        for(int i=0;i<41;i++)if(!class_1799.method_7973(a.stack(i),b.stack(i)))return false;
+        for(var s:Stage33GearSlotProjection.Slot.values())if(s.virtual()&&!class_1799.method_7973(a.slot(s),b.slot(s)))return false;
         return true;
     }
     static boolean readback(class_2487 saved,Stage33GearSlotProjection.Snapshot before,Stage33GearSlotProjection.Slot slot,

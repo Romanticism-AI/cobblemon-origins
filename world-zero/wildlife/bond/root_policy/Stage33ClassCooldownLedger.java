@@ -16,10 +16,10 @@ import java.util.UUID;
 /** OFF stage33 class world-save clock cooldown custody. One class cooldown per owner/skill, not Bond specimen or connection. */
 final class Stage33ClassCooldownLedger {
     private static final String MAGIC="ORIGINS_STAGE33_CLASS_COMBAT_COOLDOWN_V1";
-    enum Lane{AID(140),INCISION(100),AIM(160),BURST(180),FRONT_GUARD(160),SIDESTEP(100),CLEANSE(160),RECOVERY(16);final int cd;Lane(int n){cd=n;}}
+    enum Lane{AID(140),INCISION(100),AIM(160),BURST(180),FRONT_GUARD(160),SIDESTEP(100),CLEANSE(160),RECOVERY(16),GUARDIAN_BRACE(160),GUARDIAN_LINK(240),GUARDIAN_LINE(280),GUARDIAN_SHELTER(480),GUARDIAN_CHALLENGE(220),GUARDIAN_RECOVERY(20);final int cd;Lane(int n){cd=n;}}
     record Reservation(UUID owner,UUID classOwner,Lane lane,long accepted,long until){
         boolean valid(){return owner!=null&&classOwner!=null&&!owner.equals(new UUID(0,0))&&owner.equals(classOwner)
-            &&lane!=null&&accepted>=0&&accepted<=Long.MAX_VALUE-lane.cd&&(lane==Lane.RECOVERY?until>=accepted+4&&until<=accepted+16:until==accepted+lane.cd);}
+            &&lane!=null&&accepted>=0&&accepted<=Long.MAX_VALUE-lane.cd&&(lane==Lane.RECOVERY?until>=accepted+4&&until<=accepted+16:lane==Lane.GUARDIAN_RECOVERY?until>=accepted+16&&until<=accepted+20:until==accepted+lane.cd);}
     }
     private record Key(UUID owner,Lane lane){}
     private record State(long highWater,Map<Key,Reservation> rows){}
@@ -85,9 +85,19 @@ final class Stage33ClassCooldownLedger {
     boolean boundWorld(UUID id){return id!=null&&world.equals(id);}
     boolean ready(UUID owner,Lane lane,long savedTick)throws IOException{return withLock(()->ready(read(),owner,lane,savedTick));}
     Reservation reserve(UUID owner,Lane lane,long savedTick)throws IOException{
-        return lane==null||lane==Lane.RECOVERY?null:reserveSpan(owner,lane,lane.cd,savedTick);}
+        return lane==null||lane==Lane.RECOVERY||lane==Lane.GUARDIAN_RECOVERY?null:reserveSpan(owner,lane,lane.cd,savedTick);}
     Reservation reserveRecovery(UUID owner,int duration,long savedTick)throws IOException{
         return duration<4||duration>16?null:reserveSpan(owner,Lane.RECOVERY,duration,savedTick);}
+    Reservation reserveGuardianRecovery(UUID owner,int duration,long savedTick)throws IOException{return duration<19||duration>20?null:reserveSpan(owner,Lane.GUARDIAN_RECOVERY,duration,savedTick);}
+    /** Exact compare-and-swap after the real native guard/focus application. Cannot shorten twice. */
+    Reservation settleGuardianRecovery(Reservation exact,int reduction,long savedTick)throws IOException{
+        if(exact==null||exact.lane()!=Lane.GUARDIAN_RECOVERY||!exact.valid()||exact.accepted()!=savedTick||exact.until()-savedTick<19||reduction<2||reduction>3)return null;
+        return withLock(()->{var state=read();var key=new Key(exact.owner(),exact.lane());if(state.highWater()!=savedTick||!exact.equals(state.rows().get(key)))return null;
+            var revised=new Reservation(exact.owner(),exact.classOwner(),exact.lane(),savedTick,exact.until()-reduction);
+            if(!revised.valid())return null;var rows=new HashMap<>(state.rows());rows.put(key,revised);write(new State(savedTick,Map.copyOf(rows)));
+            var check=read();if(!revised.equals(check.rows().get(key))||check.highWater()!=savedTick)throw new IOException("ambiguous corrected Guardian recovery settlement");
+            return revised;});
+    }
     private Reservation reserveSpan(UUID owner,Lane lane,int duration,long savedTick)throws IOException{
         UUID classOwner=owner;
         return withLock(()->{

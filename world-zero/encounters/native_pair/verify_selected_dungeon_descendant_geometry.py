@@ -31,6 +31,9 @@ def verify(base,candidate,pin):
         for row in json.loads(raw)['physicalRows']:
             site=row.get('site','reedglass')
             groups[file+'/'+site]=[(tuple(x[:3]),x[3]) for x in row['witnesses']]
+    # Released stock Alpha size of Camerupt slightly exceeds the former 3-wide
+    # native seat. Exact original floor and 3 blocks of air across full 5x5.
+    groups['ashencrown/alpha-body-expanded']=[((x,y,z),'minecraft:smooth_basalt' if y==160 else 'minecraft:air') for x in range(196,201) for z in range(2138,2143) for y in range(160,164)]
     survey=json.loads((HERE/'stage33-survey-anchor-review.json').read_bytes())
     for row in survey['rows']:
         groups['survey/'+row['site']]=[((x,y+dy,z),a['support'] if dy==-1 else 'minecraft:air') for a in row['stations'] for x,y,z in [a['exactAnchor']] for dy in (-1,0,1)]

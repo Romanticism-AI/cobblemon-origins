@@ -5,6 +5,7 @@ import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.huntxp.Stage33ClassProfileView;
 import origins.equipment.Stage33GearCombatView;
+import origins.equipment.CorrectedGearCombatView;
 import static origins.partybond.root.PidgeyKeenEye.V;
 /** OFF new general consenting-ally class Aid candidate, separate from Bond and historical private drill. */
 final class NativeStage33PriestAid{
@@ -34,6 +35,7 @@ final class NativeStage33PriestAid{
   boolean exactRecipient(class_3218 w,Target target,int t);
   boolean completeNativeClassAid(Scope s,int t);
   Stage33GearCombatView.Verified gear(Scope s,int t);
+  default CorrectedGearCombatView.Verified correctedGear(Scope s,int t){return null;}
   /** Other effect types must be separately reviewed and settled; this first writer will not silently grant them. */
   boolean completeEffectPlan(Scope s,List<Stage33ClassTalentPlanner.Node> plan,int t);
   boolean exactPace(Scope s,Target target,NativeStage33ClassPaceBank bank,int t);
@@ -66,11 +68,12 @@ final class NativeStage33PriestAid{
   var border=world.method_8621();if(!border.method_35317(e.x(),e.z())||!border.method_35317(q.x(),q.z()))return false;
   for(int x=(int)Math.floor(Math.min(e.x(),q.x()))>>4;x<=((int)Math.floor(Math.max(e.x(),q.x()))>>4);x++)for(int z=(int)Math.floor(Math.min(e.z(),q.z()))>>4;z<=((int)Math.floor(Math.max(e.z(),q.z()))>>4);z++)if(world.method_14178().method_21730(x,z)==null)return false;
   return (a.actor==actor||world.method_17742(new class_3959(actor.method_33571(),a.actor.method_33571(),class_3959.class_3960.field_17558,class_3959.class_242.field_1348,actor)).method_17783()==class_239.class_240.field_1333)&&e.equals(v(actor.method_33571()))&&q.equals(v(a.actor.method_33571()));}
- private boolean exactGear(Scope s,Stage33GearCombatView.Verified gear,long t){
+ private Stage33ClassGearProof gear(Scope s,int t){return s==null||s.talents==null?null:Stage33ClassGearProof.exact(s.talents,s.talents.correctedSelected()?null:authority.gear(s,t),s.talents.correctedSelected()?authority.correctedGear(s,t):null);}
+ private boolean exactGear(Scope s,Stage33ClassGearProof gear,long t){
   if(gear==null||!gear.sameActor(world,actor,t))return false;var f=gear.earnedFields();var amount=gear.basisPoints().get("healing");
   return s.talents.sameLoadout(gear.earnedProfile())&&Objects.equals(f.get("role"),s.talents.role())&&Objects.equals(f.get("characterLevel"),s.talents.level())&&Objects.equals(f.get("profileRevision"),s.talents.profileRevision())&&Objects.equals(f.get("nativeProfileSha"),s.talents.nativeProfileSha())&&amount!=null&&amount>=0&&amount<=1200;}
- private boolean sameGear(Scope s,Stage33GearCombatView.Verified exact,int t,long saved){
-  var current=authority.gear(s,t);return exactGear(s,exact,saved)&&exactGear(s,current,saved)&&exact.basisPoints().equals(current.basisPoints())&&exact.earnedFields().equals(current.earnedFields())&&exact.earnedProfile().sameLoadout(current.earnedProfile());}
+ private boolean sameGear(Scope s,Stage33ClassGearProof exact,int t,long saved){
+  var current=gear(s,t);return exactGear(s,exact,saved)&&exactGear(s,current,saved)&&exact.basisPoints().equals(current.basisPoints())&&exact.earnedFields().equals(current.earnedFields())&&exact.earnedProfile().sameLoadout(current.earnedProfile());}
  private void clear(){if(bound!=null){if(pace!=null)pace.retireDonor(actor,bound.session);if(guard!=null)guard.retireDonor(actor,bound.session);}bound=null;next=null;pending=null;connection=null;}
  int due(Object cue){return pending!=null&&pending.input.cue==cue?pending.due:-1;}
  boolean recovering(int t){if(!live(t))return false;try{return !ledger.ready(actor.method_5667(),Stage33ClassCooldownLedger.Lane.RECOVERY,world.method_8510());}catch(IOException|RuntimeException ex){return true;}}
@@ -94,7 +97,7 @@ final class NativeStage33PriestAid{
    long now=world.method_8510();var id=actor.method_5667();if(!ledger.ready(id,Stage33ClassCooldownLedger.Lane.AID,now))return no(State.REFUSED);
    if(phase==Step.AIM){if(recovering(t)||ids.contains(in.id)||cues.contains(cue))return no(State.REFUSED);pending=new Pending(s,a,in,t+CAST,connection,a.actor.field_13987);return no(State.WINDUP);}
    var old=pending;pending=null;if(!old.scope.same(s)||!old.input.same(in)||!same(old.target,a)||old.connection!=connection||old.targetConnection!=a.actor.field_13987||ids.size()>=65536||cues.size()>=65536||ids.contains(in.id)||cues.contains(cue))return no(State.REFUSED);
-   var gear=authority.gear(s,t);if(!exactGear(s,gear,now)||!sameGear(s,gear,t,now))return no(State.REFUSED);int healingBps=in.mode==Mode.ALLY?gear.basisPoints().get("healing"):0;int basePct=in.mode==Mode.ALLY?BASE_PCT:SELF_PCT;
+   var gear=gear(s,t);if(!exactGear(s,gear,now)||!sameGear(s,gear,t,now))return no(State.REFUSED);int healingBps=in.mode==Mode.ALLY?gear.basisPoints().get("healing"):0;int basePct=in.mode==Mode.ALLY?BASE_PCT:SELF_PCT;
    float before=a.actor.method_6032(),max=a.actor.method_6063();var token=next;boolean follow=token!=null&&t<token.expires&&token.scope.same(s);
    var fs0=facts(before,max,follow);if(fs0.isEmpty())return no(State.REFUSED);
    var fs=in.mode==Mode.ALLY?EnumSet.copyOf(fs0):EnumSet.noneOf(Stage33ClassTalentPlanner.Fact.class);var slow=a.actor.method_6112(class_1294.field_5909);var terrain=in.mode==Mode.ALLY?authority.terrainSlow(s,a,slow,t):null;

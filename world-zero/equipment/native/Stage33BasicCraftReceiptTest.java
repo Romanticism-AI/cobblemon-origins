@@ -50,6 +50,13 @@ final class Stage33BasicCraftReceiptTest{
         System.out.println("Basic craft golden plan="+plan+" output="+fingerprint+" receipt="+java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(Stage33BasicCraftReceipt.canonical(mark,"e".repeat(64)))));
         System.out.println("Basic craft golden body="+new String(Stage33BasicCraftReceipt.canonical(mark,"e".repeat(64)),java.nio.charset.StandardCharsets.US_ASCII));
         System.out.println("Basic craft committed body="+new String(Stage33BasicCraftReceipt.committedCanonical(mark,"e".repeat(64),mark.detail().tick()+7),java.nio.charset.StandardCharsets.US_ASCII));
+        var partialItems=items.clone();partialItems[0]=before.stack(0).method_7972();partialItems[0].method_7939(r.commonCount()+3);
+        var partialBefore=new Stage33GearSlotProjection.Snapshot(owner,0,partialItems,Map.of());
+        var partial=Stage33BasicCraftProjection.project(recipes,gear,q,partialBefore,key);need(partial!=null&&partial.outputSlot()!=0&&partial.inventory()[0].method_7947()==3);
+        var partialAfter=new Stage33GearSlotProjection.Snapshot(owner,0,partial.inventory(),Map.of());
+        var unchangedMaterial=partial.inventory().clone();unchangedMaterial[0]=partialBefore.stack(0);var staleCount=new Stage33GearSlotProjection.Snapshot(owner,0,unchangedMaterial,Map.of());
+        need(class_1799.method_31577(partialBefore.stack(0),partialAfter.stack(0))&&Stage33BasicCraftWriter.changedStack(partialBefore.stack(0),partialAfter.stack(0)));
+        need(!Stage33GearSavedProjection.same(partialAfter,staleCount)&&Stage33GearSavedProjection.same(partialAfter,partialAfter));
         need(Stage33BasicCraftWriter.candidate(false,null,null,null,null,null,null,null,null,null)==null);
         try{Stage33BasicCraftWriter.candidate(true,"a".repeat(64),null,null,virtual,receipt,recipes,gear,key,key);throw new AssertionError("unreviewed basic writer mounted");}catch(IllegalStateException expectedRefused){n++;}
         System.out.println("PASS "+n+" exact basic craft Fabric same-file native receipt, output identity and 64-bit tick; native writer OFF");

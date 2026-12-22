@@ -1,0 +1,182 @@
+{
+  "actualNativeChanges": {
+    "nativeAddedBlocks": 414,
+    "surfaceRecolored": 707
+  },
+  "actualNativeTopRaster": "bd72a09911ca3ff0a6e9b9e1d07ca2abf256bc9f21b9fe98b7c8d6b00472a592",
+  "actualShelterProof": {
+    "Fulgar Haul Gantry": {
+      "actualLocalPortalPairs": 36864,
+      "actualRootedAddedBlocks": 87,
+      "candidateStaticSites": {
+        "F047": {
+          "actualBed": [
+            2518,
+            119,
+            247
+          ],
+          "actualBedObserverDrySteps": 10,
+          "actualObserver": [
+            2524,
+            119,
+            251
+          ],
+          "actualStaticAirEnvelopeProbes": 27,
+          "actualStaticHoverRayClear": true,
+          "aerialApproval": false,
+          "level": 6
+        }
+      },
+      "longerPriorPairs": 56,
+      "lostPriorPairs": 0,
+      "shorterPriorPairs": 0
+    },
+    "Thunderhead Weatherhouse": {
+      "actualLocalPortalPairs": 36864,
+      "actualRootedAddedBlocks": 327,
+      "candidateStaticSites": {
+        "F040": {
+          "actualBed": [
+            1763,
+            133,
+            -680
+          ],
+          "actualBedObserverDrySteps": 6,
+          "actualObserver": [
+            1763,
+            133,
+            -674
+          ],
+          "actualStaticAirEnvelopeProbes": 27,
+          "actualStaticHoverRayClear": true,
+          "aerialApproval": false,
+          "level": 10
+        },
+        "F041": {
+          "actualBed": [
+            1773,
+            133,
+            -680
+          ],
+          "actualBedObserverDrySteps": 6,
+          "actualObserver": [
+            1773,
+            133,
+            -674
+          ],
+          "actualStaticAirEnvelopeProbes": 27,
+          "actualStaticHoverRayClear": true,
+          "aerialApproval": false,
+          "level": 7
+        }
+      },
+      "longerPriorPairs": 1062,
+      "lostPriorPairs": 0,
+      "shorterPriorPairs": 0
+    }
+  },
+  "archive": "146127ef328f9988dceac85b5c88f6a38f39a4037ddb0329090b061c99b3c613",
+  "combinedMacroRouteProof": {
+    "articuno6": {
+      "combinedConservativeRemovedColumns": 398,
+      "exactMarkerToGateDistances": 66,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 322469
+    },
+    "articuno7": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 87139
+    },
+    "articuno8": {
+      "combinedConservativeRemovedColumns": 192,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 122963
+    },
+    "articuno9": {
+      "combinedConservativeRemovedColumns": 367,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 143545
+    },
+    "moltres3": {
+      "combinedConservativeRemovedColumns": 315,
+      "exactMarkerToGateDistances": 48,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 753595
+    },
+    "moltres4": {
+      "combinedConservativeRemovedColumns": 290,
+      "exactMarkerToGateDistances": 63,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 238757
+    },
+    "moltres7": {
+      "combinedConservativeRemovedColumns": 82,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 396894
+    },
+    "moltres8": {
+      "combinedConservativeRemovedColumns": 89,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 610828
+    },
+    "moltres9": {
+      "combinedConservativeRemovedColumns": 146,
+      "exactMarkerToGateDistances": 42,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 72256
+    },
+    "zapdos10": {
+      "combinedConservativeRemovedColumns": 92,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 173385
+    },
+    "zapdos11": {
+      "combinedConservativeRemovedColumns": 277,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 306233
+    },
+    "zapdos4": {
+      "combinedConservativeRemovedColumns": 277,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 54342
+    },
+    "zapdos6": {
+      "combinedConservativeRemovedColumns": 123,
+      "exactMarkerToGateDistances": 60,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 890760
+    },
+    "zapdos7": {
+      "combinedConservativeRemovedColumns": 3,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 206960
+    },
+    "zapdos8": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 44,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 507130
+    },
+    "zapdos9": {
+      "combinedConservativeRemovedColumns": 14,
+      "exactMarkerToGateDistances": 39,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 475201
+    }
+  },
+  "otherRawStatesExact": 33085,
+  "prior42Habitat144Broad18Macro32Preserved": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

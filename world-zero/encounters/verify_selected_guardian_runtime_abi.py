@@ -17,6 +17,12 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     fabric=artifacts/'fabric.jar';cobblemon=artifacts/'cobblemon.jar'
     if h(fabric.read_bytes())!=FABRIC or h(cobblemon.read_bytes())!=COBBLEMON:raise ValueError('wrong selected native released input')
     with ZipFile(cobblemon) as released:
+        camerupt_raw=released.read('data/cobblemon/species/generation3/camerupt.json')
+        camerupt=json.loads(camerupt_raw);hb=camerupt['hitbox'];scale=camerupt['baseScale']
+        if hb!={'fixed':False,'height':1.5,'width':2} or scale!=1.2:raise ValueError('selected Ashen native Alpha shape changed')
+        alpha=1.1+.8*.5**max(.25,min(5,max(hb['height'],hb['width'])*scale))
+        alpha_size=[hb['width']*scale*alpha,hb['height']*scale*alpha]
+        if not 3<alpha_size[0]<3.05 or not 2.20<alpha_size[1]<2.30:raise ValueError('selected Ashen Alpha footprint invalid')
         with ZipFile(io.BytesIO(released.read('data/cobblemon/showdown.zip'))) as stock:
             alpha_rules=stock.read('data/mods/cobblemon/rulesets.js')
             alpha_conditions=stock.read('data/mods/cobblemon/conditions.js')
@@ -35,11 +41,19 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     pokemon=javap('com.cobblemon.mod.common.pokemon.Pokemon')
     entity=javap('com.cobblemon.mod.common.entity.pokemon.PokemonEntity')
     delegate=javap('com.cobblemon.mod.common.entity.pokemon.PokemonServerDelegate')
+    alpha_method=pokemon.split('private final float getAlphaScaleMultiplier();',1)[1].split('private final',1)[0]
+    for token in ('FormData.getHitbox:','FormData.getBaseScale:', 'double 5.0d','double 0.25d','double 1.1d','double 0.8d','double 0.5d','Math.pow:'):
+        if token not in alpha_method:raise ValueError('native Ashen Alpha effective-size ABI changed: '+token)
+    if 'getAlphaScaleMultiplier:' not in pokemon.split('float getEffectiveScale();',1)[1].split('private final',1)[0] or 'Pokemon.getEffectiveScale:' not in entity:raise ValueError('native Alpha size not applied')
     active=pokemon.split('PokemonEntity getEntity();',1)[1].split('public final',1)[0]
     delegate_tick=delegate.split('void tick(com.cobblemon.mod.common.entity.pokemon.PokemonEntity);',1)[1].split('public ',1)[0]
     for token in ('ActivePokemonState','aconst_null'):
         if token not in active:raise ValueError('native guardian association ABI changed: '+token)
     if not all(token in delegate_tick for token in ('55: new','SentOutState','66: invokevirtual','Pokemon.setState:')) or 'PokemonSideDelegate.tick:' not in entity:raise ValueError('native guardian first-entity-tick lifecycle changed')
+    faint=javap('com.cobblemon.mod.common.battles.interpreter.instructions.FaintInstruction')
+    actor=javap('com.cobblemon.mod.common.battles.actor.PokemonBattleActor')
+    member=javap('com.cobblemon.mod.common.battles.pokemon.BattlePokemon')
+    if not all(token in faint for token in ('Pokemon.setCurrentHealth:','PokemonEntity.recallWithAnimation:')) or 'BattlePokemon.getEntity:' not in actor or 'Pokemon.getEntity:' not in member:raise ValueError('stock faint entity association ABI changed')
     move=javap('com.cobblemon.mod.common.api.moves.MoveSet')
     if 'setMove(int, com.cobblemon.mod.common.api.moves.Move)' not in move:raise ValueError('selected exact native move slot ABI')
     battle=javap('com.cobblemon.mod.common.battles.BattleRegistry')
@@ -61,4 +75,4 @@ def verify(root,work,legacy_classes,classpath,artifacts,java):
     for test,args in rows:
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',run_cp,'origins.nativeproof.'+test,*map(str,args)],text=True,timeout=30)
         checks[test]=result.strip()
-    return dict(schema='origins/selected-guardian-native-typed-abi/1',source={f.name:h(f.read_bytes()) for f in files},checks=checks,exactNativeSaveFlushAbi=flush,stockFirstEntityTickAssociation=True,selectedUsesNativeAlphaIdentity=True,selectedUsesStockRandomWildAlphaRule=False,stockAlphaRuleSha256=h(alpha_rules),stockAlphaConditionsSha256=h(alpha_conditions),actualNativeServer=False,actualNativeSpawn=False,actualNativeBattle=False,actualAuthenticatedClient=False,registered=False,activation=False,separateClasses=True,packagedIntoHistoricalLibrary=False)
+    return dict(schema='origins/selected-guardian-native-typed-abi/1',source={f.name:h(f.read_bytes()) for f in files},checks=checks,exactNativeSaveFlushAbi=flush,stockFirstEntityTickAssociation=True,stockFaintAssociationRetained=True,ashenAlphaBodyWitnessCells=100,ashenAlphaStockSpeciesSha256=h(camerupt_raw),ashenAlphaStockWidthHeight=alpha_size,selectedUsesNativeAlphaIdentity=True,selectedUsesStockRandomWildAlphaRule=False,stockAlphaRuleSha256=h(alpha_rules),stockAlphaConditionsSha256=h(alpha_conditions),actualNativeServer=False,actualNativeSpawn=False,actualNativeBattle=False,actualAuthenticatedClient=False,registered=False,activation=False,separateClasses=True,packagedIntoHistoricalLibrary=False)

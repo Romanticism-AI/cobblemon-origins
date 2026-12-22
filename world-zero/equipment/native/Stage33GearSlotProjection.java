@@ -109,33 +109,38 @@ final class Stage33GearSlotProjection {
         }
         return seen;
     }
-    private static Title custody(Snapshot s,Slot slot,class_1799 stack,Authority authority){
+    private static Title custody(Snapshot s,Slot slot,class_1799 stack,Authority authority,String stage){
         var id=identity(stack);if(id==null||authority==null||!s.owner.equals(id.owner)||!fits(slot,id,stack))return null;
-        var first=authority.read(id.owner,id.instance);if(!matches(first,id,stack))return null;
+        var first=authority.read(id.owner,id.instance);if(!matches(first,id,stack,stage))return null;
         var second=authority.read(id.owner,id.instance);
-        return matches(second,id,stack)&&Objects.equals(first.affinitySha,second.affinitySha)?second:null;
+        return matches(second,id,stack,stage)&&Objects.equals(first.affinitySha,second.affinitySha)?second:null;
     }
-    private static boolean matches(Title t,Identity id,class_1799 stack){
-        return t!=null&&id.equals(t.identity)&&STAGE.equals(t.stage)&&(t.affinitySha==null||hash(t.affinitySha))&&id.equals(identity(t.issued))&&same(t.issued,stack);
+    private static boolean matches(Title t,Identity id,class_1799 stack,String stage){
+        return t!=null&&id.equals(t.identity)&&stage.equals(t.stage)&&(t.affinitySha==null||hash(t.affinitySha))&&id.equals(identity(t.issued))&&same(t.issued,stack);
     }
-    static List<View> view(Snapshot s,Authority authority){
+    static List<View> view(Snapshot s,Authority authority){return viewAt(s,authority,STAGE);}
+    /** Distinct corrected title authority; a legacy Stage33 title is not a corrected-stage title. */
+    static List<View> viewCorrected(Snapshot s,Authority authority){return viewAt(s,authority,CorrectedGearScope.STAGE);}
+    private static List<View> viewAt(Snapshot s,Authority authority,String stage){
         if(s==null||unique(s)==null)return null;var out=new ArrayList<View>();
         for(var slot:Slot.values()){
             var stack=s.raw(slot);if(stack.method_7960()||!marked(stack))continue;
             var id=identity(stack);if(id==null)return null;
             if((slot==Slot.WEAPON||slot==Slot.SHIELD)&&!slot.kind.equals(id.kind))continue;
-            var t=custody(s,slot,stack,authority);if(t==null)return null;out.add(new View(slot,t.identity,hash(t.affinitySha)));
+            var t=custody(s,slot,stack,authority,stage);if(t==null)return null;out.add(new View(slot,t.identity,hash(t.affinitySha)));
         }
         return List.copyOf(out);
     }
     /** Moves one physical item; never substitutes an occupied gear cell or bag cell. */
-    static Snapshot move(Snapshot s,Slot slot,int bagIndex,boolean equip,Authority authority){
-        if(s==null||slot==null||bagIndex<0||bagIndex>=36||view(s,authority)==null)return null;
+    static Snapshot move(Snapshot s,Slot slot,int bagIndex,boolean equip,Authority authority){return moveAt(s,slot,bagIndex,equip,authority,STAGE);}
+    static Snapshot moveCorrected(Snapshot s,Slot slot,int bagIndex,boolean equip,Authority authority){return moveAt(s,slot,bagIndex,equip,authority,CorrectedGearScope.STAGE);}
+    private static Snapshot moveAt(Snapshot s,Slot slot,int bagIndex,boolean equip,Authority authority,String stage){
+        if(s==null||slot==null||bagIndex<0||bagIndex>=36||viewAt(s,authority,stage)==null)return null;
         if(!slot.virtual()&&slot.physical(s.selected)==bagIndex)return null;
         var source=equip?s.inventory[bagIndex]:s.raw(slot);
         var dest=equip?s.raw(slot):s.inventory[bagIndex];
         if(source.method_7960()||!dest.method_7960())return null;
-        var title=custody(s,slot,source,authority);
+        var title=custody(s,slot,source,authority,stage);
         if(title==null||equip&&!hash(title.affinitySha))return null;
         var before=unique(s);var id=identity(source);
         if(before==null||id==null||!before.containsKey(id.instance))return null;
@@ -145,7 +150,7 @@ final class Stage33GearSlotProjection {
         else cells[slot.physical(s.selected)]=equip?source:class_1799.field_8037;
         var next=new Snapshot(s.owner,s.selected,cells,virtual);
         var after=unique(next);
-        if(after==null||!before.keySet().equals(after.keySet())||view(next,authority)==null)return null;
+        if(after==null||!before.keySet().equals(after.keySet())||viewAt(next,authority,stage)==null)return null;
         for(var serial:before.keySet())if(!serial.equals(id.instance)&&!before.get(serial).equals(after.get(serial)))return null;
         return next;
     }

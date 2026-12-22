@@ -1,0 +1,1632 @@
+{
+  "actualGearIssued": false,
+  "correctedNativeTitleMarker": "origins_corrected_gear_title",
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "historicalIndexSha256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "oldTitleEligibleForGuardian": false,
+  "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+  "roles": [
+    "Warrior",
+    "Rogue",
+    "Hunter",
+    "Mage",
+    "Priest",
+    "Guardian"
+  ],
+  "rows": [
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_fur_hood",
+      "maximumStatsBasisPoints": {
+        "max_health": 200
+      },
+      "requiredLevel": 1,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_quilted_vest",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "max_health": 200
+      },
+      "requiredLevel": 1,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_wool_trousers",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "max_health": 100
+      },
+      "requiredLevel": 1,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_mukluks",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 50,
+        "max_health": 100
+      },
+      "requiredLevel": 1,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_pinebone_pendant",
+      "maximumStatsBasisPoints": {
+        "healing": 100,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_inset_band",
+      "maximumStatsBasisPoints": {
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_hearth_ring",
+      "maximumStatsBasisPoints": {
+        "max_health": 100
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/frostpine_winter_charm",
+      "maximumStatsBasisPoints": {
+        "spirit": 200
+      },
+      "requiredLevel": 1,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/frostpine_timber_buckler",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "guard_recovery": 50
+      },
+      "requiredLevel": 1,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/frostpine_rimewood_club",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:articuno/frostpine_needle_knife",
+      "maximumStatsBasisPoints": {
+        "movement": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:articuno/frostpine_winter_bow",
+      "maximumStatsBasisPoints": {
+        "aim": 100,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:articuno/frostpine_runewood_staff",
+      "maximumStatsBasisPoints": {
+        "power": 300,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:articuno/frostpine_hearth_bell",
+      "maximumStatsBasisPoints": {
+        "healing": 300,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_trail_helm",
+      "maximumStatsBasisPoints": {
+        "max_health": 400
+      },
+      "requiredLevel": 4,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_fieldcoat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "max_health": 400
+      },
+      "requiredLevel": 4,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_field_legguards",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "max_health": 200
+      },
+      "requiredLevel": 4,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_trail_boots",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 100,
+        "max_health": 200
+      },
+      "requiredLevel": 4,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_road_pendant",
+      "maximumStatsBasisPoints": {
+        "healing": 200,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_venture_band",
+      "maximumStatsBasisPoints": {
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_watch_ring",
+      "maximumStatsBasisPoints": {
+        "max_health": 200
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/moraine_survey_charm",
+      "maximumStatsBasisPoints": {
+        "spirit": 400
+      },
+      "requiredLevel": 4,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/moraine_trail_guard",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "guard_recovery": 100
+      },
+      "requiredLevel": 4,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/moraine_field_maul",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:articuno/moraine_trail_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:articuno/moraine_longbow",
+      "maximumStatsBasisPoints": {
+        "aim": 200,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:articuno/moraine_field_scepter",
+      "maximumStatsBasisPoints": {
+        "power": 600,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:articuno/moraine_aid_bell",
+      "maximumStatsBasisPoints": {
+        "healing": 600,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_warden_helm",
+      "maximumStatsBasisPoints": {
+        "max_health": 600
+      },
+      "requiredLevel": 7,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_warden_coat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "max_health": 600
+      },
+      "requiredLevel": 7,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_warden_legguards",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "max_health": 300
+      },
+      "requiredLevel": 7,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_summit_boots",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 150,
+        "max_health": 300
+      },
+      "requiredLevel": 7,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_keeper_pendant",
+      "maximumStatsBasisPoints": {
+        "healing": 300,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_vanguard_seal",
+      "maximumStatsBasisPoints": {
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_sentinel_ring",
+      "maximumStatsBasisPoints": {
+        "max_health": 300
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:articuno/iceglass_realm_relic",
+      "maximumStatsBasisPoints": {
+        "spirit": 600
+      },
+      "requiredLevel": 7,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/iceglass_warden_shield",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "guard_recovery": 150
+      },
+      "requiredLevel": 7,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:articuno/iceglass_vanguard_hammer",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:articuno/iceglass_ranger_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:articuno/iceglass_sky_bow",
+      "maximumStatsBasisPoints": {
+        "aim": 300,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:articuno/iceglass_keeper_focus",
+      "maximumStatsBasisPoints": {
+        "power": 900,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:articuno/iceglass_keeper_chime",
+      "maximumStatsBasisPoints": {
+        "healing": 900,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_brim_hood",
+      "maximumStatsBasisPoints": {
+        "recovery": 40,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_lamellar_vest",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "max_health": 100,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_reed_legwraps",
+      "maximumStatsBasisPoints": {
+        "max_health": 100,
+        "movement": 50
+      },
+      "requiredLevel": 1,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_high_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 100
+      },
+      "requiredLevel": 1,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_river_cord",
+      "maximumStatsBasisPoints": {
+        "recovery": 40,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_braided_band",
+      "maximumStatsBasisPoints": {
+        "recovery": 40
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_storm_ring",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/reedlock_stormreed_talisman",
+      "maximumStatsBasisPoints": {
+        "spirit": 200
+      },
+      "requiredLevel": 1,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/reedlock_reed_buckler",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "guard_recovery": 50
+      },
+      "requiredLevel": 1,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/reedlock_reedbound_maul",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:zapdos/reedlock_bramble_knives",
+      "maximumStatsBasisPoints": {
+        "movement": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:zapdos/reedlock_reedbow",
+      "maximumStatsBasisPoints": {
+        "aim": 100,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:zapdos/reedlock_storm_rod",
+      "maximumStatsBasisPoints": {
+        "power": 300,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:zapdos/reedlock_reed_chime",
+      "maximumStatsBasisPoints": {
+        "healing": 300,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_trail_helm",
+      "maximumStatsBasisPoints": {
+        "recovery": 80,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_fieldcoat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "max_health": 200,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_field_legguards",
+      "maximumStatsBasisPoints": {
+        "max_health": 200,
+        "movement": 100
+      },
+      "requiredLevel": 4,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_trail_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 200
+      },
+      "requiredLevel": 4,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_road_pendant",
+      "maximumStatsBasisPoints": {
+        "recovery": 80,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_venture_band",
+      "maximumStatsBasisPoints": {
+        "recovery": 80
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_watch_ring",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/fulgar_survey_charm",
+      "maximumStatsBasisPoints": {
+        "spirit": 400
+      },
+      "requiredLevel": 4,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/fulgar_trail_guard",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "guard_recovery": 100
+      },
+      "requiredLevel": 4,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/fulgar_field_maul",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:zapdos/fulgar_trail_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:zapdos/fulgar_longbow",
+      "maximumStatsBasisPoints": {
+        "aim": 200,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:zapdos/fulgar_field_scepter",
+      "maximumStatsBasisPoints": {
+        "power": 600,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:zapdos/fulgar_aid_bell",
+      "maximumStatsBasisPoints": {
+        "healing": 600,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_warden_helm",
+      "maximumStatsBasisPoints": {
+        "recovery": 120,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_warden_coat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "max_health": 300,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_warden_legguards",
+      "maximumStatsBasisPoints": {
+        "max_health": 300,
+        "movement": 150
+      },
+      "requiredLevel": 7,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_summit_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 300
+      },
+      "requiredLevel": 7,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_keeper_pendant",
+      "maximumStatsBasisPoints": {
+        "recovery": 120,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_vanguard_seal",
+      "maximumStatsBasisPoints": {
+        "recovery": 120
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_sentinel_ring",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:zapdos/thunderhead_realm_relic",
+      "maximumStatsBasisPoints": {
+        "spirit": 600
+      },
+      "requiredLevel": 7,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/thunderhead_warden_shield",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "guard_recovery": 150
+      },
+      "requiredLevel": 7,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:zapdos/thunderhead_vanguard_hammer",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:zapdos/thunderhead_ranger_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:zapdos/thunderhead_sky_bow",
+      "maximumStatsBasisPoints": {
+        "aim": 300,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:zapdos/thunderhead_keeper_focus",
+      "maximumStatsBasisPoints": {
+        "power": 900,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:zapdos/thunderhead_keeper_chime",
+      "maximumStatsBasisPoints": {
+        "healing": 900,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_forge_helm",
+      "maximumStatsBasisPoints": {
+        "power": 100,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_plate_jacket",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "max_health": 100,
+        "power": 100
+      },
+      "requiredLevel": 1,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_tuff_legguards",
+      "maximumStatsBasisPoints": {
+        "max_health": 100,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_soot_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 50,
+        "power": 100
+      },
+      "requiredLevel": 1,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_cinder_pendant",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 100,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_copper_clasp",
+      "maximumStatsBasisPoints": {
+        "power": 100
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_ashguard_band",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 50
+      },
+      "requiredLevel": 1,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashford_coalheart_charm",
+      "maximumStatsBasisPoints": {
+        "spirit": 200
+      },
+      "requiredLevel": 1,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/ashford_forge_buckler",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 70,
+        "guard_recovery": 50
+      },
+      "requiredLevel": 1,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/ashford_headstone_mace",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:moltres/ashford_flint_knives",
+      "maximumStatsBasisPoints": {
+        "movement": 50,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:moltres/ashford_ashwood_bow",
+      "maximumStatsBasisPoints": {
+        "aim": 100,
+        "power": 300
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:moltres/ashford_ember_rod",
+      "maximumStatsBasisPoints": {
+        "power": 300,
+        "resource_capacity": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:moltres/ashford_forge_bell",
+      "maximumStatsBasisPoints": {
+        "healing": 300,
+        "spirit": 100
+      },
+      "requiredLevel": 1,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_trail_helm",
+      "maximumStatsBasisPoints": {
+        "power": 200,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_fieldcoat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "max_health": 200,
+        "power": 200
+      },
+      "requiredLevel": 4,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_field_legguards",
+      "maximumStatsBasisPoints": {
+        "max_health": 200,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_trail_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 100,
+        "power": 200
+      },
+      "requiredLevel": 4,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_road_pendant",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 200,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_venture_band",
+      "maximumStatsBasisPoints": {
+        "power": 200
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_watch_ring",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 100
+      },
+      "requiredLevel": 4,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/blackglass_survey_charm",
+      "maximumStatsBasisPoints": {
+        "spirit": 400
+      },
+      "requiredLevel": 4,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/blackglass_trail_guard",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 140,
+        "guard_recovery": 100
+      },
+      "requiredLevel": 4,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/blackglass_field_maul",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:moltres/blackglass_trail_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 100,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:moltres/blackglass_longbow",
+      "maximumStatsBasisPoints": {
+        "aim": 200,
+        "power": 600
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:moltres/blackglass_field_scepter",
+      "maximumStatsBasisPoints": {
+        "power": 600,
+        "resource_capacity": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:moltres/blackglass_aid_bell",
+      "maximumStatsBasisPoints": {
+        "healing": 600,
+        "spirit": 200
+      },
+      "requiredLevel": 4,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_warden_helm",
+      "maximumStatsBasisPoints": {
+        "power": 300,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "head"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_warden_coat",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "max_health": 300,
+        "power": 300
+      },
+      "requiredLevel": 7,
+      "slot": "chest"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_warden_legguards",
+      "maximumStatsBasisPoints": {
+        "max_health": 300,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "legs"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_summit_boots",
+      "maximumStatsBasisPoints": {
+        "movement": 150,
+        "power": 300
+      },
+      "requiredLevel": 7,
+      "slot": "feet"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_keeper_pendant",
+      "maximumStatsBasisPoints": {
+        "resource_capacity": 300,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "necklace"
+    },
+    {
+      "affixGroup": "ring_offense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_vanguard_seal",
+      "maximumStatsBasisPoints": {
+        "power": 300
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": "ring_defense",
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_sentinel_ring",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 150
+      },
+      "requiredLevel": 7,
+      "slot": "ring"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 63,
+      "guardianFreshOnly": true,
+      "historicalMask": 31,
+      "identity": "origins_equipment:moltres/ashen_realm_relic",
+      "maximumStatsBasisPoints": {
+        "spirit": 600
+      },
+      "requiredLevel": 7,
+      "slot": "relic"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/ashen_warden_shield",
+      "maximumStatsBasisPoints": {
+        "damage_reduction": 210,
+        "guard_recovery": 150
+      },
+      "requiredLevel": 7,
+      "slot": "shield"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 33,
+      "guardianFreshOnly": true,
+      "historicalMask": 1,
+      "identity": "origins_equipment:moltres/ashen_vanguard_hammer",
+      "maximumStatsBasisPoints": {
+        "guard_recovery": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 2,
+      "guardianFreshOnly": false,
+      "historicalMask": 2,
+      "identity": "origins_equipment:moltres/ashen_ranger_blades",
+      "maximumStatsBasisPoints": {
+        "movement": 150,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 4,
+      "guardianFreshOnly": false,
+      "historicalMask": 4,
+      "identity": "origins_equipment:moltres/ashen_sky_bow",
+      "maximumStatsBasisPoints": {
+        "aim": 300,
+        "power": 900
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 8,
+      "guardianFreshOnly": false,
+      "historicalMask": 8,
+      "identity": "origins_equipment:moltres/ashen_keeper_focus",
+      "maximumStatsBasisPoints": {
+        "power": 900,
+        "resource_capacity": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    },
+    {
+      "affixGroup": null,
+      "correctedEligibilityMask": 16,
+      "guardianFreshOnly": false,
+      "historicalMask": 16,
+      "identity": "origins_equipment:moltres/ashen_keeper_chime",
+      "maximumStatsBasisPoints": {
+        "healing": 900,
+        "spirit": 300
+      },
+      "requiredLevel": 7,
+      "slot": "weapon"
+    }
+  ],
+  "schema": "origins/corrected-woodland-ordinary-gear-role-policy/1",
+  "signatureReservedGuardianPilotAllowed": false,
+  "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+}

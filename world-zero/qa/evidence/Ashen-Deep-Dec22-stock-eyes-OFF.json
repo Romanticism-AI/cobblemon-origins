@@ -1,0 +1,78 @@
+{
+  "archive": "8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316",
+  "images": {
+    "ashen-basalt-rift-inside.png": {
+      "actualFeet": [
+        227,
+        158,
+        2112
+      ],
+      "actualNativeFaces": 12344,
+      "inspectionLampNotInWorld": true,
+      "sha256": "05490bd70427ec660f2bb1f620a812efb8a818a2ad7620293a8aaa894ae6f4c7",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "ashen-basalt-rift-mouth.png": {
+      "actualFeet": [
+        236,
+        158,
+        2112
+      ],
+      "actualNativeFaces": 12344,
+      "inspectionLampNotInWorld": false,
+      "sha256": "f3ab2cbf2fc3fc23bcb927f2dcd8b211917da50dd78fdb5cf5c2237ddde56f41",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "ashen-fault-den-inside.png": {
+      "actualFeet": [
+        119,
+        154,
+        2210
+      ],
+      "actualNativeFaces": 8223,
+      "inspectionLampNotInWorld": true,
+      "sha256": "959d915b41af8222b2874ad37cac3af8d0770f0828154651ad0dd858aa06c538",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "ashen-fault-den-mouth.png": {
+      "actualFeet": [
+        119,
+        154,
+        2217
+      ],
+      "actualNativeFaces": 8223,
+      "inspectionLampNotInWorld": false,
+      "sha256": "e596499390a8c64430fa5b4ae398ac61e72cee0bce0d7d10171122adc1ddbe55",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "visualApproval": false
+}

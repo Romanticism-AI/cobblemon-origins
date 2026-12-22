@@ -1,0 +1,1605 @@
+{
+  "flyOnlyHolds": 2,
+  "geometry": "dcc5d17d8b53bb4549a5f59899e5e07e9d8833e19f477cb1f9fcf095494d5de0",
+  "nativeActiveNewBeds": 0,
+  "newStaticGroundBeds": 2,
+  "physicalLandmarkBeds": 4,
+  "rows": [
+    {
+      "actualBboxRecheckRequired": true,
+      "actualBodySupportCount": 1,
+      "canonical": {
+        "district": "Kilnward Switchbacks",
+        "family": "F085",
+        "level": "8",
+        "niche": "Stable ash depression",
+        "realm": "Moltres",
+        "source": "proposal",
+        "temperament": "aggressive"
+      },
+      "canonicalApproval": "agent_reviewed",
+      "dryPathSteps": 10,
+      "exactBodyAndSupportRaw": [
+        [
+          [
+            -944,
+            68,
+            2257
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -944,
+            68,
+            2258
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -944,
+            68,
+            2259
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -944,
+            69,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            69,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            69,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            70,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            70,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            70,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            71,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            71,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -944,
+            71,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            68,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            68,
+            2258
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -943,
+            68,
+            2259
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -943,
+            69,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            69,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            69,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            70,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            70,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            70,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            71,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            71,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -943,
+            71,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            68,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            68,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            68,
+            2259
+          ],
+          {
+            "Name": "minecraft:tuff"
+          }
+        ],
+        [
+          [
+            -942,
+            69,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            69,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            69,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            70,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            70,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            70,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            71,
+            2257
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            71,
+            2258
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -942,
+            71,
+            2259
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "family": "F085",
+      "landmark": "Kilnward Ash Bowl",
+      "nativeBed": [
+        -943,
+        69,
+        2258
+      ],
+      "nativeFlightContainmentProven": false,
+      "nativeFlyOnlyHeld": false,
+      "nativeObserver": [
+        -937,
+        69,
+        2262
+      ],
+      "nativePopulationApproved": false,
+      "nativeSpeciesSha256": "197756174b7c544e9a69d2c3e7ff5eb6dfc04b4c1e7c6fd522d125e5fdcf1ac9",
+      "neighborFloorSameYCount": 6,
+      "runtimeActivated": false,
+      "sampledRayClear": true,
+      "species": "Trapinch",
+      "staticGroundCandidate": true
+    },
+    {
+      "actualBboxRecheckRequired": true,
+      "actualBodySupportCount": 1,
+      "canonical": {
+        "district": "Kilnward Switchbacks",
+        "family": "F086",
+        "level": "7",
+        "niche": "Embercrust Lee",
+        "realm": "Moltres",
+        "source": "survey",
+        "temperament": "skittish"
+      },
+      "canonicalApproval": "agent_reviewed",
+      "dryPathSteps": 10,
+      "exactBodyAndSupportRaw": [
+        [
+          [
+            -935,
+            153,
+            2375
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -935,
+            153,
+            2376
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -935,
+            153,
+            2377
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -935,
+            154,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            154,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            154,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            155,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            155,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            155,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            156,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            156,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -935,
+            156,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            153,
+            2375
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -934,
+            153,
+            2376
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -934,
+            153,
+            2377
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -934,
+            154,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            154,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            154,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            155,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            155,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            155,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            156,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            156,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -934,
+            156,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            153,
+            2375
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -933,
+            153,
+            2376
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -933,
+            153,
+            2377
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -933,
+            154,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            154,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            154,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            155,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            155,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            155,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            156,
+            2375
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            156,
+            2376
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -933,
+            156,
+            2377
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "family": "F086",
+      "landmark": "Kilnward Embercrust Lee",
+      "nativeBed": [
+        -934,
+        154,
+        2376
+      ],
+      "nativeFlightContainmentProven": false,
+      "nativeFlyOnlyHeld": false,
+      "nativeObserver": [
+        -928,
+        154,
+        2380
+      ],
+      "nativePopulationApproved": false,
+      "nativeSpeciesSha256": "bb643b84e4dd78baf0b425892bb04db174e0007151dbd76221183c574830dc7e",
+      "neighborFloorSameYCount": 9,
+      "runtimeActivated": false,
+      "sampledRayClear": true,
+      "species": "Vulpix",
+      "staticGroundCandidate": true
+    },
+    {
+      "actualBboxRecheckRequired": true,
+      "actualBodySupportCount": 1,
+      "canonical": {
+        "district": "Thunderhead Divide",
+        "family": "F034",
+        "level": "10",
+        "niche": "Magnetic rock faults",
+        "realm": "Zapdos",
+        "source": "proposal",
+        "temperament": "defensive"
+      },
+      "canonicalApproval": "agent_reviewed",
+      "dryPathSteps": 10,
+      "exactBodyAndSupportRaw": [
+        [
+          [
+            1782,
+            132,
+            -615
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1782,
+            132,
+            -614
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1782,
+            132,
+            -613
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1782,
+            133,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            133,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            133,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            134,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            134,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            134,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            135,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            135,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1782,
+            135,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            132,
+            -615
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1783,
+            132,
+            -614
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1783,
+            132,
+            -613
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1783,
+            133,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            133,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            133,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            134,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            134,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            134,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            135,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            135,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1783,
+            135,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            132,
+            -615
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1784,
+            132,
+            -614
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1784,
+            132,
+            -613
+          ],
+          {
+            "Name": "minecraft:polished_tuff"
+          }
+        ],
+        [
+          [
+            1784,
+            133,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            133,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            133,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            134,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            134,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            134,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            135,
+            -615
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            135,
+            -614
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            1784,
+            135,
+            -613
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "family": "F034",
+      "landmark": "Thunderfault Stones",
+      "nativeBed": [
+        1783,
+        133,
+        -614
+      ],
+      "nativeFlightContainmentProven": false,
+      "nativeFlyOnlyHeld": true,
+      "nativeObserver": [
+        1788,
+        133,
+        -609
+      ],
+      "nativePopulationApproved": false,
+      "nativeSpeciesSha256": "3e8520365c9802b803905b1710efeecc250a63e882ded56f740c8604fac53ea8",
+      "neighborFloorSameYCount": 9,
+      "runtimeActivated": false,
+      "sampledRayClear": true,
+      "species": "Beldum",
+      "staticGroundCandidate": false
+    },
+    {
+      "actualBboxRecheckRequired": true,
+      "actualBodySupportCount": 9,
+      "canonical": {
+        "district": "Whiteout Roost",
+        "family": "F015",
+        "level": "9",
+        "niche": "Secluded glacier-wall cavities",
+        "realm": "Articuno",
+        "source": "proposal",
+        "temperament": "aggressive"
+      },
+      "canonicalApproval": "agent_reviewed",
+      "dryPathSteps": 10,
+      "exactBodyAndSupportRaw": [
+        [
+          [
+            -1699,
+            104,
+            -2529
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1699,
+            104,
+            -2528
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1699,
+            104,
+            -2527
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1699,
+            105,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            105,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            105,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            106,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            106,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            106,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            107,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            107,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1699,
+            107,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            104,
+            -2529
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1698,
+            104,
+            -2528
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1698,
+            104,
+            -2527
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1698,
+            105,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            105,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            105,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            106,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            106,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            106,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            107,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            107,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1698,
+            107,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            104,
+            -2529
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1697,
+            104,
+            -2528
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1697,
+            104,
+            -2527
+          ],
+          {
+            "Name": "minecraft:snow_block"
+          }
+        ],
+        [
+          [
+            -1697,
+            105,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            105,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            105,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            106,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            106,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            106,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            107,
+            -2529
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            107,
+            -2528
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1697,
+            107,
+            -2527
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "family": "F015",
+      "landmark": "Whisperice Teeth",
+      "nativeBed": [
+        -1698,
+        105,
+        -2528
+      ],
+      "nativeFlightContainmentProven": false,
+      "nativeFlyOnlyHeld": true,
+      "nativeObserver": [
+        -1691,
+        105,
+        -2525
+      ],
+      "nativePopulationApproved": false,
+      "nativeSpeciesSha256": "ce2010dae3608912ef09cb8fed67723707d903c2784cd8b598578edfe3aa2a6c",
+      "neighborFloorSameYCount": 9,
+      "runtimeActivated": false,
+      "sampledRayClear": true,
+      "species": "Misdreavus",
+      "staticGroundCandidate": false
+    }
+  ],
+  "runtimeActivated": false,
+  "schema": "origins/macro-late-species-static/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

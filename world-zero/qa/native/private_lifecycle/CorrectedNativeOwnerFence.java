@@ -19,6 +19,8 @@ public final class CorrectedNativeOwnerFence {
  }
  public interface Host{
   boolean exactDeployment(MinecraftServer s,class_3218 w,Scope scope);
+  /** Independently provisioned active-operator key pin, not a caller-generated key. */
+  String activationPublicKeySha(Scope scope);
   boolean originalAuthenticated(MinecraftServer s,class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan);
   boolean safeToFreeze(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan);
   boolean durableRecovered(CorrectedOwnerPermit.Permit permit);
@@ -39,13 +41,14 @@ public final class CorrectedNativeOwnerFence {
  public static final String ACTIVATE="ORIGINS-CORRECTED-OWNER-FENCE-ACTIVATION-V1";
  private static final Gson GSON=new Gson();
  private final MinecraftServer server;private final class_3218 world;private final Scope scope;
- private final SecretKey coordinator;private final Host host;private final long expires;
+ private final SecretKey coordinator;private final Host host;private volatile long expires;
  private final Map<UUID,Entry> locks=new HashMap<>();
  private CorrectedNativeOwnerFence(MinecraftServer s,class_3218 w,Scope scope,SecretKey k,Host h,long expires){server=s;world=w;this.scope=scope;coordinator=k;host=h;this.expires=expires;}
  static byte[] activationPayload(Scope scope,String permitSha,String markerSha,long issued,long expires){
   var m=new TreeMap<String,Object>();m.put("scope",scope.fields());m.put("permitSha",permitSha);m.put("markerSha",markerSha);m.put("issued",issued);m.put("expires",expires);m.put("purpose","EXPLICIT_CORRECTED_OWNER_FENCE_ACTIVATION");
   return GSON.toJson(List.of(ACTIVATE,m)).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
  }
+ private static String keySha(byte[] der){try{return der==null?null:HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(der));}catch(GeneralSecurityException e){return null;}}
  static boolean signature(byte[] payload,byte[] tag,byte[] der){
   try{if(payload==null||tag==null||tag.length!=64||der==null||der.length>256)return false;var k=KeyFactory.getInstance("Ed25519").generatePublic(new X509EncodedKeySpec(der));var v=Signature.getInstance("Ed25519");v.initVerify(k);v.update(payload);return v.verify(tag);}catch(GeneralSecurityException e){return false;}
  }
@@ -59,11 +62,20 @@ public final class CorrectedNativeOwnerFence {
   long now=Instant.now().getEpochSecond();
   if(!codeScope(scope,code)||!code.matchesActualClassOrigin(CorrectedNativeOwnerFence.class)||now<issued||now>expires||expires-issued>14400||issued<0||coordinator==null||coordinator.getEncoded()==null||coordinator.getEncoded().length!=32||Arrays.equals(coordinator.getEncoded(),new byte[32])||!"HmacSHA256".equals(coordinator.getAlgorithm())||host==null||s==null||w==null||w.method_8503()!=s||!s.method_18854()||s.method_3788()!=0||!s.method_3828()||!s.method_43500()||s.method_3724())throw new IllegalStateException("no independently reviewed corrected owner-fence deployment");
   var f=code.fields();String p=(String)f.get("permitSha"),m=(String)f.get("markerSha");
-  if(!CorrectedOwnerPermit.hash(p)||!CorrectedOwnerPermit.hash(m)||!signature(activationPayload(scope,p,m,issued,expires),activationSignature,independentPublicKey)||!host.exactDeployment(s,w,scope))throw new SecurityException("distinct explicit activation signature required");
+  if(!CorrectedOwnerPermit.hash(p)||!CorrectedOwnerPermit.hash(m)||!CorrectedOwnerPermit.hash(host.activationPublicKeySha(scope))||!host.activationPublicKeySha(scope).equals(keySha(independentPublicKey))||!signature(activationPayload(scope,p,m,issued,expires),activationSignature,independentPublicKey)||!host.exactDeployment(s,w,scope))throw new SecurityException("distinct explicit activation signature required");
   return new CorrectedNativeOwnerFence(s,w,scope,coordinator,host,expires);
  }
  public boolean accepts(MinecraftServer s,Scope exact){return s==server&&scope.equals(exact)&&current();}
  public Scope scope(){return scope;}
+ /** A long-lived authorized deployment can renew without releasing any
+  * current lock; new signed same-scope/code activation only, no key change. */
+ public synchronized boolean renew(Full43RuntimeCodeWitness.Witness code,byte[] signed,byte[] publicDer,long issued,long newExpiry){
+  long now=Instant.now().getEpochSecond();
+  if(!server.method_18854()||!codeScope(scope,code)||!code.matchesActualClassOrigin(CorrectedNativeOwnerFence.class)||now<issued||now>newExpiry||newExpiry-issued>14400||newExpiry<=expires||!host.exactDeployment(server,world,scope)||!CorrectedOwnerPermit.hash(host.activationPublicKeySha(scope))||!host.activationPublicKeySha(scope).equals(keySha(publicDer)))return false;
+  var fields=code.fields();String p=(String)fields.get("permitSha"),m=(String)fields.get("markerSha");
+  if(!CorrectedOwnerPermit.hash(p)||!CorrectedOwnerPermit.hash(m)||!signature(activationPayload(scope,p,m,issued,newExpiry),signed,publicDer))return false;
+  expires=newExpiry;return true;
+ }
  private boolean current(){return server.method_18854()&&world.method_8503()==server&&Instant.now().getEpochSecond()<=expires&&server.method_3828()&&server.method_43500()&&!server.method_3724()&&host.exactDeployment(server,world,scope);}
  private CorrectedOwnerPermit.Permit exact(byte[] raw,byte[] seal){
   if(!current())return null;var p=CorrectedOwnerPermit.verify(raw,seal,coordinator);
@@ -81,6 +93,17 @@ public final class CorrectedNativeOwnerFence {
   var q=exact(raw,seal);if(q==null||!"RESERVED".equals(q.phase())||p==null||locks.containsKey(q.plan().owner())||world.method_8510()<q.tick()||world.method_8510()>q.plan().expires())return false;
   var ss=p.method_45163();var conn=connection(p);if(!actor(p,q.plan(),ss,conn)||p.field_7512!=p.field_7498||!p.field_7512.method_34255().method_7960()||p.method_6115()||p.method_5765()||!host.safeToFreeze(world,p,q.plan()))return false;
   var e=new Entry(q.plan());e.player=p;e.session=ss;e.connection=conn;locks.put(q.plan().owner(),e);return true;
+ }
+ /** Native main-thread read-only prebind; no claim/start or second permit. */
+ public synchronized boolean reservedExact(class_3222 p,CorrectedOwnerPermit.Plan plan){
+  if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<plan.observed()||world.method_8510()>plan.expires())return false;
+  var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.RESERVED&&!e.used&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);
+ }
+ /** Exact durable STARTED before the first native score mutation.
+  * A crash now cannot be mistaken for an expirable unstarted reservation. */
+ public synchronized boolean startedExactUnclaimed(class_3222 p,CorrectedOwnerPermit.Plan plan){
+  if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<plan.observed()||world.method_8510()>plan.expires())return false;
+  var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.STARTED&&!e.used&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);
  }
  public synchronized boolean advance(byte[] raw,byte[] seal){
   var q=exact(raw,seal);if(q==null||!"STARTED".equals(q.phase()))return false;var e=locks.get(q.plan().owner());

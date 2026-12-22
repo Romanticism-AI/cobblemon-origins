@@ -1,0 +1,806 @@
+{
+  "archive": "3b428215d34a536361104fa59670115265d1e26c3139850e605e005e490d1afe",
+  "base": "59715a1d1fe638bf2af42593f31c0b81db568ec163ab7ca78976abd94ca42add",
+  "changes": {
+    "nativeAddedBlocks": 231,
+    "surfaceRecolored": 755
+  },
+  "paidMaterialAuthority": false,
+  "regions": {
+    "region/r.-2.1.mca": {
+      "nativeAddedBlocks": 96,
+      "packets": [
+        423,
+        455,
+        676,
+        677,
+        708,
+        709
+      ],
+      "sourceRegion": "df5a93f1ef38eea661efd4d997b959a51284fe5b6c2051117b93482f5986a7c6",
+      "surfaceRecolored": 258,
+      "targetRegion": "b0779daba62ba60ee07743f315688ffee429d9df3d0dd837124c0dce75cbf632"
+    },
+    "region/r.-3.0.mca": {
+      "nativeAddedBlocks": 24,
+      "packets": [
+        877,
+        878,
+        970,
+        971,
+        1002,
+        1003
+      ],
+      "sourceRegion": "68087269592e8e21378ddc5fc167c161d467c1d391903211bacf575592209502",
+      "surfaceRecolored": 258,
+      "targetRegion": "1c78c8f574f94446ed0e0b3bc1f9d53a0315ca7f439eba997a3aaa603c235b17"
+    },
+    "region/r.1.0.mca": {
+      "nativeAddedBlocks": 16,
+      "packets": [
+        791,
+        792,
+        823,
+        824
+      ],
+      "sourceRegion": "3d8c7360ae1cbf8ba7de731a874651766445c636dc39a47f4000cae62ae27fce",
+      "surfaceRecolored": 47,
+      "targetRegion": "a797895f84af162530fa9f59e32ad6587b7916e0b57f25d1864cb16736d81427"
+    },
+    "region/r.3.-2.mca": {
+      "nativeAddedBlocks": 15,
+      "packets": [
+        780,
+        811,
+        812
+      ],
+      "sourceRegion": "ce85f8c98bbe846aec266ead5bd0d2c08c279bd2fd9f78ec7c090fcdc754873e",
+      "surfaceRecolored": 91,
+      "targetRegion": "dc871554cfa47edec6b6e362dd03bf60762f6ac29c6f8e57446fae4fd444c0aa"
+    },
+    "region/r.3.1.mca": {
+      "nativeAddedBlocks": 80,
+      "packets": [
+        171,
+        172
+      ],
+      "sourceRegion": "7750870a9313525c05e9318ad037966b4317cebc82fe4eab22ccb916b509e20f",
+      "surfaceRecolored": 101,
+      "targetRegion": "492d08c91d7167516610d9c0a8a34967527fa9518ccbf3bd04b185e1508571b0"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/macro-ground-ecology-gardens/1",
+  "sites": {
+    "Emberwell Cool Garden": {
+      "basin": 3,
+      "bed": [
+        -905,
+        109,
+        734
+      ],
+      "candidateRoot": "F074",
+      "centerXZ": [
+        -904,
+        734
+      ],
+      "kind": "garden",
+      "level": 1,
+      "observer": [
+        -904,
+        109,
+        739
+      ],
+      "passableFloraColumns": [
+        [
+          -908,
+          731
+        ],
+        [
+          -908,
+          736
+        ],
+        [
+          -907,
+          732
+        ],
+        [
+          -907,
+          738
+        ],
+        [
+          -906,
+          730
+        ],
+        [
+          -901,
+          731
+        ],
+        [
+          -900,
+          732
+        ],
+        [
+          -900,
+          737
+        ]
+      ],
+      "realm": "moltres",
+      "rootColumns": [
+        [
+          -910,
+          730
+        ],
+        [
+          -909,
+          729
+        ],
+        [
+          -908,
+          729
+        ],
+        [
+          -907,
+          729
+        ],
+        [
+          -901,
+          739
+        ],
+        [
+          -900,
+          739
+        ],
+        [
+          -899,
+          739
+        ],
+        [
+          -898,
+          738
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Redwash Dry Siltbank": {
+      "basin": 4,
+      "bed": [
+        -1357,
+        115,
+        492
+      ],
+      "candidateRoot": "F082",
+      "centerXZ": [
+        -1357,
+        492
+      ],
+      "kind": "sand",
+      "level": 5,
+      "observer": [
+        -1357,
+        115,
+        497
+      ],
+      "passableFloraColumns": [],
+      "realm": "moltres",
+      "rootColumns": [
+        [
+          -1363,
+          489
+        ],
+        [
+          -1362,
+          488
+        ],
+        [
+          -1362,
+          489
+        ],
+        [
+          -1352,
+          496
+        ],
+        [
+          -1351,
+          496
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Redwash Irrigation Verge": {
+      "basin": 4,
+      "bed": [
+        -1306,
+        117,
+        441
+      ],
+      "candidateRoot": "F079",
+      "centerXZ": [
+        -1306,
+        441
+      ],
+      "kind": "irrigation",
+      "level": 4,
+      "observer": [
+        -1306,
+        117,
+        446
+      ],
+      "passableFloraColumns": [
+        [
+          -1310,
+          438
+        ],
+        [
+          -1310,
+          443
+        ],
+        [
+          -1309,
+          439
+        ],
+        [
+          -1309,
+          445
+        ],
+        [
+          -1308,
+          437
+        ],
+        [
+          -1303,
+          438
+        ],
+        [
+          -1302,
+          439
+        ],
+        [
+          -1302,
+          444
+        ]
+      ],
+      "realm": "moltres",
+      "rootColumns": [
+        [
+          -1312,
+          437
+        ],
+        [
+          -1311,
+          436
+        ],
+        [
+          -1310,
+          436
+        ],
+        [
+          -1309,
+          436
+        ],
+        [
+          -1303,
+          446
+        ],
+        [
+          -1302,
+          446
+        ],
+        [
+          -1301,
+          446
+        ],
+        [
+          -1300,
+          445
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Reedglass Underbough": {
+      "basin": 8,
+      "bed": [
+        1727,
+        53,
+        598
+      ],
+      "candidateRoot": "F037",
+      "centerXZ": [
+        1727,
+        598
+      ],
+      "kind": "lowcanopy",
+      "level": 4,
+      "observer": [
+        1727,
+        53,
+        603
+      ],
+      "passableFloraColumns": [
+        [
+          1723,
+          598
+        ],
+        [
+          1724,
+          601
+        ],
+        [
+          1730,
+          601
+        ],
+        [
+          1731,
+          598
+        ]
+      ],
+      "realm": "zapdos",
+      "rootColumns": [
+        [
+          1721,
+          594
+        ],
+        [
+          1721,
+          595
+        ],
+        [
+          1721,
+          596
+        ],
+        [
+          1721,
+          600
+        ],
+        [
+          1721,
+          601
+        ],
+        [
+          1721,
+          602
+        ],
+        [
+          1722,
+          594
+        ],
+        [
+          1722,
+          595
+        ],
+        [
+          1722,
+          596
+        ],
+        [
+          1722,
+          600
+        ],
+        [
+          1722,
+          601
+        ],
+        [
+          1722,
+          602
+        ],
+        [
+          1723,
+          594
+        ],
+        [
+          1723,
+          595
+        ],
+        [
+          1723,
+          596
+        ],
+        [
+          1723,
+          600
+        ],
+        [
+          1723,
+          601
+        ],
+        [
+          1723,
+          602
+        ],
+        [
+          1730,
+          593
+        ],
+        [
+          1730,
+          594
+        ],
+        [
+          1730,
+          595
+        ],
+        [
+          1731,
+          593
+        ],
+        [
+          1731,
+          594
+        ],
+        [
+          1731,
+          595
+        ],
+        [
+          1731,
+          600
+        ],
+        [
+          1731,
+          601
+        ],
+        [
+          1731,
+          602
+        ],
+        [
+          1732,
+          593
+        ],
+        [
+          1732,
+          594
+        ],
+        [
+          1732,
+          595
+        ],
+        [
+          1732,
+          600
+        ],
+        [
+          1732,
+          601
+        ],
+        [
+          1732,
+          602
+        ],
+        [
+          1733,
+          600
+        ],
+        [
+          1733,
+          601
+        ],
+        [
+          1733,
+          602
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Scoria Oasis Fringe": {
+      "basin": 3,
+      "bed": [
+        -940,
+        87,
+        861
+      ],
+      "candidateRoot": "F066",
+      "centerXZ": [
+        -940,
+        861
+      ],
+      "kind": "shrub",
+      "level": 2,
+      "observer": [
+        -940,
+        87,
+        866
+      ],
+      "passableFloraColumns": [
+        [
+          -944,
+          861
+        ],
+        [
+          -943,
+          864
+        ],
+        [
+          -937,
+          864
+        ],
+        [
+          -936,
+          861
+        ]
+      ],
+      "realm": "moltres",
+      "rootColumns": [
+        [
+          -946,
+          857
+        ],
+        [
+          -946,
+          858
+        ],
+        [
+          -946,
+          859
+        ],
+        [
+          -946,
+          863
+        ],
+        [
+          -946,
+          864
+        ],
+        [
+          -946,
+          865
+        ],
+        [
+          -945,
+          857
+        ],
+        [
+          -945,
+          858
+        ],
+        [
+          -945,
+          859
+        ],
+        [
+          -945,
+          863
+        ],
+        [
+          -945,
+          864
+        ],
+        [
+          -945,
+          865
+        ],
+        [
+          -944,
+          857
+        ],
+        [
+          -944,
+          858
+        ],
+        [
+          -944,
+          859
+        ],
+        [
+          -944,
+          863
+        ],
+        [
+          -944,
+          864
+        ],
+        [
+          -944,
+          865
+        ],
+        [
+          -937,
+          856
+        ],
+        [
+          -937,
+          857
+        ],
+        [
+          -937,
+          858
+        ],
+        [
+          -936,
+          856
+        ],
+        [
+          -936,
+          857
+        ],
+        [
+          -936,
+          858
+        ],
+        [
+          -936,
+          863
+        ],
+        [
+          -936,
+          864
+        ],
+        [
+          -936,
+          865
+        ],
+        [
+          -935,
+          856
+        ],
+        [
+          -935,
+          857
+        ],
+        [
+          -935,
+          858
+        ],
+        [
+          -935,
+          863
+        ],
+        [
+          -935,
+          864
+        ],
+        [
+          -935,
+          865
+        ],
+        [
+          -934,
+          863
+        ],
+        [
+          -934,
+          864
+        ],
+        [
+          -934,
+          865
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Thunderhead Quiet Stonelee": {
+      "basin": 11,
+      "bed": [
+        1734,
+        133,
+        -621
+      ],
+      "candidateRoot": "F058",
+      "centerXZ": [
+        1734,
+        -621
+      ],
+      "kind": "stonelee",
+      "level": 8,
+      "observer": [
+        1734,
+        133,
+        -616
+      ],
+      "passableFloraColumns": [],
+      "realm": "zapdos",
+      "rootColumns": [
+        [
+          1728,
+          -624
+        ],
+        [
+          1729,
+          -625
+        ],
+        [
+          1729,
+          -624
+        ],
+        [
+          1730,
+          -625
+        ],
+        [
+          1739,
+          -617
+        ],
+        [
+          1740,
+          -617
+        ]
+      ],
+      "runtimeActivated": false
+    },
+    "Willowreed Rotwood Fringe": {
+      "basin": 4,
+      "bed": [
+        896,
+        74,
+        396
+      ],
+      "candidateRoot": "F057",
+      "centerXZ": [
+        896,
+        396
+      ],
+      "kind": "rotwood",
+      "level": 2,
+      "observer": [
+        896,
+        74,
+        401
+      ],
+      "passableFloraColumns": [
+        [
+          891,
+          392
+        ],
+        [
+          892,
+          394
+        ],
+        [
+          892,
+          396
+        ],
+        [
+          893,
+          393
+        ],
+        [
+          893,
+          399
+        ],
+        [
+          899,
+          399
+        ],
+        [
+          900,
+          396
+        ],
+        [
+          900,
+          398
+        ],
+        [
+          901,
+          398
+        ]
+      ],
+      "realm": "zapdos",
+      "rootColumns": [
+        [
+          891,
+          393
+        ],
+        [
+          891,
+          394
+        ],
+        [
+          892,
+          393
+        ],
+        [
+          900,
+          399
+        ],
+        [
+          901,
+          399
+        ]
+      ],
+      "runtimeActivated": false
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

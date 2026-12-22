@@ -1,0 +1,20 @@
+{
+  "actualAshenCaveHomeDrySteps": {
+    "(119, 154, 2204)": 6486,
+    "(119, 154, 2210)": 6480,
+    "(119, 154, 2217)": 6479,
+    "(220, 158, 2112)": 6261,
+    "(227, 158, 2112)": 6268,
+    "(236, 158, 2112)": 6277
+  },
+  "actualOldChangedPackets": 6,
+  "actualOldRoutesRechecked": 2109,
+  "allMacroOriginalGateHomeDistancesExact": 1899,
+  "archive": "8fff88301c74eedfb6d8386ec92e5dd63e080c39b172af67d9fd5d861245d316",
+  "nativeOldSigned42Habitat144Broad18Exact": true,
+  "oldGeometryProofArchive": "36bf1562b2f63f800727c6976f231e20be04c594b0ec1eec89f56c11dd5a6acf",
+  "priorMacroGateManhattanCertificatesPreserved": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

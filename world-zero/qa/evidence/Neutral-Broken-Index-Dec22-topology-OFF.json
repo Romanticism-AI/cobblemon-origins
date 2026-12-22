@@ -1,0 +1,37 @@
+{
+  "actualCourtyard": [
+    42,
+    82,
+    -1
+  ],
+  "actualEntranceToCourtDrySteps": 11,
+  "actualEntranceToNorthExitDrySteps": 29,
+  "actualLocalPortalPairs": 33856,
+  "actualMainEntrance": [
+    42,
+    82,
+    10
+  ],
+  "actualNativeChanges": {
+    "nativeAddedBlocks": 425,
+    "surfaceRecolored": 676
+  },
+  "actualNeutralTopRaster": "4d7103035975af84fb0baa2b296d7796081a59fcec6516bbaa56349691f63de9",
+  "actualNorthExit": [
+    42,
+    82,
+    -19
+  ],
+  "actualOtherRawStatesExact": 21852,
+  "actualRootedNewBlocks": 425,
+  "archive": "dcc5d17d8b53bb4549a5f59899e5e07e9d8833e19f477cb1f9fcf095494d5de0",
+  "conservativeBlockedRoots": 101,
+  "longerPriorPairs": 344,
+  "lostPriorPairs": 0,
+  "prior42Habitat144Broad18Macro32Neutral3Preserved": true,
+  "priorNeutralMarkerToGateDistancesExact": 65,
+  "runtimeActivated": false,
+  "shorterPriorPairs": 0,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

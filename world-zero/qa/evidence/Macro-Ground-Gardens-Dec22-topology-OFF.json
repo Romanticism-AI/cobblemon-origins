@@ -1,0 +1,274 @@
+{
+  "actualGardenProof": {
+    "Emberwell Cool Garden": {
+      "actualBed": [
+        -905,
+        109,
+        734
+      ],
+      "actualBedObserverDrySteps": 6,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        -904,
+        109,
+        739
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 82944,
+      "actualRootedNewBlocks": 16,
+      "candidateRoot": "F074",
+      "level": 1,
+      "longerPriorPairs": 8,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Redwash Dry Siltbank": {
+      "actualBed": [
+        -1357,
+        115,
+        492
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        -1357,
+        115,
+        497
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 65536,
+      "actualRootedNewBlocks": 8,
+      "candidateRoot": "F082",
+      "level": 5,
+      "longerPriorPairs": 14,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Redwash Irrigation Verge": {
+      "actualBed": [
+        -1306,
+        117,
+        441
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        -1306,
+        117,
+        446
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 45369,
+      "actualRootedNewBlocks": 16,
+      "candidateRoot": "F079",
+      "level": 4,
+      "longerPriorPairs": 0,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Reedglass Underbough": {
+      "actualBed": [
+        1727,
+        53,
+        598
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        1727,
+        53,
+        603
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 65536,
+      "actualRootedNewBlocks": 80,
+      "candidateRoot": "F037",
+      "level": 4,
+      "longerPriorPairs": 96,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Scoria Oasis Fringe": {
+      "actualBed": [
+        -940,
+        87,
+        861
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        -940,
+        87,
+        866
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 96100,
+      "actualRootedNewBlocks": 80,
+      "candidateRoot": "F066",
+      "level": 2,
+      "longerPriorPairs": 96,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Thunderhead Quiet Stonelee": {
+      "actualBed": [
+        1734,
+        133,
+        -621
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        1734,
+        133,
+        -616
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 65536,
+      "actualRootedNewBlocks": 15,
+      "candidateRoot": "F058",
+      "level": 8,
+      "longerPriorPairs": 20,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    },
+    "Willowreed Rotwood Fringe": {
+      "actualBed": [
+        896,
+        74,
+        396
+      ],
+      "actualBedObserverDrySteps": 5,
+      "actualBodyAirProbes": 27,
+      "actualObserver": [
+        896,
+        74,
+        401
+      ],
+      "actualObserverRayClear": true,
+      "actualOriginalPortalPairs": 65536,
+      "actualRootedNewBlocks": 16,
+      "candidateRoot": "F057",
+      "level": 2,
+      "longerPriorPairs": 8,
+      "lostPriorPairs": 0,
+      "runtimeActivated": false,
+      "shorterPriorPairs": 0
+    }
+  },
+  "actualNativeChanges": {
+    "nativeAddedBlocks": 231,
+    "surfaceRecolored": 755
+  },
+  "actualNativeTopRaster": "df4a20625a4185ba7e5b8f544833a66e0e20186bbf80db1fb5219283f6e76e8f",
+  "archive": "3b428215d34a536361104fa59670115265d1e26c3139850e605e005e490d1afe",
+  "combinedMacroRouteProof": {
+    "articuno6": {
+      "combinedConservativeRemovedColumns": 398,
+      "exactMarkerToGateDistances": 66,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 322469
+    },
+    "articuno7": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 87139
+    },
+    "articuno8": {
+      "combinedConservativeRemovedColumns": 192,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 122963
+    },
+    "articuno9": {
+      "combinedConservativeRemovedColumns": 367,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 143545
+    },
+    "moltres3": {
+      "combinedConservativeRemovedColumns": 359,
+      "exactMarkerToGateDistances": 48,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 753595
+    },
+    "moltres4": {
+      "combinedConservativeRemovedColumns": 303,
+      "exactMarkerToGateDistances": 63,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 238757
+    },
+    "moltres7": {
+      "combinedConservativeRemovedColumns": 82,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 396894
+    },
+    "moltres8": {
+      "combinedConservativeRemovedColumns": 89,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 610828
+    },
+    "moltres9": {
+      "combinedConservativeRemovedColumns": 146,
+      "exactMarkerToGateDistances": 42,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 72256
+    },
+    "zapdos10": {
+      "combinedConservativeRemovedColumns": 92,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 173385
+    },
+    "zapdos11": {
+      "combinedConservativeRemovedColumns": 299,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 306233
+    },
+    "zapdos4": {
+      "combinedConservativeRemovedColumns": 282,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 54342
+    },
+    "zapdos6": {
+      "combinedConservativeRemovedColumns": 123,
+      "exactMarkerToGateDistances": 60,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 890760
+    },
+    "zapdos7": {
+      "combinedConservativeRemovedColumns": 3,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 206960
+    },
+    "zapdos8": {
+      "combinedConservativeRemovedColumns": 45,
+      "exactMarkerToGateDistances": 44,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 507130
+    },
+    "zapdos9": {
+      "combinedConservativeRemovedColumns": 27,
+      "exactMarkerToGateDistances": 39,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 475201
+    }
+  },
+  "otherRawStatesExact": 58769,
+  "prior42Habitat144Broad18Macro32Preserved": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

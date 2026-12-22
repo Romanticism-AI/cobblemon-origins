@@ -452,6 +452,33 @@ public final class PrivateWhiteSealHook {
         receipts[mode]=lines[0]
     return {'whiteSealOfflineTransforms':receipts,'whiteSealDescriptorStubOnly':True,'whiteSealNativeApplicationObserved':False,'whiteSealApplicationMounted':False}
 
+def corrected_guardian_class_transform_review(root,wildlife,out,test_cp,java):
+    origin=wildlife/'native'/'renewable_population';src=origin/'staging'/'corrected_guardian_class';config='origins.corrected-guardian-class.private.mixins.json'
+    desc=json.loads((src/'fabric.mod.json').read_text())
+    if desc.get('id')!='origins_corrected_guardian_class_review' or desc.get('mixins')!=[config] or 'entrypoints' in desc or desc.get('environment')!='server':
+        raise ValueError('Unexpected corrected Guardian optional native class staging manifest')
+    if json.loads((src/config).read_text())!={'required':True,'minVersion':'0.8.7','package':'origins.nativeproof.mixin','compatibilityLevel':'JAVA_21','server':['CorrectedGuardianPlainExecutorMixin'],'injectors':{'defaultRequire':1}}:
+        raise ValueError('Unexpected corrected Guardian exact Mixin config')
+    stage=root/'corrected-guardian-class-transform';stage.mkdir();(stage/config).write_bytes((src/config).read_bytes())
+    stub=stage/'CorrectedGuardianClassObserver.java'
+    stub.write_text("""package origins.nativeproof;
+import net.minecraft.*;
+public final class CorrectedGuardianClassObserver {
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+    receipts={}
+    for mode in ('exact','missing','extra-return','unmounted'):
+        response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
+            'origins.nativeproof.CorrectedGuardianPlainTransformCheck',mode],cwd=root,text=True,timeout=45)
+        lines=[line for line in response.splitlines() if line.startswith('PASS ')]
+        if len(lines)!=1:raise ValueError('Missing corrected Guardian native class transform '+mode)
+        receipts[mode]=lines[0]
+    return {'correctedGuardianClassOfflineTransforms':receipts,'correctedGuardianClassDescriptorStubOnly':True,'correctedGuardianClassAuthenticatedAdmissionObserved':False,'correctedGuardianClassMounted':False}
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -561,7 +588,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicVisualStackFactory.java','Stage33CompleteVisualAuthority.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java','Stage33GearCoordinator.java','Stage33GearCoordinatorTest.java','Stage33SignatureNativeFactory.java','Stage33SignatureNativeFactoryTest.java','Stage33BasicNativeGear.java','Stage33BasicVisualStackFactory.java','Stage33CompleteVisualAuthority.java','Stage33BasicNativeGearTest.java','Stage33GearCombatView.java','Stage33GearCombatViewTest.java','CorrectedGearRolePolicy.java','CorrectedGearRolePolicyTest.java','CorrectedGearScope.java','CorrectedGearTitle.java','CorrectedGearSlotProjection.java','CorrectedGearSavedProjection.java','CorrectedGearCombatView.java','CorrectedGearCombatViewTest.java','CorrectedGearAdmissionProof.java','CorrectedGearNativeWriter.java','CorrectedGearPlanProjection.java','CorrectedGearReceipt.java','CorrectedGearReceiptTest.java','Stage33CompleteSignatureVisualFactory.java','Stage33CompleteSignatureVisualFactoryTest.java','Stage33CompletePilotVisualDelivery.java','Stage33CompletePilotVisualDeliveryTest.java','Stage33BasicVisualIndex.java','Stage33BasicVisualIndexTest.java','Stage33BasicCraftProjection.java','Stage33BasicCraftProjectionTest.java','Stage33BasicCraftReceipt.java','Stage33BasicCraftRankProof.java','Stage33BasicCraftRankProofTest.java','Stage33BasicCraftWriter.java','Stage33BasicCraftReceiptTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle'/'mixin').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
@@ -1567,6 +1594,16 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             basic_native=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33BasicNativeGearTest',str(HERE.parents[2]/'equipment'/'stage33_basic_native_index.json')],cwd=root,text=True,timeout=60)
             if 'PASS 384 native ordinary gear' not in basic_native:raise ValueError('ordinary physical gear fixture missing')
             warrior_transform['stage33BasicGearOffline']=basic_native.strip()
+            corrected_gear_role=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.CorrectedGearRolePolicyTest',str(HERE.parents[2]/'equipment'/'corrected_woodland_gear_role_policy.json')],cwd=root,text=True,timeout=30)
+            if 'PASS exact corrected Guardian fresh-title role policy' not in corrected_gear_role:raise ValueError('corrected Guardian ordinary role policy missing')
+            warrior_transform['correctedGuardianGearRolePolicyOffline']=corrected_gear_role.strip()
+            corrected_gear_combat=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.CorrectedGearCombatViewTest'],cwd=root,text=True,timeout=30)
+            if 'PASS corrected gear role/title/equipped binding signature' not in corrected_gear_combat:raise ValueError('corrected gear native role-binding source proof missing')
+            warrior_transform['correctedGearCombatOffline']=corrected_gear_combat.strip()
+            corrected_talent=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.CorrectedNineTalentBudgetTest',str(HERE.parents[2]/'combat'/'corrected_woodland_nine_talent_tree.json')],cwd=root,text=True,timeout=40)
+            if 'corrected native nine-talent exact choices' not in corrected_talent:raise ValueError('corrected native talent budget detached evidence missing')
+            warrior_transform['correctedNineTalentBudgetOffline']=corrected_talent.strip()
+
             gear_combat=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCombatViewTest'],cwd=root,text=True,timeout=30)
             if 'PASS 17 ordinary gear bounded native stat projection' not in gear_combat:raise ValueError('exact basic gear combat stat projection failed')
             warrior_transform['stage33GearCombatViewOffline']=gear_combat.strip()
@@ -1603,6 +1640,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform.update(aron_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(taillow_incoming_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(white_seal_transform_review(root,bonds,out,test_cp,java))
+            warrior_transform.update(corrected_guardian_class_transform_review(root,wildlife,out,test_cp,java))
+            warrior_transform['correctedGuardianClassObserverClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedGuardianClassObserverTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['taillowIncomingThresholdOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.PrivateTaillowIncomingHookTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform.update(plain_executor_transform_review(root,bonds,out,test_cp,java))
             warrior_transform.update(workshop_executor_transform_review(root,bonds,out,test_cp,java))
@@ -1690,15 +1729,45 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                     'origins.partybond.root.'+class_name],text=True,timeout=15)
             def combat_calls(code, exact, required=(), forbidden=()):
                 return all(code.count(k)==n for k,n in exact.items()) and all(k in code for k in required) and all(k not in code for k in forbidden)
+            guardian_class=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.nativeproof.CorrectedGuardianClassObserver'],text=True,timeout=15)
+            guardian_class_observation=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.nativeproof.CorrectedGuardianClassObserver$Observation'],text=True,timeout=15)
+            if not combat_calls(combat_method(guardian_class,'arm'),{'CommandDispatcher.register:':1},('FabricLoader.isModLoaded:','method_9235:','method_9247:')) or not combat_calls(combat_method(guardian_class,'execute'),{'method_1180:':1,'method_55410:':1,'reserve:':1,'observed:':1},('FiftyRegionalAdmission.actor:','Method sameInventory:','exactSelectedRuntime:','Method adopted:'),('method_44252:','method_9249:','method_5643:')) or not combat_calls(combat_method(guardian_class_observation,'current'),{'FiftyRegionalAdmission.actor:':1},('exactSelectedRuntime:','retains:','CorrectedGuardianClassObserver.sameInventory:')) or not combat_calls(combat_method(guardian_class,'head'),{'Method exactStack:':1,'Method capture:':1}) or not combat_calls(combat_method(guardian_class,'tail'),{'Method exactStack:':1}):
+                raise ValueError('corrected Guardian native private command accepted witness, fresh score commit or exact current proof drift')
             class_strike=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeStage33ClassStrike'],text=True,timeout=15)
-            if class_strike.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in class_strike or 'Stage33GearCombatView$Verified.project:' not in class_strike or 'Stage33ClassCooldownLedger.reserveRecovery:' not in class_strike or 'NativeStage33ClassStrike$Skill' not in shared_class_gate:
+            if class_strike.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in class_strike or 'Stage33ClassGearProof.project:' not in class_strike or 'Stage33ClassCooldownLedger.reserveRecovery:' not in class_strike or 'NativeStage33ClassStrike$Skill' not in shared_class_gate:
                 raise ValueError('exact shared native class strike, power or non-cooldown recovery composition drift')
             warrior_transform['stage33ClassStrikeMounted']=False
+            class_gear=combat_native('Stage33ClassGearProof')
+            class_aid=combat_native('NativeStage33PriestAid')
+            if not combat_calls(combat_method(class_gear,'project'),{'Stage33GearCombatView$Verified.project:':1,'CorrectedGearCombatView$Verified.project:':1}) or not combat_calls(combat_method(class_gear,'exact'),{'Stage33ClassProfileView.correctedSelected:':1,'Stage33ClassProfileView.sameLoadout:':1,'Stage33ClassProfileView.fields:':1}) or not combat_calls(combat_method(class_strike,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}) or not combat_calls(combat_method(class_aid,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}):
+                raise ValueError('legacy and corrected native class gear exact profile/typed projection separation drift')
+            warrior_transform['correctedClassProfileReaderClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.Stage33CorrectedClassProfileTest'],cwd=root,text=True,timeout=15).strip()
+            corrected_early=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.huntxp.Stage33CorrectedOriginCombatView'],text=True,timeout=15)
+            corrected_earned=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.huntxp.Stage33SelectedEarnedCombatView'],text=True,timeout=15)
+            if not combat_calls(combat_method(corrected_early,'current'),{'CorrectedOriginNativeSave.currentRead:':1,'correctedGuardianClassLineage:':1,'exactSelectedEmptyTalentCustody:':1},('Method lineage:','exactClassIdentity:')) or not combat_calls(combat_method(corrected_earned,'current'),{'FiftyCurrentHuntProfileProof.observe:':1,'exactGuardianOriginLineage:':1,'exactCorrectedTalentCustody:':1,'Method exactTalent:':2},('Method base:','exactClassIdentity:')) or not combat_calls(combat_method(corrected_earned,'exactTalent'),{'Verified.sameProfile:':1,'Verified.current:':1,'Verified.role:':1,'Verified.level:':1}) or not combat_calls(combat_method(corrected_earned,'choice'),{'Verified.choice:':1}) or not combat_calls(combat_method(shared_class_gate,'classScope'),{'Stage33ClassProfileView.correctedSelected:':1,'NativeRootBondEligibility$PrivateAdmission.current:':1,'NativeEarnedTalentLedger.current:':1},('Stage33ClassProfileView.current:','ClassAuthority.current:')):
+                raise ValueError('corrected native class current exact proof/independent admission separation drift')
+            warrior_transform['correctedClassProfileBoundToLivePlayer']=False
             class_cast=combat_method(class_strike,'cast')
             class_guard=combat_native('NativeStage33ClassGuardDebit')
-            if not combat_calls(class_cast,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'Stage33ClassGuardBank.install:':1,'NativeStage33ClassRinse.apply:':1,'NativeF023SlowLeaseBank.apply:':1},('Stage33GearCombatView$Verified.project:','Stage33ClassCooldownLedger.reserveRecovery:')) or not combat_calls(combat_method(class_strike,'observeGuard'),{'NativeStage33ClassGuardDebit$Hit.current:':1}) or not combat_calls(combat_method(class_guard,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1,'Stage33ClassGuardBank.finish:':1}) or 'classGuardObserved' not in shared_class_gate:
+            if not combat_calls(class_cast,{'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'Stage33ClassGuardBank.install:':1,'NativeStage33ClassRinse.apply:':1,'NativeF023SlowLeaseBank.apply:':1},('Stage33ClassGearProof.project:','Stage33ClassCooldownLedger.reserveRecovery:')) or not combat_calls(combat_method(class_strike,'observeGuard'),{'NativeStage33ClassGuardDebit$Hit.current:':1}) or not combat_calls(combat_method(class_guard,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1,'Stage33ClassGuardBank.finish:':1}) or 'classGuardObserved' not in shared_class_gate:
                 raise ValueError('Stage33 Warrior Front Guard exact mitigation/readback and class route drift')
             warrior_transform['stage33WarriorFrontMounted']=False
+            guardian_action=combat_native('NativeStage33GuardianAction')
+            guardian_debit=combat_native('NativeStage33GuardianDebit')
+            guardian_focus=combat_native('NativeStage33GuardianFocus')
+            if not combat_calls(combat_method(guardian_action,'cast'),{'CorrectedGearCombatView$Verified.project:':1,'Stage33ClassCooldownLedger.reserveGuardianRecovery:':1,'Stage33ClassCooldownLedger.settleGuardianRecovery:':1,'Stage33GuardianTalentPlan.plan:':1,'Stage33GuardianGuardBank.install:':1,'NativeStage33GuardianFocus.acquire:':1,'CorrectedGearCombatView$Verified.sameActor:':1,'ShieldCustody.current:':3},(),('method_5643:','method_6025:')) or not combat_calls(combat_method(guardian_debit,'exact'),{'ShieldCustody.nativeCurrent:':1}) or not combat_calls(combat_method(guardian_debit,'beforeNativeAbsorption'),{'Stage33GuardianGuardBank.debit:':1}) or not combat_calls(combat_method(guardian_debit,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1,'Stage33GuardianGuardBank.finish:':1}) or not combat_calls(combat_method(guardian_focus,'acquire'),{'PokemonEntity.method_5980:':1,'PokemonEntity.method_5968:':1,'Authority.settled:':1},('Method canAcquire:',)) or not combat_calls(combat_method(guardian_focus,'release'),{'PokemonEntity.method_5980:':1,'PokemonEntity.method_5968:':2,'Authority.owns:':1}) or 'NativeStage33GuardianAction.cast:' not in shared_class_gate:
+                raise ValueError('corrected Guardian exact native shield authority, stock focus/mitigation, persisted cooldown or typed dispatch drift')
+            guardian_bank=combat_native('Stage33GuardianGuardBank')
+            guardian_ledger=combat_native('Stage33ClassCooldownLedger')
+            if not combat_calls(combat_method(guardian_action,'candidateOnly'),{'Stage33GuardianTalentPlan.requireTree:':1}) or not combat_calls(combat_method(guardian_bank,'debit'),{'Stage33GuardianTalentPlan$Plan.first:':1,'Field origins/partybond/root/Stage33GuardianGuardBank$Entry.firstUsed:':1}) or not combat_calls(combat_method(guardian_bank,'finish'),{'Field origins/partybond/root/Stage33GuardianGuardBank$Entry.firstUsed:':1}) or not combat_calls(combat_method(guardian_ledger,'settleGuardianRecovery'),{'Method withLock:':1}):
+                raise ValueError('corrected Guardian exact pinned talent first-hit/real durable recovery settlement drift')
+            warrior_transform['stage33GuardianNativeActionsClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.Stage33GuardianNativeTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['stage33GuardianNativeActionsMounted']=False
+            starly=combat_native('NativeStarlyFlockline')
+            if not combat_calls(combat_method(starly,'cast'),{'PokemonEntity.method_5643:':1,'NativeWildDamageEvidence.settle:':1,'StarlyCooldownLedger.reserve:':1,'Authority.rhythmSettled:':1},('Method direct:','Authority.retained:'),('method_6025:','method_5980:')) or not combat_calls(combat_method(starly,'observeBasic'),{'NativeWildDamageEvidence$Evidence.confirmedTarget:':1,'StarlyCooldownLedger.reserve:':1,'Authority.ordinaryBasic:':1},('NativeWildDamageEvidence$Evidence.fieldKey:',)) or not combat_calls(combat_method(starly,'survey'),{'DreepyLaneContact.starlyDiveContact:':1},('Method crossfire:','method_26206:')) or 'NativeStarlyFlockline.cast:' not in shared_class_gate or not combat_calls(combat_method(shared_class_gate,'retainSouthernBackground'),{},('NativeStarlyFlockline',)):
+                raise ValueError('F027 exact native direct hit, ordinary Keen Eye, grounded line/cone or common typed background route drift')
+            warrior_transform['starlyFlocklineClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeStarlyFlocklineTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['starlyFlocklineMounted']=False
 
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()

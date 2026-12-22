@@ -136,5 +136,17 @@ public final class Full43NativeInventory {
    return new WoodlandLoadedWitness(permit,tick,ordered);
   }catch(Exception|LinkageError denied){return null;}
  }
+ /** Actual current corrected registry/core check, read-only; used by a
+  * separately approved successor's own current runtime gate, not admission. */
+ public static boolean currentRuntimeReadOnly(MinecraftServer s,class_3218 w,Witness witness,Full43NativeDeploymentPrerequisite.Permit permit){
+  try{if(witness==null||!witness.matches(permit)||!permit.current()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!witness.nativeCurrent(s)||!dormantCore(s))return false;
+   var m=s.method_3836();long t=w.method_8510();return m!=null&&exactOrder(m.method_29206(),m.method_29210(),m.method_14444().stream().map(x->x.method_14463()).toList(),permit.orderedEnabled())&&w.method_8510()==t&&witness.nativeCurrent(s)&&dormantCore(s);
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ public static boolean currentWoodlandRuntimeReadOnly(MinecraftServer s,class_3218 w,Witness witness,Woodland43NativeDeploymentPrerequisite.Permit permit){
+  try{if(witness==null||!witness.matchesWoodland(permit)||!permit.current()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!witness.nativeCurrent(s)||!dormantCore(s))return false;
+   var m=s.method_3836();long t=w.method_8510();return m!=null&&exactOrder(m.method_29206(),m.method_29210(),m.method_14444().stream().map(x->x.method_14463()).toList(),permit.orderedEnabled())&&w.method_8510()==t&&witness.nativeCurrent(s)&&dormantCore(s);
+  }catch(Exception|LinkageError denied){return false;}
+ }
  private Full43NativeInventory(){}
 }

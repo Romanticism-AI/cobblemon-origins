@@ -6,6 +6,7 @@ import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.huntxp.Stage33ClassProfileView;
 import origins.equipment.Stage33GearCombatView;
+import origins.equipment.CorrectedGearCombatView;
 import static origins.partybond.root.PidgeyKeenEye.*;
 /** OFF new independently accepted base class Incision / Aim / Burst native PvE writer, not a Bond ability. */
 final class NativeStage33ClassStrike{
@@ -43,6 +44,7 @@ final class NativeStage33ClassStrike{
   Kind classify(Scope s,PokemonEntity e,int t);
   boolean complete(Scope s,Skill skill,int t); // independent real class action, not ordinary hit/Bond action
   Stage33GearCombatView.Verified gear(Scope s,int t);
+  default CorrectedGearCombatView.Verified correctedGear(Scope s,int t){return null;}
   Motion motion(Scope s,int t);
   boolean exactMotion(Scope s,Motion proof,int t);
   boolean exactPace(Scope s,NativeStage33ClassPaceBank pace,int t);
@@ -85,9 +87,10 @@ final class NativeStage33ClassStrike{
    var bounds=box(first.at,first.at,2);if(!loaded(s,bounds))return null;var eye=v(actor.method_33571());var others=new ArrayList<Contact>();var ids=new HashSet<UUID>();var mons=new HashSet<UUID>();ids.add(first.entity);mons.add(first.pokemon);
    for(var any:world.method_8333(actor,bounds,e->e instanceof PokemonEntity&&e!=first.original)){var c=secondary(s,(PokemonEntity)any,first.at,eye,t);if(c==null)continue;if(c.kind==Kind.UNKNOWN||others.size()>=32||!ids.add(c.entity)||!mons.add(c.pokemon))return null;others.add(c);}
    others.sort(Comparator.comparingDouble((Contact c)->first.at.distance2(c.at)).thenComparing(Contact::entity));var out=new ArrayList<Contact>();out.add(first);out.addAll(others);return List.copyOf(out);}
- private boolean exactGear(Scope s,Stage33GearCombatView.Verified g,long now){if(g==null||!g.sameActor(world,actor,now)||!s.talents.sameLoadout(g.earnedProfile())||!s.talents.fields().equals(g.earnedFields()))return false;
+ private Stage33ClassGearProof gear(Scope s,int t){return s==null||s.talents==null?null:Stage33ClassGearProof.exact(s.talents,s.talents.correctedSelected()?null:authority.gear(s,t),s.talents.correctedSelected()?authority.correctedGear(s,t):null);}
+ private boolean exactGear(Scope s,Stage33ClassGearProof g,long now){if(g==null||!g.sameActor(world,actor,now)||!s.talents.sameLoadout(g.earnedProfile())||!s.talents.fields().equals(g.earnedFields()))return false;
    var p=g.basisPoints().get("power");var r=g.basisPoints().get("recovery");return p!=null&&p>=0&&p<=1200&&r!=null&&r>=0&&r<=400;}
- private boolean sameGear(Scope s,Stage33GearCombatView.Verified g,int t,long now){var b=authority.gear(s,t);return exactGear(s,g,now)&&exactGear(s,b,now)&&g.basisPoints().equals(b.basisPoints())&&g.earnedProfile().sameLoadout(b.earnedProfile());}
+ private boolean sameGear(Scope s,Stage33ClassGearProof g,int t,long now){var b=gear(s,t);return exactGear(s,g,now)&&exactGear(s,b,now)&&g.basisPoints().equals(b.basisPoints())&&g.earnedProfile().sameLoadout(b.earnedProfile());}
  private boolean sameTarget(Contact a,Contact b){return a!=null&&b!=null&&a.original==b.original&&a.entity.equals(b.entity)&&a.pokemon.equals(b.pokemon);}
  private void clear(){if(bound!=null){if(pace!=null)pace.retireDonor(actor,bound.session);if(guard!=null)guard.retireDonor(actor,bound.session);}pending=null;history=null;blocked=null;bound=null;connection=null;previous=null;previousCorrection=null;stationary=false;voluntaryMoved=false;nextWindup=0;windupSkill=null;windupUntil=-1;facing=new SandileFlankWindow();}
  void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
@@ -142,7 +145,7 @@ final class NativeStage33ClassStrike{
     if(phase==Step.AIM){if(cast<3||recovering(t)||!ledger.ready(own,k.lane,now)||ids.contains(a.id)||cues.contains(cue)||!(k==Skill.FRONT_GUARD&&a.primary==null)&&primary(s,a,t)==null)return no(State.REFUSED);
      var state=correction.read(actor.field_13987);if(!NativeTeleportReceipt.idle(state))return no(State.REFUSED);var p=v(actor.method_19538());pending=new Pending(s,a,t+cast,cast,connection,p,state);stationary=true;voluntaryMoved=false;previous=p;previousCorrection=state;facing=new SandileFlankWindow();if(k==Skill.INCISION)facing.observe(t,a.primary.method_36454());if(windupSkill==k){nextWindup=0;windupSkill=null;}return no(State.WINDUP);}
     var old=pending;pending=null;if(!old.scope.same(s)||!old.input.same(a)||old.connection!=connection||ids.size()>=65536||cues.size()>=65536||ids.contains(a.id)||cues.contains(cue)||!ledger.ready(own,k.lane,now))return no(State.REFUSED);
-    var targets=survey(s,a,t);if(targets==null||targets.isEmpty()&&k!=Skill.FRONT_GUARD||!targets.equals(survey(s,a,t)))return no(State.REFUSED);var gear=authority.gear(s,t);if(!exactGear(s,gear,now)||!sameGear(s,gear,t,now))return no(State.REFUSED);
+    var targets=survey(s,a,t);if(targets==null||targets.isEmpty()&&k!=Skill.FRONT_GUARD||!targets.equals(survey(s,a,t)))return no(State.REFUSED);var gear=gear(s,t);if(!exactGear(s,gear,now)||!sameGear(s,gear,t,now))return no(State.REFUSED);
     int power=gear.basisPoints().get("power"),recoveryBps=gear.basisPoints().get("recovery");
     var fs=facts(a,targets,t);OrdinarySlow slow=null;
     if(k==Skill.FRONT_GUARD){var current=actor.method_6112(class_1294.field_5909);slow=authority.ordinarySlow(s,current,t);if(slow==null||!slow.complete||slow.instance!=current)return no(State.REFUSED);if(current!=null&&slow.provenance!=null&&slow.ordinary&&!current.method_48559()&&current.method_5584()>0&&current.method_5582() instanceof class_2487 tag&&!NativeNacliBrineDraw.hidden(tag))fs.add(Stage33ClassTalentPlanner.Fact.ORDINARY_SLOW);}
