@@ -111,8 +111,8 @@ final class CorrectedGearNativeWriter{
    var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
    if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
    var inv=p.method_31548();var after=projected.expected();
-   var materials=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearFrameDebit.project(m,recipes,before,after):null;
-   if(CorrectedGearReceipt.CRAFT.equals(m.lane())&&(!CorrectedGearCraftCourt.current(w,p,m.craft().get().realm())||materials==null||!materials.equals(CorrectedGearFrameDebit.project(m,recipes,before,repeat.expected()))||!host.exactCreditedFrameDebit(w,p,m,materials)||!held(token,m,intent)||!host.exactCreditedFrameDebit(w,p,m,materials))){quarantine(token,m);return null;}
+   var materials=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearFrameDebit.project(m,recipes,before,after,w.method_30349()):null;
+   if(CorrectedGearReceipt.CRAFT.equals(m.lane())&&(!CorrectedGearCraftCourt.current(w,p,m.craft().get().realm())||materials==null||!materials.equals(CorrectedGearFrameDebit.project(m,recipes,before,repeat.expected(),w.method_30349()))||!host.exactCreditedFrameDebit(w,p,m,materials)||!held(token,m,intent)||!host.exactCreditedFrameDebit(w,p,m,materials))){quarantine(token,m);return null;}
    // Clear physical source cells before filling destinations; remove virtual source before bag fill.
    if(CorrectedGearReceipt.MOVE.equals(m.lane())&&!m.move().get().equip()&&CorrectedGearReceipt.slot(m).virtual())actor.setAttached(virtual,packed(after));
    for(int n=0;n<41;n++)if(!before.stack(n).method_7960()&&after.stack(n).method_7960())inv.method_5447(n,after.stack(n));

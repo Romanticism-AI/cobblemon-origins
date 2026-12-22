@@ -52,7 +52,7 @@ final class CorrectedGearReceiptTest {
   for(String id:recipes.ids()){
    var r=recipes.recipe(id);var q=new Stage33BasicCraftProjection.Request(owner,u(serial++),id,r.realm(),r.profession(),r.tier(),r.tier());var before=craftBefore(recipes,q);var p=Stage33BasicCraftProjection.project(recipes,gear,q,before,qkey);need(p!=null&&p.outputSlot()!=0&&p.inventory()[0].method_7947()==3&&CorrectedGearNativeWriter.changedStack(before.stack(0),p.inventory()[0]));
    var s=scope(owner,session,nonce++,revision+=3,tick+=3);var m=craftMark(s,q,before,p,reg,CorrectedGearTitle.PLAIN,CorrectedGearReceipt.NONE);need(CorrectedGearReceipt.valid(m));var projected=CorrectedGearReceipt.project(m,before,recipes,gear,null,reg,qkey,null);need(projected!=null&&CorrectedGearTitle.correctedOrdinary(projected.title())&&!class_1799.method_31577(p.output(),projected.title())&&!CorrectedGearTitle.correctedOrdinary(p.output()));
-   var debit=CorrectedGearFrameDebit.project(m,recipes,before,projected.expected());need(debit!=null&&debit.frameCount()==r.frameCount()&&debit.commonCount()==r.commonCount()&&debit.q1()+debit.q2()+debit.q3()==r.frameCount());
+   var debit=CorrectedGearFrameDebit.project(m,recipes,before,projected.expected(),reg);need(debit!=null&&debit.frameCount()==r.frameCount()&&debit.commonCount()==r.commonCount()&&debit.q1()+debit.q2()+debit.q3()==r.frameCount());
    var built=CorrectedGearPlanProjection.craft(s,before,recipes,gear,q,reg,qkey,null,CorrectedGearReceipt.NONE);need(built!=null&&built.mark().equals(m)&&s.matches(built.common(),m.lane(),CorrectedGearReceipt.planSha(m))&&CorrectedGearSavedProjection.same(built.projected().expected(),projected.expected()));
    if(CorrectedGearTitle.universalGuardianCandidate(projected.title()))universal++;if(CorrectedGearTitle.historicalWarriorHandCandidate(projected.title()))hand++;
    need(!Stage33GearOperationReceipt.digest(before,reg).equals(CorrectedGearSavedProjection.digest(before,reg)));need(Stage33GearSlotProjection.identity(p.output()).equals(Stage33GearSlotProjection.identity(projected.title())));
@@ -80,8 +80,14 @@ final class CorrectedGearReceiptTest {
    var oldB=new Stage33GearSlotProjection.Snapshot(owner,0,cells,Map.of());var q=new Stage33BasicCraftProjection.Request(owner,u(6610),mixed,r.realm(),r.profession(),2,2);
    var p=Stage33BasicCraftProjection.project(recipes,gear,q,oldB,qkey);need(p!=null&&p.grade()==2);
    var ss=scope(owner,session,6611,700,(1L<<33)+600);var mm=craftMark(ss,q,oldB,p,reg,CorrectedGearTitle.PLAIN,CorrectedGearReceipt.NONE);var pp=CorrectedGearReceipt.project(mm,oldB,recipes,gear,null,reg,qkey,null);need(pp!=null);
-   var material=CorrectedGearFrameDebit.project(mm,recipes,oldB,pp.expected());need(material!=null&&material.q1()==0&&material.q2()==1&&material.q3()==1&&material.frameCount()==2);
-   need(CorrectedGearFrameDebit.project(mm,recipes,oldB,oldB)==null);
+   var material=CorrectedGearFrameDebit.project(mm,recipes,oldB,pp.expected(),reg);need(material!=null&&material.q1()==0&&material.q2()==1&&material.q3()==1&&material.frameCount()==2);
+   need(CorrectedGearFrameDebit.project(mm,recipes,oldB,oldB,reg)==null);
+   // Same total and same rank-capped grade, different genuine frame distribution.
+   var wrongCells=Stage33BasicVisualStackFactoryTest.empty();for(int c=0;c<41;c++)wrongCells[c]=oldB.stack(c);
+   wrongCells[1]=recipes.template(r.frame(),2);wrongCells[1].method_7939(2);wrongCells[2]=class_1799.field_8037;
+   var wrongBefore=new Stage33GearSlotProjection.Snapshot(owner,0,wrongCells,Map.of());
+   need(CorrectedGearFrameDebit.project(mm,recipes,wrongBefore,pp.expected(),reg)==null);
+
    var file="e".repeat(64);byte[] primary=CorrectedGearReceipt.canonical(mm,file,ss.observed()+7);var witness=CorrectedGearFrameDebit.sign(material,mm,file,ss.observed()+7,primary,qkey);
    var body=JsonParser.parseString(new String(witness.payload(),StandardCharsets.US_ASCII)).getAsJsonObject();need(body.get("q2").getAsInt()==1&&body.get("q3").getAsInt()==1&&body.get("gearReceiptSha").getAsString().equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(primary))));
    var mac=Mac.getInstance("HmacSHA256");mac.init(qkey);mac.update((CorrectedGearFrameDebit.SCHEMA+"\0").getBytes(StandardCharsets.US_ASCII));need(MessageDigest.isEqual(witness.tag(),mac.doFinal(witness.payload())));
