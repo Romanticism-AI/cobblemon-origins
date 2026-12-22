@@ -5,7 +5,7 @@ lane. Its caller must supply the actual current selected character gate.
 from uuid import UUID
 from bisect import bisect_right
 from dataclasses import dataclass
-from corrected_capture_population import auth,need,ticks,stable,hashid
+from corrected_capture_population import auth,need,ticks,stable,hashid,digest
 from corrected_capture_actor_gate import Authority as ActorAuthority,DOMAIN as ACTOR
 from corrected_capture_stock import Journal as Stock
 from corrected_profession_aggregation import CommercialRanks
@@ -30,7 +30,7 @@ class Authority:
         self.actor,self.stock,self.ranks,self.key=actor,stock,ranks,key
     def verify(self,raw,tag,gate_raw,gate_tag,now):
         a=auth(gate_raw,gate_tag,self.actor.gate_key,ACTOR);v=auth(raw,tag,self.key,DOMAIN)
-        need(set(v)=={'scope','owner','session','realm','level','profileSha','tick','selected','revision','lastNonce','credits','inventorySha','units','phase','plan','cells'} and v['scope']==a['scope']==self.stock.scope and v['units']==self.stock.units and a['actor']==UUID(v['owner']).hex and a['session']==UUID(v['session']).hex and str(UUID(v['owner']))==v['owner'] and str(UUID(v['session']))==v['session'] and (a['realm'],a['characterLevel'],a['profileProofSha'])==(v['realm'],v['level'],v['profileSha']) and ticks(a['observed'])<=ticks(v['tick'])<=ticks(now)<=ticks(a['expires']) and now-v['tick']<=5 and type(v['selected'])is int and 0<=v['selected']<=8,'wrong actual current native capture stock snapshot')
+        need(set(v)=={'scope','owner','session','realm','level','profileSha','gateSha','tick','selected','revision','lastNonce','credits','inventorySha','units','phase','plan','cells'} and v['scope']==a['scope']==self.stock.scope and v['gateSha']==digest(gate_raw) and v['units']==self.stock.units and a['actor']==UUID(v['owner']).hex and a['session']==UUID(v['session']).hex and str(UUID(v['owner']))==v['owner'] and str(UUID(v['session']))==v['session'] and (a['realm'],a['characterLevel'],a['profileProofSha'])==(v['realm'],v['level'],v['profileSha']) and ticks(a['observed'])<=ticks(v['tick'])<=ticks(now)<=ticks(a['expires']) and now-v['tick']<=5 and type(v['selected'])is int and 0<=v['selected']<=8,'wrong actual current native capture stock snapshot')
         need(v['phase'] in ('UNLOCKED','RESERVED','STARTED','CLAIMED'),'unknown actual native owner phase')
         held=self.stock.shared.outstanding(v['owner']);p=None
         if v['phase']=='UNLOCKED':need(v['plan'] is None and held is None,'native unlock differs from durable common owner state')
