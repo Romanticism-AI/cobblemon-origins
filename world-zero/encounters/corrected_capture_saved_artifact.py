@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from hashlib import sha256
 import json,hmac,os,stat,sys
 from native_stage33_scheduler import canonical,digest,signed,need,hexid,hashid,ticks
-from corrected_capture_population import CorrectedCapturePopulation,FLUSH,STORE,SAVED,raw_auth,auth,wrap
+from corrected_capture_population import CorrectedCapturePopulation,FLUSH,STORE,SAVED,raw_auth,auth,wrap,macstr
 from selected_ordinary_saved_absence import entity_roster
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'wildlife/renewable_population'))
 from saved_absence import read,region_scan,MAX_REGION,MAX_NBT,_finger
@@ -29,14 +29,14 @@ class CorrectedCaptureSavedArtifact:
         f=auth(raw,tag,self.pop.keys['flush'],FLUSH)
         with self.pop.j.txn():
             self.pop._gate(now);r,p=self.pop._row(f['slot'],f['generation']);seat=self.pop._seat(r,p)
-            need(r[20]==raw and r[21]==tag and f['scope']==self.pop.scope and (f['terminalSerial'],f['terminalTick'],f['reason'])==(r[13],r[14],r[15]) and all(f[k]==seat[k] for k in ('entity','pokemon','actor','session','ballReservation')) and f['terminalTick']<ticks(f['flushTick'])<=now,'wrong retained actual native capture flush')
+            need(r[20]==raw and r[21]==macstr(tag) and f['scope']==self.pop.scope and (f['terminalSerial'],f['terminalTick'],f['reason'])==(r[13],r[14],r[15]) and all(f[k]==seat[k] for k in ('entity','pokemon','actor','session','ballReservation')) and f['terminalTick']<ticks(f['flushTick'])<=now,'wrong retained actual native capture flush')
         return f
     def _stage(self,raw,tag,f,now):
         s=auth(raw,tag,self.stage_key,STAGE)
         need(set(s)=={'scope','boot','policySha','rootPathSha','rootDevice','rootInode','issuedTick','expiresTick','nativeInstallationProofSha'} and s['scope']==self.pop.scope and s['boot']==f['boot'] and s['policySha']==self.pop.a['policySha'] and ticks(s['issuedTick'])<=f['flushTick']<=now<=ticks(s['expiresTick'])<=s['issuedTick']+1200 and all(type(s[k])is str and s[k].isdigit() for k in ('rootDevice','rootInode')) and hashid(s['rootPathSha'])!=hashid(s['nativeInstallationProofSha']),'wrong independently current actual live stage')
         return s
     def export(self,live,output,flush,flush_tag,stage,stage_tag,now):
-        f=self._flush(flush,flush_tag,now);s=self._stage(stage,stage_tag,f,now)
+        flush_tag=macstr(flush_tag);stage_tag=macstr(stage_tag);f=self._flush(flush,flush_tag,now);s=self._stage(stage,stage_tag,f,now)
         need(type(live)is type(Path()) and live.is_absolute() and live.resolve(strict=True)==live and type(output)is type(Path()) and output.is_absolute() and not output.exists() and output.parent.resolve(strict=True)==output.parent and live not in output.parents,'separate private live export')
         st=live.stat();need(st.st_uid==os.geteuid() and stat.S_ISDIR(st.st_mode) and digest(str(live).encode())==s['rootPathSha'] and str(st.st_dev)==s['rootDevice'] and str(st.st_ino)==s['rootInode'],'wrong actual live root')
         regions,dirs=entity_roster(live);storage=storage_roster(live);output.mkdir(mode=0o700);pins={};hashes={}
