@@ -65,7 +65,11 @@ public final class LitwickWicklightTest {
         f.set(584,EYE,LEFT);state(State.PLACED,w.update(25,584,Step.FINISH));
         f.set(585,EYE,null);f.a=new Input(mage(585,EYE,PlayerClass.MAGE,OWNER,SESSION,new Object(),true),null);f.b=f.a;
         state(State.NO_FOCUS,w.update(26,585,Step.VALIDATE));
-        w.revoke();state(State.OFF,w.update(27,586,Step.AIM));
+        f.set(704,EYE,LEFT);state(State.WINDUP,w.update(27,704,Step.AIM));
+        f.set(710,EYE,LEFT);var placed=w.update(28,710,Step.FINISH);state(State.PLACED,placed);
+        var exact=placed.focus();var equalCopy=new Focus(exact.generation(),exact.at(),exact.created(),exact.expires());
+        f.set(711,EYE,null);eq(false,w.consumeExact(29,711,equalCopy));eq(true,w.consumeExact(30,711,exact));state(State.NO_FOCUS,w.update(31,711,Step.VALIDATE));eq(false,w.consumeExact(32,711,exact));
+        w.revoke();state(State.OFF,w.update(33,712,Step.AIM));
         System.out.println("PASS F014 Wicklight exact cast, cooldown, lifetime, LOS, replacement and lifecycle");
     }
 }

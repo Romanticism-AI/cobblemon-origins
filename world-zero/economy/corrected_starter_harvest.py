@@ -1,5 +1,6 @@
 """Corrected starter material extraction, native paid wear + XP, earned stock."""
 from corrected_starter_harvest_source import Book,Site
+from corrected_resource_marker_journal import Journal as MarkerJournal
 from corrected_starter_acquisition import Journal as IssueJournal,Cell,inventory_digest,commodity,MATS,tool_sha,uid,sh,h,canonical,need,stable,CorrectedOwnerFenceJournal,Plan,Settlement
 from dataclasses import dataclass,asdict,replace
 from hmac import digest,compare_digest
@@ -53,9 +54,9 @@ def node_doc(d):return Node(**{**d,'events':tuple(d['events'])})
 def order_doc(book,raw):
  d=json.loads(raw);t=transition(book,Hit(**d['hit']),head_doc(d['before']),node_doc(d['node']),tuple(None if c is None else Cell(**c) for c in d['inventoryBefore']),d['hitSha']);need(type(t) is Order and canonical(asdict(t))==raw,'changed immutable starter harvest');return t
 class Journal:
- def __init__(self,path,book,issue,shared,hit_key,native_key,*,create=False):
-  need(type(book) is Book and type(issue) is IssueJournal and issue.shared is shared and issue.book.identity==book.issue.identity and type(shared) is CorrectedOwnerFenceJournal and all(type(k) is bytes and len(k)==32 and any(k) for k in (hit_key,native_key)) and len({hit_key,native_key,issue.key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+4,'exact corrected tool issuer + native harvest keys')
-  self.book=book;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
+ def __init__(self,path,book,issue,shared,hit_key,native_key,*,marker_journal,create=False):
+  need(type(book) is Book and type(issue) is IssueJournal and issue.shared is shared and issue.book.identity==book.issue.identity and type(shared) is CorrectedOwnerFenceJournal and all(type(k) is bytes and len(k)==32 and any(k) for k in (hit_key,native_key)) and type(marker_journal) is MarkerJournal and marker_journal.book.books["STARTER"].identity==book.identity and (marker_journal.scope[0],marker_journal.scope[1])==(shared.world,shared.deployment) and len({hit_key,native_key,issue.key,marker_journal.key,marker_journal.native,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact corrected tool issuer + native harvest keys')
+  self.book=book;self.marker_journal=marker_journal;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private corrected stock');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
   if create:
@@ -78,7 +79,7 @@ class Journal:
   with self.tx():need(self.head(owner) is None,'starter harvest already enrolled');self.db.execute('INSERT INTO heads VALUES(?,?)',(owner,canonical(asdict(v))))
  def node(self,key):return node_doc(json.loads(self.db.execute('SELECT head FROM nodes WHERE site=?',(key,)).fetchone()[0]))
  def preview(self,host,q,w):
-  need(valid(self.book,q) and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and stable(host.exact_corrected_starter_native_hit,q,self.book.identity) is True,'exact authenticated current direct hit, physically issued tool and durable native marker proof');sha=signed(HIT,hit_fields(self.book,q),w,self.hit_key);return transition(self.book,q,self.head(q.owner),self.node(q.site),stable(host.exact_starter_harvest_inventory,q),sha)
+  need(valid(self.book,q) and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.marker_journal.resolve("STARTER",q.site,q.marker,q.markerProof) is not None and stable(host.exact_corrected_starter_native_hit,q,self.book.identity) is True,'exact authenticated current direct hit, physically issued tool and durable native marker proof');sha=signed(HIT,hit_fields(self.book,q),w,self.hit_key);return transition(self.book,q,self.head(q.owner),self.node(q.site),stable(host.exact_starter_harvest_inventory,q),sha)
  def observe(self,host,q,w,s=None):
   node=self.node(q.site);t=self.preview(host,q,w)
   if type(t) is Order:fields(self.book,t,s,q.tick)
@@ -92,7 +93,7 @@ class Journal:
  def row(self,s):
   r=self.db.execute('SELECT phase,doc,scope,started,saved,raw,tag,file,receipt FROM orders WHERE nonce=?',(s.nonce,)).fetchone();need(r is not None and r[2]==canonical(s.body()),'exact corrected harvest order missing');t=order_doc(self.book,r[1]);fields(self.book,t,s,t.hit.tick);hits=[]
   for event in (*t.node.events,t.hit.event):
-   row=self.db.execute('SELECT doc,raw,tag FROM hits WHERE event=?',(event,)).fetchone();need(row is not None,'prior signed native hit absent');q=Hit(**json.loads(row[0]));need(valid(self.book,q) and q.event==event and (q.owner,q.session,q.marker,q.site,q.serial,q.leave,q.issueSha,q.toolSha,q.uses,q.markerProof)==(t.hit.owner,t.hit.session,t.hit.marker,t.hit.site,t.hit.serial,t.hit.leave,t.hit.issueSha,t.hit.toolSha,t.hit.uses,t.hit.markerProof),'foreign native hit');sha=signed(HIT,hit_fields(self.book,q),Wire(row[1],row[2]),self.hit_key);hits.append(q)
+   row=self.db.execute('SELECT doc,raw,tag FROM hits WHERE event=?',(event,)).fetchone();need(row is not None,'prior signed native hit absent');q=Hit(**json.loads(row[0]));need(valid(self.book,q) and q.event==event and (q.owner,q.session,q.marker,q.site,q.serial,q.leave,q.issueSha,q.toolSha,q.uses,q.markerProof)==(t.hit.owner,t.hit.session,t.hit.marker,t.hit.site,t.hit.serial,t.hit.leave,t.hit.issueSha,t.hit.toolSha,t.hit.uses,t.hit.markerProof),'foreign native hit');sha=signed(HIT,hit_fields(self.book,q),Wire(row[1],row[2]),self.hit_key);need(self.marker_journal.resolve("STARTER",q.site,q.marker,q.markerProof) is not None,'actual durable corrected marker source missing');hits.append(q)
   need(len(hits)==3 and hits[-1]==t.hit and sha==t.hitSha and all(6<=b.tick-a.tick<100 for a,b in zip(hits,hits[1:])) and t.node.last==hits[1].tick and t.grade==1+sum(8<=b.tick-a.tick<=14 for a,b in zip(hits,hits[1:])),'actual three native strikes')
   return r,t
  def start(self,host,s):

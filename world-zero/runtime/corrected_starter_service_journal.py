@@ -49,7 +49,7 @@ class CorrectedStarterServiceJournal:
     def __init__(self,shared,origin,acquisition,preview_key,custody_key,paid_key,host):
         need(type(shared)is CorrectedOwnerFenceJournal and type(origin)is CorrectedOriginJournal and origin.s is shared and shared.stage==WOODLAND and acquisition is not None and host is not None,"exact corrected source composition")
         keys=(preview_key,custody_key,paid_key)
-        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys)|set(shared.keys.values())|{shared._coordinator,origin.observe_key,origin.save_key})==len(shared.keys)+6 and origin.paid_key==paid_key,"distinct shared/native/origin keys and same paid summary pin")
+        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys)|set(shared.keys.values())|{shared._coordinator,origin.observe_key,origin.save_key})==len(shared.keys)+6 and origin.paid_key==paid_key and not ({preview_key,custody_key,paid_key}&({origin.resume_key,origin.no_effect_key}-{None})),"distinct shared/native/origin keys and same paid summary pin")
         self.s=shared;self.origin=origin;self.acquisition=acquisition;self.preview_key=preview_key;self.custody_key=custody_key;self.paid_key=paid_key;self.host=host;self.db=shared.db
         with shared.txn():self.db.execute("CREATE TABLE IF NOT EXISTS corrected_starter_service_v1(nonce TEXT PRIMARY KEY,owner TEXT NOT NULL UNIQUE,plan BLOB NOT NULL,marker BLOB NOT NULL,preview BLOB NOT NULL,previewTag BLOB NOT NULL,custody BLOB,custodyTag BLOB,summary BLOB,summaryTag BLOB,receiptSha TEXT UNIQUE,nativeFile TEXT UNIQUE)")
     def _custody(self,p,m):

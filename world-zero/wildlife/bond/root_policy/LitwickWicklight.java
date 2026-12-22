@@ -114,6 +114,11 @@ final class LitwickWicklight {
         }catch(RuntimeException unavailable){clear();return no(State.STALE);}
         finally{busy=false;}
     }
+    boolean consumeExact(long id,int tick,Focus exact){
+        if(exact==null)return false;var r=update(id,tick,Step.VALIDATE);
+        if(r.state()!=State.CURRENT||r.focus()!=exact||active==null||active.focus!=exact)return false;
+        active=null;return true;
+    }
     private void clear(){active=null;pending=null;}
     void revoke(){if(Thread.currentThread()==worker){clear();stopped=true;}}
 }

@@ -7,7 +7,7 @@ import net.minecraft.class_1324;
 /** OFF world-local exact temporary slow ledger; native tick/target custody must be supplied by a separate admitted host. */
 final class NativeF023SlowLeaseBank {
     enum Result { APPLIED, REFUSED, KEPT, UNKNOWN, OFF }
-    enum Source { F023_SILK_LINE,F028_POWDER_SCATTER,F031_SHADOW_SWIPE,F037_STRING,F037_REEL,F039_LOW_SWEEP,F048_COTTON_SPORE,F049_GREEN_POWDER,F050_NUZZLE,F057_STUN_SPORE,F058_VISCOUS_LENS,F059_FEATHER_WAKE,F059_TERRITORY_SWEEP,F062_VENOM_SILK,F063_ROCK_FURROW,F064_CLIFF_STRIKE,F065_TAILFLARE,F068_HEADLONG_CLAMP,F069_RUBBLE_FAN,F070_CONSTRICT,F071_SCALDING_REST,F073_CAUTERIZING_SHOT,F078_PRESSURE_CHECK,F080_HOOF_SPARK,F088_BUBBLE_RING,F090_MUD_SLAP,F085_PIT_MARKER,F085_SAND_TOMB,F075_DUSK_PEN,F072_DUST_BANK,F076_SCREE_BELLOW,STAGE33_CLASS_REPLY }
+    enum Source { F023_SILK_LINE,F014_WILL_O_WISP,F017_BUBBLE_BEAM,F028_POWDER_SCATTER,F031_SHADOW_SWIPE,F037_STRING,F037_REEL,F039_LOW_SWEEP,F048_COTTON_SPORE,F049_GREEN_POWDER,F050_NUZZLE,F057_STUN_SPORE,F058_VISCOUS_LENS,F059_FEATHER_WAKE,F059_TERRITORY_SWEEP,F062_VENOM_SILK,F063_ROCK_FURROW,F064_CLIFF_STRIKE,F065_TAILFLARE,F068_HEADLONG_CLAMP,F069_RUBBLE_FAN,F070_CONSTRICT,F071_SCALDING_REST,F073_CAUTERIZING_SHOT,F078_PRESSURE_CHECK,F080_HOOF_SPARK,F088_BUBBLE_RING,F090_MUD_SLAP,F085_PIT_MARKER,F085_SAND_TOMB,F075_DUSK_PEN,F072_DUST_BANK,F076_SCREE_BELLOW,STAGE33_CLASS_REPLY }
     record Target(Object world,Object entity,UUID uuid,Object room,class_1324 attribute,boolean eligible){
         boolean valid(){return world!=null&&entity!=null&&uuid!=null&&!uuid.equals(new UUID(0,0))&&room!=null&&attribute!=null&&eligible;}
         boolean same(Target t){return t!=null&&valid()&&t.valid()&&world==t.world&&entity==t.entity&&uuid.equals(t.uuid)&&room==t.room&&attribute==t.attribute;}
@@ -65,6 +65,8 @@ final class NativeF023SlowLeaseBank {
             ||source==Source.F050_NUZZLE&&(percent==24&&duration==40||percent==12&&duration==20)
             ||source==Source.F057_STUN_SPORE&&(percent==30&&duration==40||percent==15&&duration==20)
             ||source==Source.F058_VISCOUS_LENS&&(percent==25&&duration==40||percent==10&&duration==20)
+            ||source==Source.F014_WILL_O_WISP&&(percent==20&&duration==40||percent==10&&duration==20)
+            ||source==Source.F017_BUBBLE_BEAM&&(percent==15&&duration==40||percent==8&&duration==20)
             ||source==Source.F028_POWDER_SCATTER&&(percent==20&&duration==40||percent==8&&duration==20)
             ||source==Source.F031_SHADOW_SWIPE&&percent==15&&duration==40
             ||source==Source.F059_FEATHER_WAKE&&(percent==20&&duration==40||percent==10&&duration==20)

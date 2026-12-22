@@ -1,0 +1,87 @@
+{
+  "archive": "dc362161f4349ecb40dc9cfe74297b3cd998180cdab5464d0f523b04cf4d2a49",
+  "images": {
+    "Rimeglass Windcrooked Lee": {
+      "actualFeet": [
+        -2339,
+        167,
+        -1479
+      ],
+      "actualNativeFaces": 12424,
+      "aim": [
+        -2346.375,
+        171,
+        -1490.5
+      ],
+      "sha256": "757f396f8ca644b54789a24bbb311e8859bc381b53aa162a3e2cdcacede09328",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Scoria Wind-Pruned Oasis": {
+      "actualFeet": [
+        -1005,
+        92,
+        836
+      ],
+      "actualNativeFaces": 13329,
+      "aim": [
+        -993.7857142857143,
+        95,
+        848.6428571428571
+      ],
+      "sha256": "c9edca871d774d6283f203ed25451471a783b13fa96a4bc8eeaf3fcda7c64f13",
+      "textures": {
+        "acacia_leaves": "e9578d4e462ca2865a6f8db3492a783705844d2748fb030a53e1964d664e9b57",
+        "acacia_log": "3761f4cfc02c88215da85259a2069f7ac43ab647f100fd68a94a22af7c209f9d",
+        "acacia_log_top": "31d0c54f61b5829cc725f5ddf7c4017acd8f99b368a7339d61e9d74ea89324fb",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    },
+    "Willowreed Split-Crown Grove": {
+      "actualFeet": [
+        912,
+        74,
+        482
+      ],
+      "actualNativeFaces": 13713,
+      "aim": [
+        921,
+        77,
+        475
+      ],
+      "sha256": "e6e4e62611ab91607108fae64bd653284a579a06270b29445e213abca5a4b7a8",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+        "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+        "birch_leaves": "42ba8c5b9aaecef27ce17b730abd45ebebd8240811b78bb836088ed58e89c332",
+        "birch_log": "cebcca1885e46164bf028cb7d1c2df6cb391da0e792b3d9c99641577d0c8baaf",
+        "birch_log_top": "7127d988e865ddaa53faa23251b8703c3c4003d0f82f35489daee2a39a562c4e",
+        "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+        "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+        "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+        "oak_log_top": "62f38b25ae28b6c4842ee5a83f790394b1ec4d6c6f20dd52044394855346a2a7",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+      }
+    }
+  },
+  "nativeClient": false,
+  "stockClient": "499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99",
+  "thinMushroomOmittedInStockPreview": true,
+  "visualApproval": false
+}

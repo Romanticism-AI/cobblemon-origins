@@ -68,9 +68,7 @@ final class CorrectedNineTalentBudget {
  static String hex(UUID u){return u.toString().replace("-","");}
  static String profileSha(FiftyHuntXpPersistentProfile p){
   if(p==null||!p.valid())return null;
-  var v=new TreeMap<String,Object>();v.put("deployment",hex(p.deployment()));v.put("world",hex(p.world()));v.put("archive",p.geometry());v.put("policy",p.policy());v.put("stage",p.stage());v.put("packset",p.packset());
-  v.put("owner",hex(p.owner()));v.put("session",hex(p.session()));v.put("claim",p.claim());v.put("terminal",p.terminal());v.put("slot",p.slot());v.put("generation",p.generation());v.put("realm",p.realm());v.put("role",p.role());v.put("xp",p.xp());v.put("level",p.level());v.put("points",p.points());v.put("talents",p.talents());v.put("milestones",p.milestones());v.put("revision",p.revision());v.put("previousXp",p.previousXp());v.put("previousLevel",p.previousLevel());v.put("previousPoints",p.previousPoints());v.put("outcome",p.outcome());
-  return sha(new Gson().toJson(v).getBytes(StandardCharsets.US_ASCII));
+  try{return DungeonRewardCommitWire.profileSha(p);}catch(java.security.GeneralSecurityException e){return null;}
  }
  /** Exact independent native base profile; cannot spend legacy budget in parallel. */
  static boolean base(Mark m,FiftyHuntXpPersistentProfile p,String exactNativeProfileSha,boolean legacyWriterExplicitlyOff,Book book){

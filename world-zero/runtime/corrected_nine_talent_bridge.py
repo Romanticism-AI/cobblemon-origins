@@ -12,6 +12,8 @@ GEOMETRY='60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba'
 STAGE='cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65'
 PACKSET='ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390'
 POLICY='1250634fb849a9e41ca7d46e4f420842ab413078e124acc25d1b4fbc2a4f6296'
+GEOMETRY_BASIS='cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e'
+PAIR='ee966285b6d20f836d5dcadddf54b662158964a1f21cd4f612517b313c651af1';SOLO='cdb955c8a9795a2ffd6d2b4ad89c040b34deb0c2667c0a81c058992cd80e4b09'
 XP=(0,1,3,6,10,15,21,28,36,45);PRE={3:2,5:4,6:5,8:7,9:8}
 FIELDS={'schema','owner','world','deployment','session','nonce','stage','geometry','packset','tree','role','xp','level','profileRevision','profileSha','revision','tick','node','branch','before','after'}
 def strict(raw):
@@ -54,13 +56,13 @@ class CorrectedTalentBridge:
     @staticmethod
     def intent(m):return sha256(canonical(m)).hexdigest()
     def _scope(self,p,m):
-        need(type(p) is Plan and p.valid() and p.lane=='TALENT' and valid(m) and p.intent==self.intent(m) and (p.stage,p.geometry,p.packset)==(STAGE,GEOMETRY,PACKSET) and (p.world,p.deployment,p.owner,p.session,p.nonce)==tuple(m[k] for k in ('world','deployment','owner','session','nonce')) and p.observed<=m['tick']<=p.expires,'wrong exact common talent operation')
+        need(type(p) is Plan and p.valid() and p.lane=='TALENT' and valid(m) and p.intent==self.intent(m) and (p.stage,p.geometry,p.packset)==(STAGE,GEOMETRY,PACKSET) and (p.world,p.deployment,p.owner,p.session,p.nonce)==tuple(m[k] for k in ('world','deployment','owner','session','nonce')) and p.observed==m['tick']<=p.expires<=p.observed+40,'wrong exact common talent operation')
     def _profile(self,m,raw,tag,now):
         v=strict(raw);scope=v.get('scope')
         need(type(tag) is bytes and len(tag)==32 and compare_digest(tag,digest(self.profile_key,canonical(['ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1',v]),'sha256')) and
              set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and type(scope) is dict and
              set(scope)=={'deployment','world','archive','policy','stage','packset','geometryBasis','pairSelection','soloSelection'} and
-             (scope['deployment'],scope['world'],scope['archive'],scope['stage'],scope['packset'])==(UUID(m['deployment']).hex,UUID(m['world']).hex,GEOMETRY,STAGE,PACKSET) and all(sh(scope[k]) for k in ('policy','geometryBasis','pairSelection','soloSelection')) and
+             (scope['deployment'],scope['world'],scope['archive'],scope['stage'],scope['packset'])==(UUID(m['deployment']).hex,UUID(m['world']).hex,GEOMETRY,STAGE,PACKSET) and (scope['policy'],scope['geometryBasis'],scope['pairSelection'],scope['soloSelection'])==(POLICY,GEOMETRY_BASIS,PAIR,SOLO) and
              (v['actor'],v['session'],v['role'],v['characterLevel'],v['xp'],v['profileRevision'],v['nativeProfileSha'])==(UUID(m['owner']).hex,UUID(m['session']).hex,m['role'],m['level'],m['xp'],m['profileRevision'],m['profileSha']) and
              v['phase'] in ('HUNT_XP','DUNGEON_REWARD','SCOPE_MIGRATION') and v['realm'] in ('Articuno','Zapdos','Moltres') and sh(v['playerFileSha']) and tick(v['observed']) and v['observed']<=now<=v['observed']+40 and self.host.current_selected_profile_matches(v) is True and self.host.legacy_talent_writer_off(m) is True,'current exact signed selected earned profile and legacy writer OFF required')
     def _head(self,m):
@@ -134,7 +136,7 @@ class CorrectedTalentBridge:
         need(type(proof_key) is bytes and len(proof_key)==32 and any(proof_key) and proof_key not in {self.native_key,self.profile_key,self.shared._coordinator,*self.shared.keys.values()},'independent corrected current talent proof key')
         v=strict(profile);scope=v.get('scope')
         need(type(profile_tag) is bytes and len(profile_tag)==32 and compare_digest(profile_tag,digest(self.profile_key,canonical(['ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1',v]),'sha256')) and type(scope) is dict and
-             set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and set(scope)=={'deployment','world','archive','policy','stage','packset','geometryBasis','pairSelection','soloSelection'} and scope.get('policy')==POLICY and all(sh(scope[k]) for k in ('geometryBasis','pairSelection','soloSelection')) and scope.get('stage')==STAGE and scope.get('archive')==GEOMETRY and scope.get('packset')==PACKSET and scope.get('world')==UUID(self.shared.world).hex and scope.get('deployment')==UUID(self.shared.deployment).hex and v.get('phase') in ('HUNT_XP','DUNGEON_REWARD','SCOPE_MIGRATION') and
+             set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and set(scope)=={'deployment','world','archive','policy','stage','packset','geometryBasis','pairSelection','soloSelection'} and scope.get('policy')==POLICY and (scope['geometryBasis'],scope['pairSelection'],scope['soloSelection'])==(GEOMETRY_BASIS,PAIR,SOLO) and scope.get('stage')==STAGE and scope.get('archive')==GEOMETRY and scope.get('packset')==PACKSET and scope.get('world')==UUID(self.shared.world).hex and scope.get('deployment')==UUID(self.shared.deployment).hex and v.get('phase') in ('HUNT_XP','DUNGEON_REWARD','SCOPE_MIGRATION') and
              type(v.get('role')) is int and 1<=v['role']<=6 and type(v.get('characterLevel')) is int and 3<=v['characterLevel']<=10 and type(v.get('xp')) is int and 3<=v['xp']<=45 and v['characterLevel']==sum(v['xp']>=t for t in XP) and sh(v.get('nativeProfileSha')) and sh(v.get('playerFileSha')) and v.get('realm') in ('Articuno','Zapdos','Moltres') and tick(v.get('profileRevision')) and v['profileRevision']>0 and v.get('observed')==now and self.host.current_selected_profile_matches(v) is True,'exact current corrected selected profile')
         owner=str(UUID(hex=v['actor']));session=str(UUID(hex=v['session']));current=self.current_settled(owner)
         rev=0;mark='none';file='none';receipt='none'

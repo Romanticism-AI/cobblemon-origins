@@ -31,6 +31,18 @@ public final class PrivateCombatInputSchedulerTest{
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==State.REPLAY&&sink.finish==1);
         }
         ok(southern==81&&backgrounds==11);
+        int north=0;
+        for(var k:Skill.values())if(k.northernNative()){
+            north++;var scope=scope(k);var request=req(k);var handler=new Sink(k);handler.last=Effect.CONSUMED;
+            var engine=new PrivateCombatInputScheduler(true);var cue=engine.stage(scope,request,handler,1).cue();
+            if(k.windup==0){handler.first=Effect.NO_CHANGE;ok(cue!=null&&engine.dispatch(cue,scope,request,Phase.START,1)==State.NO_CHANGE);continue;}
+            ok(cue!=null&&engine.dispatch(cue,scope,request,Phase.START,1)==State.STARTED);
+            ok(engine.dispatch(cue,scope,request,Phase.FINISH,cue.due())==State.CONSUMED);
+            ok(engine.dispatch(cue,scope,request,Phase.FINISH,cue.due())==State.REPLAY&&handler.finish==1);
+            ok(engine.stage(scope,req(k),new Sink(k),cue.due()+1).state()==State.STAGED);
+        }
+        ok(north==23);
+
         var scent=Skill.SOUTH_SCENT_SHOT;var scentScope=scope(scent);var scentRequest=req(scent);var scentSink=new Sink(scent);var scentEngine=new PrivateCombatInputScheduler(true);scentSink.customWindup=2;
         ok(scentEngine.stage(scentScope,scentRequest,scentSink,1).state()==State.INVALID);scentSink.customWindup=3;
         var shortScent=scentEngine.stage(scentScope,scentRequest,scentSink,1).cue();ok(shortScent!=null&&shortScent.due()==4&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.START,1)==State.STARTED&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,3)==State.WAIT&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,4)==State.APPLIED);

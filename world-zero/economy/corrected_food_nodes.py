@@ -15,6 +15,7 @@ from corrected_owner_fence import CorrectedOwnerFenceJournal as OwnerFenceJourna
 from stage33_cook_paid import h,sh,fingerprint,texts
 from stage33_food_nodes import Site
 from corrected_food_source import Book
+from corrected_resource_marker_journal import Journal as MarkerJournal
 from final_gather_node_coordinator import Cell,inventory_digest,need
 from final_gather_xp_journal import stable
 EXPANSION='2e7bd29f55476ffb1be2e0dedb28e849033a505c1ba3107321ba51b4269447c1'
@@ -62,9 +63,9 @@ def node_doc(raw):
 def order_doc(book,raw):
  d=json.loads(raw);q=Hit(**d['hit']);site=book.sites[q.site];b=Node(**{**d['before'],'events':tuple(d['before']['events'])});inv=tuple(None if c is None else Cell(**c) for c in d['inventory_before']);o=replace(transition(site,b,q,inv,d['selected']),priorEvent=d['priorEvent'],priorSharedRevision=d['priorSharedRevision']);need(type(o) is Order and canonical(asdict(o))==raw,'changed exact food node order');return o
 class Journal:
- def __init__(self,path,book,shared,key,hit_key,*,create=False):
-  need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.sources.stage,book.sources.geometry,book.sources.packset)==(shared.stage,shared.geometry,shared.packset) and all(type(k) is bytes and len(k)==32 and any(k) for k in (key,hit_key)) and len(set((key,hit_key,*shared.keys.values(),shared._coordinator)))==len(shared.keys)+3,'exact independent edible authority')
-  self.book=book;self.shared=shared;self.key=key;self.hit_key=hit_key;p=Path(path).absolute();need(not p.is_symlink(),'no food journal symlink')
+ def __init__(self,path,book,shared,key,hit_key,*,marker_journal,create=False):
+  need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.sources.stage,book.sources.geometry,book.sources.packset)==(shared.stage,shared.geometry,shared.packset) and all(type(k) is bytes and len(k)==32 and any(k) for k in (key,hit_key)) and type(marker_journal) is MarkerJournal and marker_journal.book.books["FOOD"].identity==book.identity and (marker_journal.scope[0],marker_journal.scope[1])==(shared.world,shared.deployment) and len(set((key,hit_key,marker_journal.key,marker_journal.native,*shared.keys.values(),shared._coordinator)))==len(shared.keys)+5,'exact independent edible authority')
+  self.book=book;self.shared=shared;self.marker_journal=marker_journal;self.key=key;self.hit_key=hit_key;p=Path(path).absolute();need(not p.is_symlink(),'no food journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private exact food journal')
   self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
@@ -94,7 +95,7 @@ class Journal:
   row=self.db.execute("SELECT nonce,scope FROM orders WHERE owner=? AND phase='RELEASED' ORDER BY rowid DESC LIMIT 1",(owner,)).fetchone();return ('',0) if row is None else (row[0],json.loads(row[1])['revision'])
  def preview(self,host,q):
   need(type(q) is Hit and (q.world,q.deployment,q.stage,q.geometry,q.packset,q.source)==(self.shared.world,self.shared.deployment,self.shared.stage,self.shared.geometry,self.shared.packset,self.book.identity) and q.site in self.book.sites and stable(host.exact_corrected_native_food_hit,q,self.book.sites[q.site]) is True,'actual independently observed native loaded edible hit required')
-  need(verify_hit(q,stable(host.native_corrected_food_hit_wire,q),self.hit_key),'unverified direct native meal component hit')
+  need(self.marker_journal.resolve("FOOD",q.site,q.marker,q.markerProof) is not None and verify_hit(q,stable(host.native_corrected_food_hit_wire,q),self.hit_key),'unverified direct native meal component hit')
   inv,sel=stable(host.native_corrected_food_inventory,q.owner,q.session)
   result=transition(self.book.sites[q.site],self.node(q.site),q,inv,sel)
   if type(result) is Order:
@@ -122,7 +123,7 @@ class Journal:
   r=self.db.execute('SELECT phase,order_body,scope,started,saved,raw,tag,file,receipt FROM orders WHERE nonce=?',(s.nonce,)).fetchone();need(r is not None and r[2]==canonical(s.body()),'immutable edible order absent');o=order_doc(self.book,r[1]);fields(o,s,o.hit.tick)
   hits=[]
   for event in (*o.before.events,o.hit.event):
-   v=self.db.execute('SELECT hit,raw,tag FROM events WHERE event=?',(event,)).fetchone();need(v is not None,'missing independently signed prior edible hit');q=Hit(**json.loads(v[0]));need(q.event==event and hitvalid(o.site,q) and verify_hit(q,Wire(v[1],v[2]),self.hit_key) and (q.owner,q.world,q.deployment,q.stage,q.geometry,q.packset,q.source,q.session,q.marker,q.site,q.leave_count,q.markerProof)==(o.hit.owner,o.hit.world,o.hit.deployment,o.hit.stage,o.hit.geometry,o.hit.packset,o.hit.source,o.hit.session,o.hit.marker,o.hit.site,o.hit.leave_count,o.hit.markerProof),'wrong independently signed edible hit chain');hits.append(q)
+   v=self.db.execute('SELECT hit,raw,tag FROM events WHERE event=?',(event,)).fetchone();need(v is not None,'missing independently signed prior edible hit');q=Hit(**json.loads(v[0]));need(q.event==event and hitvalid(o.site,q) and verify_hit(q,Wire(v[1],v[2]),self.hit_key) and (q.owner,q.world,q.deployment,q.stage,q.geometry,q.packset,q.source,q.session,q.marker,q.site,q.leave_count,q.markerProof)==(o.hit.owner,o.hit.world,o.hit.deployment,o.hit.stage,o.hit.geometry,o.hit.packset,o.hit.source,o.hit.session,o.hit.marker,o.hit.site,o.hit.leave_count,o.hit.markerProof),'wrong independently signed edible hit chain');need(self.marker_journal.resolve("FOOD",q.site,q.marker,q.markerProof) is not None,'actual durable corrected marker source missing');hits.append(q)
   need(len(hits)==o.site.hits and hits[-1]==o.hit and all(o.site.minimum<=b.tick-a.tick<o.site.lease for a,b in zip(hits,hits[1:])) and o.before.last==hits[-2].tick and o.grade==1+sum(o.site.realm!=1 and o.site.window[0]<=b.tick-a.tick<=o.site.window[1] for a,b in zip(hits,hits[1:])),'exact prior edible rhythm changed')
   return r,o
  def start(self,host,s):

@@ -1,0 +1,95 @@
+{
+  "authenticatedClientObserved": false,
+  "laterWorldGeometry": "dc362161f4349ecb40dc9cfe74297b3cd998180cdab5464d0f523b04cf4d2a49",
+  "legacyStageRepinned": false,
+  "nativeActivation": false,
+  "noAutomaticPromotion": true,
+  "offline": {
+    "dungeonRawCells": 3116,
+    "forestUnderstoryAtlas": "fd1802ed272ee62612bb59ca4673a0039fc6afccdc2ba9b51621d710f209e699",
+    "fullSourceArchive": "6e35b63d2ee6d1446ea92e14656b177c52ad8575a5baac118d3b067053a543a8",
+    "latestVerifiedSourceCommit": "ced993fccf47781f0715a055d576b9361fe36b40",
+    "nativeCompilerEvidenceFields": 717,
+    "nativeCompilerEvidenceNote": "V65 immutable official native compile and detached tests PASS. Later corrected talent coordinator and capture exceptions separate; no active runtime.",
+    "nativeCompilerFrozenSources": 7070,
+    "nativeCorrectedGearEquipRoleCases": 15249,
+    "nativeCorrectedStarterToolCases": 324,
+    "nativeCorrectedTalentCases": 351,
+    "nativeEquipmentVisualRoutes": 376,
+    "nativeForestFlora": 13913,
+    "nativeForestGateDistances": 1162,
+    "nativeForestTrees": 4180,
+    "nativeHorizontalLogCells": 19,
+    "nativeMarkedCarrierInteractionCases": 451,
+    "nativePhysicalGearCustodyCases": 1849,
+    "nativePhysicalHuntBeds": 72,
+    "nativePositiveEggRayGeometry": 162,
+    "nativeStaticHuntCandidates": 40,
+    "nativeStaticHuntHeld": 32,
+    "nativeTerrainVisualApproval": false,
+    "nativeTopColumns": 13154941,
+    "nativeVistaReshapedTrees": 19,
+    "protectedHabitatRawCells": 19141,
+    "providerRawStates": 276,
+    "targetedArtV3NativeThresholdCases": 10668
+  },
+  "ready": false,
+  "schema": "origins/dec22-alpha-review-gate/3",
+  "stableCorrectedDevelopmentScope": {
+    "coreIncludedSeparate": true,
+    "description": "development review only; later map is separate",
+    "gameplayProviderPackset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "sourceFiles": 44,
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "unmet": {
+    "authenticated_class_bond_equipment": {
+      "latestSource": "Guardian and five other native role readers, corrected exact nine-tier talent proof and gear custody; no active player mutation.",
+      "nextNativeAcceptance": "All six class paths including Guardian, native owned bond, talents, equipped title and visible items.",
+      "status": "UNMET"
+    },
+    "authenticated_clients": {
+      "nextNativeAcceptance": "Actual licensed online Fabric client: realm selection, reconnect and death on an independently active reviewed deployment.",
+      "status": "UNMET"
+    },
+    "coherent_campaign_traversal": {
+      "nextNativeAcceptance": "Full sanctuary-to-capstone campaign in all three realms with meaningful hunts, resources, actual wildlife and progression.",
+      "status": "UNMET"
+    },
+    "common_and_rare_drop_delivery": {
+      "nextNativeAcceptance": "Approved rates and native reward delivery across full inventory, restart and competing eligible actors.",
+      "status": "UNMET"
+    },
+    "in_game_visual_review": {
+      "nextNativeAcceptance": "Native client/screenshots of all three realms, build scale, resource sprites and equipped/held models.",
+      "status": "UNMET"
+    },
+    "native_capture_persistence": {
+      "nextNativeAcceptance": "Native stock debit, genuine hit, success/failure/miss, owned Party/PC save, restart and no duplicate entitlement.",
+      "status": "UNMET"
+    },
+    "natural_wild_lifecycle": {
+      "latestSource": "40 selected Woodland static placements, native generation and real start/terminal/save/absence lifecycle compiled and detached. 32 held; no runtime registration.",
+      "nextNativeAcceptance": "Two enrolled native players, safe/aggressive species responses, claim and genuine online removal/regeneration.",
+      "status": "UNMET"
+    },
+    "party_egg_and_faction_settlement": {
+      "nextNativeAcceptance": "Original independent group and faction, real boss, egg and returns, reward once each and no rival grant.",
+      "status": "UNMET"
+    },
+    "professions_economy_multiplayer": {
+      "latestSource": "First native tool issue, three-hit harvest and first paid repair source projects same-file custody. Real contested native transaction has not been observed.",
+      "nextNativeAcceptance": "Native contested node, earned tools/rank, actual material conservation, paid craft and durable transfer.",
+      "status": "UNMET"
+    },
+    "rooted_dungeon_battles": {
+      "nextNativeAcceptance": "All nine exact guardian encounters from real authenticated play, selected puzzle, combat, return.",
+      "status": "UNMET"
+    },
+    "wild_native_battle": {
+      "nextNativeAcceptance": "Original actor and specimen, real accepted native PvW start and terminal.",
+      "status": "UNMET"
+    }
+  }
+}

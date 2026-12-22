@@ -72,6 +72,7 @@ final class PrivateNativeMitigationCoordinator {
         if(c==null)throw new IllegalArgumentException("missing exact class talent Guard");
         return checked(Root.STAGE33_CLASS_GUARD,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);
     }
+    static Writer litwickFlash(MinecraftServer s,class_3218 w,class_3222 a,NativeLitwickFlashDebit c){if(c==null)throw new IllegalArgumentException("missing exact Litwick Flash Fire");return checked(Root.F014_FLASH_FIRE,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::abandon);}
     static Writer shellGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeOshawottShellDuel c){
         if(c==null)throw new IllegalArgumentException("missing Shell Guard controller");
         return bind(Root.F016_SHELL_GUARD,s,w,a,c::boundTo,c::beforeNativeAbsorption,c::afterNativeDamage,c::revoke);

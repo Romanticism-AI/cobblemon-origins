@@ -6,12 +6,13 @@ import os,sys,json,unittest
 WORLD=Path(__file__).resolve().parents[1];sys.path[:0]=[str(WORLD/p) for p in ('','economy','continental','platform','qa','zapdos','runtime')]
 from corrected_food_nodes import *
 from corrected_profession_sources import PITH,WOODLAND
+from test_corrected_resource_markers import marker_row
 from uuid import UUID
 U=lambda n:str(UUID(int=n))
 def one(book):
- owner,world,session,deploy=map(U,(1,2,3,4));other=Cell(fingerprint('{count:1,id:"minecraft:stone"}'),1,None,None);result=[];prior=''
+ owner,world,session,deploy=map(U,(3,1,4,2));other=Cell(fingerprint('{count:1,id:"minecraft:stone"}'),1,None,None);result=[];prior=''
  for i,site in enumerate(book.sites.values(),1):
-  marker=U(100+i);tick=100*i;q=Hit(book.sources.stage,book.sources.geometry,book.sources.packset,book.identity,deploy,'f'*64,event_id(book.sources.stage,book.sources.geometry,owner,site.key,marker,tick),owner,world,session,site.key,marker,site.realm,tick,0,'a'*64,True,True,True,True,'EMPTY');n=transition(site,Node(),q)
+  seat,row=marker_row(book.sources.stage,'FOOD',site.key);marker=seat.marker;tick=100*i;q=Hit(book.sources.stage,book.sources.geometry,book.sources.packset,book.identity,deploy,h(row['raw'].encode()),event_id(book.sources.stage,book.sources.geometry,owner,site.key,marker,tick),owner,world,session,site.key,marker,site.realm,tick,0,'a'*64,True,True,True,True,'EMPTY');n=transition(site,Node(),q)
   tick+=9;q=replace(q,event=event_id(book.sources.stage,book.sources.geometry,owner,site.key,marker,tick),tick=tick)
   if site.realm==3:n=transition(site,n,q);tick+=9;q=replace(q,event=event_id(book.sources.stage,book.sources.geometry,owner,site.key,marker,tick),tick=tick)
   cells=[other]*41;cells[17]=None;order=replace(transition(site,n,q,tuple(cells),7),priorEvent=prior,priorSharedRevision=i-1);scope=Plan(book.sources.stage,book.sources.geometry,book.sources.packset,world,deploy,owner,session,q.event,'FOOD_HARVEST',i,tick,tick+60,h(canonical(asdict(order))));result.append((order,scope,tick+1));prior=q.event

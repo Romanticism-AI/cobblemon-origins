@@ -32,7 +32,7 @@ def verify(base,java):
         native=root/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
         # Detached codec runner deliberately has no Cobblemon, origin-native or common-owner host.
         # Those coupled classes are compiled by compile_rebuilt_reference, not silently stubbed.
-        coupled={'Stage33ClassProfileView.java','Stage33OriginCombatView.java','Stage33NineTalentCombatView.java','Stage33NineTalentCombatViewTest.java','Stage33NineTalentCommonHost.java','CorrectedNineTalentSave.java','CorrectedNineTalentCombatProof.java','CorrectedNineTalentBudgetTest.java','CorrectedNineTalentMenu.java'}
+        coupled={'Stage33ClassProfileView.java','Stage33OriginCombatView.java','Stage33NineTalentCombatView.java','Stage33NineTalentCombatViewTest.java','Stage33NineTalentCommonHost.java','CorrectedNineTalentSave.java','CorrectedNineTalentCombatProof.java','CorrectedNineTalentBudgetTest.java','CorrectedNineTalentMenu.java','CorrectedNineTalentRuntime.java'}
         sources=sorted(p for p in HERE.glob('*.java') if p.name not in coupled)
         subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp(native,root/'attachments.jar'),'-d',str(out),*map(str,sources)],cwd=root,check=True,timeout=70)
         result=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-ea','-cp',cp(out,native,root/'attachments.jar'),'origins.huntxp.HuntXpNativeSaveTest'],cwd=root,text=True,timeout=70)

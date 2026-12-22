@@ -456,6 +456,21 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeTaillowTwinCut.State.OFF||r.state()==NativeTaillowTwinCut.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler piplupRanged(MinecraftServer s,class_3218 w,class_3222 a,NativePiplupRanged c,NativePiplupRanged.Skill ability){
+        if(c==null||ability==null||s==null||w==null||a==null||!s.method_18854()||!c.boundTo(s,w,a))throw new IllegalArgumentException("missing F017 exact native ranged controller");
+        var skill=switch(ability){case BUBBLE->Skill.PIPLUP_BUBBLE;case PECK->Skill.PIPLUP_PECK;case BREAKER->Skill.PIPLUP_BREAKER;case BRINE->Skill.PIPLUP_BRINE;};
+        return new BoundHandler(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativePiplupRanged.Step.AIM:NativePiplupRanged.Step.FINISH,ability).name(),"HIT"),c::revoke,c,c::advance);
+    }
+    static Handler litwickField(MinecraftServer s,class_3218 w,class_3222 a,NativeLitwickField c,NativeLitwickField.Skill ability){
+        if(c==null||ability==null||s==null||w==null||a==null||!s.method_18854()||!c.boundTo(s,w,a))throw new IllegalArgumentException("missing F014 exact native spell controller");
+        var skill=switch(ability){case EMBER->Skill.LITWICK_EMBER;case WISP->Skill.LITWICK_WISP;case HEX->Skill.LITWICK_HEX;case SNUFF->Skill.LITWICK_SNUFF;};
+        return new BoundHandler(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var result=c.cast(cue,t,p==Phase.START?NativeLitwickField.Step.AIM:NativeLitwickField.Step.FINISH,ability);
+            if(ability==NativeLitwickField.Skill.WISP)return p!=Phase.START?Effect.REFUSED:result==NativeLitwickField.State.HIT?Effect.APPLIED:result==NativeLitwickField.State.CONSUMED?Effect.NO_CHANGE:result==NativeLitwickField.State.REFUSED?Effect.REFUSED:Effect.UNKNOWN;
+            return southernState(p,result.name(),"HIT");
+        },c::revoke,c,c::advance);
+    }
     static Handler zoruaMirage(MinecraftServer s,class_3218 w,class_3222 a,NativeZoruaMirage c,NativeZoruaMirage.Skill ability){
         if(c==null||ability==null||s==null||w==null||a==null||!s.method_18854()||!c.boundTo(s,w,a))throw new IllegalArgumentException("missing F031 exact native controller");
         var skill=switch(ability){case FALSE_TRAIL->Skill.ZORUA_TRAIL;case WRONG_SIDE->Skill.ZORUA_WRONG_SIDE;case NIGHT_SLASH->Skill.ZORUA_NIGHT_SLASH;case SHADOW_SWIPE->Skill.ZORUA_SHADOW_SWIPE;case REVERSAL->Skill.ZORUA_REVERSAL;};
@@ -1045,7 +1060,7 @@ final class PrivateNativeCombatInputGate {
     }
     /** Host retains only concrete typed controller families, never packet-supplied generic tick callbacks. */
     boolean retainSouthernBackground(Handler h,int t){
-        if(!live(t)||busy||!(h instanceof BoundHandler b)||!(b.skill.southern()||b.controller instanceof NativeStarlyFlockline||b.controller instanceof NativeSwinubScentline||b.controller instanceof NativeZoruaMirage)||b.tick==null||!b.bound(server,world,actor))return false;
+        if(!live(t)||busy||!(h instanceof BoundHandler b)||!(b.skill.southern()||b.controller instanceof NativeStarlyFlockline||b.controller instanceof NativeSwinubScentline||b.controller instanceof NativeZoruaMirage||b.controller instanceof NativeLitwickField||b.controller instanceof NativePiplupRanged)||b.tick==null||!b.bound(server,world,actor))return false;
         busy=true;try{var scope=scope(t);if(scope==null||!b.skill.family.equals(scope.family())||b.skill.role!=scope.role())return false;
             if(backgroundScope!=null&&!backgroundScope.same(scope))retireBackground();backgroundScope=scope;
             for(var old:background)if(old.handler.controller==b.controller)return old.handler.skill.family.equals(b.skill.family)&&old.handler.bound(server,world,actor);
@@ -1078,7 +1093,7 @@ final class PrivateNativeCombatInputGate {
         try{
             if(classPending!=null){advanceClass(t);if(classPending!=null)return new Stage(State.BUSY,null);}if(classRecovery(t))return new Stage(State.BUSY,null);
             var s=scope(t);if(s==null){scheduler.advance(t,null);retireBackground();return new Stage(State.STALE,null);}
-            if((bound.skill.southern()||bound.controller instanceof NativeStarlyFlockline||bound.controller instanceof NativeSwinubScentline||bound.controller instanceof NativeZoruaMirage)&&(!advanceBackground(s,t)||!backgroundReady(bound,t)))return new Stage(State.STALE,null);
+            if((bound.skill.southern()||bound.controller instanceof NativeStarlyFlockline||bound.controller instanceof NativeSwinubScentline||bound.controller instanceof NativeZoruaMirage||bound.controller instanceof NativeLitwickField||bound.controller instanceof NativePiplupRanged)&&(!advanceBackground(s,t)||!backgroundReady(bound,t)))return new Stage(State.STALE,null);
             var r=authority.accepted(s,nativeEvent,t);
             if(r==null||r.nativeAcceptedEvent()!=nativeEvent||!r.valid(s)||!s.same(scope(t))||!authority.stillAccepted(s,r,Phase.START,t))
                 return new Stage(State.INVALID,null);
@@ -1095,7 +1110,7 @@ final class PrivateNativeCombatInputGate {
         try{
             var s=scope(t);
             if(s==null){scheduler.advance(t,null);retireBackground();return State.STALE;}
-            if((cue.request().skill().southern()||cue.handler() instanceof BoundHandler north&&(north.controller instanceof NativeStarlyFlockline||north.controller instanceof NativeSwinubScentline||north.controller instanceof NativeZoruaMirage))&&(!advanceBackground(s,t)||!(cue.handler() instanceof BoundHandler b)||!backgroundReady(b,t))){scheduler.invalidate(cue,t);return State.STALE;}
+            if((cue.request().skill().southern()||cue.handler() instanceof BoundHandler north&&(north.controller instanceof NativeStarlyFlockline||north.controller instanceof NativeSwinubScentline||north.controller instanceof NativeZoruaMirage||north.controller instanceof NativeLitwickField||north.controller instanceof NativePiplupRanged))&&(!advanceBackground(s,t)||!(cue.handler() instanceof BoundHandler b)||!backgroundReady(b,t))){scheduler.invalidate(cue,t);return State.STALE;}
             // Early completion never reaches a native handler or independent accepted completion callback.
             int expected=scheduler.expectedTick(cue,phase);
             if(phase!=Phase.START&&expected>=0&&t<expected)return scheduler.dispatch(cue,s,cue.request(),phase,t);

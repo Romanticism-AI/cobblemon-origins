@@ -26,6 +26,7 @@ public final class CorrectedOriginProfileTest {
   fields.put("inventoryAfterSha",d('b'));raw=FiftyRegionalAdmission.canonical(List.of(CorrectedPaidStarterProof.DOMAIN,fields));check(CorrectedPaidStarterProof.verify(scope,raw,ModeCaptureSpawnProof.mac(k,raw),k,105)==null);
   var root=new class_2487();root.method_10569("DataVersion",3955);root.method_25927("UUID",u(3));root.method_10566("Inventory",new class_2499());root.method_10569("SelectedItemSlot",2);
   var inv=new class_2487();inv.method_10566("Inventory",new class_2499());inv.method_10569("SelectedItemSlot",2);check(CorrectedOriginNativeSave.exactSaved(root,paid,inv));inv.method_10569("SelectedItemSlot",3);check(!CorrectedOriginNativeSave.exactSaved(root,paid,inv));
+  check(CorrectedOriginNativeObserver.protectedFunction("origins_canonical_class:input")&&CorrectedOriginNativeObserver.protectedFunction("origins_canonical_class:adopt/3")&&!CorrectedOriginNativeObserver.protectedFunction("origins_canonical_class:menu"));
   check(CorrectedOriginNativeObserver.armWoodland(false,null,null,null,null,null,null,null)==null);check(CorrectedOriginNativeSave.registerWoodlandType(false,null,null)==null);
   System.out.println("PASS "+count+" corrected Woodland origin lineage, role6 shape, independently signed paid native boundary, actual NBT exact native inventory, OFF activation; detached only");
  }

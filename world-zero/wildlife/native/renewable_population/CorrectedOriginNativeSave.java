@@ -20,7 +20,7 @@ import origins.qa.lifecycle.CorrectedNativeOwnerFence;
  * persistent marker and stock playerdata save -> off-thread fsynced actual
  * player file proof. No score-only or historical attachment fallback. */
 public final class CorrectedOriginNativeSave{
- public static final String DURABLE="ORIGINS-STAGE33-CORRECTED-DURABLE-ORIGIN-V1",CURRENT="ORIGINS-STAGE33-CORRECTED-CURRENT-CHARACTER-V1",FRESH="ORIGINS-STAGE33-CORRECTED-FRESH-FIRST-SERVICE-V1";
+ public static final String DURABLE="ORIGINS-STAGE33-CORRECTED-DURABLE-ORIGIN-V1",CURRENT="ORIGINS-STAGE33-CORRECTED-CURRENT-CHARACTER-V1",FRESH="ORIGINS-STAGE33-CORRECTED-FRESH-FIRST-SERVICE-V1",NO_EFFECT="ORIGINS-STAGE33-CORRECTED-ORIGIN-NO-EFFECT-V1";
  static final int MAX=8*1024*1024;private static final String OLD="origins:fifty_origin_profile",EARNED="origins:fifty_hunt_xp_profile";
  public interface Host{
    /** Must be actual independently durable STARTED ORIGIN plan nonce; the
@@ -91,6 +91,35 @@ public final class CorrectedOriginNativeSave{
      target.setAttached(type,o.after());if(!o.after().equals(target.getAttached(type))||!fence.stillFrozen(token))throw new IllegalStateException("uncertain corrected marker write");
      save.invoke(server.method_3760(),actor);return ticket;
    }catch(Exception|LinkageError failure){fence.quarantine(token);throw failure;}
+ }
+ public static final class NoEffectTicket{
+  private final CorrectedOriginNativeObserver.NoEffect source;private final CorrectedNativeOwnerFence.WriteToken token;private final Path dir;private final class_7225.class_7874 registry;private final class_2487 inventory;private final Thread game;
+  private NoEffectTicket(CorrectedOriginNativeObserver.NoEffect e,CorrectedNativeOwnerFence.WriteToken token,Path dir,class_7225.class_7874 registry,class_2487 inv){source=e;this.token=token;this.dir=dir;this.registry=registry;inventory=inv.method_10553();game=Thread.currentThread();}
+  public CorrectedOriginMarker intended(){return source.intended();}public CorrectedNativeOwnerFence.WriteToken token(){return token;}
+ }
+ public static final class NoEffectProof{
+  private final NoEffectTicket ticket;private final String file;private NoEffectProof(NoEffectTicket t,String f){ticket=t;file=f;}
+  public boolean from(NoEffectTicket t){return ticket==t;}public Map<String,Object> fields(){var e=ticket.source;var m=e.intended();return Map.of("scope",m.scope().fields(),"owner",FiftyRegionalAdmission.hex(m.owner()),"session",FiftyRegionalAdmission.hex(m.session()),"intended",m.digest(),"prior",e.prior()==null?"none":e.prior().digest(),"due",m.savedTick(),"observed",e.observed(),"nativeFileSha",file,"outcome","NO_NATIVE_SCORE_DISPATCH");}
+  public byte[] payload(){return FiftyRegionalAdmission.canonical(List.of(NO_EFFECT,fields()));}public byte[] seal(SecretKey key)throws GeneralSecurityException{return ModeCaptureSpawnProof.mac(key,payload());}
+ }
+ public NoEffectTicket beginNoEffect(class_3218 w,CorrectedOriginNativeObserver.NoEffect e,UUID nonce)throws Exception{
+  if(w!=world||e==null||nonce==null||!e.current()||!current())return null;var a=e.actor();var target=(AttachmentTarget)a;if(!Objects.equals(target.getAttached(type),e.prior())||!host.noLegacyOrEarned(w,a)||!CorrectedOriginNativeObserver.sameInventory(e.inventory(),liveInventory(a))||e.selected()!=a.method_31548().field_7545)return null;
+  var token=fence.claim(a,"ORIGIN",nonce,e.intended().digest());if(token==null)return null;try{
+   var plan=token.plan();if(!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!e.intended().owner().equals(plan.owner())||!e.intended().session().equals(plan.session())||!fence.stillFrozen(token)||!Objects.equals(target.getAttached(type),e.prior())||!CorrectedOriginNativeObserver.sameInventory(e.inventory(),liveInventory(a))||e.selected()!=a.method_31548().field_7545)throw new IllegalStateException("no-effect exact lease drift");
+   var t=new NoEffectTicket(e,token,server.method_27050(class_5218.field_24182).toAbsolutePath().normalize(),w.method_30349(),inventoryNbt(a));save.invoke(server.method_3760(),a);return t; // no attachment or score mutation
+  }catch(Exception|LinkageError denied){fence.quarantine(token);throw denied;}
+ }
+ public NoEffectProof verifyNoEffect(NoEffectTicket t)throws Exception{
+  if(t==null||Thread.currentThread()==t.game||!fence.stillFrozen(t.token)||!safe(t.dir))return null;Path p=t.dir.resolve(t.source.intended().owner()+".dat");if(!Files.isRegularFile(p,LinkOption.NOFOLLOW_LINKS)||!p.equals(p.toRealPath())||((Number)Files.getAttribute(p,"unix:nlink",LinkOption.NOFOLLOW_LINKS)).longValue()!=1)return null;
+  var before=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(before.fileKey()==null||before.size()<1||before.size()>MAX)return null;byte[] raw;try(var ch=FileChannel.open(p,StandardOpenOption.READ,StandardOpenOption.WRITE,LinkOption.NOFOLLOW_LINKS)){ch.force(true);if(ch.size()!=before.size())return null;var b=ByteBuffer.allocate((int)before.size());while(b.hasRemaining())if(ch.read(b)<0)return null;raw=b.array();}try(var dir=FileChannel.open(t.dir,StandardOpenOption.READ,LinkOption.NOFOLLOW_LINKS)){dir.force(true);}
+  var after=Files.readAttributes(p,BasicFileAttributes.class,LinkOption.NOFOLLOW_LINKS);if(!before.fileKey().equals(after.fileKey())||before.size()!=after.size()||!before.lastModifiedTime().equals(after.lastModifiedTime())||!Arrays.equals(raw,Files.readAllBytes(p)))return null;var root=class_2507.method_10629(new ByteArrayInputStream(raw),class_2505.method_53899(MAX));
+  if(!exactNoEffectSaved(root,t.source.intended(),t.source.prior(),t.inventory,type,t.registry)||!fence.stillFrozen(t.token))return null;
+  return new NoEffectProof(t,ModeCaptureSpawnProof.serial(raw));
+ }
+ static boolean exactNoEffectSaved(class_2487 root,CorrectedOriginMarker intended,CorrectedOriginMarker prior,class_2487 inventory,AttachmentType<CorrectedOriginMarker> type,class_7225.class_7874 registry){
+  if(!exactSaved(root,intended,inventory)||!descriptor(type)||registry==null||!intended.follows(prior))return false;
+  var holder=root.method_10562("fabric:attachments");if(holder.method_10545(OLD)||holder.method_10545(EARNED))return false;
+  return prior==null?!holder.method_10545(CorrectedOriginMarker.ID):prior.equals(extract(root,type,registry));
  }
  static CorrectedOriginMarker extract(class_2487 root,AttachmentType<CorrectedOriginMarker> t,class_7225.class_7874 reg){
    if(root==null||!descriptor(t)||reg==null||!root.method_10573("fabric:attachments",10))return null;var holder=root.method_10562("fabric:attachments");

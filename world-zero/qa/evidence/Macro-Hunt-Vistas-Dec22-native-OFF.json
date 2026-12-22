@@ -1,0 +1,1047 @@
+{
+  "archive": "dc362161f4349ecb40dc9cfe74297b3cd998180cdab5464d0f523b04cf4d2a49",
+  "base": "dcbc70a97b932f199d314ff53f271d9d7ee8af426766f369f10c4595eea72b6e",
+  "changes": {
+    "materialChanges": 495,
+    "newNativeBlocks": 1499,
+    "removedOldCanopy": 1657
+  },
+  "conservativeNewRootColumns": [
+    [
+      "articuno",
+      6,
+      -2371,
+      -1498
+    ],
+    [
+      "articuno",
+      6,
+      -2370,
+      -1499
+    ],
+    [
+      "articuno",
+      6,
+      -2370,
+      -1498
+    ],
+    [
+      "articuno",
+      6,
+      -2369,
+      -1498
+    ],
+    [
+      "articuno",
+      6,
+      -2367,
+      -1476
+    ],
+    [
+      "articuno",
+      6,
+      -2366,
+      -1476
+    ],
+    [
+      "articuno",
+      6,
+      -2366,
+      -1475
+    ],
+    [
+      "articuno",
+      6,
+      -2365,
+      -1476
+    ],
+    [
+      "articuno",
+      6,
+      -2358,
+      -1483
+    ],
+    [
+      "articuno",
+      6,
+      -2358,
+      -1482
+    ],
+    [
+      "articuno",
+      6,
+      -2357,
+      -1491
+    ],
+    [
+      "articuno",
+      6,
+      -2357,
+      -1483
+    ],
+    [
+      "articuno",
+      6,
+      -2356,
+      -1492
+    ],
+    [
+      "articuno",
+      6,
+      -2356,
+      -1491
+    ],
+    [
+      "articuno",
+      6,
+      -2355,
+      -1491
+    ],
+    [
+      "articuno",
+      6,
+      -2352,
+      -1482
+    ],
+    [
+      "articuno",
+      6,
+      -2351,
+      -1483
+    ],
+    [
+      "articuno",
+      6,
+      -2351,
+      -1482
+    ],
+    [
+      "articuno",
+      6,
+      -2350,
+      -1490
+    ],
+    [
+      "articuno",
+      6,
+      -2350,
+      -1482
+    ],
+    [
+      "articuno",
+      6,
+      -2349,
+      -1490
+    ],
+    [
+      "articuno",
+      6,
+      -2348,
+      -1490
+    ],
+    [
+      "articuno",
+      6,
+      -2347,
+      -1490
+    ],
+    [
+      "articuno",
+      6,
+      -2346,
+      -1490
+    ],
+    [
+      "articuno",
+      6,
+      -2341,
+      -1495
+    ],
+    [
+      "articuno",
+      6,
+      -2341,
+      -1494
+    ],
+    [
+      "articuno",
+      6,
+      -2340,
+      -1495
+    ],
+    [
+      "articuno",
+      6,
+      -2339,
+      -1492
+    ],
+    [
+      "articuno",
+      6,
+      -2338,
+      -1492
+    ],
+    [
+      "articuno",
+      6,
+      -2338,
+      -1491
+    ],
+    [
+      "articuno",
+      6,
+      -2337,
+      -1492
+    ],
+    [
+      "articuno",
+      6,
+      -2337,
+      -1480
+    ],
+    [
+      "articuno",
+      6,
+      -2336,
+      -1505
+    ],
+    [
+      "articuno",
+      6,
+      -2336,
+      -1481
+    ],
+    [
+      "articuno",
+      6,
+      -2336,
+      -1480
+    ],
+    [
+      "articuno",
+      6,
+      -2335,
+      -1506
+    ],
+    [
+      "articuno",
+      6,
+      -2335,
+      -1505
+    ],
+    [
+      "articuno",
+      6,
+      -2335,
+      -1480
+    ],
+    [
+      "articuno",
+      6,
+      -2334,
+      -1505
+    ],
+    [
+      "articuno",
+      6,
+      -2324,
+      -1504
+    ],
+    [
+      "articuno",
+      6,
+      -2323,
+      -1505
+    ],
+    [
+      "articuno",
+      6,
+      -2323,
+      -1504
+    ],
+    [
+      "articuno",
+      6,
+      -2322,
+      -1504
+    ],
+    [
+      "moltres",
+      3,
+      -1010,
+      845
+    ],
+    [
+      "moltres",
+      3,
+      -1010,
+      867
+    ],
+    [
+      "moltres",
+      3,
+      -1009,
+      844
+    ],
+    [
+      "moltres",
+      3,
+      -1009,
+      845
+    ],
+    [
+      "moltres",
+      3,
+      -1009,
+      866
+    ],
+    [
+      "moltres",
+      3,
+      -1009,
+      867
+    ],
+    [
+      "moltres",
+      3,
+      -1008,
+      845
+    ],
+    [
+      "moltres",
+      3,
+      -1008,
+      867
+    ],
+    [
+      "moltres",
+      3,
+      -1003,
+      852
+    ],
+    [
+      "moltres",
+      3,
+      -1003,
+      853
+    ],
+    [
+      "moltres",
+      3,
+      -1002,
+      824
+    ],
+    [
+      "moltres",
+      3,
+      -1002,
+      852
+    ],
+    [
+      "moltres",
+      3,
+      -1001,
+      823
+    ],
+    [
+      "moltres",
+      3,
+      -1001,
+      824
+    ],
+    [
+      "moltres",
+      3,
+      -1000,
+      824
+    ],
+    [
+      "moltres",
+      3,
+      -999,
+      857
+    ],
+    [
+      "moltres",
+      3,
+      -998,
+      856
+    ],
+    [
+      "moltres",
+      3,
+      -998,
+      857
+    ],
+    [
+      "moltres",
+      3,
+      -997,
+      857
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      839
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      844
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      845
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      846
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      847
+    ],
+    [
+      "moltres",
+      3,
+      -995,
+      848
+    ],
+    [
+      "moltres",
+      3,
+      -994,
+      838
+    ],
+    [
+      "moltres",
+      3,
+      -994,
+      839
+    ],
+    [
+      "moltres",
+      3,
+      -993,
+      839
+    ],
+    [
+      "moltres",
+      3,
+      -986,
+      840
+    ],
+    [
+      "moltres",
+      3,
+      -986,
+      841
+    ],
+    [
+      "moltres",
+      3,
+      -985,
+      840
+    ],
+    [
+      "moltres",
+      3,
+      -983,
+      847
+    ],
+    [
+      "moltres",
+      3,
+      -982,
+      847
+    ],
+    [
+      "moltres",
+      3,
+      -982,
+      848
+    ],
+    [
+      "moltres",
+      3,
+      -981,
+      847
+    ],
+    [
+      "moltres",
+      3,
+      -968,
+      858
+    ],
+    [
+      "moltres",
+      3,
+      -967,
+      857
+    ],
+    [
+      "moltres",
+      3,
+      -967,
+      858
+    ],
+    [
+      "moltres",
+      3,
+      -966,
+      858
+    ],
+    [
+      "zapdos",
+      4,
+      897,
+      475
+    ],
+    [
+      "zapdos",
+      4,
+      898,
+      474
+    ],
+    [
+      "zapdos",
+      4,
+      898,
+      475
+    ],
+    [
+      "zapdos",
+      4,
+      899,
+      475
+    ],
+    [
+      "zapdos",
+      4,
+      908,
+      470
+    ],
+    [
+      "zapdos",
+      4,
+      909,
+      469
+    ],
+    [
+      "zapdos",
+      4,
+      909,
+      470
+    ],
+    [
+      "zapdos",
+      4,
+      910,
+      470
+    ],
+    [
+      "zapdos",
+      4,
+      912,
+      461
+    ],
+    [
+      "zapdos",
+      4,
+      913,
+      460
+    ],
+    [
+      "zapdos",
+      4,
+      913,
+      461
+    ],
+    [
+      "zapdos",
+      4,
+      914,
+      461
+    ],
+    [
+      "zapdos",
+      4,
+      919,
+      479
+    ],
+    [
+      "zapdos",
+      4,
+      920,
+      479
+    ],
+    [
+      "zapdos",
+      4,
+      921,
+      479
+    ],
+    [
+      "zapdos",
+      4,
+      922,
+      479
+    ],
+    [
+      "zapdos",
+      4,
+      923,
+      479
+    ],
+    [
+      "zapdos",
+      4,
+      928,
+      469
+    ],
+    [
+      "zapdos",
+      4,
+      929,
+      469
+    ],
+    [
+      "zapdos",
+      4,
+      929,
+      470
+    ],
+    [
+      "zapdos",
+      4,
+      930,
+      469
+    ]
+  ],
+  "regions": {
+    "region/r.-2.1.mca": {
+      "materialChanges": 235,
+      "newNativeBlocks": 605,
+      "packets": [
+        609,
+        640,
+        641,
+        642,
+        643,
+        672,
+        673,
+        674,
+        675,
+        704,
+        705
+      ],
+      "removedOldCanopy": 556,
+      "sourceRegion": "8f6d123544ccc6c1b64a41b90da47e106be8823817783aa1bea2e5b636596b22",
+      "targetRegion": "5f5f5aecab7d0848ee660a64105cd3354a17c2c85250cc95fe499c4ca94879e6"
+    },
+    "region/r.-5.-3.mca": {
+      "materialChanges": 120,
+      "newNativeBlocks": 489,
+      "packets": [
+        45,
+        46,
+        47,
+        75,
+        76,
+        77,
+        78,
+        79,
+        107,
+        108,
+        109,
+        110
+      ],
+      "removedOldCanopy": 694,
+      "sourceRegion": "1e7d517c8bebcdaf086a582b39f34f3b512404e0911a585438e451058d9899fa",
+      "targetRegion": "d85e69d18bcd3a748ccadb0186a75f6ee53f6cfa44833f4e2e0318680bf2ce1d"
+    },
+    "region/r.1.0.mca": {
+      "materialChanges": 140,
+      "newNativeBlocks": 405,
+      "packets": [
+        920,
+        921,
+        951,
+        952,
+        953,
+        954
+      ],
+      "removedOldCanopy": 407,
+      "sourceRegion": "a797895f84af162530fa9f59e32ad6587b7916e0b57f25d1864cb16736d81427",
+      "targetRegion": "acb0b0ec8d3266ba4ddccea45dfd0cd1d1fa822b4e831d1b9ed2bb0b4af01f10"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/macro-hunt-vistas/1",
+  "stage33AuthorityRepinned": false,
+  "vistas": {
+    "Rimeglass Windcrooked Lee": {
+      "centerXZ": [
+        -2350,
+        -1490
+      ],
+      "customTrees": [
+        {
+          "customShapeVariant": 4,
+          "newBlocks": 112,
+          "oldBlocks": 170,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2356,
+            167,
+            -1491
+          ],
+          "originalShapeVariant": 33
+        },
+        {
+          "customShapeVariant": 5,
+          "newBlocks": 108,
+          "oldBlocks": 133,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2351,
+            166,
+            -1482
+          ],
+          "originalShapeVariant": 51
+        },
+        {
+          "customShapeVariant": 6,
+          "newBlocks": 110,
+          "oldBlocks": 116,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2338,
+            167,
+            -1492
+          ],
+          "originalShapeVariant": 1
+        },
+        {
+          "customShapeVariant": 7,
+          "newBlocks": 111,
+          "oldBlocks": 188,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2336,
+            166,
+            -1480
+          ],
+          "originalShapeVariant": 39
+        },
+        {
+          "customShapeVariant": 8,
+          "newBlocks": 113,
+          "oldBlocks": 173,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2335,
+            168,
+            -1505
+          ],
+          "originalShapeVariant": 74
+        },
+        {
+          "customShapeVariant": 9,
+          "newBlocks": 115,
+          "oldBlocks": 114,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2366,
+            165,
+            -1476
+          ],
+          "originalShapeVariant": 91
+        },
+        {
+          "customShapeVariant": 10,
+          "newBlocks": 108,
+          "oldBlocks": 80,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2370,
+            167,
+            -1498
+          ],
+          "originalShapeVariant": 25
+        },
+        {
+          "customShapeVariant": 11,
+          "newBlocks": 110,
+          "oldBlocks": 131,
+          "originalKind": "spruce",
+          "originalRoot": [
+            -2323,
+            167,
+            -1504
+          ],
+          "originalShapeVariant": 96
+        }
+      ],
+      "groundPatchColumns": 188,
+      "newActualFallenLogs": [
+        [
+          -2350,
+          168,
+          -1490,
+          "minecraft:spruce_log[axis=x]"
+        ],
+        [
+          -2349,
+          168,
+          -1490,
+          "minecraft:spruce_log[axis=x]"
+        ],
+        [
+          -2348,
+          168,
+          -1490,
+          "minecraft:spruce_log[axis=x]"
+        ],
+        [
+          -2347,
+          168,
+          -1490,
+          "minecraft:spruce_log[axis=x]"
+        ],
+        [
+          -2346,
+          168,
+          -1490,
+          "minecraft:spruce_log[axis=x]"
+        ]
+      ],
+      "realm": "articuno"
+    },
+    "Scoria Wind-Pruned Oasis": {
+      "centerXZ": [
+        -995,
+        845
+      ],
+      "customTrees": [
+        {
+          "customShapeVariant": 4,
+          "newBlocks": 128,
+          "oldBlocks": 132,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -994,
+            90,
+            839
+          ],
+          "originalShapeVariant": 16
+        },
+        {
+          "customShapeVariant": 5,
+          "newBlocks": 134,
+          "oldBlocks": 131,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -998,
+            93,
+            857
+          ],
+          "originalShapeVariant": 3
+        },
+        {
+          "customShapeVariant": 6,
+          "newBlocks": 139,
+          "oldBlocks": 130,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -982,
+            89,
+            847
+          ],
+          "originalShapeVariant": 90
+        },
+        {
+          "customShapeVariant": 7,
+          "newBlocks": 142,
+          "oldBlocks": 130,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -1009,
+            93,
+            845
+          ],
+          "originalShapeVariant": 96
+        },
+        {
+          "customShapeVariant": 8,
+          "newBlocks": 127,
+          "oldBlocks": 131,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -1001,
+            89,
+            824
+          ],
+          "originalShapeVariant": 3
+        },
+        {
+          "customShapeVariant": 10,
+          "newBlocks": 140,
+          "oldBlocks": 132,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -1009,
+            96,
+            867
+          ],
+          "originalShapeVariant": 34
+        },
+        {
+          "customShapeVariant": 11,
+          "newBlocks": 143,
+          "oldBlocks": 131,
+          "originalKind": "acacia",
+          "originalRoot": [
+            -967,
+            88,
+            858
+          ],
+          "originalShapeVariant": 36
+        }
+      ],
+      "groundPatchColumns": 190,
+      "newActualFallenLogs": [
+        [
+          -995,
+          92,
+          844,
+          "minecraft:acacia_log[axis=z]"
+        ],
+        [
+          -995,
+          92,
+          845,
+          "minecraft:acacia_log[axis=z]"
+        ],
+        [
+          -995,
+          92,
+          846,
+          "minecraft:acacia_log[axis=z]"
+        ],
+        [
+          -995,
+          92,
+          847,
+          "minecraft:acacia_log[axis=z]"
+        ],
+        [
+          -995,
+          92,
+          848,
+          "minecraft:acacia_log[axis=z]"
+        ]
+      ],
+      "realm": "moltres"
+    },
+    "Willowreed Split-Crown Grove": {
+      "centerXZ": [
+        920,
+        490
+      ],
+      "customTrees": [
+        {
+          "customShapeVariant": 5,
+          "newBlocks": 189,
+          "oldBlocks": 192,
+          "originalKind": "oak",
+          "originalRoot": [
+            909,
+            73,
+            470
+          ],
+          "originalShapeVariant": 97
+        },
+        {
+          "customShapeVariant": 6,
+          "newBlocks": 196,
+          "oldBlocks": 192,
+          "originalKind": "oak",
+          "originalRoot": [
+            929,
+            74,
+            469
+          ],
+          "originalShapeVariant": 56
+        },
+        {
+          "customShapeVariant": 7,
+          "newBlocks": 198,
+          "oldBlocks": 194,
+          "originalKind": "oak",
+          "originalRoot": [
+            898,
+            73,
+            475
+          ],
+          "originalShapeVariant": 54
+        },
+        {
+          "customShapeVariant": 8,
+          "newBlocks": 182,
+          "oldBlocks": 194,
+          "originalKind": "oak",
+          "originalRoot": [
+            913,
+            73,
+            461
+          ],
+          "originalShapeVariant": 27
+        }
+      ],
+      "groundPatchColumns": 0,
+      "newActualFallenLogs": [
+        [
+          919,
+          74,
+          479,
+          "minecraft:oak_log[axis=x]"
+        ],
+        [
+          920,
+          74,
+          479,
+          "minecraft:oak_log[axis=x]"
+        ],
+        [
+          921,
+          74,
+          479,
+          "minecraft:oak_log[axis=x]"
+        ],
+        [
+          922,
+          74,
+          479,
+          "minecraft:oak_log[axis=x]"
+        ],
+        [
+          923,
+          74,
+          479,
+          "minecraft:oak_log[axis=x]"
+        ]
+      ],
+      "realm": "zapdos"
+    }
+  },
+  "visualApproval": false
+}

@@ -52,6 +52,16 @@ class Journal(unittest.TestCase):
   g=self.start(self.move(nonce=12,rev=4,equip=False));raw,tag=self.receipt(g,H(102));s=self.local.commit_native(raw,tag);self.settle(s);self.assertIsNone(self.local.settled_binding(self.owner,'RING_1'));self.assertIsNotNone(self.local.settled_title(self.serial))
   self.local.db.execute('INSERT INTO corrected_gear_binding_v1 VALUES(?,?,?,?,?,?,?)',(self.owner,'RING_1',*old_binding))
   with self.assertRaises(Refused):self.local.settled_binding(self.owner,'RING_1')
+ def test_physical_status_unbound_bound_and_missing_binding(self):
+  from corrected_gear_admission import sign_physical_status,PHYSICAL_DOMAIN
+  key=b"U"*32;g=self.start(self.craft());raw,tag=self.receipt(g,H(700));s=self.local.commit_native(raw,tag)
+  def proof(now):return sign_physical_status(self.local,self.owner,self.session,self.serial,1,self.fp,now,key)
+  with self.assertRaises(Refused):proof(1<<33)
+  self.settle(s);out=proof((1<<33)+7);body=json.loads(out.raw);self.assertEqual((body["binding"],body["equipReceipt"]),("NONE","none"));self.assertEqual(out.tag,mac(key,(PHYSICAL_DOMAIN+"\0").encode()+out.raw,"sha256"))
+  self.other(2);g=self.start(self.move());raw,tag=self.receipt(g,H(701));self.settle(self.local.commit_native(raw,tag));out=proof(g.owner_plan.observed+4);self.assertEqual(json.loads(out.raw)["binding"],"RING_1")
+  current=self.local.settled_binding(self.owner,"RING_1");self.local.db.execute("DELETE FROM corrected_gear_binding_v1 WHERE owner=? AND slot=?",(self.owner,"RING_1"))
+  with self.assertRaises(Refused):proof(g.owner_plan.observed+5)
+  self.local.db.execute("INSERT INTO corrected_gear_binding_v1 VALUES(?,?,?,?,?,?,?)",(self.owner,"RING_1",*current));g=self.start(self.move(nonce=36,rev=4,equip=False));raw,tag=self.receipt(g,H(702));self.settle(self.local.commit_native(raw,tag));out=proof(g.owner_plan.observed+4);self.assertEqual(json.loads(out.raw)["binding"],"NONE")
  def test_exact_basic_profession_released_only_and_first_paid(self):
   from corrected_gear_profession_progress import CorrectedBasicGearContribution
   recipes=Path(os.environ.get("ORIGINS_BASIC_CRAFT_INDEX",str(Path(__file__).parent/"stage33_basic_craft_native_index.json"))).read_bytes();b=CorrectedBasicGearContribution(self.local,recipes);initial=b.calculate(self.owner);self.assertEqual(initial.xp,(0,0,0));g=self.start(self.craft());raw,tag=self.receipt(g,H(301));s=self.local.commit_native(raw,tag);self.assertEqual(b.calculate(self.owner),initial);self.settle(s);self.assertEqual(b.calculate(self.owner).xp,(6,0,0))

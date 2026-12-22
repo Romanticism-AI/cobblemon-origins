@@ -43,7 +43,7 @@ final class NativeLitwickWicklight {
     private final class_3222 caster;
     private final NativeRootBondEligibility ownership;
     private final Authority authority;
-    private final LitwickWicklight policy;
+    private final LitwickWicklight policy;private final LitwickSpellCooldownLedger ledger;
     private Object cue,windup;
     private int due=-1,renderTick=-1;
     private long serial,renderGeneration=-1;
@@ -51,17 +51,37 @@ final class NativeLitwickWicklight {
     private boolean browsingNative,retired;
 
     private NativeLitwickWicklight(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility o,
-                                   Authority a,RootBondPolicy roots,Path catalog)throws IOException {
-        server=s;world=w;caster=p;ownership=o;authority=a;
+                                   Authority a,RootBondPolicy roots,Path catalog,LitwickSpellCooldownLedger ledger)throws IOException {
+        server=s;world=w;caster=p;ownership=o;authority=a;this.ledger=ledger;
         policy=LitwickWicklight.candidateOnly(s!=null,roots,s,p==null?null:p.method_5667(),s==null?null:new Native(),catalog);
     }
     static NativeLitwickWicklight candidateOnly(boolean enabled,MinecraftServer s,class_3218 w,class_3222 player,
             NativeRootBondEligibility.PrivateAdmission admission,Authority authority,Path roots,Path catalog)throws IOException{
-        if(!enabled)return new NativeLitwickWicklight(null,null,null,null,null,null,null);
+        if(!enabled)return new NativeLitwickWicklight(null,null,null,null,null,null,null,null);
         if(s==null||w==null||player==null||admission==null||authority==null||roots==null||catalog==null
             ||!s.method_18854()||w.method_8503()!=s||player.method_37908()!=w)throw new IllegalArgumentException("exact private Wicklight scope required");
         return new NativeLitwickWicklight(s,w,player,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority,
-                                          RootBondPolicy.readExact(roots),catalog);
+                                          RootBondPolicy.readExact(roots),catalog,null);
+    }
+    static NativeLitwickWicklight correctedCandidate(MinecraftServer s,class_3218 w,class_3222 player,NativeRootBondEligibility.PrivateAdmission admission,Authority authority,Path roots,Path catalog,LitwickSpellCooldownLedger ledger,UUID worldId)throws IOException{
+        if(s==null||w==null||player==null||admission==null||authority==null||roots==null||catalog==null||ledger==null||!ledger.boundWorld(worldId)||!s.method_18854()||w.method_8503()!=s||player.method_37908()!=w)throw new IOException("exact F014 durable native focus scope required");
+        return new NativeLitwickWicklight(s,w,player,NativeRootBondEligibility.candidateOnly(true,s,roots,admission),authority,RootBondPolicy.readExact(roots),catalog,ledger);
+    }
+    boolean boundLedger(LitwickSpellCooldownLedger exact){return exact!=null&&ledger==exact;}
+    static final class FocusView{
+        private final NativeLitwickWicklight issuer;private final Scope scope;private final Focus focus;private final int tick;
+        private FocusView(NativeLitwickWicklight issuer,Scope scope,Focus focus,int tick){this.issuer=issuer;this.scope=scope;this.focus=focus;this.tick=tick;}
+        Focus focus(){return focus;}boolean same(FocusView other){return other!=null&&issuer==other.issuer&&NativeLitwickWicklight.same(scope,other.scope)&&focus==other.focus&&tick==other.tick;}
+    }
+    FocusView snapshot(Scope exact,int t){
+        if(!live(t)||!same(exact,authority.current(server,world,caster,t)))return null;
+        var r=validateAndDisplay(t);if(r.state()!=State.CURRENT&&r.state()!=State.NO_FOCUS||!same(exact,authority.current(server,world,caster,t)))return null;
+        return new FocusView(this,exact,r.focus(),t);
+    }
+    boolean consume(FocusView exact,int t){
+        if(exact==null||exact.issuer!=this||exact.tick!=t||exact.focus==null||!live(t)||browsingNative||serial==Long.MAX_VALUE||!same(exact.scope,authority.current(server,world,caster,t)))return false;
+        browsingNative=true;try{return policy.consumeExact(++serial,t,exact.focus)&&same(exact.scope,authority.current(server,world,caster,t));}
+        catch(RuntimeException|LinkageError ex){revoke();return false;}finally{lastFrame=null;browsingNative=false;}
     }
     private boolean live(int t){
         return !retired&&server!=null&&server.method_18854()&&server.method_3780()==t&&caster.method_37908()==world
@@ -75,12 +95,13 @@ final class NativeLitwickWicklight {
         browsingNative=true;
         try{
             cue=accepted;
+            if(ledger!=null){var scope=authority.current(server,world,caster,tick);var now=world.method_8510();if(!same(scope,scope)||!scope.permittedCurrentCast||!authority.accepted(scope,accepted,phase,tick)||!ledger.ready(caster.method_5667(),LitwickSpellCooldownLedger.Lane.WICKLIGHT,now))return new Result(State.COOLDOWN,null);if(phase==Step.FINISH){var cd=ledger.reserve(caster.method_5667(),scope.litwick,LitwickSpellCooldownLedger.Lane.WICKLIGHT,now);if(cd==null||!ledger.retains(cd,now)){revoke();return off();}}}
             if(phase==Step.FINISH){windup=null;due=-1;}
             var result=policy.update(++serial,tick,phase);
             if(phase==Step.AIM&&result.state()==State.WINDUP){windup=accepted;due=tick+CAST;}
             if(result.state()==State.PLACED)display(result.focus(),tick);
             return result;
-        }catch(RuntimeException|LinkageError denied){revoke();return off();}
+        }catch(IOException|RuntimeException|LinkageError denied){revoke();return off();}
         finally{cue=null;lastFrame=null;browsingNative=false;}
     }
     /** Explicit closed-host tick reader. Existing held focus cannot be rendered after invalidation.
@@ -97,7 +118,7 @@ final class NativeLitwickWicklight {
     }
     boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return server!=null&&!retired&&server==s&&world==w&&caster==p;}
     void revoke(){if(server!=null&&server.method_18854()){retired=true;policy.revoke();windup=null;cue=null;lastFrame=null;}}
-    private static boolean same(Scope a,Scope b){
+    static boolean same(Scope a,Scope b){
         return a!=null&&b!=null&&a.privateAdmitted&&b.privateAdmitted&&a.nativeSession!=null&&a.nativeSession==b.nativeSession
             &&a.playerLife!=null&&a.playerLife==b.playerLife&&a.earnedProfile!=null&&a.earnedProfile==b.earnedProfile
             &&a.activeBond!=null&&a.activeBond==b.activeBond&&a.litwick!=null&&a.litwick.equals(b.litwick)

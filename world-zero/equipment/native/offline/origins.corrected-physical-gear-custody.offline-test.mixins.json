@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8.7","package":"origins.equipment.mixin","compatibilityLevel":"JAVA_21","mixins":["CorrectedPhysicalGearScreenMixin","CorrectedPhysicalGearActionMixin"],"injectors":{"defaultRequire":1}}

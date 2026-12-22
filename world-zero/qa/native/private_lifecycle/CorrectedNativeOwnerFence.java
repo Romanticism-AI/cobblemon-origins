@@ -25,11 +25,15 @@ public final class CorrectedNativeOwnerFence {
   boolean safeToFreeze(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan);
   boolean durableRecovered(CorrectedOwnerPermit.Permit permit);
   boolean durableReleased(CorrectedOwnerPermit.Permit permit);
+  /** Implement only via independent corrected capture native observer and
+   * exact durable stock STARTED lease. Default denies all packet exceptions. */
+  default boolean exactPaidThrowInput(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,int selected,String unit){return false;}
+  default boolean exactPaidReturnPickup(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,class_1542 object,String unit){return false;}
  }
  private enum Phase{RESERVED,STARTED,QUARANTINED}
  private static final class Entry{
   final CorrectedOwnerPermit.Plan plan;final Object generation=new Object();Phase phase=Phase.RESERVED;
-  boolean used;class_3222 player;class_7822 session;class_2535 connection;
+  boolean used,inputClaimed;class_3222 player;class_7822 session;class_2535 connection;
   Entry(CorrectedOwnerPermit.Plan p){plan=p;}
  }
  public static final class WriteToken{
@@ -115,6 +119,25 @@ public final class CorrectedNativeOwnerFence {
   // Restarts recover a conservative quarantine for any prior STARTED.
   // No second write token can be claimed. Unstarted recovery may expire.
   var e=new Entry(q.plan());e.phase="STARTED".equals(q.phase())?Phase.QUARANTINED:Phase.RESERVED;e.used=e.phase==Phase.QUARANTINED;locks.put(q.plan().owner(),e);return true;
+ }
+ /** One exact actual MAIN_HAND stock throw exception, only under durable corrected
+  * CAPTURE_STOCK STARTED and independent native observer lease. No generic use. */
+ synchronized boolean paidThrowInput(class_3222 p,class_1268 hand){
+  if(!current()||p==null||hand!=class_1268.field_5808)return false;
+  var e=locks.get(p.method_5667());if(e==null||e.phase!=Phase.STARTED||e.used||e.inputClaimed||!"CAPTURE_STOCK".equals(e.plan.lane())||e.player!=p||!actor(p,e.plan,e.session,e.connection))return false;
+  var inv=p.method_31548();int selected=inv.field_7545;if(selected<0||selected>8||inv.method_5438(selected)!=p.method_5998(hand))return false;
+  var unit=origins.nativeproof.ModeCaptureBallFingerprint.fingerprint(inv.method_5438(selected),world.method_30349());
+  if(!CorrectedOwnerPermit.hash(unit)||!host.exactPaidThrowInput(world,p,e.plan,selected,unit)||!host.exactPaidThrowInput(world,p,e.plan,selected,unit))return false;
+  e.inputClaimed=true;return true;
+ }
+ /** One exact actual native missed-ball return entity, never a generic pickup. */
+ synchronized boolean paidReturnPickup(class_3222 p,class_1542 object){
+  if(!current()||p==null||object==null||object.method_37908()!=world||object.method_31481()||world.method_14190(object.method_5667())!=object)return false;
+  var e=locks.get(p.method_5667());if(e==null||e.phase!=Phase.STARTED||e.used||e.inputClaimed||!"CAPTURE_STOCK".equals(e.plan.lane())||e.player!=p||!actor(p,e.plan,e.session,e.connection))return false;
+  var stack=object.method_6983();if(stack==null||stack.method_7960()||stack.method_7947()!=1)return false;
+  var unit=origins.nativeproof.ModeCaptureBallFingerprint.fingerprint(stack,world.method_30349());
+  if(!CorrectedOwnerPermit.hash(unit)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit)||!host.exactPaidReturnPickup(world,p,e.plan,object,unit))return false;
+  e.inputClaimed=true;return true;
  }
  public synchronized WriteToken claim(class_3222 p,String lane,UUID nonce,String intentSha){
   if(!current()||p==null||lane==null||nonce==null||!CorrectedOwnerPermit.hash(intentSha))return null;var e=locks.get(p.method_5667());

@@ -28,8 +28,8 @@ MAX_CELLS=8_000_000
 MAX_JOBS=256
 MAX_REGION_BYTES=(1024*64+2)*SECTOR
 AIR='minecraft:air'
-MACRO_WOODLAND_LOGS={'minecraft:spruce_log','minecraft:oak_log','minecraft:acacia_log'}
-MACRO_WOODLAND_LEAVES={'minecraft:spruce_leaves','minecraft:oak_leaves','minecraft:acacia_leaves'}
+MACRO_WOODLAND_LOGS={'minecraft:spruce_log','minecraft:oak_log','minecraft:acacia_log','minecraft:birch_log'}
+MACRO_WOODLAND_LEAVES={'minecraft:spruce_leaves','minecraft:oak_leaves','minecraft:acacia_leaves','minecraft:birch_leaves'}
 WETLAND_PLANTS={'minecraft:short_grass','minecraft:fern'}
 COOK_PLANTS={'minecraft:brown_mushroom'}
 COOK_SOILS={'minecraft:podzol'}
@@ -51,6 +51,16 @@ RUSHWATER_MARSH_SOURCES=(frozenset((x,67,z) for z,a,b in RUSHWATER_MARSH_ROWS fo
                         frozenset((x,66,z) for x in range(923,928) for z in range(555,560)))
 RUSHWATER_FALLEN_LOGS=frozenset((x,69,553) for x in range(914,918))
 RUSHWATER_LOG_X='minecraft:spruce_log[axis=x]'
+# Fixed actual native fallen trunks in individually reviewed macro vistas.
+MACRO_VISTA_HORIZONTAL={
+    **{(x,168,-1490):'minecraft:spruce_log[axis=x]' for x in range(-2350,-2345)},
+    **{(x,74,479):'minecraft:oak_log[axis=x]' for x in range(919,924)},
+    **{(-995,92,z):'minecraft:acacia_log[axis=z]' for z in range(844,849)}
+}
+MACRO_VISTA_LOG_KEYS=frozenset(MACRO_VISTA_HORIZONTAL.values())
+def horizontal_log_allowed(key,position,rushwater,macro_vista):
+    return (rushwater and key==RUSHWATER_LOG_X and position in RUSHWATER_FALLEN_LOGS) or (macro_vista and MACRO_VISTA_HORIZONTAL.get(position)==key)
+
 # Individually authored macro tarn/oxbow shapes; exact source positions only.
 MACRO_HABITAT_POOLS=(
     ('Rimeglass Riffle',-2321,164,-1460,((-6,-4,2),(-5,-7,6),(-4,-9,7),(-3,-9,9),(-2,-10,9),(-1,-11,9),(0,-11,8),(1,-10,8),(2,-9,7),(3,-8,6),(4,-7,5),(5,-4,3),(6,-2,1))),
@@ -133,7 +143,7 @@ def decode_words(raw,bits,n):
     return [(words[i//per]>>((i%per)*bits))&mask for i in range(n)]
 
 
-def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False):
+def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
     sections=defaultdict(dict)
     height=[0]*256
@@ -143,7 +153,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
     for (x,y,z),material in cells.items():
         if material=="minecraft:water" and (cx*16+x,y,cz*16+z) not in water_cells:
             raise ValueError("Only independently reviewed source water cells allowed")
-        if material==RUSHWATER_LOG_X and (not rushwater_marsh_sources or (cx*16+x,y,cz*16+z) not in RUSHWATER_FALLEN_LOGS):
+        if material in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} and not horizontal_log_allowed(material,(cx*16+x,y,cz*16+z),rushwater_marsh_sources,macro_vista_logs):
             raise ValueError('Exact reviewed horizontal fallen log only')
         if material in STORMFERN_HOSTS and not stormfern_hosts:
             raise ValueError('Stormfern physical host requires explicit candidate codec')
@@ -166,8 +176,8 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
         indices={b:i for i,b in enumerate(palette)}
         def entry(v):
             props=[]
-            if v==RUSHWATER_LOG_X:
-                props=[field(10,'Properties',compound([field(8,'axis',string('x'))]))]
+            if v in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X}:
+                props=[field(10,'Properties',compound([field(8,'axis',string(v[-2]))]))]
             if v=='minecraft:water' and wet_mode:
                 props=[field(10,'Properties',compound([field(8,'level',string('0'))]))]
             if v=='minecraft:podzol' and cook_plants:
@@ -175,7 +185,7 @@ def chunk_nbt(cx,cz,cells,*,persistent_spruce=False,wetland_plants=False,cook_pl
             if (v=='minecraft:spruce_leaves' and persistent_spruce) or (macro_woodland and v in MACRO_WOODLAND_LEAVES):
                 props=[field(10,'Properties',compound([field(8,k,string(val))
                     for k,val in (('distance','7'),('persistent','true'),('waterlogged','false'))]))]
-            return compound([field(8,'Name',string('minecraft:spruce_log' if v==RUSHWATER_LOG_X else v)),*props])
+            return compound([field(8,'Name',string(v.split('[',1)[0] if v in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} else v)),*props])
         entries=[entry(v) for v in palette]
         data=[]
         if len(palette)>1:
@@ -208,7 +218,7 @@ def cell_digest(cx,cz,cells):
     return h.hexdigest()
 
 
-def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False):
+def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetland_plants=False,cook_plants=False,commercial_shelf=False,stormfern_hosts=False,meltwater_sources=False,rimewood_pool_sources=False,rushwater_marsh_sources=False,macro_habitat_sources=False,moltres_cool_sources=False,macro_woodland=False,macro_vista_logs=False):
     water_cells=reviewed_source_water(meltwater_sources,rimewood_pool_sources,rushwater_marsh_sources,macro_habitat_sources,moltres_cool_sources);wet_mode=bool(water_cells)
     # Exact candidate-only readers may supply additional full-cube materials.
     # Default production/native verification retains the reviewed dry palette.
@@ -224,6 +234,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         allowed=allowed|{v.removeprefix('minecraft:') for v in COOK_PLANTS|COOK_SOILS}
     if wet_mode:allowed=allowed|{'water'}
     if rushwater_marsh_sources:allowed=allowed|{'spruce_log[axis=x]'}
+    if macro_vista_logs:allowed=allowed|{v.removeprefix('minecraft:') for v in MACRO_VISTA_LOG_KEYS}
     if stormfern_hosts:
         allowed=allowed|{v.removeprefix('minecraft:') for v in STORMFERN_HOSTS}
     if commercial_shelf:
@@ -241,9 +252,10 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
         p=s['block_states'];pal=[]
         for entry in p['palette']:
             name=entry['Name']
-            if name=='minecraft:spruce_log' and entry.get('Properties',{}).get('axis') in ('x','z'):
-                if not rushwater_marsh_sources or entry.get('Properties')!={'axis':'x'}:raise ValueError('Unreviewed horizontal log state')
-                name=RUSHWATER_LOG_X
+            if name in MACRO_WOODLAND_LOGS and entry.get('Properties',{}).get('axis') in ('x','z'):
+                axis=entry['Properties']['axis'];key=name+'[axis='+axis+']'
+                if entry.get('Properties')!={'axis':axis} or not ((rushwater_marsh_sources and key==RUSHWATER_LOG_X) or (macro_vista_logs and key in MACRO_VISTA_LOG_KEYS)):raise ValueError('Unreviewed horizontal log state')
+                name=key
             pal.append(name)
         if not pal or len(pal)!=len(set(pal)) or any(k!=AIR and k.removeprefix('minecraft:') not in allowed for k in pal):
             raise ValueError('Invalid dry palette')
@@ -272,7 +284,7 @@ def parse_chunk(raw,cx,cz,*,extra_dry=frozenset(),persistent_spruce=False,wetlan
             if m!=AIR:
                 x=i&15;z=(i>>4)&15;y=sy*16+(i>>8)
                 if m=='minecraft:water' and (cx*16+x,y,cz*16+z) not in water_cells:raise ValueError('Unreviewed source water cell')
-                if m==RUSHWATER_LOG_X and (not rushwater_marsh_sources or (cx*16+x,y,cz*16+z) not in RUSHWATER_FALLEN_LOGS):
+                if m in MACRO_VISTA_LOG_KEYS|{RUSHWATER_LOG_X} and not horizontal_log_allowed(m,(cx*16+x,y,cz*16+z),rushwater_marsh_sources,macro_vista_logs):
                     raise ValueError('Unreviewed horizontal log cell')
                 cells[x,y,z]=m
     heights=[0]*256

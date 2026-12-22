@@ -1,0 +1,56 @@
+{
+  "sourceSha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "sourceGeometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "positions": 72,
+  "staticCandidates": 40,
+  "held": 32,
+  "nativeActive": 0,
+  "staticByRealm": {
+    "Articuno": 12,
+    "Moltres": 17,
+    "Zapdos": 11
+  },
+  "newLevelDistribution": {
+    "Articuno": {
+      "3": 3,
+      "6": 2,
+      "1": 4,
+      "2": 2,
+      "4": 4,
+      "8": 4,
+      "5": 1,
+      "7": 2,
+      "10": 2
+    },
+    "Zapdos": {
+      "2": 4,
+      "3": 1,
+      "5": 3,
+      "1": 2,
+      "4": 2,
+      "6": 2,
+      "7": 8,
+      "8": 1,
+      "9": 1
+    },
+    "Moltres": {
+      "2": 6,
+      "1": 3,
+      "4": 6,
+      "9": 2,
+      "5": 3,
+      "8": 1,
+      "7": 2,
+      "3": 1
+    }
+  },
+  "visualApproval": false,
+  "runtimeActivated": false,
+  "artifactSha256": "a8de574db29355a38c3d0155c9a6a94d3ab559eaa30d2a8eefd29461d170b755",
+  "artifactBytes": 8463455,
+  "browserChecks": [
+    "1280 \u00d7 820 PASS corrected physical locations, actual canonical levels, 40 static and 32 held filters, level10 and native-off labels",
+    "390 \u00d7 844 PASS corrected physical locations, actual canonical levels, 40 static and 32 held filters, level10 and native-off labels"
+  ],
+  "notes": "Exact later visual terrain, stable Woodland population scope as independently separate. 40/32 labels not live."
+}

@@ -1710,7 +1710,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('native class skill/talent effect write or exact readback drift')
             warrior_transform['nineClassTalentEffectsMounted']=False
             shared_class_gate=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.PrivateNativeCombatInputGate','origins.partybond.root.NativeStage33PriestAid'],text=True,timeout=15)
-            if 'PrivateCombatInputScheduler.reserveClassAction:' not in shared_class_gate or 'NativeStage33PriestAid.cast:' not in shared_class_gate or 'Stage33GearCombatView$Verified.sameActor:' not in shared_class_gate or 'Stage33ClassProfileView.current:' not in shared_class_gate:
+            if 'PrivateCombatInputScheduler.reserveClassAction:' not in shared_class_gate or 'NativeStage33PriestAid.cast:' not in shared_class_gate or 'Stage33ClassGearProof.sameActor:' not in shared_class_gate or 'Stage33ClassProfileView.current:' not in shared_class_gate:
                 raise ValueError('same-owner Bond/class scheduler or exact gear/profile effect composition drift')
             warrior_transform['sharedStage33ClassInputMounted']=False
             # Exact javap declaration slices: multiple independently verified native paths
@@ -1739,7 +1739,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['stage33ClassStrikeMounted']=False
             class_gear=combat_native('Stage33ClassGearProof')
             class_aid=combat_native('NativeStage33PriestAid')
-            if not combat_calls(combat_method(class_gear,'project'),{'Stage33GearCombatView$Verified.project:':1,'CorrectedGearCombatView$Verified.project:':1}) or not combat_calls(combat_method(class_gear,'exact'),{'Stage33ClassProfileView.correctedSelected:':1,'Stage33ClassProfileView.sameLoadout:':1,'Stage33ClassProfileView.fields:':1}) or not combat_calls(combat_method(class_strike,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}) or not combat_calls(combat_method(class_aid,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}):
+            if not combat_calls(combat_method(class_gear,'project'),{'Stage33GearCombatView$Verified.project:':1,'CorrectedGearCombatView$Verified.project:':1}) or not combat_calls(combat_method(class_gear,'sameActor'),{'Stage33GearCombatView$Verified.sameActor:':1,'CorrectedGearCombatView$Verified.sameActor:':1}) or not combat_calls(combat_method(class_gear,'exact'),{'Stage33ClassProfileView.correctedSelected:':1,'Stage33ClassProfileView.sameLoadout:':1,'Stage33ClassProfileView.fields:':1}) or not combat_calls(combat_method(class_strike,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}) or not combat_calls(combat_method(class_aid,'gear'),{'Authority.gear:':1,'Authority.correctedGear:':1,'Stage33ClassGearProof.exact:':1}):
                 raise ValueError('legacy and corrected native class gear exact profile/typed projection separation drift')
             warrior_transform['correctedClassProfileReaderClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.Stage33CorrectedClassProfileTest'],cwd=root,text=True,timeout=15).strip()
             corrected_early=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.huntxp.Stage33CorrectedOriginCombatView'],text=True,timeout=15)
@@ -1778,6 +1778,24 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 raise ValueError('F031 exact native ground movement/owner cue/rear damage or original-event-only Illusion readback drift')
             warrior_transform['zoruaMirageClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeZoruaMirageTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['zoruaMirageMounted']=False
+            litwick=combat_native('NativeLitwickField')
+            wick=combat_native('NativeLitwickWicklight')
+            wick_logic=combat_native('LitwickWicklight')
+            if not combat_calls(combat_method(litwick,'cast'),{'PokemonEntity.method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1,'NativeLitwickWicklight.consume:':1,'LitwickSpellCooldownLedger.reserve:':2,'Method directFlash:':1}) or not combat_calls(combat_method(litwick,'pulse'),{'PokemonEntity.method_5643:':1,'NativeWildDamageEvidence.settle:':1,'LitwickSpellCooldownLedger.recognizes:':1,'Authority.reservePulse:':1},('Authority.burnAccepted:',),('NativeF023SlowLeaseBank.apply:',)) or not combat_calls(combat_method(wick,'consume'),{'LitwickWicklight.consumeExact:':1}) or not combat_calls(combat_method(wick_logic,'consumeExact'),{'Method update:':1}) or not combat_calls(combat_method(wick,'cast'),{'LitwickSpellCooldownLedger.reserve:':1,'LitwickWicklight.update:':1}) or 'NativeLitwickField.cast:' not in shared_class_gate:
+                raise ValueError('F014 exact single focus consumption, direct/pulse readback, instant slow or durable final-pulse custody drift')
+            warrior_transform['litwickFieldClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLitwickFieldTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['litwickFieldMounted']=False
+            flash=combat_native('NativeLitwickFlashDebit')
+            if not combat_calls(combat_method(flash,'beforeNativeAbsorption'),{'NativeLitwickField.beginIncoming:':1}) or not combat_calls(combat_method(flash,'afterNativeDamage'),{'NativeRaltsWardDebit.boundedReadback:':1,'NativeLitwickField.finishIncoming:':1}) or not combat_calls(combat_method(litwick,'beginIncoming'),{'LitwickSpellCooldownLedger.reserve:':1,'LitwickSpellCooldownLedger.retains:':1}) or not combat_calls(combat_method(litwick,'finishIncoming'),{'LitwickSpellCooldownLedger.retains:':1}) or not combat_calls(combat_method(litwick,'pulse'),{},('Authority.burnAccepted:',),('Method directFlash:','LitwickSpellCooldownLedger.reserve:')) or 'NativeLitwickFlashDebit' not in southern_dispatch:
+                raise ValueError('F014 shared exclusive Fire mitigation, actual incoming readback or single direct-only shared ICD composition drift')
+            warrior_transform['litwickFlashMounted']=False
+            piplup=combat_native('NativePiplupRanged')
+            piplup_slide=combat_native('NativePiplupTideSlideWriter')
+            piplup_commit=combat_native('NativePiplupTideSlideWriter$1')
+            if not combat_calls(combat_method(piplup,'cast'),{'PokemonEntity.method_5643:':1,'NativeWildDamageEvidence.settle:':1,'NativeF023SlowLeaseBank.apply:':1,'NativePiplupTideSlideWriter.acknowledgedLanding:':1,'NativePiplupTideSlideWriter.consumeLanding:':1,'PiplupCooldownLedger.reserve:':1}) or not combat_calls(combat_method(piplup_slide,'acknowledgedLanding'),{'NativeTeleportReceipt.acknowledged:':1}) or not combat_calls(combat_method(piplup_slide,'consumeLanding'),{'Method acknowledgedLanding:':1}) or not combat_calls(combat_method(piplup_commit,'commit'),{'method_5859:':1,'NativeTeleportReceipt.issued:':1,'PiplupCooldownLedger.reserve:':1}) or not combat_calls(combat_method(piplup,'advance'),{'NativeTeleportReceipt.sameIdle:':1,'Authority.exactMotion:':1}) or not combat_calls(combat_method(piplup,'rangedSource'),{'class_1676.method_24921:':1}) or not combat_calls(combat_method(piplup,'beginBasic'),{'PiplupCooldownLedger.reserve:':1,'NativeWildDamageEvidence.observe:':1},(),('method_5643:',)) or not combat_calls(combat_method(piplup,'finishBasic'),{'NativeWildDamageEvidence.settle:':1,'Authority.rangedSettled:':1},(),('method_5643:',)) or 'NativePiplupRanged.cast:' not in shared_class_gate:
+                raise ValueError('F017 native direct/slow, exact acknowledged Tide Slide landing, durable movement or original-event-only projectile hit drift')
+            warrior_transform['piplupRangedClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativePiplupRangedTest'],cwd=root,text=True,timeout=15).strip()
+            warrior_transform['piplupRangedMounted']=False
 
             warrior_transform['currentFabricCombatLifecycleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.FabricCurrentCombatLifecycleClosedTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['currentCombatCallbackFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CurrentCombatCallbackFenceTest'],cwd=root,text=True,timeout=15).strip()
@@ -1812,6 +1830,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['stage33FirstServiceDungeonRewardOffline']=migration.strip()
             ordinary_policy=HERE.parents[2]/'qa/evidence/Dec22-Corrected-Woodland-Population-Relevel-V2-OFF.json'
             ordinary_floor=HERE.parents[2]/'qa/evidence/Dec22-Corrected-Woodland-Ordinary-Body-Floor-OFF.json'
+            corrected_composition=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedWoodlandRuntimeCompositionTest'],cwd=root,text=True,timeout=20)
+            if 'PASS 10 corrected Woodland whole-runtime composition' not in corrected_composition:raise ValueError('corrected full-runtime actual adapter admission drift')
+            warrior_transform['correctedWoodlandCompositionOffline']=corrected_composition.strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             ordinary_offline=wildlife/'native'/'renewable_population'/'offline'
             ordinary_out=root/'corrected-ordinary-transform-check';ordinary_out.mkdir()

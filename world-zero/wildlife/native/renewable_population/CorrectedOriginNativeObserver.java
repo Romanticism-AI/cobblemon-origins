@@ -28,14 +28,18 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    default boolean exactCurrentDurable(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedOriginNativeSave.DurableProof proof,long tick){return false;}
    default boolean independentFreshOrigin(MinecraftServer s,class_3218 w,class_3222 actor){return false;}
    default boolean reserveBefore(Preflight exact){return false;}
+   default boolean submitPlannedClass(Preflight exact){return false;}
+   default boolean submitPlannedRoute(Preflight exact){return false;}
    default boolean retainsBefore(Preflight exact){return false;}
+   default boolean retainsMissed(Preflight exact){return false;}
    default void observed(Observation exact){}
    default boolean exactPaidFileCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedPaidStarterProof proof){return false;}
    default boolean exactPaidResumeCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedStarterServiceWriter.ResumeProof proof){return false;}
  }
  public static final class Preflight{
-  private final CorrectedOriginMarker before,expected;private final class_3222 actor;private final class_7822 session;
-  private Preflight(CorrectedOriginMarker before,CorrectedOriginMarker expected,class_3222 actor,class_7822 session){this.before=before;this.expected=expected;this.actor=actor;this.session=session;}
+  private final CorrectedOriginMarker before,expected;private final class_3222 actor;private final class_7822 session;private final long observed;
+  private Preflight(CorrectedOriginMarker before,CorrectedOriginMarker expected,class_3222 actor,class_7822 session,long observed){this.before=before;this.expected=expected;this.actor=actor;this.session=session;this.observed=observed;}
+  public long observed(){return observed;}
   public CorrectedOriginMarker before(){return before;}public CorrectedOriginMarker expected(){return expected;}public String intentSha(){return expected.digest();}
   public class_3222 actor(){return actor;}
  }
@@ -53,9 +57,11 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
  private static final List<Point> FIELD=List.of(new Point(-1285,105,-436,"minecraft:andesite"),new Point(959,67,612,"minecraft:polished_tuff"),new Point(-1017,86,627,"minecraft:tuff"));
  private static final String ARRIVAL="origins_canonical_arrival:tick",CLASS="origins_canonical_class:tick",SERVICE="origins_canonical_contract:tick";
  private record Scores(int realm,int home,int role,int xp,int level,int points,List<Integer> talents,int route,int step,int input,int request,int protection,int slot1){}
+ private static final class RouteIngress{final Preflight pre;final String function;final Scores before;final class_1799[] inventory;final int selected;boolean released;RouteIngress(Preflight p,String f,Scores b,class_1799[] inv,int selected){pre=p;function=f;before=b;inventory=copy(inv);this.selected=selected;}}
+ private static final class ClassIngress{final Preflight pre;final Scores before;final class_1799[] inventory;final int selected,pick;boolean released;ClassIngress(Preflight p,Scores b,class_1799[] inv,int selected,int pick){pre=p;before=b;inventory=copy(inv);this.selected=selected;this.pick=pick;}}
  private record Pending(String phase,int realm,int role,String function, class_3222 actor,class_7822 session,class_2535 channel,CorrectedOriginMarker before,Scores scores,class_1799[] inventory,int selected,long tick,Preflight preflight){}
  private final MinecraftServer server;private final class_3218 world;private final Host host;private final CorrectedOriginScope scope;private final CorrectedNativeOwnerFence fence;private final java.util.function.BooleanSupplier registryCurrent;private final Field connection;
- private String top;private long topTick;private final Map<UUID,Pending> pending=new LinkedHashMap<>();private final Set<UUID> poisoned=new HashSet<>();private boolean closed;
+ private String top;private long topTick;private final Map<UUID,Pending> pending=new LinkedHashMap<>();private final Map<UUID,ClassIngress> classIngress=new HashMap<>();private final Map<UUID,RouteIngress> routeIngress=new HashMap<>();private final Set<UUID> poisoned=new HashSet<>();private boolean closed;
  private CorrectedOriginNativeObserver(MinecraftServer s,class_3218 w,Host h,CorrectedOriginScope scope,CorrectedNativeOwnerFence fence,java.util.function.BooleanSupplier registry,Field f){server=s;world=w;host=h;this.scope=scope;this.fence=fence;registryCurrent=registry;connection=f;}
  private static synchronized CorrectedOriginNativeObserver active(MinecraftServer s){return ACTIVE.get(s);}
  public static boolean transformed(){return TopMounted.class.isAssignableFrom(class_2991.class)&&NestedMounted.class.isAssignableFrom(class_8862.class);}
@@ -85,7 +91,7 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    long t=x.world.method_8510();if(x.top!=null||!x.current(t)){x.pending.clear();x.poisoned.clear();x.top=null;return;}x.top=id;x.topTick=t;x.pending.clear();x.poisoned.clear();
  }
  static boolean protectedFunction(String id){
-  return id!=null&&(id.matches("origins_canonical_arrival:choose/(articuno|zapdos|moltres)")||id.matches("origins_canonical_class:adopt/[1-5]")||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_tool_issue:issue/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:(mouth|field|finish|cancel)/(articuno|zapdos|moltres)"));
+  return id!=null&&(id.matches("origins_canonical_arrival:choose/(articuno|zapdos|moltres)")||(id.equals("origins_canonical_class:input")||id.matches("origins_canonical_class:adopt/[1-5]"))||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_tool_issue:issue/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:(mouth|field|finish|cancel)/(articuno|zapdos|moltres)"));
  }
  public static boolean withholdNested(class_8868<?> f,class_8839<?> source){
   if(f==null||!(source instanceof class_2168 cmd))return false;var x=active(cmd.method_9211());String id=f.comp_1994().toString();
@@ -98,8 +104,9 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
   // exists. Cancellation after durable MOUTH/FIELD would regress signed progress.
   if(id.startsWith("origins_canonical_contract:finish/"))return true;
   if(id.startsWith("origins_canonical_contract:cancel/")){
-   var p=x.durable(a);return p==null||!p.phase().equals("CLASS")||!x.current(x.topTick)||!x.top.equals(SERVICE);
+   var p=x.durable(a);return x.routeIngress.containsKey(a.method_5667())||x.classIngress.containsKey(a.method_5667())||p==null||!p.phase().equals("CLASS")||!x.current(x.topTick)||!x.top.equals(SERVICE);
   }
+  if(id.equals("origins_canonical_class:input"))return !x.classInput(a);
   return !x.schedule(id,a);
  }
  private static int score(class_269 b,class_9015 who,String name){var o=b.method_1170(name);if(o==null)return Integer.MIN_VALUE;var v=b.method_55430(who,o);return v==null?Integer.MIN_VALUE:v.method_55397();}
@@ -113,6 +120,29 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
  }
  private static int realm(String s){return switch(s){case "articuno"->1;case "zapdos"->2;case "moltres"->3;default->0;};}
  private static boolean none(int x){return x==0||x==Integer.MIN_VALUE;}
+ /** Actual stock CLASS input clears owpa_pick BEFORE adopt. Holding here
+  * preserves the original client click while the independent worker commits
+  * RESERVED and STARTED for the exact planned native tick. */
+ private boolean classInput(class_3222 a){
+  try{
+   if(!CLASS.equals(top)||!current(topTick)||a.field_13987==null)return false;int pick=score(world.method_8428(),a,"owpa_pick");
+   var existing=classIngress.get(a.method_5667());if(pick<1||pick>5)return existing==null; // menu/legacy reserved notice only
+   var prior=durable(a);var session=a.method_45163();var channel=(class_2535)connection.get(a.field_13987);
+   if(prior==null||!prior.phase().equals("HOME")||!FiftyRegionalAdmission.actor(server,world,a,session,channel)||!at(a,HOME.get(prior.realm()-1),2))return false;
+   var before=scores(a,prior.realm());if(before.realm!=prior.realm()||!none(before.home)||!none(before.role)||!none(before.xp)||!none(before.level)||!none(before.points)||before.protection>0)return false;
+   var inv=inventory(a);int selected=a.method_31548().field_7545;
+   if(existing!=null){var pre=existing.pre;long due=pre.expected.savedTick();
+    if(existing.released||topTick!=due||pre.actor!=a||pre.session!=session||!prior.equals(pre.before)||existing.pick!=pick||!before.equals(existing.before)||selected!=existing.selected||!sameInventory(existing.inventory,inv)||!host.retainsBefore(pre))return false;
+    existing.released=true;return true;
+   }
+   if(classIngress.size()>=50)return false;long due=Math.addExact(topTick,8);var talents=List.of(0,0,0,0);String id="origins_canonical_class:adopt/"+pick;
+   String proof=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-ACTUAL-ORIGIN-FUNCTION-V1",scope.fields(),id,FiftyRegionalAdmission.hex(a.method_5667()),FiftyRegionalAdmission.hex(session.comp_1085()),due,prior.digest(),prior.realm(),pick,0,1,0,talents)));
+   var expected=new CorrectedOriginMarker(a.method_5667(),session.comp_1085(),scope,"CLASS",prior.realm(),pick,0,1,0,talents,2,due,prior.digest(),proof);var pre=new Preflight(prior,expected,a,session,topTick);
+   if(expected.follows(prior)&&host.submitPlannedClass(pre)){classIngress.put(a.method_5667(),new ClassIngress(pre,before,inv,selected,pick));a.method_7353(class_2561.method_43470("Hold position briefly while your class is recorded."),true);}
+   return false; // never let stock reset/consume the input before actual planned tick.
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ private static Scores afterClassInput(Scores b,int role){return new Scores(b.realm,b.home,b.role,b.xp,b.level,b.points,b.talents,b.route,b.step,b.input,role,b.protection,b.slot1);}
  private boolean schedule(String id,class_3222 a){
    try{
      if(!current(topTick)||a.field_13987==null||poisoned.contains(a.method_5667())||pending.size()>=50)return false;
@@ -137,8 +167,24 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
      int xp=phase.equals("HOME")||phase.equals("CLASS")?0:phase.equals("MOUTH")?1:2,level=xp==0?1:2,points=xp==0?0:phase.equals("MOUTH")?1:prior.points();var talents=xp==0?List.of(0,0,0,0):prior.talents();
      String priorSha=prior==null?"none":prior.digest();String markerProof=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-ACTUAL-ORIGIN-FUNCTION-V1",scope.fields(),id,FiftyRegionalAdmission.hex(a.method_5667()),FiftyRegionalAdmission.hex(session.comp_1085()),topTick,priorSha,realm,role,xp,level,points,talents)));
      var expected=new CorrectedOriginMarker(a.method_5667(),session.comp_1085(),scope,phase,realm,role,xp,level,points,talents,prior==null?1:prior.revision()+1,topTick,priorSha,markerProof);if(!expected.follows(prior))return false;
-     var pre=new Preflight(prior,expected,a,session);var snapshot=inventory(a);int selected=a.method_31548().field_7545;
-     if(!host.reserveBefore(pre)||!host.retainsBefore(pre)||!current(topTick)||!before.equals(scores(a,realm))||!sameInventory(snapshot,inventory(a))||selected!=a.method_31548().field_7545)return false;
+     var pre=new Preflight(prior,expected,a,session,topTick);var snapshot=inventory(a);int selected=a.method_31548().field_7545;
+     if(phase.equals("CLASS")){
+       var ingress=classIngress.get(a.method_5667());if(ingress==null||!ingress.released||ingress.pre.actor!=a||ingress.pre.session!=session||!ingress.pre.expected.equals(expected)||!afterClassInput(ingress.before,role).equals(before)||score(world.method_8428(),a,"owpa_pick")!=0||ingress.selected!=selected||!sameInventory(ingress.inventory,snapshot))return false;pre=ingress.pre;
+     }else{
+       var ingress=routeIngress.get(a.method_5667());
+       if(ingress==null){
+         if(routeIngress.size()>=50)return false;long due=Math.addExact(topTick,8);
+         String plannedProof=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-ACTUAL-ORIGIN-FUNCTION-V1",scope.fields(),id,FiftyRegionalAdmission.hex(a.method_5667()),FiftyRegionalAdmission.hex(session.comp_1085()),due,priorSha,realm,role,xp,level,points,talents)));
+         var planned=new CorrectedOriginMarker(a.method_5667(),session.comp_1085(),scope,phase,realm,role,xp,level,points,talents,prior==null?1:prior.revision()+1,due,priorSha,plannedProof);
+         var request=new Preflight(prior,planned,a,session,topTick);
+         if(planned.follows(prior)&&host.submitPlannedRoute(request)){routeIngress.put(a.method_5667(),new RouteIngress(request,id,before,snapshot,selected));a.method_7353(class_2561.method_43470("Hold position briefly while this milestone is recorded."),true);}
+         return false; // stock HOME choice and MOUTH/FIELD proximity continually retry, no score write.
+       }
+       if(!id.equals(ingress.function)||ingress.pre.actor!=a||ingress.pre.session!=session||!Objects.equals(ingress.pre.before,prior)||!ingress.pre.expected.equals(expected)||!ingress.before.equals(before)||ingress.selected!=selected||!sameInventory(ingress.inventory,snapshot))return false;
+       pre=ingress.pre;
+     }
+     if(!host.retainsBefore(pre)||!current(topTick)||!before.equals(scores(a,realm))||!sameInventory(snapshot,inventory(a))||selected!=a.method_31548().field_7545)return false;
+     if(!phase.equals("CLASS"))routeIngress.get(a.method_5667()).released=true;
      pending.put(a.method_5667(),new Pending(phase,realm,role,id,a,session,channel,prior,before,snapshot,selected,topTick,pre));return true;
    }catch(ReflectiveOperationException|GeneralSecurityException|RuntimeException|LinkageError denied){return false;}
  }
@@ -204,9 +250,38 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
        if(!ok||!host.retainsBefore(p.preflight))continue;
        String prior=p.before==null?"none":p.before.digest();String proof=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-STAGE33-CORRECTED-ACTUAL-ORIGIN-FUNCTION-V1",scope.fields(),p.function,FiftyRegionalAdmission.hex(a.method_5667()),FiftyRegionalAdmission.hex(p.session.comp_1085()),t,prior,p.realm,p.role,xp,level,points,talents)));
        var mark=new CorrectedOriginMarker(a.method_5667(),p.session.comp_1085(),scope,p.phase,p.realm,p.role,xp,level,points,talents,p.before==null?1:p.before.revision()+1,t,prior,proof);
-       if(mark.follows(p.before)&&mark.equals(p.preflight.expected))host.observed(new Observation(p.before,mark,a,p.session,inv));
+       if(mark.follows(p.before)&&mark.equals(p.preflight.expected)){host.observed(new Observation(p.before,mark,a,p.session,inv));if(p.phase.equals("CLASS"))classIngress.remove(a.method_5667());else routeIngress.remove(a.method_5667());}
      }
    }catch(Exception|LinkageError unavailable){/* no origin marker */}finally{top=null;pending.clear();poisoned.clear();}
  }
- @Override public void close(){if(!server.method_18854())throw new IllegalStateException("native server thread required");closed=true;synchronized(CorrectedOriginNativeObserver.class){if(ACTIVE.get(server)==this)ACTIVE.remove(server);}pending.clear();poisoned.clear();top=null;}
+ public static final class NoEffect{
+  private final CorrectedOriginNativeObserver issuer;private final Preflight pre;private final class_1799[] inventory;private final int selected;private final long observed;
+  private NoEffect(CorrectedOriginNativeObserver issuer,Preflight p,class_1799[] inv,int slot,long t){this.issuer=issuer;pre=p;inventory=copy(inv);selected=slot;observed=t;}
+  public CorrectedOriginMarker intended(){return pre.expected;}public CorrectedOriginMarker prior(){return pre.before;}public long observed(){return observed;}public class_3222 actor(){return pre.actor;}
+  class_1799[] inventory(){return copy(inventory);}int selected(){return selected;}class_7822 session(){return pre.session;}
+  boolean current(){return issuer.noEffectCurrent(this);}
+ }
+ private static boolean sameProfileScores(Scores a,Scores b){return a.realm==b.realm&&a.home==b.home&&a.role==b.role&&a.xp==b.xp&&a.level==b.level&&a.points==b.points&&a.talents.equals(b.talents)&&a.route==b.route&&a.step==b.step&&a.protection==b.protection&&a.slot1==b.slot1;}
+ private boolean noEffectCurrent(NoEffect e){
+  if(e==null||e.issuer!=this||closed||!server.method_18854()||world.method_8510()!=e.observed||!current(e.observed)||e.observed<=e.intended().savedTick()||pending.containsKey(e.intended().owner())||!host.retainsMissed(e.pre))return false;
+  try{var a=e.actor();if(a.method_45163()!=e.session()||a.field_13987==null||!FiftyRegionalAdmission.actorIdentity(server,world,a,e.session(),(class_2535)connection.get(a.field_13987))||!Objects.equals(e.prior(),durable(a))||!host.noLegacyOrEarned(server,world,a)||e.prior()==null&&(!host.independentFreshOrigin(server,world,a)||host.durablePrevious(server,world,a)!=null))return false;
+   var c=classIngress.get(e.intended().owner());var r=routeIngress.get(e.intended().owner());Scores b;if(c!=null&&r==null&&!c.released&&c.pre==e.pre)b=c.before;else if(r!=null&&c==null&&!r.released&&r.pre==e.pre)b=r.before;else return false;
+   return sameProfileScores(b,scores(a,e.intended().realm()))&&sameInventory(e.inventory,inventory(a))&&a.method_31548().field_7545==e.selected;
+  }catch(Exception|LinkageError denied){return false;}
+ }
+ /** Actual callback never released; prior profile and native inventory still
+  * exact. Separate no-effect write receipt can settle the STARTED lane. */
+ NoEffect proveMissed(UUID owner,CorrectedOriginMarker intended){
+  if(closed||owner==null||intended==null||!server.method_18854())return null;var c=classIngress.get(owner);var r=routeIngress.get(owner);NoEffect e=null;long t=world.method_8510();
+  if(c!=null&&r==null&&!c.released&&c.pre.expected.equals(intended))e=new NoEffect(this,c.pre,c.inventory,c.selected,t);
+  else if(r!=null&&c==null&&!r.released&&r.pre.expected.equals(intended))e=new NoEffect(this,r.pre,r.inventory,r.selected,t);
+  return e!=null&&e.current()?e:null;
+ }
+ /** Native controller only: exact independently expired unstarted plan.
+  * Never discard released class input or a callback already scheduled. */
+ boolean expirePlanned(UUID owner,CorrectedOriginMarker expected){
+  if(closed||!server.method_18854()||owner==null||expected==null||pending.containsKey(owner))return false;
+  var c=classIngress.get(owner);var r=routeIngress.get(owner);if(c!=null){if(c.released||!c.pre.expected.equals(expected))return false;classIngress.remove(owner);return true;}if(r!=null){if(r.released||!r.pre.expected.equals(expected))return false;routeIngress.remove(owner);return true;}return false;
+ }
+ @Override public void close(){if(!server.method_18854())throw new IllegalStateException("native server thread required");closed=true;synchronized(CorrectedOriginNativeObserver.class){if(ACTIVE.get(server)==this)ACTIVE.remove(server);}pending.clear();poisoned.clear();classIngress.clear();routeIngress.clear();top=null;}
 }

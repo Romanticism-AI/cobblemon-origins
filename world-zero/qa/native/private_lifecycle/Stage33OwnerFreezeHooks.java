@@ -62,12 +62,12 @@ public final class Stage33OwnerFreezeHooks {
     }
     public static boolean frozen(class_1657 player){var f=lookup(player);var c=corrected(player);return f!=null&&f.frozen(player.method_5667())||c!=null&&c.frozen(player.method_5667());}
     public static boolean denyPickup(class_1542 item,class_1657 player){
-        var c=corrected(player);if(c!=null&&c.frozen(player.method_5667()))return true;
+        var c=corrected(player);if(c!=null&&c.frozen(player.method_5667()))return !(player instanceof class_3222 p&&c.paidReturnPickup(p,item));
         var f=lookup(player);if(f==null||!f.frozen(player.method_5667()))return false;
         return !(player instanceof class_3222 p&&f.paidReturnPickup(p,item));
     }
     public static boolean denyUse(class_3222 p,net.minecraft.class_1268 hand){
-        var c=corrected(p);if(c!=null&&c.frozen(p.method_5667()))return denyPacket(p);
+        var c=corrected(p);if(c!=null&&c.frozen(p.method_5667())){if(c.paidThrowInput(p,hand))return false;return denyPacket(p);}
         var f=lookup(p);
         if(f==null||!f.frozen(p.method_5667()))return false;
         if(f.paidThrowInput(p,hand))return false;
