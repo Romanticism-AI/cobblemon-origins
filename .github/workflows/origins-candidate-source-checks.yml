@@ -14,6 +14,12 @@ on:
       - 'world-zero/wildlife/native/hunt_control/**'
       - 'world-zero/wildlife/native/signed_population/**'
       - 'world-zero/wildlife/native/l6_return/**'
+      - 'world-zero/equipment/stage33_gear_operation_journal.py'
+      - 'world-zero/equipment/test_stage33_gear_operation_journal.py'
+      - 'world-zero/economy/capture_stock_proof_bridge.py'
+      - 'world-zero/economy/test_capture_stock_proof_bridge.py'
+      - 'world-zero/economy/capture_nursery_native_design.py'
+      - 'world-zero/economy/test_capture_nursery_native_design.py'
       - 'world-zero/encounters/scheduler.py'
       - 'world-zero/encounters/test_earned_return_departure.py'
       - 'world-zero/economy/shore_cook_recovery.py'
@@ -88,6 +94,9 @@ jobs:
           python3 -B world-zero/encounters/test_earned_return_departure.py
           python3 -B world-zero/economy/test_shore_cook_recovery.py
           python3 -B world-zero/economy/test_skinning_pace.py
+          python3 -B world-zero/equipment/test_stage33_gear_operation_journal.py
+          python3 -B world-zero/economy/test_capture_stock_proof_bridge.py
+          python3 -B world-zero/economy/test_capture_nursery_native_design.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/test_hunt_progression.py

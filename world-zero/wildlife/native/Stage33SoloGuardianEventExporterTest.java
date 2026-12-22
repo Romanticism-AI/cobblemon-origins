@@ -28,6 +28,11 @@ final class Stage33SoloGuardianEventExporterTest {
         need(Stage33SoloGuardianEventExporter.verify(permitKey,bytes(cap),GuardianMultiReviewReceipt.mac(permitKey,bytes(cap)),scope,115)==null,"no solo capstone");
         need(Stage33SoloGuardianEventExporter.openReviewed(false,null,null,null,scope,permitKey,raw,mac,Stage33SoloGuardianEventExporter.sha(permitKey),
             eventKey,Stage33SoloGuardianEventExporter.sha(eventKey),"1".repeat(64)).isEmpty(),"no actual native source");
+        for(String value:List.of("4294967296","9223372036854775808")){
+            var clock=fields.clone();clock[15]=value;clock[16]=value.equals("4294967296")?"4294967396":"9223372036854775809";
+            var clockRaw=bytes(clock);
+            need((Stage33SoloGuardianEventExporter.verify(permitKey,clockRaw,GuardianMultiReviewReceipt.mac(permitKey,clockRaw),scope,4294967310L)!=null)==value.equals("4294967296"),"exact signed 64-bit saved clock");
+        }
         // Explicit synthetic cross-language transport fixture only. It is
         // deliberately NOT constructed as a NativeVictoryObservation.
         UUID battle=Stage33SoloGuardianEventExporter.uuid(id(303));

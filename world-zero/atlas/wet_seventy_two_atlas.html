@@ -1,0 +1,79 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORIGINS · World Atlas | 72 Hunts</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1520;--panel:#18242c;--line:#415254;--ink:#ebeadf;--muted:#aeb9b6;--gold:#e0bd83;--accent:#edcd98}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px system-ui,sans-serif}header{padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:linear-gradient(115deg,#1b2a32,#14202a)}h1{font:26px Georgia,serif;letter-spacing:.07em;margin:0}.eyebrow{font:11px Georgia,serif;letter-spacing:.15em;color:var(--gold);text-transform:uppercase}p{margin:5px 0;color:var(--muted);line-height:1.45}.bar{display:flex;flex-wrap:wrap;gap:6px}.realms{margin-top:10px}.realms button{flex:1}.metric{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}.metric div{background:#202f37;border:1px solid #3b5155;border-radius:5px;padding:7px;min-width:0}.metric strong{display:block;color:#f4e3b7;font:22px Georgia,serif}.metric small{font-size:11px;color:var(--muted)}button,input,select{font:inherit;color:var(--ink);background:#273944;border:1px solid #43585e;border-radius:5px;padding:7px 9px;cursor:pointer}button:hover,button:focus-visible,button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}input{width:100%;cursor:text;margin:5px 0}main{height:calc(100dvh - 82px);min-height:440px;display:grid;grid-template-columns:320px minmax(0,1fr)}aside{background:#121e26;padding:12px 14px;overflow:auto;border-right:1px solid var(--line)}.controls{position:sticky;top:-12px;background:#121e26;z-index:1;padding:7px 0 9px;margin-top:-7px}.small{font-size:12px;color:var(--muted)}.head2{font:17px Georgia,serif;margin:12px 0 5px}.nodes{display:grid;gap:6px}.node{text-align:left;padding:8px 10px;border-left:3px solid var(--line)}.node small{display:block;color:var(--muted);margin-top:3px}.node.selected{outline:1px solid var(--gold)}.node strong{font-weight:600}.node .level{float:right;color:var(--gold)}.world{position:relative;overflow:hidden;min-width:0;background:#0c1721}canvas{display:block;width:100%;height:100%;touch-action:none;image-rendering:pixelated;cursor:grab}.overlay{position:absolute;bottom:12px;left:12px;max-width:65%;background:#101a23ee;padding:10px 12px;border:1px solid var(--line);border-radius:6px;pointer-events:none}.overlay strong{color:var(--gold)}.zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:5px}.zoom button{min-width:38px;font-size:17px}.legend{position:absolute;right:12px;top:12px;font-size:12px;background:#101a23e8;padding:8px 10px;border:1px solid #3c5156;border-radius:6px;pointer-events:none}.legend span{display:block;margin:2px 0}.warning{color:#e8c486}.distribution{color:#baccce;font-size:12px;line-height:1.6}#selectedDetail{font-size:12px;color:#d3dfd8;max-width:440px}@media(max-width:760px){header{padding:9px 12px;align-items:flex-start;flex-wrap:wrap}h1{font-size:20px}main{height:auto;display:flex;flex-direction:column}.world{height:58dvh;min-height:350px;order:0}aside{order:1;max-height:48dvh;border-top:1px solid var(--line)}.controls{position:static}.legend{font-size:10px;right:7px;top:7px}.overlay{bottom:8px;left:8px;max-width:76%}.metric{margin:5px 0}}
+</style></head>
+<body><header><div><div class="eyebrow">World Zero · cartografía nativa</div><h1>ORIGINS | The Three Realms</h1><p>Mapa de bloques reales, no una captura del cliente. Sistemas de juego aún en revisión.</p></div><div class="bar"><button id="new" aria-pressed="true">Mapa actual</button><button id="old" aria-pressed="false">Anterior</button><button id="plan" aria-pressed="false">Reserva planificada</button><button id="reset">Restablecer</button></div></header>
+<main><aside><div class="metric"><div><strong id="beds">72</strong><small>Hunt beds</small></div><div><strong id="species">43</strong><small>Species</small></div><div><strong>9</strong><small>Dungeon sites</small></div></div><p id="coverage" class="small"></p><div class="bar realms" id="realms"></div><p class="distribution" id="distribution"></p>
+<div class="controls"><label class="small" for="search">Buscar ubicación, Pokémon o recurso</label><input id="search" type="search" placeholder="Swinub, Fulgar, Copper…" autocomplete="off"><div class="bar" id="bands"></div><div class="bar" id="layers" style="margin-top:6px"></div><p id="visible" class="small" aria-live="polite"></p></div><section class="nodes" id="pois" aria-label="Destinos filtrados"></section></aside>
+<section class="world" aria-label="Mapa interactivo"><canvas id="map" aria-label="Mapa topográfico de ORIGINS"></canvas><div class="legend"><span style="color:#e8c88c">● Hunt bed</span><span style="color:#a7d4f1">◆ Dungeon</span><span style="color:#91dfb0">■ Resource</span><span style="color:#f6eed0">◎ Sanctuary</span></div><div class="overlay"><strong id="focus">Explore the world</strong><div id="selectedDetail">Elige un punto para ver su nivel y distancia.</div><div class="small" id="pos">X · Z</div><div class="small" id="scale"></div></div><div class="zoom"><button id="plus" aria-label="Acercar">+</button><button id="minus" aria-label="Alejar">−</button></div></section></main>
+<script>
+const DATA=__ORIGINS_DATA__;
+const Q=s=>document.querySelector(s),cv=Q('#map'),ctx=cv.getContext('2d',{alpha:false});
+const [x0,z0,x1,z1]=DATA.bounds,W=x1-x0+1,H=z1-z0+1,colors={articuno:'#9bccef',zapdos:'#e6c566',moltres:'#ed9c80'};
+let w=1,h=1,dpr=1,zoom=1,ox=0,oy=0,mode='new',showPlan=false,filter=null,band=null,query='',selected=null,drag=null,frame=0;
+const kinds=new Set(['sanctuary','dungeon','hunt_candidate','resource_candidate','landmark','access']);
+const allPoints=DATA.waypoints.concat(DATA.access.map(x=>({...x,category:x.category||'access',newOnly:true})));
+const images=new Map(),number=n=>n.toLocaleString('es-CL'),button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;return b;};
+const realmName=k=>k[0].toUpperCase()+k.slice(1);
+function eligible(p){return (!filter||filter===p.realm)&&kinds.has(p.category)&&!(mode==='old'&&p.newOnly)&&(!band||!p.level||(p.level>=band[0]&&p.level<=band[1]))&&(!query||[p.name,p.species,p.detail,p.realm,p.slot].filter(Boolean).join(' ').toLowerCase().includes(query));}
+function visiblePoints(){return allPoints.filter(eligible);}
+function requestDraw(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw();});}
+function bitmap(key,data){if(!data)return;let im=images.get(key);if(im)return im;im=new Image();images.set(key,im);im.onload=requestDraw;im.src='data:image/png;base64,'+data;return im;}
+function layer(key,data,b){const [x,z,xe,ze]=b,px=ox+(x-x0)*zoom,py=oy+(z-z0)*zoom,sw=(xe-x+1)*zoom,sh=(ze-z+1)*zoom;if(px+sw<0||py+sh<0||px>w||py>h)return;const im=bitmap(key,data);if(im?.complete&&im.naturalWidth)ctx.drawImage(im,px,py,sw,sh);}
+function fit(){zoom=Math.min(w/W,h/H)*.96;ox=(w-W*zoom)/2;oy=(h-H*zoom)/2;requestDraw();}
+function recenter(p,z=1.1){zoom=z;ox=w/2-(p.feet[0]-x0)*zoom;oy=h/2-(p.feet[2]-z0)*zoom;requestDraw();}
+function resize(){const r=cv.getBoundingClientRect(),center=[(w/2-ox)/zoom,(h/2-oy)/zoom],first=w===1;w=r.width;h=r.height;dpr=window.devicePixelRatio||1;cv.width=Math.max(1,Math.round(w*dpr));cv.height=Math.max(1,Math.round(h*dpr));if(first)fit();else{ox=w/2-center[0]*zoom;oy=h/2-center[1]*zoom;requestDraw();}}
+function pointColor(p){return p.category==='resource_candidate'?'#91dfb0':p.category==='hunt_candidate'?'#e8c88c':p.category==='sanctuary'?'#f6eed0':p.category==='dungeon'?colors[p.realm]:'#c1cbcf';}
+function draw(){
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0d1924';ctx.fillRect(0,0,w,h);ctx.imageSmoothingEnabled=false;
+ if(showPlan)layer('reserve',DATA.plan,DATA.planBounds);
+ for(const t of DATA.tiles){const [x,z]=t.tile,k=t[mode]==='new'?'new':mode;layer(k+':'+t.tile,t[k],[x,z,x+511,z+511]);}
+ const pts=visiblePoints().sort((a,b)=>Number(a===selected)-Number(b===selected));const boxes=[];
+ for(const p of pts){
+  const x=ox+(p.feet[0]-x0)*zoom,y=oy+(p.feet[2]-z0)*zoom;if(x<0||y<0||x>w||y>h)continue;
+  const r=p===selected?7:p.category==='sanctuary'?6:p.category==='dungeon'?5.6:3.6;ctx.fillStyle=pointColor(p);ctx.strokeStyle='#14212c';ctx.lineWidth=1.5;ctx.beginPath();
+  if(p.category==='resource_candidate'||p.category==='access')ctx.rect(x-r,y-r,2*r,2*r);
+  else if(p.category==='dungeon'){ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();}
+  else ctx.arc(x,y,r,0,2*Math.PI);
+  ctx.fill();ctx.stroke();
+  if(p===selected){ctx.strokeStyle='#fff0b5';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(x,y,r+4,0,2*Math.PI);ctx.stroke();}
+  if(p===selected||p.category==='sanctuary'||zoom>.48){
+   const label=p.species?(p.species+' · Lv'+p.level):p.name;ctx.font='12px system-ui';const box=[x+8,y-19,x+8+ctx.measureText(label).width,y-4];
+   if(p===selected||!boxes.some(b=>box[0]<b[2]&&box[2]>b[0]&&box[1]<b[3]&&box[3]>b[1])){
+    boxes.push(box);ctx.strokeStyle='#0e1a24';ctx.lineWidth=4;ctx.strokeText(label,x+8,y-7);ctx.fillStyle=pointColor(p);ctx.fillText(label,x+8,y-7);
+   }
+  }
+ }
+ Q('#scale').textContent=number(Math.round(100/zoom))+' bloques ≈ 100 px';
+}
+function select(p,move=true){selected=p;Q('#focus').textContent=p.name+(p.level?' · Lv '+p.level:'');Q('#selectedDetail').textContent=(p.species?p.species+' | ':'')+(p.steps!=null?number(p.steps)+' pasos secos desde el santuario. ':'')+(p.detail||((p.steps_from_sanctuary!=null)?number(p.steps_from_sanctuary)+' pasos desde el santuario.':''))+' Coordenadas '+p.feet.join(', ');if(move)recenter(p);renderList();requestDraw();}
+function renderList(){
+ const el=Q('#pois');el.replaceChildren();const pts=visiblePoints();Q('#visible').textContent=pts.length+' lugares visibles · '+pts.filter(p=>p.slot).length+' hunt beds';
+ const order={sanctuary:0,dungeon:1,hunt_candidate:2,resource_candidate:3,landmark:4,access:5,hunt:6,field:7};
+ for(const realm of ['articuno','zapdos','moltres']){const rows=pts.filter(p=>p.realm===realm).sort((a,b)=>(order[a.category]??9)-(order[b.category]??9)||(a.level||0)-(b.level||0)||a.name.localeCompare(b.name));if(!rows.length)continue;
+ const h=document.createElement('h2');h.className='head2';h.style.color=colors[realm];h.textContent=realmName(realm);el.append(h);
+ for(const p of rows){const b=button('',()=>select(p));b.className='node'+(p===selected?' selected':'');b.style.borderLeftColor=pointColor(p);
+ const label=document.createElement('strong');label.textContent=p.species?p.species+' · '+p.name:p.name;b.append(label);
+ if(p.level){const lv=document.createElement('span');lv.className='level';lv.textContent='Lv '+p.level;b.append(lv);}
+ const sub=document.createElement('small');sub.textContent=p.slot?(number(p.steps)+' dry steps · '+(p.milestone?'requires milestone '+p.milestone:'starter range')):p.detail||((p.steps_from_sanctuary!=null)?number(p.steps_from_sanctuary)+' dry steps':'');b.append(sub);el.append(b);}
+ }
+}
+function summary(){const n=Object.values(DATA.counts[mode]).reduce((a,b)=>a+b,0);Q('#coverage').textContent=number(n)+' columnas de terreno · '+(mode==='new'?'55 regiones · 24 hunt beds en cada reino':'42 regiones · referencia anterior');const realms=filter?[realmName(filter)]:['Articuno','Zapdos','Moltres'];Q('#distribution').textContent=mode==='new'?realms.map(r=>r+': '+[1,4,7].map(a=>Object.entries(DATA.huntDistribution[r]).filter(([lv])=>+lv>=a&&+lv<a+3).reduce((s,[,n])=>s+n,0)).join(' / ')+' (Lv 1–3 / 4–6 / 7–9)').join(' | '):'La referencia histórica no contiene los 72 puntos recientes.';}
+function update(){summary();renderList();requestDraw();}
+function setMode(m){mode=m;for(const k of ['old','new'])Q('#'+k).setAttribute('aria-pressed',k===m);if(selected&&!eligible(selected)){selected=null;Q('#focus').textContent='Explore the world';Q('#selectedDetail').textContent='Selecciona una ubicación.';}update();}
+function setFilter(r){filter=r;for(const b of Q('#realms').children)b.setAttribute('aria-pressed',b.dataset.realm===(r||'all'));update();}
+function zoomAt(k,x=w/2,y=h/2){const old=zoom;zoom=Math.max(.025,Math.min(12,zoom*k));ox=x-(x-ox)*zoom/old;oy=y-(y-oy)*zoom/old;requestDraw();}
+Q('#old').onclick=()=>setMode('old');Q('#new').onclick=()=>setMode('new');Q('#plan').onclick=()=>{showPlan=!showPlan;Q('#plan').setAttribute('aria-pressed',showPlan);requestDraw();};
+Q('#reset').onclick=()=>{query='';Q('#search').value='';band=null;for(const b of Q('#bands').children)b.setAttribute('aria-pressed',b.dataset.band==='all');selected=null;Q('#focus').textContent='Explore the world';Q('#selectedDetail').textContent='Elige un punto para ver su nivel y distancia.';setFilter(null);fit();};
+Q('#search').addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();renderList();requestDraw();});Q('#plus').onclick=()=>zoomAt(1.42);Q('#minus').onclick=()=>zoomAt(1/1.42);
+for(const [k,label] of Object.entries({sanctuary:'Sanctuaries',dungeon:'Dungeons',hunt_candidate:'Hunt beds',resource_candidate:'Resources',landmark:'Landmarks',access:'Passes',hunt:'Old hunts',field:'Fields'})){const b=button(label,()=>{if(kinds.has(k))kinds.delete(k);else kinds.add(k);b.setAttribute('aria-pressed',kinds.has(k));update();});b.setAttribute('aria-pressed',kinds.has(k));Q('#layers').append(b);}
+for(const [key,value] of [['all',null],['1–3',[1,3]],['4–6',[4,6]],['7–10',[7,10]]]){const b=button(value?'Lv '+key:'All levels',()=>{band=value;for(const v of Q('#bands').children)v.setAttribute('aria-pressed',v===b);update();});b.dataset.band=key;b.setAttribute('aria-pressed',value===null);Q('#bands').append(b);}
+for(const r of ['all','articuno','zapdos','moltres']){const b=button(r==='all'?'All':realmName(r),()=>{setFilter(r==='all'?null:r);if(r==='all')fit();else{const home=allPoints.find(p=>p.realm===r&&p.category==='sanctuary');if(home)recenter(home,.34);}});b.dataset.realm=r;b.style.color=colors[r]||'#e4dccb';Q('#realms').append(b);}
+cv.addEventListener('wheel',e=>{e.preventDefault();const r=cv.getBoundingClientRect();zoomAt(Math.exp(-e.deltaY*.0012),e.clientX-r.left,e.clientY-r.top);},{passive:false});
+cv.addEventListener('pointerdown',e=>{drag=[e.pointerId,e.clientX,e.clientY,ox,oy];cv.setPointerCapture(e.pointerId);});
+cv.addEventListener('pointermove',e=>{if(drag?.[0]===e.pointerId){ox=drag[3]+e.clientX-drag[1];oy=drag[4]+e.clientY-drag[2];requestDraw();}const r=cv.getBoundingClientRect();Q('#pos').textContent='X '+Math.floor((e.clientX-r.left-ox)/zoom+x0)+' · Z '+Math.floor((e.clientY-r.top-oy)/zoom+z0);});
+cv.addEventListener('pointerup',e=>{if(drag?.[0]===e.pointerId&&Math.hypot(e.clientX-drag[1],e.clientY-drag[2])<5){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let best=null,dist=13;for(const p of visiblePoints()){const d=Math.hypot(x-ox-(p.feet[0]-x0)*zoom,y-oy-(p.feet[2]-z0)*zoom);if(d<dist){dist=d;best=p;}}if(best)select(best,false);}drag=null;});
+for(const event of ['pointercancel','lostpointercapture'])cv.addEventListener(event,()=>drag=null);
+window.addEventListener('resize',resize);resize();setFilter(null);setMode('new');
+</script></body></html>

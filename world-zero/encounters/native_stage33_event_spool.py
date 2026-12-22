@@ -87,6 +87,12 @@ def verify_pair_guardian_evidence(scheduler,base,event,packet,now):
     expected=['both' if len(modes[k])==2 else next(iter(modes[k])) for k in ('first','second')]
     need(direct[9:11]==expected,'changed native contribution modes')
     need(scheduler.db.execute('SELECT dungeon FROM runs WHERE id=?',(packet['run'],)).fetchone()==(site,),'wrong canonical original pair site')
+def read_return_evidence(base,event):
+    data=_read_named(base,f'native33-return-evidence-{event}.review')
+    header,size,mac,raw=data.split(b'\n',3)
+    need(header==b'ORIGINS-STAGE33-RETURN-EVIDENCE-SPOOL-1' and re.fullmatch(b'[1-9][0-9]{0,3}',size) is not None and int(size)==len(raw)<=4096 and
+         re.fullmatch(b'[a-f0-9]{64}',mac) is not None,'wrong exact native return evidence envelope')
+    return raw,mac.decode('ascii')
 def ingest_exact(scheduler,base,event,now):
     if not isinstance(scheduler,NativeStage33Scheduler) or scheduler.fixture is not False:raise PermissionError('exact nonfixture native scheduler only')
     try:
@@ -94,5 +100,6 @@ def ingest_exact(scheduler,base,event,now):
         if packet.get('kind')=='guardian':
             if len(packet['payload']['participants'])==1:verify_solo_guardian_evidence(scheduler,base,event,packet)
             else:verify_pair_guardian_evidence(scheduler,base,event,packet,now)
+        elif packet.get('kind')=='return':return scheduler.ingest(raw,mac,purpose,now,return_evidence=read_return_evidence(base,event))
         return scheduler.ingest(raw,mac,purpose,now)
     except (ValueError,KeyError,TypeError,UnicodeError,OSError):return 'rejected'

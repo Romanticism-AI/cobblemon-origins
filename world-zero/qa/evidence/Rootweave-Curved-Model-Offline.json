@@ -1,0 +1,49 @@
+{
+  "comparisonBoardSHA256": "7296ddeee43ea053828511c8d26302c22c7aa6955b1cd3adc49abd6d9f34cec0",
+  "connectedElements": 32,
+  "detachedPartAndCoplanarChecks": true,
+  "earlierModelFrontSHA256": "14bdcbe5f4c14130616956160bb7e8b8d1f4713ff9c5d4e8bdafbb4920bf2edf",
+  "exactIdentity": {
+    "carrier": "minecraft:shears",
+    "cmd": 423274,
+    "name": "Rootweave Shears",
+    "qualificationOnly": true
+  },
+  "geometrySHA256": "a640f519ea9b3949199a82384621554310314286a08aadafbe52e238e523bd28",
+  "modelTests": 3,
+  "mounted": false,
+  "nativeClientVerified": false,
+  "nativeParser": {
+    "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+    "clientStarted": false,
+    "modelSHA256": "580b56024fccba967841509b2bbe8e80817d73de80bdb4d9f69bd7b84f58da48",
+    "mounted": false,
+    "nativeClientObserved": false,
+    "negativeRefusals": 2,
+    "officialReceipt": "Official 1.21.1 client model parser: 32 elements, angle and extent negatives; no GPU or client opened",
+    "parsedElements": 32,
+    "parserSourceSHA256": "1ce3b5c88e03efbdf1747abb4066b737b7808bab7323fd9fdc99b3a2a004fd9d",
+    "schema": "origins/rootweave-curved-stock-codec/1",
+    "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+    "serverStarted": false,
+    "verifiedLibraries": 30
+  },
+  "newActualStudioRenderSHA256": {
+    "front.png": "827b3ddbd279055c1652b06a4f176de28ed96df496e4333471f50e49d709f6d5",
+    "oblique-left.png": "07ac6bcf748545ad0f4586951a460ca390cda7f7a5763321f67223d67c02f8ad",
+    "oblique-right.png": "de737027d08c642aa7d4d1eb9f531f529ffec48e1c8c3340296a68d411e15efe",
+    "rear.png": "b9792421c6f1b82819c8c5232ff943379eb8ca91c95d0a03f54e0d06a9ef596f"
+  },
+  "newModelFilesSHA256": {
+    "Rootweave-Curved-Review.bbmodel": "5a366feb3e8d7a36ddad59619938def6af330c41265eeec6a60e6877f2e86521",
+    "rootweave_curved.json": "580b56024fccba967841509b2bbe8e80817d73de80bdb4d9f69bd7b84f58da48",
+    "rootweave_curved.png": "29bbf55478f462f02f46d23ff15a3f99f5059b8f97a6b666b7f08f873b4f3d03"
+  },
+  "previousGeometrySHA256": "ded9a816fb5a257bb30c3145983083e2b2d75f0695300fdb62c46d4397d6bb10",
+  "previousModelSourceSHA256": "9a6ef107cb5681efc2be3f01d2244817e4628d5c4990d0c0a0b8f44bd8872023",
+  "previousRenderSourceSHA256": "0748e07901ff81d6f35d9cbab5a0f4ada92e488b71855642aa5f635c5f0b7700",
+  "reviewArchiveSHA256": "016bf6839fa61d0870adad3c38fe5e839a3e06b15643fac9346c9d18fa23cf37",
+  "reviewOnly": true,
+  "schema": "origins/rootweave-curved-model-review-proof/1",
+  "serverStarted": false
+}

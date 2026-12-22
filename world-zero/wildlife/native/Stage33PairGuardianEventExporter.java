@@ -33,11 +33,11 @@ final class Stage33PairGuardianEventExporter implements AutoCloseable {
             if(v.length!=23||!v[0].equals(FORMAT)||!v[1].equals(scope.get("deployment"))||!v[2].equals(scope.get("world"))||
                 !v[3].equals(scope.get("archive"))||!v[4].equals(scope.get("stage"))||!v[5].equals(scope.get("packset"))||!v[6].equals(scope.get("policy"))||
                 GuardianMultiSeatAuthority.site(v[8])==null||!v[9].equals(GuardianMultiArena.STAGE33_PAIR.manifest())||
-                !v[20].matches("0|[1-9][0-9]{0,9}")||!v[21].matches("[1-9][0-9]{0,9}")||
+                !v[20].matches("0|[1-9][0-9]{0,18}")||!v[21].matches("[1-9][0-9]{0,18}")||
                 !v[22].equals("explicit-authenticated-original-pair-terminal-export-no-reward"))return null;
             var ids=new ArrayList<UUID>();for(int i:new int[]{1,2,7,10,11,12,13,14,15,16,17,18,19})ids.add(Stage33SoloGuardianEventExporter.uuid(v[i]));
             long issued=Long.parseLong(v[20]),expires=Long.parseLong(v[21]);
-            if(new HashSet<>(ids).size()!=ids.size()||issued>now||expires<=now||expires>Integer.MAX_VALUE||expires-issued>12000)return null;
+            if(new HashSet<>(ids).size()!=ids.size()||issued>now||expires<=now||expires-issued>12000)return null;
             return new Permit(Map.copyOf(scope),v[7],v[8],ids.get(3),ids.get(4),ids.get(5),ids.get(6),ids.get(7),ids.get(8),ids.get(9),ids.get(10),ids.get(11),ids.get(12),
                 issued,expires,Stage33SoloGuardianEventExporter.sha(raw));
         }catch(RuntimeException|LinkageError denied){return null;}

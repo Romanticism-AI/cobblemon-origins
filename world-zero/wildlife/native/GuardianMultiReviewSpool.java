@@ -110,6 +110,9 @@ final class GuardianMultiReviewSpool {
     static boolean publishNativeStage33GuardianEvidence(Path base,String event,byte[] raw)throws IOException{
         return publishNamed(base,event,raw,true,"native33-guardian-evidence-");
     }
+    static boolean publishNativeStage33ReturnEvidence(Path base,String event,byte[] raw)throws IOException{
+        return publishNamed(base,event,raw,true,"native33-return-evidence-");
+    }
     private static boolean publishNamed(Path base,String run,byte[] raw,boolean review,String prefix)throws IOException{
         if(run==null||!run.matches("[a-f0-9]{32}")||raw==null||raw.length<1||raw.length>4300
             ||base==null||!base.isAbsolute()||!base.equals(base.toRealPath()))throw new IOException("private exact receipt required");

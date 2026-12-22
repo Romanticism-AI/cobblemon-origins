@@ -44,11 +44,11 @@ final class Stage33SoloGuardianEventExporter implements AutoCloseable {
             var v=new String(raw,StandardCharsets.US_ASCII).split("\n",-1);
             if(v.length!=18||!v[0].equals(FORMAT)||!v[1].equals(scope.get("deployment"))||!v[2].equals(scope.get("world"))||
                 !v[3].equals(scope.get("archive"))||!v[4].equals(scope.get("stage"))||!v[5].equals(scope.get("packset"))||!v[6].equals(scope.get("policy"))||
-                !SITES.contains(v[8])||!v[9].equals(v[8].equals("reedglass")?REEDGLASS:OTHERS)||!v[15].matches("0|[1-9][0-9]{0,9}")||
-                !v[16].matches("[1-9][0-9]{0,9}")||!v[17].equals("explicit-authenticated-solo-terminal-export-no-reward"))return null;
+                !SITES.contains(v[8])||!v[9].equals(v[8].equals("reedglass")?REEDGLASS:OTHERS)||!v[15].matches("0|[1-9][0-9]{0,18}")||
+                !v[16].matches("[1-9][0-9]{0,18}")||!v[17].equals("explicit-authenticated-solo-terminal-export-no-reward"))return null;
             var ids=List.of(uuid(v[1]),uuid(v[2]),uuid(v[7]),uuid(v[10]),uuid(v[11]),uuid(v[12]),uuid(v[13]),uuid(v[14]));
             long issued=Long.parseLong(v[15]),expires=Long.parseLong(v[16]);
-            if(new HashSet<>(ids).size()!=ids.size()||issued>now||expires<=now||expires>Integer.MAX_VALUE||expires-issued>12000)return null;
+            if(new HashSet<>(ids).size()!=ids.size()||issued>now||expires<=now||expires-issued>12000)return null;
             return new Permit(Map.copyOf(scope),v[7],v[8],v[9],ids.get(3),ids.get(4),ids.get(5),ids.get(6),ids.get(7),issued,expires,sha(raw));
         }catch(RuntimeException|LinkageError denied){return null;}
     }

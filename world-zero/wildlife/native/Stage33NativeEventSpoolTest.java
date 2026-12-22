@@ -28,6 +28,11 @@ final class Stage33NativeEventSpoolTest {
         byte[] raw=packet(scope,1001);String mac=GuardianMultiReviewReceipt.mac(key,raw);
         need(Stage33NativeEventSpool.checkedEvent(raw,mac,key,scope,"admission").equals(id(1001)),"exact synthetic signed packet");
         need(Stage33NativeEventSpool.checkedEvent(raw,mac,key,scope,"guardian")==null,"wrong purpose");
+        for(String clock:List.of("4294967296","9223372036854775807","9223372036854775808","-1","1.0","1e3")){
+            var wire=new String(raw,StandardCharsets.US_ASCII).replace("\"observed\":110","\"observed\":"+clock).getBytes(StandardCharsets.US_ASCII);
+            boolean valid=clock.equals("4294967296")||clock.equals("9223372036854775807");
+            need((Stage33NativeEventSpool.checkedEvent(wire,GuardianMultiReviewReceipt.mac(key,wire),key,scope,"admission")!=null)==valid,"exact saved world clock "+clock);
+        }
         need(Stage33NativeEventSpool.checkedEvent(raw,"0".repeat(64),key,scope,"admission")==null,"wrong MAC");
         var other=new HashMap<>(scope);other.put("stage","0".repeat(64));
         need(Stage33NativeEventSpool.checkedEvent(raw,mac,key,other,"admission")==null,"wrong stage");

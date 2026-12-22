@@ -533,7 +533,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources+=sorted((HERE.parents[2]/'encounters'/'native_pair').glob('*.java'))
             bonds=wildlife/'bond'
             eq=HERE.parents[2]/'equipment'/'native'
-            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java')]
+            sources += [eq/n for n in ('NativeEquipmentEvidence.java','EquippedProfileFence.java','NativeEquippedBondProfile.java','EquippedProfileFenceTest.java','NativeReservedGuardianChest.java','NativeReservedGuardianChestTest.java','Stage33GearSlotProjection.java','Stage33GearSavedProjection.java','Stage33GearSlotProjectionTest.java','Stage33GearOperationReceipt.java','Stage33GearNativeWriter.java','Stage33GearOperationReceiptTest.java','Stage33GearCommand.java','Stage33GearCommandTest.java','Stage33GearOperationWire.java','Stage33GearOperationWireTest.java')]
             sources+=sorted((HERE.parents[2]/'qa'/'native'/'private_lifecycle').glob('*.java'))
             sources+=sorted((bonds/'root_policy').glob('*.java'))
             sources+=sorted((bonds/'root_policy'/'mixin').glob('*.java'))
@@ -1514,11 +1514,17 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['privatePracticeMountExclusionLive']=False
             warrior_transform['equippedProfileFenceOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.EquippedProfileFenceTest'],cwd=root,text=True,timeout=15).strip()
             gear_test=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33GearSlotProjectionTest'],cwd=root,text=True,timeout=60)
-            if 'PASS 96 native physical/virtual equipment custody' not in gear_test:raise ValueError('missing exact ten-slot gear fixture')
+            if 'PASS 99 native physical/virtual equipment custody' not in gear_test:raise ValueError('missing exact ten-slot gear fixture')
             warrior_transform['stage33TenSlotGearSavedNativeOffline']=gear_test.strip()
             gear_op=subprocess.check_output([java,'-Xmx260m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.equipment.Stage33GearOperationReceiptTest'],cwd=root,text=True,timeout=60)
             if 'PASS 15 exact Stage33 operation marker' not in gear_op:raise ValueError('missing exact native gear receipt fixture')
             warrior_transform['stage33GearReceiptAndWriterOffline']=gear_op.strip()
+            gear_command=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearCommandTest'],cwd=root,text=True,timeout=30)
+            if 'PASS 31 vanilla Brigadier gear command routes' not in gear_command:raise ValueError('missing exact gear command grammar')
+            warrior_transform['stage33GearCommandOffline']=gear_command.strip()
+            gear_wire=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.Stage33GearOperationWireTest'],cwd=root,text=True,timeout=30)
+            if 'f6c23b007fe71114c937ddb0437ec725de1e884d081c9bb999540031c690817e' not in gear_wire:raise ValueError('native gear wire differs from Python')
+            warrior_transform['stage33GearWireOffline']=gear_wire.strip()
             warrior_transform['stage33TenSlotGearMounted']=False
             warrior_transform['equippedProfileNativeReaderCompiled']=True
             warrior_transform['equippedProfileNativeObserved']=False
@@ -1818,6 +1824,20 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if happiny_writer.count('method_6025:')!=1 or happiny_writer.count('NativeSeelDivingRescue.exactHeal:')!=1:
                 raise ValueError('F074 native heal/readback drift')
             warrior_transform['happinyNativePatchMounted']=False
+            warrior_transform['houndourPackCueClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.HoundourPackCueWindowTest'],cwd=root,text=True,timeout=15).strip()
+            pack_observer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativePackCueObservation'],text=True,timeout=15)
+            if pack_observer.count('NativeWildDamageEvidence.observe:')!=2 or pack_observer.count('NativeWildDamageEvidence.settle:')!=1 or 'method_5643:' in pack_observer:
+                raise ValueError('F075 read-only native pre/post observer drift')
+            warrior_transform['houndourPackCueMounted']=False
+            warrior_transform['larvitarNativeBraceClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLarvitarBraceMaulTest'],cwd=root,text=True,timeout=15).strip()
+            larvitar_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeLarvitarBraceMaul'],text=True,timeout=15)
+            larvitar_debit=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
+                'origins.partybond.root.NativeLarvitarBraceDebit'],text=True,timeout=15)
+            if larvitar_writer.count('method_5643:')!=1 or larvitar_writer.count('NativeWildDamageEvidence.settle:')!=1 or 'LarvitarBraceBank.install:' not in larvitar_writer or 'NativeRaltsWardDebit.boundedReadback:' not in larvitar_debit:
+                raise ValueError('F076 native brace/maul/readback drift')
+            warrior_transform['larvitarNativeBraceMounted']=False
             warrior_transform['fuecocoChorusClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeFuecocoChorusTest'],cwd=root,text=True,timeout=15).strip()
             warrior_transform['fuecocoChorusCooldownOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.FuecocoChorusCooldownLedgerTest'],cwd=root,text=True,timeout=15).strip()
             fuecoco_writer=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-p','-c','-classpath',str(out),

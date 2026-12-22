@@ -83,7 +83,7 @@ def raster(top, colors, rx, rz, ownership):
     f=BytesIO();image.save(f,'PNG',compress_level=6)
     return b64encode(f.getvalue()).decode('ascii'),counts
 
-def build(old,new,client,routes,mask,out,authored=False):
+def build(old,new,client,routes,mask,out,authored=False,*,template_path=None,extra_data=None):
     selected=AUTHORED if authored else NEW
     markers=AUTHORED_ACCESS if authored else ACCESS
     expected={**EXPECTED,"new":AUTHORED_COUNTS} if authored else EXPECTED
@@ -123,7 +123,10 @@ def build(old,new,client,routes,mask,out,authored=False):
             max([x1]+[t['tile'][0]+511 for t in tiles]),max([z1]+[t['tile'][1]+511 for t in tiles])]
     data=dict(bounds=bounds,tiles=tiles,counts=counts,totals=totals,plan=plan,planBounds=plan_bounds,
               waypoints=rows,access=markers,authored=authored,sources={'old':OLD,'new':selected})
-    template=Path(__file__).with_suffix('.html').read_text()
+    if extra_data is not None:
+        if not isinstance(extra_data,dict) or data.keys() & extra_data.keys():raise ValueError('atlas extra data overwrites core geometry')
+        data.update(extra_data)
+    template=(Path(__file__).with_suffix('.html') if template_path is None else template_path).read_text()
     if template.count('__ORIGINS_DATA__')!=1:raise ValueError('Wrong atlas template')
     with out.open('x',encoding='utf-8') as f:
         f.write(template.replace('__ORIGINS_DATA__',json.dumps(data,separators=(',',':')).replace('</','<\\/')))

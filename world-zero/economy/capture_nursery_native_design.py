@@ -9,7 +9,7 @@ from argparse import ArgumentParser
 from pathlib import Path
 from io import BytesIO
 from zipfile import ZipFile
-import json
+import json,math
 from capture_ball_economy_review import (APR, RAW, GEOMETRY, COBBLEMON, REALMS,
   SURVEY, SURVEY_SHA, Review, Actual, PASSABLE, h, need, canon)
 LEAF='cobblemon:apricorn_leaves'
@@ -26,6 +26,7 @@ PINS={
 }
 def add(a,b):return tuple(x+y for x,y in zip(a,b))
 def state(name,**props):return {'Name':name,**({'Properties':props} if props else {})}
+def leaf(distance):return state(LEAF,distance=str(distance),persistent='true',waterlogged='false')
 def release(jar):
  need(h(jar)==COBBLEMON,'exact released Cobblemon block assets required')
  with ZipFile(BytesIO(jar)) as z:
@@ -39,7 +40,7 @@ def release(jar):
   need(leaves['variants']['']['model']=='cobblemon:block/apricorn_leaves' and set(log['variants'])=={'axis=x','axis=y','axis=z'},'native leaf/trunk assets')
   return {'releasedJar':COBBLEMON,'assetPins':PINS,'supportTag':'cobblemon:apricorn_leaves','stateAge':[0,1,2,3],'faces':list(DIRECTIONS.values()),'nativeRegistryLoaded':False}
 def footprint(n,realm,occupied,read):
- """Deterministic shrub. Fruit is at eye-accessible surveyed host+1; a native
+ """Deterministic shrub. Fruit is at eye-accessible surveyed host+1 (or +2 on a one-block upslope); a native
  leaf is exactly one block in crop's facing direction, itself over a trunk.
  Prefer the back side, then left/right only (no blocking the surveyed stance)."""
  host=tuple(n['host']);stance=tuple(n['stance'])
@@ -47,26 +48,40 @@ def footprint(n,realm,occupied,read):
   need(host not in occupied and read(host)=='minecraft:air','copper source occupied')
   return {host:state(ORE)},host,None
  need(n['resource']==APR,'unsupported nursery stock')
- fruit=add(host,(0,1,0));back=tuple(x-y for x,y in zip(host,stance))
+ back=tuple(x-y for x,y in zip(host,stance))
  choices=[back,(-back[2],0,back[0]),(back[2],0,-back[0])]
  passable=set(PASSABLE)|{'minecraft:air','minecraft:water','minecraft:brown_mushroom'}
- for face in choices:
-  support=add(fruit,face);root=add(support,(0,-1,0));earth=add(root,(0,-1,0));crown=add(support,(0,1,0))
-  base={fruit:state(APR,age='3',facing=DIRECTIONS[face]),support:state(LEAF),root:state(LOG,axis='y'),crown:state(LEAF)}
-  if any(p in occupied or read(p)!='minecraft:air' for p in base):continue
-  material=read(earth)
-  if material is None or material in passable:continue
-  # A compact asymmetric shrub crown, not a leaf cube masquerading as fruit.
-  # Articuno's crowns are low wind-pruned; Zapdos spreads sideways; Moltres
-  # leans inward to the sheltered trunk. Every optional cell independently checked.
-  side=(-face[2],0,face[0]) if realm!='Moltres' else (face[2],0,-face[0])
-  branch=add(crown,side)
-  if branch not in occupied and branch not in base and read(branch)=='minecraft:air':base[branch]=state(LEAF)
-  if realm=='Zapdos':
-   branch=add(support,tuple(-v for v in side))
-   if branch not in occupied and branch not in base and read(branch)=='minecraft:air':base[branch]=state(LEAF)
-  return base,fruit,support
+ for lift in (1,2):
+  fruit=add(host,(0,lift,0))
+  for face in choices:
+   support=add(fruit,face);root=add(support,(0,-1,0));earth=add(root,(0,-1,0));crown=add(support,(0,1,0))
+   base={fruit:state(APR,age='3',facing=DIRECTIONS[face]),support:leaf(1),root:state(LOG,axis='y'),crown:leaf(2)}
+   if any(p in occupied or read(p)!='minecraft:air' for p in base):continue
+   material=read(earth)
+   if material is None or material in passable:continue
+   # A compact asymmetric shrub crown, not a leaf cube masquerading as fruit.
+   # Articuno's crowns are low wind-pruned; Zapdos spreads sideways; Moltres
+   # leans inward to the sheltered trunk. Every optional cell independently checked.
+   side=(-face[2],0,face[0]) if realm!='Moltres' else (face[2],0,-face[0])
+   branch=add(crown,side)
+   if branch not in occupied and branch not in base and read(branch)=='minecraft:air':base[branch]=leaf(3)
+   if realm=='Zapdos':
+    branch=add(support,tuple(-v for v in side))
+    if branch not in occupied and branch not in base and read(branch)=='minecraft:air':base[branch]=leaf(2)
+   return base,fruit,support
  raise ValueError('no fully additive grounded shrub footprint at '+n['id'])
+
+def visible_cells(stance,target,fruit_face=None):
+ # Exact mature model's fruit body center: local y=6/16, attached side
+ # offset 5/16 from center. This is geometry-only, not native hitbox/client.
+ sx,sy,sz=stance;tx,ty,tz=target
+ eye=(sx+.5,sy+1.62,sz+.5);aim=(tx+.5,ty+.5,tz+.5)
+ if fruit_face is not None:
+  dx,_,dz=next(d for d,f in DIRECTIONS.items() if f==fruit_face)
+  aim=(tx+.5+dx*5/16,ty+6/16,tz+.5+dz*5/16)
+ cells={tuple(math.floor(a+(b-a)*i/128) for a,b in zip(eye,aim)) for i in range(129)}
+ cells.discard(target)
+ return eye,aim,sorted(cells)
 
 def plan(jar,geometry,survey):
  evidence=release(jar);review=Review(jar,geometry,survey)
@@ -90,15 +105,22 @@ def plan(jar,geometry,survey):
     need(not layout.keys()&cells.keys() and all(read(p)=='minecraft:air' for p in layout),'non-additive or overlapping nursery layout')
     cells.update(layout)
     need(len(cells)-old_count==len(layout),'native layout overlap')
+    face=layout[target].get('Properties',{}).get('facing')
+    eye,aim,ray=visible_cells(tuple(n['stance']),target,face)
+    need(all(read(p)=='minecraft:air' and p not in cells for p in ray),'actual fruit/ore eye ray blocked '+n['id'])
+    rootGround=None if support is None else add(support,(0,-2,0))
     nodes.append({'id':n['id'],'realm':realm,'materialOutput':n['resource'],'surveyHost':n['host'],'stance':n['stance'],
+      'eye':list(eye),'modelAim':list(aim),'rayAirCells':[list(p) for p in ray],
+      'rootGround':None if rootGround is None else {'at':list(rootGround),'material':read(rootGround)},
       'target':list(target),'support':None if support is None else list(support),'states':[{'at':list(p),'state':v} for p,v in sorted(layout.items())]})
  finally:g.z.close()
  need(len(nodes)==15 and sum(n['materialOutput']==APR for n in nodes)==12,'wrong 3-realm nursery census')
  result={'schema':'origins/capture-nursery-native-design/1','geometry':GEOMETRY,'survey':SURVEY_SHA,'release':evidence,
          'nodes':nodes,'addedPaletteCells':len(cells),'oldOccupiedChanges':0,'signedSurveyRoundTripEdges':review.cert,
-         'physicalAnvilWritten':False,'nativePaletteCodecVerified':False,'nativeWorldSupportTagVerified':False,
+         'oldSurveySupportHeadroomGuards':90,'rayGeometryChecked':15,'routeEnvelopeCells':len(occupied),'physicalAnvilWritten':False,'nativePaletteCodecVerified':False,'nativeWorldSupportTagVerified':False,
          'ordinaryVanillaHarvestSuppressed':False,'nativeHostMounted':False,'stockCreditAuthorized':False}
  return result
 if __name__=='__main__':
  p=ArgumentParser(description=__doc__);p.add_argument('jar',type=Path);p.add_argument('geometry',type=Path);p.add_argument('output',type=Path);a=p.parse_args()
- with a.output.open('xb') as f:f.write(canon(plan(a.jar.read_bytes(),a.geometry.read_bytes(),SURVEY.read_bytes()))+b'\n')
+ result=canon(plan(a.jar.read_bytes(),a.geometry.read_bytes(),SURVEY.read_bytes()))+b'\n'
+ with a.output.open('xb') as f:f.write(result)

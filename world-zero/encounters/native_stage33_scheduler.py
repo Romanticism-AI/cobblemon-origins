@@ -5,7 +5,7 @@ existing durable canonical reducer. The normal Scheduler public fixture methods
 remain unavailable, and this database cannot adopt a historical/fixture run.
 """
 from contextlib import contextmanager
-from hashlib import sha256
+from hashlib import sha256,md5
 import hmac,json,re,sqlite3,uuid,stat
 from pathlib import Path
 from scheduler import Scheduler,Participant,Proof,PHASES,SOURCES,milestone_links
@@ -20,6 +20,7 @@ LINKED_ROOTS='16e482d7599d200d833eb8bb106f7c49d66bfffe6b1ac1546b30923b9f0ef91c'
 DEPLOYMENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-DEPLOYMENT-V1'
 EVENT_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-EVENT-V1'
 MILESTONE_DOMAIN='ORIGINS-STAGE33-NATIVE-SCHEDULER-MILESTONE-V1'
+from stage33_return_routes import ROUTES,CATALOG_SHA,GEOMETRY_PROOF_SHA,valid_marks
 PURPOSE={'admit':'admission','prepare':'survey','test':'survey','combine':'survey','bind':'binding','guardian':'guardian','egg':'egg','return':'return','leave':'presence'}
 FAMILY={'admission','survey','binding','guardian','egg','return','presence'}
 REALMS={'articuno':'Articuno','zapdos':'Zapdos','moltres':'Moltres'}
@@ -30,6 +31,7 @@ CREATE TABLE IF NOT EXISTS native33_runs(run TEXT PRIMARY KEY,admission_event TE
 CREATE TABLE IF NOT EXISTS native33_binding(run TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE,guardian_entity TEXT NOT NULL UNIQUE,guardian_pokemon TEXT NOT NULL UNIQUE,support_entity TEXT UNIQUE,support_pokemon TEXT UNIQUE);
 CREATE TABLE IF NOT EXISTS native33_specimen_burn(id TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS native33_proof_burn(proof_sha TEXT PRIMARY KEY,event TEXT NOT NULL UNIQUE);
+CREATE TABLE IF NOT EXISTS native33_return_evidence(event TEXT PRIMARY KEY,run TEXT NOT NULL,actor TEXT NOT NULL,qualification TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,UNIQUE(run,actor));
 CREATE TABLE IF NOT EXISTS native33_events(event TEXT PRIMARY KEY,run TEXT NOT NULL,kind TEXT NOT NULL,proof_id TEXT UNIQUE,purpose TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,digest TEXT NOT NULL,result TEXT NOT NULL,approval_digest TEXT NOT NULL);
 """
 def canonical(v):return json.dumps(v,sort_keys=True,separators=(',',':'),ensure_ascii=True).encode('ascii')
@@ -44,7 +46,7 @@ def hashid(v):
     need(isinstance(v,str) and re.fullmatch('[0-9a-f]{64}',v) is not None,'canonical SHA256 required')
     return v
 def ticks(v):
-    need(type(v) is int and 0<=v<=2**31-1,'canonical saved time range required');return v
+    need(type(v) is int and 0<=v<=2**63-1,'canonical saved time range required');return v
 def signed(raw,mac,key,domain):
     need(isinstance(raw,bytes) and 0<len(raw)<=32768 and isinstance(key,bytes) and len(key)>=32 and isinstance(mac,str) and re.fullmatch('[0-9a-f]{64}',mac) is not None and hmac.compare_digest(hmac.digest(key,raw,'sha256').hex(),mac),'invalid independent authority signature')
     v=json.loads(raw)
@@ -184,12 +186,69 @@ class NativeStage33Scheduler(Scheduler):
     def _record_event(self,v,raw,mac,purpose,proof_id,result):
         self.db.execute('INSERT INTO native33_proof_burn VALUES(?,?)',(v['nativeProofSha'],v['event']))
         self.db.execute('INSERT INTO native33_events VALUES(?,?,?,?,?,?,?,?,?,?)',(v['event'],v['run'],v['kind'],proof_id,purpose,raw,mac,digest(raw),result,digest(self.approval)))
-    def ingest(self,raw,mac,purpose,now):
+    def _return_evidence(self,vpacket,raw,mac,now):
+        """Independently signed native path evidence; called inside the
+        same scheduler transaction as return application or retained readback."""
+        event=vpacket['event']
+        need(isinstance(raw,bytes) and 1<=len(raw)<=4096 and isinstance(mac,str) and re.fullmatch('[a-f0-9]{64}',mac) is not None and
+             hmac.compare_digest(hmac.digest(self.event_keys['return'],raw,'sha256').hex(),mac),'missing exact native return raw signature')
+        v=json.loads(raw)
+        need(isinstance(v,list) and len(v)==15 and canonical(v)==raw and digest(raw)==vpacket['nativeProofSha'],'changed native return proof')
+        domain,scope,run,site,catalog,geometry,permit,kind,qualification,qualified,roster_wire,role,marks,samples,trace=v
+        need(domain=='ORIGINS-STAGE33-NATIVE-RETURN-EVIDENCE-V1' and scope==vpacket['scope']==self.scope and run==vpacket['run'] and site in ROUTES and
+             catalog==CATALOG_SHA and geometry==GEOMETRY_PROOF_SHA and kind==ROUTES[site][0] and all(isinstance(x,str) and re.fullmatch('[0-9a-f]{64}',x) is not None and x!='0'*64 for x in (geometry,permit,trace)) and
+             len({catalog,geometry,permit,trace,vpacket['nativeProofSha'],scope['archive'],scope['stage'],scope['policy'],scope['packset']})==9,'wrong return route or independent provenance')
+        hexid(qualification)
+        need(qualification not in (scope['deployment'],scope['world'],run,event),'aliased terminal event')
+        roster=self._roster(run,now)
+        need(roster is not None and len(roster) in (1,2) and (kind!='egg' or len(roster)==2) and
+             roster_wire==[[p['actor'],p['session'],p['lead']] for p in roster] and type(role) is int and 1<=role<=len(roster),'wrong original return roster')
+        actor,session,_=roster_wire[role-1]
+        need((actor,session)==(vpacket['actor'],vpacket['session']) and vpacket['payload']=={'participant':actor} and
+             qualification not in {x for seat in roster_wire for x in seat},'return actor/session mismatch')
+        expected=uuid.UUID(bytes=md5(('ORIGINS-STAGE33-NATIVE-RETURN-V1\n'+run+'\n'+actor+'\n'+session+'\n'+qualification).encode('ascii'),usedforsecurity=False).digest(),version=3).hex
+        need(expected==event and valid_marks(site,marks,qualified,vpacket['observed']) and type(samples) is int and samples==marks[-1]-marks[0]+1,
+             'missing exact ordered, continuous native checkpoints')
+        need(self.db.execute('SELECT dungeon FROM runs WHERE id=?',(run,)).fetchone()==(site,),'wrong original native dungeon')
+        rows=self.db.execute('SELECT event,proof_id,purpose,raw,mac,digest,approval_digest FROM native33_events WHERE run=? AND kind=?',(run,kind)).fetchall()
+        need(len(rows)==1 and rows[0][0]==qualification and rows[0][2]==kind,'missing independent terminal qualification')
+        q,proof_id,purpose,data,signature,digest_saved,approval=rows[0]
+        need(digest(data)==digest_saved,'changed retained terminal evidence')
+        terminal=self._parse(data,signature,purpose,now,historical=True,approval_digest=approval)
+        need(terminal['run']==run and terminal['event']==q and terminal['kind']==kind and terminal['observed']==qualified and
+             terminal['payload']['participants']==[p['actor'] for p in roster] and self._participant(terminal,roster) and
+             self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(terminal['nativeProofSha'],)).fetchone()==(q,),'wrong original retained terminal proof')
+        proof=self._proof_from_event(terminal,roster)
+        need(proof_id==proof.event_id and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(proof_id,)).fetchone()==(run,digest(repr(proof).encode())),'missing canonical terminal reducer proof')
+        if kind=='guardian':need(self._binding_matches(run,terminal['payload'],roster),'lost original native guardian binding')
+        # Egg requires its own original verified guardian immediately in retained
+        # canonical lineage; an independent egg receipt alone is insufficient.
+        else:
+            prior=self.db.execute("SELECT event,proof_id,purpose,raw,mac,digest,approval_digest FROM native33_events WHERE run=? AND kind='guardian'",(run,)).fetchall()
+            need(len(prior)==1 and digest(prior[0][3])==prior[0][5],'missing original native guardian before egg')
+            ge,gp,gpurpose,graw,gmac,_,gapproval=prior[0]
+            g=self._parse(graw,gmac,gpurpose,now,historical=True,approval_digest=gapproval)
+            need(gpurpose=='guardian' and g['kind']=='guardian' and g['event']==ge and g['run']==run and g['observed']<=qualified and
+                 g['payload']['participants']==[p['actor'] for p in roster] and self._binding_matches(run,g['payload'],roster) and
+                 self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(g['nativeProofSha'],)).fetchone()==(ge,),'lost native guardian before egg')
+            gproof=self._proof_from_event(g,roster)
+            need(gp==gproof.event_id and self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(gp,)).fetchone()==(run,digest(repr(gproof).encode())),'lost guardian reducer proof')
+        return (vpacket['run'],vpacket['actor'],qualification,raw,mac,digest(raw))
+    def _retained_return(self,v,now):
+        row=self.db.execute('SELECT run,actor,qualification,raw,mac,digest FROM native33_return_evidence WHERE event=?',(v['event'],)).fetchone()
+        need(row is not None and row==self._return_evidence(v,row[3],row[4],now),'missing or changed durable native return evidence')
+        return row
+    def ingest(self,raw,mac,purpose,now,*,return_evidence=None):
         try:
             with self._verified_transaction():
                 need(self._deployment(now),'expired or changed deployment approval')
                 v=self._parse(raw,mac,purpose,now,historical=True);run=v['run'];payload=v['payload'];kind=v['kind'];t=v['observed']
                 existing=self.db.execute('SELECT run,kind,purpose,raw,mac,digest,result,proof_id,approval_digest FROM native33_events WHERE event=?',(v['event'],)).fetchone()
+                if kind=='return':
+                    need(isinstance(return_evidence,tuple) and len(return_evidence)==2,'native return requires signed raw path evidence')
+                    ret=self._return_evidence(v,*return_evidence,now)
+                    if existing:need(ret==self._retained_return(v,now),'changed exact native return retry')
+                else:need(return_evidence is None,'wrong purpose return evidence')
                 if existing:
                     need(existing[:6]==(run,kind,purpose,raw,mac,digest(raw)) and self._approved_at(existing[8],t) and self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone()==(v['event'],),'native event or approval conflict')
                     if existing[7] is not None:
@@ -262,6 +321,7 @@ class NativeStage33Scheduler(Scheduler):
                 else:raise ValueError('unknown canonical phase')
                 result=self._record_locked(proof,WORLD,now)
                 need(result in ('advanced','return-witnessed','complete'),'canonical reducer rejected or conflicting event')
+                if kind=='return':self.db.execute('INSERT INTO native33_return_evidence VALUES(?,?,?,?,?,?,?)',(v['event'],*ret))
                 self._record_event(v,raw,mac,purpose,event,result);return result
         except (ValueError,KeyError,TypeError,PermissionError,sqlite3.IntegrityError,sqlite3.OperationalError):return 'rejected'
     def _lineage(self,actor,dungeon,now):
@@ -278,6 +338,7 @@ class NativeStage33Scheduler(Scheduler):
             for identifier,kind,proof_id,purpose,raw,mac,stored,result,approval_digest in events:
                 v=self._parse(raw,mac,purpose,now,historical=True,approval_digest=approval_digest)
                 need(v['run']==run and v['event']==identifier and v['kind']==kind and digest(raw)==stored and self._participant(v,roster) and self.db.execute('SELECT event FROM native33_proof_burn WHERE proof_sha=?',(v['nativeProofSha'],)).fetchone()==(identifier,),'damaged native event provenance')
+                if kind=='return':self._retained_return(v,now)
                 if proof_id:
                     proofrow=self.db.execute('SELECT run,digest FROM proofs WHERE id=?',(proof_id,)).fetchone()
                     proof=self._proof_from_event(v,roster)

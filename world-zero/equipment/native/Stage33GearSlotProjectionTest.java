@@ -60,6 +60,12 @@ final class Stage33GearSlotProjectionTest {
             check(!Stage33GearSavedProjection.readback(saved(state,reg),state,slots[i],i+10,true,auth,reg));state=next;
         }
         check(Stage33GearSlotProjection.view(state,auth).size()==10&&state.virtual().size()==4);
+        Stage33GearSlotProjection.Authority revoked=(o,i)->{var t=titles.get(i);return t==null?null:new Stage33GearSlotProjection.Title(t.identity(),t.issued(),null,t.stage());};
+        check(Stage33GearSlotProjection.view(state,revoked).stream().noneMatch(Stage33GearSlotProjection.View::eligible));
+        var removed=Stage33GearSlotProjection.move(state,slots[5],15,false,revoked);
+        check(removed!=null&&removed.slot(slots[5]).method_7960());
+        check(Stage33GearSlotProjection.move(removed,slots[5],15,true,revoked)==null);
+
         var exact=saved(state,reg);check(Stage33GearSavedProjection.same(state,Stage33GearSavedProjection.read(exact,owner,reg)));
         var absent=exact.method_10553();absent.method_10562("fabric:attachments").method_10551(Stage33GearSlotProjection.ATTACHMENT);
         check(Stage33GearSavedProjection.read(absent,owner,reg)==null);

@@ -29,6 +29,11 @@ final class Stage33PairGuardianEventExporterTest {
         need(Stage33PairGuardianEventExporter.modes(List.of(changes.getFirst(),new GuardianMultiEvidence.DirectChange("heal","second","first","lifedew",1,10,14)),"attack","heal"),"positive direct ally heal plus attack");
         need(!Stage33PairGuardianEventExporter.modes(List.of(changes.getFirst(),new GuardianMultiEvidence.DirectChange("heal","second","second","lifedew",1,10,14)),"attack","heal"),"self heal invalid");
         need(Stage33PairGuardianEventExporter.openReviewed(false,null,null,null,scope,permitKey,raw,null,null,eventKey,null,null).isEmpty(),"no native mounted host");
+        for(String value:List.of("4294967296","9223372036854775808")){
+            var clock=v.clone();clock[20]=value;clock[21]=value.equals("4294967296")?"4294967396":"9223372036854775809";
+            var clockRaw=bytes(clock);
+            need((Stage33PairGuardianEventExporter.verify(permitKey,clockRaw,GuardianMultiReviewReceipt.mac(permitKey,clockRaw),scope,4294967310L)!=null)==value.equals("4294967296"),"exact signed 64-bit saved clock");
+        }
         // Synthetic cross-language transport fixture; no private Stage33Terminal fabricated.
         UUID battle=Stage33SoloGuardianEventExporter.uuid(id(405));
         var direct=List.of("ORIGINS-STAGE33-NATIVE-PAIR-DIRECT-HP-V1",new TreeMap<>(scope),p.run(),p.site(),id(405),id(13),id(19),id(402),id(404),

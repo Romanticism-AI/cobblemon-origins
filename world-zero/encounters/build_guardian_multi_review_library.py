@@ -19,9 +19,10 @@ CLASSES={
  'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiRoster','GuardianMultiSession',
  'GuardianMultiArena','GuardianMultiSeatAuthority','GuardianMultiSignedDraft','GuardianMultiReviewReceipt',
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
- 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter',
+ 'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter','Stage33ReturnPathWitness','Stage33ReturnEventExporter',
 }
 GEOMETRY={
+ 'stage33-native-return-geometry.json':'0fd512cc052e3d2961a01a84dd9c51080e6cb60d4319b3739157c1d6c28b45ed',
  'guardian_multi_arenas.json':'12b625dd9a0316b0df6951e2370f6325fb9bc5baa864c563f80ad787b52c0b4a',
  'guardian_multi_arenas-full-v1.json':'203e51274a980d9eb1eae04cf3972d30c0ff25159e654fe3e96513db7c492003',
  'guardian_multi_arenas-full-v3.json':'e88efcc9d7b8e63fe713923da12ec0dc3054a2c49f94c703d2a4d8966ba5a416',
@@ -62,9 +63,9 @@ def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     source_pins['fishing/native/settlement/compile_rebuilt_reference.py']=sha((ROOT/'fishing/native/settlement/compile_rebuilt_reference.py').read_bytes())
     source_pins['generated:GuardianLoadoutSpec.java']=sha(generated.read_bytes())
     source_pins['wildlife/native/late_guardian_stage_review_reader.py']=sha((ROOT/'wildlife/native/late_guardian_stage_review_reader.py').read_bytes())
-    for script in ('native_stage33_scheduler.py','native_stage33_event_spool.py','build_stage33_linked_root_identity.py','stage33-linked-root-identity.json'):
+    for script in ('native_stage33_scheduler.py','native_stage33_event_spool.py','stage33_return_routes.py','build_stage33_linked_root_identity.py','stage33-linked-root-identity.json'):
         source_pins['encounters/'+script]=sha((ROOT/'encounters'/script).read_bytes())
-    for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py'):
+    for name in ('build_31db_separate_guardian_scope.py','check_31db_existing_scenario_witnesses.py','verify_31db_stage_packset_installation.py','verify_stage33_return_geometry.py'):
         source_pins['encounters/native_pair/'+name]=sha((ROOT/'encounters/native_pair'/name).read_bytes())
 
     geometry_pins={}

@@ -16,7 +16,7 @@ import java.util.UUID;
 /** OFF F072–F076 world-save clock cooldown custody. One cooldown per owner/root/lane, not per specimen, not per JVM instance. */
 final class SouthernDirectCooldownLedger {
     private static final String MAGIC="ORIGINS_F072_F076_SOUTHERN_DIRECT_COOLDOWN_V1";
-    enum Lane { CHOMP(80), SCENT(80), CAUTERIZE(200), PEBBLE(80), CALL(140), BOLT(80), GRAVEL(80), PATCH(100), POUCH(280); final int cd; Lane(int cd){this.cd=cd;} }
+    enum Lane { CHOMP(80), SCENT(80), CAUTERIZE(200), PEBBLE(80), CALL(140), BOLT(80), GRAVEL(80), PATCH(100), POUCH(280), PACK_CUE(180), BRACE(160), MAUL(160); final int cd; Lane(int cd){this.cd=cd;} }
     record Reservation(UUID owner,UUID specimen,Lane lane,long accepted,long until){
         boolean valid(){return owner!=null&&specimen!=null&&!owner.equals(new UUID(0,0))&&!specimen.equals(new UUID(0,0))
             &&lane!=null&&accepted>=0&&accepted<=Long.MAX_VALUE-lane.cd&&until==accepted+lane.cd;}

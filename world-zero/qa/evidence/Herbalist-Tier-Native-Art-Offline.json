@@ -1,0 +1,75 @@
+{
+  "art": {
+    "rootweave_shears_16": {
+      "decision": "New optional curved bypass silhouette with open handles; resembles curved pliers at 1x. Retain previous candidate until independent review.",
+      "oldRGBA_SHA256": "97236f472fa64fac008ba74c8584e9e2968b1831451f458796b6f6bc1489f08e",
+      "opaque": 99,
+      "size": [
+        16,
+        16
+      ],
+      "spriteSHA256": "726595c02b80630d7e2f566fef7cb5a357da509d04db6f9ada4a1f261e266462"
+    },
+    "rootweave_shears_32": {
+      "decision": "Separately drawn curved edge and shorter hooked counter jaw, thicker root grips. Reads as secateurs better than prior generic X in enlarged view; exact held model needs separate congruence review; no replacement.",
+      "oldRGBA_SHA256": "a1c0a3f4633bb55ff5230fe5bedb786e65283752deb955931b0675c325f0eb04",
+      "opaque": 313,
+      "size": [
+        32,
+        32
+      ],
+      "spriteSHA256": "fa447ee1970b294a8d74385cc2e8c992cd9da6f6e913afbb57035daf1c34e82d"
+    },
+    "stormkeeper_shears_16": {
+      "decision": "New optional compact diagonal shears with clear paired loop voids. Keep previous art; held geometry may differ in jaw angle.",
+      "oldRGBA_SHA256": "fcdf9b2c6c52341df468b5260b3ee1a01be24b0bbe15621b1c7e45a2fee87346",
+      "opaque": 94,
+      "size": [
+        16,
+        16
+      ],
+      "spriteSHA256": "d7d4f1cff0c1b0a30cef6932421453f3d15e81a13ba58179162425f3d4cbd3cc"
+    }
+  },
+  "artifactsSHA256": {
+    "ORIGINS-Herbalist-Tier-Art-OFF.zip": "6de4454c942e467cb42b70800858945816cb678887c6c811e7aa9a9bf33b9c98",
+    "ORIGINS-Herbalist-Tier-Comparison.png": "a6842fdc4d96e1aeba028b30e00f855d8b7a7798b0c4c673ed71948d87ffa66c",
+    "ORIGINS-Herbalist-Tier-Originals.png": "883d7524edfdbaca3f21b4b1ffc284e19ea0e3efdb328619bde2793dd918d1bf"
+  },
+  "heldGeometryChanged": false,
+  "identities": {
+    "rootweave_shears": {
+      "carrier": "minecraft:shears",
+      "cmd": 423274,
+      "marker": "origins_herbalist_tier2:{realm:2,tier:2,issued:1b,owner:$(owner)}",
+      "name": "Rootweave Shears",
+      "scope": "private OFF owner-bound qualification only",
+      "tier": 2
+    },
+    "stormkeeper_shears": {
+      "carrier": "minecraft:shears",
+      "cmd": 423230,
+      "marker": "origins_realm_harvest:{realm:2,tier:1,tool:1b}",
+      "name": "Stormkeeper Shears",
+      "scope": "original Tier I",
+      "tier": 1
+    }
+  },
+  "issuedOrActivated": false,
+  "manualSHA256": "c71db5bf14ea9a8f0e3011ee5442e75bf4bb88a0dc3b8fc7f7e7c9611b497c58",
+  "nativeClientVerified": false,
+  "reviewOnly": true,
+  "schema": "origins/herbalist-tier-sprite-review/1",
+  "selectorChanged": false,
+  "sourceSHA256": {
+    "art/pixel_studio_tools_specimens.py": "cad1a208db32076fe2d2d56a6806721077ff576dc0a9d89f844ec83ee73e882c",
+    "art/rootweave-shears-review/pixels.json": "d82cfcd7c80609a2e92aade6cedafa483e6fcf74b31b32d5d76464e425c37888",
+    "art/starter_tool_sprites.py": "7850493a14012aa7c9056f16066b4e49629fc3cefe3c003dccde94d282ddb191",
+    "canonical_stormfern.py": "94333d29bb51e2599a0cb25f3c7305d186d932b5a5e4a22a0856a535268ad77b",
+    "realm_harvest.py": "e0960bc80a76f7df462182703718e16fe319838897a20cb7fd768c04ae42391f",
+    "wildlife/stormlee_herbalist_tier2.py": "5315b72532315811c9654cbdbd63ad17f53a119de26e5d054c71f30fdda95fe7"
+  },
+  "stockClientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "stockShearsSHA256": "63be8d8865a04be4109aaae4fbb5d5b94c573e0f9f52ba79b444660eefce33d8",
+  "targetedTests": 3
+}

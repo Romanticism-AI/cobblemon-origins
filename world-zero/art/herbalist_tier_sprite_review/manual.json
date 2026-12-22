@@ -1,0 +1,345 @@
+{
+  "schema": "origins/herbalist-tier-native-draft/1",
+  "reviewOnly": true,
+  "studies": [
+    {
+      "key": "stormkeeper_shears",
+      "name": "Stormkeeper Shears",
+      "tier": 1,
+      "size": 16,
+      "palette": {
+        "o": "2d3a3d",
+        "s": "435e58",
+        "m": "6d9888",
+        "l": "9cbda6",
+        "h": "d4ddc6",
+        "w": "876b46",
+        "b": "d0ad67"
+      },
+      "runs": [
+        [
+          11,
+          1,
+          "oo"
+        ],
+        [
+          10,
+          2,
+          "ohlo"
+        ],
+        [
+          9,
+          3,
+          "ohmso"
+        ],
+        [
+          8,
+          4,
+          "ohlmso"
+        ],
+        [
+          7,
+          5,
+          "ohmmso"
+        ],
+        [
+          7,
+          6,
+          "olmssooo"
+        ],
+        [
+          6,
+          7,
+          "olmsohlo"
+        ],
+        [
+          5,
+          8,
+          "olmsolso"
+        ],
+        [
+          4,
+          9,
+          "osowbsoo"
+        ],
+        [
+          3,
+          10,
+          "omlobbwoo"
+        ],
+        [
+          2,
+          11,
+          "om..om..mso"
+        ],
+        [
+          2,
+          12,
+          "os..os..mso"
+        ],
+        [
+          2,
+          13,
+          "omslmoolso"
+        ],
+        [
+          3,
+          14,
+          "ooo.ooo"
+        ]
+      ]
+    },
+    {
+      "key": "rootweave_shears",
+      "name": "Rootweave Shears",
+      "tier": 2,
+      "size": 16,
+      "palette": {
+        "o": "303d42",
+        "s": "52686d",
+        "m": "81999a",
+        "l": "b3c6c2",
+        "h": "e7e0cd",
+        "a": "765d42",
+        "w": "a58256",
+        "b": "d9bc83"
+      },
+      "runs": [
+        [
+          10,
+          1,
+          "ooo"
+        ],
+        [
+          8,
+          2,
+          "oohhlo"
+        ],
+        [
+          7,
+          3,
+          "ohlmso"
+        ],
+        [
+          6,
+          4,
+          "ohmso"
+        ],
+        [
+          6,
+          5,
+          "ohlso"
+        ],
+        [
+          6,
+          6,
+          "olmsso.oo"
+        ],
+        [
+          6,
+          7,
+          "omsssooho"
+        ],
+        [
+          6,
+          8,
+          "ossoobhlm"
+        ],
+        [
+          5,
+          9,
+          "owbbohlmso"
+        ],
+        [
+          4,
+          10,
+          "oaobboobso"
+        ],
+        [
+          3,
+          11,
+          "owao..owao"
+        ],
+        [
+          3,
+          12,
+          "owo....owo"
+        ],
+        [
+          2,
+          13,
+          "owao...owao"
+        ],
+        [
+          2,
+          14,
+          "ooo.....ooo"
+        ]
+      ]
+    },
+    {
+      "key": "rootweave_shears",
+      "name": "Rootweave Shears",
+      "tier": 2,
+      "size": 32,
+      "palette": {
+        "o": "303d42",
+        "s": "52686d",
+        "m": "81999a",
+        "l": "b3c6c2",
+        "h": "e7e0cd",
+        "a": "765d42",
+        "w": "a58256",
+        "b": "d9bc83",
+        "r": "49594d"
+      },
+      "runs": [
+        [
+          22,
+          2,
+          "ooo"
+        ],
+        [
+          19,
+          3,
+          "ooohhlo"
+        ],
+        [
+          17,
+          4,
+          "oohhhllmmo"
+        ],
+        [
+          15,
+          5,
+          "oohhhlllmmso"
+        ],
+        [
+          13,
+          6,
+          "oohhhlllmssoo"
+        ],
+        [
+          12,
+          7,
+          "ohhhlllmso..oo"
+        ],
+        [
+          11,
+          8,
+          "ohhhllmso"
+        ],
+        [
+          10,
+          9,
+          "ohhllmso"
+        ],
+        [
+          10,
+          10,
+          "ohllmso"
+        ],
+        [
+          10,
+          11,
+          "ollmmso.......oo"
+        ],
+        [
+          10,
+          12,
+          "olmmso......oohlo"
+        ],
+        [
+          10,
+          13,
+          "olmmsoo....ohlmso"
+        ],
+        [
+          10,
+          14,
+          "ommssoo...ohlmso"
+        ],
+        [
+          11,
+          15,
+          "omssso..ohlmso"
+        ],
+        [
+          12,
+          16,
+          "omssobohlmso"
+        ],
+        [
+          11,
+          17,
+          "owbsoohohlmso"
+        ],
+        [
+          10,
+          18,
+          "owabsbbblmso"
+        ],
+        [
+          9,
+          19,
+          "owabobbblso"
+        ],
+        [
+          8,
+          20,
+          "owabooobbsso"
+        ],
+        [
+          7,
+          21,
+          "owaboo.owabso"
+        ],
+        [
+          6,
+          22,
+          "owaao....owabo"
+        ],
+        [
+          6,
+          23,
+          "owabo.....owabo"
+        ],
+        [
+          5,
+          24,
+          "owwbao.......owwbao"
+        ],
+        [
+          5,
+          25,
+          "owbwao........owbwao"
+        ],
+        [
+          4,
+          26,
+          "owwbao.........owwbao"
+        ],
+        [
+          4,
+          27,
+          "owbwaoo.........owbwao"
+        ],
+        [
+          3,
+          28,
+          "owwbaoo..........owwbao"
+        ],
+        [
+          3,
+          29,
+          "owabao..........owabao"
+        ],
+        [
+          4,
+          30,
+          "oooo..............oooo"
+        ]
+      ]
+    }
+  ]
+}

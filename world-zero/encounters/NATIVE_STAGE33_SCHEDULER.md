@@ -100,3 +100,52 @@ the exact staged run. The Java/Python transport tests use synthetic
 encoded evidence, not a live pair capability. Two independent returns
 are required for the resulting regional milestone. No real stage signer,
 host registration, real battle, faction grant or inventory is provided.
+
+The independent return exporter retains one original native seat across
+all observed checkpoints, not a generic guardian victory or a current
+replacement connection. Four lower-tier sites use the original controller exit followed by the
+independent exterior dry contact. Reedglass and Fulgar require their
+interior combine/guardian witness followed by the controller exit,
+so the route never forces an artificial retreat back into the dungeon;
+for capstones every original ordered egress pad after the separately
+verified egg is necessary. The 30-pad nine-site catalog is exact and
+separate from the prior world proof, and its source verifier checks the
+full raw Stage33/physical archive, unchanged region hashes, 90 native
+support/headroom cells, reciprocal dry edges, and independent sealed
+egress for all three capstones. The authored Ashen proof and sparse job
+are independently pinned. Source reconstruction recovered those exact inputs and verified all
+9 dungeons in cb094 geometry: 90 native cells and reciprocal routes
+1/15/1/1/12/1/172/70/146 edges. Exact proof 0fd512cc052e…
+is mandatory in both native permit and Python ingress. The synthetic
+shape fixture cannot satisfy the actual proof hash.
+
+The OFF exporter requires a purpose-specific permit, a different return
+event key and deployment key, actual original player/listener/channel/
+world references plus vanilla native death statistic, unchanged current
+authenticated dedicated online adventure-mode session, loaded dry
+positions and exact support at witnessed pads. Each route observes every
+native saved tick from first to last checkpoint, rejects skipped ticks,
+large motion, flight/vehicles, wet/unknown chunks, wrong position or
+replaced native session, and freezes the immutable per-seat movement
+digest only at the final exact pad. An off-thread worker writes the
+separately signed raw return evidence before the exact event file;
+packet loss permits only the same-byte retry. No native host, task,
+signing keys or runtime registration is supplied.
+
+The return transport independently checks the exact preserved original
+ordered actor/session/lead roster, checkpoint tick sequence and minimum
+displacement bound, same-run canonical qualification event, signed
+guardian binding, and, for capstones, both original guardian and egg
+receipts in the reducer before ingress. One already-returned actor can
+leave independently before the second returns, without reassigning or
+replacing either original seat. Direct generic signed returns now refuse without the independently
+signed raw route receipt. The same SQLite write transaction retains it
+under an exact event and unique original actor/run, and both repeated
+ingress and regional milestone lineage revalidate the original receipt,
+qualification and canonical proof after restart. Source fixtures use
+explicit synthetic signed path evidence with plausible checkpoint
+time spans, never bypassing the non-fixture gate. Native saved world
+clocks retain their full nonnegative signed 64-bit range in Java and
+SQLite, without truncating to a process-local or 32-bit integer. The cross-language test uses synthetic events and pure
+synthetic path samples only, not authenticated native observations. No
+rewards, inventory, faction boons or automatic clear are supplied.

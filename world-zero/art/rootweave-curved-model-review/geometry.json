@@ -1,0 +1,616 @@
+{
+  "schema": "origins/rootweave-curved-native-model/1",
+  "identity": {
+    "carrier": "minecraft:shears",
+    "cmd": 423274,
+    "name": "Rootweave Shears",
+    "qualificationOnly": true
+  },
+  "parts": [
+    [
+      "Cutting arm heel",
+      "Long bypass blade",
+      "steel",
+      [
+        7.45,
+        7.8,
+        7.55
+      ],
+      [
+        1.8,
+        2.45,
+        0.68
+      ],
+      22.5
+    ],
+    [
+      "Curved basal spine",
+      "Long bypass blade",
+      "steel",
+      [
+        6.75,
+        9.35,
+        7.53
+      ],
+      [
+        1.63,
+        2.45,
+        0.68
+      ],
+      0
+    ],
+    [
+      "Heavy curved belly",
+      "Long bypass blade",
+      "steel",
+      [
+        6.88,
+        10.95,
+        7.51
+      ],
+      [
+        1.85,
+        2.27,
+        0.68
+      ],
+      -22.5
+    ],
+    [
+      "Swept upper blade",
+      "Long bypass blade",
+      "steel",
+      [
+        7.78,
+        12.25,
+        7.48
+      ],
+      [
+        1.72,
+        2.3,
+        0.66
+      ],
+      -45
+    ],
+    [
+      "Broad distal sweep",
+      "Long bypass blade",
+      "steel",
+      [
+        9.22,
+        13.4,
+        7.49
+      ],
+      [
+        1.45,
+        2.6,
+        0.62
+      ],
+      -45
+    ],
+    [
+      "Bent narrow crown",
+      "Long bypass blade",
+      "steel",
+      [
+        10.8,
+        14.1,
+        7.48
+      ],
+      [
+        1.15,
+        2.34,
+        0.57
+      ],
+      -45
+    ],
+    [
+      "Keen blade taper",
+      "Long bypass blade",
+      "edge",
+      [
+        11.89,
+        14.27,
+        7.465
+      ],
+      [
+        0.85,
+        1.52,
+        0.43
+      ],
+      -45
+    ],
+    [
+      "Fine forward tip",
+      "Long bypass blade",
+      "edge",
+      [
+        12.47,
+        14.84,
+        7.46
+      ],
+      [
+        0.48,
+        1.07,
+        0.35
+      ],
+      -45
+    ],
+    [
+      "Inner belly bevel",
+      "Long bypass blade",
+      "edge",
+      [
+        7.45,
+        10.55,
+        7.2
+      ],
+      [
+        0.64,
+        2.1,
+        0.25
+      ],
+      -22.5
+    ],
+    [
+      "Continuous inner bevel",
+      "Long bypass blade",
+      "edge",
+      [
+        8.15,
+        11.96,
+        7.19
+      ],
+      [
+        0.56,
+        2.13,
+        0.24
+      ],
+      -45
+    ],
+    [
+      "Bright distal cutting edge",
+      "Long bypass blade",
+      "edge",
+      [
+        9.51,
+        13.0,
+        7.18
+      ],
+      [
+        0.48,
+        2.3,
+        0.25
+      ],
+      -45
+    ],
+    [
+      "Counter arm hinge heel",
+      "Short counter jaw",
+      "slate",
+      [
+        8.2,
+        7.75,
+        8.27
+      ],
+      [
+        1.7,
+        2.12,
+        0.64
+      ],
+      -22.5
+    ],
+    [
+      "Counter jaw shoulder",
+      "Short counter jaw",
+      "slate",
+      [
+        9.2,
+        9.0,
+        8.3
+      ],
+      [
+        1.55,
+        2.05,
+        0.66
+      ],
+      -45
+    ],
+    [
+      "Hooked anvil back",
+      "Short counter jaw",
+      "steel",
+      [
+        10.45,
+        10.05,
+        8.29
+      ],
+      [
+        1.38,
+        2.15,
+        0.61
+      ],
+      -45
+    ],
+    [
+      "Counter hooked nose",
+      "Short counter jaw",
+      "steel",
+      [
+        11.65,
+        10.94,
+        8.29
+      ],
+      [
+        1.15,
+        1.7,
+        0.54
+      ],
+      -45
+    ],
+    [
+      "Inward contact tip",
+      "Short counter jaw",
+      "edge",
+      [
+        12.18,
+        11.43,
+        8.27
+      ],
+      [
+        0.56,
+        1.12,
+        0.43
+      ],
+      -22.5
+    ],
+    [
+      "Counter contact edge",
+      "Short counter jaw",
+      "edge",
+      [
+        10.62,
+        10.45,
+        8.0
+      ],
+      [
+        0.48,
+        1.9,
+        0.26
+      ],
+      -45
+    ],
+    [
+      "Left forged tang",
+      "Root grips",
+      "slate",
+      [
+        6.72,
+        5.9,
+        8.23
+      ],
+      [
+        1.2,
+        3.4,
+        0.68
+      ],
+      -45
+    ],
+    [
+      "Left thumb root grip",
+      "Root grips",
+      "root",
+      [
+        4.9,
+        4.0,
+        8.23
+      ],
+      [
+        1.78,
+        3.7,
+        1.06
+      ],
+      -45
+    ],
+    [
+      "Left angled handle end",
+      "Root grips",
+      "root",
+      [
+        3.65,
+        2.47,
+        8.23
+      ],
+      [
+        1.83,
+        1.96,
+        1.15
+      ],
+      -22.5
+    ],
+    [
+      "Left dark heel cap",
+      "Root grips",
+      "bark",
+      [
+        3.52,
+        1.73,
+        8.24
+      ],
+      [
+        1.78,
+        0.64,
+        1.11
+      ],
+      -22.5
+    ],
+    [
+      "Left copper collar",
+      "Root grips",
+      "bronze",
+      [
+        5.86,
+        5.25,
+        8.27
+      ],
+      [
+        1.86,
+        0.63,
+        1.1
+      ],
+      -45
+    ],
+    [
+      "Right forged tang",
+      "Root grips",
+      "slate",
+      [
+        8.91,
+        5.91,
+        7.565
+      ],
+      [
+        1.2,
+        3.25,
+        0.66
+      ],
+      22.5
+    ],
+    [
+      "Right thumb root grip",
+      "Root grips",
+      "root",
+      [
+        10.1,
+        3.93,
+        7.54
+      ],
+      [
+        1.72,
+        3.62,
+        1.13
+      ],
+      22.5
+    ],
+    [
+      "Right swept heel",
+      "Root grips",
+      "root",
+      [
+        11.13,
+        2.1,
+        7.54
+      ],
+      [
+        1.92,
+        1.9,
+        1.14
+      ],
+      45
+    ],
+    [
+      "Right dark heel cap",
+      "Root grips",
+      "bark",
+      [
+        11.68,
+        1.62,
+        7.55
+      ],
+      [
+        1.9,
+        0.65,
+        1.09
+      ],
+      45
+    ],
+    [
+      "Right copper collar",
+      "Root grips",
+      "bronze",
+      [
+        9.35,
+        5.19,
+        7.55
+      ],
+      [
+        1.8,
+        0.64,
+        1.13
+      ],
+      22.5
+    ],
+    [
+      "Bronze central spindle",
+      "Pivot",
+      "bronze",
+      [
+        7.84,
+        7.56,
+        7.91
+      ],
+      [
+        1.95,
+        1.95,
+        1.38
+      ],
+      0
+    ],
+    [
+      "Front fitted washer",
+      "Pivot",
+      "slate",
+      [
+        7.84,
+        7.56,
+        7.16
+      ],
+      [
+        1.52,
+        1.52,
+        0.24
+      ],
+      0
+    ],
+    [
+      "Front rivet head",
+      "Pivot",
+      "bronze",
+      [
+        7.84,
+        7.56,
+        7.04
+      ],
+      [
+        0.92,
+        0.92,
+        0.23
+      ],
+      0
+    ],
+    [
+      "Rear fitted washer",
+      "Pivot",
+      "slate",
+      [
+        7.84,
+        7.56,
+        8.65
+      ],
+      [
+        1.42,
+        1.42,
+        0.23
+      ],
+      0
+    ],
+    [
+      "Rear rivet head",
+      "Pivot",
+      "bronze",
+      [
+        7.84,
+        7.56,
+        8.78
+      ],
+      [
+        0.87,
+        0.87,
+        0.22
+      ],
+      0
+    ]
+  ],
+  "poses": {
+    "gui": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      1
+    ],
+    "fixed": [
+      [
+        0,
+        180,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ],
+      0.82
+    ],
+    "ground": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0
+      ],
+      0.59
+    ],
+    "firstperson_righthand": [
+      [
+        10,
+        -25,
+        35
+      ],
+      [
+        0.5,
+        1.2,
+        0
+      ],
+      0.76
+    ],
+    "firstperson_lefthand": [
+      [
+        10,
+        25,
+        -35
+      ],
+      [
+        -0.5,
+        1.2,
+        0
+      ],
+      0.76
+    ],
+    "thirdperson_righthand": [
+      [
+        5,
+        -27,
+        18
+      ],
+      [
+        0,
+        1.75,
+        0
+      ],
+      0.68
+    ],
+    "thirdperson_lefthand": [
+      [
+        5,
+        27,
+        -18
+      ],
+      [
+        0,
+        1.75,
+        0
+      ],
+      0.68
+    ]
+  }
+}

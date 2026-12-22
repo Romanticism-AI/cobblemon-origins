@@ -27,7 +27,7 @@ final class Stage33GearSlotProjection {
     record Identity(UUID owner,UUID instance,String item,String kind,String family,String species,int grade,long epoch){}
     record Title(Identity identity,class_1799 issued,String affinitySha,String stage){}
     interface Authority { Title read(UUID owner,UUID instance); }
-    record View(Slot slot,Identity identity){}
+    record View(Slot slot,Identity identity,boolean eligible){}
     private record Location(int index,Slot virtualSlot){}
     private static boolean uuid(UUID u){return u!=null&&(u.getMostSignificantBits()!=0||u.getLeastSignificantBits()!=0);}
     private static boolean hash(String x){return x!=null&&x.matches("[a-f0-9]{64}")&&!x.equals("0".repeat(64));}
@@ -92,14 +92,14 @@ final class Stage33GearSlotProjection {
         }
         return seen;
     }
-    private static Title verified(Snapshot s,Slot slot,class_1799 stack,Authority authority){
+    private static Title custody(Snapshot s,Slot slot,class_1799 stack,Authority authority){
         var id=identity(stack);if(id==null||authority==null||!s.owner.equals(id.owner)||!fits(slot,id,stack))return null;
         var first=authority.read(id.owner,id.instance);if(!matches(first,id,stack))return null;
         var second=authority.read(id.owner,id.instance);
-        return matches(second,id,stack)&&first.affinitySha.equals(second.affinitySha)?second:null;
+        return matches(second,id,stack)&&Objects.equals(first.affinitySha,second.affinitySha)?second:null;
     }
     private static boolean matches(Title t,Identity id,class_1799 stack){
-        return t!=null&&id.equals(t.identity)&&STAGE.equals(t.stage)&&hash(t.affinitySha)&&id.equals(identity(t.issued))&&same(t.issued,stack);
+        return t!=null&&id.equals(t.identity)&&STAGE.equals(t.stage)&&(t.affinitySha==null||hash(t.affinitySha))&&id.equals(identity(t.issued))&&same(t.issued,stack);
     }
     static List<View> view(Snapshot s,Authority authority){
         if(s==null||unique(s)==null)return null;var out=new ArrayList<View>();
@@ -107,7 +107,7 @@ final class Stage33GearSlotProjection {
             var stack=s.raw(slot);if(stack.method_7960()||!marked(stack))continue;
             var id=identity(stack);if(id==null)return null;
             if((slot==Slot.WEAPON||slot==Slot.SHIELD)&&!slot.kind.equals(id.kind))continue;
-            var t=verified(s,slot,stack,authority);if(t==null)return null;out.add(new View(slot,t.identity));
+            var t=custody(s,slot,stack,authority);if(t==null)return null;out.add(new View(slot,t.identity,hash(t.affinitySha)));
         }
         return List.copyOf(out);
     }
@@ -117,7 +117,9 @@ final class Stage33GearSlotProjection {
         if(!slot.virtual()&&slot.physical(s.selected)==bagIndex)return null;
         var source=equip?s.inventory[bagIndex]:s.raw(slot);
         var dest=equip?s.raw(slot):s.inventory[bagIndex];
-        if(source.method_7960()||!dest.method_7960()||verified(s,slot,source,authority)==null)return null;
+        if(source.method_7960()||!dest.method_7960())return null;
+        var title=custody(s,slot,source,authority);
+        if(title==null||equip&&!hash(title.affinitySha))return null;
         var before=unique(s);var id=identity(source);
         if(before==null||id==null||!before.containsKey(id.instance))return null;
         var cells=s.inventory.clone();var virtual=new EnumMap<>(s.virtual);

@@ -65,8 +65,8 @@ final class Stage33NativeEventSpool implements AutoCloseable {
                 !v.get("nativeProofSha").getAsString().matches("[0-9a-f]{64}"))return null;
             for(var e:scope.entrySet())if(!v.getAsJsonObject("scope").get(e.getKey()).getAsString().equals(e.getValue()))return null;
             var ids=List.of(v.get("run").getAsString(),v.get("event").getAsString(),v.get("actor").getAsString(),v.get("session").getAsString());
-            if(ids.stream().anyMatch(x->!id(x))||new HashSet<>(ids).size()!=4||!v.get("observed").toString().matches("0|[1-9][0-9]{0,9}")||
-                v.get("observed").getAsLong()>Integer.MAX_VALUE)return null;
+            if(ids.stream().anyMatch(x->!id(x))||new HashSet<>(ids).size()!=4||!v.get("observed").toString().matches("0|[1-9][0-9]{0,18}")||
+                Long.parseLong(v.get("observed").toString())<0)return null;
             return ids.get(1);
         }catch(RuntimeException|LinkageError denied){return null;}
     }
