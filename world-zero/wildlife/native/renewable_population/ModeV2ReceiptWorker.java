@@ -164,6 +164,22 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
         if(x instanceof ModeOrdinaryNativeSaveBoundary.FlushToken p)return p.receiptFields();
         return null;
     }
+    /** Only repeated persistence observations may evict superseded transport
+     * cache objects. Immutable receipt bytes already published remain on disk.
+     * No paid debit, preview, outcome, ACK, removal or other kind is evicted. */
+    static boolean supersedesPersistence(Object newer,Object older){
+        if(newer==older||newer==null||older==null||newer.getClass()!=older.getClass())return false;
+        boolean store=newer instanceof ModeCaptureOnlineStoreWitness.Token;
+        if(!store&&!(newer instanceof ModeCaptureNativeSaveBoundary.FlushToken)&&!(newer instanceof ModeOrdinaryNativeSaveBoundary.FlushToken))return false;
+        return supersedesPersistenceFields(fieldsOf(newer),fieldsOf(older),store);
+    }
+    static boolean supersedesPersistenceFields(Map<String,Object> newer,Map<String,Object> older,boolean store){
+        if(newer==null||older==null)return false;
+        var ids=store?List.of("scope","slot","generation","entity","pokemon","actor","session","terminalSerial","terminalTick","store"):List.of("slot","generation","entity","pokemon","terminal_serial","terminal_tick","reason","boot");
+        for(String key:ids)if(newer.get(key)==null||!Objects.equals(newer.get(key),older.get(key)))return false;
+        String tick=store?"queuedTick":"saved_tick";
+        return newer.get(tick) instanceof Number n&&older.get(tick) instanceof Number o&&n.longValue()>=o.longValue();
+    }
     public void forget(Object x){if(x!=null){durable.remove(x);submitted.remove(x);evidenceOnly.remove(x);}}
     private boolean submit(Work w){
         if(closed.get()||poisoned.get())return false;
@@ -302,7 +318,7 @@ public final class ModeV2ReceiptWorker implements AutoCloseable {
         try{
             while(!closed.get()||!queue.isEmpty()){
                 Work w=queue.poll(20,TimeUnit.MILLISECONDS);
-                if(w!=null&&submitted.containsKey(w.token)){var p=publish(w);if(p==null){if(evidenceOnly.size()>=300)throw new IOException("bounded evidence cache");evidenceOnly.add(w.token);submitted.remove(w.token);}else pending.put(w.token,p);}
+                if(w!=null&&submitted.containsKey(w.token)){var p=publish(w);if(p==null){evidenceOnly.removeIf(old->supersedesPersistence(w.token,old));if(evidenceOnly.size()>=300)throw new IOException("bounded evidence cache");evidenceOnly.add(w.token);submitted.remove(w.token);}else pending.put(w.token,p);}
                 for(var it=pending.entrySet().iterator();it.hasNext();){
                     var entry=it.next();if(!submitted.containsKey(entry.getKey())){it.remove();continue;}
                     var ack=readAck(entry.getValue());if(ack!=null){

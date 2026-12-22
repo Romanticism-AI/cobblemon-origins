@@ -29,7 +29,7 @@ public final class PrivateCombatInputSchedulerTest{
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==(k.background()?State.ARMED_BACKGROUND:State.CONSUMED));
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==State.REPLAY&&sink.finish==1);
         }
-        ok(southern==62&&backgrounds==9);
+        ok(southern==65&&backgrounds==10);
         var falseArm=Skill.SOUTH_CHOMP;var falsescope=scope(falseArm);var falser=req(falseArm);var falseSink=new Sink(falseArm);var falseEngine=new PrivateCombatInputScheduler(true);
         var falseCue=falseEngine.stage(falsescope,falser,falseSink,1).cue();ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.START,1)==State.STARTED);
         falseSink.last=Effect.ARMED_BACKGROUND;ok(falseEngine.dispatch(falseCue,falsescope,falser,Phase.FINISH,falseCue.due())==State.UNKNOWN);

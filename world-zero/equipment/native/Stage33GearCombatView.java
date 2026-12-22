@@ -12,6 +12,7 @@ public final class Stage33GearCombatView {
  private static final Map<String,Integer> CAPS=Map.ofEntries(Map.entry("power",1200),Map.entry("max_health",1200),Map.entry("damage_reduction",840),Map.entry("recovery",400),Map.entry("spirit",1200),Map.entry("movement",500),Map.entry("guard_recovery",500),Map.entry("healing",1200),Map.entry("resource_capacity",1200),Map.entry("aim",900));
  interface Authority{
   Admission current(class_3218 w,class_3222 p,long tick);
+  default Stage33BasicVisualStackFactory.Seat visualSeat(Admission a){return null;}
   /** Exact settled slot binding HMAC/receipt digest at the same native profile.
    * Must recheck owner/instance/epoch, title fingerprint, role and required level. */
   String bound(Admission a,Stage33GearSlotProjection.Slot slot,Stage33GearSlotProjection.Identity identity);
@@ -27,12 +28,15 @@ public final class Stage33GearCombatView {
   public Map<String,Object> earnedFields(){return profile.fields();}
   public Long project(class_3218 w,class_3222 p,long now,Action action,long amount,boolean independentlyMatchingElement,long missingHp){return sameActor(w,p,now)?arithmetic(stats,action,amount,independentlyMatchingElement,missingHp):null;}
  }
- private final Authority host;private final Stage33BasicNativeGear.Index book;private final SecretKey key;private final AttachmentType<Map<String,class_1799>> type;
- private Stage33GearCombatView(Authority a,Stage33BasicNativeGear.Index b,SecretKey k,AttachmentType<Map<String,class_1799>> t){host=a;book=b;key=k;type=t;}
+ private final boolean visualOnly;private final Authority host;private final Stage33BasicNativeGear.Index book;private final SecretKey key;private final AttachmentType<Map<String,class_1799>> type;
+ private Stage33GearCombatView(Authority a,Stage33BasicNativeGear.Index b,SecretKey k,AttachmentType<Map<String,class_1799>> t,boolean visualOnly){host=a;book=b;key=k;type=t;this.visualOnly=visualOnly;}
  static Stage33GearCombatView candidate(boolean on,Authority a,Stage33BasicNativeGear.Index b,SecretKey k,AttachmentType<Map<String,class_1799>> t){
-  if(!on)return new Stage33GearCombatView(null,null,null,null);
+  return candidate(on,a,b,k,t,false);
+ }
+ static Stage33GearCombatView candidate(boolean on,Authority a,Stage33BasicNativeGear.Index b,SecretKey k,AttachmentType<Map<String,class_1799>> t,boolean visualOnly){
+  if(!on)return new Stage33GearCombatView(null,null,null,null,visualOnly);
   if(a==null||b==null||k==null||!"HmacSHA256".equals(k.getAlgorithm())||k.getEncoded()==null||k.getEncoded().length!=32||Arrays.equals(k.getEncoded(),new byte[32])||!Stage33GearNativeWriter.gearDescriptor(t))throw new IllegalArgumentException("exact equipped ordinary title/profile authority");
-  return new Stage33GearCombatView(a,b,k,t);
+  return new Stage33GearCombatView(a,b,k,t,visualOnly);
  }
  private static boolean hash(String s){return s!=null&&s.matches("[a-f0-9]{64}")&&!s.equals("0".repeat(64));}
  private static boolean live(class_3218 w,class_3222 p,long t){
@@ -64,15 +68,20 @@ public final class Stage33GearCombatView {
   }
   return Map.copyOf(result);
  }
+ private Map<String,Integer> projection(class_3218 w,class_3222 p,Admission a,Stage33GearSlotProjection.Snapshot s,String role,int level){
+  if(!visualOnly)return Stage33BasicNativeGear.project(book,s,a.titles,role,level,key);
+  var seat=host.visualSeat(a);var session=p.method_45163().comp_1085();
+  return seat!=null&&seat.matches(p.method_5667(),session,w.method_30349())?Stage33BasicNativeGear.projectVisual(book,s,a.titles,role,level,key,seat):null;
+ }
  public Verified exact(class_3218 w,class_3222 p,long tick){
   if(host==null||!live(w,p,tick))return null;
   try{
    var a=host.current(w,p,tick);if(!profile(a,w,p,tick))return null;
    var before=snapshot(p);if(before==null)return null;var b1=bindings(a,before);if(b1==null)return null;
    int i=a.profile.role(),lv=a.profile.level();
-   var first=Stage33BasicNativeGear.project(book,before,a.titles,ROLES.get(i-1),lv,key);
+   var first=projection(w,p,a,before,ROLES.get(i-1),lv);
    var after=snapshot(p);var b=host.current(w,p,tick);if(first==null||!same(a,b)||!profile(b,w,p,tick)||!Stage33GearSavedProjection.same(before,after)||!b1.equals(bindings(b,after)))return null;
-   var second=Stage33BasicNativeGear.project(book,after,b.titles,ROLES.get(i-1),lv,key);
+   var second=projection(w,p,b,after,ROLES.get(i-1),lv);
    return first.equals(second)&&valid(first)&&live(w,p,tick)?new Verified(this,w,p,a.nativeSession,tick,first,a.profile,after,b1):null;
   }catch(RuntimeException|LinkageError refused){return null;}
  }

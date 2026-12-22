@@ -122,6 +122,31 @@ def retire_online_from_spool(pop,slot,generation,root,receipt_root,manifest,mani
         opaque=OnlineRetirement(OutcomeEnvelope(hmac.digest(retirement_key,native_canonical([OUTCOME,kind,sc,e]),'sha256')),x)
         return pop.confirm_online_capture_absence(slot,generation,UUID(hex=g['entity']),UUID(hex=g['pokemon']),now,f['saved_tick'],storage,proof,absence,opaque)
 
+def compact_retired_audit(pop,term,output,manifest,manifest_tag,flush,followups,due,retirement_key,expected_kind):
+    """Keep actual signed manifest/terminal audit, remove ONLY our duplicate live export.
+    The independently read actual world and immutable native receipts are never altered.
+    A crash/failure before durable compact audit leaves the accepted full export intact.
+    """
+    import shutil
+    require(type(output) is type(Path()) and output.is_absolute() and output.resolve(strict=True)==output and output.name=='world' and stat.S_IMODE(output.stat().st_mode)==0o700 and output.stat().st_uid==os.geteuid(),'own private temporary accepted export required')
+    parent=output.parent;snapshot=output.stat();need((parent/'manifest.json').read_bytes()==manifest and (parent/'manifest.hmac').read_bytes()==manifest_tag,'durable actual manifest must precede retirement compaction')
+    require(type(retirement_key) is bytes and hmac.compare_digest(retirement_key,pop.outcomes.keys[2]),'exact independent retirement audit key')
+    with pop._lock:
+        pop._stable();g=pop.db.execute("SELECT * FROM generations WHERE terminal_serial=?",(term,)).fetchone()
+        require(g is not None and g['phase']=='RETIRED' and g['terminal_serial']==term and g['retire_serial'] is not None,'actual durable terminal retirement first')
+        proof=pop.db.execute('SELECT kind,context FROM proofs WHERE serial=?',(g['retire_serial'],)).fetchone()
+        require(proof is not None and proof['kind']==expected_kind,'exact committed online receipt kind')
+        r=pop._slot(pop.db,g['slot']);require(r['state']=='COOLDOWN' and r['generation']==g['generation'] and r['due']==due,'actual committed exact cooldown')
+        doc=dict(schema='ORIGINS-STAGE33-ONLINE-RETIREMENT-COMPACT-AUDIT-V1',scope=pop.scope_fields,slot=g['slot'],generation=g['generation'],entity=g['entity'],pokemon=g['pokemon'],reason=g['terminal_kind'],terminalSerial=term,retireSerial=g['retire_serial'],receiptKind=proof['kind'],receiptContext=proof['context'],savedTick=g['retire_saved_tick'],retiredTick=g['retired_tick'],due=due,manifestSha=sha256(manifest+manifest_tag).hexdigest(),nativeFlush=flush,nativeFollowups=list(followups))
+        raw=canonical(doc);tag=hmac.digest(retirement_key,raw,'sha256')
+    for name,data in (('retirement.json',raw),('retirement.hmac',tag)):
+        fd=os.open(parent/name,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)
+        with os.fdopen(fd,'wb') as sink:sink.write(data);sink.flush();os.fsync(sink.fileno())
+    _fsync_dir(parent)
+    need(output.resolve(strict=True)==output and (output.stat().st_dev,output.stat().st_ino)==(snapshot.st_dev,snapshot.st_ino),'temporary export identity changed before cleanup')
+    shutil.rmtree(output);_fsync_dir(parent)
+    return parent
+
 def drain_online_captures(pop,live,export_parent,receipt_root,stage_raw,stage_tag,stage_key,observed,retirement_key,*,limit=8):
     """Bounded independently signed evidence-source pump, no game launch.
 
@@ -184,9 +209,12 @@ def drain_online_captures(pop,live,export_parent,receipt_root,stage_raw,stage_ta
                 for batch in follow[:32]:
                     try:
                         due=retire_online_from_spool(pop,g['slot'],g['generation'],final,receipt_root,m,mt,fs,batch,retirement_key)
-                        success=True;applied.append((term,due,str(final),sha256(m+mt).hexdigest()));break
-                    except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError) as denied:held.append((term,str(denied)[:160]))
-            except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError) as denied:held.append((term,str(denied)[:160]))
+                        success=True;applied.append((term,due,str(temp),sha256(m+mt).hexdigest()))
+                        compact_retired_audit(pop,term,final,m,mt,fs,batch,due,retirement_key,REASONS[g['terminal_kind']]);break
+                    except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError,RuntimeError) as denied:
+                        held.append((term,('retired; compact cleanup held: ' if success else '')+str(denied)[:160]))
+                        if success:break
+            except (ValueError,TypeError,KeyError,OSError,UnicodeError,OverflowError,RuntimeError) as denied:held.append((term,str(denied)[:160]))
             finally:
                 if not success:shutil.rmtree(temp);_fsync_dir(export_parent)
     return dict(applied=tuple(applied),held=tuple(held),attempted=attempts)

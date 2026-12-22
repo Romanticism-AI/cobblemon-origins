@@ -74,6 +74,7 @@ class ModeV2Worker:
         if ledger.outcomes.ordinary_saved is not None:keys+=ledger.outcomes.ordinary_saved.keys
         if ledger.outcomes.capture_saved is not None:keys+=ledger.outcomes.capture_saved.keys
         if ledger.outcomes.capture_online is not None:keys+=ledger.outcomes.capture_online.independent_keys
+        if ledger.outcomes.ordinary_online is not None:keys+=ledger.outcomes.ordinary_online.independent_keys
         if ledger.outcomes.capture_stock is not None:keys+=ledger.outcomes.capture_stock.keys
         require(all(type(k) is bytes and len(k)==32 and any(k) for k in (lifecycle_ack_key,ledger_ack_key))
                 and len(set(keys+(lifecycle_ack_key,ledger_ack_key)))==len(keys)+2,'independent V2 lifecycle and durable ledger ACK keys')

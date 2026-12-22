@@ -95,7 +95,7 @@ def verify(base,java):
         # Real Python v7/v9 stock/shared journals + complete V2 source/retire
         # tests; combined repo must actually run both suites, not skip them.
         env=dict(os.environ,PYTHONPATH=os.pathsep.join(map(str,(WORLD/'economy',WORLD/'runtime',py))),ORIGINS_MISSED_NATIVE_CP=fixture_cp)
-        result=subprocess.check_output([sys.executable,'-m','unittest','-v','test_mode_capture_stock_join','test_mode_capture_missed_return','test_mode_v2_native_control','test_mode_v2_drain','test_mode_capture_online_saved.Online'],cwd=py,env=env,text=True,stderr=subprocess.STDOUT,timeout=120)
+        result=subprocess.check_output([sys.executable,'-m','unittest','-v','test_mode_capture_stock_join','test_mode_capture_missed_return','test_mode_v2_native_control','test_mode_v2_drain','test_mode_capture_online_saved.Online','test_mode_ordinary_online_saved.Online'],cwd=py,env=env,text=True,stderr=subprocess.STDOUT,timeout=120)
         need('OK' in result and 'skipped' not in result and 'test_actual_v9_native_debit_durable_after_detached_source_removed' in result and 'test_actual_v9_return_settlement_and_distinct_missed_retirement' in result,'actual stock V2 integration suite not fully executed')
         results['actualStockAndControl']=result.strip()
         return dict(schema='origins/mode-v2-native-source-review-off/1',inputs={k:h(p) for k,p in artifacts.items()},officialDerived=h(native),sources={p.relative_to(REPO).as_posix():h(p) for p in v2},tests=results,serverStarted=False,clientStarted=False,hostRegistered=False,nativeGameplayProven=False)

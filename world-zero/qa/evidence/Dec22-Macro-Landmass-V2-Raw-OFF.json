@@ -1,0 +1,45 @@
+{
+  "actualNativeAddedTopRaster": "fcdcf7eadd4c8532faad7638dce7528cd448ca34bb71ad5d7efe416f7b3905bb",
+  "actualNativeNewColumns": 8504171,
+  "actualNativeNewDryBlocks": 93798839,
+  "actualNewPackets": 32361,
+  "actualPartialPackets": 4343,
+  "actualTopMaterialCoverage": {
+    "articuno": {
+      "andesite": 477643,
+      "packed_ice": 26050,
+      "snow_block": 934537,
+      "tuff": 1287636
+    },
+    "moltres": {
+      "basalt": 624877,
+      "blackstone": 497151,
+      "smooth_basalt": 17806,
+      "terracotta": 911131,
+      "tuff": 676068
+    },
+    "zapdos": {
+      "andesite": 75035,
+      "clay": 30005,
+      "moss_block": 1672273,
+      "tuff": 1273959
+    }
+  },
+  "archive": "44766ea14b1a948dbd8378a1b73028ccaa632ffc033fb3b8ce38fda576958d39",
+  "base": "3a2d1b8e4192121a1d121a8d27169aef06af604a35e7d5f43096cc4795ab7434",
+  "changedRegions": 84,
+  "nurseryPacketChanges": 0,
+  "originalRawStatesExact": 6551802,
+  "protectedColumnsExcluded": 4731,
+  "rasterOrigin": [
+    -2688,
+    -2912
+  ],
+  "rasterSize": [
+    5600,
+    5600
+  ],
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

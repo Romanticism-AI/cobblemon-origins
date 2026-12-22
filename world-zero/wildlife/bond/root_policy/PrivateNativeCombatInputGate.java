@@ -28,7 +28,7 @@ final class PrivateNativeCombatInputGate {
     record ClassScope(Object session,Object life,Object profile,Object room,Stage33ClassProfileView talents){
         boolean same(ClassScope b){return b!=null&&session!=null&&session==b.session&&life!=null&&life==b.life&&profile!=null&&profile==b.profile&&room!=null&&room==b.room&&talents!=null&&talents.sameLoadout(b.talents);}
     }
-    enum ClassSkill{PRIEST_AID(5,null),ROGUE_INCISION(2,NativeStage33ClassStrike.Skill.INCISION),HUNTER_AIM(3,NativeStage33ClassStrike.Skill.AIM),MAGE_BURST(4,NativeStage33ClassStrike.Skill.BURST);
+    enum ClassSkill{PRIEST_AID(5,null),WARRIOR_FRONT_GUARD(1,NativeStage33ClassStrike.Skill.FRONT_GUARD),ROGUE_INCISION(2,NativeStage33ClassStrike.Skill.INCISION),HUNTER_AIM(3,NativeStage33ClassStrike.Skill.AIM),MAGE_BURST(4,NativeStage33ClassStrike.Skill.BURST);
         final int role;final NativeStage33ClassStrike.Skill strike;ClassSkill(int r,NativeStage33ClassStrike.Skill k){role=r;strike=k;}}
     record ClassRequest(UUID id,Object nativeEvent,ClassSkill skill){
         boolean valid(){return id!=null&&!id.equals(new UUID(0,0))&&nativeEvent!=null&&skill!=null;}
@@ -89,14 +89,14 @@ final class PrivateNativeCombatInputGate {
     static Skill southernRoute(NativeHoundourPen.Skill ability){return ability==null?null:switch(ability){case PEN->Skill.SOUTH_DUSK_PEN;};}
     static Skill southernRoute(NativeLarvitarBraceMaul.Skill ability){return ability==null?null:switch(ability){case BRACE->Skill.SOUTH_DIRT_BRACE;case MAUL->Skill.SOUTH_ROCK_MAUL;};}
     static Skill southernRoute(NativeLarvitarScree.Skill ability){return ability==null?null:switch(ability){case SCREE->Skill.SOUTH_SCREE_BELLOW;};}
-    static Skill southernRoute(NativeNumelPinArea.Skill ability){return ability==null?null:switch(ability){case PIN->Skill.SOUTH_MAGMA_PIN;case CHECK->Skill.SOUTH_PRESSURE_CHECK;case RELEASE->Skill.SOUTH_PRESSURE_RELEASE;};}
+    static Skill southernRoute(NativeNumelPinArea.Skill ability){return ability==null?null:switch(ability){case PIN->Skill.SOUTH_MAGMA_PIN;case CHECK->Skill.SOUTH_PRESSURE_CHECK;case RELEASE->Skill.SOUTH_PRESSURE_RELEASE;case STEAM->Skill.SOUTH_STEAM_LEAK;};}
     static Skill southernRoute(NativeParasPatch.Skill ability){return ability==null?null:switch(ability){case PATCH->Skill.SOUTH_SPORE_PATCH;case BLOOM->Skill.SOUTH_FUNGAL_BLOOM;};}
     static Skill southernRoute(NativePetililWard.Skill ability){return ability==null?null:switch(ability){case AROMATIC->Skill.SOUTH_AROMATIC_GUARD;case INFUSION->Skill.SOUTH_SUNLEAF_INFUSION;};}
     static Skill southernRoute(NativePonytaField.Skill ability){return ability==null?null:switch(ability){case HOOF->Skill.SOUTH_HOOF_SPARK;case GATE->Skill.SOUTH_TRAIL_GATE;};}
     static Skill southernRoute(NativeSandileCrossing.Skill ability){return ability==null?null:switch(ability){case CROSS->Skill.SOUTH_CROSSING_BITE;};}
     static Skill southernRoute(NativeSouthernChargeArea.Skill ability){return ability==null?null:switch(ability){case SALVO->Skill.SOUTH_EMBER_SALVO;case KICK->Skill.SOUTH_HEARTH_KICK;case BUBBLE->Skill.SOUTH_BUBBLE_RING;case RUSH->Skill.SOUTH_EDDY_RUSH;};}
     static Skill southernRoute(NativeSouthernDirect.Skill ability){return ability==null?null:switch(ability){case CHOMP->Skill.SOUTH_CHOMP;case SCENT->Skill.SOUTH_SCENT_SHOT;case CAUTERIZE->Skill.SOUTH_CAUTERIZING_SHOT;case PEBBLE->Skill.SOUTH_PEBBLE_TAP;case CALL->Skill.SOUTH_CALL_QUARRY;case BOLT->Skill.SOUTH_PACK_BOLT;case GRAVEL->Skill.SOUTH_GRAVEL_FIST;case SALT_FLICK->Skill.SOUTH_SALT_FLICK;case KILN_SHOT->Skill.SOUTH_KILN_SHOT;case LEAF_DART->Skill.SOUTH_LEAF_DART;case CINDER_SHOT->Skill.SOUTH_CINDER_SHOT;case SANDILE_BITE->Skill.SOUTH_SANDILE_BITE;case ASSURANCE->Skill.SOUTH_ASSURANCE;case PECK->Skill.SOUTH_TORCHIC_PECK;case POUND->Skill.SOUTH_POLIWAG_POUND;case WATER_GUN->Skill.SOUTH_WATER_GUN;case SAND_SPIT->Skill.SOUTH_SAND_SPIT;case VULPIX_EMBER->Skill.SOUTH_VULPIX_EMBER;case LEECH_LIFE->Skill.SOUTH_LEECH_LIFE;case POLLEN_PUFF->Skill.SOUTH_POLLEN_HOSTILE;case MUD_SLAP->Skill.SOUTH_MUD_SLAP;case DIGLETT_SCRATCH->Skill.SOUTH_DIGLETT_SCRATCH;};}
-    static Skill southernRoute(NativeSouthernHealing.Skill ability){return ability==null?null:switch(ability){case RINSE->Skill.SOUTH_RINSE_STONE;case SUNLIT->Skill.SOUTH_SUNLIT_REMEDY;case POLLEN->Skill.SOUTH_POLLEN_ALLY;case STERILE->Skill.SOUTH_STERILE_MYCELIUM;};}
+    static Skill southernRoute(NativeSouthernHealing.Skill ability){return ability==null?null:switch(ability){case RINSE->Skill.SOUTH_RINSE_STONE;case SUNLIT->Skill.SOUTH_SUNLIT_REMEDY;case SPROUT->Skill.SOUTH_SPROUT_STEP;case POLLEN->Skill.SOUTH_POLLEN_ALLY;case STERILE->Skill.SOUTH_STERILE_MYCELIUM;};}
     static Skill southernRoute(NativeTrapinchPit.Skill ability){return ability==null?null:switch(ability){case PIT->Skill.SOUTH_PIT_MARKER;case JAW->Skill.SOUTH_JAW_SIGNAL;case TOMB->Skill.SOUTH_SAND_TOMB;};}
     static Skill southernRoute(NativeVulpixFire.Skill ability){return ability==null?null:switch(ability){case BRUSH->Skill.SOUTH_BRUSHFIRE;case FOX->Skill.SOUTH_FOXFIRE;};}
     static Handler southernDiglettArea(MinecraftServer s,class_3218 w,class_3222 a,NativeDiglettArea c,NativeDiglettArea.Skill ability){
@@ -136,6 +136,10 @@ final class PrivateNativeCombatInputGate {
     static Handler southernHappinyPatchUpTRIAGE(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyPatchUp c,SouthernSupportWardBank bank){
         if(c==null||bank==null)throw new IllegalArgumentException("missing exact SOUTH_TRIAGE_WRAP");
         return bindSouthern(Skill.SOUTH_TRIAGE_WRAP,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.triage(cue,t,p==Phase.START?NativeHappinyPatchUp.Step.AIM:NativeHappinyPatchUp.Step.FINISH,bank).state().name(),"HEALED"),c::revoke,c,c::advance);
+    }
+    static Handler southernHappinyTravel(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyTravel c){
+        if(c==null)throw new IllegalArgumentException("missing exact SOUTH_TRAVEL_CARE");
+        return bindSouthern(Skill.SOUTH_TRAVEL_CARE,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.FINISH).name(),"PACED"),c::revoke,c,c::advance);
     }
     static Handler southernHappinyPocket(MinecraftServer s,class_3218 w,class_3222 a,NativeHappinyPocket c){
         if(c==null)throw new IllegalArgumentException("missing exact SOUTH_POCKET_RECOVERY");
@@ -209,7 +213,7 @@ final class PrivateNativeCombatInputGate {
         if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern SouthernHealing");
         var skill=southernRoute(ability);
         if(skill.windup!=ability.cast)throw new IllegalStateException("native southern cast mismatch");
-        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernHealing.Step.AIM:NativeSouthernHealing.Step.FINISH,ability).state().name(),"HEALED"),c::revoke,c,t->c.advance(t,ability));
+        return bindSouthern(skill,s,w,a,c::boundTo,(cue,p,t)->p!=Phase.START&&p!=Phase.FINISH?Effect.REFUSED:southernState(p,c.cast(cue,t,p==Phase.START?NativeSouthernHealing.Step.AIM:NativeSouthernHealing.Step.FINISH,ability).state().name(),"HEALED","PACED"),c::revoke,c,t->c.advance(t,ability));
     }
     static Handler southernTrapinchPit(MinecraftServer s,class_3218 w,class_3222 a,NativeTrapinchPit c,NativeTrapinchPit.Skill ability){
         if(c==null||ability==null)throw new IllegalArgumentException("missing exact southern TrapinchPit");
@@ -955,6 +959,10 @@ final class PrivateNativeCombatInputGate {
             classStrike=strike;retainedClass=s;classLast=-1;classReady=false;return true;
         }catch(RuntimeException|LinkageError ex){retireClass();return false;}finally{busy=false;}
     }
+    boolean classGuardObserved(NativeStage33ClassGuardDebit.Hit hit,int t){
+        if(!live(t)||busy||hit==null||retainedClassSkill!=ClassSkill.WARRIOR_FRONT_GUARD||classStrike==null)return false;
+        busy=true;try{return advanceClass(t)&&classStrike.observeGuard(hit,t);}catch(RuntimeException|LinkageError ex){retireClass();return false;}finally{busy=false;}
+    }
     private boolean classRecovery(int t){return classAid!=null&&classAid.recovering(t)||classStrike!=null&&classStrike.recovering(t);}
     private void retireClass(){
         var aid=classAid;var strike=classStrike;classAid=null;classStrike=null;classAuthority=null;retainedClassSkill=null;retainedClass=null;classPending=null;classDispatch=null;classPhase=null;classStarted=false;classReady=false;classLast=-1;
@@ -990,7 +998,7 @@ final class PrivateNativeCombatInputGate {
             classDispatch=cue;classPhase=p;classDispatchTick=t;
             String nativeResult=classAid!=null?classAid.cast(cue,t,p==Phase.START?NativeStage33PriestAid.Step.AIM:NativeStage33PriestAid.Step.FINISH).state().name():classStrike.cast(cue,retainedClassSkill.strike,t,p==Phase.START?NativeStage33ClassStrike.Step.AIM:NativeStage33ClassStrike.Step.FINISH).state().name();
             if(p==Phase.START&&"WINDUP".equals(nativeResult)&&(classAid!=null?classAid.due(cue):classStrike.due(cue))==cue.due){classStarted=true;return State.STARTED;}
-            if(p==Phase.FINISH&&("HEALED".equals(nativeResult)||"HIT".equals(nativeResult)||"CONSUMED".equals(nativeResult))){classPending=null;classStarted=false;return "CONSUMED".equals(nativeResult)?State.CONSUMED:State.APPLIED;}
+            if(p==Phase.FINISH&&("HEALED".equals(nativeResult)||"HIT".equals(nativeResult)||"GUARDED".equals(nativeResult)||"CONSUMED".equals(nativeResult))){classPending=null;classStarted=false;return "CONSUMED".equals(nativeResult)?State.CONSUMED:State.APPLIED;}
             if("REFUSED".equals(nativeResult)){classPending=null;classStarted=false;return State.REFUSED;}
             retireClass();return State.UNKNOWN;
         }catch(RuntimeException|LinkageError ex){retireClass();return State.UNKNOWN;}finally{classDispatch=null;classPhase=null;classDispatchTick=-1;busy=false;}

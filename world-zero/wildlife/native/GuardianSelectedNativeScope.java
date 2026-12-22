@@ -1,0 +1,79 @@
+package origins.nativeproof;
+import com.google.gson.*;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
+import java.util.*;
+
+/** Separate selected development deployment. Historical 33-pack/native permits
+ * cannot authorize it; independent current installed 43-pack world proof is required. */
+final class GuardianSelectedNativeScope {
+    static final String DOMAIN="ORIGINS-STAGE33-SELECTED-GUARDIAN-PERMIT-V1";
+    static final String CORRECTED_PACKSET="ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390";
+    static final String PAIR=GuardianStage33LaterSelectionReview.PIN,SOLO=GuardianStage33SoloSelectionReview.PIN;
+    enum Mode{solo,pair}
+    record Seat(UUID actor,UUID session,UUID lead){}
+    record Permit(Map<String,String> scope,String run,String site,Mode mode,UUID nonce,List<Seat> seats,long issued,long expires,String permitSha){}
+    record Profile(String species,int level,String ability,List<GuardianLoadoutSpec.MoveSpec> moves,GuardianMultiArena.Cell seat,String basic,String signature,String opening,int openingTurn,int rhythm,int pressure,boolean alpha){
+        Profile{moves=List.copyOf(moves);}
+    }
+    record Selected(String site,Mode mode,List<Profile> profiles,Map<GuardianMultiArena.Cell,String> witnesses,String geometryManifest,String selectionManifest){
+        Selected{profiles=List.copyOf(profiles);witnesses=Map.copyOf(witnesses);}
+    }
+    static boolean exactScope(Map<String,String> scope){
+        try{
+            if(scope==null||!scope.keySet().equals(Set.of("deployment","world","archive","stage","packset","policy","geometryBasis","pairSelection","soloSelection")))return false;
+            return !Stage33SoloGuardianEventExporter.uuid(scope.get("deployment")).equals(Stage33SoloGuardianEventExporter.uuid(scope.get("world")))
+                &&scope.get("archive").matches("[0-9a-f]{64}")&&scope.get("stage").matches("[0-9a-f]{64}")&&scope.get("packset").equals(CORRECTED_PACKSET)
+                &&scope.get("policy").equals(Stage33NativeEventSpool.POLICY)&&scope.get("geometryBasis").equals(Stage33NativeEventSpool.ARCHIVE)&&scope.get("pairSelection").equals(PAIR)&&scope.get("soloSelection").equals(SOLO);
+        }catch(RuntimeException denied){return false;}
+    }
+    static boolean site(String site,Mode mode,int n){
+        if(site==null||mode==null||n!=(mode==Mode.pair?2:1))return false;
+        return Set.of("moraine","reedglass","cinderline","iceglass","fulgar","blackglass").contains(site)||mode==Mode.pair&&Set.of("whiteout","thunderhead","ashencrown").contains(site);
+    }
+    static Permit verify(Map<String,String> scope,byte[] raw,String mac,byte[] key,long now){
+        try{
+            if(!exactScope(scope)||raw==null||raw.length>8192||key==null||key.length!=32||Arrays.equals(key,new byte[32])||mac==null||!mac.matches("[0-9a-f]{64}")||!MessageDigest.isEqual(mac.getBytes(StandardCharsets.US_ASCII),GuardianMultiReviewReceipt.mac(key,raw).getBytes(StandardCharsets.US_ASCII)))return null;
+            var r=JsonParser.parseString(new String(raw,StandardCharsets.US_ASCII)).getAsJsonArray();if(r.size()!=2||!DOMAIN.equals(r.get(0).getAsString()))return null;
+            var v=r.get(1).getAsJsonObject();if(!v.keySet().equals(Set.of("scope","run","site","mode","nonce","seats","issued","expires"))||!v.getAsJsonObject("scope").keySet().equals(scope.keySet()))return null;
+            for(var e:scope.entrySet())if(!e.getValue().equals(v.getAsJsonObject("scope").get(e.getKey()).getAsString()))return null;
+            var run=v.get("run").getAsString();var rid=Stage33SoloGuardianEventExporter.uuid(run);var nonce=Stage33SoloGuardianEventExporter.uuid(v.get("nonce").getAsString());
+            var site=v.get("site").getAsString();var mode=Mode.valueOf(v.get("mode").getAsString());var seats=new ArrayList<Seat>();var ids=new HashSet<UUID>(List.of(rid,nonce,Stage33SoloGuardianEventExporter.uuid(scope.get("deployment")),Stage33SoloGuardianEventExporter.uuid(scope.get("world"))));if(ids.size()!=4)return null;
+            for(var a:v.getAsJsonArray("seats")){var p=a.getAsJsonArray();if(p.size()!=3)return null;var seat=new Seat(Stage33SoloGuardianEventExporter.uuid(p.get(0).getAsString()),Stage33SoloGuardianEventExporter.uuid(p.get(1).getAsString()),Stage33SoloGuardianEventExporter.uuid(p.get(2).getAsString()));if(!ids.add(seat.actor())||!ids.add(seat.session())||!ids.add(seat.lead()))return null;seats.add(seat);}
+            long issued=v.get("issued").getAsLong(),expires=v.get("expires").getAsLong();if(!site(site,mode,seats.size())||issued<0||issued>now||expires<=now||expires-issued>12000)return null;
+            var canonical=new TreeMap<String,Object>();canonical.put("scope",new TreeMap<>(scope));canonical.put("run",run);canonical.put("site",site);canonical.put("mode",mode.name());canonical.put("nonce",Stage33SoloGuardianEventExporter.hex(nonce));canonical.put("seats",seats.stream().map(s->List.of(Stage33SoloGuardianEventExporter.hex(s.actor()),Stage33SoloGuardianEventExporter.hex(s.session()),Stage33SoloGuardianEventExporter.hex(s.lead()))).toList());canonical.put("issued",issued);canonical.put("expires",expires);
+            if(!Arrays.equals(raw,Stage33PairGuardianEventExporter.canonical(List.of(DOMAIN,canonical))))return null;
+            return new Permit(Map.copyOf(scope),run,site,mode,nonce,List.copyOf(seats),issued,expires,Stage33SoloGuardianEventExporter.sha(raw));
+        }catch(RuntimeException|LinkageError denied){return null;}
+    }
+    static Selected select(Permit p,byte[] pairSelection,byte[] soloSelection,byte[] lowerProfile,byte[] geometry){
+        try{
+            if(p==null||!exactScope(p.scope())||!site(p.site(),p.mode(),p.seats().size()))return null;
+            if(p.mode()==Mode.solo){
+                if(!GuardianStage33SoloSelectionReview.exact(soloSelection))return null;
+                var d=GuardianStage33SoloSelectionReview.DRAFTS.stream().filter(x->x.site().equals(p.site())).findFirst().orElse(null);
+                if(d==null)return null;var cells=GuardianStage33SoloSelectionReview.cells(d,geometry);
+                return cells.size()!=d.witnesses()?null:new Selected(p.site(),p.mode(),List.of(new Profile(d.species(),d.level(),d.ability(),d.moves(),d.seat(),d.basic(),d.signature(),d.opening(),d.openingTurn(),d.rhythm(),d.pressure(),true)),cells,d.geometry(),SOLO);
+            }
+            if(!GuardianStage33LaterSelectionReview.exact(pairSelection))return null;
+            var row=("reedglass".equals(p.site())?GuardianMultiArena.stage33ReedglassRows(geometry):GuardianMultiArena.stage33Rows(geometry)).get(p.site());if(row==null)return null;
+            List<Profile> profiles;
+            if("reedglass".equals(p.site())){
+                if(!GuardianReedglassCurrentPairReview.exactProfile(lowerProfile))return null;
+                var g=GuardianReedglassCurrentPairReview.GUARDIAN;var h=GuardianReedglassCurrentPairReview.SUPPORT;
+                profiles=List.of(new Profile(g.species(),g.level(),g.ability(),g.moves(),g.seat(),"bubble","bubble","watersport",1,1,1,true),new Profile(h.species(),h.level(),h.ability(),h.moves(),h.seat(),"astonish","astonish",null,0,1,1,false));
+            }else if(Set.of("moraine","cinderline").contains(p.site())){
+                var d="moraine".equals(p.site())?GuardianStage33LowerRealmPairReview.MORAINE:GuardianStage33LowerRealmPairReview.CINDERLINE;
+                if(!GuardianStage33LowerRealmPairReview.exactProfile(d,lowerProfile))return null;
+                var g=d.guardian();var h=d.support();
+                profiles=List.of(new Profile(g.species(),g.level(),g.ability(),g.moves(),g.seat(),d.basic(),d.signature(),d.opening(),1,4,3,true),new Profile(h.species(),h.level(),h.ability(),h.moves(),h.seat(),d.help(),d.help(),null,0,1,1,false));
+            }else{
+                var d=GuardianStage33LaterSelectionReview.DRAFTS.stream().filter(x->x.site().equals(p.site())).findFirst().orElse(null);if(d==null)return null;
+                var g=d.guardian();var h=d.support();
+                profiles=List.of(new Profile(g.species(),g.level(),g.ability(),g.moves(),g.seat(),d.basic(),d.signature(),d.opening(),d.openingTurn(),d.rhythm(),d.pressure(),true),new Profile(h.species(),h.level(),h.ability(),h.moves(),h.seat(),d.help(),d.help(),null,0,1,1,false));
+            }
+            if(!profiles.get(0).seat().equals(row.guardian())||!profiles.get(1).seat().equals(row.support()))return null;
+            return new Selected(p.site(),p.mode(),profiles,row.witnesses(),GuardianMultiArena.stage33PairScope(p.site()).manifest(),PAIR);
+        }catch(java.io.IOException|java.security.NoSuchAlgorithmException|RuntimeException|LinkageError denied){return null;}
+    }
+}

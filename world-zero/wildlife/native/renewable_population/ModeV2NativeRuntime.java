@@ -96,7 +96,7 @@ public final class ModeV2NativeRuntime implements AutoCloseable {
   long t=world.method_8510();if(!current(server,world,t)||t%4!=0)return;
   // The explicitly armed demand scheduler has independently signed current
   // terminal rows; routine persistence need not await a user/manual request.
-  if(t%100==0&&!control.captureTerminals(t).isEmpty())requestReviewedTerminalFlush(true);
+  if(t%100==0&&(!control.captureTerminals(t).isEmpty()||!control.ordinaryTerminals(t).isEmpty()))requestReviewedTerminalFlush(true);
   var actors=List.copyOf(server.method_3760().method_14571());if(actors.size()>50)return;
   for(var a:actors){
    try{

@@ -25,6 +25,9 @@ on:
       - 'world-zero/equipment/stage33_basic_craft_native_index.json'
       - 'world-zero/equipment/stage33_gear_operation_journal.py'
       - 'world-zero/equipment/test_stage33_gear_operation_journal.py'
+      - 'world-zero/economy/stage33_*.py'
+      - 'world-zero/economy/test_stage33_*.py'
+      - 'world-zero/economy/native/workshop/**'
       - 'world-zero/economy/capture_stock_proof_bridge.py'
       - 'world-zero/economy/test_capture_stock_proof_bridge.py'
       - 'world-zero/economy/capture_stock_barter*.py'
@@ -114,12 +117,17 @@ jobs:
           python3 -B world-zero/runtime/test_stage33_nine_talent_bridge.py
           python3 -B world-zero/runtime/test_stage33_basic_rank_authority.py
           python3 -B world-zero/encounters/test_native_stage33_rewards.py
+          python3 -B world-zero/encounters/test_selected_guardian_journal.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_drop_lane_bridge.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/runtime/test_stage33_hunt_xp_bridge.py
           python3 -B world-zero/economy/test_capture_stock_proof_bridge.py
           python3 -B world-zero/economy/test_capture_stock_barter.py
           python3 -B world-zero/economy/test_stage33_workshop_paid.py
           python3 -B world-zero/economy/test_stage33_gather_continuity.py
+          python3 -B world-zero/economy/test_stage33_gather_node_bridge.py
+          python3 -B world-zero/economy/test_stage33_cook_paid.py
+          python3 -B world-zero/economy/test_stage33_alchemy_paid.py
+          python3 -B world-zero/economy/test_stage33_food_nodes.py
           python3 -B world-zero/economy/test_capture_nursery_native_design.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B -m unittest discover -s world-zero/wildlife/renewable_population -p 'test_*.py'
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/wildlife/native/drop_preflight/test_fifty_capacity_policy.py

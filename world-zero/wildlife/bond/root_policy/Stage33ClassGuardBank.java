@@ -7,7 +7,7 @@ final class Stage33ClassGuardBank{
   boolean same(Seat a){return sameRecipient(a)&&donor.equals(a.donor)&&donorActor==a.donorActor&&donorSession==a.donorSession&&donorLife==a.donorLife&&profile==a.profile&&party==a.party&&revision==a.revision&&consent==a.consent;}
   boolean sameRecipient(Seat a){return a!=null&&valid()&&a.valid()&&recipient.equals(a.recipient)&&recipientActor==a.recipientActor&&recipientSession==a.recipientSession&&recipientLife==a.recipientLife&&world==a.world&&room==a.room;}
  }
- record Head(Seat seat,Object cast,int percent,int expires){}
+ record Head(Seat seat,Object cast,int percent,int expires,boolean frontOnly,boolean groundedOnly){}
  record Attack(UUID id,Object operation,Seat seat,int tick){}
  record Debit(Head head,Attack attack,float stock,float remainder){}
  enum Install{REFUSED,APPLIED,KEPT}
@@ -21,12 +21,13 @@ final class Stage33ClassGuardBank{
  private boolean sweep(int t){if(t<0||t>Integer.MAX_VALUE-40||last>=0&&(t<last||t>last+1)){closed=true;entries.clear();return false;}
   for(var e:entries.values()){if(e.pending!=null&&t!=last){e.pending=null;e.head=null;e.fault=true;}if(e.head!=null&&(t>=e.head.expires||!current(e.head.seat,t)))e.head=null;}last=t;return true;}
  boolean advance(int t){if(!thread())return false;busy=true;try{return sweep(t);}catch(RuntimeException|LinkageError e){closed=true;entries.clear();return false;}finally{busy=false;}}
- static boolean allowed(int p){return p==8||p==10||p==12;}
+ static boolean allowed(int p){return p==5||p==8||p==10||p==12;}
  Head exact(Seat s,int t){if(!advance(t)||!current(s,t))return null;var e=entries.get(s.recipient);return e!=null&&!e.fault&&e.pending==null&&e.head!=null&&e.head.seat.sameRecipient(s)?e.head:null;}
  boolean canInstall(Seat s,int pct,int t){if(!allowed(pct)||!advance(t)||!current(s,t))return false;var e=entries.get(s.recipient);return e==null?entries.size()<64:!e.fault&&e.pending==null&&(e.head==null||e.head.seat.sameRecipient(s));}
- Install install(Seat s,Object cast,int pct,int t){if(cast==null||!canInstall(s,pct,t))return Install.REFUSED;busy=true;
+ Install install(Seat s,Object cast,int pct,int t){return install(s,cast,pct,t,false,false);}
+ Install install(Seat s,Object cast,int pct,int t,boolean frontOnly,boolean groundedOnly){if(cast==null||!canInstall(s,pct,t))return Install.REFUSED;busy=true;
   try{var e=entries.computeIfAbsent(s.recipient,k->new Entry());if(!current(s,t)||e.fault||e.pending!=null)return Install.REFUSED;
-   if(e.head!=null&&e.head.percent>=pct)return Install.KEPT;e.head=new Head(s,cast,pct,t+40);return Install.APPLIED;
+   if(e.head!=null&&e.head.percent>=pct)return Install.KEPT;e.head=new Head(s,cast,pct,t+40,frontOnly,groundedOnly);return Install.APPLIED;
   }catch(RuntimeException|LinkageError ex){closed=true;entries.clear();return Install.REFUSED;}finally{busy=false;}}
  static float reduce(float stock,int pct){if(!allowed(pct)||!Float.isFinite(stock)||stock<=0)return stock;double d=(double)stock*(100-pct)/100.0;float r=(float)d;if(r<d)r=Math.nextUp(r);return r;}
  Debit debit(Attack a,float stock){if(a==null||!id(a.id)||a.operation==null||!advance(a.tick)||!current(a.seat,a.tick))return null;busy=true;

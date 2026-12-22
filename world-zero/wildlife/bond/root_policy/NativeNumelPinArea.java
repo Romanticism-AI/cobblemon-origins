@@ -11,10 +11,10 @@ import static origins.partybond.root.PidgeyKeenEye.*;
 /** OFF F078 native Magma Pin, Pressure Check, Pressure Release and stationary Heat. */
 final class NativeNumelPinArea {
     enum Skill{
-        PIN(7,140,SouthernDirectCooldownLedger.Lane.MAGMA_PIN),CHECK(12,180,SouthernDirectCooldownLedger.Lane.PRESSURE_CHECK),RELEASE(14,380,SouthernDirectCooldownLedger.Lane.PRESSURE_RELEASE);
+        PIN(7,140,SouthernDirectCooldownLedger.Lane.MAGMA_PIN),CHECK(12,180,SouthernDirectCooldownLedger.Lane.PRESSURE_CHECK),RELEASE(14,380,SouthernDirectCooldownLedger.Lane.PRESSURE_RELEASE),STEAM(8,220,SouthernDirectCooldownLedger.Lane.STEAM_LEAK);
         final int cast,cd;final SouthernDirectCooldownLedger.Lane lane;Skill(int c,int d,SouthernDirectCooldownLedger.Lane l){cast=c;cd=d;lane=l;}}
     enum Step{AIM,FINISH}
-    enum State{OFF,REFUSED,WINDUP,PINNED,HIT,CONSUMED,UNKNOWN}
+    enum State{OFF,REFUSED,WINDUP,PINNED,PLACED,HIT,CONSUMED,UNKNOWN}
     enum Kind{NORMAL,ELITE,BOSS,IMMUNE,EXCLUDED,UNKNOWN}
     enum Control{NONE,APPLIED,KEPT,TERMINAL}
     record Result(State state,int pins,boolean heat,int hits,int pct){}
@@ -25,6 +25,7 @@ final class NativeNumelPinArea {
     record Permit(UUID id,Object operation,Action action,Contact contact,class_1282 source,float amount,int tick,boolean exclusive){}
     record Receipt(Object observer,Permit permit,class_1282 source,PokemonEntity target,int tick,float amount,int pct,boolean accepted,NativeWildDamageEvidence.Evidence field,Control control,boolean exactElement,boolean noProc){}
     record Pending(Object cue,NativeSouthernDirect.Scope scope,Action action,int due,Object connection){}
+    record Steam(Action action,NativeSouthernDirect.Scope scope,List<NumelNativePins.Pin> anchors,V fallback,int begin,SouthernDirectCooldownLedger.Reservation cooldown,int next){}
     interface Authority{
         NativeSouthernDirect.Scope current(MinecraftServer s,class_3218 w,class_3222 p,int t);
         Action action(NativeSouthernDirect.Scope s,Object cue,Skill k,Step step,int t);
@@ -32,11 +33,12 @@ final class NativeNumelPinArea {
         Kind classify(NativeSouthernDirect.Scope s,PokemonEntity e,int t);
         boolean exclusive(NativeSouthernDirect.Scope s,NativeF023SlowLeaseBank bank,int t); // complete qualifying Heat and no alternate pin/area sources
         Permit reserve(NativeSouthernDirect.Scope s,Action a,Contact c,class_1282 source,float amount,int t);
+        default boolean pulseAccepted(NativeSouthernDirect.Scope s,Action a,int ordinal,int t){return false;}
         boolean stillReserved(Permit p,int t);
         Receipt settled(NativeSouthernDirect.Scope s,Permit p,int pct,boolean accepted,NativeWildDamageEvidence.Evidence field,Control control,int t);
     }
     private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final NativeRootBondEligibility eligibility;private final Authority authority;private final SouthernDirectCooldownLedger ledger;private final NativeF023SlowLeaseBank bank;private final NativeTeleportReceipt correction;
-    private final NumelNativePins pins=new NumelNativePins();private Pending pending;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired,stationary;
+    private final NumelNativePins pins=new NumelNativePins();private Pending pending;private Steam steam;private Object connection,boundConnection;private NativeSouthernDirect.Scope bound;private int last=-1,lastVisual=-1;private boolean busy,retired,stationary;
     private V pose;private NativeTeleportReceipt.State prior;
     private final Set<Object> cues=Collections.newSetFromMap(new IdentityHashMap<>()),ops=Collections.newSetFromMap(new IdentityHashMap<>());private final Set<UUID> permits=new HashSet<>(),casts=new HashSet<>();
     private NativeNumelPinArea(MinecraftServer s,class_3218 w,class_3222 p,NativeRootBondEligibility e,Authority a,SouthernDirectCooldownLedger l,NativeF023SlowLeaseBank b,NativeTeleportReceipt c){server=s;world=w;actor=p;eligibility=e;authority=a;ledger=l;bank=b;correction=c;}
@@ -49,21 +51,23 @@ final class NativeNumelPinArea {
     private boolean owned(NativeSouthernDirect.Scope s,int t){var e=eligibility.observe(world,actor,t,s.root());return e.role()==PlayerClass.MAGE&&e.decision().reason()==Reason.BASE_ELIGIBLE&&"F078".equals(e.decision().family())&&e.ownership()!=null&&e.ownership().session()==s.session();}
     private static V v(class_243 p){return new V(p.field_1352,p.field_1351,p.field_1350);}
     private boolean ground(){return actor.method_24828()&&!actor.method_5765()&&!actor.method_5799()&&actor.method_5854()==null;}
-    private void clear(){pending=null;pins.clear();bound=null;boundConnection=null;stationary=false;pose=null;prior=null;}
+    private void clear(){pending=null;steam=null;pins.clear();bound=null;boundConnection=null;stationary=false;pose=null;prior=null;}
     boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)){clear();return false;}busy=true;connection=actor.field_13987;
         try{var s=authority.current(server,world,actor,t);if(!scope(s,t)||!owned(s,t)){clear();return false;}
             if(bound==null||!bound.same(s)||boundConnection!=connection||last>=0&&(t<last||t>last+1)){clear();bound=s;boundConnection=connection;}last=t;
             if(pending!=null&&stationary){var here=v(actor.method_19538());var current=correction.read(actor.field_13987);
                 if(!ground()||!here.equals(pose)||!NativeTeleportReceipt.sameIdle(prior,current))stationary=false;pose=here;prior=current;}
             for(var p:pins.pins(t))if(!legal(s,p.point()))pins.drop(p);
+            if(steam!=null){var st=steam;int due=pulseDue(st.begin,st.next);if(t>due){revoke();return false;}if(t==due){if(!pulse(s,st,t)){revoke();return false;}steam=st.next==3?null:new Steam(st.action,st.scope,st.anchors,st.fallback,st.begin,st.cooldown,st.next+1);}}
             if(t%10==0&&lastVisual!=t){lastVisual=t;var eye=v(actor.method_33571());for(var p:pins.pins(t))if(eye.distance2(p.point())<=144&&ray(s,eye,p.point()))world.method_14166(actor,class_2398.field_27783,false,p.point().x(),p.point().y(),p.point().z(),1,0,0,0,0);}
             return true;
-        }catch(RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;connection=null;}}
+        }catch(IOException|RuntimeException|LinkageError ex){clear();return false;}finally{busy=false;connection=null;}}
     private static Body body(PokemonEntity e){var b=e.method_5829();return new Body(new V(b.field_1323,b.field_1322,b.field_1321),new V(b.field_1320,b.field_1325,b.field_1324));}
     private boolean wild(PokemonEntity e){if(e==null||e.method_37908()!=world||!e.method_5805()||e.method_31481()||world.method_14190(e.method_5667())!=e||e.getBattleId()!=null||e.isBattling()||e.isBattleClone())return false;
         var p=e.getPokemon();return p!=null&&p.getUuid()!=null&&!p.getUuid().equals(new UUID(0,0))&&p.getEntity()==e&&!p.isBattleClone()&&!p.isPlayerOwned()&&!p.isNPCOwned()&&p.getOwnerUUID()==null&&p.getOriginalTrainer()==null&&p.getStoreCoordinates().get()==null&&p.getCurrentHealth()>0;}
-    static int pct(Skill k,boolean anchors){return k==Skill.CHECK?75:k==Skill.RELEASE?anchors?150:105:0;}
-    static double radius(Skill k,boolean anchors){return k==Skill.CHECK?2:k==Skill.RELEASE?anchors?2.5:2:0;}
+    static int pulseDue(int begin,int ordinal){return begin<0||begin>Integer.MAX_VALUE-60||ordinal<1||ordinal>3?-1:begin+ordinal*20;}
+    static int pct(Skill k,boolean anchors){return k==Skill.CHECK?75:k==Skill.RELEASE?anchors?150:105:k==Skill.STEAM?36:0;}
+    static double radius(Skill k,boolean anchors){return k==Skill.CHECK?2:k==Skill.RELEASE?anchors?2.5:2:k==Skill.STEAM?anchors?2.25:2:0;}
     static int slow(Kind k){return k==Kind.NORMAL?25:k==Kind.ELITE?10:0;}static int duration(Kind k){return k==Kind.NORMAL?40:k==Kind.ELITE?20:0;}
     private static class_238 box(V a,V b,double r){return new class_238(Math.min(a.x(),b.x())-r,Math.min(a.y(),b.y())-r,Math.min(a.z(),b.z())-r,Math.max(a.x(),b.x())+r,Math.max(a.y(),b.y())+r,Math.max(a.z(),b.z())+r);}
     private boolean loaded(NativeSouthernDirect.Scope s,class_238 b){if(!s.room().contains(new V(b.field_1323,b.field_1322,b.field_1321))||!s.room().contains(new V(b.field_1320,b.field_1325,b.field_1324)))return false;
@@ -86,6 +90,25 @@ final class NativeNumelPinArea {
                 if(old!=null){if(old.e!=c.e||!old.pokemon.equals(c.pokemon)||old.kind!=c.kind)return null;continue;}
                 if(other!=null||out.size()>=128)return null;out.put(c.entity,c);creatures.put(c.pokemon,c.entity);}}
         return scope(s,t)?List.copyOf(out.values()):null;}
+    private boolean pulse(NativeSouthernDirect.Scope s,Steam st,int t)throws IOException{
+        long now=world.method_8510();int ordinal=st.next;if(ordinal<1||ordinal>3||!st.scope.same(s)||!authority.pulseAccepted(s,st.action,ordinal,t)||!ledger.retains(st.cooldown,now))return false;
+        var current=pins.pins(t);var remaining=st.anchors.stream().filter(current::contains).filter(pin->legal(s,pin.point())).toList();
+        var centers=st.anchors.isEmpty()?List.of(v(actor.method_19538())):remaining.stream().map(NumelNativePins.Pin::point).toList();
+        if(centers.isEmpty())return true;
+        var eye=v(actor.method_33571());double r=radius(Skill.STEAM,!st.anchors.isEmpty());var candidates=survey(s,eye,centers,r,t);
+        if(candidates==null||!candidates.equals(survey(s,eye,centers,r,t)))return false;
+        double exact=(double)st.action.milliB*36/100000;float damage=(float)exact;if(damage>exact)damage=Math.nextDown(damage);
+        var prepared=new ArrayList<Prepared>();
+        for(var c:candidates){var src=actor.method_48923().method_48802(actor);if(!NativePackCueObservation.directSource(src,actor))return false;
+            var p=authority.reserve(s,st.action,c,src,damage,t);if(p==null||p.id==null||p.id.equals(new UUID(0,0))||p.operation==null||p.operation==st.action.cue||p.action!=st.action||p.contact!=c||p.source!=src||p.amount!=damage||p.tick!=t||!p.exclusive||permits.size()>=65536||!permits.add(p.id)||ops.size()>=65536||!ops.add(p.operation)||!authority.stillReserved(p,t))return false;
+            prepared.add(new Prepared(p,c,null));}
+        if(!scope(s,t)||!authority.pulseAccepted(s,st.action,ordinal,t)||!ledger.retains(st.cooldown,now)||!candidates.equals(survey(s,eye,centers,r,t)))return false;
+        for(var q:prepared){var c=q.c;var p=q.p;if(!scope(s,t)||!authority.pulseAccepted(s,st.action,ordinal,t)||!authority.stillReserved(p,t)||!eye.equals(v(actor.method_33571()))||!c.equals(contact(s,c.e,eye,c.center,r,t))||!st.anchors.isEmpty()&&remaining.stream().noneMatch(pin->pin.point().equals(c.center)&&pins.pins(t).contains(pin)&&legal(s,pin.point())))return false;
+            var before=NativeWildDamageEvidence.observe(world,c.e,t,true);if(before==null)return false;boolean did=c.e.method_5643(p.source,damage);var after=NativeWildDamageEvidence.observe(world,c.e,t,false);var field=NativeWildDamageEvidence.settle(before,after);if(field==null)return false;
+            boolean miss=!did&&before.worldHealth()==after.worldHealth()&&before.worldAbsorption()==after.worldAbsorption();if(!miss&&!NativeRattataSuckerPunch.confirmed(did,before.worldHealth(),before.worldAbsorption(),after.worldHealth(),after.worldAbsorption(),damage))return false;
+            var receipt=authority.settled(s,p,36,did,field,Control.NONE,t);
+            if(receipt==null||receipt.observer==null||receipt.observer==p.operation||receipt.observer==st.action.evaluator||receipt.permit!=p||receipt.source!=p.source||receipt.target!=c.e||receipt.tick!=t||receipt.amount!=damage||receipt.pct!=36||receipt.accepted!=did||receipt.field!=field||receipt.control!=Control.NONE||!receipt.exactElement||!receipt.noProc||!scope(s,t)||!ledger.retains(st.cooldown,now))return false;}
+        return true;}
     private record Prepared(Permit p,Contact c,NativeF023SlowLeaseBank.Target slowTarget){}
     private Result no(State s,int t){return new Result(s,pins.pins(t).size(),pins.heat(t),0,0);}
     Result cast(Object cue,int t,Step step,Skill k){
@@ -96,7 +119,7 @@ final class NativeNumelPinArea {
             var a=authority.action(s,cue,k,step,t);if(a==null||!a.valid()||a.cue!=cue||a.skill!=k||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t))return no(State.REFUSED,t);
             var eye=v(actor.method_33571());if(k==Skill.PIN&&!point(s,eye,a.point))return no(State.REFUSED,t);
             long now=world.method_8510();var owner=actor.method_5667();
-            if(step==Step.AIM){if(!ledger.ready(owner,k.lane,now)||cues.contains(cue)||casts.contains(a.id))return no(State.REFUSED,t);
+            if(step==Step.AIM){if(k==Skill.STEAM&&steam!=null||!ledger.ready(owner,k.lane,now)||cues.contains(cue)||casts.contains(a.id))return no(State.REFUSED,t);
                 pose=v(actor.method_19538());prior=correction.read(actor.field_13987);stationary=ground()&&NativeTeleportReceipt.sameIdle(prior,prior);
                 pending=new Pending(cue,s,a,t+k.cast,connection);return no(State.WINDUP,t);}
             var old=pending;pending=null;if(old.connection!=connection||!old.scope.same(s)||!old.action.same(a)||cues.size()>=65536||cues.contains(cue)||casts.size()>=65536||casts.contains(a.id)||!ledger.ready(owner,k.lane,now))return no(State.REFUSED,t);
@@ -104,6 +127,16 @@ final class NativeNumelPinArea {
                 cues.add(cue);casts.add(a.id);var cd=ledger.reserve(owner,s.root(),k.lane,now);
                 if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t)||!point(s,v(actor.method_33571()),a.point)){revoke();return no(State.UNKNOWN,t);}
                 if(pins.install(a.id,a.point,t)==null){revoke();return no(State.UNKNOWN,t);}return no(State.PINNED,t);}
+            if(k==Skill.STEAM){if(steam!=null)return no(State.REFUSED,t);var originals=pins.pins(t);var fallback=originals.isEmpty()?v(actor.method_19538()):null;
+                var centers=originals.isEmpty()?List.of(fallback):originals.stream().map(NumelNativePins.Pin::point).toList();
+                if(survey(s,eye,centers,radius(k,!originals.isEmpty()),t)==null)return no(State.REFUSED,t);
+                cues.add(cue);casts.add(a.id);var cd=ledger.reserve(owner,s.root(),k.lane,now);
+                if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!a.same(authority.action(s,cue,k,step,t))||!authority.accepted(s,a,cue,step,t)||!originals.equals(pins.pins(t))||!eye.equals(v(actor.method_33571()))){revoke();return no(State.UNKNOWN,t);}
+                steam=new Steam(a,s,originals,fallback,t,cd,1);
+                // Same grounded stationary cast qualifies native Heat; pulse hits themselves cannot farm Heat.
+                if(stationary&&ground()&&pose.equals(v(actor.method_19538()))&&NativeTeleportReceipt.sameIdle(prior,correction.read(actor.field_13987))&&!pins.heat(t)&&ledger.ready(owner,SouthernDirectCooldownLedger.Lane.MAGMA_HEAT,now)){
+                    var heat=ledger.reserve(owner,s.root(),SouthernDirectCooldownLedger.Lane.MAGMA_HEAT,now);if(heat==null||!ledger.retains(heat,now)||!pins.earn(t)){revoke();return no(State.UNKNOWN,t);}}
+                return no(State.PLACED,t);}
             var original=pins.pins(t);boolean anchors=!original.isEmpty();var centers=anchors?original.stream().map(NumelNativePins.Pin::point).toList():List.of(v(actor.method_19538()));
             double radius=radius(k,anchors);int pct=pct(k,anchors);
             var candidates=survey(s,eye,centers,radius,t);if(candidates==null||!candidates.equals(survey(s,eye,centers,radius,t)))return no(State.REFUSED,t);

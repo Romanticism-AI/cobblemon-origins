@@ -43,6 +43,7 @@ def keys_for(stock,pop):
         for x in (pop.outcomes.ordinary_saved,pop.outcomes.capture_saved,pop.outcomes.capture_stock):
             if x is not None:extra+=x.keys
         if pop.outcomes.capture_online is not None:extra+=pop.outcomes.capture_online.independent_keys
+        if pop.outcomes.ordinary_online is not None:extra+=pop.outcomes.ordinary_online.independent_keys
         keys+=extra
     return set(keys)
 

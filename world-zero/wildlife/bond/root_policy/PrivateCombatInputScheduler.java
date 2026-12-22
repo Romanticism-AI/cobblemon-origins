@@ -43,11 +43,13 @@ final class PrivateCombatInputScheduler {
         SOUTH_SCREE_BELLOW("F76",Role.WARRIOR,7),
         SOUTH_RINSE_STONE("F77",Role.PRIEST,6),
         SOUTH_SUNLIT_REMEDY("F79",Role.PRIEST,10),
+        SOUTH_SPROUT_STEP("F79",Role.PRIEST,6),
         SOUTH_POLLEN_ALLY("F87",Role.PRIEST,7),
         SOUTH_STERILE_MYCELIUM("F87",Role.PRIEST,11),
         SOUTH_MAGMA_PIN("F78",Role.MAGE,7),
         SOUTH_PRESSURE_CHECK("F78",Role.MAGE,12),
         SOUTH_PRESSURE_RELEASE("F78",Role.MAGE,14),
+        SOUTH_STEAM_LEAK("F78",Role.MAGE,8),
         SOUTH_AROMATIC_GUARD("F79",Role.PRIEST,7),
         SOUTH_SUNLEAF_INFUSION("F79",Role.PRIEST,12),
         SOUTH_HOOF_SPARK("F80",Role.HUNTER,8),
@@ -71,10 +73,11 @@ final class PrivateCombatInputScheduler {
         SOUTH_PATCH_UP("F74",Role.PRIEST,7),
         SOUTH_TRIAGE_WRAP("F74",Role.PRIEST,8),
         SOUTH_POCKET_RECOVERY("F74",Role.PRIEST,12),
+        SOUTH_TRAVEL_CARE("F74",Role.PRIEST,6),
         SOUTH_BRINE_DRAW("F77",Role.PRIEST,8),
         SOUTH_BURROW_SLIP("F90",Role.ROGUE,6);
         boolean southern(){return name().startsWith("SOUTH_");}
-        boolean background(){return this==SOUTH_FISSURE_LINE||this==SOUTH_POCKET_RECOVERY||this==SOUTH_DUSK_PEN||this==SOUTH_MAGMA_PIN||this==SOUTH_TRAIL_GATE||this==SOUTH_PIT_MARKER||this==SOUTH_BRUSHFIRE||this==SOUTH_FOXFIRE||this==SOUTH_SPORE_PATCH;}
+        boolean background(){return this==SOUTH_FISSURE_LINE||this==SOUTH_POCKET_RECOVERY||this==SOUTH_DUSK_PEN||this==SOUTH_MAGMA_PIN||this==SOUTH_STEAM_LEAK||this==SOUTH_TRAIL_GATE||this==SOUTH_PIT_MARKER||this==SOUTH_BRUSHFIRE||this==SOUTH_FOXFIRE||this==SOUTH_SPORE_PATCH;}
         final String family;final Role role;final int windup;
         Skill(String f,Role r,int w){family=f;role=r;windup=w;}
     }

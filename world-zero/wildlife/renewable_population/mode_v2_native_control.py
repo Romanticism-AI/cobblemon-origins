@@ -18,6 +18,7 @@ def signed_slot_view(pop,slot,mode,phase,observed,expires,day,key):
         for x in (pop.outcomes.ordinary_saved,pop.outcomes.capture_saved,pop.outcomes.capture_stock):
             if x is not None:keys+=x.keys
         if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
+        if pop.outcomes.ordinary_online is not None:keys+=pop.outcomes.ordinary_online.independent_keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent slot-read ledger signer')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20 and type(day) is int and 0<=day<24000,'bounded slot view')
     with pop._tx() as tx:
@@ -92,6 +93,7 @@ def signed_control_epoch(pop,boot,revision,observed,expires,stage_payload,stage_
         for x in (pop.outcomes.ordinary_saved,pop.outcomes.capture_saved,pop.outcomes.capture_stock):
             if x is not None:keys+=x.keys
         if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
+        if pop.outcomes.ordinary_online is not None:keys+=pop.outcomes.ordinary_online.independent_keys
     require(type(stage_key) is bytes and len(stage_key)==32 and any(stage_key) and type(epoch_key) is bytes and len(epoch_key)==32 and any(epoch_key) and len(set(keys+(stage_key,epoch_key)))==len(keys)+2,'independent native stage/epoch/read authorities')
     require(type(stage_payload) is bytes and type(stage_tag) is bytes and hmac.compare_digest(hmac.digest(stage_key,stage_payload,'sha256'),stage_tag),'wrong independently signed actual stage review')
     review=json.loads(stage_payload);expected=dict(pop.scope_fields);expected.pop('modeSchema')
@@ -114,6 +116,7 @@ def signed_capture_witness(pop,slot,generation,key):
         for x in (pop.outcomes.ordinary_saved,pop.outcomes.capture_saved,pop.outcomes.capture_stock):
             if x is not None:keys+=x.keys
         if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
+        if pop.outcomes.ordinary_online is not None:keys+=pop.outcomes.ordinary_online.independent_keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'separate exact native capture witness signer')
     witness=pop.capture_mode_witness(slot,generation);payload=canonical(['ORIGINS-STAGE33-MODE-CAPTURE-WITNESS-V2',witness])
     return Ack(payload,hmac.digest(key,payload,'sha256'))

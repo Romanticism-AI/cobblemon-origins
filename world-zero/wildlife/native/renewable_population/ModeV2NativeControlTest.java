@@ -9,6 +9,13 @@ public final class ModeV2NativeControlTest{
  public static void main(String[] a)throws Exception{
   var s=new FiftyRegionalAdmission.Scope(u(1),u(2),FiftyStage33Roster.ARCHIVE,FiftyStage33Roster.POLICY,FiftyStage33Roster.STAGE,FiftyStage33Roster.PACKSET);
   String slot="needlewind-tarns-sneasel/bed-01";
+  var old=new HashMap<String,Object>(Map.of("slot",slot,"generation",1L,"entity","e","pokemon","p","terminal_serial","t","terminal_tick",10L,"reason","NATIVE_PVW_DEFEAT","boot","b","saved_tick",11L));
+  var newer=new HashMap<>(old);newer.put("saved_tick",12L);
+  yes(ModeV2ReceiptWorker.supersedesPersistenceFields(newer,old,false)&&!ModeV2ReceiptWorker.supersedesPersistenceFields(old,newer,false));
+  newer.put("generation",2L);yes(!ModeV2ReceiptWorker.supersedesPersistenceFields(newer,old,false));
+  var party=new HashMap<String,Object>();for(String n:List.of("scope","slot","generation","entity","pokemon","actor","session","terminalSerial","terminalTick","store","queuedTick"))party.put(n,n.equals("queuedTick")?11L:n);
+  var pc=new HashMap<>(party);pc.put("store","PC");pc.put("queuedTick",12L);yes(!ModeV2ReceiptWorker.supersedesPersistenceFields(pc,party,true));
+  pc.put("store",party.get("store"));yes(ModeV2ReceiptWorker.supersedesPersistenceFields(pc,party,true));
   var v=new ModeV2NativeRuntime.SlotView(s,slot,1,"ORDINARY_PVW","NEXT",null,null,null,100,120,null);
   var signed=new ModeV2NativeRuntime.SlotView(s,slot,1,"ORDINARY_PVW","NEXT",null,null,null,100,120,ModeCaptureSpawnProof.mac(k('d'),v.payload()));
   yes(signed.exact(s,slot,"ORDINARY_PVW","NEXT",100,k('d'))&&!signed.exact(s,slot,"CAPTURE_ONLY","NEXT",100,k('d'))&&!signed.exact(s,slot,"ORDINARY_PVW","NEXT",121,k('d')));

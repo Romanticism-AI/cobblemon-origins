@@ -66,8 +66,12 @@ def signed_retirement(pop,slot,generation,entity,pokemon,bound_serial,observed,e
     from cadence import _uuid,_digest
     require(type(pop) is ModePopulation and pop.outcomes is not None and pop.outcomes.ordinary_saved is not None
             and type(generation) is int and generation>0 and validhex(bound_serial,64),'actual reviewed ordinary retirement required')
-    require(type(key) is bytes and len(key)==32 and any(key)
-            and key not in (pop.authority._native,pop.authority._regional,pop.authority._ball)+pop.outcomes.keys+pop.outcomes.ordinary_saved.keys,
+    keys=(pop.authority._native,pop.authority._regional,pop.authority._ball)+pop.outcomes.keys+pop.outcomes.ordinary_saved.keys
+    for x in (pop.outcomes.capture_stock,pop.outcomes.capture_saved):
+        if x is not None:keys+=x.keys
+    for x in (pop.outcomes.capture_online,pop.outcomes.ordinary_online):
+        if x is not None:keys+=x.independent_keys
+    require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,
             'independent ordinary retirement ACK key required')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded retirement ACK expiry')
     e,p0=_uuid(entity),_uuid(pokemon)
@@ -90,9 +94,12 @@ def signed_retirement(pop,slot,generation,entity,pokemon,bound_serial,observed,e
         require(all(terminal[k]==g[k] for k in ('slot','generation','entity','pokemon','mode')) and terminal['reason']==g['terminal_kind']
                 and terminal['event_tick']==g['terminal_tick'],'retired terminal context changed')
         retirement=pop._context(g,g['retired_tick'],saved_tick=g['retire_saved_tick'],reason=g['terminal_kind'],terminal_serial=g['terminal_serial'])
+        from mode_ordinary_online_saved import KIND as ONLINE
+        row=tx.execute('SELECT kind FROM proofs WHERE serial=?',(g['retire_serial'],)).fetchone();require(row is not None and (row[0]=='NATIVE_TERMINAL_SAVE_ABSENCE' or row[0]==ONLINE and pop.outcomes.ordinary_online is not None),'exact ordinary historical retirement kind')
+        rk=row[0]
         contexts={pr.serial:('SAFE_NATIVE_SPAWN_PREPARE',pr.context),br.serial:('EXACT_NATIVE_ADD_AND_LOAD',br.context),
             g['terminal_serial']:('EXACT_NATIVE_TERMINAL',_digest(['EXACT_NATIVE_TERMINAL',pop.scope_fields,terminal])),
-            g['retire_serial']:('NATIVE_TERMINAL_SAVE_ABSENCE',_digest(['NATIVE_TERMINAL_SAVE_ABSENCE',pop.scope_fields,retirement]))}
+            g['retire_serial']:(rk,_digest([rk,pop.scope_fields,retirement]))}
         require(len(contexts)==4,'overlapping exact proof serials')
         for serial,expected in contexts.items():
             q=tx.execute('SELECT kind,context FROM proofs WHERE serial=?',(serial,)).fetchone()

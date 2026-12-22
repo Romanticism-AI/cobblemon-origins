@@ -58,7 +58,7 @@ def signed_ack(pop,slot,generation,phase,observed,expires,key):
             and key not in (pop.authority._native,pop.authority._regional,pop.authority._ball)
             and (pop.outcomes is None or key not in pop.outcomes.keys),'independent durable ACK key required')
     if pop.outcomes is not None:
-        extra=(() if pop.outcomes.capture_online is None else pop.outcomes.capture_online.independent_keys)+(() if pop.outcomes.capture_stock is None else pop.outcomes.capture_stock.keys)+(() if pop.outcomes.capture_saved is None else pop.outcomes.capture_saved.keys)+(() if pop.outcomes.ordinary_saved is None else pop.outcomes.ordinary_saved.keys)
+        extra=(() if pop.outcomes.ordinary_online is None else pop.outcomes.ordinary_online.independent_keys)+(() if pop.outcomes.capture_online is None else pop.outcomes.capture_online.independent_keys)+(() if pop.outcomes.capture_stock is None else pop.outcomes.capture_stock.keys)+(() if pop.outcomes.capture_saved is None else pop.outcomes.capture_saved.keys)+(() if pop.outcomes.ordinary_saved is None else pop.outcomes.ordinary_saved.keys)
         require(key not in extra,'independent capture ACK vs stock/saved keys')
     _tick(observed);_tick(expires)
     require(observed<=expires<=observed+(24 if phase=='PENDING' else 20),'bounded ACK window required')
@@ -82,6 +82,7 @@ def signed_failed_removal(pop,slot,generation,observed,expires,key):
     keys=pop.outcomes.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.capture_saved is not None:keys+=pop.outcomes.capture_saved.keys
     if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
+    if pop.outcomes.ordinary_online is not None:keys+=pop.outcomes.ordinary_online.independent_keys
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
     if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent durable removal permit key')
@@ -113,6 +114,7 @@ def signed_capture_retirement(pop,slot,generation,entity,pokemon,bound_serial,ob
     if pop.outcomes.ordinary_saved is not None:keys+=pop.outcomes.ordinary_saved.keys
     if pop.outcomes.capture_stock is not None:keys+=pop.outcomes.capture_stock.keys
     if pop.outcomes.capture_online is not None:keys+=pop.outcomes.capture_online.independent_keys
+    if pop.outcomes.ordinary_online is not None:keys+=pop.outcomes.ordinary_online.independent_keys
     require(type(key) is bytes and len(key)==32 and any(key) and key not in keys,'independent capture retirement ACK key')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded retirement permit')
     e,p0=_uuid(entity),_uuid(pokemon)

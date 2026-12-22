@@ -8,6 +8,7 @@ final class NativeNumelPinAreaTest{
     var off=candidateOnly(false,null,null,null,null,null,null,null,null,null,null);
     for(var k:Skill.values())ok(off.cast(new Object(),0,Step.AIM,k).state()==State.OFF);
     ok(Skill.PIN.cast==7&&Skill.PIN.cd==140&&Skill.CHECK.cast==12&&Skill.CHECK.cd==180&&Skill.RELEASE.cast==14&&Skill.RELEASE.cd==380);
+    ok(Skill.STEAM.cast==8&&Skill.STEAM.cd==220&&pct(Skill.STEAM,true)==36&&pct(Skill.STEAM,false)==36&&radius(Skill.STEAM,true)==2.25&&radius(Skill.STEAM,false)==2&&pulseDue(100,1)==120&&pulseDue(100,2)==140&&pulseDue(100,3)==160&&pulseDue(100,4)==-1);
     ok(pct(Skill.CHECK,true)==75&&pct(Skill.RELEASE,true)==150&&pct(Skill.RELEASE,false)==105&&radius(Skill.CHECK,true)==2&&radius(Skill.RELEASE,true)==2.5&&radius(Skill.RELEASE,false)==2);
     var center=new V(0,0,0);
     ok(within(center,new V(2.5,2,0),2.5)&&!within(center,new V(2.501,0,0),2.5)&&!within(center,new V(0,2.01,0),2.5));

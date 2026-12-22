@@ -1,0 +1,103 @@
+{
+  "V2ActualNewColumnSeals": 7,
+  "V2DryDelta": 30,
+  "actualUnsafeOldDiagonalPairs": [
+    {
+      "newFeet": [
+        1221,
+        71,
+        309
+      ],
+      "oldNeighbor": [
+        1222,
+        310
+      ],
+      "oldTop": 65,
+      "realm": 2
+    },
+    {
+      "newFeet": [
+        1218,
+        71,
+        310
+      ],
+      "oldNeighbor": [
+        1219,
+        311
+      ],
+      "oldTop": 65,
+      "realm": 2
+    },
+    {
+      "newFeet": [
+        -1924,
+        107,
+        1129
+      ],
+      "oldNeighbor": [
+        -1923,
+        1130
+      ],
+      "oldTop": 89,
+      "realm": 3
+    },
+    {
+      "newFeet": [
+        -3,
+        156,
+        2143
+      ],
+      "oldNeighbor": [
+        -2,
+        2142
+      ],
+      "oldTop": 151,
+      "realm": 3
+    },
+    {
+      "newFeet": [
+        1223,
+        73,
+        309
+      ],
+      "oldNeighbor": [
+        1222,
+        310
+      ],
+      "oldTop": 65,
+      "realm": 2
+    },
+    {
+      "newFeet": [
+        1220,
+        73,
+        310
+      ],
+      "oldNeighbor": [
+        1219,
+        311
+      ],
+      "oldTop": 65,
+      "realm": 2
+    },
+    {
+      "newFeet": [
+        -2002,
+        88,
+        -931
+      ],
+      "oldNeighbor": [
+        -2003,
+        -932
+      ],
+      "oldTop": 106,
+      "realm": 1
+    }
+  ],
+  "archive": "56884982df5fe5a28aab67749dbf7e231fe1f406d87d060c571d0336b14936bc",
+  "reason": "Independent actual native dry traversal free-edge probe found seven unsupported old diagonal contacts from reachable newly authored macro ground. Native codec and raw readback alone insufficient.",
+  "rejected": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

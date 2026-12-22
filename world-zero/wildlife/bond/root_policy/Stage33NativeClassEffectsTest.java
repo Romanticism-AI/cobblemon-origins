@@ -21,6 +21,14 @@ final class Stage33NativeClassEffectsTest{
   var s=new Stage33ClassGuardBank.Seat(UUID.randomUUID(),UUID.randomUUID(),w,new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object(),new Object());
   ok(bank.install(s,new Object(),10,0)==Stage33ClassGuardBank.Install.APPLIED);var old=bank.exact(s,0);
   ok(bank.install(s,new Object(),8,0)==Stage33ClassGuardBank.Install.KEPT&&old==bank.exact(s,0));var hit=new Stage33ClassGuardBank.Attack(UUID.randomUUID(),new Object(),s,1);var d=bank.debit(hit,10);ok(d!=null&&d.remainder()==9&&bank.finish(d,hit)&&bank.exact(s,1)==null&&bank.debit(hit,10)==null);
+  ok(bank.install(s,new Object(),5,2,true,false)==Stage33ClassGuardBank.Install.APPLIED&&bank.exact(s,2).frontOnly()&&!bank.exact(s,2).groundedOnly());
+  var zero=new PidgeyKeenEye.V(0,0,0);
+  ok(NativeStage33ClassGuardDebit.front(0,zero,new PidgeyKeenEye.V(0,0,1)));
+  ok(!NativeStage33ClassGuardDebit.front(0,zero,new PidgeyKeenEye.V(0,0,-1)));
+  ok(!NativeStage33ClassGuardDebit.front(0,zero,new PidgeyKeenEye.V(1,0,0)));
+  ok(NativeStage33ClassGuardDebit.front(90,zero,new PidgeyKeenEye.V(-1,0,0)));
+  var front=NativeStage33ClassStrike.Skill.FRONT_GUARD;
+  ok(front.role==1&&front.cast==6&&front.pct==90&&front.range==3&&PrivateNativeCombatInputGate.ClassSkill.WARRIOR_FRONT_GUARD.strike==front);
   var dir=Files.createTempDirectory("origins-class-cooldown-");var file=dir.resolve("ledger");var owner=UUID.randomUUID();var world=UUID.randomUUID();long now=(1L<<33)+4;
   try{var l=Stage33ClassCooldownLedger.open(file,world,true);var r=l.reserve(owner,Stage33ClassCooldownLedger.Lane.AID,now);ok(r!=null&&l.retains(r,now));
    var reopened=Stage33ClassCooldownLedger.open(file,world,false);ok(!reopened.ready(owner,Stage33ClassCooldownLedger.Lane.AID,now+139)&&reopened.ready(owner,Stage33ClassCooldownLedger.Lane.AID,now+140)&&reopened.ready(owner,Stage33ClassCooldownLedger.Lane.BURST,now));

@@ -7,6 +7,7 @@ final class NativeSouthernHealingTest{
     var off=candidateOnly(false,null,null,null,null,null,null,null,null,null,null);
     for(var k:Skill.values())ok(off.cast(new Object(),1,Step.AIM,k).state()==State.OFF);
     ok(Skill.RINSE.cast==6&&Skill.RINSE.cd==120&&Skill.RINSE.range==11&&Skill.SUNLIT.cast==10&&Skill.SUNLIT.cd==160&&Skill.SUNLIT.range==10);
+    ok(Skill.SPROUT.cast==6&&Skill.SPROUT.cd==240&&Skill.SPROUT.range==8&&pct(Skill.SPROUT,false)==45&&sproutPace(true)==8&&sproutPace(false)==12&&NativeStage33ClassPaceBank.Source.F079_SPROUT.duration==60);
     ok(Skill.STERILE.cast==11&&Skill.STERILE.cd==300&&Skill.STERILE.range==10&&pct(Skill.STERILE,false)==55&&amount(10000,20000,Skill.STERILE,false)==5500);
     ok(pct(Skill.RINSE,true)==85&&pct(Skill.SUNLIT,false)==95&&pct(Skill.SUNLIT,true)==115);
     ok(amount(10000,20000,Skill.RINSE,true)==8500&&amount(10000,20000,Skill.SUNLIT,false)==9500&&amount(10000,20000,Skill.SUNLIT,true)==11500&&amount(10000,1000,Skill.SUNLIT,true)==1000);

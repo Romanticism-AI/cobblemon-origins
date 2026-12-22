@@ -127,7 +127,7 @@ class Cases(unittest.TestCase):
         stat=world.stat();stage=canonical([STAGE,dict(scope={k:v for k,v in sc.items() if k!='modeSchema'},rootPathSha=sha256(str(world).encode()).hexdigest(),rootDevice=str(stat.st_dev),rootInode=str(stat.st_ino),orderedEnabled=['vanilla'],issuedTick=st-1,expiresTick=st+5)])
         export=base/'online';export.mkdir(mode=0o700);sk=b'Z'*32;stg=hmac.digest(sk,stage,'sha256')
         pop.db.execute('UPDATE clock SET tick=? WHERE id=1',(st+1,))
-        result=drain_online_captures(pop,world,export,spool,stage,stg,sk,st,b's'*32);self.assertEqual(len(result['applied']),1,result);self.assertGreater(result['applied'][0][1],st+1);audit=Path(result['applied'][0][2]).parent;self.assertEqual(sha256((audit/'manifest.json').read_bytes()+(audit/'manifest.hmac').read_bytes()).hexdigest(),result['applied'][0][3])
+        result=drain_online_captures(pop,world,export,spool,stage,stg,sk,st,b's'*32);self.assertEqual(len(result['applied']),1,result);self.assertGreater(result['applied'][0][1],st+1);audit=Path(result['applied'][0][2]);self.assertFalse((audit/'world').exists());self.assertTrue(world.exists());self.assertEqual(sha256((audit/'manifest.json').read_bytes()+(audit/'manifest.hmac').read_bytes()).hexdigest(),result['applied'][0][3]);self.assertEqual(hmac.digest(b's'*32,(audit/'retirement.json').read_bytes(),'sha256'),(audit/'retirement.hmac').read_bytes());self.assertTrue(all((spool/(n+'.receipt')).is_file() for n in [fs]+follow))
         self.assertEqual(drain_online_captures(pop,world,export,spool,stage,stg,sk,st,b's'*32)['applied'],())
         self.assertEqual(pop.snapshot(site.slot)['state'],'COOLDOWN')
         from mode_capture_spawn_ack import signed_capture_retirement

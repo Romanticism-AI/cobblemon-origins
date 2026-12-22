@@ -40,6 +40,10 @@ final class GuardianMultiEvidence {
          * no authority is supplied by this class. */
         boolean current(Reservation r);
     }
+    interface SelectedProfile {
+        boolean exactOriginal(Reservation reservation,GuardianMultiRoster.Prepared roster);
+        boolean matches(Specimen specimen,boolean support);
+    }
     record Review(String site,String run,UUID battle,UUID first,UUID second,UUID guardianEntity,UUID guardian,
                   UUID supportEntity,UUID support,int guardianFaint,int supportFaint,Instant observed,
                   String firstMode,String secondMode,GuardianMultiArena.Scope scope) {}
@@ -106,7 +110,9 @@ final class GuardianMultiEvidence {
     private Integer guardianFaint,supportFaint;
     private Instant endedAt;
     private boolean retired;
-    GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);}
+    private final SelectedProfile selectedProfile;
+    GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope){this(host,scope,null);}
+    GuardianMultiEvidence(Authority host,GuardianMultiArena.Scope scope,SelectedProfile selected){this.host=Objects.requireNonNull(host);this.scope=Objects.requireNonNull(scope);selectedProfile=selected;}
     private boolean current(){
         if(!(host instanceof GuardianMultiRoster.Authority authority)||prepared==null||
             !currentLead(prepared.first(),reserve==null?null:reserve.first())||!currentLead(prepared.second(),reserve==null?null:reserve.second()))return false;
@@ -114,7 +120,7 @@ final class GuardianMultiEvidence {
             &&reserve.world().method_8503().method_3860()&&reserve.world().method_8503().method_3828()
             &&reserve.world().method_8503().method_30002()==reserve.world()
             &&class_1937.field_25179.equals(reserve.world().method_27983())
-            &&host.current(reserve)&&authority.approvedLeadWithinCurrent(reserve,prepared.first())&&authority.approvedLeadWithinCurrent(reserve,prepared.second())
+            &&(selectedProfile==null||selectedProfile.exactOriginal(reserve,prepared))&&host.current(reserve)&&authority.approvedLeadWithinCurrent(reserve,prepared.first())&&authority.approvedLeadWithinCurrent(reserve,prepared.second())
             &&reserve.first().player().method_37908()==reserve.world()
             &&reserve.second().player().method_37908()==reserve.world()
             &&reserve.world().method_8503().method_3760().method_14602(reserve.first().player().method_5667())==reserve.first().player()
@@ -181,7 +187,7 @@ final class GuardianMultiEvidence {
             if(b==null||b.getEnded()||BattleRegistry.getBattle(b.getBattleId())!=b||!exactFormat(b)
                 ||b.getFormat()!=roster.format()||b.getSide1()!=roster.humans()||b.getSide2()!=roster.wilds()
                 ||!authority.approvedLead(r,roster.first())||!authority.approvedLead(r,roster.second())
-                ||!wild(r.guardian(),r.world(),r.site(),scope)||!wild(r.support(),r.world(),profile,scope))return false;
+                ||!(selectedProfile==null?wild(r.guardian(),r.world(),r.site(),scope)&&wild(r.support(),r.world(),profile,scope):selectedProfile.exactOriginal(r,roster)&&selectedProfile.matches(r.guardian(),false)&&selectedProfile.matches(r.support(),true)))return false;
             var p=b.getSide1().getActors();var w=b.getSide2().getActors();
             if(p.length!=2||w.length!=2||p[0].getClass()!=PlayerBattleActor.class||p[1].getClass()!=PlayerBattleActor.class
                 ||w[0].getClass()!=PokemonBattleActor.class||w[1].getClass()!=PokemonBattleActor.class)return false;

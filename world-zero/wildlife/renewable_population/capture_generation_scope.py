@@ -93,7 +93,7 @@ class OutcomeEnvelope:
 class ModeOutcomeAuthority:
     """Three independent externally supplied event keys. No signer, host or
     actual native player is created by this consumer."""
-    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None,capture_stock=None,capture_online=None):
+    def __init__(self,ordinary,capture,retirement,*,ordinary_saved=None,capture_saved=None,capture_stock=None,capture_online=None,ordinary_online=None):
         keys=(ordinary,capture,retirement);require(all(type(k) is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==3,'three distinct outcome keys');self.keys=keys
         if ordinary_saved is not None:
             from mode_ordinary_saved_absence import ModeOrdinarySavedAbsenceAuthority
@@ -114,7 +114,12 @@ class ModeOutcomeAuthority:
             require(type(capture_online) is ModeCaptureOnlineSavedAuthority and capture_online.stopped is capture_saved and capture_stock is not None,'exact stock plus stopped authority for distinct online evidence')
             allkeys=keys+capture_online.independent_keys+capture_saved.keys+capture_stock.keys+(() if ordinary_saved is None else ordinary_saved.keys)
             require(len(set(allkeys))==len(allkeys),'independent online capture keys')
-        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock;self.capture_online=capture_online
+        if ordinary_online is not None:
+            from mode_ordinary_online_saved import ModeOrdinaryOnlineSavedAuthority
+            require(type(ordinary_online) is ModeOrdinaryOnlineSavedAuthority and ordinary_online.stopped is ordinary_saved,'separate exact online ordinary authority')
+            allkeys=keys+ordinary_saved.keys+ordinary_online.independent_keys+(() if capture_saved is None else capture_saved.keys)+(() if capture_stock is None else capture_stock.keys)+(() if capture_online is None else capture_online.independent_keys)
+            require(len(set(allkeys))==len(allkeys),'independent online ordinary keys')
+        self.ordinary_saved=ordinary_saved;self.capture_saved=capture_saved;self.capture_stock=capture_stock;self.capture_online=capture_online;self.ordinary_online=ordinary_online
     def review(self,kind,scope,e,opaque):
         if type(scope) is not CaptureStageScope:return None
         if kind=='EXACT_NATIVE_CAPTURE_MISSED_RETURN':
@@ -137,6 +142,12 @@ class ModeOutcomeAuthority:
             saved=self.capture_saved.review(kind,scope,e,opaque.snapshot)
             if type(saved) is not Receipt:return None
             opaque=opaque.outcome
+        from mode_ordinary_online_saved import KIND as ORDINARY_ONLINE,OnlineRetirement as OrdinaryOnlineRetirement
+        if kind==ORDINARY_ONLINE:
+            if self.ordinary_online is None or type(opaque) is not OrdinaryOnlineRetirement:return None
+            saved=self.ordinary_online.review(kind,scope,e,opaque.snapshot)
+            if type(saved) is not Receipt:return None
+            opaque=opaque.outcome
         from mode_capture_online_saved import KINDS,OnlineRetirement
         if kind in KINDS:
             if self.capture_online is None or type(opaque) is not OnlineRetirement:return None
@@ -152,7 +163,7 @@ class ModeOutcomeAuthority:
             elif kind=='NATIVE_CAPTURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE' and all(validhex(e[k],64) for k in ('ownedStorageProof','nativeRestartProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_MISSED_RETURN' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
             elif kind=='NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE' and e.get('mode')==CAPTURE and e.get('reason')=='NATIVE_CAPTURE_FAILED' and all(validhex(e[k],64) for k in ('noOwnedStorageProof','actualNativeRemovalProof','savedAbsenceProof')):key=self.keys[2]
-            elif kind in KINDS and saved is not None:key=self.keys[2]
+            elif (kind in KINDS or kind==ORDINARY_ONLINE) and saved is not None:key=self.keys[2]
             else:return None
             raw=canonical([OUTCOME,kind,scope.fields(),e]);context=_digest([kind,scope.fields(),e])
             if not hmac.compare_digest(hmac.digest(key,raw,'sha256'),opaque.native_tag):return None
@@ -160,7 +171,7 @@ class ModeOutcomeAuthority:
             if stock_evidence is not None and self.capture_stock.review(kind,scope,e,stock_evidence) is None:return None
             if saved is not None:
                 if saved.context!=context:return None
-                serial=_digest(['mode-v2-ordinary-actual-retirement' if kind=='NATIVE_TERMINAL_SAVE_ABSENCE' else 'mode-v2-capture-actual-retirement',serial,saved.serial])
+                serial=_digest(['mode-v2-ordinary-actual-retirement' if kind in ('NATIVE_TERMINAL_SAVE_ABSENCE',ORDINARY_ONLINE) else 'mode-v2-capture-actual-retirement',serial,saved.serial])
             return Receipt(serial,context)
         except (ValueError,TypeError,KeyError,UnicodeError):return None
 class ModePopulation(RenewablePopulation):
@@ -182,10 +193,14 @@ class ModePopulation(RenewablePopulation):
         if outcomes is not None and outcomes.capture_online is not None:
             keys=outcomes.keys+outcomes.capture_stock.keys+outcomes.capture_saved.keys+outcomes.capture_online.independent_keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.ordinary_saved is None else outcomes.ordinary_saved.keys)
             require(len(set(keys))==len(keys),'online capture keys independent of native spawn')
+        if outcomes is not None and outcomes.ordinary_online is not None:
+            keys=outcomes.keys+outcomes.ordinary_saved.keys+outcomes.ordinary_online.independent_keys+(authority._native,authority._regional,authority._ball)+(() if outcomes.capture_saved is None else outcomes.capture_saved.keys)+(() if outcomes.capture_stock is None else outcomes.capture_stock.keys)+(() if outcomes.capture_online is None else outcomes.capture_online.independent_keys)
+            require(len(set(keys))==len(keys),'independent exact ordinary online authority')
         super().__init__(directory,scope,policy_path,authority,fresh=fresh,review=review)
     def _receipt(self,kind,fields,opaque):
         from mode_capture_online_saved import KINDS
-        if kind not in KINDS and kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_MISSED_RETURN','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
+        from mode_ordinary_online_saved import KIND as ORDINARY_ONLINE
+        if kind!=ORDINARY_ONLINE and kind not in KINDS and kind not in ('EXACT_NATIVE_TERMINAL','NATIVE_TERMINAL_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_TERMINAL','NATIVE_CAPTURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_FAILED','NATIVE_CAPTURE_FAILURE_SAVE_ABSENCE','EXACT_NATIVE_CAPTURE_MISSED_RETURN','NATIVE_CAPTURE_MISSED_RETURN_SAVE_ABSENCE'):return super()._receipt(kind,fields,opaque)
         require(self.outcomes is not None,'separate outcome authority unavailable')
         r=self.outcomes.review(kind,self.scope,fields,opaque);require(type(r) is Receipt and r.context==_digest([kind,self.scope_fields,dict(fields)]),'independent exact outcome refused');return r
     def _persist_stock_join(self,tx,kind,fields,opaque,ack):
@@ -352,3 +367,14 @@ class ModePopulation(RenewablePopulation):
             fields=self._context(r,now,saved_tick=saved_tick,reason=reason,terminal_serial=r['terminal_serial'],settlement='ONLINE',savedAbsenceProof=absence,**({'ownedStorageProof':storage,'onlineStoreProof':proof} if success else {'noOwnedStorageProof':storage,'actualNativeRemovalProof':proof}))
             ack=self._receipt(kind,fields,opaque);self._spend(tx,ack,kind);tx.execute('INSERT INTO capture_retirements VALUES(?,?,?,?,?)',(slot,generation,ack.serial,ack.context,canonical(fields).decode()));due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
             tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation));tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due
+
+    def confirm_online_ordinary_absence(self,slot,generation,entity,pokemon,now,saved_tick,opaque):
+        from mode_ordinary_online_saved import KIND
+        require(self.outcomes is not None and self.outcomes.ordinary_online is not None,'exact online ordinary authority required');self._ordinary(slot,generation);_tick(saved_tick)
+        with self._tx() as tx:
+            self._clock(tx,now);r=self._slot(tx,slot);self._exact(r,generation,entity,pokemon)
+            require(r['state']=='TERMINAL' and r['mode']==ORDINARY and r['terminal_kind']=='NATIVE_PVW_DEFEAT' and r['terminal_tick']<saved_tick<=now,'only exact ordinary native defeated original')
+            fields=self._context(r,now,saved_tick=saved_tick,reason=r['terminal_kind'],terminal_serial=r['terminal_serial'])
+            ack=self._receipt(KIND,fields,opaque);self._spend(tx,ack,KIND);due=now+self.policy[slot].delay(self.scope,generation);_tick(due)
+            tx.execute("UPDATE generations SET phase='RETIRED',retire_serial=?,retire_saved_tick=?,retired_tick=? WHERE slot=? AND generation=?",(ack.serial,saved_tick,now,slot,generation))
+            tx.execute("UPDATE slots SET state='COOLDOWN',due=?,entity=NULL,pokemon=NULL,spawn_tick=NULL,engage=NULL,actor=NULL,session=NULL,battle=NULL,engage_until=NULL,terminal_kind=NULL,terminal_tick=NULL,terminal_serial=NULL WHERE slot=?",(due,slot));return due

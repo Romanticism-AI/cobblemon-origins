@@ -19,9 +19,9 @@ atlas=previous.atlas;textures=previous.textures
 BASE_HTML='1a675c098ef492e225486f34b4da7950033961ed6f801121ca0c0cc3a1c4eeb7'
 BASE='26c2773e3a4fa7be5825e8bdd3032dbea3249d426052eaef13268988c0d14d1a'
 LANDMARK='3a2d1b8e4192121a1d121a8d27169aef06af604a35e7d5f43096cc4795ab7434'
-MACRO='56884982df5fe5a28aab67749dbf7e231fe1f406d87d060c571d0336b14936bc'
-RASTER='4d3ecefe85b092cb0a71d19d69943f2957f46e4010bad3a2aac2d9f8d833d855'
-RAW='19445a94d02700d9683d8f5c9fdeba1df8b0add07eee3ddb6fccc0a8bf188825'
+MACRO='44766ea14b1a948dbd8378a1b73028ccaa632ffc033fb3b8ce38fda576958d39'
+RASTER='fcdcf7eadd4c8532faad7638dce7528cd448ca34bb71ad5d7efe416f7b3905bb'
+RAW='8b5df47e6a8a3f26c40616138321674e83d3bdc48f29f72680f29d53717242de'
 EMPTY=-999
 REALMS=('neutral','articuno','zapdos','moltres')
 def h(x):return sha256(x).hexdigest()
@@ -92,7 +92,7 @@ def build(base_html,previous_archive,landmark,macro,raster_path,proof,client,mas
         data['tiles']=[tiles[k] for k in sorted(tiles)];data['counts']['new']=dict(counts);data['sources']['new']=MACRO
         data['macroNewTerrainColumns']=8504171;data['macroRouteProofPending']=route_proof is None;data['geometrySourceWater']=228
         if route_proof is not None:
-            route=json.loads(route_proof.read_bytes());need(route['archive']==MACRO,'wrong macro route evidence');data['macroRouteProofPending']=False
+            route=json.loads(route_proof.read_bytes());need(route['archive']==MACRO and route['actualUnsupportedFallsOverThree']==0 and route['actualNewFreeEdgeD8Probes']==62023384 and route['priorSignedDistancesExactlyPreserved']==42 and route['priorHabitatHomeDistancesExactlyPreserved']==144 and route['priorBroadDestinationDistancesExactlyPreserved']==18 and route['runtimeActivated'] is False,'wrong macro route evidence');data['macroRouteProofPending']=False
         template=Path(__file__).with_name('wet_seventy_two_atlas.html').read_text();template=template.replace('Mapa de bloques reales, no una captura del cliente. Sistemas de juego aún en revisión.','Mapa de bloques reales · ampliación continental · sistemas de juego aún en revisión.')
         template=template.replace("DATA.tiles.length+' regiones · 24 hunt beds en cada reino'","DATA.tiles.length+' regiones · 24 hunt beds por reino'+(DATA.macroRouteProofPending?' · rutas en verificación':'')")
         need(template.count('__ORIGINS_DATA__')==1,'wrong atlas template')

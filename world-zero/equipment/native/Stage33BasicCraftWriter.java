@@ -27,6 +27,7 @@ final class Stage33BasicCraftWriter {
     private static final String ACTIVE_RUNTIME=null;
     interface Host{
         boolean exactPaidCraftAtWorkshop(class_3218 w,class_3222 p,Stage33BasicCraftReceipt.Mark m,String intent);
+        default Stage33BasicVisualStackFactory.Seat exactVisualSeat(class_3218 w,class_3222 p,Stage33BasicCraftReceipt.Mark m){return null;}
         default Stage33BasicCraftRankProof.Signed earnedRank(class_3218 w,class_3222 p,Stage33BasicCraftReceipt.Mark m){return null;}
         boolean priorSettled(class_3218 w,class_3222 p,Stage33BasicCraftReceipt.Mark prior,Stage33BasicCraftReceipt.Mark next);
         boolean freshVirtualInventory(class_3218 w,class_3222 p,Stage33BasicCraftReceipt.Mark m);
@@ -37,10 +38,10 @@ final class Stage33BasicCraftWriter {
     }
     private final Stage33NativeOwnerFence shared;private final Host host;private final AttachmentType<Map<String,class_1799>> virtualType;
     private final AttachmentType<Stage33BasicCraftReceipt.Mark> craftType;private final Stage33BasicCraftProjection.Index recipes;private final Stage33BasicNativeGear.Index gear;
-    private final SecretKey qualityKey,receiptKey,rankKey;private final Method save;
+    private final SecretKey qualityKey,receiptKey,rankKey;private final Method save;private final boolean visualOnly;
     private Stage33BasicCraftWriter(Stage33NativeOwnerFence f,Host h,AttachmentType<Map<String,class_1799>> v,AttachmentType<Stage33BasicCraftReceipt.Mark> t,
-        Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receipt,SecretKey rank,Method save){
-        shared=f;host=h;virtualType=v;craftType=t;this.recipes=recipes;this.gear=gear;qualityKey=quality;receiptKey=receipt;rankKey=rank;this.save=save;
+        Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receipt,SecretKey rank,Method save,boolean visualOnly){
+        shared=f;host=h;virtualType=v;craftType=t;this.recipes=recipes;this.gear=gear;qualityKey=quality;receiptKey=receipt;rankKey=rank;this.save=save;this.visualOnly=visualOnly;
     }
     static boolean descriptor(AttachmentType<Stage33BasicCraftReceipt.Mark> type){
         return type!=null&&Stage33BasicCraftReceipt.ID.equals(type.identifier().toString())&&type.isPersistent()&&!type.isSynced()&&type.copyOnDeath()&&type.persistenceCodec()==Stage33BasicCraftReceipt.CODEC;
@@ -51,12 +52,16 @@ final class Stage33BasicCraftWriter {
     }
     static Stage33BasicCraftWriter candidate(boolean requested,String runtime,Stage33NativeOwnerFence f,Host host,
         AttachmentType<Map<String,class_1799>> v,AttachmentType<Stage33BasicCraftReceipt.Mark> c,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receipt,SecretKey rank)throws Exception{
+        return candidate(requested,runtime,f,host,v,c,recipes,gear,quality,receipt,rank,false);
+    }
+    static Stage33BasicCraftWriter candidate(boolean requested,String runtime,Stage33NativeOwnerFence f,Host host,
+        AttachmentType<Map<String,class_1799>> v,AttachmentType<Stage33BasicCraftReceipt.Mark> c,Stage33BasicCraftProjection.Index recipes,Stage33BasicNativeGear.Index gear,SecretKey quality,SecretKey receipt,SecretKey rank,boolean visualOnly)throws Exception{
         if(!requested)return null;
         if(ACTIVE_RUNTIME==null||!ACTIVE_RUNTIME.equals(runtime)||f==null||host==null||!Stage33GearNativeWriter.gearDescriptor(v)||!descriptor(c)||
             recipes==null||gear==null||quality==null||receipt==null||rank==null||rank.getEncoded()==null||rank.getEncoded().length!=32||!"HmacSHA256".equals(rank.getAlgorithm())||Arrays.equals(rank.getEncoded(),new byte[32])||Arrays.equals(rank.getEncoded(),quality.getEncoded())||Arrays.equals(rank.getEncoded(),receipt.getEncoded())||quality.getEncoded()==null||receipt.getEncoded()==null||
             quality.getEncoded().length!=32||receipt.getEncoded().length!=32||!"HmacSHA256".equals(quality.getAlgorithm())||!"HmacSHA256".equals(receipt.getAlgorithm())||Arrays.equals(quality.getEncoded(),new byte[32])||Arrays.equals(receipt.getEncoded(),new byte[32])||Arrays.equals(quality.getEncoded(),receipt.getEncoded()))throw new IllegalStateException("no reviewed active basic gear craft host");
         var method=class_3324.class.getDeclaredMethod("method_14577",class_3222.class);if(!method.trySetAccessible()||method.getReturnType()!=Void.TYPE)throw new IllegalStateException("native player save ABI changed");
-        return new Stage33BasicCraftWriter(f,host,v,c,recipes,gear,quality,receipt,rank,method);
+        return new Stage33BasicCraftWriter(f,host,v,c,recipes,gear,quality,receipt,rank,method,visualOnly);
     }
     private Stage33GearSlotProjection.Snapshot capture(class_3222 p,boolean absent){
         var a=(AttachmentTarget)p;var map=a.getAttached(virtualType);if(map==null&&!absent)return null;
@@ -92,7 +97,8 @@ final class Stage33BasicCraftWriter {
             var actor=(AttachmentTarget)p;var previous=actor.getAttached(craftType);
             if(!Stage33BasicCraftReceipt.previous(previous,m)||!host.priorSettled(world,p,previous,m)){quarantine(token,m);return null;}
             boolean fresh=actor.getAttached(virtualType)==null&&host.freshVirtualInventory(world,p,m);
-            var before=capture(p,fresh);var expected=Stage33BasicCraftReceipt.project(m,before,recipes,gear,world.method_30349(),qualityKey);var dir=host.playerdata(world);
+            var before=capture(p,fresh);var visuals=visualOnly?host.exactVisualSeat(world,p,m):null;var expected=visualOnly?Stage33BasicCraftReceipt.projectVisual(m,before,recipes,gear,world.method_30349(),qualityKey,visuals):Stage33BasicCraftReceipt.project(m,before,recipes,gear,world.method_30349(),qualityKey);var dir=host.playerdata(world);
+            if(visualOnly){var repeat=Stage33BasicCraftReceipt.projectVisual(m,before,recipes,gear,world.method_30349(),qualityKey,host.exactVisualSeat(world,p,m));if(repeat==null||expected==null||!Stage33GearSavedProjection.same(expected.expected(),repeat.expected())){quarantine(token,m);return null;}}
             if(expected==null||dir==null||!held(token,m,intent)||!Stage33GearSavedProjection.same(before,capture(p,fresh))||!host.exactPaidCraftAtWorkshop(world,p,m,intent)||!rank.same(Stage33BasicCraftRankProof.verify(host.earnedRank(world,p,m),m,world.method_8510(),rankKey))){quarantine(token,m);return null;}
             var inv=p.method_31548();
             // Only changed bag slots. Armor, offhand, selected slot and actual virtual stacks remain exact.

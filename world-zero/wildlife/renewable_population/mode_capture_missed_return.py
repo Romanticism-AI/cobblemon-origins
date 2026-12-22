@@ -88,6 +88,7 @@ def signed_missed_removal(pop,slot,generation,observed,expires,key):
     other=pop.outcomes.capture_stock.keys+pop.outcomes.keys+(pop.authority._native,pop.authority._regional,pop.authority._ball)
     if pop.outcomes.capture_saved is not None:other+=pop.outcomes.capture_saved.keys
     if pop.outcomes.capture_online is not None:other+=pop.outcomes.capture_online.independent_keys
+    if pop.outcomes.ordinary_online is not None:other+=pop.outcomes.ordinary_online.independent_keys
     if pop.outcomes.ordinary_saved is not None:other+=pop.outcomes.ordinary_saved.keys
     require(key not in other,'separate actual ledger removal permit key')
     _tick(observed);_tick(expires);require(observed<=expires<=observed+20,'bounded missed removal permit')

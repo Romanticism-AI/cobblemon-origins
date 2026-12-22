@@ -1,0 +1,193 @@
+{
+  "actualNativeEncodingComplete": false,
+  "base": "3a2d1b8e4192121a1d121a8d27169aef06af604a35e7d5f43096cc4795ab7434",
+  "potentialNewTerrainColumns": 8525586,
+  "priorNativeColumns": 4216038,
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "realms": {
+    "articuno": {
+      "actualLandProjectionConnectedComponents": 1,
+      "excludedSmallOrProtectedColumns": 34869,
+      "inlandLobe": [
+        [
+          -1620,
+          -1810
+        ],
+        [
+          -1360,
+          -2060
+        ],
+        [
+          -1020,
+          -1990
+        ],
+        [
+          -750,
+          -1720
+        ],
+        [
+          -650,
+          -1390
+        ],
+        [
+          -780,
+          -1110
+        ],
+        [
+          -620,
+          -850
+        ],
+        [
+          -880,
+          -690
+        ],
+        [
+          -1210,
+          -720
+        ],
+        [
+          -1560,
+          -940
+        ],
+        [
+          -1720,
+          -1250
+        ],
+        [
+          -1770,
+          -1500
+        ]
+      ],
+      "newTerrainColumns": 2726461,
+      "oldRealmColumns": 1450178,
+      "reserveColumns": 6974016,
+      "retainedNewComponents": 1
+    },
+    "moltres": {
+      "actualLandProjectionConnectedComponents": 1,
+      "excludedSmallOrProtectedColumns": 20412,
+      "inlandLobe": [
+        [
+          -1630,
+          800
+        ],
+        [
+          -1350,
+          600
+        ],
+        [
+          -1000,
+          690
+        ],
+        [
+          -690,
+          890
+        ],
+        [
+          -540,
+          1150
+        ],
+        [
+          -620,
+          1440
+        ],
+        [
+          -450,
+          1740
+        ],
+        [
+          -780,
+          1920
+        ],
+        [
+          -1160,
+          1860
+        ],
+        [
+          -1490,
+          1650
+        ],
+        [
+          -1770,
+          1330
+        ],
+        [
+          -1800,
+          1040
+        ]
+      ],
+      "newTerrainColumns": 2747403,
+      "oldRealmColumns": 1403195,
+      "reserveColumns": 7124544,
+      "retainedNewComponents": 3
+    },
+    "zapdos": {
+      "actualLandProjectionConnectedComponents": 1,
+      "excludedSmallOrProtectedColumns": 4584,
+      "inlandLobe": [
+        [
+          915,
+          -685
+        ],
+        [
+          1040,
+          -980
+        ],
+        [
+          1330,
+          -1050
+        ],
+        [
+          1630,
+          -950
+        ],
+        [
+          1810,
+          -770
+        ],
+        [
+          1900,
+          -470
+        ],
+        [
+          1740,
+          -270
+        ],
+        [
+          1790,
+          80
+        ],
+        [
+          1580,
+          350
+        ],
+        [
+          1280,
+          430
+        ],
+        [
+          1060,
+          260
+        ],
+        [
+          935,
+          20
+        ],
+        [
+          815,
+          -300
+        ]
+      ],
+      "newTerrainColumns": 3051722,
+      "oldRealmColumns": 1344719,
+      "reserveColumns": 6422752,
+      "retainedNewComponents": 2
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/macro-native-surface-footprint/1",
+  "signedReserveMask": "6b1c4fc1ea08f957619ded766040073577c012febd0fca04af5c1bf21ea71658",
+  "stage33AuthorityRepinned": false,
+  "surveyData": "d041de9f93d0a95de81b6557bc89574a857a9ffbc605eecf8937e4c1dae86722",
+  "visualApproval": false
+}
