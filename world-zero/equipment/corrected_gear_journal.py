@@ -110,6 +110,11 @@ class CorrectedGearJournal:
                     fingerprint TEXT NOT NULL,nonce TEXT NOT NULL UNIQUE,revision INTEGER NOT NULL,PRIMARY KEY(owner,slot))""")
                 self.db.execute("""CREATE TABLE IF NOT EXISTS corrected_gear_frame_debit_v1(
                     nonce TEXT PRIMARY KEY,receipt_sha TEXT NOT NULL UNIQUE,raw BLOB NOT NULL,tag BLOB NOT NULL)""")
+                self.db.execute("CREATE TABLE IF NOT EXISTS corrected_gear_frame_profile_v1(recipe_index TEXT PRIMARY KEY)")
+                pinned=self.db.execute("SELECT recipe_index FROM corrected_gear_frame_profile_v1").fetchall()
+                if pinned:need(pinned==[(RECIPES,)] and self.frame_recipes is not None,"corrected frame debit profile cannot downgrade or change")
+                elif self.frame_recipes is not None:self.db.execute("INSERT INTO corrected_gear_frame_profile_v1 VALUES(?)",(RECIPES,))
+                else:need(self.db.execute("SELECT count(*) FROM corrected_gear_frame_debit_v1").fetchone()==(0,),"orphan frame profile evidence")
             fd=os.open(path.parent.resolve(),os.O_RDONLY|os.O_DIRECTORY)
             try:os.fsync(fd)
             finally:os.close(fd)

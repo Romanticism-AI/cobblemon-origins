@@ -27,7 +27,9 @@ class FrameDebit(Journal):
   self.assertEqual(self.local.commit_native(raw,tag,fr,ft),s)
   # Authentic alternate distribution differs from the locally committed receipt; no overwrite.
   with self.assertRaises(Refused):self.local.commit_native(raw,tag,*sign(dict(body,q2=2,q3=0)))
-  self.local.close();self.local=open_frame();self.host.local=self.local
+  self.local.close()
+  with self.assertRaises(Refused):CorrectedGearJournal(self.dir/"local.sqlite",self.common,self.runtime,self.index,self.receipt_key,self.host)
+  self.local=open_frame();self.host.local=self.local
   self.assertEqual(self.local.settled_frame_debit(g.owner_plan.nonce),body)
   self.local.db.execute("UPDATE corrected_gear_frame_debit_v1 SET tag=? WHERE nonce=?",(b"x"*32,g.owner_plan.nonce))
   with self.assertRaises(Refused):self.local.settled_frame_debit(g.owner_plan.nonce)
