@@ -42,19 +42,23 @@ def wrap(domain,v,key):
 def stable(fn,*args):
     a=fn(*args);need(a==fn(*args),'changing independent native source');return a
 class CorrectedCapturePopulation:
-    def __init__(self,journal,physical,stock,policy_raw,approval,tag,approval_key,keys,now,*,explicit=False):
+    def __init__(self,journal,physical,stock,policy_raw,approval,tag,approval_key,keys,now,*,returns=None,explicit=False):
         from corrected_capture_stock import Journal as Stock
         need(explicit is True and type(journal)is SelectedJournal and type(physical)is CorrectedPhysicalModeFence and physical.j is journal and type(stock)is Stock and stock.scope==dict(journal.scope,modeSchema='corrected-woodland-ordinary-and-capture-v1',populationPolicy=POLICY_PIN),'exact corrected capture/physical/stock scope')
         need(set(keys)=={'prepared','generation','witness','debit','outcome','miss','removal','flush','store','saved','permit'} and keys['debit']==stock.keys['debit'],'exact actual native stock/capture debit key')
         independent=[approval_key,journal.deploy_key,*journal.keys.values(),physical._key,*stock.shared.keys.values(),stock.shared._coordinator,*stock.keys.values(),*(v for k,v in keys.items() if k!='debit')]
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent corrected capture authorities')
-        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope
+        if returns is not None:
+            from corrected_capture_miss_return import Journal as ReturnJournal
+            need(type(returns)is ReturnJournal and returns.stock is stock and returns.shared is stock.shared and returns.miss_key==keys['miss'],'exact independently durable corrected return authority')
+        self.j,self.physical,self.stock,self.keys=journal,physical,stock,dict(keys);self.scope=stock.scope;self.returns=returns
         a=auth(approval,tag,approval_key,APPROVAL);self.policy,self.sites=sites(policy_raw,a['policySha'],journal.scope)
         need(set(a)=={'scope','policySha','physicalApproval','stockSource','review','keys','nativeHostSha','issued','expires'} and a['scope']==self.scope and a['physicalApproval']==physical.approvalPin and a['stockSource']==stock.book.identity and a['review']=='explicit-corrected-native-capture-only-no-activation' and a['keys']=={k:digest(v) for k,v in keys.items()} and ticks(a['issued'])<=now<ticks(a['expires']) and hashid(a['nativeHostSha'])!=a['policySha'],'wrong corrected capture approval')
         self.approval=(approval,macstr(tag),digest(approval_key));self.a=a
         journal.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_capture_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_capture_generation(slot TEXT NOT NULL,generation INTEGER NOT NULL,state TEXT NOT NULL,stock_plan BLOB NOT NULL,prepared BLOB NOT NULL,prepared_mac TEXT NOT NULL,insertion INTEGER,bound BLOB,bound_mac TEXT,seat BLOB,seat_mac TEXT,debit BLOB,debit_mac TEXT,terminal BLOB,terminal_mac TEXT,terminal_serial TEXT UNIQUE,terminal_tick INTEGER,reason TEXT,miss BLOB,miss_mac TEXT,removed BLOB,removed_mac TEXT,flush BLOB,flush_mac TEXT,retirement BLOB,retirement_mac TEXT,PRIMARY KEY(slot,generation));
-CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,store));""")
+CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generation INTEGER NOT NULL,store TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation,store));
+CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generation INTEGER NOT NULL,return_plan BLOB NOT NULL,proof BLOB NOT NULL,PRIMARY KEY(slot,generation));""")
         with journal.txn():
             journal.db.execute('INSERT OR IGNORE INTO corrected_capture_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
     def _gate(self,now):
@@ -159,15 +163,31 @@ CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generati
             x=raw_auth(r[11],r[12],self.keys['outcome']);e=x[3];callback=digest(canonical([CALLBACK,e]));idle=digest(canonical([IDLE,e,'OWNER_ABSENT','PARTY_PC_BACKUP_ABSENT','NATIVE_LOCK_RELEASED']))
             v={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};v.update(terminalSerial=r[13],actualFailureProofSha=callback,releasedOriginalIdleProof=idle,observed=now,expires=now+20)
             return wrap(FREMOVE,v,self.keys['permit'])
-    def miss_permit(self,slot,generation,host,now):
+    def _return_source(self,slot,generation,r,p,return_plan=None):
+        need(self.returns is not None and r[16] is not None,'actual corrected return journal unavailable')
+        from corrected_owner_fence import Plan
+        stored=self.j.db.execute('SELECT return_plan,proof FROM corrected_capture_return WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+        if stored is not None:
+            b=json.loads(stored[0]);b.pop('schema');prior_return=Plan(**b);need(return_plan is None or return_plan==prior_return,'different actual corrected return plan');return_plan=prior_return
+        need(type(return_plan)is Plan and return_plan.valid() and return_plan.lane=='CAPTURE_STOCK' and return_plan.owner==self._stock_plan(r,p).owner and return_plan.nonce!=self._stock_plan(r,p).nonce,'wrong exact actual return plan')
+        e=auth(r[16],r[17],self.keys['miss'],MISS)
+        ret=self.returns.durable_paid_return(self._stock_plan(r,p),return_plan,r[16],bytes.fromhex(r[17]))
+        need(type(ret)is dict and set(ret)=={'missProofSha','returnedItemEntity','returnStockReceiptSha','returnNativeFileSha','returnReservation'} and ret['missProofSha']==digest(r[16]) and ret['returnedItemEntity']==e['returnedItemEntity'] and hashid(ret['returnStockReceiptSha'])!=hashid(ret['returnNativeFileSha']) and str(UUID(ret['returnReservation']))==ret['returnReservation'] and ret['returnReservation']==return_plan.nonce,'no independent actual returned stock credit')
+        if stored is not None:need(stored==(canonical(return_plan.body()),canonical(ret)),'changed actual durable return provenance')
+        return return_plan,ret,e
+    def miss_permit(self,slot,generation,return_plan,now):
         with self.j.txn():
-            self._gate(now);r,p=self._row(slot,generation);seat=self._seat(r,p);need(r[0]=='missed','not actual native missed return')
-            e=auth(r[16],r[17],self.keys['miss'],MISS);ret=stable(host.exact_durable_corrected_miss_return,self._stock_plan(r,p),r[16],r[17],now)
-            need(type(ret)is dict and set(ret)=={'missProofSha','returnedItemEntity','returnStockReceiptSha','returnNativeFileSha','returnReservation'} and ret['missProofSha']==digest(r[16]) and ret['returnedItemEntity']==e['returnedItemEntity'] and hashid(ret['returnStockReceiptSha'])!=hashid(ret['returnNativeFileSha']) and str(UUID(ret['returnReservation']))==ret['returnReservation'] and UUID(ret['returnReservation']).hex!=seat['ballReservation'],'no independent actual returned stock credit')
-            full=dict(e,missProofSha=ret['missProofSha'],returnStockReceiptSha=ret['returnStockReceiptSha'],returnNativeFileSha=ret['returnNativeFileSha'],returnReservation=ret['returnReservation'])
-            serial=digest(canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_MISSED_RETURN',self.scope,full]))
+            self._gate(now);r,p=self._row(slot,generation);seat=self._seat(r,p);need(r[0]=='missed' or r[0]=='terminal' and r[15]=='NATIVE_CAPTURE_MISSED_RETURN','not actual native missed return')
+        return_plan,ret,e=self._return_source(slot,generation,r,p,return_plan)
+        full=dict(e,missProofSha=ret['missProofSha'],returnStockReceiptSha=ret['returnStockReceiptSha'],returnNativeFileSha=ret['returnNativeFileSha'],returnReservation=ret['returnReservation'])
+        terminal=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_MISSED_RETURN',self.scope,full]);serial=digest(terminal)
+        with self.j.txn():
+            self._gate(now);r2,p2=self._row(slot,generation);need(r2==r and p2==p,'changed actual native missed generation')
+            if r[0]=='terminal':need(r[11]==terminal and r[13]==serial and hmac.compare_digest(r[12],hmac.digest(self.keys['permit'],terminal,'sha256').hex()),'changed exact independently verified miss terminal')
+            else:
+                self.j.db.execute("INSERT INTO corrected_capture_return VALUES(?,?,?,?)",(slot,generation,canonical(return_plan.body()),canonical(ret)))
+                self.j.db.execute("UPDATE corrected_capture_generation SET state='terminal',terminal=?,terminal_mac=?,terminal_serial=?,terminal_tick=?,reason='NATIVE_CAPTURE_MISSED_RETURN' WHERE slot=? AND generation=?",(terminal,hmac.digest(self.keys['permit'],terminal,'sha256').hex(),serial,e['pickupTick'],slot,generation))
             v={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};v.update(ret,terminalSerial=serial,observed=now,expires=now+20)
-            self.j.db.execute("UPDATE corrected_capture_generation SET state='terminal',terminal=?,terminal_mac=?,terminal_serial=?,terminal_tick=?,reason='NATIVE_CAPTURE_MISSED_RETURN' WHERE slot=? AND generation=?",(canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_MISSED_RETURN',self.scope,full]),'',serial,e['pickupTick'],slot,generation))
             return wrap(MREMOVE,v,self.keys['permit'])
     def removed(self,raw,tag,now):
         v=raw_auth(raw,tag,self.keys['removal']);need(type(v)is dict and set(v)=={'schema','scope','slot','generation','entity','pokemon','actor','session','terminalSerial','observedTick','removed','noOwnedReadbackSha'} and v['schema'] in (FREMOVED,MREMOVED),'wrong actual native original removal')
@@ -199,6 +219,11 @@ CREATE TABLE IF NOT EXISTS corrected_capture_storage(slot TEXT NOT NULL,generati
         with self.j.txn():
             self._gate(now);r,p=self._row(v['slot'],v['generation']);need(r[20] is not None and (v['entity'],v['pokemon'],v['terminalSerial'],v['reason'],v['flushSha'])==(p['entity'],p['pokemon'],r[13],r[15],digest(r[20])),'wrong retained native flush/terminal')
             f=auth(r[20],r[21],self.keys['flush'],FLUSH);need(f['flushTick']<=now,'wrong actual native flush tick')
+        if r[15]=='NATIVE_CAPTURE_MISSED_RETURN':
+            _,ret,e=self._return_source(v['slot'],v['generation'],r,p)
+            full=dict(e,missProofSha=ret['missProofSha'],returnStockReceiptSha=ret['returnStockReceiptSha'],returnNativeFileSha=ret['returnNativeFileSha'],returnReservation=ret['returnReservation'])
+            expected=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_MISSED_RETURN',self.scope,full])
+            need(r[11]==expected and r[13]==digest(expected) and hmac.compare_digest(r[12],hmac.digest(self.keys['permit'],expected,'sha256').hex()),'changed exact durable returned stock terminal')
         # Actual immutable disk scan is worker-only and never nests SQLite transactions.
         need(stable(host.exact_verified_capture_saved_artifact,v,f,now) is True,'actual Anvil and owner storage immutable readback required')
         with self.j.txn():
