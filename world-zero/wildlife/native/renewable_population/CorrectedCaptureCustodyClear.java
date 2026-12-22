@@ -15,12 +15,17 @@ import net.minecraft.*;
  * permit, current actual authenticated owner and exact one native stored
  * specimen, then actual stock Party/PC save callback. No disk on game thread. */
 public final class CorrectedCaptureCustodyClear {
+ public static final String ACK="ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-ACK-V1";
  public static final String PERMIT="ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-PERMIT-V1",STORE="ORIGINS-STAGE33-CORRECTED-CAPTURE-CUSTODY-CLEAR-STORE-V1";
  public record Permit(CorrectedCaptureNativeObserver.Seat seat,String preparedSha,String terminalSerial,String retirementSha,UUID currentSession,UUID nonce,String species,int level,long observed,long expires,boolean recoverAbsent,byte[] tag){
   public Permit{tag=tag==null?null:tag.clone();}
   @Override public byte[] tag(){return tag==null?null:tag.clone();}
   public byte[] payload(){return FiftyRegionalAdmission.canonical(List.of(PERMIT,Map.ofEntries(Map.entry("seat",seat.fields()),Map.entry("preparedSha",preparedSha),Map.entry("terminalSerial",terminalSerial),Map.entry("retirementSha",retirementSha),Map.entry("currentSession",FiftyRegionalAdmission.hex(currentSession)),Map.entry("nonce",FiftyRegionalAdmission.hex(nonce)),Map.entry("species",species),Map.entry("level",level),Map.entry("observed",observed),Map.entry("expires",expires),Map.entry("recoverAbsent",recoverAbsent))));}
   boolean exact(long tick,SecretKey key){try{return seat!=null&&seat.valid()&&FiftyRegionalAdmission.digest(preparedSha)&&FiftyRegionalAdmission.digest(terminalSerial)&&FiftyRegionalAdmission.digest(retirementSha)&&FiftyRegionalAdmission.real(currentSession)&&FiftyRegionalAdmission.real(nonce)&&!List.of(seat.entity(),seat.pokemon(),seat.actor(),seat.session(),seat.ballReservation(),currentSession).contains(nonce)&&species!=null&&species.matches("cobblemon:[a-z0-9_]+")&&level>=1&&level<=10&&observed<=tick&&tick<=expires&&expires-observed<=20&&ModeCaptureSpawnProof.authentic(key,payload(),tag);}catch(Exception denied){return false;}}
+ }
+ public record Ack(CorrectedOriginScope scope,String slot,long generation,UUID actor,UUID pokemon,UUID nonce,String permitSha,String savedSha,long issued,long expires,byte[] tag){
+  public Ack{tag=tag==null?null:tag.clone();}public byte[] tag(){return tag==null?null:tag.clone();}
+  byte[] payload(){return FiftyRegionalAdmission.canonical(List.of(ACK,Map.ofEntries(Map.entry("scope",CorrectedCaptureNativeObserver.modeScope(scope)),Map.entry("slot",slot),Map.entry("generation",generation),Map.entry("actor",FiftyRegionalAdmission.hex(actor)),Map.entry("pokemon",FiftyRegionalAdmission.hex(pokemon)),Map.entry("nonce",FiftyRegionalAdmission.hex(nonce)),Map.entry("permitSha",permitSha),Map.entry("savedSha",savedSha),Map.entry("issued",issued),Map.entry("expires",expires))));}
  }
  public interface Host{
   /** Actual independent worker verifies retired exact source and outstanding clear permit. */
@@ -48,7 +53,7 @@ public final class CorrectedCaptureCustodyClear {
    var mon=NativeOwnedStorageWitness.exactPokemon(first);
    if(mon==null||mon.getEntity()!=null&&mon.getEntity().method_5805()||!host.current(q,w,p,w.method_8510()))return false;
    var factory=(FileBackedPokemonStoreFactory<?>)stores.factory();var f=FileBackedPokemonStoreFactory.class.getDeclaredField("adapter");if(!f.trySetAccessible())return false;var adapter=f.get(factory);if(adapter==null||adapter.getClass()!=NBTStoreAdapter.class)return false;
-   long tick=w.method_8510();var prior=PENDING.get(actor);if(prior!=null&&(prior.permit().nonce().equals(q.nonce())||tick-prior.clearTick()<100))return false;
+   long tick=w.method_8510();var prior=PENDING.get(actor);if(prior==null&&PENDING.size()>=100)return false;if(prior!=null&&(prior.permit().nonce().equals(q.nonce())||tick-prior.clearTick()<100))return false;
    var pending=new Pending(q,site,ModeCaptureSpawnProof.serial(q.payload()),tick,first.location().name(),adapter,storeKey,host::completed);
    if(!CorrectedCaptureCustodyMarker.clear(mon,q.seat(),q.preparedSha(),q.recoverAbsent()))return false;changed=true;PENDING.put(actor,pending);
    var after=NativeOwnedStorageWitness.inspectOwned(manager,p,mon,actor,q.seat().pokemon(),q.species()).orElse(null);
@@ -73,5 +78,5 @@ public final class CorrectedCaptureCustodyClear {
    q.callback().accept(new Token(q,label,presence.equals("PRESENT")?"PRESENT_CLEARED":"ABSENT",ModeCaptureSpawnProof.serial(bytes)));
   }catch(Exception|LinkageError denied){/* actual independent store completion remains held */}
  }
- public static boolean forget(UUID actor,UUID nonce){var p=PENDING.get(actor);return p!=null&&p.permit().nonce().equals(nonce)&&PENDING.remove(actor,p);}
+ public static boolean forget(Ack a,long now,SecretKey key){try{if(a==null||a.scope()==null||!a.scope().exact()||a.issued()>now||a.expires()<now||a.expires()-a.issued()>20||!FiftyRegionalAdmission.digest(a.savedSha())||!ModeCaptureSpawnProof.authentic(key,a.payload(),a.tag()))return false;var p=PENDING.get(a.actor());return p!=null&&p.permit().seat().scope().equals(a.scope())&&p.permit().seat().slot().equals(a.slot())&&p.permit().seat().generation()==a.generation()&&p.permit().seat().pokemon().equals(a.pokemon())&&p.permit().nonce().equals(a.nonce())&&p.permitSha().equals(a.permitSha())&&PENDING.remove(a.actor(),p);}catch(Exception denied){return false;}}
 }
