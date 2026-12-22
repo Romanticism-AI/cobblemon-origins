@@ -83,3 +83,32 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return_offer(slot TEXT NOT NULL,gen
   if r[0]=='PREPARED':self.pop.returns.start(host,p)
   r,o,prior=self.pop.returns.row(p);need(r[0]=='STARTED','actual native return pickup already used')
   a=dict(a);a.pop('commonPermit');a.update(observed=now,expires=min(p.expires,now+20));return wrap(READY,a,self.pop.keys['witness'])
+
+ def pending_acks(self,now):
+  out=[]
+  for slot,gen,offer_sha,praw,tag,raw,mac in self.pop.j.db.execute('SELECT slot,generation,offer_sha,plan,lane_tag,ack,ack_mac FROM corrected_capture_return_offer WHERE ack IS NOT NULL'):
+   a=auth(raw,mac,self.pop.keys['witness'],ACK)
+   if now>a['expires']:continue
+   p=json.loads(praw);p.pop('schema');p=Plan(**p);self.pop.stock.shared._auth(p,tag)
+   held=self.pop.stock.shared.outstanding(p.owner)
+   if held is None or held[:2]!=(p,'reserved'):continue
+   r,o,prior=self.pop.returns.row(p);need(r[0]=='PREPARED' and a['plan']==p.body() and a['dropOfferSha']==offer_sha and a['priorReceipt']==o.priorReceipt,'wrong actual pending returned item authorization')
+   out.append((raw,mac));need(len(out)<=100,'too many pending native returned item permits')
+  return tuple(out)
+ def settle_pickup(self,raw,tag,host,now):
+  """Actual MissToken and native same-file returned inventory receipt must
+  both persist before separate logical credit and physical retirement."""
+  v=auth(raw,tag,self.pop.keys['miss'],MISS);slot,gen=v['slot'],v['generation']
+  with self.pop.j.txn():
+   self.pop._gate(now);r,pop=self.pop._row(slot,gen);row=self.pop.j.db.execute('SELECT plan FROM corrected_capture_return_offer WHERE slot=? AND generation=?',(slot,gen)).fetchone()
+   need(row is not None and r[16]==raw and r[17]==macstr(tag),'actual retained native missed pickup missing')
+   p=json.loads(row[0]);p.pop('schema');p=Plan(**p)
+  class ActualMiss:
+   def actual_corrected_native_miss_pickup(self,plan,o):
+    need(plan==p,'different actual native miss pickup order');return raw,bytes.fromhex(macstr(tag))
+   def __getattr__(self,k):return getattr(host,k)
+  receipt=self.pop.returns.recover(ActualMiss(),p);shared=self.pop.stock.shared;release=shared.release_permit(p)
+  if release is None:
+   lane_tag=stable(host.authorize_capture_return_settlement,receipt);release=shared.settle(receipt,lane_tag)
+  need(shared.release_permit(p)==release,'actual returned stock common release missing')
+  return release,self.pop.miss_permit(slot,gen,p,now)
