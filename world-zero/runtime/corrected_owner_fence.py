@@ -68,6 +68,13 @@ class CorrectedOwnerFenceJournal:
                     started INTEGER,receipt BLOB,tag BLOB,receipt_sha TEXT UNIQUE)""")
                 self.db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS owner_single_open ON owner_operation(owner)
                     WHERE state IN ('reserved','started','quarantined')""")
+                self.db.execute("""CREATE TABLE IF NOT EXISTS owner_death_hold(
+                    nonce TEXT PRIMARY KEY,owner TEXT NOT NULL,session TEXT NOT NULL,revision INTEGER NOT NULL,observed INTEGER NOT NULL,
+                    phase TEXT NOT NULL CHECK(phase IN ('held','quarantined','settled')),
+                    start BLOB NOT NULL,start_tag BLOB NOT NULL,start_sha TEXT UNIQUE NOT NULL,
+                    receipt BLOB,receipt_tag BLOB,receipt_sha TEXT UNIQUE,native_file TEXT UNIQUE,committed_tick INTEGER)""")
+                self.db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS owner_death_single_open ON owner_death_hold(owner)
+                    WHERE phase IN ('held','quarantined')""")
             fd=os.open(path.parent.resolve(),os.O_RDONLY|os.O_DIRECTORY)
             try:os.fsync(fd)
             finally:os.close(fd)
@@ -98,9 +105,13 @@ class CorrectedOwnerFenceJournal:
         if receipt is not None:body["receipt"]=receipt
         payload=canonical(body)
         return Permit(payload,digest(self._coordinator,DOMAIN+b"PERMIT\0"+payload,"sha256"))
+    def death_held(self,owner):
+        need(uid(owner),"invalid death hold owner")
+        return self.db.execute("SELECT 1 FROM owner_death_hold WHERE owner=? AND phase IN ('held','quarantined')",(owner,)).fetchone() is not None
     def _reserve(self,p,now):
         self._fresh(p,now)
-        need(self.db.execute("SELECT 1 FROM owner_operation WHERE nonce=?",(p.nonce,)).fetchone() is None,"nonce already consumed")
+        need(not self.death_held(p.owner),"unresolved native death custody")
+        need(self.db.execute("SELECT 1 FROM owner_operation WHERE nonce=?",(p.nonce,)).fetchone() is None and self.db.execute("SELECT 1 FROM owner_death_hold WHERE nonce=?",(p.nonce,)).fetchone() is None,"nonce already consumed")
         need(self.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND state IN ('reserved','started','quarantined')",(p.owner,)).fetchone() is None,"another owner writer is unresolved")
         old=self.db.execute("SELECT revision,tick FROM owner_head WHERE owner=?",(p.owner,)).fetchone()
         if old is None:
