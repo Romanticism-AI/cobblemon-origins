@@ -1,6 +1,7 @@
 """Detached signed fixtures in real corrected physical and stock SQLite; no
 actual native spawn, debit, capture, or world artifact claimed."""
-import unittest,tempfile,hmac,json,sys
+import unittest,tempfile,hmac,json,sys,gzip
+from dataclasses import replace
 from pathlib import Path
 from uuid import UUID
 WORLD=Path(__file__).resolve().parents[1]
@@ -11,6 +12,10 @@ from selected_guardian_journal import SelectedJournal,DEPLOYMENT,POLICY as BASE_
 from corrected_physical_mode_fence import CorrectedPhysicalModeFence,APPROVAL as PHYSICAL,CAPTURE,ORDINARY,MODES
 from selected_ordinary_population import POLICY_PATH,POLICY_PIN
 from corrected_capture_population import *
+from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact,STAGE
+sys.path.insert(0,str(WORLD/'wildlife/native'))
+from test_saved_absence import root,compound,integer,long,region,ordinary
+from test_capture_save_artifact import party,pc
 U=lambda n:str(UUID(int=n));X=lambda n:UUID(int=n).hex;H=lambda n:format(n,'064x');K=lambda n:bytes([n])*32
 class Host:
  def __init__(self):self.state=stock.Snapshot(U(1),U(2),'Articuno',3,1,1,0,None,(None,)*41,(0,0,0,0))
@@ -27,7 +32,6 @@ class Host:
  def exact_native_capture_prepare(self,*a):return True
  def exact_native_capture_insertion(self,*a):return True
  def exact_native_capture_bound(self,*a):return True
- def exact_verified_capture_saved_artifact(self,*a):return True # source reducer fixture only.
 class Test(unittest.TestCase):
  def test_failure_actual_debit_to_physical_retirement(self):
   with tempfile.TemporaryDirectory() as d:
@@ -80,8 +84,22 @@ class Test(unittest.TestCase):
    raw=canonical(removed);capture.removed(raw,hmac.digest(keys['removal'],raw,'sha256').hex(),532)
    fv={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','ballReservation')};fv.update(terminalSerial=digest(tr),terminalTick=530,reason='NATIVE_CAPTURE_FAILED',flushTick=533,boot=X(999))
    fr,ft=wrap(FLUSH,fv,keys['flush']);capture.flush(fr,ft,533)
-   retirement=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),terminalSerial=digest(tr),reason='NATIVE_CAPTURE_FAILED',flushSha=digest(fr),worldExportSha=H(910),ownedStorageSha=H(911),observed=534,readyAt=534+site['cooldownMinTicks'],outcome='EXACT_NATIVE_SAVED_ABSENCE_AND_OWNED_CUSTODY')
-   raw,tag=wrap(SAVED,retirement,keys['saved']);capture.retire(raw,tag,host,534)
+   live=d/'native';live.mkdir(mode=0o700);(live/'entities').mkdir()
+   (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',533)))))
+   ep=live/'entities/r.0.0.mca';ep.write_bytes(region([ordinary(UUID(int=9999))]))
+   for kind,data in (('playerpartystore',party()),('pcstore',pc())):
+    path=live/'pokemon'/kind/U(1)[:2]/(U(1)+'.dat');path.parent.mkdir(parents=True);path.write_bytes(data)
+   st=live.stat();stageRaw,stageTag=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=532,expiresTick=550,nativeInstallationProofSha=H(999)),K(180))
+   worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
+   snap=worker.export(live,d/'export',fr,ft,stageRaw,stageTag,534)
+   view=worker.review(snap,534);self.assertEqual(view['terminalSerial'],digest(tr))
+   saved=snap.root/'entities/r.0.0.mca';before=saved.read_bytes();saved.write_bytes(region([ordinary(UUID(int=500))]))
+   with self.assertRaises(ValueError):worker.review(snap,534)
+   saved.write_bytes(before)
+   ep.write_bytes(region([ordinary(UUID(int=500))]))
+   bad=worker.export(live,d/'aliased',fr,ft,stageRaw,stageTag,534)
+   with self.assertRaises(ValueError):worker.review(bad,534)
+   worker.retire(snap,534)
    with j.txn():self.assertEqual(physical.latest_locked(slot)['state'],'retired')
    self.assertEqual(host.state.credits,(0,0,0,3));j.close();ledger.close();shared.close()
 if __name__=='__main__':unittest.main()
