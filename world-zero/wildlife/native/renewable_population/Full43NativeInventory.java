@@ -14,21 +14,27 @@ import net.minecraft.server.MinecraftServer;
  * file identity/actual native loaded registry. Never installs/enables packs,
  * reloads resources, writes world files, or arms any native host. */
 public final class Full43NativeInventory {
+ private enum Profile{
+  PITH(Full43NativeRoster.REVIEW_STAGE,Full43NativeRoster.PINS,Full43NativeRoster.REGIONS),
+  WOODLAND(Woodland43NativeRoster.REVIEW_STAGE,Woodland43NativeRoster.PINS,Woodland43NativeRoster.REGIONS);
+  final String stage;final Map<String,String> pins,regions;
+  Profile(String stage,Map<String,String> pins,Map<String,String> regions){this.stage=stage;this.pins=pins;this.regions=regions;}
+ }
  record FileIdentity(Object key,long size,java.nio.file.attribute.FileTime modified,java.nio.file.attribute.FileTime changed){}
  record Directory(ModeV2DeploymentPermit.Identity id,Object key,UserPrincipal owner){}
  public static final class Witness{
-  private final Path root, providers, regions;private final Directory rootId,providerId,regionId;
+  private final Path root, providers, regions;private final Profile profile;private final Directory rootId,providerId,regionId;
   private final Map<String,FileIdentity> providerFiles,regionFiles;
   private volatile long checked;private volatile boolean invalid;private final AtomicBoolean monitoring=new AtomicBoolean();private Object nativeResources;
-  private Witness(Path root,Directory rootId,Directory p,Directory r,Map<String,FileIdentity> pf,Map<String,FileIdentity> rf){
-   this.root=root;providers=root.resolve("datapacks");regions=root.resolve("region");this.rootId=rootId;providerId=p;regionId=r;providerFiles=Map.copyOf(pf);regionFiles=Map.copyOf(rf);checked=System.nanoTime();
+  private Witness(Profile profile,Path root,Directory rootId,Directory p,Directory r,Map<String,FileIdentity> pf,Map<String,FileIdentity> rf){
+   this.profile=profile;this.root=root;providers=root.resolve("datapacks");regions=root.resolve("region");this.rootId=rootId;providerId=p;regionId=r;providerFiles=Map.copyOf(pf);regionFiles=Map.copyOf(rf);checked=System.nanoTime();
   }
   public String providerSet(){return Full43NativeRoster.PINS.get("providerPackset");}
-  public String initialGeometry(){return Full43NativeRoster.PINS.get("geometry");}
+  public String initialGeometry(){return profile.pins.get("geometry");}public String reviewStage(){return profile.stage;}
   public int providers(){return providerFiles.size()-1;}public int sourcePacks(){return providerFiles.size();}public int initialRegions(){return regionFiles.size();}
   /** Exact initial geometry only. Not a claim region files remain byte-exact
    * after normal Minecraft save. Provider refresh is separately continuous. */
-  public boolean initialDiskStillExact(){try{return !invalid&&rootId.equals(directory(root))&&providerId.equals(directory(providers))&&regionId.equals(directory(regions))&&providerFiles.equals(scan(providers,providerId,Full43NativeRoster.ALL_FILES))&&regionFiles.equals(scan(regions,regionId,Full43NativeRoster.REGIONS));}catch(Exception denied){return false;}}
+  public boolean initialDiskStillExact(){try{return !invalid&&rootId.equals(directory(root))&&providerId.equals(directory(providers))&&regionId.equals(directory(regions))&&providerFiles.equals(scan(providers,providerId,Full43NativeRoster.ALL_FILES))&&regionFiles.equals(scan(regions,regionId,profile.regions));}catch(Exception denied){return false;}}
   void refreshProviders()throws Exception{
    if(invalid)throw new IOException("invalidated full43 witness");
    try{
@@ -36,7 +42,8 @@ public final class Full43NativeInventory {
     checked=System.nanoTime();
    }catch(Exception denied){invalid=true;throw denied;}
   }
-  boolean matches(Full43NativeDeploymentPrerequisite.Permit p){return p!=null&&p.root().equals(root)&&p.rootId().equals(rootId.id())&&p.providerId().equals(providerId.id())&&p.regionId().equals(regionId.id());}
+  boolean matches(Full43NativeDeploymentPrerequisite.Permit p){return profile==Profile.PITH&&p!=null&&p.root().equals(root)&&p.rootId().equals(rootId.id())&&p.providerId().equals(providerId.id())&&p.regionId().equals(regionId.id());}
+  boolean matchesWoodland(Woodland43NativeDeploymentPrerequisite.Permit p){return profile==Profile.WOODLAND&&p!=null&&p.root().equals(root)&&p.rootId().equals(rootId.id())&&p.providerId().equals(providerId.id())&&p.regionId().equals(regionId.id());}
   synchronized boolean nativeCurrent(MinecraftServer s){
    if(invalid||!monitoring.get()||!FiftyStage33NativeInventory.fresh(checked,System.nanoTime())||s==null||!s.method_18854()||!root.equals(s.method_27050(class_5218.field_24188).toAbsolutePath().normalize())||!providers.equals(s.method_27050(class_5218.field_24186).toAbsolutePath().normalize()))return false;
    Object resources=s.method_34864();if(resources==null)return false;
@@ -65,13 +72,15 @@ public final class Full43NativeInventory {
   for(var e:out.entrySet())if(!e.getValue().equals(identity(d.resolve(e.getKey()),exact.owner())))throw new IOException("full43 file changed after read");
   return Map.copyOf(out);
  }
- public static Witness scanInitialOffThread(Path root)throws Exception{
+ public static Witness scanInitialOffThread(Path root)throws Exception{return scanInitial(root,Profile.PITH);}
+ public static Witness scanWoodlandInitialOffThread(Path root)throws Exception{return scanInitial(root,Profile.WOODLAND);}
+ private static Witness scanInitial(Path root,Profile profile)throws Exception{
   var r=directory(root);Path p=root.resolve("datapacks"),g=root.resolve("region");var pd=directory(p);var gd=directory(g);
-  var ps=scan(p,pd,Full43NativeRoster.ALL_FILES);var gs=scan(g,gd,Full43NativeRoster.REGIONS);
+  var ps=scan(p,pd,Full43NativeRoster.ALL_FILES);var gs=scan(g,gd,profile.regions);
   if(!r.equals(directory(root))||!pd.equals(directory(p))||!gd.equals(directory(g)))throw new IOException("full43 root replaced");
   for(var e:ps.entrySet())if(!e.getValue().equals(identity(p.resolve(e.getKey()),pd.owner())))throw new IOException("provider changed during region read");
   for(var e:gs.entrySet())if(!e.getValue().equals(identity(g.resolve(e.getKey()),gd.owner())))throw new IOException("initial region changed");
-  return new Witness(root,r,pd,gd,ps,gs);
+  return new Witness(profile,root,r,pd,gd,ps,gs);
  }
  public static final class Monitor implements AutoCloseable{
   private final AtomicBoolean stop=new AtomicBoolean();private final Thread thread;private final Witness witness;
@@ -82,6 +91,10 @@ public final class Full43NativeInventory {
   if(!requested||witness==null||!witness.matches(permit)||!permit.current()||!witness.initialDiskStillExact()||!witness.monitoring.compareAndSet(false,true))return null;
   var m=new Monitor(witness);m.thread.start();return m;
  }
+ public static Monitor monitorWoodlandOffThread(boolean requested,Witness witness,Woodland43NativeDeploymentPrerequisite.Permit permit){
+  if(!requested||witness==null||!witness.matchesWoodland(permit)||!permit.current()||!witness.initialDiskStillExact()||!witness.monitoring.compareAndSet(false,true))return null;
+  var m=new Monitor(witness);m.thread.start();return m;
+ }
  public static boolean exactOrder(Collection<String> available,Collection<String> enabled,List<String> actual,List<String> reviewed){
   if(available==null||enabled==null||actual==null||!Full43NativeDeploymentPrerequisite.exactOrder(reviewed)||!actual.equals(reviewed)||enabled.size()!=actual.size()||!new HashSet<>(enabled).equals(new HashSet<>(actual))||!new HashSet<>(available).containsAll(actual))return false;
   return available.stream().filter(n->n.startsWith("file/")).collect(java.util.stream.Collectors.toSet()).equals(Set.copyOf(Full43NativeRoster.FILES))&&actual.stream().filter(n->n.startsWith("file/")).toList().equals(Full43NativeRoster.FILES);
@@ -89,9 +102,17 @@ public final class Full43NativeInventory {
  /** Opaque read-only actual native registry observation. No registration or
   * activation token, no authenticated client or native gameplay inferred. */
  public static final class LoadedWitness{
-  private final Full43NativeScope scope;private final UUID boot;private final long tick;private final List<String> ordered;
-  private LoadedWitness(Full43NativeDeploymentPrerequisite.Permit p,long tick,List<String> order){scope=p.scope();boot=p.boot();this.tick=tick;ordered=List.copyOf(order);}
-  public Map<String,Object> fields(){return Map.of("scope",scope.fields(),"boot",FiftyRegionalAdmission.hex(boot),"tick",tick,"orderedEnabled",ordered,"observation","ZERO_CLIENT_NATIVE_PROVIDER_REGISTRY_ONLY");}
+  private final Full43NativeScope scope;private final UUID boot;private final long tick;private final List<String> ordered;private final String runtime,adapters,permitSha;private final ModeV2DeploymentPermit.Identity rootIdentity;
+  private LoadedWitness(Full43NativeDeploymentPrerequisite.Permit p,long tick,List<String> order){scope=p.scope();boot=p.boot();this.tick=tick;ordered=List.copyOf(order);runtime=p.candidateRuntimeSha();adapters=p.adapterReviewSha();permitSha=p.payloadSha();rootIdentity=p.rootId();}
+  public Map<String,Object> fields(){return loadedFields(scope.fields(),boot,tick,ordered,runtime,adapters,permitSha,rootIdentity,Full43NativeRoster.PINS);}
+ }
+ private static Map<String,Object> loadedFields(Map<String,Object> scope,UUID boot,long tick,List<String> order,String runtime,String adapters,String permitSha,ModeV2DeploymentPermit.Identity root,Map<String,String> pins){
+  return Map.ofEntries(Map.entry("scope",scope),Map.entry("boot",FiftyRegionalAdmission.hex(boot)),Map.entry("tick",tick),Map.entry("orderedEnabled",order),Map.entry("candidateRuntimeSha",runtime),Map.entry("adapterReviewSha",adapters),Map.entry("permitSha",permitSha),Map.entry("root",root.fields()),Map.entry("sourcePins",pins),Map.entry("observation","ZERO_CLIENT_NATIVE_PROVIDER_REGISTRY_ONLY"));
+ }
+ public static final class WoodlandLoadedWitness{
+  private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final long tick;private final List<String> ordered;
+  private WoodlandLoadedWitness(Woodland43NativeDeploymentPrerequisite.Permit p,long t,List<String> o){permit=p;tick=t;ordered=List.copyOf(o);}
+  public Map<String,Object> fields(){return loadedFields(permit.scope().fields(),permit.boot(),tick,ordered,permit.candidateRuntimeSha(),permit.adapterReviewSha(),permit.payloadSha(),permit.rootId(),Woodland43NativeRoster.PINS);}
  }
  /** Exact legacy importer load gate remains at zero. Reading never
   * creates an objective or score, and never runs the historical importer. */
@@ -105,6 +126,14 @@ public final class Full43NativeInventory {
    var m=s.method_3836();if(m==null)return null;long tick=w.method_8510();var ordered=m.method_14444().stream().map(x->x.method_14463()).toList();
    if(!exactOrder(m.method_29206(),m.method_29210(),ordered,permit.orderedEnabled())||!witness.nativeCurrent(s)||w.method_8510()!=tick||!dormantCore(s))return null;
    return new LoadedWitness(permit,tick,ordered);
+  }catch(Exception|LinkageError denied){return null;}
+ }
+ public static WoodlandLoadedWitness observeWoodlandLoadedReadOnly(MinecraftServer s,class_3218 w,Witness witness,Woodland43NativeDeploymentPrerequisite.Permit permit){
+  try{
+   if(witness==null||!witness.matchesWoodland(permit)||!permit.current()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||s.method_3788()!=0||!s.method_3760().method_14571().isEmpty()||!witness.nativeCurrent(s)||!dormantCore(s))return null;
+   var m=s.method_3836();if(m==null)return null;long tick=w.method_8510();var ordered=m.method_14444().stream().map(x->x.method_14463()).toList();
+   if(!exactOrder(m.method_29206(),m.method_29210(),ordered,permit.orderedEnabled())||!witness.nativeCurrent(s)||w.method_8510()!=tick||!dormantCore(s))return null;
+   return new WoodlandLoadedWitness(permit,tick,ordered);
   }catch(Exception|LinkageError denied){return null;}
  }
  private Full43NativeInventory(){}

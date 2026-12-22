@@ -7,7 +7,7 @@ import java.util.UUID;
 
 /** OFF shared single original damage frame. Never combines independently proposed root reductions. */
 final class PrivateMitigationArbiter {
-    enum Root { F016_SHELL_GUARD,F018_RALTS_WARD,F019_BRAVE_STANCE,F024_SNOW_HOLLOW,F033_IRON_BRACE,F076_DIRT_BRACE,SOUTH_SUPPORT_WARD,F086_FLASH_FIRE,F088_WATER_ABSORB,STAGE33_CLASS_GUARD,SOUTH_BASIC_WEAKEN,F084_HEARTH_STANCE }
+    enum Root { F016_SHELL_GUARD,F018_RALTS_WARD,F019_BRAVE_STANCE,F024_SNOW_HOLLOW,F033_IRON_BRACE,F076_DIRT_BRACE,SOUTH_SUPPORT_WARD,F086_FLASH_FIRE,F088_WATER_ABSORB,STAGE33_CLASS_GUARD,SOUTH_BASIC_WEAKEN,F084_HEARTH_STANCE,F077_GRAIN_DOT }
     interface Writer {
         Root root();
         float before(Object originalSource,float stock,int tick);

@@ -10,6 +10,7 @@ import hmac,json
 from contextlib import nullcontext
 APPROVAL='ORIGINS-STAGE33-SELECTED-PROFILE-MIGRATION-APPROVAL-V1'
 PERMIT='ORIGINS-STAGE33-SELECTED-PROFILE-MIGRATION-V1'
+FIRST='ORIGINS-STAGE33-SELECTED-FIRST-SERVICE-REWARD-BRIDGE-V1'
 AUTH='ORIGINS-STAGE33-SELECTED-PROFILE-MIGRATION-AUTH-V1'
 OLD='ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1'
 SAVED='ORIGINS-STAGE33-SELECTED-PROFILE-MIGRATION-SAVED-V1'
@@ -24,14 +25,15 @@ class ScopeMigration:
         need(set(a)=={'prior','next','keys','lane','issued','expires','review','installationProofSha'} and a['review']=='explicit-selected-same-file-profile-scope-migration' and self.next==journal.scope and (native_id(self.next['world']),native_id(self.next['deployment']))==(shared.world,shared.deployment) and a['keys']=={k:digest(v) for k,v in keys.items()} and a['lane']==digest(self.lane) and ticks(a['issued'])<=now<ticks(a['expires']),'exact independent migration approval')
         hashid(a['installationProofSha']);self.a=a;self.approval=(approval,tag,digest(approval_key))
         self.journal.db.executescript("""CREATE TABLE IF NOT EXISTS selected_profile_migration_approval(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS selected_profile_migration(nonce TEXT PRIMARY KEY,actor TEXT UNIQUE NOT NULL,permit BLOB NOT NULL,permit_mac TEXT NOT NULL,plan BLOB NOT NULL,old BLOB NOT NULL,old_mac TEXT NOT NULL,auth BLOB NOT NULL,auth_mac TEXT NOT NULL,state TEXT NOT NULL,receipt BLOB,receipt_mac TEXT);""")
+CREATE TABLE IF NOT EXISTS selected_profile_migration(nonce TEXT PRIMARY KEY,actor TEXT UNIQUE NOT NULL,permit BLOB NOT NULL,permit_mac TEXT NOT NULL,plan BLOB NOT NULL,old BLOB NOT NULL,old_mac TEXT NOT NULL,auth BLOB NOT NULL,auth_mac TEXT NOT NULL,state TEXT NOT NULL,receipt BLOB,receipt_mac TEXT);
+CREATE TABLE IF NOT EXISTS selected_origin_reward_bridge(actor TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,old BLOB NOT NULL,old_mac TEXT NOT NULL,auth BLOB NOT NULL,auth_mac TEXT NOT NULL);""")
         with self.journal.txn():
             self.journal.db.execute('INSERT OR IGNORE INTO selected_profile_migration_approval VALUES(1,?,?,?)',self.approval);need(self.journal.db.execute('SELECT raw,mac,pin FROM selected_profile_migration_approval').fetchone()==self.approval,'changed migration approval')
     def _gate(self,now):
         self.journal._gate(now);need(self.a['issued']<=ticks(now)<self.a['expires'] and self.journal.db.execute('SELECT raw,mac,pin FROM selected_profile_migration_approval').fetchone()==self.approval,'inactive selected migration')
-    def _sources(self,old,oldtag,auth,authtag,now):
+    def _sources(self,old,oldtag,auth,authtag,now,*,first=False):
         oldv=signed(old,oldtag,self.keys['old'],OLD);a=signed(auth,authtag,self.keys['auth'],AUTH)
-        need(set(oldv)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and oldv['scope']==self.prior and oldv['phase'] in ('HUNT_XP','DUNGEON_REWARD') and type(oldv['profileRevision']) is int and oldv['profileRevision']>0 and type(oldv['xp']) is int and 3<=oldv['xp']<=45 and type(oldv['characterLevel']) is int and oldv['characterLevel']==sum(oldv['xp']>=x for x in (0,1,3,6,10,15,21,28,36,45)) and oldv['realm'] in ('Articuno','Zapdos','Moltres') and type(oldv['role']) is int and 1<=oldv['role']<=6,'wrong exact historic prior native profile')
+        need(set(oldv)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and oldv['scope']==self.prior and (oldv['phase']=='PAID' and oldv['profileRevision']==5 and oldv['xp']==3 and oldv['characterLevel']==3 if first else oldv['phase'] in ('HUNT_XP','DUNGEON_REWARD')) and type(oldv['profileRevision']) is int and oldv['profileRevision']>0 and type(oldv['xp']) is int and 3<=oldv['xp']<=45 and type(oldv['characterLevel']) is int and oldv['characterLevel']==sum(oldv['xp']>=x for x in (0,1,3,6,10,15,21,28,36,45)) and oldv['realm'] in ('Articuno','Zapdos','Moltres') and type(oldv['role']) is int and 1<=oldv['role']<=6,'wrong exact historic prior native profile')
         for k in ('actor','session'):hexid(oldv[k])
         for k in ('nativeProfileSha','playerFileSha'):hashid(oldv[k])
         ticks(oldv['observed'])
@@ -46,6 +48,36 @@ CREATE TABLE IF NOT EXISTS selected_profile_migration(nonce TEXT PRIMARY KEY,act
         raw=canonical([PERMIT,v]);return raw,hmac.digest(self.keys['permit'],raw,'sha256').hex()
     def quote(self,old,oldtag,auth,authtag,nonce,now):
         with self.journal.txn():self._gate(now);return self._quote(old,oldtag,auth,authtag,nonce,now)
+    def _first_quote(self,old,oldtag,auth,authtag,nonce,now):
+        o,a=self._sources(old,oldtag,auth,authtag,now,first=True);hexid(nonce)
+        need(len({nonce,a['actor'],a['session'],self.prior['deployment'],self.next['deployment']})==5,'first service identity alias')
+        milestones=self.journal._milestones(a['actor'],o['realm'].lower(),now)
+        need(len(milestones)==1,'exact selected initial regional milestone required')
+        v=dict(prior=self.prior,next=self.next,actor=a['actor'],session=a['session'],nonce=nonce,oldProfileSha=o['nativeProfileSha'],oldFileSha=o['playerFileSha'],selectedMilestoneSha=digest(canonical(milestones)),milestones=1,issued=now,expires=min(now+80,self.a['expires']))
+        raw=canonical([FIRST,v]);return raw,hmac.digest(self.keys['permit'],raw,'sha256').hex()
+    def first_service_quote(self,old,oldtag,auth,authtag,nonce,now):
+        # Read-only bridge; actual DUNGEON_REWARD operation still reserves and
+        # starts under common owner fence, then proves same-file native save.
+        with self.journal.txn():
+            self._gate(now);raw,tag=self._first_quote(old,oldtag,auth,authtag,nonce,now);v=signed(raw,tag,self.keys['permit'],FIRST)
+            row=self.journal.db.execute('SELECT raw,mac,old,old_mac,auth,auth_mac FROM selected_origin_reward_bridge WHERE actor=?',(v['actor'],)).fetchone()
+            vals=(raw,tag,old,oldtag,auth,authtag)
+            if row is not None and row!=vals:
+                prior=signed(row[0],row[1],self.keys['permit'],FIRST)
+                need(now>=prior['expires'],'one active selected origin reward bridge per actor')
+                self.journal.db.execute('DELETE FROM selected_origin_reward_bridge WHERE actor=?',(v['actor'],));row=None
+            if row is None:self.journal.db.execute('INSERT INTO selected_origin_reward_bridge VALUES(?,?,?,?,?,?,?)',(v['actor'],*vals))
+            return raw,tag
+    def first_service_matches(self,v,now):
+        try:
+            with (nullcontext() if self.journal.db.in_transaction else self.journal.txn()):
+                self._gate(now);need(v['scope']==self.next and v['originRevision']==5 and v['revision']==0,'exact selected first origin candidate')
+                row=self.journal.db.execute('SELECT raw,mac,old,old_mac,auth,auth_mac FROM selected_origin_reward_bridge WHERE actor=?',(v['actor'],)).fetchone();need(row,'missing retained selected first service bridge')
+                p=signed(row[0],row[1],self.keys['permit'],FIRST);o=signed(row[2],row[3],self.keys['old'],OLD)
+                need(p['issued']<=v['observed']<=now<p['expires'] and self._first_quote(*row[2:],p['nonce'],p['issued'])==row[:2] and v['originBridgeSha']==digest(row[0]) and (v['actor'],v['session'],v['nativeProfileSha'],v['nativeFileSha'],v['xp'],v['level'],v['role'],v['realm'])==(p['actor'],p['session'],p['oldProfileSha'],p['oldFileSha'],3,3,o['role'],o['realm'].lower()),'wrong selected first service bridge evidence')
+                milestones=self.journal._milestones(v['actor'],v['realm'],now)
+                return len(milestones)==1 and digest(canonical(milestones))==p['selectedMilestoneSha']
+        except (ValueError,TypeError,KeyError,AttributeError):return False
     def _plan_tag(self,p):return hmac.digest(self.lane,DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
     def prepare(self,p,old,oldtag,auth,authtag,permit,tag,now):
         need(type(p) is Plan and p.valid() and p.lane=='DUNGEON_REWARD' and p.intent==digest(permit),'wrong common migration plan')

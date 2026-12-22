@@ -30,7 +30,7 @@ public final class PrivateCombatInputSchedulerTest{
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==(k.background()?State.ARMED_BACKGROUND:State.CONSUMED));
             ok(engine.dispatch(cue,sc,rq,Phase.FINISH,cue.due())==State.REPLAY&&sink.finish==1);
         }
-        ok(southern==79&&backgrounds==10);
+        ok(southern==81&&backgrounds==11);
         var scent=Skill.SOUTH_SCENT_SHOT;var scentScope=scope(scent);var scentRequest=req(scent);var scentSink=new Sink(scent);var scentEngine=new PrivateCombatInputScheduler(true);scentSink.customWindup=2;
         ok(scentEngine.stage(scentScope,scentRequest,scentSink,1).state()==State.INVALID);scentSink.customWindup=3;
         var shortScent=scentEngine.stage(scentScope,scentRequest,scentSink,1).cue();ok(shortScent!=null&&shortScent.due()==4&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.START,1)==State.STARTED&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,3)==State.WAIT&&scentEngine.dispatch(shortScent,scentScope,scentRequest,Phase.FINISH,4)==State.APPLIED);

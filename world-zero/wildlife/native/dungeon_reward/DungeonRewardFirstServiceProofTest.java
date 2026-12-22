@@ -31,8 +31,38 @@ final class DungeonRewardFirstServiceProofTest{
    try(var out=Files.newOutputStream(file)){class_2507.method_10634(changed,out);}
    assert FiftyHuntXpNativeSave.readback(directory,earned,root,type,reg,origin)==null;
    assert DungeonRewardFirstServiceProof.current(null,null,null,null)==null;
+   // A distinct corrected scope cannot reuse ordinary first-service authority.
+   var selected=new FiftyHuntXpPersistentProfile(u(1),u(23),u(22),u(3),earned.claim(),earned.terminal(),earned.slot(),1,"a".repeat(64),"b".repeat(64),FiftyHuntXpPersistentProfile.SELECTED_PACKSET,FiftyHuntXpPersistentProfile.POLICY,1,2,4,3,2,List.of(0,0,0,0),1,1,3,3,2,"DUNGEON_REWARD");
+   // Exact same-stage selected save can never silently repin geometry archive.
+   var sameArchive=new FiftyHuntXpPersistentProfile(u(1),u(23),u(22),u(3),"e".repeat(64),"d".repeat(64),"frostpine-hollow/bed-01",1,"a".repeat(64),"b".repeat(64),FiftyHuntXpPersistentProfile.SELECTED_PACKSET,FiftyHuntXpPersistentProfile.POLICY,1,2,5,3,2,List.of(0,0,0,0),1,2,4,3,2,"EARNED");
+   var wrongArchive=new FiftyHuntXpPersistentProfile(u(1),u(23),u(22),u(3),"e".repeat(64),"d".repeat(64),"frostpine-hollow/bed-01",1,"c".repeat(64),"b".repeat(64),FiftyHuntXpPersistentProfile.SELECTED_PACKSET,FiftyHuntXpPersistentProfile.POLICY,1,2,5,3,2,List.of(0,0,0,0),1,2,4,3,2,"EARNED");
+   assert sameArchive.valid()&&wrongArchive.valid()&&FiftyHuntXpNativeSave.next(selected,sameArchive)&&!FiftyHuntXpNativeSave.next(selected,wrongArchive);
+   var target=DungeonRewardCommitWire.scope(selected);var v=new TreeMap<String,Object>();v.put("prior",DungeonRewardCommitWire.scope(earned));v.put("next",target);v.put("actor",DungeonRewardCommitWire.hex(u(1)));v.put("session",DungeonRewardCommitWire.hex(u(3)));v.put("nonce",DungeonRewardCommitWire.hex(u(24)));v.put("oldProfileSha",paid.digest());v.put("oldFileSha",firstFileSha);v.put("selectedMilestoneSha","c".repeat(64));v.put("milestones",1);v.put("issued",100);v.put("expires",180);
+   var permitKey=new byte[32];Arrays.fill(permitKey,(byte)77);var bridge=DungeonRewardCommitWire.signed(SelectedScopeMigration.FIRST,v,permitKey);
+   var permit=SelectedScopeMigration.verifyFirstService(bridge.raw(),bridge.mac(),permitKey,101);assert permit!=null&&SelectedScopeMigration.verify(bridge.raw(),bridge.mac(),permitKey,101)==null&&SelectedScopeMigration.verifyFirstService(bridge.raw(),bridge.mac(),permitKey,180)==null;
+   var scoped=new FiftyHuntXpNativeSave.FirstService(u(1),u(23),u(22),u(3),1,2,2,List.of(0,0,0,0),paid.digest(),firstFileSha,5,origin,target,permit.permitSha(),100,180);
+   assert scoped.exact(selected)&&!first.exact(selected)&&!scoped.exact(earned)&&scoped.validAt(101)&&!scoped.validAt(180);
+   var selectedRoot=FiftyHuntXpNativeSave.fixtureRoot(root,selected,type,reg);assert origin.equals(selectedRoot.method_10562("fabric:attachments").method_10580(FiftyOriginMarker.ID));
+   try(var out=Files.newOutputStream(file)){class_2507.method_10634(selectedRoot,out);}
+   var selectedSaved=FiftyHuntXpNativeSave.readback(directory,selected,root,type,reg,origin);assert selectedSaved!=null&&selectedSaved.exactOrigin(scoped);
+   var selectedWire=DungeonRewardCommitWire.firstMarker(scoped,selected);assert selectedWire.get("originBridgeSha").equals(permit.permitSha());var selectedRaw=DungeonRewardCommitWire.canonical(selectedWire);
+   var selectedReceipt=DungeonRewardCommitWire.savedFirstService(scoped,selectedSaved,selectedRaw,u(25),102,key);assert selectedReceipt!=null&&DungeonRewardCommitWire.savedFirstService(scoped,selectedSaved,selectedRaw,u(25),180,key)==null;
+   assert DungeonRewardFirstServiceProof.currentSelected(null,null,null,null,null,null,null,null)==null;
+   // Fresh corrected onboarding is a different attachment, not a renamed old proof.
+   // Detached witness below tests native file retention/alias refusal only.
+   var freshWitness=new class_2487();freshWitness.method_10582("phase","PAID");freshWitness.method_10569("revision",5);
+   var freshRoot=root.method_10553();freshRoot.method_10562("fabric:attachments").method_10551(FiftyOriginMarker.ID);freshRoot.method_10562("fabric:attachments").method_10566(FiftyHuntXpNativeSave.CORRECTED_ORIGIN,freshWitness);
+   var fresh=new FiftyHuntXpNativeSave.FirstService(u(1),u(23),u(22),u(3),1,2,2,List.of(0,0,0,0),paid.digest(),firstFileSha,5,freshWitness,target,null,100,140,"f".repeat(64),FiftyHuntXpNativeSave.CORRECTED_ORIGIN);
+   assert fresh.exact(selected)&&!fresh.exact(earned)&&fresh.validAt(101)&&!fresh.validAt(140);
+   var finalFresh=FiftyHuntXpNativeSave.fixtureRoot(freshRoot,selected,type,reg);try(var out=Files.newOutputStream(file)){class_2507.method_10634(finalFresh,out);}
+   var readFresh=FiftyHuntXpNativeSave.readback(directory,selected,freshRoot,type,reg,freshWitness,FiftyHuntXpNativeSave.CORRECTED_ORIGIN);assert readFresh!=null&&readFresh.exactOrigin(fresh)&&!readFresh.exactOrigin(scoped);
+   var fm=DungeonRewardCommitWire.firstMarker(fresh,selected);assert fm.get("originFreshSha").equals("f".repeat(64))&&!fm.containsKey("originBridgeSha");
+   assert DungeonRewardCommitWire.savedFirstService(fresh,readFresh,DungeonRewardCommitWire.canonical(fm),u(25),102,key)!=null;
+   var alias=finalFresh.method_10553();alias.method_10562("fabric:attachments").method_10566(FiftyOriginMarker.ID,origin);
+   try(var out=Files.newOutputStream(file)){class_2507.method_10634(alias,out);}
+   assert FiftyHuntXpNativeSave.readback(directory,selected,freshRoot,type,reg,freshWitness,FiftyHuntXpNativeSave.CORRECTED_ORIGIN)==null;
    if(args.length==1){var d=Path.of(args[0]);Files.createDirectories(d);Files.write(d.resolve("marker.json"),raw);Files.write(d.resolve("receipt.json"),signed.raw());Files.writeString(d.resolve("receipt.hmac"),signed.mac());}
-   System.out.println("Exact detached PAID origin codec preserved beside sole earned profile reward v1; source-only migration, no login/save");
+   System.out.println("Exact detached PAID origin codec preserved beside sole earned profile reward v1; distinct corrected first-service bridge, source-only migration, no login/save");
   }finally{Files.deleteIfExists(file);Files.deleteIfExists(directory);Files.deleteIfExists(folder);}
  }
 }

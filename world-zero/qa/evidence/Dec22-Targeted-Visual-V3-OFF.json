@@ -1,0 +1,115 @@
+{
+  "archive": "d273681ac2a036f2e3fc4fb704112437f51fb0870c93af5b74f08639f6b07eb1",
+  "base": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+  "exactTextureChanges": [
+    {
+      "identity": "origins_signature:f041/sentry_eye_torque",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "e772d755105acbbaff0e03043a985ca9f812c4b2c13a8894ab30028304515154",
+      "newSHA256": "310d4fd691b6487f514362d0e41dd935e0f709fd4431ad673b2bffd1dba7096b",
+      "oldSHA256": "4276aa03d4220a63618adc6c1c9857278419c326e8b9903cbf0009abc836b2d6",
+      "size": 16,
+      "texture": "assets/origins_signature_design/textures/item/f041/sentry_eye_torque.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins_signature:f042/crosswind_anklets",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "d4c10d5975e24311e326c38abcc72a1058b540c8f86c13e1af2beccc804dca6f",
+      "newSHA256": "a8e9582f6e1de08722692d730553342cd44f76e8073c89c67f2584dfadd5bef8",
+      "oldSHA256": "959c3bedf935c997e4a76eb8e7f0272b0c3fc53526679cd762f5657905a97546",
+      "size": 16,
+      "texture": "assets/origins_signature_design/textures/item/f042/crosswind_anklets.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins_signature:f058/mitosis_lens",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "b2f491167a9f287d22bab3946a8c346ff7afa27876deef8a63d7d9b0aa0a6351",
+      "newSHA256": "fa9c3dcfc1a291cfae508202e441aa60c947e307b20ef7f522b2bc601d94f256",
+      "oldSHA256": "b17d56b12f928804cc98aab9723eaced5d7efd649ca4777b7b664ba83c8d8cdd",
+      "size": 16,
+      "texture": "assets/origins_signature_design/textures/item/f058/mitosis_lens.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f008_permafrost_core",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "9586334c3f4589abe74e2e090568f9669cf3fc5d7e4f6f73ba3c091fbde4c750",
+      "newSHA256": "bbdc896c6c926146ed770ac7597214d24719a464807627c18038350831f66722",
+      "oldSHA256": "7fcdf104e5ab823a383a471ff2753f0ed9b50a03c67f5b4c44766050716086c6",
+      "size": 16,
+      "texture": "assets/origins_drop/textures/item/drop_f008_permafrost_core.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f010_resonant_orb",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "75ded6bb41c19ec36f6c54ad509b13298f837b9e2bbe7d3348c8fec92196da6e",
+      "newSHA256": "fc52e308311b14a8fef1d1b6f240e1cc87151308923723db5eadc45a9ddd4aa3",
+      "oldSHA256": "1fe163983478e2813e96737531e8f866ed4f1b3c4418ce5938b58424641e723c",
+      "size": 16,
+      "texture": "assets/origins_drop/textures/item/drop_f010_resonant_orb.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f033_magnetite_scale",
+      "judgment": "PREFER ALT / REVIEW",
+      "newRGBA": "810d276e8a27835e557888f93446c41248e0bd69b777aa2603f8ee41f52a71cf",
+      "newSHA256": "c34a6674093bdc6a283e7e0cda465f313ed2c34f3ef86457ebed288b98839342",
+      "oldSHA256": "5b64ec7b5c36d90e9bd15241a0da3b5665ae4f16ee95f3c93c3102361960575d",
+      "size": 16,
+      "texture": "assets/origins_drop/textures/item/drop_f033_magnetite_scale.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins_signature:f046/quarry_knuckles",
+      "judgment": "PREFER NEW / REVIEW",
+      "newRGBA": "f6d7a86b13f2b89142a3af4f0c1bf189f4637fdaa45ade18378bae70d560f75d",
+      "newSHA256": "703caf332ef736644fb00041621bcf92d00bc08fc1c801b5d51088e3db096cc5",
+      "oldSHA256": "3c03b6c15e3b6a2668201c37092e65ffec719649dba139c826cc6e75ab767c61",
+      "size": 32,
+      "texture": "assets/origins_signature_design/textures/item/f046/quarry_knuckles.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f013_nocturne_lens",
+      "judgment": "PREFER NEW / REVIEW",
+      "newRGBA": "06cd83b0be65e64866232df2a98bfd7fb7c21cb3dc9619d4035e084145a2ed4d",
+      "newSHA256": "4e163612e1e569c3acf9e8c281dacdac1c0bd3226dfbd194f7206f9fe7afd024",
+      "oldSHA256": "fedc0c53eba235be948cd7891c38308046beea6d8265850d0378403a12098ae2",
+      "size": 32,
+      "texture": "assets/origins_drop/textures/item/drop_f013_nocturne_lens.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f023_frost_silk",
+      "judgment": "PREFER NEW / REVIEW",
+      "newRGBA": "c75daa58de62ea285720349b54952753132f7b524b5fd58bd7af73f2f2651043",
+      "newSHA256": "5a75a6e89d69fc05d88f7f9030ab4534edfa8a52430edffff5e23459c1e699bc",
+      "oldSHA256": "3fff5aa4b1e7052f25803e8cba3cb568184d0a810a576d68ff7c07059fef13bd",
+      "size": 32,
+      "texture": "assets/origins_drop/textures/item/drop_f023_frost_silk.png",
+      "visualApproval": false
+    },
+    {
+      "identity": "origins:drop_f028_scentstone_nodule",
+      "judgment": "PREFER NEW / REVIEW",
+      "newRGBA": "f255111e15d7e00f30207b8903ffb2469a9cf2ccebef543e70c75e29b0d52a53",
+      "newSHA256": "4e063c64b886c5c92774f05779dd13908114f4c552ed814b82038b75029bafa4",
+      "oldSHA256": "ecbde3c8d2f7f48337eddd8319df2d4df2d9e5e0344b251e110ccd2ea2e1cecf",
+      "size": 32,
+      "texture": "assets/origins_drop/textures/item/drop_f028_scentstone_nodule.png",
+      "visualApproval": false
+    }
+  ],
+  "native16Drops": 147,
+  "native32Drops": 6,
+  "nativeHostMounted": false,
+  "nativeIssuance": false,
+  "schema": "origins/complete-targeted-art-v3-off/1",
+  "targetedReviewA": "dde8f873cdbf175ba7feabd3a3bf966d039058ffad7b7f7f0cf8ab638d2b1a0f",
+  "targetedReviewB": "2e30523f465a14ec4b261b9819040ed7c465d6d7feeef2cc18ccc353529a23d4",
+  "unchangedAllModelsAndSelectors": true,
+  "visualApproval": false
+}

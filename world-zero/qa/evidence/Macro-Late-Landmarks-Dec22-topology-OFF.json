@@ -1,0 +1,195 @@
+{
+  "actualChanges": {
+    "nativeAddedBlocks": 1109,
+    "surfaceRecolored": 1319
+  },
+  "actualLateSiteProof": {
+    "Kilnward Ash Bowl": {
+      "actualBed": [
+        -943,
+        69,
+        2258
+      ],
+      "actualBedObserverDrySteps": 10,
+      "actualBodyAirProbes": 27,
+      "actualDryBoundaryReachable": 144,
+      "actualObserver": [
+        -937,
+        69,
+        2262
+      ],
+      "actualObserverToBodyRayClear": true,
+      "actualRockBoundaryNoClimbFaces": 56,
+      "candidateRoot": "F085",
+      "level": 8,
+      "nearestBoundaryDrySteps": 17,
+      "realm": "moltres",
+      "runtimeActivated": false
+    },
+    "Kilnward Embercrust Lee": {
+      "actualBed": [
+        -934,
+        154,
+        2376
+      ],
+      "actualBedObserverDrySteps": 10,
+      "actualBodyAirProbes": 27,
+      "actualDryBoundaryReachable": 144,
+      "actualObserver": [
+        -928,
+        154,
+        2380
+      ],
+      "actualObserverToBodyRayClear": true,
+      "actualRockBoundaryNoClimbFaces": 48,
+      "candidateRoot": "F086",
+      "level": 7,
+      "nearestBoundaryDrySteps": 18,
+      "realm": "moltres",
+      "runtimeActivated": false
+    },
+    "Thunderfault Stones": {
+      "actualBed": [
+        1783,
+        133,
+        -614
+      ],
+      "actualBedObserverDrySteps": 10,
+      "actualBodyAirProbes": 27,
+      "actualDryBoundaryReachable": 144,
+      "actualObserver": [
+        1788,
+        133,
+        -609
+      ],
+      "actualObserverToBodyRayClear": true,
+      "actualRockBoundaryNoClimbFaces": 50,
+      "candidateRoot": "F034",
+      "level": 10,
+      "nearestBoundaryDrySteps": 18,
+      "realm": "zapdos",
+      "runtimeActivated": false
+    },
+    "Whisperice Teeth": {
+      "actualBed": [
+        -1698,
+        105,
+        -2528
+      ],
+      "actualBedObserverDrySteps": 10,
+      "actualBodyAirProbes": 27,
+      "actualDryBoundaryReachable": 144,
+      "actualObserver": [
+        -1691,
+        105,
+        -2525
+      ],
+      "actualObserverToBodyRayClear": true,
+      "actualRockBoundaryNoClimbFaces": 62,
+      "candidateRoot": "F015",
+      "level": 9,
+      "nearestBoundaryDrySteps": 18,
+      "realm": "articuno",
+      "runtimeActivated": false
+    }
+  },
+  "actualNativeTopRaster": "bda1f9cf2eea194005b05370c8f5055751dca7cac42b2cf0ca03a1d2234aaef8",
+  "allPrior42Habitat144Broad18Macro32Preserved": true,
+  "archive": "04fc79178b43d8bd1c9594a9ff4e90af369bcfef5d1e5eb71b1f771ba345f56b",
+  "combinedWetCaveTreeLandmarkRouteProof": {
+    "articuno6": {
+      "combinedConservativeRemovedColumns": 398,
+      "exactMarkerToGateDistances": 66,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 322469
+    },
+    "articuno7": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 87139
+    },
+    "articuno8": {
+      "combinedConservativeRemovedColumns": 82,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 122963
+    },
+    "articuno9": {
+      "combinedConservativeRemovedColumns": 367,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 143545
+    },
+    "moltres3": {
+      "combinedConservativeRemovedColumns": 315,
+      "exactMarkerToGateDistances": 48,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 753595
+    },
+    "moltres4": {
+      "combinedConservativeRemovedColumns": 290,
+      "exactMarkerToGateDistances": 63,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 238757
+    },
+    "moltres7": {
+      "combinedConservativeRemovedColumns": 82,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 396894
+    },
+    "moltres8": {
+      "combinedConservativeRemovedColumns": 89,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 610828
+    },
+    "moltres9": {
+      "combinedConservativeRemovedColumns": 146,
+      "exactMarkerToGateDistances": 42,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 72256
+    },
+    "zapdos10": {
+      "combinedConservativeRemovedColumns": 92,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 173385
+    },
+    "zapdos11": {
+      "combinedConservativeRemovedColumns": 153,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 306233
+    },
+    "zapdos4": {
+      "combinedConservativeRemovedColumns": 277,
+      "exactMarkerToGateDistances": 64,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 54342
+    },
+    "zapdos6": {
+      "combinedConservativeRemovedColumns": 123,
+      "exactMarkerToGateDistances": 60,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 890760
+    },
+    "zapdos7": {
+      "combinedConservativeRemovedColumns": 3,
+      "exactMarkerToGateDistances": 65,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 206960
+    },
+    "zapdos8": {
+      "combinedConservativeRemovedColumns": 9,
+      "exactMarkerToGateDistances": 44,
+      "otherReachabilityLoss": 0,
+      "priorReachable": 507130
+    }
+  },
+  "oldRawStatesExactInChangedPackets": 60633,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

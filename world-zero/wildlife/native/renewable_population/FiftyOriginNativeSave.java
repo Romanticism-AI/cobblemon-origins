@@ -65,6 +65,12 @@ public final class FiftyOriginNativeSave{
      return new CurrentProof(v);
    }catch(Exception|LinkageError denied){return null;}
  }
+ /** Actual current PAID origin and independent absence of shared earned marker.
+  * Corrected scope selection must be authorized separately, never by this read. */
+ public CurrentProof currentFirstService(class_3218 w,class_3222 a,DurableProof proof){
+   var c=currentRead(w,a,proof);if(c==null||!proof.marker().phase().equals("PAID")||!host.noEarnedHuntProfile(w,a,proof))return null;
+   var fresh=currentRead(w,a,proof);return fresh!=null&&fresh.fields().equals(c.fields())&&host.noEarnedHuntProfile(w,a,proof)?fresh:null;
+ }
  public record RewardProfileWire(byte[] raw,String mac){public RewardProfileWire{raw=raw.clone();}@Override public byte[] raw(){return raw.clone();}}
  /** First-service PAID is the only exact origin permitted to seed reward revision one.
   * Requires actual current authenticated origin, durable same-file proof and independent absence of earned attachment. */

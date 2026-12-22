@@ -1778,6 +1778,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
 
 
 
+            corrected_owner=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedOwnerPermitTest'],cwd=root,text=True,timeout=25)
+            if 'PASS corrected owner permits separate stage/geometry/packset' not in corrected_owner:raise ValueError('corrected owner fence proof missing')
+            corrected_wire=root/'corrected-owner-wire.txt'
+            corrected_wire.write_text(subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedOwnerPermitTest','--wire'],cwd=root,text=True,timeout=25))
+            subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'runtime'/'test_corrected_owner_fence.py')],cwd=root,env={**os.environ,'ORIGINS_CORRECTED_OWNER_WIRE':str(corrected_wire)},check=True,timeout=30)
+            warrior_transform['correctedOwnerFenceOffline']=corrected_owner.strip()
             owner_permit=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.Stage33OwnerPermitTest'],cwd=root,text=True,timeout=25)
             if 'PASS 16 owner-fence coordinator HMAC' not in owner_permit:raise ValueError('shared owner fence proof missing')
             warrior_transform['stage33OwnerPermitOffline']=owner_permit.strip()
@@ -2066,6 +2072,12 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if nacli_draw.count('method_6016:')!=1 or nacli_draw.count('method_6025:')!=1 or 'method_6088:' not in nacli_draw or 'SouthernSupportWardBank.install:' not in nacli_draw or 'NativeRaltsWardDebit.boundedReadback:' not in support_debit:
                 raise ValueError('F077 exact native cleanse/ward drift')
             warrior_transform['nacliNativeBrineMounted']=False
+            warrior_transform['nacliGrainCircleClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeGrainCircleTest'],cwd=root,text=True,timeout=15).strip()
+            grain_zone=combat_native('NativeGrainCircle')
+            grain_dot=combat_native('NativeGrainDotDebit')
+            if not combat_calls(combat_method(grain_zone,'heal'),{'method_6025:':1,'NativeSeelDivingRescue.exactHeal:':1},('Method survey:','retained:'),('method_6016:','method_5643:')) or not combat_calls(combat_method(grain_zone,'entrySurvey'),{'Method snapshot:':1},('everEntered','presentNow')) or not combat_calls(combat_method(grain_zone,'snapshot'),{'dots:':1,'currentDot:':1},('method_6088:','method_5578:','NativeNacliBrineDraw.hidden:')) or not combat_calls(combat_method(grain_zone,'protection'),{'dotHit:':1,'currentDot:':1,'exclusiveDot:':1},('method_6088:','method_5578:'),('Method snapshot:','method_6016:')) or not combat_calls(combat_method(grain_dot,'afterNativeDamage'),{'NativeGrainCircle.still:':1,'NativeRaltsWardDebit.boundedReadback:':1}) or 'F077_GRAIN_DOT' not in southern_dispatch or 'method_14166:' not in grain_zone:
+                raise ValueError('F077 Grain Circle exact first native heal, immutable entry DOT snapshot and separate mitigation drift')
+            warrior_transform['nacliGrainCircleMounted']=False
             warrior_transform['petililNativeWardClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativePetililWardTest'],cwd=root,text=True,timeout=15).strip()
             petilil_ward=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),
                 'origins.partybond.root.NativePetililWard'],text=True,timeout=15)
@@ -2216,6 +2228,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             if larvitar_scree.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in larvitar_scree or 'NativeF023SlowLeaseBank.apply:' not in larvitar_scree:
                 raise ValueError('F076 exact Scree native damage and slow drift')
             warrior_transform['larvitarNativeScreeMounted']=False
+            warrior_transform['larvitarMountainBreakClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeLarvitarMountainTest'],cwd=root,text=True,timeout=15).strip()
+            mountain=combat_native('NativeLarvitarMountain')
+            if not combat_calls(combat_method(mountain,'cast'),{'method_26835:':1,'method_5643:':1,'NativeWildDamageEvidence.settle:':1,'method_5784:':1,'SouthernDirectCooldownLedger.reserve:':1},('reservePush:','retainPush:','rootPermit:','rootedMotion:','field_6308:'),('method_5859:',)) or not combat_calls(combat_method(mountain,'releaseRoot'),{'method_6202:':1},('method_26839:',)) or not combat_calls(combat_method(mountain,'advance'),{'rootedMotion:':1,'Method releaseRoot:':1},('NativeTeleportReceipt.sameIdle:',)) or 'SouthernDashGeometry.mountainCorridor:' not in mountain or 'Method pushPath:' not in mountain:
+                raise ValueError('F076 exact transient native root, single damage and normal-target SELF displacement drift')
+            warrior_transform['larvitarMountainBreakMounted']=False
             warrior_transform['sandileNativeCrossingClosed']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.NativeSandileCrossingTest'],cwd=root,text=True,timeout=15).strip()
             sandile_crossing=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeSandileCrossing'],text=True,timeout=15)
             if sandile_crossing.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in sandile_crossing or 'NativeSandileMoxie.settle:' not in sandile_crossing or 'NativeSandileMoxie.still:' not in sandile_crossing:

@@ -1,0 +1,374 @@
+{
+  "archive": "2aca6eb40abc98bb9ddaed5fa79a6748c18ec92f43ea9b4eb9db1eab437cd876",
+  "base": "04fc79178b43d8bd1c9594a9ff4e90af369bcfef5d1e5eb71b1f771ba345f56b",
+  "hosts": [
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:basalt",
+      "availablePhysicalMaterial": "minecraft:calcite",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -946,
+        69,
+        2250
+      ],
+      "note": "Calcite physical sample; no Redwash provider authority",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 8,
+      "prospect": "Kilnward Calcite Seam",
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -946,
+        69,
+        2251
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:tuff",
+      "availablePhysicalMaterial": "minecraft:calcite",
+      "faceNormal": [
+        1,
+        0,
+        0
+      ],
+      "host": [
+        -942,
+        68,
+        2250
+      ],
+      "note": "Calcite physical sample; no Redwash provider authority",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 8,
+      "prospect": "Kilnward Calcite Seam",
+      "prospectiveDepletedBase": "minecraft:tuff",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -941,
+        68,
+        2250
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 12,
+      "actualSourceBefore": "minecraft:basalt",
+      "availablePhysicalMaterial": "minecraft:calcite",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -952,
+        69,
+        2254
+      ],
+      "note": "Calcite physical sample; no Redwash provider authority",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 8,
+      "prospect": "Kilnward Calcite Seam",
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -952,
+        69,
+        2255
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:basalt",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        0,
+        0,
+        -1
+      ],
+      "host": [
+        -943,
+        153,
+        2378
+      ],
+      "note": "Iron ore physical sample; no new material or recipe registration",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 7,
+      "prospect": "Embercrust Cinderiron Prospect",
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -943,
+        153,
+        2377
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:blackstone",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -941,
+        153,
+        2372
+      ],
+      "note": "Iron ore physical sample; no new material or recipe registration",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 7,
+      "prospect": "Embercrust Cinderiron Prospect",
+      "prospectiveDepletedBase": "minecraft:blackstone",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -941,
+        153,
+        2373
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:blackstone",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        1,
+        0,
+        0
+      ],
+      "host": [
+        -937,
+        153,
+        2368
+      ],
+      "note": "Iron ore physical sample; no new material or recipe registration",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 7,
+      "prospect": "Embercrust Cinderiron Prospect",
+      "prospectiveDepletedBase": "minecraft:blackstone",
+      "realm": "moltres",
+      "runtimeActivated": false,
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -936,
+        153,
+        2368
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:stone",
+      "availablePhysicalMaterial": "minecraft:copper_ore",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        1777,
+        133,
+        -619
+      ],
+      "note": "Copper source appearance only; no Blackglass or stock identity transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Thunderfault Copper Prospect",
+      "prospectiveDepletedBase": "minecraft:stone",
+      "realm": "zapdos",
+      "runtimeActivated": false,
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1777,
+        133,
+        -618
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:andesite",
+      "availablePhysicalMaterial": "minecraft:copper_ore",
+      "faceNormal": [
+        0,
+        0,
+        -1
+      ],
+      "host": [
+        1777,
+        133,
+        -609
+      ],
+      "note": "Copper source appearance only; no Blackglass or stock identity transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Thunderfault Copper Prospect",
+      "prospectiveDepletedBase": "minecraft:andesite",
+      "realm": "zapdos",
+      "runtimeActivated": false,
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1777,
+        133,
+        -610
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:stone",
+      "availablePhysicalMaterial": "minecraft:copper_ore",
+      "faceNormal": [
+        1,
+        0,
+        0
+      ],
+      "host": [
+        1779,
+        133,
+        -621
+      ],
+      "note": "Copper source appearance only; no Blackglass or stock identity transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Thunderfault Copper Prospect",
+      "prospectiveDepletedBase": "minecraft:stone",
+      "realm": "zapdos",
+      "runtimeActivated": false,
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1780,
+        133,
+        -621
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:packed_ice",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -1708,
+        105,
+        -2529
+      ],
+      "note": "Frostiron material look only; no commercial issuer transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Whisperice Frostiron Prospect",
+      "prospectiveDepletedBase": "minecraft:packed_ice",
+      "realm": "articuno",
+      "runtimeActivated": false,
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1708,
+        105,
+        -2528
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:calcite",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -1706,
+        105,
+        -2531
+      ],
+      "note": "Frostiron material look only; no commercial issuer transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Whisperice Frostiron Prospect",
+      "prospectiveDepletedBase": "minecraft:calcite",
+      "realm": "articuno",
+      "runtimeActivated": false,
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1706,
+        105,
+        -2530
+      ]
+    },
+    {
+      "actualSiteBedToWorkDrySteps": 10,
+      "actualSourceBefore": "minecraft:calcite",
+      "availablePhysicalMaterial": "minecraft:iron_ore",
+      "faceNormal": [
+        0,
+        0,
+        1
+      ],
+      "host": [
+        -1704,
+        105,
+        -2533
+      ],
+      "note": "Frostiron material look only; no commercial issuer transfer",
+      "paidMaterialAuthority": false,
+      "proposedLevel": 9,
+      "prospect": "Whisperice Frostiron Prospect",
+      "prospectiveDepletedBase": "minecraft:calcite",
+      "realm": "articuno",
+      "runtimeActivated": false,
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1704,
+        105,
+        -2532
+      ]
+    }
+  ],
+  "nativeOccupancyChanges": 0,
+  "newPhysicalHosts": 12,
+  "paidMaterialAuthority": false,
+  "regions": {
+    "region/r.-2.4.mca": {
+      "packets": [
+        388,
+        389,
+        645
+      ],
+      "sourceRegion": "99f64e4abd55bd3d5761d5deb532fc5365dd4cb10d407f9778dabaf56471fb68",
+      "targetRegion": "1f3de47c45e6c9617a030d55a1849c9b2dff89b61adac101e344ae4d7b536972"
+    },
+    "region/r.-4.-5.mca": {
+      "packets": [
+        53
+      ],
+      "sourceRegion": "ec315d9a78617e5bdb3b6ac959eed4e77c0e3be5c4be4be91b850de469821874",
+      "targetRegion": "c8ca16f1a9c664de5b4ec8f53b9d265011747b213682311b0ba2630590d44035"
+    },
+    "region/r.3.-2.mca": {
+      "packets": [
+        815
+      ],
+      "sourceRegion": "be732706dd72d3a88e12cd6c199406d0ade8939ec19ab94a05e954e0262eaf29",
+      "targetRegion": "1d319f7af253c540040c4b5c30aab47c4a699d481627cc4eff3fd870fcf56b43"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/macro-late-resource-prospects/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

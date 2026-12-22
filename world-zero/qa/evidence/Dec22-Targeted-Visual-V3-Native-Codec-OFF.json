@@ -1,0 +1,13 @@
+{
+  "schema": "origins/targeted-v3-native-stock-codec/1",
+  "archive": "d273681ac2a036f2e3fc4fb704112437f51fb0870c93af5b74f08639f6b07eb1",
+  "nativeSelectedRoutes": 376,
+  "nativeDrop16": 147,
+  "nativeDrop32": 6,
+  "nativeGlobalThresholdCases": 10668,
+  "nativeClientStarted": false,
+  "nativeServerStarted": false,
+  "visualApproval": false,
+  "nativeIssuance": false,
+  "receipt": "official native model parser: 42 signature 3D, 55 signature flat, 1075 cuboids, 18 tint-safe flat leather, 5 raised shields, 9 held/unallocated, 126 unchanged basic source models, 6 stock carriers, 5472 native threshold and cross-carrier fallback cases; no render or mount\nComplete native 1.21.1 inventory review: 376 exact selected routes (126 basic, 97 signature, 153 drop), 381 disjoint code/fallback reservations, 7 actual carriers, 10,668 native cross-carrier threshold/fallback checks; 153 exact drop ImageIO pixels incl 147x16 and 6x32; no mounted world/client/render"
+}

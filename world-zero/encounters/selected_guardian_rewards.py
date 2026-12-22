@@ -2,6 +2,8 @@
 No historical database adoption, automatic scope migration, native grant or activation."""
 from native_stage33_rewards import Rewards,BIND,MEMBER,REWARD,canonical,digest,need,hexid,hashid,ticks,REALMS
 from selected_guardian_journal import SelectedJournal,SITES
+from native_stage33_scheduler import signed
+FRESH="ORIGINS-STAGE33-CORRECTED-FRESH-FIRST-SERVICE-V1"
 
 class _SelectedCompletion:
     def __init__(self,journal):
@@ -26,15 +28,45 @@ class _SelectedCompletion:
 class SelectedRewards(Rewards):
     """Same reward state machine, separate exact selected deployment and
     selected corrected-native completion/party journal only."""
-    def __init__(self,journal,shared,policy,policy_mac,policy_key,keys,now,*,effect_key=None,migration_authority=None,explicit=False):
+    def __init__(self,journal,shared,policy,policy_mac,policy_key,keys,now,*,effect_key=None,migration_authority=None,fresh_origin_key=None,explicit=False):
         need(explicit is True and type(journal) is SelectedJournal,'explicit selected corrected reward authority')
         from selected_scope_migration import ScopeMigration
-        need(migration_authority is None or type(migration_authority) is ScopeMigration and migration_authority.journal is journal and migration_authority.shared is shared and all(x not in migration_authority.keys.values() for x in [policy_key,*keys.values()]),'independent selected migration authority')
+        need(migration_authority is None or type(migration_authority) is ScopeMigration and migration_authority.journal is journal and migration_authority.shared is shared and all(x not in migration_authority.keys.values() for x in [policy_key,*keys.values(),*(() if fresh_origin_key is None else (fresh_origin_key,))]),'independent selected migration authority')
         self.journal=journal;self.migration_authority=migration_authority
-        self._initialize(_SelectedCompletion(journal),shared,policy,policy_mac,policy_key,keys,now,effect_key=effect_key,review='explicit-selected-dungeon-reward-native-saved-no-item-grant')
+        self._initialize(_SelectedCompletion(journal),shared,policy,policy_mac,policy_key,keys,now,effect_key=effect_key,review='explicit-selected-dungeon-reward-native-saved-no-item-grant',fresh_origin_key=fresh_origin_key)
+        self.journal.db.execute('CREATE TABLE IF NOT EXISTS selected_fresh_origin_reward(actor TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT NOT NULL UNIQUE)')
+    def _fresh(self,raw,tag,now):
+        need(self.fresh_origin_key is not None,'fresh corrected native origin authority OFF')
+        f=signed(raw,tag,self.fresh_origin_key,FRESH)
+        need(set(f)=={'scope','actor','session','realm','role','level','xp','points','talents','originRevision','phase','observed','markerSavedTick','nativeProfileSha','nativeFileSha','originAttachment','paidReceiptSha'} and f['scope']==self.journal.scope and f['phase']=='PAID' and f['originAttachment']=='origins:corrected_origin_profile' and f['originRevision']==5 and f['level']==3 and f['xp']==3 and ticks(f['markerSavedTick'])<=ticks(f['observed'])<=ticks(now)<=f['observed']+40,'exact current fresh corrected PAID origin')
+        need(len({hashid(f[k]) for k in ('nativeProfileSha','nativeFileSha','paidReceiptSha')})==3,'fresh native proof hash alias')
+        normal={k:f[k] for k in ('scope','actor','session','realm','role','level','xp','points','talents','originRevision','observed','nativeProfileSha','nativeFileSha')}
+        self._checked_profile(dict(normal,milestones=0,revision=0))
+        need(len(self.journal._milestones(f['actor'],f['realm'],now))==1,'fresh origin reward requires exact selected L3 milestone')
+        return f
+    def register_fresh_origin(self,raw,tag,now):
+        with self.journal.txn():
+            self._gate(now);f=self._fresh(raw,tag,now);d=digest(raw);row=self.journal.db.execute('SELECT raw,mac,sha FROM selected_fresh_origin_reward WHERE actor=?',(f['actor'],)).fetchone()
+            if row is not None and row!=(raw,tag,d):
+                old=signed(row[0],row[1],self.fresh_origin_key,FRESH)
+                need(now>ticks(old['observed'])+40,'one active independent fresh origin proof per actor')
+                self.journal.db.execute('DELETE FROM selected_fresh_origin_reward WHERE actor=?',(f['actor'],));row=None
+            if row is None:self.journal.db.execute('INSERT INTO selected_fresh_origin_reward VALUES(?,?,?,?)',(f['actor'],raw,tag,d))
+            return d
+    def _fresh_matches(self,v,now):
+        row=self.journal.db.execute('SELECT raw,mac,sha FROM selected_fresh_origin_reward WHERE actor=?',(v['actor'],)).fetchone()
+        need(row and row[2]==digest(row[0])==v['originFreshSha'],'missing independently signed current fresh origin')
+        f=self._fresh(row[0],row[1],now)
+        need(all(f[k]==v[k] for k in ('scope','actor','session','realm','role','level','xp','points','talents','originRevision','observed','nativeProfileSha','nativeFileSha')),'fresh origin reward profile differs from independent native proof')
+        return True
     def _profile(self,raw,tag,now):
         from native_stage33_rewards import PROFILE
         v=self._envelope(raw,tag,'profile',PROFILE,now)
+        if 'originRevision' in v:
+            need('migrationProofSha' not in v and ('originFreshSha' in v)!=('originBridgeSha' in v),'exactly one first-service authority required')
+            k='originFreshSha' if 'originFreshSha' in v else 'originBridgeSha'
+            need(self._fresh_matches(v,now) if k=='originFreshSha' else self.migration_authority is not None and self.migration_authority.first_service_matches(v,now),'selected first origin requires independent exact authority')
+            normal=dict(v);proof=normal.pop(k);checked=self._checked_profile(normal);return dict(checked,**{k:proof})
         if 'migrationProofSha' not in v:return super()._profile(raw,tag,now)
         need(self.migration_authority is not None and self.migration_authority.journal is self.journal and self.migration_authority.shared is self.shared and self.migration_authority.current_profile_matches(v,now),'wrong selected same-file scope migration proof')
         # The already verified same authority signs the same normal profile fields;

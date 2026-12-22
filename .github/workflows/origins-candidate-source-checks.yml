@@ -113,6 +113,7 @@ jobs:
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/equipment/test_stage33_signature_recipe_index.py
           ORIGINS_CANONICAL_CATALOG="$RUNNER_TEMP/stage.json" python3 -B world-zero/equipment/test_stage33_basic_gear_catalog.py
           python3 -B world-zero/runtime/test_stage33_owner_fence.py
+          python3 -B world-zero/runtime/test_corrected_owner_fence.py
           python3 -B world-zero/runtime/test_stage33_gear_lane_bridge.py
           python3 -B world-zero/runtime/test_stage33_basic_craft_bridge.py
           python3 -B world-zero/runtime/test_stage33_nine_talent_bridge.py

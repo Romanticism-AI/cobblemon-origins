@@ -25,16 +25,17 @@ class Rewards:
     def __init__(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key=None):
         need(type(scheduler) is NativeStage33Scheduler,'exact private historical authority')
         self._initialize(scheduler,shared,policy,policy_mac,policy_key,keys,now,effect_key=effect_key,review='explicit-dungeon-reward-native-saved-no-item-grant')
-    def _initialize(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key,review):
+    def _initialize(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key,review,fresh_origin_key=None):
         need(set(keys)=={'binding','member','profile','receipt'},'exact private reward keys')
         self.s,self.shared,self.keys=scheduler,shared,dict(keys)
         self.lane=shared.keys['DUNGEON_REWARD']
         self.effect_key=effect_key
-        all_keys=[policy_key,scheduler.deployment_key,*scheduler.event_keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]+([] if effect_key is None else [effect_key])
+        self.fresh_origin_key=fresh_origin_key
+        all_keys=[policy_key,scheduler.deployment_key,*scheduler.event_keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]+([] if effect_key is None else [effect_key])+([] if fresh_origin_key is None else [fresh_origin_key])
         need(all(type(k) is bytes and len(k)==32 and any(k) for k in all_keys) and len(set(all_keys))==len(all_keys),'independent keys')
         need((native_id(scheduler.scope['world']),native_id(scheduler.scope['deployment']))==(shared.world,shared.deployment),'shared scope')
         body=signed(policy,policy_mac,policy_key,REWARD)
-        need(body==dict(**({} if effect_key is None else {'effectKey':digest(effect_key)}),scope=scheduler.scope,review=review,
+        need(body==dict(**({} if effect_key is None else {'effectKey':digest(effect_key)}),**({} if fresh_origin_key is None else {'freshOriginKey':digest(fresh_origin_key)}),scope=scheduler.scope,review=review,
           keys={k:digest(v) for k,v in keys.items()},lane=digest(self.lane),personalXp={'3':1,'6':2,'10':0},factionHealthBasisPoints=200),'wrong reward policy')
         self.s.db.executescript(SCHEMA)
         with self.s._verified_transaction():
@@ -128,7 +129,7 @@ class Rewards:
             xp=min(45,p['xp']+{3:1,6:2,10:0}[e['level']]);level=self._level(xp)
             need((level<4 or qual>=1) and (level<7 or qual>=2),'XP crosses unmet milestone')
             lineage=self.s.db.execute('SELECT lineage FROM native33_reward_claim WHERE id=?',(claim,)).fetchone()[0]
-            return dict(**({'originRevision':p['originRevision']} if 'originRevision' in p else {}),claim=claim,terminal=digest(lineage),site=site,actor=p['actor'],session=p['session'],beforeProfileSha=p['nativeProfileSha'],beforeFileSha=p['nativeFileSha'],beforeRevision=p['revision'],beforeXp=p['xp'],beforeLevel=p['level'],beforePoints=p['points'],realm=p['realm'],afterRevision=p['revision']+1,xp=xp,level=level,points=p['points']+level-p['level'],role=p['role'],milestones=qual,talents=p['talents'],eggAttunement=(e['level']==10))
+            return dict(**({k:p[k] for k in ('originRevision','originBridgeSha','originFreshSha') if k in p}),claim=claim,terminal=digest(lineage),site=site,actor=p['actor'],session=p['session'],beforeProfileSha=p['nativeProfileSha'],beforeFileSha=p['nativeFileSha'],beforeRevision=p['revision'],beforeXp=p['xp'],beforeLevel=p['level'],beforePoints=p['points'],realm=p['realm'],afterRevision=p['revision']+1,xp=xp,level=level,points=p['points']+level-p['level'],role=p['role'],milestones=qual,talents=p['talents'],eggAttunement=(e['level']==10))
     def _plan_tag(self,p):return hmac.digest(self.lane,DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
     def prepare(self,p,site,raw,tag,now):
         marker=self.quote(site,raw,tag,now)

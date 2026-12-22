@@ -6,11 +6,12 @@ from pathlib import Path
 from zipfile import ZipFile
 import json,math,sys
 from collections import deque
-from macro_water_species_candidates import h,need,read,air,dry,body_cells,canray,geom,MOD,PREV
+from macro_water_species_candidates import h,need,read,air,dry,body_cells,canray,MOD,PREV
 GEO='ce79585055bbf9a38bdbc86e5892c24d544e080ae9f08ca893b88418e583b6f5'
 SHAPE='41d488b88d04d9cf6d15de1d0a7fdceb6f0260ef3affde327092ff4294ed58ef'
 TOPO='4471e61fe1c81908b734fd890df230ddd65acb580cdcb7234d5b47b47122c9fd'
 def build(archive,shape,topology,prior,mod):
+    from verify_signed_population_late_commercial_map import geom
     read(archive,GEO);a=json.loads(read(shape,SHAPE));t=json.loads(read(topology,TOPO));old=json.loads(read(prior,PREV));read(mod,MOD)
     need(a['archive']==t['archive']==GEO and a['candidateRoot']=='F069' and a['candidateLevel']==5 and t['actualCaveStances']==102 and t['actualBedToExitSteps']==16 and t['actualObserverToExitSteps']==8 and t['lostPriorPairs']==t['shorterPriorPairs']==0 and t['runtimeActivated'] is False,'exact cave proof')
     r=next(x for x in old['rows'] if x['family']=='F069');c=r['canonicalPlacement']

@@ -17,11 +17,26 @@ public final class Stage33OwnerFreezeHooks {
     public interface PickupMounted{}
     public interface DamageMounted{}
     private static final IdentityHashMap<MinecraftServer,Stage33NativeOwnerFence> HOSTS=new IdentityHashMap<>();
+    private static final IdentityHashMap<MinecraftServer,CorrectedNativeOwnerFence> CORRECTED=new IdentityHashMap<>();
     static synchronized boolean attach(MinecraftServer s,Stage33RuntimeComposition.Scope scope,Stage33NativeOwnerFence f){
-        if(s==null||f==null||!s.method_18854()||!f.accepts(s,scope)||HOSTS.containsKey(s)||
+        if(s==null||f==null||!s.method_18854()||!f.accepts(s,scope)||HOSTS.containsKey(s)||CORRECTED.containsKey(s)||
             !PacketsMounted.class.isAssignableFrom(class_3244.class)||!PickupMounted.class.isAssignableFrom(class_1542.class)||
             !DamageMounted.class.isAssignableFrom(class_3222.class))return false;
         HOSTS.put(s,f);return true;
+    }
+    /** Separate explicitly approved corrected scope, never a legacy lease conversion. */
+    public static synchronized boolean attachCorrected(MinecraftServer s,CorrectedNativeOwnerFence.Scope scope,CorrectedNativeOwnerFence f){
+        if(s==null||f==null||!s.method_18854()||!f.accepts(s,scope)||HOSTS.containsKey(s)||CORRECTED.containsKey(s)||
+            !PacketsMounted.class.isAssignableFrom(class_3244.class)||!PickupMounted.class.isAssignableFrom(class_1542.class)||
+            !DamageMounted.class.isAssignableFrom(class_3222.class))return false;
+        CORRECTED.put(s,f);return true;
+    }
+    public static synchronized boolean installedCorrected(MinecraftServer s,CorrectedNativeOwnerFence.Scope scope){
+        var f=CORRECTED.get(s);return f!=null&&s.method_18854()&&f.accepts(s,scope);
+    }
+    public static synchronized boolean installedCorrectedExact(MinecraftServer s,CorrectedNativeOwnerFence f){return s!=null&&f!=null&&s.method_18854()&&CORRECTED.get(s)==f&&f.accepts(s,f.scope());}
+    public static synchronized void retireCorrected(MinecraftServer s,CorrectedNativeOwnerFence f){
+        if(CORRECTED.get(s)==f&&!f.anyFrozen())CORRECTED.remove(s);
     }
     static synchronized void retire(MinecraftServer s,Stage33NativeOwnerFence f){
         // An unresolved mutation remains quarantined, never silently reopened by adapter retirement.
@@ -40,12 +55,19 @@ public final class Stage33OwnerFreezeHooks {
         var s=p.method_37908().method_8503();if(s==null||!s.method_18854())return null;
         synchronized(Stage33OwnerFreezeHooks.class){return HOSTS.get(s);}
     }
-    public static boolean frozen(class_1657 player){var f=lookup(player);return f!=null&&f.frozen(player.method_5667());}
+    private static CorrectedNativeOwnerFence corrected(class_1657 player){
+        if(!(player instanceof class_3222 p)||p.method_37908()==null)return null;
+        var s=p.method_37908().method_8503();if(s==null||!s.method_18854())return null;
+        synchronized(Stage33OwnerFreezeHooks.class){return CORRECTED.get(s);}
+    }
+    public static boolean frozen(class_1657 player){var f=lookup(player);var c=corrected(player);return f!=null&&f.frozen(player.method_5667())||c!=null&&c.frozen(player.method_5667());}
     public static boolean denyPickup(class_1542 item,class_1657 player){
+        var c=corrected(player);if(c!=null&&c.frozen(player.method_5667()))return true;
         var f=lookup(player);if(f==null||!f.frozen(player.method_5667()))return false;
         return !(player instanceof class_3222 p&&f.paidReturnPickup(p,item));
     }
     public static boolean denyUse(class_3222 p,net.minecraft.class_1268 hand){
+        var c=corrected(p);if(c!=null&&c.frozen(p.method_5667()))return denyPacket(p);
         var f=lookup(p);
         if(f==null||!f.frozen(p.method_5667()))return false;
         if(f.paidThrowInput(p,hand))return false;
@@ -63,6 +85,7 @@ public final class Stage33OwnerFreezeHooks {
     }
     public static void naturalDamage(class_3222 p){
         var f=lookup(p);if(f!=null&&f.frozen(p.method_5667()))f.externalMutation(p.method_5667());
+        var c=corrected(p);if(c!=null&&c.frozen(p.method_5667()))c.externalMutation(p.method_5667());
         // Never suppress damage or grant a combat immunity window.
     }
     private Stage33OwnerFreezeHooks(){}

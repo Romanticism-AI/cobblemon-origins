@@ -1,0 +1,216 @@
+{
+  "actualNativePhysicalHosts": 12,
+  "archive": "2aca6eb40abc98bb9ddaed5fa79a6748c18ec92f43ea9b4eb9db1eab437cd876",
+  "otherRawStatesExact": 14854,
+  "paidMaterialAuthority": false,
+  "priorOccupancyAndAllRouteDistancesEquivalent": true,
+  "runtimeActivated": false,
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false,
+  "workProof": [
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:calcite",
+      "host": [
+        -946,
+        69,
+        2250
+      ],
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -946,
+        69,
+        2251
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:calcite",
+      "host": [
+        -942,
+        68,
+        2250
+      ],
+      "prospectiveDepletedBase": "minecraft:tuff",
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -941,
+        68,
+        2250
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 12,
+      "actualPhysicalAvailableMaterial": "minecraft:calcite",
+      "host": [
+        -952,
+        69,
+        2254
+      ],
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "site": "Kilnward Ash Bowl",
+      "workFeet": [
+        -952,
+        69,
+        2255
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -943,
+        153,
+        2378
+      ],
+      "prospectiveDepletedBase": "minecraft:basalt",
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -943,
+        153,
+        2377
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -941,
+        153,
+        2372
+      ],
+      "prospectiveDepletedBase": "minecraft:blackstone",
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -941,
+        153,
+        2373
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -937,
+        153,
+        2368
+      ],
+      "prospectiveDepletedBase": "minecraft:blackstone",
+      "site": "Kilnward Embercrust Lee",
+      "workFeet": [
+        -936,
+        153,
+        2368
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:copper_ore",
+      "host": [
+        1777,
+        133,
+        -619
+      ],
+      "prospectiveDepletedBase": "minecraft:stone",
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1777,
+        133,
+        -618
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:copper_ore",
+      "host": [
+        1777,
+        133,
+        -609
+      ],
+      "prospectiveDepletedBase": "minecraft:andesite",
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1777,
+        133,
+        -610
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:copper_ore",
+      "host": [
+        1779,
+        133,
+        -621
+      ],
+      "prospectiveDepletedBase": "minecraft:stone",
+      "site": "Thunderfault Stones",
+      "workFeet": [
+        1780,
+        133,
+        -621
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -1708,
+        105,
+        -2529
+      ],
+      "prospectiveDepletedBase": "minecraft:packed_ice",
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1708,
+        105,
+        -2528
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -1706,
+        105,
+        -2531
+      ],
+      "prospectiveDepletedBase": "minecraft:calcite",
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1706,
+        105,
+        -2530
+      ]
+    },
+    {
+      "actualFaceRayClear": true,
+      "actualLocalDrySteps": 10,
+      "actualPhysicalAvailableMaterial": "minecraft:iron_ore",
+      "host": [
+        -1704,
+        105,
+        -2533
+      ],
+      "prospectiveDepletedBase": "minecraft:calcite",
+      "site": "Whisperice Teeth",
+      "workFeet": [
+        -1704,
+        105,
+        -2532
+      ]
+    }
+  ]
+}

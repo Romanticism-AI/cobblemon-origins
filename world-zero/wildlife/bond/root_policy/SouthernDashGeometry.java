@@ -17,4 +17,7 @@ final class SouthernDashGeometry{
       double denom=(Double.isNaN(bx)?0:dx*dx)+(Double.isNaN(bz)?0:dz*dz),num=(Double.isNaN(bx)?0:dx*(bx-start.x()))+(Double.isNaN(bz)?0:dz*(bz-start.z()));
       double t=denom>0?clip(num/denom,l,r):l;double xx=start.x()+t*dx,zz=start.z()+t*dz,ax=xx-clip(xx,lo.x(),hi.x()),az=zz-clip(zz,lo.z(),hi.z()),d=ax*ax+az*az;if(d<best){best=d;bestT=t;}}
     var center=new V(start.x()+dx*bestT,start.y(),start.z()+dz*bestT);var at=new V(clip(center.x(),lo.x(),hi.x()),clip(center.y(),lo.y(),hi.y()),clip(center.z(),lo.z(),hi.z()));return new Closest(center,at,best);}
+    static boolean mountainCorridor(V origin,V end,Body target){
+        if(origin==null||end==null||target==null||!target.includes(target.min()))return false;var c=SouthernDashGeometry.closest(origin,end,target);if(c==null||c.horizontalSquared()>1.25*1.25||Math.abs(c.center().y()-c.at().y())>1.5)return false;
+        double dx=(end.x()-origin.x())/6,dz=(end.z()-origin.z())/6,min=Double.POSITIVE_INFINITY,max=Double.NEGATIVE_INFINITY;for(double x:new double[]{target.min().x(),target.max().x()})for(double z:new double[]{target.min().z(),target.max().z()}){double along=(x-origin.x())*dx+(z-origin.z())*dz;min=Math.min(min,along);max=Math.max(max,along);}return min<=6&&max>=0;}
 }

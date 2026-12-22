@@ -9,8 +9,7 @@ from hashlib import sha256
 import math,json,sys
 W=Path(__file__).resolve().parents[2]
 sys.path[:0]=[str(W/p) for p in ('platform','continental','qa','wildlife','economy')]
-from offline_anvil import MACRO_HABITAT_POOLS,MOLTRES_COOL_POOLS,macro_pool_columns,macro_pool_cells
-from verify_signed_population_late_commercial_map import geom
+
 ARCHIVE='654101c2306abc00f32a5e28db9e0a7a43e2f22692ce84063c2eeaa02dd2f907'
 PREV='9a80624560badcc794f7a912c0cf2d554f13103c5d931717a87025bfee65ccb0'
 PROOF='73ca07448c6c3594970641ee314fcb77ce21711854ba783c5d73982944791761'
@@ -49,6 +48,7 @@ def canray(cell,a,b):
     points={tuple(math.floor(a[i]+(b[i]-a[i])*j/N) for i in range(3)) for j in range(1,N)}
     return all(air(cell(p)) or wet(cell(p)) for p in points)
 def select(cell,spec,row,mode):
+    from offline_anvil import macro_pool_columns,macro_pool_cells
     name,X,Y,Z,_=spec;columns=macro_pool_columns(spec);source=macro_pool_cells(spec);shore=find_dry(cell,columns,Y)
     need(shore,'no actual dry shoreline')
     w=row['declaredBody']['conservativeWidth'];height=row['declaredBody']['conservativeHeight']
@@ -92,6 +92,8 @@ def select(cell,spec,row,mode):
     verified=set(bc+safety+supports+[(observer[0],observer[1]-1,observer[2]),observer])
     return {'mode':mode,'feetCenter':p,'width':w,'height':height,'nativeExactBodyCells':[[list(v),cell(v)] for v in sorted(bc)],'conservativeEnvelopeCells':[[list(v),cell(v)] for v in sorted(verified)],'candidateCentersWithVisibleShore':len(valid),'observerFeet':observer,'sampledEyeDistance':round(distance,4),'raySamplingOnly':True,'actualBboxRecheckRequired':True,'nativeSwimmingFlightAndEntryUnverified':True}
 def build(archive,prior,proof,mod,moltres_proof=None):
+    from offline_anvil import MACRO_HABITAT_POOLS,MOLTRES_COOL_POOLS
+    from verify_signed_population_late_commercial_map import geom
     target=MOLTRES if moltres_proof else ARCHIVE
     read(archive,target);old=json.loads(read(prior,PREV));q=json.loads(read(proof,PROOF));read(mod,MOD)
     need(q['archive']==ARCHIVE and q['priorSigned42Habitat144Broad18AndMacro32Preserved'] is True and q['runtimeActivated'] is False,'missing exact pool topology')
