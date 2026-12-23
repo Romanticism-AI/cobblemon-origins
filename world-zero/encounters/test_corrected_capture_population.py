@@ -33,6 +33,7 @@ class Host:
  def fresh_corrected_stock(self,*a):return True
  def exact_corrected_nursery_hit(self,*a):return True
  def exact_corrected_stock_preflight(self,*a):return True
+ def exact_corrected_stock_reserved(self,*a):return True
  def exact_corrected_stock_started(self,*a):return True
  def actual_corrected_stock_receipt(self,*a):return self.wire
  def exact_corrected_stock_same_file(self,*a):return True
@@ -52,7 +53,11 @@ class Test(unittest.TestCase):
  def test_success_actual_custody_marker_clear(self):self.exercise(True)
  def test_true_native_missed_drop_return_and_retire(self):self.exercise(False,True)
  def test_exact_unstarted_missed_return_expiry_retains_stock(self):self.exercise(False,True,True)
- def exercise(self,success,missed=False,expired=False):
+ def test_actual_worker_private_source_and_same_file_settlement(self):self.exercise(False,worker_host=True)
+ def test_actual_worker_private_native_missed_return(self):self.exercise(False,True,worker_host=True)
+ def test_actual_worker_exact_expired_return(self):self.exercise(False,True,True,worker_host=True)
+ def test_bounded_scheduler_retirement_custody_ack(self):self.exercise(True,scheduler=True)
+ def exercise(self,success,missed=False,expired=False,worker_host=False,scheduler=False):
   with tempfile.TemporaryDirectory() as d:
    d=Path(d);host=Host();lane={k:K(i+1) for i,k in enumerate(sorted(LANES))}
    sk={k:K(100+i) for i,k in enumerate(('registry','hit','native','debit','ball'))}
@@ -99,12 +104,68 @@ class Test(unittest.TestCase):
     if path.exists():self.assertEqual(path.read_bytes(),body)
     else:path.write_bytes(body);path.chmod(0o600)
     return transport.ingest(ser,now)
-   slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno' and v['level']<=3);site=capture.sites[slot]
+   slot=next(k for k,v in capture.sites.items() if v['realm']=='Articuno' and v['level']<=3 and v['regionalMilestoneFloor']==0);site=capture.sites[slot]
+   if worker_host:
+    # Detached exact signed native transport, NOT a live client. Empty SQL
+    # profession lanes are intentional; actual capture contribution is read.
+    import sqlite3
+    from corrected_profession_aggregation import CommercialRanks,Starter,Lockbank,Workshop
+    from corrected_capture_profession_progress import CaptureProfession
+    from corrected_capture_runtime_worker_host import Host as ActualHost,PROFILE_FILE,STAGE_FILE,STOCK_FILE
+    from corrected_capture_snapshot_source import Authority as SnapshotAuthority,Spool as SnapshotSpool,DOMAIN as SNAPSHOT
+    from corrected_capture_actor_gate import Authority as GateAuthority,DOMAIN as GATE,ORIGIN
+    from dataclasses import asdict
+    empty=[]
+    for typ,sql in ((Starter,'CREATE TABLE heads(owner,head); CREATE TABLE orders(owner,phase,scope);'),(Lockbank,'CREATE TABLE owners(owner,head); CREATE TABLE orders(owner,phase,scope);'),(Workshop,'CREATE TABLE owners(owner,revision,last_nonce,progress);')):
+     x=object.__new__(typ);x.shared=shared;x.db=sqlite3.connect(':memory:');x.db.executescript(sql);empty.append(x)
+    ranks=CommercialRanks(shared,*empty,capture=CaptureProfession(ledger,returns));gate=GateAuthority(capture,K(190),K(191),K(192),explicit=True);source=SnapshotAuthority(gate,ledger,ranks,K(193),explicit=True)
+    profdir,stockdir,stagedir,snapdir,live=[d/n for n in ('profiles','proofs','stage','snapshots','native-live')]
+    for path in (profdir,stockdir,stagedir,snapdir,live):path.mkdir(mode=0o700)
+    snapsp=SnapshotSpool(source,snapdir,explicit=True);actual=ActualHost(capture,snapsp,worker,profdir,spool,stockdir,stagedir,live,X(999),explicit=True)
+    transport.host=actual;shared.host=actual
+    if missed:
+     from corrected_capture_runtime_worker_host import EXPIRY,EXPIRY_FILE
+     expirydir=d/'expiry';expirydir.mkdir(mode=0o700);actual.bind_return_expiry(expirydir,K(195),explicit=True)
+    from corrected_capture_worker_bundle import Bundle
+    from corrected_capture_runtime_loop import ClockSource,Loop,DOMAIN as CLOCK,FILE as CLOCK_FILE
+    clockdir=d/'clock';clockdir.mkdir(mode=0o700);control=d/'control';control.mkdir(mode=0o700)
+    bundle=Bundle(transport,worker,control,gate,explicit=True);clock=ClockSource(actual,clockdir,K(194),explicit=True);loop=Loop(actual,bundle,clock,explicit=True)
+    def put(path,domain,v):
+     path.write_bytes(canonical([domain,v]));path.chmod(0o600)
+    st=live.stat();native_stage,nt=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=515,expiresTick=700,nativeInstallationProofSha=H(9000)),K(180))
+    put(stagedir/'current.stage',STAGE_FILE,dict(raw=native_stage.hex(),tag=nt));self.assertEqual(loop.bootstrap_read_only(),1)
+    def observation(t,phase='UNLOCKED',plan=None,state=None):
+     if state is None:state=host.state
+     profile=dict(scope=scope,actor=X(1),session=X(3),realm='articuno',role=1,characterLevel=3,xp=3,profileRevision=5,phase='PAID',observed=t,nativeProfileSha=H(800),playerFileSha=H(801))
+     pr,pt=wrap(ORIGIN,profile,K(190));put(profdir/(U(1)+'.profile'),PROFILE_FILE,dict(kind='origin',raw=pr.hex(),tag=pt))
+     gr,gt=gate.issue(pr,pt,'origin',t);g=auth(gr,gt,K(192),GATE)
+     j.db.execute('INSERT OR IGNORE INTO corrected_capture_actor_gate_issued VALUES(?,?,?,?,?)',(digest(gr),X(1),g['expires'],gr,gt))
+     v=dict(scope=ledger.scope,owner=U(1),session=U(3),realm='Articuno',level=3,profileSha=H(800),gateSha=digest(gr),tick=t,selected=0,revision=state.revision,lastNonce=state.last_nonce,credits=list(state.credits),inventorySha=stock.inventory_digest(state),units=ledger.units,phase=phase,plan=None if plan is None else plan.body(),cells=[None if x is None else asdict(x) for x in state.cells])
+     sr,st=wrap(SNAPSHOT,v,K(193));put(snapdir/(U(1)+'.snapshot'),'ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-SNAPSHOT-FILE-V1',dict(raw=sr.hex(),tag=st));actual.current_capture_worker_stage(auth(native_stage,nt,K(180),STAGE),t)
+     return g
+    g=observation(520);self.assertEqual(actual.snapshot(U(1)),host.state)
+    def clock_observation(boot,t,cb):
+     r,k=wrap(CLOCK,dict(scope=ledger.scope,boot=boot,tick=t,callbackTick=cb),K(194));put(clockdir/'current.clock',CLOCK_FILE,dict(raw=r.hex(),tag=k))
+    clock_observation(X(998),520,10)
+    with self.assertRaises(ValueError):loop.control_step()
+    clock_observation(X(999),520,10);self.assertEqual(loop.control_step(),2);self.assertIsNone(loop.control_step())
+    import os,time
+    os.utime(clockdir/'current.clock',ns=(time.time_ns()-20_000_000_000,time.time_ns()-20_000_000_000))
+    with self.assertRaises(ValueError):loop.control_step()
+    clock_observation(X(999),520,10)
+    bad=snapdir/(U(1)+'.snapshot');saved=bad.read_bytes();bad.chmod(0o644)
+    with self.assertRaises(ValueError):actual.snapshot(U(1))
+    bad.chmod(0o600);bad.write_bytes(saved.replace(b'"raw":"',b'"raw":"00',1))
+    with self.assertRaises(ValueError):actual.snapshot(U(1))
+    bad.write_bytes(saved)
    request=dict(scope=ledger.scope,slot=slot,generation=1,actor=X(1),session=X(3),request=X(202),selected=0,ballCount=4,unitFingerprint=stock.MODE_UNIT,ballItem=stock.BALL,observed=520,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802),characterLevel=3,regionalMilestoneLevel=10)
+   if worker_host:request.update(authProofSha=g['authProofSha'],regionalProofSha=g['regionalProofSha'],regionalMilestoneLevel=g['regionalMilestoneLevel'])
    req,reqTag=wrap(PLAYER_REQUEST,request,K(185));ack=receipt('REQUEST',req,reqTag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'reserved-stock')
    pb=json.loads(j.db.execute('SELECT plan FROM corrected_capture_request WHERE request=?',(X(202),)).fetchone()[0]);pb.pop('schema');p=stock.Plan(**pb);_,o=ledger._row(p);k=requests.plan_tag(p)
    rr,rt=ledger.reservation_wire(p);paid=stock.auth(rr,rt,sk['ball'],stock.RESERVATION)
    v=dict(scope=ledger.scope,slot=slot,generation=1,entity=X(500),pokemon=X(501),ballReservation=paid['ballReservation'],paidBallProofSha=paid['paidBallProofSha'],unitFingerprint=paid['unitFingerprint'],ballItem=paid['ballItem'],species=site['species'],family=site['family'],realm=site['realm'],level=site['level'],region=site['region'],witness=site['witness'],mode=CAPTURE,retentionProofSha=site['nativeGuardProof'],observed=520,dayTime=14000,actor=X(1),session=X(3),characterLevel=3,regionalMilestoneLevel=10,profileProofSha=H(800),authProofSha=H(801),regionalProofSha=H(802))
+   if worker_host:
+    v.update(authProofSha=g['authProofSha'],regionalProofSha=g['regionalProofSha'],regionalMilestoneLevel=g['regionalMilestoneLevel']);observation(520,'RESERVED',p)
    raw,tag=wrap(PREPARED,v,keys['prepared']);ps=digest(raw);ack=receipt('PREPARED',raw,tag,520);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'inserting');self.assertEqual(ack,receipt('PREPARED',raw,tag,520))
    with self.assertRaises(ValueError),j.txn():physical.reserve_locked(ORDINARY,slot,1,X(600),X(601),H(800),521)
    permitRaw,permitTag=transport.schedule_insertion(slot,1,ps,520,lead=2) # exact retained planned attempt
@@ -113,27 +174,60 @@ class Test(unittest.TestCase):
    frame=auth(*transport.control(521),keys['witness'],TRANSPORT_CONTROL);self.assertEqual(next(z for z in frame['rows'] if z['slot']==slot)['insertion']['raw'],permitRaw.hex())
    with self.assertRaises(ValueError):capture.insertion_permit(slot,1,ps,523,host,521)
    b={x:v[x] for x in BASE};b.update(observed=523,preparedSha=ps,insertedTick=522,insertionProofSha=digest(canonical(['ORIGINS-CORRECTED-ACTUAL-ENTITY-LOAD-LATER-STOCK-TICK-V1',ps,522,523,v['entity'],v['pokemon']])))
+   if worker_host:observation(523,'RESERVED',p)
    raw,tag=wrap(GEN,b,keys['generation']);ack=receipt('BOUND',raw,tag,523);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'seated');seatraw,seattag=capture.seat_wire(slot,1,523);seat=auth(seatraw,seattag,keys['witness'],WITNESS)
    host.retained_capture_stock_plan_tag=lambda plan:k if plan==p else b''
-   start=transport.start_throw(slot,1,524);self.assertEqual(json.loads(start.payload)['phase'],'STARTED');ready=transport.confirm_throw(slot,1,524);self.assertEqual(auth(*ready,keys['witness'],THROW_READY)['plan'],p.body())
+   if worker_host:observation(524,'RESERVED',p)
+   start=transport.start_throw(slot,1,524);self.assertEqual(json.loads(start.payload)['phase'],'STARTED');
+   if worker_host:
+    with self.assertRaises(ValueError):transport.confirm_throw(slot,1,524)
+    observation(524,'STARTED',p)
+   ready=transport.confirm_throw(slot,1,524);self.assertEqual(auth(*ready,keys['witness'],THROW_READY)['plan'],p.body())
    dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=525,selected=0,beforeCount=4,afterCount=3),sk['debit']);receipt('DEBIT',dr,dt,525)
    terminalTick=530;flushTick=533;reviewTick=534
    if missed:
     drop=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),returnedItemEntity=X(503),paidDebitProofSha=digest(dr),throwTick=525,dropTick=530,observed=531,selected=0,receivedSlot=0,modeBefore=H(980),modeAfter=H(981),outcome='NATIVE_MISSED_RETURN_AVAILABLE')
     dropr,dropt=wrap(DROP,drop,K(188))
     with self.assertRaises(ValueError):receipt('DROP_OFFER',dropr,dropt,531)
-    finish(p,o,k,524,started=True);receipt('DROP_OFFER',dropr,dropt,531)
+    if worker_host:
+     r,_=ledger._row(p);fields=ledger.fields(p,o,r,526);sr,st=stock.sign(stock.NATIVE,dict(fields,nativeFileSha=H(1000+p.revision)),sk['native']);host.state=o.after;observation(526,'CLAIMED',p)
+     proof=stockdir/(digest(('origins-corrected-stock-proof/'+p.nonce).encode())+'.receipt');put(proof,STOCK_FILE,dict(returned=False,raw=sr.hex(),tag=st.hex()));self.assertEqual(json.loads(transport.recover_throw(slot,1,526).payload)['phase'],'SETTLED')
+     observation(531)
+    else:finish(p,o,k,524,started=True)
+    receipt('DROP_OFFER',dropr,dropt,531)
     reserved,rt=return_offers.pending_acks(531)[0];rr=auth(reserved,rt,keys['witness'],RETURN_ACK);pb=dict(rr['plan']);pb.pop('schema');return_plan=stock.Plan(**pb)
     startTick=532
     if expired:
-     old=return_plan;ex=return_offers.cancel_expired(slot,1,612);self.assertEqual(json.loads(ex.payload)['phase'],'EXPIRED');self.assertEqual(host.state.credits,(0,0,0,3));self.assertEqual(return_offers.expired_ack(old.nonce,612),ex)
+     old=return_plan
+     if worker_host:
+      observation(532,'RESERVED',old);actual.current_capture_worker_stage(auth(native_stage,nt,K(180),STAGE),612)
+      with self.assertRaises(ValueError):return_offers.cancel_expired(slot,1,612)
+      expiry_path=expirydir/(digest(('origins-corrected-return-expiry/'+old.nonce).encode())+'.receipt')
+      def expired_proof(boot):
+       r,t=wrap(EXPIRY,dict(scope=ledger.scope,boot=boot,plan=old.body(),observed=612,kind='EXACT_RETAINED_RESERVED_NEVER_DISPATCHED'),K(195));put(expiry_path,EXPIRY_FILE,dict(raw=r.hex(),tag=t))
+      expired_proof(X(998));self.assertFalse(actual.no_native_dispatch(old));expired_proof(X(999));self.assertTrue(actual.no_native_dispatch(old))
+      clock_observation(X(999),612,102);loop.control_step()
+      ex=shared.release_permit(old);self.assertIsNotNone(ex)
+      from corrected_capture_worker_bundle import BUNDLE
+      w=json.loads((control/'current.bundle').read_bytes())[1];payload=auth(bytes.fromhex(w['raw']),w['tag'],keys['witness'],BUNDLE)
+      self.assertEqual(sum(a['kind']=='RETURN_EXPIRED' for a in payload['actions']),1);observation(612)
+     else:ex=return_offers.cancel_expired(slot,1,612)
+     self.assertEqual(json.loads(ex.payload)['phase'],'EXPIRED');self.assertEqual(host.state.credits,(0,0,0,3));self.assertEqual(return_offers.expired_ack(old.nonce,612),ex)
      drop['observed']=612;dropr,dropt=wrap(DROP,drop,K(188));receipt('DROP_OFFER',dropr,dropt,612)
      reserved,rt=return_offers.pending_acks(612)[0];rr=auth(reserved,rt,keys['witness'],RETURN_ACK);pb=dict(rr['plan']);pb.pop('schema');return_plan=stock.Plan(**pb);self.assertNotEqual(old.nonce,return_plan.nonce);startTick=613
-    self.assertEqual(json.loads(return_offers.start(slot,1,startTick).payload)['phase'],'STARTED');ready=auth(*return_offers.confirm(slot,1,host,startTick),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
+    hst=actual if worker_host else host
+    if worker_host:observation(startTick,'RESERVED',return_plan)
+    self.assertEqual(json.loads(return_offers.start(slot,1,startTick,hst).payload)['phase'],'STARTED')
+    if worker_host:observation(startTick,'STARTED',return_plan)
+    ready=auth(*return_offers.confirm(slot,1,hst,startTick),keys['witness'],RETURN_READY);self.assertEqual(ready['receivedSlot'],0)
     mr={k:drop[k] for k in SEAT|{'species','family','realm','level','region','populationWitness','projectile','returnedItemEntity','paidDebitProofSha','throwTick','dropTick','selected','receivedSlot'}}
     mr.update(pickupTick=startTick+1,beforeInventory=drop['modeBefore'],afterInventory=drop['modeAfter'],outcome='MISSED_NATIVE_RETURN_PICKUP');mraw,mt=wrap(MISS,mr,keys['miss'])
     row,ro,_=returns.row(return_plan);host.state=ro.after
-    save=returns.save_fields(return_plan,ro,digest(mraw),startTick+1,startTick+2);host.return_wire=stock.sign(RETURN_SAVE,dict(save,nativeFileSha=H(1200)),K(187));receipt('MISS',mraw,mt,startTick+2)
+    save=returns.save_fields(return_plan,ro,digest(mraw),startTick+1,startTick+2);host.return_wire=stock.sign(RETURN_SAVE,dict(save,nativeFileSha=H(1200)),K(187))
+    if worker_host:
+     sr,st=host.return_wire;observation(startTick+2,'CLAIMED',return_plan);proof=stockdir/(digest(('origins-corrected-stock-proof/'+return_plan.nonce).encode())+'.receipt');put(proof,STOCK_FILE,dict(returned=True,raw=sr.hex(),tag=st.hex()))
+    receipt('MISS',mraw,mt,startTick+2)
+    if worker_host:observation(startTick+3)
     pr,pt=capture.miss_permit(slot,1,return_plan,startTick+2);pv=auth(pr,pt,keys['permit'],MREMOVE)
     terminalSerial=pv['terminalSerial'];terminalTick=startTick+1;flushTick=startTick+4;reviewTick=startTick+5
     removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=MREMOVED,terminalSerial=terminalSerial,observedTick=startTick+3,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-MISSED-REMOVAL-NATIVE-READBACK-V1',seat,terminalSerial,startTick+3,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
@@ -142,7 +236,12 @@ class Test(unittest.TestCase):
     evidence=dict(seat,species=v['species'],family=v['family'],realm=v['realm'],level=v['level'],region=v['region'],populationWitness=v['witness'],projectile=X(502),paidDebitProofSha=digest(dr),throwTick=525,hitTick=526,eventTick=530,outcome='CAPTURED' if success else 'FAILED_ROLL',location='PARTY' if success else 'WILD_RELEASED')
     tr=canonical([OUTCOME,'EXACT_NATIVE_CAPTURE_TERMINAL' if success else 'EXACT_NATIVE_CAPTURE_FAILED',ledger.scope,evidence]);tt=hmac.digest(keys['outcome'],tr,'sha256').hex()
     with self.assertRaises(ValueError):receipt('TERMINAL',tr,tt,530)
-    finish(p,o,k,524,started=True);ack=receipt('TERMINAL',tr,tt,530);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'terminal')
+    if worker_host:
+     r,_=ledger._row(p);fields=ledger.fields(p,o,r,526);sr,st=stock.sign(stock.NATIVE,dict(fields,nativeFileSha=H(1000+p.revision)),sk['native']);host.state=o.after;observation(526,'CLAIMED',p)
+     proof=stockdir/(digest(('origins-corrected-stock-proof/'+p.nonce).encode())+'.receipt');put(proof,STOCK_FILE,dict(returned=False,raw=sr.hex(),tag=st.hex()))
+     self.assertEqual(json.loads(transport.recover_throw(slot,1,526).payload)['phase'],'SETTLED');self.assertEqual(shared.release_permit(p),transport.recover_throw(slot,1,526));observation(527)
+    else:finish(p,o,k,524,started=True)
+    ack=receipt('TERMINAL',tr,tt,530);self.assertEqual(auth(*ack,keys['witness'],TRANSPORT_ACK)['state'],'terminal')
     if not success:
      pr,pt=capture.failure_permit(slot,1,531);pv=auth(pr,pt,keys['permit'],FREMOVE)
      removed={k:seat[k] for k in ('scope','slot','generation','entity','pokemon','actor','session')};removed.update(schema=FREMOVED,terminalSerial=pv['terminalSerial'],observedTick=532,removed='ORIGINAL_DISCARDED',noOwnedReadbackSha=digest(canonical(['ORIGINS-STAGE33-CORRECTED-CAPTURE-REMOVAL-NATIVE-READBACK-V1',seat,pv['terminalSerial'],532,'PARTY_PC_BACKUP_ABSENT','ORIGINAL_DISCARDED','LOADED_ALIAS_ABSENT'])))
@@ -170,7 +269,18 @@ class Test(unittest.TestCase):
    ep.write_bytes(region([ordinary(UUID(int=500))]))
    bad=worker.export(live,d/'aliased',fr,ft,stageRaw,stageTag,reviewTick)
    with self.assertRaises(ValueError):worker.review(bad,reviewTick)
-   worker.retire(snap,reviewTick)
+   if scheduler:
+    from corrected_capture_actor_gate import Authority as GateAuthority
+    from corrected_capture_worker_bundle import Bundle,WIRE,BUNDLE
+    from corrected_capture_artifact_scheduler import ArtifactScheduler
+    control=d/'control';control.mkdir(mode=0o700);exports=d/'exports';exports.mkdir(mode=0o700)
+    host.current_capture_worker_stage=lambda v,t:v==auth(stageRaw,stageTag,K(180),STAGE) and 532<=t<=550
+    host.current_native_profile_wires=lambda t:()
+    host.current_native_custody_session=lambda *a:None
+    gate=GateAuthority(capture,K(190),K(191),K(192),explicit=True)
+    bundle=Bundle(transport,worker,control,gate,explicit=True);sch=ArtifactScheduler(bundle,live,exports,explicit=True);ep.write_bytes(before)
+    got=sch.step(stageRaw,stageTag,reviewTick);self.assertEqual(len(got),1);self.assertEqual(got[0][:2],(slot,1));self.assertEqual(sch.step(stageRaw,stageTag,reviewTick),())
+   else:worker.retire(snap,reviewTick)
    if success:
     self.assertTrue(capture.pending_owned(X(501),534))
     permit,pt=custody.permit(slot,1,X(3),X(910),host,535);q=auth(permit,pt,K(182),CLEAR_PERMIT)
@@ -181,8 +291,18 @@ class Test(unittest.TestCase):
     with self.assertRaises(ValueError):custody.complete(slot,1,live,d/'still-marked',stageRaw,stageTag,537)
     self.assertTrue(capture.pending_owned(X(501),537))
     (live/'pokemon/playerpartystore'/U(1)[:2]/(U(1)+'.dat')).write_bytes(clear_party)
-    clearance=custody.complete(slot,1,live,d/'clear-export',stageRaw,stageTag,537)
+    if scheduler:
+     done=sch.clear_step(stageRaw,stageTag,537);self.assertEqual(len(done),1);self.assertEqual(done[0][:2],(slot,1));self.assertEqual(sch.clear_step(stageRaw,stageTag,537),())
+     row=j.db.execute('SELECT saved,saved_mac FROM corrected_capture_custody_clear WHERE slot=? AND generation=?',(slot,1)).fetchone()
+     from corrected_capture_custody_clear import CLEAR_SAVED
+     clearance=auth(*row,K(184),CLEAR_SAVED)
+     bundle.step(stageRaw,stageTag,538);w=json.loads((control/'current.bundle').read_bytes());self.assertEqual(w[0],WIRE)
+     value=auth(bytes.fromhex(w[1]['raw']),w[1]['tag'],keys['witness'],BUNDLE);acks=[a for a in value['actions'] if a['kind']=='CUSTODY_ACK'];self.assertEqual(len(acks),1)
+     self.assertEqual(auth(bytes.fromhex(acks[0]['wire']['raw']),acks[0]['wire']['tag'],K(184),CLEAR_ACK)['nonce'],X(910))
+    else:clearance=custody.complete(slot,1,live,d/'clear-export',stageRaw,stageTag,537)
     self.assertEqual(clearance['outcome'],'ACTUAL_MARKER_FREE_NATIVE_OWNED_DURABLE');self.assertFalse(capture.pending_owned(X(501),537));self.assertEqual(auth(*custody.ack(slot,1,538),K(184),CLEAR_ACK)['nonce'],X(910))
    with j.txn():self.assertEqual(physical.latest_locked(slot)['state'],'retired')
    self.assertEqual(host.state.credits,(0,0,0,4 if missed else 3));j.close();ledger.close();shared.close()
+   if worker_host:
+    for x in empty:x.db.close()
 if __name__=='__main__':unittest.main()

@@ -20,6 +20,8 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
         default GuardianSelectedBattleSession battle(GuardianSelectedSpawnHost.Bound bound,long savedTick){return null;}
         default GuardianSelectedCompletion completion(GuardianSelectedBattleSession.Terminal terminal,long savedTick){return null;}
         default void retired(String run){}
+        default void unreturned(GuardianSelectedBattleSession.Terminal terminal,long now){}
+        default void completed(String run){}
     }
     private static final Map<MinecraftServer,GuardianSelectedRuntimeBridge> ACTIVE=new IdentityHashMap<>();
     private static boolean hooks,poisoned;
@@ -77,7 +79,7 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
                 if(terminal!=null){var c=host.completion(terminal,now);if(c!=null&&c.belongs(terminal)){w=new Work(w.run(),w.battle(),c,w.busy());active.put(q.getKey(),w);}}
                 if(w.completion()==null&&w.battle().hasPendingTerminal())submit(w);
             }
-            if(w.completion()!=null){w.completion().tick(world);if(w.completion().hasPending())submit(w);if(w.completion().completePublished()){w.completion().close();spawn.forgetCompleted(w.battle().bound());active.remove(q.getKey(),w);}else if(w.completion().expired(now)){w.completion().close();active.remove(q.getKey(),w);host.retired(q.getKey());}}
+            if(w.completion()!=null){w.completion().tick(world);if(w.completion().hasPending())submit(w);if(w.completion().completePublished()){w.completion().close();spawn.forgetCompleted(w.battle().bound());active.remove(q.getKey(),w);host.completed(q.getKey());}else if(w.completion().expired(now)){w.completion().close();active.remove(q.getKey(),w);var terminal=w.battle().publishedTerminal();if(terminal!=null)host.unreturned(terminal,now);else host.retired(q.getKey());}}
         }
     }
     private void submit(Work work){

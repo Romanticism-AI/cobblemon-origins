@@ -13,6 +13,11 @@ on:
       - 'world-zero/economy/native/iceglass/**'
       - 'world-zero/economy/native/workshop/**'
       - 'world-zero/equipment/native/Stage33Gear*.java'
+      - 'world-zero/equipment/native/Corrected*.java'
+      - 'world-zero/wildlife/native/renewable_population/**'
+      - 'world-zero/wildlife/native/dungeon_reward/**'
+      - 'world-zero/wildlife/corrected-drop-book-153.json'
+      - 'world-zero/qa/corrected_woodland_runtime_packager.py'
       - 'world-zero/wildlife/native/hunt_progression/**'
       - 'world-zero/wildlife/hunt_progression.py'
       - 'world-zero/wildlife/native/drop_preflight/**'
@@ -108,7 +113,12 @@ jobs:
             --mojang "$base/mojang.jar" --loader "$base/loader.jar" \
             --intermediary "$base/intermediary.jar" --fabric "$base/fabric.jar" \
             --cobblemon "$base/cobblemon.jar" --loader-libs "$base/loader-libs" --include-root-bond \
+            --review-class-directory "$RUNNER_TEMP/compiled-woodland-OFF" \
             | tee "$RUNNER_TEMP/Meltwater-Fabric-Compile.json"
+          python3 -B world-zero/qa/corrected_woodland_runtime_packager.py \
+            --classes "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --out "$RUNNER_TEMP/ORIGINS-Woodland-Compile-OFF.jar" \
+            --report "$RUNNER_TEMP/ORIGINS-Woodland-Compile-Readiness.json"
           curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$base/catalog.json"
           echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
           python3 -B world-zero/economy/native/iceglass/verify_native_read.py "$base" | tee "$RUNNER_TEMP/Iceglass-Native-Receipt-Compile.json"
@@ -128,6 +138,9 @@ jobs:
           name: Meltwater-compile-receipt-no-runtime
           path: |
             ${{ runner.temp }}/Meltwater-Fabric-Compile.json
+            ${{ runner.temp }}/ORIGINS-Woodland-Compile-Readiness.json
+            ${{ runner.temp }}/ORIGINS-Woodland-Compile-OFF.jar
+            ${{ runner.temp }}/ORIGINS-Woodland-Compile-OFF.adapter-review.json
             ${{ runner.temp }}/Iceglass-Native-Receipt-Compile.json
             ${{ runner.temp }}/Server-GameTest-Capability.json
             ${{ runner.temp }}/Guardian-Loadout-Proposals.json

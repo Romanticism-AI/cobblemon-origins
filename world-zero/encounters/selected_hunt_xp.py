@@ -9,6 +9,7 @@ from native_stage33_scheduler import canonical,digest,signed,need,hexid,hashid,t
 from selected_guardian_journal import SelectedJournal
 from native_stage33_rewards import Rewards
 from stage33_owner_fence import Plan,Settlement,DOMAIN as FENCE,canonical as fence_wire
+import corrected_owner_fence as corrected_fence
 POLICY='ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-XP-POLICY-V1'
 GEN='ORIGINS-STAGE33-CORRECTED-ORDINARY-GENERATION-V1'
 ENG='ORIGINS-STAGE33-CORRECTED-ORDINARY-ENGAGEMENT-V1'
@@ -24,6 +25,10 @@ class SelectedHuntXP:
         from selected_ordinary_population import SelectedOrdinaryPopulation
         need(type(population) is SelectedOrdinaryPopulation and population.j is journal and population.a['policySha']==SITES_PIN and keys['generation']==population.keys['generation'] and keys['engagement']==population.keys['engagement'],'exact same corrected physical population lifecycle required')
         self.j,self.shared,self.keys=journal,shared,dict(keys);self.population=population;self.lane=shared.keys['XP'];self.sites=population.sites
+        self.corrected=type(shared) is corrected_fence.CorrectedOwnerFenceJournal;self.terminal_ingress=None
+        if 'survey' in journal.keys:need(self.corrected,'actual corrected native XP requires corrected owner fence')
+        if self.corrected:need((shared.stage,shared.geometry,shared.packset)==(journal.scope['stage'],journal.scope['archive'],journal.scope['packset']),'exact corrected owner scope')
+        self.Plan,self.Settlement,self.FENCE,self.fence_wire=(corrected_fence.Plan,corrected_fence.Settlement,corrected_fence.DOMAIN,corrected_fence.canonical) if self.corrected else (Plan,Settlement,FENCE,fence_wire)
         independent=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values(),*(population.keys[k] for k in ('prepared','reservation','absence')),*shared.keys.values(),shared._coordinator]
         need(all(type(k) is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent native hunt authorities')
         a=signed(approval,tag,approval_key,POLICY)
@@ -78,6 +83,9 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
         return p
     _level=staticmethod(Rewards._level)
     def _quote(self,terminal,raw,tag,now):
+        if self.corrected:
+            from selected_ordinary_terminal_ingress import SelectedOrdinaryTerminalIngress
+            need(type(self.terminal_ingress) is SelectedOrdinaryTerminalIngress and self.terminal_ingress.xp is self and self.terminal_ingress.source_locked(terminal,now)['terminalSha']==terminal,'corrected XP requires same exact durable native terminal ingress')
         g,_,v=self._terminal(terminal,now);p=self._profile(raw,tag,now)
         need(p['actor']==v['actor'] and p['session']==v['session'] and p['realm']==g['realm'].lower() and now-v['observed']<=1200 and p['observed']>=v['observed'],'foreign or stale ordinary victory/current profile')
         proofs=self.j._milestones(p['actor'],p['realm'],now);need(len(proofs)>=p['milestones'],'current earned regional milestones damaged')
@@ -88,15 +96,15 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
     def quote(self,terminal,raw,tag,now):
         with self.j.txn():
             self._gate(now);need(not self.j.db.execute('SELECT 1 FROM corrected_hunt_operation WHERE terminal=?',(terminal,)).fetchone(),'ordinary terminal already reserved');return self._quote(terminal,raw,tag,now)
-    def _tag(self,p):return hmac.digest(self.lane,FENCE+b'PLAN\0'+fence_wire(p.body()),'sha256')
+    def _tag(self,p):return hmac.digest(self.lane,self.FENCE+b'PLAN\0'+self.fence_wire(p.body()),'sha256')
     def prepare(self,p,terminal,raw,tag,now):
-        m=self.quote(terminal,raw,tag,now);need(type(p) is Plan and p.valid() and p.lane=='XP' and (p.world,p.deployment)==(self.shared.world,self.shared.deployment) and (p.owner,p.session)==(native_id(m['actor']),native_id(m['session'])) and p.intent==digest(canonical(m)),'wrong common XP owner plan')
+        m=self.quote(terminal,raw,tag,now);need(type(p) is self.Plan and p.valid() and p.lane=='XP' and (p.world,p.deployment)==(self.shared.world,self.shared.deployment) and (p.owner,p.session)==(native_id(m['actor']),native_id(m['session'])) and p.intent==digest(canonical(m)),'wrong common XP owner plan')
         token=self.shared.reserve(p,self._tag(p),now)
         with self.j.txn():
-            self._gate(now);self.j.db.execute('INSERT INTO corrected_hunt_operation VALUES(?,?,?,?,?,?,\'reserved\',NULL,NULL)',(p.nonce,terminal,fence_wire(p.body()),canonical(m),raw,tag))
+            self._gate(now);self.j.db.execute('INSERT INTO corrected_hunt_operation VALUES(?,?,?,?,?,?,\'reserved\',NULL,NULL)',(p.nonce,terminal,self.fence_wire(p.body()),canonical(m),raw,tag))
         return token
     def _row(self,p):
-        row=self.j.db.execute('SELECT terminal,plan,marker,profile,profile_mac,state,receipt,receipt_mac FROM corrected_hunt_operation WHERE nonce=?',(p.nonce,)).fetchone();need(row and row[1]==fence_wire(p.body()) and digest(row[2])==p.intent,'wrong immutable XP operation');return row
+        row=self.j.db.execute('SELECT terminal,plan,marker,profile,profile_mac,state,receipt,receipt_mac FROM corrected_hunt_operation WHERE nonce=?',(p.nonce,)).fetchone();need(row and row[1]==self.fence_wire(p.body()) and digest(row[2])==p.intent,'wrong immutable XP operation');return row
     def dispatch(self,p,now):
         with self.j.txn():
             self._gate(now);r=self._row(p);need(r[5]=='reserved' and canonical(self._quote(r[0],r[3],r[4],now))==r[2],'stale exact XP projection')
@@ -111,10 +119,15 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
         with self.j.txn():
             self._gate(now);need(self._row(p)[5]=='reserved','started XP cannot expire');self.j.db.execute('DELETE FROM corrected_hunt_operation WHERE nonce=?',(p.nonce,))
     def _receipt(self,p,raw,tag,now):
-        r=self._row(p);m=json.loads(r[2]);_,_,terminal=self._terminal(r[0],now);need(m['terminal']==r[0] and m['actor']==terminal['actor'] and m['session']==terminal['session'],'damaged exact consumed native terminal');v=signed(raw,tag,self.keys['receipt'],SAVED)
+        if self.j.db.in_transaction:return self._receipt_locked(p,raw,tag,now)
+        with self.j.txn():return self._receipt_locked(p,raw,tag,now)
+    def _receipt_locked(self,p,raw,tag,now):
+        self._gate(now);r=self._row(p);m=json.loads(r[2]);
+        if self.corrected:need(self.terminal_ingress is not None and self.terminal_ingress.source_locked(r[0],now)['terminalSha']==r[0],'missing shared terminal ingress at XP commit')
+        _,_,terminal=self._terminal(r[0],now);need(m['terminal']==r[0] and m['actor']==terminal['actor'] and m['session']==terminal['session'],'damaged exact consumed native terminal');v=signed(raw,tag,self.keys['receipt'],SAVED)
         need(set(v)=={'scope','claim','terminal','nonce','actor','session','markerSha','nativeFileSha','afterProfileSha','after','observed'} and all(v[k]==m[k] for k in ('scope','claim','terminal','actor','session')) and v['nonce']==p.nonce and v['markerSha']==p.intent and p.observed<=ticks(v['observed'])<=now and hashid(v['afterProfileSha'])!=m['beforeProfileSha'] and hashid(v['nativeFileSha'])!=m['beforeFileSha'],'wrong exact native XP save')
         need(v['after']=={k:m[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','outcome')},'changed XP result')
-        return Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
+        return self.Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
     def durable_matches(self,s):
         try:r=self._row(s.plan);return r[5]=='settled' and self._receipt(s.plan,r[6],r[7],s.settled_tick)==s
         except (ValueError,TypeError,KeyError,AttributeError):return False
@@ -126,4 +139,4 @@ CREATE TABLE IF NOT EXISTS corrected_hunt_operation(nonce TEXT PRIMARY KEY,termi
             if r[5]=='settled':need(r[6:]==(raw,tag),'changed settled XP receipt')
             else:need(r[5]=='started','XP not started');self.j.db.execute('UPDATE corrected_hunt_operation SET state=\'settled\',receipt=?,receipt_mac=? WHERE nonce=?',(raw,tag,p.nonce))
         need(self.durable_matches(s),'missing durable exact XP')
-        return self.shared.settle(s,hmac.digest(self.lane,FENCE+b'SETTLE\0'+fence_wire(s.body()),'sha256'))
+        return self.shared.settle(s,hmac.digest(self.lane,self.FENCE+b'SETTLE\0'+self.fence_wire(s.body()),'sha256'))

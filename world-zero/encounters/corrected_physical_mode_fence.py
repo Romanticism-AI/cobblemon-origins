@@ -10,6 +10,8 @@ POLICY='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 APPROVAL='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-POLICY-V1'
 ROW='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-ROW-V1'
 IDENTITY='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-IDENTITY-V1'
+REFERENCE='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-REFERENCE-V1'
+SEAT='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-ACTOR-SEAT-V1'
 POLICY_PATH=Path(__file__).resolve().parents[1]/'qa/evidence/Dec22-Corrected-Woodland-Population-Relevel-V2-OFF.json'
 class CorrectedPhysicalModeFence:
     def __init__(self,journal,approval,tag,approval_key,fence_key,now,*,explicit=False):
@@ -25,7 +27,9 @@ class CorrectedPhysicalModeFence:
         self.j.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_physical_fence_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_generation(slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,state TEXT NOT NULL,entity TEXT UNIQUE NOT NULL,pokemon TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));
 CREATE UNIQUE INDEX IF NOT EXISTS corrected_physical_exclusive_slot ON corrected_physical_generation(slot) WHERE state<>'retired';
-CREATE TABLE IF NOT EXISTS corrected_physical_identity(id TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);""")
+CREATE TABLE IF NOT EXISTS corrected_physical_identity(id TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_physical_actor_ref(id TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,actor TEXT NOT NULL,session TEXT NOT NULL,lead TEXT,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));""")
         with self.j.txn():
             self.j.db.execute('INSERT OR IGNORE INTO corrected_physical_fence_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
     def _gate(self,now=None):
@@ -38,12 +42,45 @@ CREATE TABLE IF NOT EXISTS corrected_physical_identity(id TEXT PRIMARY KEY,slot 
         if row is None:return None
         v=signed(row[4],row[5],self._key,IDENTITY);need(v==dict(scope=self.j.scope,id=ident,slot=row[0],generation=row[1],mode=row[2],kind=row[3]),'damaged global corrected identity burn');return v
     def identity_locked(self,ident):self._gate();return self._verify_identity(ident)
+    def _reference(self,ident):
+        row=self.j.db.execute('SELECT raw,mac FROM corrected_physical_actor_ref WHERE id=?',(hexid(ident),)).fetchone()
+        if row is None:return False
+        need(signed(row[0],row[1],self._key,REFERENCE)==dict(scope=self.j.scope,id=ident),'damaged global participant reference')
+        return True
+    def reference_locked(self,ids):
+        self._gate();need(type(ids) is tuple and 1<=len(ids)<=12 and len(set(ids))==len(ids),'exact distinct participant references')
+        for ident in ids:
+            need(hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']) and self._verify_identity(ident) is None and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone(),'participant alias with native identity')
+            if not self._reference(ident):
+                raw,mac=self._sign(REFERENCE,dict(scope=self.j.scope,id=ident));self.j.db.execute('INSERT INTO corrected_physical_actor_ref VALUES(?,?,?)',(ident,raw,mac))
+    def _seat(self,slot,generation):
+        row=self.j.db.execute('SELECT mode,actor,session,lead,raw,mac FROM corrected_physical_actor_seat WHERE slot=? AND generation=?',(slot,generation)).fetchone()
+        if row is None:return None
+        v=signed(row[4],row[5],self._key,SEAT);need(v==dict(scope=self.j.scope,slot=slot,generation=generation,mode=row[0],actor=row[1],session=row[2],lead=row[3]),'damaged global physical seat')
+        refs=(v['actor'],v['session'])+(() if v['lead'] is None else (v['lead'],))
+        need(all(self._reference(x) and self._verify_identity(x) is None for x in refs),'damaged physical actor references');return v
+    def active_refs_locked(self):
+        self._gate();out=set()
+        for slot,generation in self.j.db.execute('SELECT slot,generation FROM corrected_physical_actor_seat'):
+            v=self._seat(slot,generation);refs={v['actor'],v['session']}|({v['lead']} if v['lead'] is not None else set());need(out.isdisjoint(refs),'damaged duplicate global participant seat');out.update(refs)
+        return out
+    def claim_seat_locked(self,mode,slot,generation,actor,session,lead=None):
+        self._gate();v=self._row(slot,generation);need(v and v['state'] in ('held','active') and v['mode']==mode and ((mode==ORDINARY and lead is not None) or (mode==CAPTURE and lead is None)),'wrong physical participant mode')
+        refs=(actor,session)+(() if lead is None else (lead,));self.reference_locked(refs)
+        current=self._seat(slot,generation);want=dict(scope=self.j.scope,slot=slot,generation=generation,mode=mode,actor=actor,session=session,lead=lead)
+        if current is not None:need(current==want,'changed exact global participant seat');self.assert_seat_locked(mode,slot,generation,actor,session,lead);return current
+        need(set(refs).isdisjoint(self.active_refs_locked()) and all(set(refs).isdisjoint(row) for row in self.j.db.execute('SELECT actor,session,lead FROM selected_active_seat')),'another unresolved native participant seat')
+        raw,mac=self._sign(SEAT,want);self.j.db.execute('INSERT INTO corrected_physical_actor_seat VALUES(?,?,?,?,?,?,?,?)',(slot,generation,mode,actor,session,lead,raw,mac));return want
+    def assert_seat_locked(self,mode,slot,generation,actor,session,lead=None):
+        self._gate();want=dict(scope=self.j.scope,slot=slot,generation=generation,mode=mode,actor=actor,session=session,lead=lead);refs={actor,session}|({lead} if lead is not None else set());need(self._seat(slot,generation)==want and refs<=self.active_refs_locked() and all(refs.isdisjoint(row) for row in self.j.db.execute('SELECT actor,session,lead FROM selected_active_seat')),'missing, changed or cross-mode global participant seat');return want
+    def release_seat_locked(self,mode,slot,generation,actor,session,lead=None):
+        self.assert_seat_locked(mode,slot,generation,actor,session,lead);self.j.db.execute('DELETE FROM corrected_physical_actor_seat WHERE slot=? AND generation=?',(slot,generation))
     def burn_locked(self,mode,slot,generation,ident,kind):
         self._gate();v=self._row(slot,generation);need(v and v['mode']==mode and v['state']=='active' and ((mode==ORDINARY and kind=='battle') or (mode==CAPTURE and kind=='ball')),'wrong active mode-specific identity burn')
         self._burn_locked(mode,slot,generation,ident,kind)
     def _burn_locked(self,mode,slot,generation,ident,kind):
         self._gate();need(mode in MODES and slot in self.sites and type(generation) is int and generation>0 and kind in ('entity','pokemon','battle','ball') and hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']),'wrong shared corrected identity')
-        need(self._verify_identity(ident) is None,'global corrected identity already burned')
+        need(self._verify_identity(ident) is None and not self._reference(ident) and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone(),'global corrected identity already burned or participant alias')
         v=dict(scope=self.j.scope,id=ident,slot=slot,generation=generation,mode=mode,kind=kind);raw,mac=self._sign(IDENTITY,v)
         self.j.db.execute('INSERT INTO corrected_physical_identity VALUES(?,?,?,?,?,?,?)',(ident,slot,generation,mode,kind,raw,mac))
     def _row(self,slot,generation):

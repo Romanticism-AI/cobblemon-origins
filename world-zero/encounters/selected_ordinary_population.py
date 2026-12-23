@@ -29,10 +29,12 @@ def sites(raw,pin,scope):
         out[slot]=dict(r,witness=r['cellWitness'],region=r['regionSha'])
     return p,out
 class SelectedOrdinaryPopulation:
-    def __init__(self,journal,policy_raw,approval,tag,approval_key,keys,now,*,explicit=False):
+    def __init__(self,journal,policy_raw,approval,tag,approval_key,keys,now,*,physical=None,explicit=False):
         need(explicit is True and type(journal) is SelectedJournal and set(keys)=={'prepared','generation','reservation','engagement','absence'},'explicit corrected ordinary population')
-        self.j,self.keys=journal,dict(keys)
-        independent=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values()];need(all(type(k) is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent native population signers')
+        from corrected_physical_mode_fence import CorrectedPhysicalModeFence
+        need((physical is None and 'survey' not in journal.keys) or (type(physical) is CorrectedPhysicalModeFence and physical.j is journal),'strict corrected ordinary requires same shared physical ledger')
+        self.j,self.keys=journal,dict(keys);self.physical=physical
+        independent=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values(),*(() if physical is None else (physical._key,))];need(all(type(k) is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent),'independent native population signers')
         a=signed(approval,tag,approval_key,APPROVAL);self.policy,self.sites=sites(policy_raw,a['policySha'],journal.scope)
         need(set(a)=={'scope','review','keys','policySha','geometryRetentionSha','nativeHostSha','issued','expires'} and a['scope']==journal.scope and a['review']=='explicit-corrected-static-ordinary-candidate-no-auto-spawn' and a['keys']=={k:digest(v) for k,v in keys.items()} and ticks(a['issued'])<=now<ticks(a['expires']) and hashid(a['geometryRetentionSha'])==self.policy['nativeGuardProof'] and a['geometryRetentionSha']!=hashid(a['nativeHostSha']),'wrong selected ordinary approval')
         self.a=a;self.approval=(approval,tag,digest(approval_key),policy_raw)
@@ -49,7 +51,16 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
         self.j._gate(now);need(self.a['issued']<=ticks(now)<self.a['expires'] and self.j.db.execute('SELECT raw,mac,pin,policy FROM corrected_population_policy WHERE id=1').fetchone()==self.approval,'inactive exact corrected population policy')
     def _site(self,slot):need(slot in self.sites,'held or unknown corrected native bed');return self.sites[slot]
     def _row(self,slot,generation):
-        r=self.j.db.execute('SELECT state,entity,pokemon,prepared,prepared_mac,insertion_tick,bound,bound_mac,reservation,reservation_mac,engagement,engagement_mac,battle,terminal,terminal_mac,absence,absence_mac,ready_at FROM corrected_population_generation WHERE slot=? AND generation=?',(slot,generation)).fetchone();need(r,'missing corrected physical generation');ids={r[1],r[2]}|({r[12]} if r[12] is not None else set());need(set(self.j.db.execute('SELECT id FROM corrected_population_identity WHERE slot=? AND generation=?',(slot,generation)))=={(x,) for x in ids},'damaged physical generation identity burns');return r
+        r=self.j.db.execute('SELECT state,entity,pokemon,prepared,prepared_mac,insertion_tick,bound,bound_mac,reservation,reservation_mac,engagement,engagement_mac,battle,terminal,terminal_mac,absence,absence_mac,ready_at FROM corrected_population_generation WHERE slot=? AND generation=?',(slot,generation)).fetchone();need(r,'missing corrected physical generation');ids={r[1],r[2]}|({r[12]} if r[12] is not None else set());need(set(self.j.db.execute('SELECT id FROM corrected_population_identity WHERE slot=? AND generation=?',(slot,generation)))=={(x,) for x in ids},'damaged physical generation identity burns')
+        if self.physical is not None:
+            v=self.physical.assert_locked('ordinary-battle-v2',slot,generation,r[1],r[2]);need(v['preparedSha']==digest(r[3]) and (r[6] is None or v['boundSha']==digest(r[6])) and v['state']==('held' if r[0] in ('prepared','inserting') else 'retired' if r[0]=='retired' else 'active'),'changed shared ordinary physical lifecycle')
+            if r[8] is not None:
+                a=signed(r[8],r[9],self.keys['reservation'],RESERVE);need(all(self.physical._reference(a[x]) for x in ('actor','session','lead')),'damaged retained original participant refs')
+                if r[0] in ('reserved','engaged'):self.physical.assert_seat_locked('ordinary-battle-v2',slot,generation,a['actor'],a['session'],a['lead'])
+            if r[0] not in ('reserved','engaged'):need(self.physical._seat(slot,generation) is None,'unexpected lingering ordinary participant seat')
+            if r[12] is not None:
+                burn=self.physical.identity_locked(r[12]);need(burn and (burn['slot'],burn['generation'],burn['mode'],burn['kind'])==(slot,generation,'ordinary-battle-v2','battle'),'changed shared native battle burn')
+        return r
     def _base(self,v):
         need(v['scope']==self.j.scope and type(v['generation']) is int and v['generation']>0 and hexid(v['entity'])!=hexid(v['pokemon']),'wrong corrected physical generation')
         need(len({v['entity'],v['pokemon'],self.j.scope['deployment'],self.j.scope['world']})==4,'corrected target alias')
@@ -73,18 +84,26 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
             if existing is not None:
                 need(existing==(raw,tag) and self._row(v['slot'],v['generation'])[3:5]==existing,'changed native prepared replay');return digest(raw)
             prev=self.j.db.execute('SELECT generation,state,ready_at FROM corrected_population_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(v['slot'],)).fetchone()
-            need((prev is None and v['generation']==1) or (prev and prev[1]=='retired' and prev[2]<=now and v['generation']==prev[0]+1),'occupied or unready physical bed')
+            if self.physical is None:need((prev is None and v['generation']==1) or (prev and prev[1]=='retired' and prev[2]<=now and v['generation']==prev[0]+1),'occupied or unready physical bed')
+            elif prev is not None:need(prev[1]=='retired' and prev[2]<=now and v['generation']>prev[0],'previous ordinary generation unresolved') # shared fence independently requires exact cross-mode generation succession
             if prev is not None:
                 r=self._row(v['slot'],prev[0]);need(r[0]=='retired' and self._absence(r[15],r[16],r,now,False)==r[17]==prev[2],'damaged prior verified absence/cooldown')
             ids=(v['entity'],v['pokemon']);refs=(v['actor'],v['session']);need(not any(self.j.db.execute('SELECT 1 FROM corrected_population_identity WHERE id=?',(x,)).fetchone() for x in (*ids,*refs)) and not any(self.j.db.execute('SELECT 1 FROM corrected_population_actor_ref WHERE id=?',(x,)).fetchone() for x in ids),'retired native identity or actor alias cannot be used')
+            if self.physical is not None:self.physical.reference_locked(refs);self.physical.reserve_locked('ordinary-battle-v2',v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),now)
             for x in refs:self.j.db.execute('INSERT OR IGNORE INTO corrected_population_actor_ref VALUES(?)',(x,))
             self.j.db.execute('INSERT INTO corrected_population_generation(slot,generation,state,entity,pokemon,prepared,prepared_mac) VALUES(?,?,\'prepared\',?,?,?,?)',(v['slot'],v['generation'],*ids,raw,tag))
             for x in ids:self.j.db.execute('INSERT INTO corrected_population_identity VALUES(?,?,?)',(x,v['slot'],v['generation']))
             return digest(raw)
     def start_insertion(self,slot,generation,prepared_sha,now):
         with self.j.txn():
-            self._gate(now);r=self._row(slot,generation);v=self._prepared(r[3],r[4],now);need(r[0]=='prepared' and digest(r[3])==prepared_sha and now-v['observed']<=40,'one exact prepared insertion only')
+            self._gate(now);need('survey' not in self.j.keys,'strict ordinary requires independently scheduled future insertion');r=self._row(slot,generation);v=self._prepared(r[3],r[4],now);need(r[0]=='prepared' and digest(r[3])==prepared_sha and now-v['observed']<=40,'one exact prepared insertion only')
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'inserting\',insertion_tick=? WHERE slot=? AND generation=?',(now,slot,generation))
+    def schedule_insertion(self,slot,generation,prepared_sha,now,due):
+        with self.j.txn():
+            self._gate(now);need(self.physical is not None and ticks(now)+2<=ticks(due)<=now+20,'future exact ordinary insertion schedule')
+            r=self._row(slot,generation);v=self._prepared(r[3],r[4],now);need(digest(r[3])==prepared_sha and due<=v['observed']+40,'stale or changed native prepared insertion')
+            if r[0]=='inserting':need(r[5]==due,'changed exact one-attempt native insertion');return due
+            need(r[0]=='prepared','already attempted native insertion');self.j.db.execute("UPDATE corrected_population_generation SET state='inserting',insertion_tick=? WHERE slot=? AND generation=?",(due,slot,generation));return due
     def _generation(self,raw,tag,now):
         v=signed(raw,tag,self.keys['generation'],GEN)
         need(set(v)=={'scope','slot','generation','entity','pokemon','species','family','realm','level','region','witness','mode','observed','insertionProofSha','retentionProofSha'} and ticks(v['observed'])<=now,'exact native bound original')
@@ -96,6 +115,7 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
             if r[0] in ('bound','reserved','engaged','terminal','retired'):
                 need(r[6:8]==(raw,tag),'changed native bound replay');return digest(raw)
             need(r[0]=='inserting' and all(v[k]==p[k] for k in ('scope','slot','generation','entity','pokemon','species','family','realm','level','region','witness','mode','retentionProofSha')) and r[5] is not None and r[5]<v['observed']<=r[5]+40 and now-v['observed']<=40,'native first entity tick after one insertion required')
+            if self.physical is not None:self.physical.activate_locked('ordinary-battle-v2',v['slot'],v['generation'],v['entity'],v['pokemon'],digest(r[3]),digest(raw),now)
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'bound\',bound=?,bound_mac=? WHERE slot=? AND generation=?',(raw,tag,v['slot'],v['generation']));return digest(raw)
     def _reservation(self,raw,tag,now):
         v=signed(raw,tag,self.keys['reservation'],RESERVE)
@@ -109,6 +129,7 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
             need(r[0]=='bound' and v['observed']<=now<v['expires'] and v['generationSha']==digest(r[6]) and all(v[k]==g[k] for k in ('scope','slot','generation','entity','pokemon')),'no exact available ordinary original')
             need(not self.j.db.execute("SELECT 1 FROM corrected_population_generation WHERE state IN ('reserved','engaged') AND (json_extract(reservation,'$[1].actor')=? OR json_extract(reservation,'$[1].session')=?)",(v['actor'],v['session'])).fetchone(),'actor already has ordinary reservation')
             refs=(v['actor'],v['session'],v['lead']);need(not any(self.j.db.execute('SELECT 1 FROM corrected_population_identity WHERE id=?',(x,)).fetchone() for x in refs),'ordinary actor/lead target alias')
+            if self.physical is not None:self.physical.claim_seat_locked('ordinary-battle-v2',v['slot'],v['generation'],v['actor'],v['session'],v['lead'])
             for x in refs:self.j.db.execute('INSERT OR IGNORE INTO corrected_population_actor_ref VALUES(?)',(x,))
             d=digest(raw);self.j.db.execute('INSERT INTO corrected_population_attempt VALUES(?,?,?,?,?,NULL,NULL)',(d,v['slot'],v['generation'],raw,tag))
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'reserved\',reservation=?,reservation_mac=? WHERE slot=? AND generation=?',(raw,tag,v['slot'],v['generation']));return d
@@ -121,6 +142,7 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
             if existing is not None and existing[0] is not None:need(existing==(raw,tag),'changed reservation release replay');return
             a=self._reservation(r[8],r[9],now)
             need(set(v)=={'scope','slot','generation','entity','pokemon','reservationSha','observed','reason','nativeIdleProofSha'} and all(v[k]==a[k] for k in ('scope','slot','generation','entity','pokemon')) and v['reservationSha']==digest(r[8]) and v['reason'] in ('EXPIRED_IDLE','ACTUAL_NATIVE_REJECTION_IDLE') and ticks(v['observed'])<=now and now-v['observed']<=40 and (v['reason']!='EXPIRED_IDLE' or v['observed']>=a['expires']) and r[0]=='reserved','uncertain reservation cannot release')
+            if self.physical is not None:self.physical.release_seat_locked('ordinary-battle-v2',v['slot'],v['generation'],a['actor'],a['session'],a['lead'])
             hashid(v['nativeIdleProofSha']);self.j.db.execute('UPDATE corrected_population_attempt SET release=?,release_mac=? WHERE reservation=?',(raw,tag,v['reservationSha']))
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'bound\',reservation=NULL,reservation_mac=NULL WHERE slot=? AND generation=?',(v['slot'],v['generation']))
     def engage(self,raw,tag,now):
@@ -131,6 +153,7 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
             a=self._reservation(r[8],r[9],now)
             need(set(v)=={'scope','slot','generation','entity','pokemon','actor','session','lead','battle','generationSha','observed','authProofSha','regionalProofSha','reservationProofSha'} and all(v[k]==a[k] for k in ('scope','slot','generation','entity','pokemon','actor','session','lead','generationSha','authProofSha')) and v['reservationProofSha']==digest(r[8]) and v['regionalProofSha']==a['regionalProofSha'] and a['observed']<ticks(v['observed'])<a['expires'] and now-v['observed']<=40 and v['observed']<=now and r[0]=='reserved','wrong exact repeated native challenge accepted')
             battle=hexid(v['battle']);need(battle not in (v['entity'],v['pokemon'],v['actor'],v['session'],v['lead'],self.j.scope['deployment'],self.j.scope['world']) and not self.j.db.execute('SELECT 1 FROM corrected_population_identity WHERE id=?',(battle,)).fetchone() and not self.j.db.execute('SELECT 1 FROM corrected_population_actor_ref WHERE id=?',(battle,)).fetchone(),'native battle identity alias')
+            if self.physical is not None:self.physical.burn_locked('ordinary-battle-v2',v['slot'],v['generation'],battle,'battle')
             self.j.db.execute('INSERT INTO corrected_population_identity VALUES(?,?,?)',(battle,v['slot'],v['generation']))
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'engaged\',engagement=?,engagement_mac=?,battle=? WHERE slot=? AND generation=?',(raw,tag,battle,v['slot'],v['generation']));return digest(raw)
     def exact_terminal_ingress(self,g,gt,e,et,t,tt,v,now):
@@ -139,7 +162,9 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
         self._gate(now);r=self._row(v['slot'],v['generation'])
         need(r[0] in ('engaged','terminal','retired') and r[6:8]==(g,gt) and r[10:13]==(e,et,v['battle']) and self._generation(g,gt,now)['entity']==v['entity'],'no retained actual corrected ordinary generation and engagement')
         need(set(self.j.db.execute('SELECT id FROM corrected_population_identity WHERE slot=? AND generation=?',(v['slot'],v['generation'])))=={(v[k],) for k in ('entity','pokemon','battle')},'damaged corrected generation identities')
-        if r[0]=='engaged':self.j.db.execute('UPDATE corrected_population_generation SET state=\'terminal\',terminal=?,terminal_mac=? WHERE slot=? AND generation=?',(t,tt,v['slot'],v['generation']))
+        if r[0]=='engaged':
+            if self.physical is not None:self.physical.release_seat_locked('ordinary-battle-v2',v['slot'],v['generation'],v['actor'],v['session'],v['lead'])
+            self.j.db.execute('UPDATE corrected_population_generation SET state=\'terminal\',terminal=?,terminal_mac=? WHERE slot=? AND generation=?',(t,tt,v['slot'],v['generation']))
         else:need(r[13:15]==(t,tt),'changed corrected terminal replay')
     def retained_terminal(self,g,gt,e,et,t,tt,v,now):
         self._gate(now);r=self._row(v['slot'],v['generation'])
@@ -154,4 +179,5 @@ CREATE TABLE IF NOT EXISTS corrected_population_attempt(reservation TEXT PRIMARY
         with self.j.txn():
             self._gate(now);v=signed(raw,tag,self.keys['absence'],ABSENCE);r=self._row(v['slot'],v['generation']);ready=self._absence(raw,tag,r,now,r[0]!='retired')
             if r[0]=='retired':need(r[15:18]==(raw,tag,ready),'changed native retirement replay');return ready
+            if self.physical is not None:self.physical.retire_locked('ordinary-battle-v2',v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),ready,v['observed'])
             self.j.db.execute('UPDATE corrected_population_generation SET state=\'retired\',absence=?,absence_mac=?,ready_at=? WHERE slot=? AND generation=?',(raw,tag,ready,v['slot'],v['generation']));return ready

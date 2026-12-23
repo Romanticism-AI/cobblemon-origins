@@ -377,6 +377,17 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeDwebbleRubbleFan.State.OFF||r.state()==NativeDwebbleRubbleFan.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler correctedDwebbleRubble(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedDwebbleRubbleFan c){
+        if(c==null)throw new IllegalArgumentException("missing F069 selected Guardian Rubble Fan");
+        return bind(Skill.CORRECTED_DWEBBLE_RUBBLE_FAN,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCorrectedDwebbleRubbleFan.Step.AIM:NativeCorrectedDwebbleRubbleFan.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeCorrectedDwebbleRubbleFan.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCorrectedDwebbleRubbleFan.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeCorrectedDwebbleRubbleFan.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeCorrectedDwebbleRubbleFan.State.OFF||r.state()==NativeCorrectedDwebbleRubbleFan.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler bagonCliff(MinecraftServer s,class_3218 w,class_3222 a,NativeBagonCliffStrike c){
         if(c==null)throw new IllegalArgumentException("missing F064 actual Cliff Ram Strike");
         return bind(Skill.CLIFF_RAM_STRIKE,s,w,a,c::boundTo,(cue,p,t)->{
@@ -445,6 +456,39 @@ final class PrivateNativeCombatInputGate {
             if(p==Phase.FINISH&&r.state()==NativeTurtwigRazorLeaf.State.HIT)return Effect.APPLIED;
             if(p==Phase.FINISH&&r.state()==NativeTurtwigRazorLeaf.State.CONSUMED)return Effect.CONSUMED;
             return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler correctedThreadGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedSewaddleThreadGuard c){
+        if(c==null)throw new IllegalArgumentException("missing selected F055 Thread Guard");
+        return bind(Skill.CORRECTED_THREAD_GUARD,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,p==Phase.START?NativeCorrectedSewaddleThreadGuard.Step.AIM:NativeCorrectedSewaddleThreadGuard.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedSewaddleThreadGuard.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeCorrectedSewaddleThreadGuard.State.ARMED)return Effect.APPLIED;
+            return r==NativeCorrectedSewaddleThreadGuard.State.OFF||r==NativeCorrectedSewaddleThreadGuard.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler correctedDuskull(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedDuskullGaze c,NativeCorrectedDuskullGaze.Ability ability){
+        if(c==null||ability==null)throw new IllegalArgumentException("missing exact selected Duskull controller");
+        var skill=switch(ability){case GAZE->Skill.CORRECTED_DUSKULL_GAZE;case GRAVE->Skill.CORRECTED_DUSKULL_GRAVE;};
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,ability,p==Phase.START?NativeCorrectedDuskullGaze.Step.AIM:NativeCorrectedDuskullGaze.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedDuskullGaze.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&(r==NativeCorrectedDuskullGaze.State.HIT||r==NativeCorrectedDuskullGaze.State.ARMED))return Effect.APPLIED;
+            if(p==Phase.FINISH&&r==NativeCorrectedDuskullGaze.State.CONSUMED)return Effect.CONSUMED;
+            return r==NativeCorrectedDuskullGaze.State.OFF||r==NativeCorrectedDuskullGaze.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler correctedTurtwigRazor(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedTurtwigRazorLeaf c){
+        if(c==null)throw new IllegalArgumentException("missing F061 selected Guardian Razor Leaf");
+        return bind(Skill.CORRECTED_TURTWIG_RAZOR_LEAF,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,t,p==Phase.START?NativeCorrectedTurtwigRazorLeaf.Step.AIM:NativeCorrectedTurtwigRazorLeaf.Step.FINISH);
+            if(p==Phase.START&&r.state()==NativeCorrectedTurtwigRazorLeaf.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r.state()==NativeCorrectedTurtwigRazorLeaf.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r.state()==NativeCorrectedTurtwigRazorLeaf.State.CONSUMED)return Effect.CONSUMED;
+            return r.state()==NativeCorrectedTurtwigRazorLeaf.State.OFF||r.state()==NativeCorrectedTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
     static Handler taillowTwin(MinecraftServer s,class_3218 w,class_3222 a,NativeTaillowTwinCut c){
@@ -962,6 +1006,7 @@ final class PrivateNativeCombatInputGate {
       if(s==null||w==null||a==null||admission==null||authority==null||bond==null||roots==null||!s.method_18854()||w.method_8503()!=s||a.method_37908()!=w)throw new IOException("exact corrected native combat gate scope");
       var owned=NativeRootBondEligibility.candidateOnly(true,s,roots,admission);var gate=new PrivateNativeCombatInputGate(s,w,a,owned,authority,NativeEarnedTalentLedger.candidateProfileOnly(false,null,null,null,null),admission);gate.corrected=new CorrectedRootBondEligibility(s,w,a,owned,RootBondPolicy.readExact(roots),bond);return gate;
     }
+    RootBondPolicy.Read selectionOwned(UUID specimen,int t){return corrected==null||!live(t)?null:ownership.correctedOwned(world,actor,t,specimen);}
     CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
     int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}
     boolean hasClassAt(int t){return live(t)&&retainedClassSkill!=null&&classScope(t)!=null;}

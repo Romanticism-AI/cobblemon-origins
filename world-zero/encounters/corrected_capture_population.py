@@ -71,6 +71,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
         need(row is not None,'unknown corrected capture physical generation')
         p=auth(row[2],row[3],self.keys['prepared'],PREPARED);self._base(p);need((p['slot'],p['generation'])==(slot,generation),'changed corrected prepared identity')
         v=self.physical.assert_locked(CAPTURE,slot,generation,p['entity'],p['pokemon']);need(v['preparedSha']==digest(row[2]),'wrong shared physical capture proof')
+        if row[0]!='retired':self.physical.assert_seat_locked(CAPTURE,slot,generation,p['actor'],p['session'])
         if row[5] is not None:
             b=auth(row[5],row[6],self.keys['generation'],GEN);need(b['preparedSha']==digest(row[2]) and v['boundSha']==digest(row[5]),'changed exact capture bound proof')
         return row,p
@@ -99,7 +100,9 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
             for old,old_tag in self.j.db.execute("SELECT prepared,prepared_mac FROM corrected_capture_generation WHERE state<>'retired'"):
                 q=auth(old,old_tag,self.keys['prepared'],PREPARED)
                 need({v[k] for k in ('actor','session','entity','pokemon','ballReservation')}.isdisjoint({q[k] for k in ('actor','session','entity','pokemon','ballReservation')}),'another unresolved corrected capture seat or native identity alias')
+            self.physical.reference_locked((v['actor'],v['session'],v['ballReservation']))
             self.physical.reserve_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),now)
+            self.physical.claim_seat_locked(CAPTURE,v['slot'],v['generation'],v['actor'],v['session'])
             self.j.db.execute("INSERT INTO corrected_capture_generation(slot,generation,state,stock_plan,prepared,prepared_mac) VALUES(?,?,'prepared',?,?,?)",(v['slot'],v['generation'],canonical(stock_plan.body()),raw,macstr(tag)))
         return digest(raw)
     def pending_owned_roster(self,now):
@@ -302,6 +305,7 @@ CREATE TABLE IF NOT EXISTS corrected_capture_return(slot TEXT NOT NULL,generatio
                 stores=self.j.db.execute('SELECT store,raw,mac FROM corrected_capture_storage WHERE slot=? AND generation=?',(v['slot'],v['generation'])).fetchall();need({s[0] for s in stores}=={'PARTY','PC'} and all(raw_auth(s[1],s[2],self.keys['store'])['terminalSerial']==r[13] for s in stores),'missing actual native complete Party/PC storage save')
             else:need(r[18] is not None,'missing actual failed/missed original removal')
             self.physical.retire_locked(CAPTURE,v['slot'],v['generation'],v['entity'],v['pokemon'],digest(raw),v['readyAt'],now)
+            self.physical.release_seat_locked(CAPTURE,v['slot'],v['generation'],p['actor'],p['session'])
             self.j.db.execute("UPDATE corrected_capture_generation SET state='retired',retirement=?,retirement_mac=? WHERE slot=? AND generation=?",(raw,macstr(tag),v['slot'],v['generation']))
             if r[15]=='NATIVE_CAPTURE' and self.custody is not None:self.custody.register_locked(v['slot'],v['generation'],raw,now)
         return digest(raw)

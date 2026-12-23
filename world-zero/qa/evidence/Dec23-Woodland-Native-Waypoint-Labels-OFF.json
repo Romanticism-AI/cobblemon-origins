@@ -1,0 +1,449 @@
+{
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "rawCells": 63,
+  "runtimeActivated": false,
+  "schema": "origins/corrected-woodland-waypoint-labels/1",
+  "waypoints": [
+    {
+      "category": "sanctuary",
+      "feet": [
+        -1176,
+        116,
+        -502
+      ],
+      "name": "Stillwing Sanctuary",
+      "raw": [
+        {
+          "Name": "minecraft:polished_andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "sanctuary",
+      "feet": [
+        672,
+        79,
+        290
+      ],
+      "name": "Stormlee Sanctuary",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "sanctuary",
+      "feet": [
+        -896,
+        104,
+        673
+      ],
+      "name": "Emberwell Sanctuary",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "hunt",
+      "feet": [
+        -1285,
+        108,
+        -472
+      ],
+      "name": "Frostpine Hollow",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "hunt",
+      "feet": [
+        919,
+        69,
+        614
+      ],
+      "name": "Rushwater Flats",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "hunt",
+      "feet": [
+        -1009,
+        87,
+        614
+      ],
+      "name": "Ember Scrape",
+      "raw": [
+        {
+          "Name": "minecraft:tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        -1791,
+        84,
+        -1092
+      ],
+      "name": "Moraine Intake",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        1534,
+        69,
+        672
+      ],
+      "name": "Reedglass Sluice",
+      "raw": [
+        {
+          "Name": "minecraft:stone_bricks"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        -1755,
+        96,
+        1249
+      ],
+      "name": "Cinderline Quarry",
+      "raw": [
+        {
+          "Name": "minecraft:tuff_bricks"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        -645,
+        158,
+        -2298
+      ],
+      "name": "Whiteout Roost",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        -1450,
+        123,
+        -1902
+      ],
+      "name": "Iceglass Relay",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        2381,
+        113,
+        227
+      ],
+      "name": "Fulgar Runworks",
+      "raw": [
+        {
+          "Name": "minecraft:tuff_bricks"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        -1208,
+        101,
+        2053
+      ],
+      "name": "Blackglass Hoist",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        1945,
+        137,
+        -918
+      ],
+      "name": "Thunderhead Array",
+      "raw": [
+        {
+          "Name": "minecraft:polished_andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "dungeon",
+      "feet": [
+        132,
+        162,
+        2128
+      ],
+      "name": "Ashen Crown",
+      "raw": [
+        {
+          "Name": "minecraft:polished_andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "field",
+      "feet": [
+        -1265,
+        103,
+        -423
+      ],
+      "name": "Frostpine Woodland",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "field",
+      "feet": [
+        828,
+        72,
+        524
+      ],
+      "name": "Rushwater Washlands",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "field",
+      "feet": [
+        -1040,
+        94,
+        661
+      ],
+      "name": "Scoria Foothills",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    },
+    {
+      "category": "field",
+      "feet": [
+        -1731,
+        111,
+        -1603
+      ],
+      "name": "Hangingwater Cirque",
+      "raw": [
+        {
+          "Name": "minecraft:andesite"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "articuno"
+    },
+    {
+      "category": "field",
+      "feet": [
+        2228,
+        143,
+        -581
+      ],
+      "name": "Galespine Pasture",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "zapdos"
+    },
+    {
+      "category": "field",
+      "feet": [
+        -1179,
+        125,
+        2422
+      ],
+      "name": "Clinker Lee",
+      "raw": [
+        {
+          "Name": "minecraft:polished_tuff"
+        },
+        {
+          "Name": "minecraft:air"
+        },
+        {
+          "Name": "minecraft:air"
+        }
+      ],
+      "realm": "moltres"
+    }
+  ]
+}

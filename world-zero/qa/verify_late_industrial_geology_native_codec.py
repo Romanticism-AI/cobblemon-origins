@@ -8,13 +8,16 @@ import json,os,re,subprocess
 from verify_with_minecraft import SERVER_SHA256,JAR_PATH
 FULL='e2c7b1f2c7a56ba54519541747c7ceca792c2deccade43251b57167df6c59f3f'
 RAVINE='64b18905cccac9a17e479372e8fde7e43f7ac05a6aaa6e30d336af4fe02fb20e'
+TERRACE='1b8020bc88f8ba2a5a82f25c1caea15b1664a233809c815b016f09dc220223b3'
+DEPTH='59071a7ab035fc3bc0faaf327e692ed080007e3f0da135375c695fa050e76525'
+CANDIDATES={FULL:155641700,RAVINE:155647800,TERRACE:155649046,DEPTH:155649283}
 REGION=re.compile(r'region/r[.](-?\d+)[.](-?\d+)[.]mca\Z')
 def h(raw):return sha256(raw).hexdigest()
 def need(v,msg):
     if not v:raise ValueError(msg)
 def audit(archive,server_jar,java):
     selected=h(archive.read_bytes())
-    need(selected in (FULL,RAVINE),'exact protected geology or ravine candidate only')
+    need(selected in CANDIDATES,'exact protected geology, ravine, terrace or industrial depth candidate only')
     need(h(server_jar.read_bytes())==SERVER_SHA256,'wrong Mojang 1.21.1 bundle')
     if os.sep in java:java=str(Path(java).resolve(strict=True))
     with TemporaryDirectory(prefix='origins-broad-corridor-native-') as work:
@@ -24,7 +27,7 @@ def audit(archive,server_jar,java):
         with ZipFile(archive) as z:
             names=z.namelist();r=json.loads(z.read('geometry-receipt.json'))
             need(r['schema']=='origins.world-zero.offline-anvil-receipt.v1' and len(names)==len(set(names)) and set(names)=={'README.txt','geometry-receipt.json',*r['regions']},'wrong archive inventory')
-            need(r["source_water"]==2127 and r['terrain_chunks']==52820 and r['dry_blocks']==(155641700 if selected==FULL else 155647800),'wrong exact native census')
+            need(r["source_water"]==2127 and r['terrain_chunks']==52820 and r['dry_blocks']==CANDIDATES[selected],'wrong exact native census')
             for n,v in r['regions'].items():
                 need(REGION.fullmatch(n) and z.getinfo(n).file_size<270_000_000,'invalid region path')
                 raw=z.read(n);need(h(raw)==v['sha256'],'region integrity mismatch')

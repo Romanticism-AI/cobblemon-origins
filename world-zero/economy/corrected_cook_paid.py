@@ -19,8 +19,10 @@ def verify(book,t,s,tick,wire,key):
  need(type(wire) is Wire and type(wire.raw) is bytes and 1<=len(wire.raw)<=8192 and type(wire.tag) is bytes and len(wire.tag)==32 and compare_digest(wire.tag,digest(key,DOMAIN+wire.raw,'sha256')),'exact authenticated Cook same-file wire required')
  d=json.loads(wire.raw);need(type(d) is dict and canonical(d)==wire.raw,'noncanonical native Cook proof');file=d.pop('nativeFileSha',None);need(sh(file) and canonical(d)==canonical(fields(book,t,s,tick)),'wrong native Cook food/XP projection');return Settlement(s,h(wire.raw),file,tick)
 class CorrectedCookJournal:
- def __init__(self,path,book,shared,key,*,create=False):
-  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/COOK/native key required');self.book=book;self.shared=shared;self.key=key;p=Path(path).absolute();need(not p.is_symlink(),'no Cook journal symlink')
+ def __init__(self,path,book,shared,key,*,food=None,create=False):
+  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/COOK/native key required');self.book=book;self.shared=shared;self.key=key;self.food_credit=None
+  if food is not None:self.attach_food(food)
+  p=Path(path).absolute();need(not p.is_symlink(),'no Cook journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private Cook ledger required');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
   try:
@@ -39,6 +41,18 @@ class CorrectedCookJournal:
   try:yield;self.db.execute('COMMIT')
   except BaseException:self.db.execute('ROLLBACK');raise
  def close(self):self.db.close()
+ def attach_food(self,food):
+  from corrected_food_nodes import Journal
+  from corrected_food_credit import FoodCredit
+  need(type(food)is Journal and food.shared is self.shared and self.key not in (food.key,food.hit_key,food.marker_journal.key,food.marker_journal.native),'independent exact Cook and edible evidence keys')
+  need(self.food_credit is None or self.food_credit.food is food,'cannot replace exact edible credit source')
+  self.food_credit=FoodCredit(food,self)
+ def available_food(self,owner):
+  need(self.food_credit is not None,'independent released native edible source required')
+  return self.food_credit.calculate(owner)
+ def _paid(self,t):
+  need(self.food_credit is not None,'independent released native edible source required')
+  return self.food_credit.require(t)
  def current(self,owner):
   row=self.db.execute('SELECT revision,nonce,progress FROM owners WHERE owner=?',(owner,)).fetchone()
   if row is None:return None
@@ -47,7 +61,7 @@ class CorrectedCookJournal:
   b=stable(host.snapshot,owner);need(type(b) is Snapshot and (b.owner,b.world,b.revision,b.last_nonce,b.progress)==(owner,self.shared.world,0,None,Progress()) and stable(host.corrected_fresh_cook_enrollment,owner,b,self.book.identity) is True,'fresh exact native Cook account required')
   with self.tx():need(self.current(owner) is None,'duplicated Cook enrollment');self.db.execute('INSERT INTO owners VALUES(?,0,NULL,?)',(owner,canonical(asdict(Progress()))))
  def prepare(self,host,r,s,g):
-  t=project(self.book.cook,r,stable(host.snapshot,r.owner),g);fields(self.book,t,s,r.tick)
+  t=project(self.book.cook,r,stable(host.snapshot,r.owner),g);fields(self.book,t,s,r.tick);self._paid(t)
   need((s.deployment,s.world)==(self.shared.deployment,self.shared.world) and stable(host.exact_corrected_cook_gate,t,self.book.identity) is True,'native current paid ingredient, court, profile not independently verified')
   with self.tx():
    need(self.current(r.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(r.owner) is None and self.db.execute("SELECT 1 FROM orders WHERE nonce=? OR (owner=? AND phase!='COMMITTED')",(r.nonce,r.owner)).fetchone() is None,'outstanding Cook order or owner action')
@@ -56,7 +70,7 @@ class CorrectedCookJournal:
  def row(self,s):
   r=self.db.execute('SELECT phase,payload,scope,started,saved,raw,tag,file,receipt FROM orders WHERE nonce=?',(s.nonce,)).fetchone();need(r is not None and r[2]==canonical(s.body()),'missing immutable Cook order');t=decode(self.book.cook,r[1]);fields(self.book,t,s,t.request.tick);return r,t
  def start(self,host,s):
-  r,t=self.row(s);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and stable(host.snapshot,s.owner)==t.before and stable(host.exact_corrected_cook_gate,t,self.book.identity) is True and stable(host.exact_corrected_cook_frozen,t,s) is True,'no exact actual shared STARTED Cook owner scope')
+  r,t=self.row(s);self._paid(t);held=self.shared.outstanding(s.owner);need(r[0]=='PREPARED' and held is not None and held[0]==s and held[1]=='started' and stable(host.snapshot,s.owner)==t.before and stable(host.exact_corrected_cook_gate,t,self.book.identity) is True and stable(host.exact_corrected_cook_frozen,t,s) is True,'no exact actual shared STARTED Cook owner scope')
   with self.tx():
    need(self.row(s)==(r,t) and self.current(s.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(s.owner)==held,'changed Cook owner before native mutation');self.db.execute("UPDATE orders SET phase='STARTED',started=? WHERE nonce=?",(held[2],s.nonce))
   return t
@@ -65,6 +79,7 @@ class CorrectedCookJournal:
  def recover(self,host,s):
   r,t=self.row(s)
   if r[0]=='COMMITTED':return self.durable(s)
+  self._paid(t)
   held=self.shared.outstanding(s.owner);need(r[0]=='STARTED' and held is not None and held[0]==s and held[1] in ('started','quarantined') and held[2]==r[3],'missing exact native Cook dispatch')
   tick=stable(host.native_corrected_cook_tick,t);need(type(tick) is int and r[3]<=tick<=min(r[3]+40,s.expires+40),'wrong native save tick');wire=stable(host.native_corrected_cook_wire,t);v=verify(self.book,t,s,tick,wire,self.key)
   need(stable(host.exact_corrected_cook_same_file_frozen,t,s,v.native_file) is True and stable(host.snapshot,s.owner)==t.after,'changed native Cook same-file inventory and XP')
@@ -72,7 +87,7 @@ class CorrectedCookJournal:
    need(self.row(s)==(r,t) and self.current(s.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(s.owner)==held,'changed Cook head during commit');self.db.execute('UPDATE owners SET revision=?,nonce=?,progress=? WHERE owner=?',(t.after.revision,s.nonce,canonical(asdict(t.after.progress)),s.owner));self.db.execute("UPDATE orders SET phase='COMMITTED',saved=?,raw=?,tag=?,file=?,receipt=? WHERE nonce=?",(tick,wire.raw,wire.tag,v.native_file,v.receipt,s.nonce))
   return v
  def level(self,owner):
-  current=self.current(owner);need(current is not None,'unknown Cook');released=prior=Progress();rev=0;nonce=None;seen=set()
+  current=self.current(owner);need(current is not None,'unknown Cook');self.available_food(owner);released=prior=Progress();rev=0;nonce=None;seen=set()
   for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED' ORDER BY rowid",(owner,)):
    d=json.loads(raw);d.pop('schema');s=SharedPlan(**d);_,t=self.row(s);v=self.durable(s);need((t.before.revision,t.before.last_nonce,t.before.progress)==(rev,nonce,prior),'changed Cook chain');rev=t.after.revision;nonce=s.nonce;prior=t.after.progress;permit=self.shared.release_permit(s)
    if permit is None:need(self.shared.outstanding(owner) is not None and self.shared.outstanding(owner)[0]==s and rev==current[0],'unreleased Cook outside current owner fence')

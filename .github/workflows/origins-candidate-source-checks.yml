@@ -31,6 +31,10 @@ on:
       - 'world-zero/economy/stage33_*.py'
       - 'world-zero/economy/test_stage33_*.py'
       - 'world-zero/encounters/*selected*.py'
+      - 'world-zero/encounters/corrected_*.py'
+      - 'world-zero/encounters/test_corrected_*.py'
+      - 'world-zero/wildlife/corrected_drop*.py'
+      - 'world-zero/wildlife/test_corrected_drop*.py'
       - 'world-zero/economy/native/workshop/**'
       - 'world-zero/economy/capture_stock_proof_bridge.py'
       - 'world-zero/economy/test_capture_stock_proof_bridge.py'
@@ -136,6 +140,9 @@ jobs:
           python3 -B world-zero/runtime/test_stage33_basic_rank_authority.py
           python3 -B world-zero/encounters/test_native_stage33_rewards.py
           python3 -B world-zero/encounters/test_selected_guardian_journal.py
+          PYTHONPATH=world-zero:world-zero/runtime:world-zero/economy:world-zero/encounters python3 -B world-zero/encounters/test_selected_guardian_schedule.py
+          PYTHONPATH=world-zero:world-zero/runtime:world-zero/economy:world-zero/encounters:world-zero/equipment python3 -B world-zero/equipment/test_corrected_gear_death_journal.py
+          PYTHONPATH=world-zero:world-zero/runtime:world-zero/economy:world-zero/encounters:world-zero/equipment python3 -B world-zero/equipment/test_corrected_signature_journal.py
           python3 -B world-zero/encounters/test_selected_guardian_rewards.py
           python3 -B world-zero/encounters/test_selected_guardian_retirement.py
           python3 -B world-zero/encounters/test_selected_scope_migration.py

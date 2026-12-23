@@ -35,7 +35,7 @@ class Book:
      pal=sec['palette'];i=0 if len(pal)==1 else decode_words(sec['data'],max(4,(len(pal)-1).bit_length()),4096)[(y%16)*256+(zv%16)*16+(x%16)];need(0<=i<len(pal),'native exact fishing palette');entry=pal[i]
     need((entry['Name'],entry.get('Properties',{}))==(mat,props),f'actual raw fishing cell changed {(x,y,zv)} {entry}')
   self.guards=tuple((p,m,a) for p,(m,a) in sorted(guards.items()));self.identity=h(canonical(dict(schema=SCHEMA,stage=stage,geometry=self.sources.geometry,packset=self.sources.packset,catalog=CATALOG,site=SITE,root=ROOT,species=SPECIES,region=h(raw),packet=h(packet),guards=self.guards,bank=STANCES,water=sorted(BOWL),mode='FISHING_WILD_REVIEW_NO_CAPTURE',level=3,award=8,cooldown=600)))
-  self.region=h(raw);self.packet=h(packet)
+  self.source=self.identity;self.region=h(raw);self.packet=h(packet)
 if __name__=='__main__':
  import argparse
  p=argparse.ArgumentParser();p.add_argument('terrain',type=Path);p.add_argument('providers',type=Path);p.add_argument('catalog',type=Path);a=p.parse_args();b=Book(WOODLAND,a.terrain.read_bytes(),a.providers.read_bytes(),a.catalog.read_bytes());print(json.dumps(dict(source=b.identity,region=b.region,packet=b.packet,guards=len(b.guards),runtime=False),sort_keys=True))

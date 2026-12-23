@@ -21,4 +21,17 @@ class Test(SelectedFixture):
             good=snap([ordinary(UUID(int=77))])
             r,rt=authority.authorize(path,raw,tag,*good,now)
             self.assertEqual(self.j.retire(r,rt,now),'retired')
+    def test_online_native_flush_alias_and_empty_complete_roster(self):
+        from selected_guardian_online_retirement import OnlineRetirement,STAGE
+        v=self.prepare('reedglass','solo');now=v['started']+5
+        authority=OnlineRetirement(self.j,key(81),key(82),key(83),explicit=True)
+        flush=dict(scope=self.scope,run=v['run'],nonce=v['nonce'],permitSha=v['permitSha'],reason='loss',seats=v['seats'],specimens=v['specimens'],removed=now-1,saved=now,boot=uid(900000),safeOriginalSeatsSha='a'*64);fr,ft=sign(FLUSH,flush,key(81))
+        live=self.path.parent/'live';live.mkdir(mode=0o700);(live/'entities').mkdir()
+        (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',now)))))
+        st=live.stat();stage=dict(scope=self.scope,boot=flush['boot'],rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=now-1,expiresTick=now+100,nativeInstallationProofSha='b'*64);sr,st=sign(STAGE,stage,key(82))
+        p=live/'entities/r.0.0.mca';p.write_bytes(region([pokemon(UUID(int=77),UUID(hex=v['specimens'][0][1]))]))
+        bad=authority.export(live,self.path.parent/'bad',fr,ft,sr,st,now)
+        with self.assertRaises(ValueError):authority.issue(bad,now)
+        p.unlink();good=authority.export(live,self.path.parent/'good',fr,ft,sr,st,now)
+        raw,tag=authority.issue(good,now);self.assertEqual(self.j.retire(raw,tag,now),'retired')
 if __name__=='__main__':unittest.main()

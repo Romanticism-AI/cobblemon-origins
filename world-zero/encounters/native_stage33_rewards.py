@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"runtime"))
 from stage33_owner_fence import Plan,Settlement,DOMAIN,canonical as fence_canonical
+import corrected_owner_fence as corrected_fence
 import hmac,json
 
 REWARD='ORIGINS-STAGE33-REWARD-POLICY-V1'
@@ -28,6 +29,9 @@ class Rewards:
     def _initialize(self,scheduler,shared,policy,policy_mac,policy_key,keys,now,*,effect_key,review,fresh_origin_key=None):
         need(set(keys)=={'binding','member','profile','receipt'},'exact private reward keys')
         self.s,self.shared,self.keys=scheduler,shared,dict(keys)
+        self.corrected=type(shared) is corrected_fence.CorrectedOwnerFenceJournal
+        if self.corrected:need(type(scheduler) is not NativeStage33Scheduler and (shared.stage,shared.geometry,shared.packset)==(scheduler.scope['stage'],scheduler.scope['archive'],scheduler.scope['packset']),'exact selected corrected reward owner fence only')
+        self.Plan,self.Settlement,self.DOMAIN,self.fence_canonical=(corrected_fence.Plan,corrected_fence.Settlement,corrected_fence.DOMAIN,corrected_fence.canonical) if self.corrected else (Plan,Settlement,DOMAIN,fence_canonical)
         self.lane=shared.keys['DUNGEON_REWARD']
         self.effect_key=effect_key
         self.fresh_origin_key=fresh_origin_key
@@ -130,17 +134,17 @@ class Rewards:
             need((level<4 or qual>=1) and (level<7 or qual>=2),'XP crosses unmet milestone')
             lineage=self.s.db.execute('SELECT lineage FROM native33_reward_claim WHERE id=?',(claim,)).fetchone()[0]
             return dict(**({k:p[k] for k in ('originRevision','originBridgeSha','originFreshSha') if k in p}),claim=claim,terminal=digest(lineage),site=site,actor=p['actor'],session=p['session'],beforeProfileSha=p['nativeProfileSha'],beforeFileSha=p['nativeFileSha'],beforeRevision=p['revision'],beforeXp=p['xp'],beforeLevel=p['level'],beforePoints=p['points'],realm=p['realm'],afterRevision=p['revision']+1,xp=xp,level=level,points=p['points']+level-p['level'],role=p['role'],milestones=qual,talents=p['talents'],eggAttunement=(e['level']==10))
-    def _plan_tag(self,p):return hmac.digest(self.lane,DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
+    def _plan_tag(self,p):return hmac.digest(self.lane,self.DOMAIN+b'PLAN\0'+self.fence_canonical(p.body()),'sha256')
     def prepare(self,p,site,raw,tag,now):
         marker=self.quote(site,raw,tag,now)
-        need(type(p) is Plan and p.valid() and p.lane=='DUNGEON_REWARD' and p.intent==digest(canonical(marker)) and p.owner==native_id(marker['actor']) and p.session==native_id(marker['session']) and (p.world,p.deployment)==(self.shared.world,self.shared.deployment),'wrong common reward plan')
+        need(type(p) is self.Plan and p.valid() and p.lane=='DUNGEON_REWARD' and p.intent==digest(canonical(marker)) and p.owner==native_id(marker['actor']) and p.session==native_id(marker['session']) and (p.world,p.deployment)==(self.shared.world,self.shared.deployment),'wrong common reward plan')
         permit=self.shared.reserve(p,self._plan_tag(p),now)
         with self.s._verified_transaction():
-            self._gate(now);self.s.db.execute('INSERT INTO native33_reward_operation VALUES(?,?,?,?,?,?,?,NULL,NULL)',(p.nonce,marker['claim'],fence_canonical(p.body()),canonical(marker),raw,tag,'reserved'))
+            self._gate(now);self.s.db.execute('INSERT INTO native33_reward_operation VALUES(?,?,?,?,?,?,?,NULL,NULL)',(p.nonce,marker['claim'],self.fence_canonical(p.body()),canonical(marker),raw,tag,'reserved'))
         return permit
     def _row(self,p):
         row=self.s.db.execute('SELECT plan,marker,phase,receipt,receipt_mac FROM native33_reward_operation WHERE nonce=?',(p.nonce,)).fetchone()
-        need(row and row[0]==fence_canonical(p.body()) and digest(row[1])==p.intent,'wrong retained reward operation')
+        need(row and row[0]==self.fence_canonical(p.body()) and digest(row[1])==p.intent,'wrong retained reward operation')
         return row
     def dispatch(self,p,now):
         with self.s._verified_transaction():
@@ -168,7 +172,7 @@ class Rewards:
         hashid(v['nativeFileSha']);hashid(v['afterProfileSha'])
         m=json.loads(row[1]);need(v['after']=={k:m[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','eggAttunement')},'saved native character projection differs')
         need(v['nativeFileSha']!=json.loads(row[1])['beforeFileSha'] and v['afterProfileSha']!=json.loads(row[1])['beforeProfileSha'],'no native saved change')
-        return Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
+        return self.Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
     def durable_matches(self,s):
         try:
             row=self._row(s.plan)
@@ -186,7 +190,9 @@ class Rewards:
                 for nonce,praw,mraw,receipt,tag in self.s.db.execute('SELECT nonce,plan,marker,receipt,receipt_mac FROM native33_reward_operation WHERE phase="settled"'):
                     m=json.loads(mraw)
                     if (m['actor'],m['afterRevision'])!=(v['actor'],v['profileRevision']):continue
-                    body=json.loads(praw);body.pop('schema');body.pop('stage');p=Plan(**body)
+                    body=json.loads(praw);body.pop('schema');
+                    if not self.corrected:body.pop('stage')
+                    p=self.Plan(**body)
                     s=self._settlement(p,receipt,tag,now);r=json.loads(receipt)[1]
                     if r['afterProfileSha']!=v['nativeProfileSha'] or (m['xp'],m['level'],m['role'],m['realm'])!=(v['xp'],v['characterLevel'],v['role'],v['realm'].lower()):continue
                     c=self.s.db.execute('SELECT run,lineage FROM native33_reward_claim WHERE id=?',(m['claim'],)).fetchone()
@@ -203,4 +209,4 @@ class Rewards:
                 need(row[2]=='started','native reward not started')
                 self.s.db.execute('UPDATE native33_reward_operation SET phase="settled",receipt=?,receipt_mac=? WHERE nonce=?',(raw,tag,p.nonce))
         need(self.durable_matches(s),'saved reward receipt not retained')
-        return self.shared.settle(s,hmac.digest(self.lane,DOMAIN+b'SETTLE\0'+fence_canonical(s.body()),'sha256'))
+        return self.shared.settle(s,hmac.digest(self.lane,self.DOMAIN+b'SETTLE\0'+self.fence_canonical(s.body()),'sha256'))

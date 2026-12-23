@@ -1,0 +1,354 @@
+{
+  "actualNativeAddedBlocks": 237,
+  "actualPostWriteLocalAndDistrictNativeProof": true,
+  "archive": "59071a7ab035fc3bc0faaf327e692ed080007e3f0da135375c695fa050e76525",
+  "base": "1b8020bc88f8ba2a5a82f25c1caea15b1664a233809c815b016f09dc220223b3",
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-3.4.mca": {
+      "nativeAddedBlocks": 168,
+      "packets": [
+        152,
+        184
+      ],
+      "sourceRegion": "4ba0da7300a6d01df7428e70fa7422e681e262bf81e4b88e635b26d01eae3a09",
+      "targetRegion": "05c7780a4bb69fe444cb2b8f9a99e6a4a08b75cd8628eba109cf71a2e9c3b80c"
+    },
+    "region/r.4.0.mca": {
+      "nativeAddedBlocks": 69,
+      "packets": [
+        496,
+        497,
+        528,
+        529
+      ],
+      "sourceRegion": "845586c36233fc1bcfb593003bea66843a59747bcb4d92984dccc0960a9f50cf",
+      "targetRegion": "c89f3aca1278a86f86f6ba70e6c1fb8afaa9e3fde17c99f32154b68a5f321c5e"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/late-industrial-depth/1",
+  "sites": {
+    "Blackglass Furnace Stack": {
+      "actualDistrict": {
+        "actualAllPriorDistrictStancesAndDistancesExact": 6561,
+        "actualBeforeAfterReciprocalDrySteps": 102,
+        "anchorFeet": [
+          -1208,
+          101,
+          2053
+        ],
+        "observerFeet": [
+          -1165,
+          121,
+          2112
+        ]
+      },
+      "actualRetainedOverlaps": 7,
+      "actualRooting": {
+        "actualNativeFaceContactVoxels": 52,
+        "actualRootedVolume": 168
+      },
+      "centerXZ": [
+        -1153,
+        2128
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 246,
+        "actualProtectedAndBoundaryTerminals": 246,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 3044,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3044,
+        "orderedPriorPairsExact": 60516
+      },
+      "materials": {
+        "minecraft:basalt": 41,
+        "minecraft:blackstone": 27,
+        "minecraft:deepslate_bricks": 63,
+        "minecraft:smooth_basalt": 37
+      },
+      "narrativePurpose": "Deepened roof and fractured rear hollow chimney, retaining open lower service bays.",
+      "nativeAddedBlocks": 168,
+      "nativeColumns": [
+        [
+          -1151,
+          2124
+        ],
+        [
+          -1151,
+          2125
+        ],
+        [
+          -1151,
+          2126
+        ],
+        [
+          -1151,
+          2127
+        ],
+        [
+          -1151,
+          2128
+        ],
+        [
+          -1151,
+          2129
+        ],
+        [
+          -1151,
+          2130
+        ],
+        [
+          -1151,
+          2131
+        ],
+        [
+          -1151,
+          2132
+        ],
+        [
+          -1150,
+          2124
+        ],
+        [
+          -1150,
+          2125
+        ],
+        [
+          -1150,
+          2126
+        ],
+        [
+          -1150,
+          2127
+        ],
+        [
+          -1150,
+          2128
+        ],
+        [
+          -1150,
+          2129
+        ],
+        [
+          -1150,
+          2130
+        ],
+        [
+          -1150,
+          2131
+        ],
+        [
+          -1150,
+          2132
+        ],
+        [
+          -1149,
+          2124
+        ],
+        [
+          -1149,
+          2125
+        ],
+        [
+          -1149,
+          2126
+        ],
+        [
+          -1149,
+          2127
+        ],
+        [
+          -1149,
+          2128
+        ],
+        [
+          -1149,
+          2129
+        ],
+        [
+          -1149,
+          2130
+        ],
+        [
+          -1149,
+          2131
+        ],
+        [
+          -1149,
+          2132
+        ]
+      ],
+      "realm": "moltres"
+    },
+    "Fulgar Storm Wheel": {
+      "actualDistrict": {
+        "actualAllPriorDistrictStancesAndDistancesExact": 19094,
+        "actualBeforeAfterReciprocalDrySteps": 110,
+        "anchorFeet": [
+          2381,
+          113,
+          227
+        ],
+        "observerFeet": [
+          2295,
+          95,
+          251
+        ]
+      },
+      "actualRetainedOverlaps": 0,
+      "actualRooting": {
+        "actualNativeFaceContactVoxels": 15,
+        "actualRootedVolume": 69
+      },
+      "centerXZ": [
+        2315,
+        251
+      ],
+      "localTopology": {
+        "actualBoundaryStances": 223,
+        "actualProtectedAndBoundaryTerminals": 333,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 3016,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3016,
+        "orderedPriorPairsExact": 110889
+      },
+      "materials": {
+        "minecraft:copper_block": 8,
+        "minecraft:dark_oak_planks": 37,
+        "minecraft:polished_tuff": 4,
+        "minecraft:spruce_planks": 20
+      },
+      "narrativePurpose": "Exposed timber cantilever and rear suspended bearing cradle support the visible copper axle.",
+      "nativeAddedBlocks": 69,
+      "nativeColumns": [
+        [
+          2317,
+          245
+        ],
+        [
+          2317,
+          250
+        ],
+        [
+          2317,
+          251
+        ],
+        [
+          2317,
+          252
+        ],
+        [
+          2317,
+          257
+        ],
+        [
+          2318,
+          245
+        ],
+        [
+          2318,
+          250
+        ],
+        [
+          2318,
+          251
+        ],
+        [
+          2318,
+          252
+        ],
+        [
+          2318,
+          257
+        ],
+        [
+          2319,
+          245
+        ],
+        [
+          2319,
+          251
+        ],
+        [
+          2319,
+          257
+        ],
+        [
+          2320,
+          245
+        ],
+        [
+          2320,
+          251
+        ],
+        [
+          2320,
+          257
+        ],
+        [
+          2321,
+          245
+        ],
+        [
+          2321,
+          246
+        ],
+        [
+          2321,
+          247
+        ],
+        [
+          2321,
+          248
+        ],
+        [
+          2321,
+          249
+        ],
+        [
+          2321,
+          250
+        ],
+        [
+          2321,
+          251
+        ],
+        [
+          2321,
+          252
+        ],
+        [
+          2321,
+          253
+        ],
+        [
+          2321,
+          254
+        ],
+        [
+          2321,
+          255
+        ],
+        [
+          2321,
+          256
+        ],
+        [
+          2321,
+          257
+        ]
+      ],
+      "realm": "zapdos"
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

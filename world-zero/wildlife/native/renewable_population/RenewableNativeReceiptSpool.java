@@ -69,6 +69,8 @@ public final class RenewableNativeReceiptSpool {
     static void publishModeV2Exact(Path base,String serial,byte[] raw)throws IOException{
         publishBounded(base,serial,raw,8192);
     }
+    /** Distinct bounded guardian terminal source (up to 2048 native contribution rows). */
+    static void publishCorrectedGuardianExact(Path base,String serial,byte[] raw)throws IOException{publishBounded(base,serial,raw,262400);}
     private static void publishBounded(Path base,String serial,byte[] raw,int limit)throws IOException{
         if(serial==null||!serial.matches("[a-f0-9]{64}")||raw==null||raw.length<1||raw.length>limit)throw new IOException("invalid retained receipt size");
         var exact=raw.clone();

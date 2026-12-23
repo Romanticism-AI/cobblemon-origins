@@ -37,17 +37,25 @@ class Reward(SelectedFixture):
         self.assertEqual(bridge.accept(plan,raw,tag,end+3),'replay')
         with self.assertRaises(ValueError):bridge.quote('reedglass',p,t,end+3)
         shared.close()
-    def test_corrected_selected_reward_once(self):
+    def test_corrected_selected_reward_once(self):self._run_selected_reward(False)
+    def test_actual_corrected_owner_reward_once(self):self._run_selected_reward(True)
+    def _run_selected_reward(self,corrected):
         from native_stage33_rewards import REWARD
+        if corrected:
+            import corrected_owner_fence as c
+            from selected_guardian_journal import DEPLOYMENT
+            self.j.close();self.path.unlink();self.scope.update(stage=c.WOODLAND,archive=c.GEOMETRY[c.WOODLAND]);raw=__import__('json').loads(self.approval)[1];raw['scope']=self.scope;self.approval,self.mac=sign(DEPLOYMENT,raw,key(99));self.j=self.open()
         end=self.lower_complete('reedglass',0,100,0)
-        host=Host();shared=OwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),{k:key(i+120) for i,k in enumerate(sorted(LANES))},key(150),host)
+        host=Host()
+        if corrected:shared=c.CorrectedOwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),c.WOODLAND,c.GEOMETRY[c.WOODLAND],c.PACKSET,{k:key(i+120) for i,k in enumerate(sorted(c.LANES))},key(190),host)
+        else:shared=OwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),{k:key(i+120) for i,k in enumerate(sorted(LANES))},key(150),host)
         keys={x:key(i+50) for i,x in enumerate(('binding','member','profile','receipt'))}
         policy=dict(scope=self.scope,review='explicit-selected-dungeon-reward-native-saved-no-item-grant',keys={x:digest(v) for x,v in keys.items()},lane=digest(shared.keys['DUNGEON_REWARD']),personalXp={'3':1,'6':2,'10':0},factionHealthBasisPoints=200)
         raw,tag=sign(REWARD,policy,key(58));bridge=SelectedRewards(self.j,shared,raw,tag,key(58),keys,end,explicit=True);host.bridge=bridge
         profile=dict(scope=self.scope,actor=uid(1),session=uid(2),realm='zapdos',role=2,xp=3,level=3,points=2,talents=[0,0,0,0],milestones=0,revision=1,observed=end,nativeFileSha='a'*64,nativeProfileSha='b'*64)
         p,t=sign(PROFILE,profile,keys['profile']);m=bridge.quote('reedglass',p,t,end)
         self.assertEqual((m['xp'],m['milestones'],m['afterRevision']),(4,1,2))
-        plan=Plan(shared.world,shared.deployment,native_id(uid(1)),native_id(uid(2)),native_id(uid(50000)),'DUNGEON_REWARD',1,end,end+80,digest(canonical(m)))
+        plan=bridge.Plan(*((c.WOODLAND,c.GEOMETRY[c.WOODLAND],c.PACKSET) if corrected else ()),shared.world,shared.deployment,native_id(uid(1)),native_id(uid(2)),native_id(uid(50000)),'DUNGEON_REWARD',1,end,end+80,digest(canonical(m)))
         bridge.prepare(plan,'reedglass',p,t,end);bridge.dispatch(plan,end+1)
         r=dict(scope=self.scope,claim=m['claim'],nonce=plan.nonce,actor=uid(1),session=uid(2),markerSha=plan.intent,nativeFileSha='c'*64,afterProfileSha='d'*64,after={k:m[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','eggAttunement')},observed=end+2)
         raw,tag=sign(RECEIPT,r,keys['receipt'])

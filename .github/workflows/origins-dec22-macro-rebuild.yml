@@ -82,6 +82,7 @@ jobs:
           python3 -B world-zero/continental/late_cold_shore_habitats.py "$D/iceglass-lamp-house.zip" "$D/cobblemon.jar" world-zero/qa/evidence/Seventy-Two-Rotation-Ecology-Candidates-OFF.json "$G" "$T" "$D/late-cold-shore-habitats.zip" > "$D/late-cold-shore-habitats.json"
           echo "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1  $D/late-cold-shore-habitats.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_late_cold_shore_native_codec.py "$D/late-cold-shore-habitats.zip" --server-jar "$D/server.jar" > "$D/late-cold-shore-native-codec.json"
+          python3 -B world-zero/qa/verify_corrected_woodland_waypoint_labels.py "$D/macro/woodland.zip" > "$D/woodland-native-waypoint-labels.json"
           sha256sum "$D/macro/woodland.zip" "$D/late-cold-shore-habitats.zip" > "$D/checksums.txt"
       - name: Recreate exact roof, industrial landmarks and Iceglass ravine
         env:
@@ -102,11 +103,20 @@ jobs:
           echo "64b18905cccac9a17e479372e8fde7e43f7ac05a6aaa6e30d336af4fe02fb20e  $D/iceglass-glacial-ravine.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/iceglass-glacial-ravine.zip" --server-jar "$D/server.jar" > "$D/iceglass-glacial-ravine-native-codec.json"
           sha256sum "$D/iceglass-glacial-ravine.zip" >> "$D/checksums.txt"
+          python3 -B world-zero/continental/iceglass_survey_terrace.py "$D/iceglass-glacial-ravine.zip" "$G" "$T" "$D/iceglass-survey-terrace-v2.zip" > "$D/iceglass-survey-terrace-v2.json"
+          echo "1b8020bc88f8ba2a5a82f25c1caea15b1664a233809c815b016f09dc220223b3  $D/iceglass-survey-terrace-v2.zip" | sha256sum -c -
+          python3 -B world-zero/continental/late_industrial_depth.py "$D/iceglass-survey-terrace-v2.zip" "$G" "$T" "$D/late-industrial-depth.zip" > "$D/late-industrial-depth.json"
+          echo "59071a7ab035fc3bc0faaf327e692ed080007e3f0da135375c695fa050e76525  $D/late-industrial-depth.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/late-industrial-depth.zip" --server-jar "$D/server.jar" > "$D/late-industrial-depth-native-codec.json"
+          sha256sum "$D/iceglass-survey-terrace-v2.zip" "$D/late-industrial-depth.zip" >> "$D/checksums.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORIGINS-latest-industrial-and-ravine-geometry-OFF
+          name: ORIGINS-latest-terrace-and-industrial-geometry-OFF
           path: |
-            ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine.zip
+            ${{ runner.temp }}/origins-replay/late-industrial-depth.zip
+            ${{ runner.temp }}/origins-replay/late-industrial-depth.json
+            ${{ runner.temp }}/origins-replay/late-industrial-depth-native-codec.json
+            ${{ runner.temp }}/origins-replay/iceglass-survey-terrace-v2.json
             ${{ runner.temp }}/origins-replay/iceglass-lamp-shaped-roof.json
             ${{ runner.temp }}/origins-replay/iceglass-shaped-native-codec.json
             ${{ runner.temp }}/origins-replay/late-industrial-relics.json
@@ -114,6 +124,7 @@ jobs:
             ${{ runner.temp }}/origins-replay/late-industrial-geology.json
             ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine.json
             ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine-native-codec.json
+            ${{ runner.temp }}/origins-replay/woodland-native-waypoint-labels.json
             ${{ runner.temp }}/origins-replay/checksums.txt
           compression-level: 0
           retention-days: 7

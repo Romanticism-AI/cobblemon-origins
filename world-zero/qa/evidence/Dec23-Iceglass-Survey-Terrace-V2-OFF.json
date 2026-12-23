@@ -1,0 +1,563 @@
+{
+  "actualPostWriteLocalAndDistrictNativeProof": true,
+  "archive": "1b8020bc88f8ba2a5a82f25c1caea15b1664a233809c815b016f09dc220223b3",
+  "base": "64b18905cccac9a17e479372e8fde7e43f7ac05a6aaa6e30d336af4fe02fb20e",
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-3.-4.mca": {
+      "nativeAddedBlocks": 1246,
+      "packets": [
+        163,
+        195
+      ],
+      "sourceRegion": "b0f408240cdb784dee605f637375ea2547750f353f57de1fefb8386d0e8f8dc6",
+      "targetRegion": "9e00341147e6fde7290e80754b3135250bda3023cf71f2684dbf34dd736f2ef9"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/iceglass-survey-terrace/1",
+  "site": {
+    "actualDistrict": {
+      "actualAllNewReciprocalDry": true,
+      "actualDungeonToEntryDrySteps": 81,
+      "actualDungeonToLookoutDrySteps": 86,
+      "actualEntryFeet": [
+        -1482,
+        124,
+        -1949
+      ],
+      "actualEyeTarget": [
+        -1485.5,
+        110.0,
+        -1961.5
+      ],
+      "actualEyeToRavineClear": true,
+      "actualEyeToRidgeHorizonClear": true,
+      "actualGradedDistrictJoins": [
+        [
+          [
+            -1484,
+            125,
+            -1950
+          ],
+          [
+            -1483,
+            125,
+            -1950
+          ]
+        ],
+        [
+          [
+            -1483,
+            124,
+            -1949
+          ],
+          [
+            -1483,
+            125,
+            -1950
+          ]
+        ],
+        [
+          [
+            -1482,
+            124,
+            -1949
+          ],
+          [
+            -1482,
+            125,
+            -1950
+          ]
+        ],
+        [
+          [
+            -1481,
+            124,
+            -1949
+          ],
+          [
+            -1481,
+            125,
+            -1950
+          ]
+        ]
+      ],
+      "actualLookoutFeet": [
+        -1480,
+        127,
+        -1954
+      ],
+      "actualMaxEntryToTerraceSteps": 9,
+      "actualNewDryStances": [
+        [
+          -1483,
+          125,
+          -1950
+        ],
+        [
+          -1483,
+          127,
+          -1953
+        ],
+        [
+          -1483,
+          127,
+          -1952
+        ],
+        [
+          -1483,
+          127,
+          -1951
+        ],
+        [
+          -1482,
+          125,
+          -1950
+        ],
+        [
+          -1482,
+          126,
+          -1951
+        ],
+        [
+          -1482,
+          127,
+          -1954
+        ],
+        [
+          -1482,
+          127,
+          -1953
+        ],
+        [
+          -1482,
+          127,
+          -1952
+        ],
+        [
+          -1481,
+          125,
+          -1950
+        ],
+        [
+          -1481,
+          126,
+          -1951
+        ],
+        [
+          -1481,
+          127,
+          -1954
+        ],
+        [
+          -1481,
+          127,
+          -1953
+        ],
+        [
+          -1481,
+          127,
+          -1952
+        ],
+        [
+          -1480,
+          126,
+          -1951
+        ],
+        [
+          -1480,
+          127,
+          -1954
+        ],
+        [
+          -1480,
+          127,
+          -1953
+        ],
+        [
+          -1480,
+          127,
+          -1952
+        ],
+        [
+          -1479,
+          127,
+          -1954
+        ],
+        [
+          -1479,
+          127,
+          -1953
+        ],
+        [
+          -1479,
+          127,
+          -1952
+        ],
+        [
+          -1479,
+          127,
+          -1951
+        ],
+        [
+          -1478,
+          127,
+          -1954
+        ],
+        [
+          -1478,
+          127,
+          -1953
+        ],
+        [
+          -1478,
+          127,
+          -1952
+        ],
+        [
+          -1478,
+          127,
+          -1951
+        ],
+        [
+          -1477,
+          127,
+          -1953
+        ],
+        [
+          -1477,
+          127,
+          -1952
+        ],
+        [
+          -1477,
+          127,
+          -1951
+        ]
+      ],
+      "actualOldReachableDistrictStancesExact": 4183,
+      "actualPreviousLampDungeonRoutes": {
+        "actualDungeonToLampBedDrySteps": 67,
+        "actualReciprocalBedToDungeonDrySteps": 67,
+        "actualSignedDungeonWaypoint": [
+          -1450,
+          123,
+          -1902
+        ],
+        "unchangedNativeDungeonToLampExits": [
+          [
+            [
+              -1480,
+              132,
+              -1934
+            ],
+            62
+          ],
+          [
+            [
+              -1487,
+              132,
+              -1938
+            ],
+            73
+          ],
+          [
+            [
+              -1487,
+              132,
+              -1939
+            ],
+            74
+          ]
+        ]
+      },
+      "actualRidgeHorizonTarget": [
+        -1500,
+        128,
+        -1964
+      ],
+      "actualSignedDungeonWaypoint": [
+        -1450,
+        123,
+        -1902
+      ]
+    },
+    "actualPriorF014NicheExact": true,
+    "actualRooting": {
+      "actualNativeFaceContactVoxels": 99,
+      "actualRootedVolume": 1246
+    },
+    "centerXZ": [
+      -1480,
+      -1939
+    ],
+    "district": "Iceglass Relay",
+    "localTopology": {
+      "actualBoundaryStances": 175,
+      "actualProtectedAndBoundaryTerminals": 215,
+      "changedPriorDistances": 0,
+      "lostOutsideRockFootprint": 0,
+      "newReachableD8SupportProbes": 232,
+      "newReachableStances": 2027,
+      "newlyReachableStances": 29,
+      "oldReachableStances": 1998,
+      "orderedPriorPairsExact": 46225
+    },
+    "lore": "Abandoned mountain survey terrace overlooking the fracture below the relay; a copper datum marks the historic route surveys.",
+    "materials": {
+      "minecraft:andesite": 57,
+      "minecraft:calcite": 209,
+      "minecraft:copper_block": 5,
+      "minecraft:polished_andesite": 2,
+      "minecraft:polished_tuff": 67,
+      "minecraft:snow_block": 21,
+      "minecraft:stone": 101,
+      "minecraft:stone_bricks": 33,
+      "minecraft:tuff": 666,
+      "minecraft:tuff_bricks": 85
+    },
+    "mechanicsClaim": "geometry only, no quest, interaction, loot or discovery authority",
+    "name": "Iceglass Survey Terrace",
+    "newGameplaySites": 0,
+    "newNativeBlocks": 1246,
+    "newNativeColumns": [
+      [
+        -1484,
+        -1955
+      ],
+      [
+        -1484,
+        -1954
+      ],
+      [
+        -1484,
+        -1953
+      ],
+      [
+        -1484,
+        -1952
+      ],
+      [
+        -1484,
+        -1951
+      ],
+      [
+        -1483,
+        -1955
+      ],
+      [
+        -1483,
+        -1954
+      ],
+      [
+        -1483,
+        -1953
+      ],
+      [
+        -1483,
+        -1952
+      ],
+      [
+        -1483,
+        -1951
+      ],
+      [
+        -1483,
+        -1950
+      ],
+      [
+        -1482,
+        -1956
+      ],
+      [
+        -1482,
+        -1955
+      ],
+      [
+        -1482,
+        -1954
+      ],
+      [
+        -1482,
+        -1953
+      ],
+      [
+        -1482,
+        -1952
+      ],
+      [
+        -1482,
+        -1951
+      ],
+      [
+        -1482,
+        -1950
+      ],
+      [
+        -1481,
+        -1956
+      ],
+      [
+        -1481,
+        -1955
+      ],
+      [
+        -1481,
+        -1954
+      ],
+      [
+        -1481,
+        -1953
+      ],
+      [
+        -1481,
+        -1952
+      ],
+      [
+        -1481,
+        -1951
+      ],
+      [
+        -1481,
+        -1950
+      ],
+      [
+        -1480,
+        -1956
+      ],
+      [
+        -1480,
+        -1955
+      ],
+      [
+        -1480,
+        -1954
+      ],
+      [
+        -1480,
+        -1953
+      ],
+      [
+        -1480,
+        -1952
+      ],
+      [
+        -1480,
+        -1951
+      ],
+      [
+        -1480,
+        -1950
+      ],
+      [
+        -1479,
+        -1956
+      ],
+      [
+        -1479,
+        -1955
+      ],
+      [
+        -1479,
+        -1954
+      ],
+      [
+        -1479,
+        -1953
+      ],
+      [
+        -1479,
+        -1952
+      ],
+      [
+        -1479,
+        -1951
+      ],
+      [
+        -1479,
+        -1950
+      ],
+      [
+        -1478,
+        -1956
+      ],
+      [
+        -1478,
+        -1955
+      ],
+      [
+        -1478,
+        -1954
+      ],
+      [
+        -1478,
+        -1953
+      ],
+      [
+        -1478,
+        -1952
+      ],
+      [
+        -1478,
+        -1951
+      ],
+      [
+        -1478,
+        -1950
+      ],
+      [
+        -1477,
+        -1955
+      ],
+      [
+        -1477,
+        -1954
+      ],
+      [
+        -1477,
+        -1953
+      ],
+      [
+        -1477,
+        -1952
+      ],
+      [
+        -1477,
+        -1951
+      ],
+      [
+        -1477,
+        -1950
+      ],
+      [
+        -1476,
+        -1955
+      ],
+      [
+        -1476,
+        -1954
+      ],
+      [
+        -1476,
+        -1953
+      ],
+      [
+        -1476,
+        -1952
+      ],
+      [
+        -1476,
+        -1951
+      ],
+      [
+        -1476,
+        -1950
+      ]
+    ],
+    "realm": "articuno"
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

@@ -55,7 +55,11 @@ class Worker:
    if past is not None:
     need(past[:3]==(k,raw,tag),'changed immutable actual receipt');a=auth(past[3],past[4],self.pop.keys['witness'],ACK);need(a['serial']==serial and a['kind']==k and a['slot']==slot and a['generation']==gen,'wrong retained worker ACK');return past[3:]
   if k=='REQUEST':
-   need(getattr(self.pop,'requests',None) is not None,'actual native capture request source unavailable');issued,issued_mac=self.pop.requests.ingest(raw,tag,self.host,now)
+   need(getattr(self.pop,'requests',None) is not None,'actual native capture request source unavailable')
+   owner=str(UUID(hex=v['actor']))
+   if self.pop.stock.head(owner) is None:
+    need(stable(self.host.current_capture_request,v,now) is True,'actual native first capture request required');self.pop.stock.enroll(self.host,owner)
+   issued,issued_mac=self.pop.requests.ingest(raw,tag,self.host,now)
    ack,mac=wrap(ACK,dict(scope=self.pop.scope,serial=serial,kind=k,slot=slot,generation=gen,entity=None,pokemon=None,state='reserved-stock',accepted=now,requestAckSha=digest(issued)),self.pop.keys['witness'])
    with self.pop.j.txn():
     self.pop._gate(now);self.pop.j.db.execute('INSERT INTO corrected_capture_transport VALUES(?,?,?,?,?,?,?)',(serial,k,raw,tag,now,ack,mac))
@@ -104,6 +108,7 @@ class Worker:
    self.pop._gate(now);r,p=self.pop._row(slot,gen);need(r[0]=='seated','actual native seated target required');seat=self.pop._seat(r,p);plan=self.pop._stock_plan(r,p)
   stock=self.pop.stock;sr,o=stock._row(plan);held=stock.shared.outstanding(plan.owner);need(sr[0] in ('PREPARED','STARTED') and sr[5] is not None and json.loads(sr[5])==seat and held is not None and held[0]==plan and held[1] in ('reserved','started') and now<=plan.expires,'exact actual paid seat/common stock reservation')
   if held[1]=='started':return stock.shared.recovery_permit(plan)
+  need(stable(self.host.exact_corrected_stock_reserved,plan,now) is True,'actual native capture RESERVED install not acknowledged')
   tag=self.pop.requests.plan_tag(plan) if getattr(self.pop,'requests',None) is not None else stable(self.host.retained_capture_stock_plan_tag,plan);need(type(tag)is bytes and len(tag)==32,'independent actual stock plan signer')
   return stock.shared.start(plan,tag,now)
  def confirm_throw(self,slot,gen,now):

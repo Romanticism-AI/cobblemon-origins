@@ -1,0 +1,16 @@
+{
+  "allNativeTopColumns": 13155529,
+  "changedNativeTop": 356,
+  "changedPackets": 12,
+  "changedRegions": 3,
+  "desktopMobileBrowserTests": [
+    "1280 \u00d7 820 PASS 13,155,529 actual columns, Iceglass Survey Terrace, two industrial landmarks and retained water habitats, corrected hunt status, exact interaction",
+    "390 \u00d7 844 PASS 13,155,529 actual columns, Iceglass Survey Terrace, two industrial landmarks and retained water habitats, corrected hunt status, exact interaction"
+  ],
+  "geometry": "59071a7ab035fc3bc0faaf327e692ed080007e3f0da135375c695fa050e76525",
+  "htmlSha256": "74a4031b54b631efb9ad45cfe91ca376c7b87295969b7f73c0cf09321778ed6d",
+  "nativeNewTopColumns": 305,
+  "populationAuthority": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "runtimeActivated": false,
+  "visualApproval": false
+}

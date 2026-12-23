@@ -32,6 +32,8 @@ class SelectedRewards(Rewards):
         need(explicit is True and type(journal) is SelectedJournal,'explicit selected corrected reward authority')
         from selected_scope_migration import ScopeMigration
         need(migration_authority is None or type(migration_authority) is ScopeMigration and migration_authority.journal is journal and migration_authority.shared is shared and all(x not in migration_authority.keys.values() for x in [policy_key,*keys.values(),*(() if fresh_origin_key is None else (fresh_origin_key,))]),'independent selected migration authority')
+        from corrected_owner_fence import CorrectedOwnerFenceJournal
+        if 'survey' in journal.keys:need(type(shared) is CorrectedOwnerFenceJournal,'actual selected guardian reward requires corrected owner fence')
         self.journal=journal;self.migration_authority=migration_authority
         self._initialize(_SelectedCompletion(journal),shared,policy,policy_mac,policy_key,keys,now,effect_key=effect_key,review='explicit-selected-dungeon-reward-native-saved-no-item-grant',fresh_origin_key=fresh_origin_key)
         self.journal.db.execute('CREATE TABLE IF NOT EXISTS selected_fresh_origin_reward(actor TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT NOT NULL UNIQUE)')

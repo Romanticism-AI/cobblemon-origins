@@ -1,0 +1,54 @@
+{
+  "files": {
+    "economy/native/workshop/CorrectedCaptureSnapshot.java": "5ffec232aa7ad443896796c8a7209781aa608c76f3af0ec0e3a685a70ff3c1e1",
+    "economy/native/workshop/CorrectedCaptureSnapshotSpool.java": "91d0681e1ea458e873e1d07b1ee052ee1734f9d31ad1f69ed96b92054361a970",
+    "encounters/corrected_capture_actor_gate.py": "ab16892119e80bf7b941d3771933b73f43f96ee4d18ce1ae4f8c5d1e9bb12eb5",
+    "encounters/corrected_capture_artifact_scheduler.py": "2fbbabf28dd5a89aa59bd63bd5b07b1237eee74e16441e54123d41483ed4b51b",
+    "encounters/corrected_capture_population.py": "663ad00bdb39b0e31bd046b3dafca9655a338a9b89aa603fd817164dd8a4cd52",
+    "encounters/corrected_capture_return_offer.py": "2f321c02afaba1a183b5e6757e130217ca756b9812f57c5306b1a9ac69b26549",
+    "encounters/corrected_capture_runtime_loop.py": "e7c9547548c1b692d86fe48ebfdd2d6329c8351de9125ffb72f0bb35b313b27e",
+    "encounters/corrected_capture_runtime_worker_host.py": "982c6dc277901d42d8d66a67318b9348c63d8d2381b255f2db9a1bdce616b856",
+    "encounters/corrected_capture_snapshot_source.py": "9449586fed286bf1a62440fa9ea48c2b9d3e10e10166b3a8e6e1a473597db28c",
+    "encounters/corrected_capture_worker.py": "725398a2b8a62b9e3c201b1a3d31954f26cb5d07b55572b2fdf102afdc22f5ff",
+    "encounters/corrected_capture_worker_bundle.py": "02e5a621566777c73469ffcf0ea63b463c4b578e790c29dd60973435519f37c5",
+    "encounters/test_corrected_capture_population.py": "36f5477ad751e35a5060004dae218a1238724af378bcd3ac2ada34d5f16929ca",
+    "wildlife/native/renewable_population/CorrectedCaptureActorGate.java": "ca379165057d01dc142f4d27e4aacd68e52e05c9a4bee34e10aafe2352429aa0",
+    "wildlife/native/renewable_population/CorrectedCaptureProfileSpool.java": "94efdaa3b5753452cfc256b4955ed731805de0b647789b9416cbc2cc89840dcf",
+    "wildlife/native/renewable_population/CorrectedCaptureReturnExpirySpool.java": "b71e03a746ac3355281296e6f7f67960e9aba42e29e7cdda9f01e31cc7018654",
+    "wildlife/native/renewable_population/CorrectedCaptureRuntimeHost.java": "2fbab4aa2b50fa98fcf27c427dc5cb2197cc17db0f1b049884ec5b8705c3f5de",
+    "wildlife/native/renewable_population/CorrectedCaptureStockProofSpool.java": "4b8c106e694acee97b41b2e97ff00f43a952b286eeac801bc9d4e99d61423c6d",
+    "wildlife/native/renewable_population/CorrectedCaptureTransportSourceTest.java": "a94d3b53b66a73dc0af1f62086b82551983c105a0d0ea7ef4f3d65fe6d205498",
+    "wildlife/native/renewable_population/CorrectedCaptureWorkerBundle.java": "db76cfdae1006e64e16e72dbf5e6b8d9d214ea672f3f5e2df5b5a5d57016a904",
+    "wildlife/native/renewable_population/CorrectedCaptureWorkerClock.java": "115a87cfee3a20c684110d556291f6c1fe47957a733d0c00e6ff463993891be3"
+  },
+  "functionalSourceCandidates": [
+    "native lower-case character realm normalized exactly into title-case regional capture gate",
+    "private exact signed native sealed profile, clock and stock snapshot transport",
+    "RESERVED actual freeze before STARTED, exact native immutable same-file claimed stock and true returned drop recovery",
+    "global physical participant and identity fence for capture",
+    "bounded worker artifact retirement and marker-free custody clear export; independent signed native clear ACK",
+    "expired unstarted return only: actual native retained RESERVED never input-claimed proof; native EXPIRED release, no item credit",
+    "signed actual saved-world clock driven control and separate artifact cycle, read-only explicit stage bootstrap"
+  ],
+  "limits": [
+    "actual native installer stage issuance and private key provisioning not installed",
+    "no licensed authenticated native client, live capture, inventory mutation, Party/PC storage runtime or native initial spawn/terminal validation",
+    "uncertain initial capture admission/insertion and dispatched native failures intentionally held; no fabricated absence",
+    "source/transport test does not qualify alpha or native gameplay"
+  ],
+  "review": "OFF_NOT_REGISTERED",
+  "schema": "origins/dec23-corrected-capture-worker-offline-review/1",
+  "sourceBasis": "c8e542e1b6eb0ee646566623ca0d4ec091c66295",
+  "verification": {
+    "actualReadbackSource": "private HMAC-signed exact 41 native inventory cells, profile/session and issued regional gate, immutable native same-file save proof, independent paid durable stock rows; synthetic signed fixture inputs, not native gameplay",
+    "java": "OpenJDK21 strict javac -proc:none -Werror -Xlint:all,-classfile -source 21 -target 21 with actual recovered Minecraft intermediary, Fabric and Cobblemon classpath plus compiled corrected dependency classes",
+    "javaEntries": [
+      "origins.nativeproof.CorrectedCaptureTransportSourceTest",
+      "origins.nativeproof.CorrectedCaptureNativeBridgeTest"
+    ],
+    "nativeDetachedBridgeCases": 28,
+    "nativeDetachedTransportCases": 17,
+    "pythonDetachedSqliteLifecycles": 8,
+    "pythonEntry": "PYTHONPATH=world-zero:world-zero/economy:world-zero/runtime:world-zero/encounters:world-zero/continental:world-zero/wildlife/native:world-zero/wildlife/renewable_population python -B world-zero/encounters/test_corrected_capture_population.py"
+  }
+}

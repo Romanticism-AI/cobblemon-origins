@@ -8,7 +8,7 @@ out={}
 for m in re.finditer(r'^    static Handler (\w+)\(MinecraftServer s,class_3218 w,class_3222 a,([^\n]*)\)\{',s,re.M):
  st=m.end(); end=s.find('\n    static ',st); b=s[st:end if end!=-1 else len(s)]; b=b[:b.find('\n    }')+6] if '\n    }' in b else b
  name,args=m.groups(); p=args.split(','); native=p[0].split()[0]; flags=[]
- if name=='southernHappinyPatchUpTRIAGE': flags=[('SOUTH_TRIAGE_WRAP',',ports.get(SouthernSupportWardBank.class,k,s,w,p,t)')]
+ if name=='southernHappinyPatchUpTRIAGE': flags=[('SOUTH_TRIAGE_WRAP',',ports.get(SouthernSupportWardBank.class,k,s,w,p,gate,original,t)')]
  elif 'southernRoute(c.skill())' in b: flags=[(k,'') for v,k in routes[native+'.Skill']]
  elif len(p)==1:
   x=re.findall(r'(?:bind(?:Southern)?\(|new BoundHandler\()Skill\.([A-Z_0-9]+)',b); assert len(x)==1,(name,x);flags=[(x[0],'')]
@@ -29,11 +29,11 @@ header='''package origins.partybond.root;
 import java.util.*;import net.minecraft.class_3218;import net.minecraft.class_3222;import net.minecraft.server.MinecraftServer;
 import static origins.partybond.root.PrivateCombatInputScheduler.*;
 final class CorrectedNativeBondFactories{
- interface Ports{<T>T get(Class<T> exact,Skill k,MinecraftServer s,class_3218 w,class_3222 p,int t);}
- static Map<Skill,CorrectedCombatRoster.Factory> explicit(Ports ports,Set<Skill> signed){Objects.requireNonNull(ports);Objects.requireNonNull(signed);var out=new EnumMap<Skill,CorrectedCombatRoster.Factory>(Skill.class);for(var k:signed){if(k==null||k.role==Role.GUARDIAN_RESERVED)throw new IllegalArgumentException("reserved route");out.put(k,(s,w,p,g,c,t)->adapt(ports,k,s,w,p,t));}return Map.copyOf(out);}
- private static Handler adapt(Ports ports,Skill k,MinecraftServer s,class_3218 w,class_3222 p,int t){if(k==null)return null;return switch(k){
+ interface Ports{<T>T get(Class<T> exact,Skill k,MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t);}
+ static Map<Skill,CorrectedCombatRoster.Factory> explicit(Ports ports,Set<Skill> signed){Objects.requireNonNull(ports);Objects.requireNonNull(signed);var out=new EnumMap<Skill,CorrectedCombatRoster.Factory>(Skill.class);for(var k:signed){if(k==null||k.role==Role.GUARDIAN_RESERVED)throw new IllegalArgumentException("reserved route");out.put(k,(s,w,p,g,c,t)->adapt(ports,k,s,w,p,g,c,t));}return Map.copyOf(out);}
+ private static Handler adapt(Ports ports,Skill k,MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){if(k==null)return null;return switch(k){
 '''
-body=''.join(f' case {k}->PrivateNativeCombatInputGate.{name}(s,w,p,ports.get({native}.class,k,s,w,p,t){extra});\n' for k,(name,native,extra) in sorted(out.items()))
+body=''.join(f' case {k}->PrivateNativeCombatInputGate.{name}(s,w,p,ports.get({native}.class,k,s,w,p,gate,original,t){extra});\n' for k,(name,native,extra) in sorted(out.items()))
 footer=' default->null;};}\n}\n'
 java=header+body+footer
 path=here/'CorrectedNativeBondFactories.java'

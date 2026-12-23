@@ -104,7 +104,11 @@ class SelectedJournal:
         need(p['issued']<=ticks(d['observed'])<p['expires'] and len({hashid(d[x]) for x in ('surveyProofSha','nativeAuthProofSha','currentPuzzleProofSha')})==3,'missing native admission/survey provenance')
         if 'survey' in self.keys:self._retained_survey(p,d)
         return d
-    def admit(self,permit,tag,admission,admission_tag,now):
+    def _shared_physical(self,physical):
+        from corrected_physical_mode_fence import CorrectedPhysicalModeFence
+        need((physical is None and 'survey' not in self.keys) or (type(physical) is CorrectedPhysicalModeFence and physical.j is self),'strict corrected guardian requires same shared physical ledger')
+        return physical
+    def admit(self,permit,tag,admission,admission_tag,now,*,physical=None):
         with self.txn():
             self._gate(now);p=self._permit(permit,tag,now);d=self._admission(p,admission,admission_tag);need(d['observed']<=now<=d['observed']+40,'stale admission')
             realm,floor=SITES[p['site']]
@@ -112,6 +116,8 @@ class SelectedJournal:
                 milestones=self._milestones(actor,realm,now)
                 need(len(milestones)>=({3:0,6:1,10:2}[floor]),'missing exact earlier selected regional completion')
             ids={x for a in p['seats'] for x in a}|{p['run'],p['nonce']}
+            if self._shared_physical(physical) is not None:
+                refs=tuple(x for a in p['seats'] for x in a);physical.reference_locked(refs);need(set(refs).isdisjoint(physical.active_refs_locked()),'physical-mode original seat already active')
             need(not any(self.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(x,)).fetchone() for x in ids),'original identity aliases prior native specimen')
             for a in self.db.execute('SELECT actor,session,lead FROM selected_active_seat'):need(ids.isdisjoint(a),'original seat already active')
             for a in p['seats']:self.db.execute('INSERT INTO selected_active_seat VALUES(?,?,?,?)',(*a,p['run']))
@@ -127,11 +133,12 @@ class SelectedJournal:
         ids=[self.scope['world'],self.scope['deployment'],p['run'],p['nonce'],*(v for x in p['seats'] for v in x),*(v for x in v['specimens'] for v in x)];need(len(set(map(hexid,ids)))==len(ids),'specimen/party alias')
         need(p['issued']<=ticks(v['prepared'])<=ticks(v['observed'])<=now and v['observed']<p['expires'] and (phase!='prepared' or v['prepared']==v['observed']),'wrong native prepared time')
         hashid(v['permitSha']);return v
-    def prepared(self,raw,tag,now):
+    def prepared(self,raw,tag,now,*,physical=None):
         with self.txn():
             self._gate(now);v=signed(raw,tag,self.keys['spawn'],PARTS['prepared']);p,row=self._row(v['run'],now);v=self._part(p,raw,tag,'prepared',now)
             need(row[4]=='admitted' and v['permitSha']==digest(row[0]) and now-v['observed']<=40,'wrong selected prepared lifecycle')
             specimen_ids={x for a in v['specimens'] for x in a}
+            if self._shared_physical(physical) is not None:need(all(physical.identity_locked(x) is None and not physical._reference(x) and not self.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(x,)).fetchone() for x in specimen_ids),'guardian specimen aliases shared target, reference or battle')
             for a in self.db.execute('SELECT actor,session,lead FROM selected_active_seat'):need(specimen_ids.isdisjoint(a),'selected specimen aliases active original seat')
             for i,(entity,mon) in enumerate(v['specimens']):
                 for k,x in ((f'entity{i}',entity),(f'pokemon{i}',mon)):self.db.execute('INSERT INTO selected_specimen VALUES(?,?,?)',(x,p['run'],k))
@@ -140,9 +147,14 @@ class SelectedJournal:
     def _same(a,b):return all(a[k]==b[k] for k in a if k!='observed')
     def start_insertion(self,run,now):
         with self.txn():
-            self._gate(now);p,row=self._row(run,now);need(row[4]=='prepared' and now<p['expires'],'not exact prepared or already attempted');v=self._part(p,row[5],row[6],'prepared',now)
+            self._gate(now);need('survey' not in self.keys,'actual corrected source requires independently scheduled future due tick');p,row=self._row(run,now);need(row[4]=='prepared' and now<p['expires'],'not exact prepared or already attempted');v=self._part(p,row[5],row[6],'prepared',now)
             need(v['permitSha']==digest(row[0]) and self._burns(run,v),'changed prepared burn')
             self.db.execute('UPDATE selected_run SET state=\'inserting\',insert_tick=? WHERE run=?',(now,run));return True
+    def schedule_insertion(self,run,prepared_sha,now,due):
+        with self.txn():
+            self._gate(now);need('survey' in self.keys and ticks(now)+2<=ticks(due)<=now+20,'strict future insertion schedule only');p,row=self._row(run,now);need(due<p['expires'] and row[5] is not None and digest(row[5])==prepared_sha,'wrong exact prepared insertion');v=self._part(p,row[5],row[6],'prepared',now);need(v['permitSha']==digest(row[0]) and self._burns(run,v),'changed prepared burn')
+            if row[4]=='inserting':need(row[9]==due,'changed one-use insertion due tick');return due
+            need(row[4]=='prepared','already attempted native insertion');self.db.execute("UPDATE selected_run SET state='inserting',insert_tick=? WHERE run=?",(due,run));return due
     def _burns(self,run,v):
         want={(x,f'{k}{i}') for i,a in enumerate(v['specimens']) for k,x in zip(('entity','pokemon'),a)}
         return set(self.db.execute('SELECT id,kind FROM selected_specimen WHERE run=?',(run,)))==want
@@ -162,10 +174,15 @@ class SelectedJournal:
             return row[4] in ('bound','started','terminal') and row[7:9]==(raw,tag) and self._same(a,v) and v['permitSha']==digest(row[0]) and v['observed']==row[9] and self._burns(p['run'],v)
     def start_battle(self,run,now):
         with self.txn():
-            self._gate(now);p,row=self._row(run,now);need(row[4]=='bound' and now<p['expires'],'already started or unbound')
+            self._gate(now);need('survey' not in self.keys,'actual corrected source requires independently scheduled future due tick');p,row=self._row(run,now);need(row[4]=='bound' and now<p['expires'],'already started or unbound')
             a=self._part(p,row[5],row[6],'prepared',now);b=self._part(p,row[7],row[8],'bound',now)
             need(self._same(a,b) and a['permitSha']==digest(row[0]) and b['observed']==row[9] and self._burns(run,b) and b['observed']<now,'damaged selected bound or native first entity tick not elapsed')
             self.db.execute('UPDATE selected_run SET state=\'started\',dispatch_tick=? WHERE run=?',(now,run));return True
+    def schedule_battle(self,run,bound_sha,now,due):
+        with self.txn():
+            self._gate(now);need('survey' in self.keys and ticks(now)+2<=ticks(due)<=now+20,'strict future battle schedule only');p,row=self._row(run,now);need(due<p['expires'] and row[7] is not None and digest(row[7])==bound_sha,'wrong exact bound battle schedule');a=self._part(p,row[5],row[6],'prepared',now);b=self._part(p,row[7],row[8],'bound',now);need(self._same(a,b) and a['permitSha']==digest(row[0]) and b['observed']==row[9] and self._burns(run,b) and b['observed']<due,'damaged selected bound or native first tick')
+            if row[4]=='started':need(row[10]==due,'changed one-use battle due tick');return due
+            need(row[4]=='bound','already attempted native battle');self.db.execute("UPDATE selected_run SET state='started',dispatch_tick=? WHERE run=?",(due,run));return due
     @staticmethod
     def contribution(v):
         changes=v['changes'];need(type(changes) is list and 0<len(changes)<=2048,'bounded positive native contributions')
@@ -186,13 +203,14 @@ class SelectedJournal:
         need(hexid(v['battle']) not in ids and v['spawned']==b['observed']==row[9] and v['started']==row[10] and p['issued']<=ticks(v['spawned'])<ticks(v['started'])<=ticks(v['ended'])<=ticks(v['observed'])<=now and v['observed']-v['ended']<=40 and v['observed']<p['expires'],'wrong terminal saved tick sequence')
         need(type(v['faints']) is list and len(v['faints'])==len(p['seats']) and all(type(x) is int and x>=0 for x in v['faints']),'missing actual opposing faint markers')
         self.contribution(v);return v
-    def terminal(self,raw,tag,now):
+    def terminal(self,raw,tag,now,*,physical=None):
         with self.txn():
             self._gate(now);v=_signed_large(raw,tag,self.keys['terminal'],TERMINAL);p,row=self._row(v['run'],now)
             v=self._terminal(p,row,raw,tag,now)
-            if row[4] in ('terminal','complete'):
+            if row[4] in ('terminal','complete','abandoned-unreturned'):
                 need(row[11:]==(raw,tag,digest(raw)) and self.db.execute('SELECT run FROM selected_battle WHERE id=?',(v['battle'],)).fetchone()==(p['run'],),'changed selected terminal replay');return 'replay'
             need(row[4]=='started' and now-v['observed']<=1200,'no exact started selected battle')
+            if self._shared_physical(physical) is not None:need(physical.identity_locked(v['battle']) is None and not physical._reference(v['battle']) and not self.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(v['battle'],)).fetchone(),'guardian battle aliases shared native target or participant')
             self.db.execute('INSERT INTO selected_battle VALUES(?,?)',(v['battle'],p['run']))
             self.db.execute('UPDATE selected_run SET state=\'terminal\',terminal=?,terminal_mac=?,terminal_sha=? WHERE run=?',(raw,tag,digest(raw),p['run']));return 'terminal'
     def _completion_base(self,v,p,row,now):
@@ -279,11 +297,35 @@ class SelectedJournal:
             self._gate(now);need('completion' in self.keys,'selected retirement authority OFF')
             v=signed(raw,tag,self.keys['completion'],RETIRE);p,row=self._row(v['run'],now)
             need(set(v)=={'scope','run','nonce','seats','permitSha','reason','observed','nativeAbsenceSha','safeOriginalSeatsSha'} and all(v[k]==p[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and v['reason'] in ('cancelled','loss','fled','disconnect','uncertain-cleanup') and p['issued']<=ticks(v['observed'])<=now<=v['observed']+40 and hashid(v['nativeAbsenceSha'])!=hashid(v['safeOriginalSeatsSha']),'exact native retirement proof')
-            need(row[4] not in ('terminal','complete','retired'),'successful selected clear must return, not retire')
+            need(row[4] not in ('terminal','complete','retired','abandoned-unreturned'),'successful selected clear must return, not retire')
             self.db.execute('INSERT INTO selected_retire VALUES(?,?,?,?)',(p['run'],raw,tag,digest(raw)))
             self.db.execute('UPDATE selected_run SET state=\'retired\' WHERE run=?',(p['run'],));self.db.execute('DELETE FROM selected_active_seat WHERE run=?',(p['run'],));return 'retired'
+    def abandon_unreturned(self,raw,tag,now):
+        # A genuine successful native terminal stays in history but never gains
+        # a milestone/reward without all original returns. Release seats only
+        # after all receipt windows and independent native absence have elapsed.
+        with self.txn():
+            self._gate(now);need('completion' in self.keys,'selected unreturned abandonment OFF')
+            v=signed(raw,tag,self.keys['completion'],ABANDON);p,row=self._row(v['run'],now)
+            need(set(v)=={'scope','run','nonce','seats','permitSha','terminalSha','terminalTick','reason','deadline','observed','nativeAbsenceSha','safeOriginalSeatsSha'} and all(v[k]==p[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and v['reason']=='return-window-expired' and row[4] in ('terminal','abandoned-unreturned') and v['terminalSha']==row[13]==digest(row[11]) and len({hashid(v[k]) for k in ('nativeAbsenceSha','safeOriginalSeatsSha','terminalSha')})==3,'wrong exact unreturned native terminal/absence')
+            terminal=self._terminal(p,row,row[11],row[12],now);need(v['terminalTick']==terminal['observed'],'wrong retained terminal tick')
+            prior=self.db.execute('SELECT raw,mac,sha FROM selected_abandoned_unreturned WHERE run=?',(p['run'],)).fetchone()
+            if row[4]=='abandoned-unreturned':
+                need(prior==(raw,tag,digest(raw)) and not self.db.execute('SELECT 1 FROM selected_active_seat WHERE run=?',(p['run'],)).fetchone(),'changed unreturned retirement replay');return 'replay'
+            need(prior is None,'unexpected retained abandonment')
+            deadline=terminal['observed']+13200
+            if p['site'] in CONTACTS:
+                egg=self.db.execute('SELECT raw,mac,sha FROM selected_egg WHERE run=?',(p['run'],)).fetchone()
+                if egg is None:deadline=terminal['observed']+2400
+                else:
+                    need(digest(egg[0])==egg[2],'damaged capstone contact history')
+                    deadline=self._egg(p,row,egg[0],egg[1],now)['observed']+13200
+            need(v['deadline']==deadline and deadline<=ticks(v['observed'])<=now<=v['observed']+40,'all exact native return/receipt windows must elapse')
+            returns=self.db.execute('SELECT role,raw,mac,sha FROM selected_return WHERE run=? ORDER BY role',(p['run'],)).fetchall()
+            need(len(returns)<len(p['seats']) and all(digest(r)==d and self._return(p,row,r,m,now)['role']==role for role,r,m,d in returns) and set(self.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(p['run'],)))=={tuple(a) for a in p['seats']},'complete, damaged returns or changed active seats')
+            self.db.execute('INSERT INTO selected_abandoned_unreturned VALUES(?,?,?,?)',(p['run'],raw,tag,digest(raw)));self.db.execute("UPDATE selected_run SET state='abandoned-unreturned' WHERE run=?",(p['run'],));self.db.execute('DELETE FROM selected_active_seat WHERE run=?',(p['run'],));return 'abandoned-unreturned'
     def retained_terminal(self,run,now):
         with self.txn():
-            self._gate(now);p,row=self._row(run,now);need(row[4] in ('terminal','complete') and digest(row[11])==row[13],'no exact selected terminal')
+            self._gate(now);p,row=self._row(run,now);need(row[4] in ('terminal','complete','abandoned-unreturned') and digest(row[11])==row[13],'no exact selected terminal')
             v=self._terminal(p,row,row[11],row[12],now);need(self.db.execute('SELECT run FROM selected_battle WHERE id=?',(v['battle'],)).fetchone()==(run,),'lost unique selected battle lineage')
             return dict(scope=self.scope,run=run,site=p['site'],nativeTerminalProofSha=row[13],permitSha=v['permitSha'],observed=v['observed'],purpose='native-terminal-only-no-return-or-reward')

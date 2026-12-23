@@ -596,6 +596,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             sources += sorted((physical_workshops/'bridge').glob('*.java'))
             sources += sorted((physical_workshops.parent/'iceglass').glob('*.java'))
             sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
+            sources += sorted((wildlife/'native'/'drop_grant').glob('Corrected*.java'))
             sources += sorted((wildlife/'native'/'dungeon_reward').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
             sources+=sorted((wildlife/'native'/'signed_population').glob('*.java'))
@@ -1646,6 +1647,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 if 'PASS' not in result:raise ValueError('corrected native equipment or presentation evidence missing '+cls)
                 warrior_transform[label]=result.strip()
 
+            waypoint_labels=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.CorrectedNativeWaypointLabelsTest',str(HERE.parents[2]/'qa/evidence/Dec23-Woodland-Native-Waypoint-Labels-OFF.json')],cwd=root,text=True,timeout=30).strip()
+            if 'PASS 152 exact physical native waypoint label' not in waypoint_labels:raise ValueError('corrected physical location presentation fixture missing')
+            warrior_transform['correctedPhysicalWaypointLabelsOffline']=waypoint_labels
+
             for cls,label,marker in [('CorrectedEquipmentInteractionGateTest','correctedMarkedCarrierInteractionOffline','PASS 451'),('CorrectedPhysicalGearCustodyGateTest','correctedPhysicalGearCustodyOffline','PASS 18861')]:
                 result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,str(basic_index)],cwd=root,text=True,timeout=50)
                 if marker not in result:raise ValueError('corrected native marked equipment guard evidence missing '+cls)
@@ -1876,6 +1881,39 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedOrdinaryCompositionUnitOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinaryCompositionUnitTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedManaStaminaMailboxOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatResourceMailboxTest'],cwd=root,text=True,timeout=25).strip()
+            corrected_combat_events=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatEventWindowTest'],cwd=root,text=True,timeout=25).strip()
+            if 'Corrected Combat exact event/phase scheduler detached checks=' not in corrected_combat_events:raise ValueError('corrected real scheduler/event window regression')
+            warrior_transform['correctedCombatEventWindowOffline']=corrected_combat_events
+            exact_roots=root/'corrected-exact-roots.tsv'
+            subprocess.run([sys.executable,'-B',str(bonds/'root_policy'/'generate_corrected_exact_roots.py'),'--out',str(exact_roots)],cwd=root,check=True,timeout=20,capture_output=True,text=True)
+            corrected_combat_roster=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatRosterTest',str(exact_roots)],cwd=root,text=True,timeout=25).strip()
+            if '220 candidate typed routes, 72/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
+            warrior_transform['correctedCombatRosterOffline']=corrected_combat_roster
+            guardian_selected=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedGuardianRootNativeTest'],cwd=root,text=True,timeout=25).strip()
+            if '28' not in guardian_selected:raise ValueError('selected Guardian root native detached regression')
+            warrior_transform['correctedGuardianSelectedRootsOffline']=guardian_selected
+            duskull_selected=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedDuskullNativeTest'],cwd=root,text=True,timeout=25).strip()
+            if '25' not in duskull_selected:raise ValueError('selected Duskull native detached regression')
+            warrior_transform['correctedDuskullSelectedRootOffline']=duskull_selected
+            sewaddle_selected=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedSewaddleNativeTest'],cwd=root,text=True,timeout=25).strip()
+            if '43' not in sewaddle_selected:raise ValueError('selected Sewaddle native detached regression')
+            warrior_transform['correctedSewaddleSelectedRootOffline']=sewaddle_selected
+
+            bond_deck=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedBondDeckTest'],cwd=root,text=True,timeout=25).strip()
+            if 'PASS corrected exact Bond cap deck Python parity' not in bond_deck:raise ValueError('selected Bond native cap deck regression')
+            warrior_transform['correctedBondDeckOffline']=bond_deck
+
+
+
+
+
+            corrected_ordinary_wire=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinaryTerminalWireTest'],cwd=root,text=True,timeout=25).strip()
+            if not corrected_ordinary_wire.startswith('PASS corrected actual ordinary terminal canonical Boolean'):raise ValueError('corrected ordinary terminal native wire drift')
+            warrior_transform['correctedOrdinaryTerminalWireOffline']=corrected_ordinary_wire
+            corrected_drop=subprocess.check_output([java,'-Xmx450m','-XX:+UseSerialGC','-ea','-cp',test_cp,'origins.wilddrops.CorrectedDropReceiptTest',str(wildlife/'corrected-drop-book-153.json')],cwd=root,text=True,timeout=60).strip()
+            if 'exact corrected DROP canonical 153 native codec' not in corrected_drop:raise ValueError('corrected DROP native detached inventory fixture missing')
+            warrior_transform['correctedDropGrantNativeOffline']=corrected_drop
+
             ordinary_offline=wildlife/'native'/'renewable_population'/'offline'
             ordinary_out=root/'corrected-ordinary-transform-check';ordinary_out.mkdir()
             ordinary_cfg=ordinary_offline/'origins.corrected-ordinary.offline-test.mixins.json';(ordinary_out/ordinary_cfg.name).write_bytes(ordinary_cfg.read_bytes())
@@ -1900,6 +1938,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             corrected_capture_native=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedCaptureNativeBridgeTest'],cwd=root,text=True,timeout=60)
             if 'corrected native capture scope' not in corrected_capture_native:raise ValueError('corrected capture native source or economy join drift')
             warrior_transform['correctedCaptureNativeBridgeOffline']=corrected_capture_native.strip()
+            capture_transport=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedCaptureTransportSourceTest'],cwd=root,text=True,timeout=30).strip()
+            if 'Corrected capture transport detached wire/no-clobber cases=' not in capture_transport:raise ValueError('actual capture transport detached wire regression')
+            warrior_transform['correctedCaptureTransportOffline']=capture_transport
+            fishing_entity=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.fishing.CorrectedFishingEntityReadbackTest'],cwd=root,text=True,timeout=30).strip()
+            if 'PASS native RegionFile exact detached entity and Pokémon NBT' not in fishing_entity:raise ValueError('corrected fishing detached native entity readback absent')
+            warrior_transform['correctedFishingNativeEntityReadbackOffline']=fishing_entity
+
 
 
 

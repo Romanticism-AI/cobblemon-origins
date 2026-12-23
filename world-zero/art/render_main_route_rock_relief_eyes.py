@@ -14,8 +14,9 @@ CLIENT='499f6897d1837516680f3114072d8106e11c9adcd933fe5cf051b551089b0c99'
 CAMS={'Frostpine Erratic Teeth':((-1246,116,-502),(-1254,120,-490)),'Raincut Weatherstone Rib':((687,73,325),(678,83,347)),'Cinder Bend Fractured Dike':((-898,98,615),(-915,112,598))}
 FLORA={'fern','short_grass','brown_mushroom'}
 def h(p):return sha256(p.read_bytes()).hexdigest()
-def clip(archive,x,z):
-    B=(x-42,z-42,x+43,z+43);out={};cache={}
+def clip(archive,x,z,radius=42):
+    if not isinstance(radius,int) or not 42<=radius<=112:raise ValueError('invalid native stock-view radius')
+    B=(x-radius,z-radius,x+radius+1,z+radius+1);out={};cache={}
     with ZipFile(archive) as a:
       for cx in range(B[0]//16,B[2]//16+1):
        for cz in range(B[1]//16,B[3]//16+1):
@@ -31,8 +32,8 @@ def clip(archive,x,z):
             if '_log' in m and axis in ('x','z'):m+='[axis='+axis+']'
             if m=='water' or m in FLORA or not s.get('Properties') or '_log' in m or '_leaves' in m or m in ('grass_block','podzol'):out[X,y,Z]=m
     return B,out
-def draw(archive,client,out,kind,name,feet,aim):
-    x,y,z=feet;X,Z=(aim[0]+x)//2,(aim[2]+z)//2;BOX,cells=clip(archive,X,Z)
+def draw(archive,client,out,kind,name,feet,aim,radius=42,lens=23):
+    x,y,z=feet;X,Z=(aim[0]+x)//2,(aim[2]+z)//2;BOX,cells=clip(archive,X,Z,radius)
     assert (x,y-1,z) in cells and cells.get((x,y,z)) in (None,*FLORA) and cells.get((x,y+1,z)) in (None,*FLORA),'actual eye no longer dry'
     bpy.ops.wm.read_factory_settings(use_empty=True);mesh.BOX=BOX;mesh.CENTER=(x,y-1,z)
     stock.DIRECT|={'terracotta','calcite','cobblestone','polished_andesite','smooth_basalt','packed_ice','blue_ice','granite','blackstone','clay','tuff','andesite','polished_tuff','oak_leaves','birch_leaves','acacia_leaves','yellow_terracotta','moss_block','tuff_bricks','copper_block','stone_bricks','dark_oak_planks'}
@@ -47,7 +48,7 @@ def draw(archive,client,out,kind,name,feet,aim):
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=14;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=3;scene.render.resolution_x=900;scene.render.resolution_y=540;scene.render.resolution_percentage=100
     scene.world=bpy.data.worlds.new('Offline daylight');scene.world.use_nodes=True;bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.56,.68,.79,1);bg.inputs[1].default_value=.9
     sun=bpy.data.lights.new('Side daylight','SUN');sun.energy=2.5;sun.angle=radians(8);light=bpy.data.objects.new(sun.name,sun);bpy.context.collection.objects.link(light);light.location=mesh.xyz((x+24,y+70,z+15));mesh.aim(light,mesh.xyz((x,y,z)))
-    c=bpy.data.cameras.new('Actual native eye');c.lens=23;cam=bpy.data.objects.new(c.name,c);bpy.context.collection.objects.link(cam);scene.camera=cam;cam.location=mesh.xyz((x+.5,y+1.62,z+.5));mesh.aim(cam,mesh.xyz(aim));scene.view_settings.exposure=.55
+    c=bpy.data.cameras.new('Actual native eye');c.lens=lens;cam=bpy.data.objects.new(c.name,c);bpy.context.collection.objects.link(cam);scene.camera=cam;cam.location=mesh.xyz((x+.5,y+1.62,z+.5));mesh.aim(cam,mesh.xyz(aim));scene.view_settings.exposure=.55
     file=out/(name.lower().replace(' ','-')+'-'+kind+'.png');scene.render.filepath=str(file.resolve());bpy.ops.render.render(write_still=True)
     return {'sha256':h(file),'archive':h(archive),'actualFeet':feet,'aim':aim,'actualNativeFaces':sum(facets.values()),'textures':ref.texture_hashes|plants}
 def main(before,after,client,out):

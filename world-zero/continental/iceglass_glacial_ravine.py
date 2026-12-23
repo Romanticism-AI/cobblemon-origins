@@ -4,6 +4,8 @@ from main_route_native_side_banks import X0,Z0,rooted,geology,SURFACE
 from math import sin,cos
 import numpy as np
 BASE='e2c7b1f2c7a56ba54519541747c7ceca792c2deccade43251b57167df6c59f3f'
+RECEIPT='0db285a2e682df36e47ab8337aa80b9f0acc620de086d36d890c507a2f1e8a66'
+TARGET='64b18905cccac9a17e479372e8fde7e43f7ac05a6aaa6e30d336af4fe02fb20e'
 X,Z=-1480,-1939
 NAME='Iceglass Glacial Ravine'
 def plan(base,surface,g):
@@ -25,8 +27,8 @@ def plan(base,surface,g):
    i,j=x-X,z-Z;Y=107-round((i+7)*.42)+round(1.5*cos(j*.25)+sin(i*.3));tops[x,z]=Y
    for y in range(Y-19,Y+1):e[x,y,z]=geology('articuno',x,y,z,Y,False)
   need(len(f)==305 and len(e)==6100 and not r.keys()&e.keys(),'native ravine census/occupancy differs');rr=rooted(r,e);p=route_proof(r,r|e,X,Z,f,g);need(rr=={'actualNativeFaceContactVoxels':23,'actualRootedVolume':6100} and p['orderedPriorPairsExact']==46225 and p['oldReachableStances']==p['newReachableStances']==1998 and p['newlyReachableStances']==0,'native ravine rooting/topology differs');site={'realm':'articuno','boundsCenterXZ':[X,Z],'nativeNewColumns':[[x,z,tops[x,z]-19,tops[x,z]] for x,z in sorted(f)],'nativeNewBlocks':len(e),'materials':dict(Counter(s['Name'] for s in e.values())),'actualRooting':rr,'localTopology':p,'newGameplaySites':0,'visualApproval':False};return e,{NAME:site}
-def build(base,surface,guard,topo,out):
-    need(h(base.read_bytes())==BASE,'wrong exact industrial geology parent');g=guard_data(guard,topo);edits,sites=plan(base,surface,g);by=defaultdict(lambda:defaultdict(dict))
+def emit(base,g,edits,sites,out):
+    by=defaultdict(lambda:defaultdict(dict))
     for (x,y,z),s in edits.items():
       cx,cz=x//16,z//16;by[region(cx,cz)][cx%32+32*(cz%32)][x%16,y,z%16]=s
     proof={}
@@ -49,7 +51,33 @@ def build(base,surface,guard,topo,out):
         before,after=local(a,X,Z),local(b,X,Z);f={tuple(v[:2]) for v in site['nativeNewColumns']};chosen={p:v for p,v in edits.items() if p[::2] in f}
         need(after==before|chosen and route_proof(before,after,X,Z,f,g)==site['localTopology'] and rooted(before,chosen)==site['actualRooting'],'actual ravine native readback differs')
     return {'archive':h(out.read_bytes()),**rec,'actualPostWriteLocalNativeProof':True}
+def build(base,surface,guard,topo,out):
+    need(h(base.read_bytes())==BASE,'wrong exact industrial geology parent')
+    g=guard_data(guard,topo);edits,sites=plan(base,surface,g)
+    return emit(base,g,edits,sites,out)
+def recover(base,receipt,guard,topo,out):
+    """Reproduce an already evidenced exact archive without recovering the full
+    reserve raster. Not a means of authoring new reserve-owned terrain."""
+    need(h(base.read_bytes())==BASE and h(receipt.read_bytes())==RECEIPT,'wrong exact parent or retained authoring receipt')
+    expected=json.loads(receipt.read_bytes());g=guard_data(guard,topo)
+    site=expected['sites'][NAME];f=set();e={}
+    with ZipFile(base) as a:
+      r=local(a,X,Z);occupied={p[::2] for p in r}
+      for x,z,lo,hi in site['nativeNewColumns']:
+        need((x,z) not in occupied and (x,z) not in g and (x,z) not in f and hi-lo==19,'invalid retained ravine column')
+        f.add((x,z))
+        for y in range(lo,hi+1):e[x,y,z]=geology('articuno',x,y,z,hi,False)
+      need(len(f)==305 and len(e)==6100,'wrong retained ravine census')
+      need(dict(Counter(s['Name'] for s in e.values()))==site['materials'] and rooted(r,e)==site['actualRooting'] and route_proof(r,r|e,X,Z,f,g)==site['localTopology'],'retained ravine native source proof differs')
+    result=emit(base,g,e,expected['sites'],out)
+    if result!=expected or result['archive']!=TARGET:
+      out.unlink()
+      raise ValueError('retained ravine recovery did not match exact archive and receipt')
+    return result
 if __name__=='__main__':
     p=ArgumentParser(description=__doc__)
     for k in ('base','surface','guard','topo','out'):p.add_argument(k,type=Path)
-    print(json.dumps(build(**vars(p.parse_args())),sort_keys=True,indent=2))
+    p.add_argument('--recover-exact-receipt',action='store_true',help='treat surface argument as the exact retained authoring receipt; no new authoring')
+    args=vars(p.parse_args());replay=args.pop('recover_exact_receipt')
+    if replay:args['receipt']=args.pop('surface')
+    print(json.dumps((recover if replay else build)(**args),sort_keys=True,indent=2))
