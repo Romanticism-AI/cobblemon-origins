@@ -83,6 +83,41 @@ jobs:
           echo "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1  $D/late-cold-shore-habitats.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_late_cold_shore_native_codec.py "$D/late-cold-shore-habitats.zip" --server-jar "$D/server.jar" > "$D/late-cold-shore-native-codec.json"
           sha256sum "$D/macro/woodland.zip" "$D/late-cold-shore-habitats.zip" > "$D/checksums.txt"
+      - name: Recreate exact roof, industrial landmarks and Iceglass ravine
+        env:
+          D: ${{ runner.temp }}/origins-replay
+        run: |
+          set -euo pipefail
+          G=world-zero/qa/evidence/Dec22-Macro-Protected-Horizontal-Columns-OFF.json
+          T=world-zero/qa/evidence/Dec22-Macro-Landmass-V2-Topology-OFF.json
+          python3 -B world-zero/continental/iceglass_lamp_shaped_roof.py "$D/late-cold-shore-habitats.zip" "$G" "$T" "$D/iceglass-lamp-shaped-roof.zip" > "$D/iceglass-lamp-shaped-roof.json"
+          echo "7fa68850894d07093bd275c4842ba9dd2e83a494d2a0055b8649b759c1ea846a  $D/iceglass-lamp-shaped-roof.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_iceglass_lamp_roof_native_codec.py "$D/iceglass-lamp-shaped-roof.zip" --server-jar "$D/server.jar" > "$D/iceglass-shaped-native-codec.json"
+          python3 -B world-zero/continental/late_industrial_relics.py "$D/iceglass-lamp-shaped-roof.zip" "$G" "$T" "$D/late-industrial-relics.zip" > "$D/late-industrial-relics.json"
+          echo "e85695635b42cbfcbb39cc98ebeaa51be62e9d12761d763e482fe9e4f0f87996  $D/late-industrial-relics.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_relics_native_codec.py "$D/late-industrial-relics.zip" --server-jar "$D/server.jar" > "$D/late-industrial-native-codec.json"
+          python3 -B world-zero/continental/late_industrial_geology.py "$D/late-industrial-relics.zip" "$G" "$T" "$D/late-industrial-geology-protected.zip" > "$D/late-industrial-geology.json"
+          echo "e2c7b1f2c7a56ba54519541747c7ceca792c2deccade43251b57167df6c59f3f  $D/late-industrial-geology-protected.zip" | sha256sum -c -
+          python3 -B world-zero/continental/iceglass_glacial_ravine.py "$D/late-industrial-geology-protected.zip" "$D/macro/surface.npz" "$G" "$T" "$D/iceglass-glacial-ravine.zip" > "$D/iceglass-glacial-ravine.json"
+          echo "64b18905cccac9a17e479372e8fde7e43f7ac05a6aaa6e30d336af4fe02fb20e  $D/iceglass-glacial-ravine.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/iceglass-glacial-ravine.zip" --server-jar "$D/server.jar" > "$D/iceglass-glacial-ravine-native-codec.json"
+          sha256sum "$D/iceglass-glacial-ravine.zip" >> "$D/checksums.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ORIGINS-latest-industrial-and-ravine-geometry-OFF
+          path: |
+            ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine.zip
+            ${{ runner.temp }}/origins-replay/iceglass-lamp-shaped-roof.json
+            ${{ runner.temp }}/origins-replay/iceglass-shaped-native-codec.json
+            ${{ runner.temp }}/origins-replay/late-industrial-relics.json
+            ${{ runner.temp }}/origins-replay/late-industrial-native-codec.json
+            ${{ runner.temp }}/origins-replay/late-industrial-geology.json
+            ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine.json
+            ${{ runner.temp }}/origins-replay/iceglass-glacial-ravine-native-codec.json
+            ${{ runner.temp }}/origins-replay/checksums.txt
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         with:
           name: ORIGINS-Woodland-gameplay-basis-and-latest-cold-shores-geometry-OFF
