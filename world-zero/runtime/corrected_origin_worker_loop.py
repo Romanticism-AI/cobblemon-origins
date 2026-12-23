@@ -121,7 +121,9 @@ class OriginWorkerLoop:
         marker=json.loads(lane._row(p)[1]);due=marker.get("savedTick",marker.get("tick"))
         start_until=p.expires if marker.get("phase")=="PAID" else due
         if ack and ack["tick"]<=actual_tick<=start_until:self.w.start(p,ack["tick"])
-        elif actual_tick>p.expires and p.lane=="ORIGIN":self.w.origin.expire_planned(p,actual_tick)
+        elif actual_tick>p.expires and self.w.no_native_dispatch(p):
+          if p.lane=="ORIGIN":self.w.origin.expire_planned(p,actual_tick)
+          else:self.w.starter.expire_unstarted(p,actual_tick)
       except (ValueError,TypeError,KeyError):continue
     with self.w.s.txn():
       prior=self.db.execute("SELECT sequence,tick FROM corrected_origin_worker_frame_head WHERE boot=?",(self.w.boot,)).fetchone()

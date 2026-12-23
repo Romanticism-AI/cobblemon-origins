@@ -15,8 +15,8 @@ INSERT='ORIGINS-CORRECTED-FIELD-COMBAT-INSERT-PERMIT-V1'
 BOUND='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-BOUND-V1'
 TICKET='ORIGINS-CORRECTED-FIELD-COMBAT-ONE-ACTION-PERMIT-V1'
 HIT='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-HIT-V1';EXPIRED='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-UNUSED-EXPIRED-V1'
-FLUSH='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-FLUSH-V1'
-ABSENCE='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-SAVED-ABSENCE-V1'
+FLUSH='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-FLUSH-V1';UNSTARTED_FLUSH='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-UNSTARTED-FLUSH-V1'
+ABSENCE='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-SAVED-ABSENCE-V1';UNSTARTED_ABSENCE='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-UNSTARTED-SAVED-ABSENCE-V1'
 MODE=FIELD_MODE; SLOT=FIELD_SLOT
 POLICY_PATH=Path(__file__).with_name('corrected-field-combat-slot-review.json')
 PHASES=frozenset(('PREPARED','INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING','RETIRED'))
@@ -175,6 +175,17 @@ CREATE TABLE IF NOT EXISTS corrected_field_action(id TEXT PRIMARY KEY,generation
             need(a==want and t['expires']<ticks(a['observed'])<=now<=a['observed']+40,'no exact unconsumed expired native field evidence')
             self.j.db.execute("UPDATE corrected_field_action SET status='EXPIRED_UNUSED',hit=?,hitMac=? WHERE id=?",(raw,mac,v['activeAction']))
             v.update(phase='ACTIVE',activeAction=None,ticketSha=None,observed=now);self._physical(v);self._write(v);return v
+    def _verify_unstarted_locked(self,v,f,now):
+        need(self.j.db.in_transaction and v and v['phase'] in ('PREPARED','INSERTING') and v['boundSha'] is None and v['lastHitSha'] is None and v['ticketCount']==0 and v['activeAction'] is None,'unstarted proof cannot retire an inserted/bound/action field generation')
+        want=dict(**self._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=f.get('observed'),flushTick=f.get('flushTick'),boot=f.get('boot'),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
+        need(f==want and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong distinct native unstarted true-flush boundary')
+    def retire_unstarted(self,flush_raw,flush_mac,raw,mac,now):
+        with self.j.txn():
+            self._gate(now);v=self._latest();f=self._native(UNSTARTED_FLUSH,flush_raw,flush_mac,'flush');self._verify_unstarted_locked(v,f,now)
+            a=self._native(UNSTARTED_ABSENCE,raw,mac,'absence')
+            want=dict(**self._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=f['observed'],flushTick=f['flushTick'],flushSha=digest(flush_raw),entityFileSha=a.get('entityFileSha'),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+            need(a==want and hashid(a['entityFileSha']),'unproven distinct field native no-insertion saved absence')
+            self._seat(v,release=True);v.update(phase='RETIRED',absenceSha=digest(raw),observed=now,terminal='FIELD_UNSTARTED_NO_REWARD');self._physical(v,ready=now+self.policy['site']['cooldownMinTicks']);self._write(v);return v
     def retire(self,flush_raw,flush_mac,raw,mac,now):
         with self.j.txn():
             self._gate(now);v=self._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no known native field attempt to retire')

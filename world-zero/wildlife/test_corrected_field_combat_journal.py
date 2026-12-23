@@ -88,7 +88,7 @@ class Tests(unittest.TestCase):
    with j.txn():p.retire_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(79),t+delay,t,expected='held')
    t+=delay
    box=Path(directory)/'mailbox';box.mkdir(mode=0o700);runtime=sha(92);statuskey=key(133);wk=key(134)
-   wa,wm=wire(WORKER_APPROVAL,dict(scope=scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(f.approval[0]),runtimeSha=runtime,statusKey=digest(statuskey),issued=t,expires=t+500,review='explicit-field-native-file-worker-no-reward'),wk)
+   wa,wm=wire(WORKER_APPROVAL,dict(scope=scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(f.approval[0]),runtimeSha=runtime,statusKey=digest(statuskey),issued=t,expires=t+5000,review='explicit-field-native-file-worker-no-reward'),wk)
    worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,explicit=True)
    def inbound(domain,doc,k):
     r,m=wire(domain,doc,native[k]);fn=box/(name('field-in/'+domain+'/',digest(r))+'.receipt')
@@ -118,6 +118,42 @@ class Tests(unittest.TestCase):
    with self.assertRaises(ValueError):f.expire_unused(r,m,a2['expires']+1)
    fn=inbound(EXPIRED,expire,'hit');worker.pump(a2['expires']+1);self.assertFalse(fn.exists());tk3,a3=outbound(TICKET,name('field-ticket/','4/3'),native['ticket']);self.assertNotEqual(tk2,tk3)
    fn=inbound(EXPIRED,expire,'hit');worker.pump(a2['expires']+2);self.assertFalse(fn.exists());self.assertEqual(outbound(TICKET,name('field-ticket/','4/3'),native['ticket'])[0],tk3)
+   # Exact bounded ticket exhaustion is a normal terminal-control condition,
+   # never repeated failed processing or a 65th permit.
+   current_ticket,current_action=tk3,a3
+   for ordinal in range(3,65):
+    expired=dict(expire,action=current_action['action'],ticketSha=digest(current_ticket),observed=current_action['expires']+1)
+    fn=inbound(EXPIRED,expired,'hit');worker.pump(expired['observed']);self.assertFalse(fn.exists())
+    if ordinal<64:current_ticket,current_action=outbound(TICKET,name('field-ticket/',f'4/{ordinal+1}'),native['ticket'])
+   with j.txn():v=f._row(4);self.assertEqual((v['phase'],v['ticketCount']),('ACTIVE',64));self.assertIsNone(v['activeAction'])
+   self.assertFalse((box/(name('field-ticket/','4/65')+'.permit')).exists())
+   _,proof=outbound(STATUS,name('field-status/','latest'),statuskey);self.assertEqual(proof['phase'],'ACTIVE')
+   # Distinct native unstarted path cannot claim an already active specimen.
+   active_t=expired['observed']+2
+   bad_unstarted=dict(**f._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=active_t,flushTick=active_t,boot=uid(803),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
+   ur,um=wire(UNSTARTED_FLUSH,bad_unstarted,native['flush'])
+   with self.assertRaises(ValueError):scanner._flush(ur,um,active_t)
+   discard=dict(**f._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='DISCARDED',observed=active_t,flushTick=active_t,boot=uid(803),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
+   fr,fm=wire(FLUSH,discard,native['flush']);st=live.stat();stage=dict(scope=scope,boot=discard['boot'],fieldPolicy=FIELD_POLICY,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=active_t,expiresTick=active_t+80,nativeInstallationProofSha=sha(91));sr,sm=wire(FIELD_STAGE,stage,sk)
+   (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',active_t)))))
+   cert=scanner.export(live,Path(directory)/'discard-g4-export',fr,fm,sr,sm,active_t);ar,am0=scanner.issue(cert,active_t);self.assertEqual(f.retire(fr,fm,ar,am0,active_t)['phase'],'RETIRED')
+   # g5 prepared only, no future insert and no actual native removal claimed.
+   t5=active_t+delay;v5=submit_prepare(prepared(5,20,23,24,160,161,t5),t5);self.assertEqual(v5['phase'],'PREPARED')
+   u=dict(**f._doc(v5),preparedSha=v5['preparedSha'],reason='UNSTARTED',observed=t5+1,flushTick=t5+1,boot=uid(804),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
+   ur,um=wire(UNSTARTED_FLUSH,u,native['flush']);stage.update(boot=u['boot'],issuedTick=t5+1,expiresTick=t5+81);sr,sm=wire(FIELD_STAGE,stage,sk)
+   (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',t5+1)))))
+   # Even true no-attempt flag cannot hide a retained saved Pokémon alias.
+   region_path.write_bytes(region([pokemon(UUID(hex=uid(170)),UUID(hex=uid(161)))]));bad5=scanner.export(live,Path(directory)/'unstarted-g5-alias',ur,um,sr,sm,t5+1)
+   with self.assertRaises(ValueError):scanner.issue(bad5,t5+1)
+   region_path.write_bytes(region([ordinary(UUID(hex=uid(170)))]));good5=scanner.export(live,Path(directory)/'unstarted-g5-good',ur,um,sr,sm,t5+1);ar,am0=scanner.issue(good5,t5+1)
+   with self.assertRaises(ValueError):f.retire(ur,um,ar,am0,t5+1) # never convert no-attempt to removal.
+   exports=Path(directory)/'worker-exports';exports.mkdir(mode=0o700)
+   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t5+1,absence=scanner,stage_provider=lambda event,now:(sr,sm),live_root=live,export_root=exports,explicit=True)
+   fn=inbound(UNSTARTED_FLUSH,u,'flush');worker.pump(t5+1);self.assertFalse(fn.exists())
+   with j.txn():self.assertEqual(f._row(5)['terminal'],'FIELD_UNSTARTED_NO_REWARD')
+   with j.txn():self.assertEqual(p.latest_locked(SLOT)['generation'],5);self.assertEqual(p.active_refs_locked(),set())
+   with self.assertRaises(ValueError),j.txn():p.reserve_locked(ORDINARY,SLOT,6,uid(180),uid(181),sha(180),t5+delay)
+   with j.txn():p.reserve_locked(ORDINARY,SLOT,6,uid(180),uid(181),sha(180),t5+1+delay)
    self.assertTrue(bad.exists())
    j.close()
 if __name__=='__main__':unittest.main()

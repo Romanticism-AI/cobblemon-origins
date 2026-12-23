@@ -10,7 +10,7 @@ from uuid import UUID
 from corrected_owner_fence import Plan,DOMAIN,canonical,need,tick,sh,Refused
 from corrected_nine_talent_bridge import CorrectedTalentBridge,strict,valid
 IN='origins/corrected-talent-native-mailbox/1'
-OUT='origins/corrected-talent-worker-frame/1'
+OUT='origins/corrected-talent-worker-frame/2'
 
 def mac(key,domain,raw):return digest(key,(domain+'\0').encode('ascii')+raw,'sha256')
 def packed(key,domain,body):
@@ -37,7 +37,7 @@ class CorrectedTalentWorker:
   keys={*bridge.shared.keys.values(),bridge.shared._coordinator,bridge.native_key,bridge.profile_key}
   new=(ingress,frame_key,proof_key);need(all(type(k)is bytes and len(k)==32 and any(k) and k not in keys for k in new) and len(set(new))==3 and independent is not None,'distinct independent talent keys')
   self.bridge=bridge;self.shared=bridge.shared;self.scope=dict(scope);self.boot=boot;self.ingress=ingress;self.frame_key=frame_key;self.proof_key=proof_key;self.independent=independent
-  self.profiles={};self.intents={};self.frozen={};self.expired={};self.release_watch={};self.seq=0;self.bridge.host=self
+  self.profiles={};self.earned_candidates={};self.intents={};self.frozen={};self.expired={};self.release_watch={};self.seq=0;self.bridge.host=self
  def _profile(self,raw,tag,now):
   v=strict(raw);need(compare_digest(tag,digest(self.bridge.profile_key,canonical(['ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1',v]),'sha256')) and tick(v.get('observed')) and tick(now) and v['observed']<=now<=v['observed']+20 and self.independent.current_selected_profile_matches(v) is True,'unverified current native profile')
   owner=str(UUID(hex=v['actor']));session=str(UUID(hex=v['session']));need(owner!=session and (len(self.profiles)<50 or owner in self.profiles),'current profile roster limit')
@@ -73,6 +73,12 @@ class CorrectedTalentWorker:
  def ingest(self,data,now):
   b=unpack(self.ingress,IN,data);need(set(b)=={'schema','scope','boot','kind','body'} and b['schema']==IN and b['scope']==self.scope and b['boot']==self.boot and tick(now),'wrong boot/tick')
   x=b['body'];kind=b['kind'];need(type(x)is dict,'event shape')
+  if kind=='EARNED_CANDIDATE':
+   need(set(x)=={'profile'} and type(x['profile'])is str and len(x['profile'])<=16384,'earned candidate shape')
+   v=strict(bytes.fromhex(x['profile']));need(set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and tick(v['observed']) and v['observed']<=now<=v['observed']+20 and self.independent.current_selected_profile_matches(v) is True,'not latest independently released earned profile')
+   owner=str(UUID(hex=v['actor']));prior=self.earned_candidates.get(owner)
+   need((prior is None and len(self.earned_candidates)<50) or prior is not None and v['observed']>=prior['observed'] and (v['observed']>prior['observed'] or v==prior),'regressed earned candidate')
+   self.earned_candidates[owner]=v;return
   if kind=='PROFILE':
    need(set(x)=={'profile','marker'},'profile shape');raw,tag=unwire(x['profile']);self._retain_profile(raw,tag,x['marker'],now);return
   if kind=='INTENT':
@@ -132,7 +138,11 @@ class CorrectedTalentWorker:
      m,s=value;settled.append(dict(owner=owner,marker=self.bridge.intent(m),file=s.native_file,receipt=s.receipt))
    except (Refused,ValueError,KeyError):continue
   need(len(cur)<=50 and len(permits)<=100 and len(settled)<=50,'worker roster bound')
-  self.seq+=1;issued=int(time());return packed(self.frame_key,OUT,dict(schema=OUT,scope=self.scope,boot=self.boot,sequence=self.seq,issued=issued,expires=issued+5,current=cur,permits=permits,settled=settled))
+  earned=[]
+  for owner,v in list(self.earned_candidates.items()):
+   if not 0<=now-v['observed']<=20:self.earned_candidates.pop(owner,None);continue
+   if self.independent.current_selected_profile_matches(v) is True:earned.append(v)
+  self.seq+=1;issued=int(time());return packed(self.frame_key,OUT,dict(schema=OUT,scope=self.scope,boot=self.boot,sequence=self.seq,issued=issued,expires=issued+5,current=cur,permits=permits,settled=settled,earned=earned))
  def pump(self,folder,now):
   folder=Path(folder).absolute();a=folder.lstat();need(folder.resolve()==folder and stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700,'private exact worker mailbox')
   if self.seq==0 and (folder/'latest.talent-frame').exists():

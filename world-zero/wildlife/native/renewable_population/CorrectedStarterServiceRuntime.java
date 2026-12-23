@@ -46,6 +46,13 @@ public final class CorrectedStarterServiceRuntime implements AutoCloseable{
   if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null)return false;var p=pending.get(q.plan().owner());if(!matches(p,q,"RESERVED")||p.phase!=Phase.PREFLIGHT||world.method_8510()<p.pre.observed()||world.method_8510()>p.pre.marker().tick()||!fence.installReserved(raw,tag,p.actor))return false;
   p.plan=q.plan();p.phase=Phase.RESERVED;return host.nativeAck()==null||host.nativeAck().reserved(p.actor,q.plan());
  }
+ public boolean proveUnstarted(byte[] raw,byte[] tag){
+  if(!main()||host.nativeAck()==null)return false;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null||!"RESERVED".equals(q.phase())||world.method_8510()<=q.plan().expires())return false;var p=pending.get(q.plan().owner());return matches(p,q,"RESERVED")&&Set.of(Phase.RESERVED,Phase.PREFLIGHT).contains(p.phase)&&host.nativeAck().expiredStarter(p.actor,p.pre,q.plan());
+ }
+ public boolean expireUnstarted(byte[] raw,byte[] tag){
+  if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null||!"EXPIRED".equals(q.phase())||world.method_8510()<q.tick())return false;var p=pending.get(q.plan().owner());if(!matches(p,q,"EXPIRED")||!Set.of(Phase.RESERVED,Phase.PREFLIGHT).contains(p.phase))return false;
+  if(p.phase==Phase.RESERVED){if(!fence.release(raw,tag))return false;}else if(fence.frozen(q.plan().owner()))return false;pending.remove(q.plan().owner());return true;
+ }
  public CorrectedStarterServiceWriter.Ticket start(byte[] raw,byte[] tag)throws Exception{
   if(!main())return null;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null)return null;var p=pending.get(q.plan().owner());if(!matches(p,q,"STARTED")||p.phase!=Phase.RESERVED||world.method_8510()!=p.pre.marker().tick()||!fence.advance(raw,tag)||!fence.startedExactUnclaimed(p.actor,p.plan))return null;
   p.phase=Phase.STARTED;try{p.ticket=writer.begin(p.actor,p.prior,p.pre.marker());if(p.ticket==null){p.phase=Phase.FAILED;return null;}workerTickets.add(p.ticket);p.phase=Phase.WORKER;return p.ticket;}catch(Exception|LinkageError e){p.phase=Phase.FAILED;throw e;}

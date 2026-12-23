@@ -6,7 +6,7 @@ from pathlib import Path
 import hmac,json,os,stat
 from native_stage33_scheduler import canonical,digest,signed,need,hexid,hashid,ticks
 from selected_ordinary_saved_absence import entity_roster,read,region_scan,MAX_REGION,MAX_NBT,_finger,decode,field,_copy_stable,_fsync_dir
-from corrected_field_combat_journal import Journal,FLUSH,ABSENCE,FIELD_POLICY,MODE,SLOT
+from corrected_field_combat_journal import Journal,FLUSH,ABSENCE,UNSTARTED_FLUSH,UNSTARTED_ABSENCE,FIELD_POLICY,MODE,SLOT
 STAGE='ORIGINS-CORRECTED-FIELD-ACTUAL-LIVE-STAGE-V1'
 EXPORT='ORIGINS-CORRECTED-FIELD-ONLINE-ENTITY-EXPORT-V1'
 @dataclass(frozen=True)
@@ -19,8 +19,11 @@ class FieldSavedAbsence:
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in allkeys) and len(set(allkeys))==len(allkeys) and all(digest(k) not in (journal.approval[2],journal.p.approval[2]) for k in allkeys),'independent field stage/export/native keys')
         self.field=journal;self.stage_key=stage_key;self.export_key=export_key
     def _flush(self,raw,tag,now):
-        f=signed(raw,tag,self.field.keys['flush'],FLUSH)
+        d=json.loads(raw)[0];need(d in (FLUSH,UNSTARTED_FLUSH),'foreign field native flush domain')
+        f=signed(raw,tag,self.field.keys['flush'],d)
         with self.field.j.txn():
+            if d==UNSTARTED_FLUSH:
+                self.field._gate(now);self.field._verify_unstarted_locked(self.field._latest(),f,now);return f
             self.field._gate(now);v=self.field._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no retained field removal')
             want=dict(**self.field._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f['reason'],observed=f['observed'],flushTick=f['flushTick'],boot=f['boot'],actualRemoval=True,explicitFlush=True,loadedAbsence=True)
             need(f==want and hexid(f['boot']) not in (self.field.j.scope['world'],self.field.j.scope['deployment'],v['actor'],v['session'],v['lead'],v['entity'],v['pokemon']) and f['reason'] in ('KILLED','DISCARDED') and (f['reason']=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong true-flush field generation boundary')
@@ -63,5 +66,10 @@ class FieldSavedAbsence:
         need(entity_roster(root)==(files,dirs) and _finger(before)==_finger(root.stat()),'actual field export changed during scan')
         # Bind full original flush, export manifest, exact level file and complete entity region scan.
         entity_scan=digest(canonical([EXPORT,digest(x.manifest+x.manifestTag.encode()),m['levelSha256'],m['entityDirectories'],scan,sorted(hexid(f[k]) for k in ('entity','pokemon'))]))
-        v={k:f[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon','boundSha','lastHitSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
-        raw=canonical([ABSENCE,v]);return raw,hmac.digest(self.field.keys['absence'],raw,'sha256').hex()
+        if f['reason']=='UNSTARTED':
+            v={k:f[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon','preparedSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+            raw=canonical([UNSTARTED_ABSENCE,v])
+        else:
+            v={k:f[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon','boundSha','lastHitSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+            raw=canonical([ABSENCE,v])
+        return raw,hmac.digest(self.field.keys['absence'],raw,'sha256').hex()

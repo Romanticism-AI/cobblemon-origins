@@ -59,6 +59,8 @@ public final class CorrectedOriginCompositionUnit implements CorrectedWoodlandRu
     public CorrectedOriginRuntime.SignedReserve startedOrigin(CorrectedOriginNativeObserver.Preflight e,origins.qa.lifecycle.CorrectedOwnerPermit.Plan p){return current()?admission.startedOrigin(e,p):null;}
     public boolean exactPaidFileCurrent(MinecraftServer s,class_3218 w,class_3222 a,CorrectedPaidStarterProof proof){return current()&&starter!=null&&starter.currentPaidExact(a,proof)&&admission.exactPaidFileCurrent(s,w,a,proof);}
     public boolean exactPaidResumeCurrent(MinecraftServer s,class_3218 w,class_3222 a,CorrectedStarterServiceWriter.ResumeProof proof){return current()&&proof!=null&&proof.current(s,w,a)&&admission.exactPaidResumeCurrent(s,w,a,proof);}
+    public boolean exactRespawnRealm(MinecraftServer s,class_3218 w,class_3222 a,int realm){return current()&&admission.exactRespawnRealm(s,w,a,realm);}
+    public boolean submitStarterInput(CorrectedOriginNativeObserver.ServiceInput p){return current()&&admission.submitStarterInput(p);}
    },fence,permit,files,code,originType,common,originObservation,originSave,noEffect);
    if(origin!=null&&starter!=null&&admission instanceof CorrectedOriginPrivateAdmission h&&!CorrectedStarterServiceInput.bind(server,world,h,origin,starter,token,code))throw new IllegalStateException("reviewed native starter service input mount refused");
    if(origin==null||starter==null)throw new IllegalStateException("corrected native ORIGIN/starter arm refused");
@@ -70,5 +72,5 @@ public final class CorrectedOriginCompositionUnit implements CorrectedWoodlandRu
  public void leave(MinecraftServer s,class_3222 a,CorrectedWoodlandRuntimeComposition.Token active){if(s==server&&activated(active))admission.left(s,a,origin,starter,token);}
  public CorrectedOriginRuntime runtime(CorrectedWoodlandRuntimeComposition.Token exact){return activated(exact)?origin:null;}
  public CorrectedStarterServiceRuntime starter(CorrectedWoodlandRuntimeComposition.Token exact){return activated(exact)?starter:null;}
- public void retire(){if(retired)return;retired=true;if(admission instanceof CorrectedOriginPrivateAdmission h&&server!=null)CorrectedStarterServiceInput.unbind(server,h);if(server!=null&&server.method_18854()){if(origin!=null)origin.close();if(starter!=null)starter.close();}origin=null;starter=null;}
+ public void retire(){if(retired)return;retired=true;if(admission instanceof CorrectedOriginPrivateAdmission h&&server!=null){CorrectedStarterServiceInput.unbind(server,h);CorrectedOriginGateAuthority.disarm(server);}if(server!=null&&server.method_18854()){if(origin!=null)origin.close();if(starter!=null)starter.close();}origin=null;starter=null;}
 }

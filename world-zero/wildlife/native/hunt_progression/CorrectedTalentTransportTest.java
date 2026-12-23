@@ -21,7 +21,7 @@ public final class CorrectedTalentTransportTest{
     t=exe.submit(()->new CorrectedTalentTransport(folder,world,sc,new UUID(0,10),nativeThread,key('I'),key('F'),key('Z'),key('V'))).get(2,TimeUnit.SECONDS);
     for(int i=0;i<20&&!t.ready();i++)Thread.sleep(25);
     need(t.ready()&&t.prepared(sc)&&t.permits().isEmpty());var c=t.current(new UUID(0,3));need(c!=null&&c.claim().talentRevision()==0&&c.claim().observed()==(1L<<34)&&"none".equals(c.claim().markerSha()));
-    need(t.current(new UUID(0,99))==null);need(t.profile(new byte[]{'{' , '}'},new byte[32],"none"));
+    need(t.current(new UUID(0,99))==null&&t.earned(new UUID(0,99))==null&&Arrays.equals(t.earned(new UUID(0,3)),Files.readAllBytes(path.resolve("earned.json"))));need(t.profile(new byte[]{'{' , '}'},new byte[32],"none"));
     Path written=null;for(int i=0;i<60&&written==null;i++){try(var ls=Files.list(folder)){written=ls.filter(p->p.getFileName().toString().endsWith(".talent-in")).findFirst().orElse(null);}if(written==null)Thread.sleep(20);}
     need(written!=null);Files.copy(written,path.resolve("java-event"),StandardCopyOption.REPLACE_EXISTING);
    }finally{if(t!=null)t.close();exe.shutdownNow();}

@@ -1,0 +1,4 @@
+Selected exact lines from the observed native log (not complete log); full raw SHA256: bbb7c2f14f0a2099acc326e5f2db5ce6dd6ecce4f0d9a5fd5737102f3124ad77
+[14:29:57] [Server thread/INFO]: ========= 2 GAME TESTS COMPLETE IN 1.009 s ======================
+[14:29:57] [Server thread/INFO]: All 2 required tests passed :)
+[14:29:58] [Server thread/INFO]: Game test server shutting down

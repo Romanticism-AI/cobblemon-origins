@@ -12,6 +12,7 @@ on:
       - 'world-zero/qa/evidence/Dec22-Corrected-Woodland-Flight-Corridors-OFF.json'
       - 'world-zero/qa/evidence/Dec23-Beldum-Hover-Geometry-OFF.json'
       - 'world-zero/qa/evidence/Dec23-Dreepy-Weatherhouse-Hover-Geometry-V2-OFF.json'
+      - 'world-zero/qa/evidence/Dec23-Misdreavus-Rimeveil-Hover-Geometry-OFF.json'
       - '.github/workflows/origins-native-flight-gametest.yml'
 permissions:
   contents: read

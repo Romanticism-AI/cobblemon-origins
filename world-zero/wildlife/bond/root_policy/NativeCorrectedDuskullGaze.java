@@ -60,6 +60,12 @@ final class NativeCorrectedDuskullGaze {
   RootBondPolicy.readExact(roots);
   return new NativeCorrectedDuskullGaze(s,w,p,g,h,l);
  }
+ /** Exact prepared roots/design were read off native thread by the field
+  * source. No root/catalog filesystem access when constructing a cast controller. */
+ static NativeCorrectedDuskullGaze fromFieldPrepared(MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate g,Authority h,CorrectedDuskullFieldSource.Prepared prepared){
+  if(s==null||w==null||p==null||g==null||h==null||prepared==null||!s.method_18854()||w.method_8503()!=s||!g.boundTo(s,w,p)||!prepared.currentThread()||!prepared.ledger().boundWorld(prepared.world()))return null;
+  return new NativeCorrectedDuskullGaze(s,w,p,g,h,prepared.ledger());
+ }
  boolean boundTo(MinecraftServer s,class_3218 w,class_3222 p){return !retired&&server!=null&&server==s&&world==w&&actor==p&&gate.boundTo(s,w,p);}
  private boolean live(int t){return boundTo(server,world,actor)&&server.method_18854()&&server.method_3780()==t&&t<=Integer.MAX_VALUE-360&&actor.method_37908()==world&&actor.method_5805()&&!actor.method_31481()&&actor.field_13987!=null&&actor.field_13987.method_32311()==actor&&actor.field_13974.method_14257()==class_1934.field_9216&&server.method_3760().method_14602(actor.method_5667())==actor;}
  private boolean scope(Scope s,int t){if(!live(t)||s==null||s.bond==null||s.room==null||!s.ghost||!s.same(authority.current(server,world,actor,t))||s.bond.room()!=s.room.generation())return false;var e=gate.selectedBond(t);return e!=null&&e.role()==Role.GUARDIAN&&"F041".equals(e.family())&&e.matches(s.bond,t);}

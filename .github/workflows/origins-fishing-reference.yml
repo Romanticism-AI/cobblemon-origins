@@ -16,6 +16,9 @@ on:
       - 'world-zero/economy/native/workshop/**'
       - 'world-zero/equipment/native/Stage33Gear*.java'
       - 'world-zero/equipment/native/Corrected*.java'
+      - 'world-zero/equipment/stage33_basic_native_index.json'
+      - 'world-zero/qa/native/gametest/OriginsGearGameTest.java'
+      - 'world-zero/qa/native/gametest/run_gear_gametest.py'
       - 'world-zero/wildlife/native/renewable_population/**'
       - 'world-zero/wildlife/native/dungeon_reward/**'
       - 'world-zero/wildlife/corrected-drop-book-153.json'
@@ -89,7 +92,7 @@ concurrency:
 jobs:
   closed-reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -136,6 +139,30 @@ jobs:
             --solo-candidate-jar-out "$RUNNER_TEMP/ORIGINS-Guardian-Combined-Solo-Review-Library-OFF.jar" \
             --solo-candidate-proof-out "$RUNNER_TEMP/Guardian-Combined-Solo-Library-Build.json" \
             | tee "$RUNNER_TEMP/Guardian-Loadout-Typed.txt"
+
+      - name: Execute isolated actual native equipment GameTest from the OFF compile export
+        run: |
+          set -euo pipefail
+          base="$RUNNER_TEMP/origins-fishing-inputs"
+          gametest="$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+          PYTHONPATH=world-zero/qa/native/gametest python3 -B - "$gametest" <<'PY'
+          import sys
+          from pathlib import Path
+          from run_gear_gametest import fetch, URL, GAME_TEST
+          fetch(URL, GAME_TEST, Path(sys.argv[1]))
+          PY
+          python3 -B world-zero/qa/native/gametest/run_gear_gametest.py "$base" "$RUNNER_TEMP/native-gear-gametest" \
+            --compile-reference "$RUNNER_TEMP/compiled-woodland-OFF" --gametest "$gametest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-equipment-GameTest-OFF
+          path: |
+            ${{ runner.temp }}/native-gear-gametest/native-gametest.log
+            ${{ runner.temp }}/native-gear-gametest/gametest.xml
+            ${{ runner.temp }}/native-gear-gametest/receipt.json
+          retention-days: 14
+          if-no-files-found: warn
 
       - uses: actions/upload-artifact@v4
         with:

@@ -17,11 +17,11 @@ import origins.qa.lifecycle.CorrectedOwnerPermit;
 /** Boot-scoped off-thread private mailbox. Immutable HMAC native ingress
  * and independent signed worker frames; no native thread filesystem work. */
 final class CorrectedTalentTransport implements CorrectedTalentHost.Transport {
- static final String IN="origins/corrected-talent-native-mailbox/1",OUT="origins/corrected-talent-worker-frame/1";
+ static final String IN="origins/corrected-talent-native-mailbox/1",OUT="origins/corrected-talent-worker-frame/2";
  private static final Gson GSON=new GsonBuilder().disableHtmlEscaping().create();
  private static final Set<PosixFilePermission> DIR=PosixFilePermissions.fromString("rwx------"),FILE=PosixFilePermissions.fromString("rw-------");
  private record Settled(UUID owner,String marker,String file,String receipt){}
- private record Frame(long sequence,long issued,long expires,Map<UUID,CorrectedNineTalentCombatProof.Signed> current,List<CorrectedTalentHost.Wire> permits,Map<UUID,Settled> settled){}
+ private record Frame(long sequence,long issued,long expires,Map<UUID,CorrectedNineTalentCombatProof.Signed> current,List<CorrectedTalentHost.Wire> permits,Map<UUID,Settled> settled,Map<UUID,byte[]> earned){}
  private final Path folder;private final Object dirKey;private final UserPrincipal user;private final CorrectedNativeOwnerFence.Scope scope;private final UUID boot;private final Thread nativeThread;private final SecretKey ingress,frameKey,common,proofKey;
  private final AtomicReference<Frame> frame=new AtomicReference<>();private final ScheduledThreadPoolExecutor poller=new ScheduledThreadPoolExecutor(1,r->{var t=new Thread(r,"origins-talent-mailbox-read");t.setDaemon(true);return t;});
  private final ThreadPoolExecutor io=new ThreadPoolExecutor(1,1,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(128),r->{var t=new Thread(r,"origins-talent-mailbox-write");t.setDaemon(true);return t;},new ThreadPoolExecutor.AbortPolicy());
@@ -59,6 +59,8 @@ final class CorrectedTalentTransport implements CorrectedTalentHost.Transport {
  private boolean enqueue(String kind,Map<String,Object> body){if(dead)return false;try{
   byte[] raw=event(scope,boot,kind,body);io.execute(()->{try{immutable(signed(IN,raw,ingress));}catch(Exception|LinkageError failure){dead=true;frame.set(null);}});return true;
  }catch(RuntimeException refused){return false;}}
+ boolean earnedCandidate(byte[] raw){return Thread.currentThread()==nativeThread&&raw!=null&&raw.length>0&&raw.length<=8192&&enqueue("EARNED_CANDIDATE",Map.of("profile",HexFormat.of().formatHex(raw)));}
+ byte[] earned(UUID owner){var f=currentFrame();if(Thread.currentThread()!=nativeThread||f==null)return null;var b=f.earned().get(owner);return b==null?null:b.clone();}
  public boolean profile(byte[] profile,byte[] seal,String marker){return Thread.currentThread()==nativeThread&&("none".equals(marker)||CorrectedNineTalentBudget.hash(marker))&&enqueue("PROFILE",Map.of("profile",new TreeMap<>(wire(profile,seal)),"marker",marker));}
  public boolean intent(byte[] marker,byte[] profile,byte[] seal){return Thread.currentThread()==nativeThread&&marker!=null&&marker.length<=8192&&enqueue("INTENT",Map.of("marker",HexFormat.of().formatHex(marker),"profile",new TreeMap<>(wire(profile,seal))));}
  public boolean reserved(CorrectedOwnerPermit.Plan p,byte[] raw,byte[] tag,long observed){var q=CorrectedOwnerPermit.verify(raw,tag,common);return Thread.currentThread()==nativeThread&&q!=null&&q.plan().equals(p)&&q.phase().equals("RESERVED")&&observed>=p.observed()&&observed<=p.expires()&&enqueue("FROZEN",Map.of("permit",new TreeMap<>(wire(raw,tag)),"observed",observed));}
@@ -74,13 +76,19 @@ final class CorrectedTalentTransport implements CorrectedTalentHost.Transport {
  private Frame decode(byte[] signed,long now)throws Exception{
   if(signed.length<33||signed.length>524288)throw new IllegalArgumentException("frame bound");byte[] raw=Arrays.copyOfRange(signed,32,signed.length);if(!MessageDigest.isEqual(Arrays.copyOf(signed,32),mac(OUT,raw,frameKey)))throw new IllegalArgumentException("bad worker signature");
   var o=JsonParser.parseString(new String(raw,StandardCharsets.US_ASCII)).getAsJsonObject();var sorted=new TreeMap<String,JsonElement>();o.entrySet().forEach(e->sorted.put(e.getKey(),e.getValue()));
-  if(!Arrays.equals(raw,canonical(sorted))||!o.keySet().equals(Set.of("schema","scope","boot","sequence","issued","expires","current","permits","settled"))||!OUT.equals(str(o,"schema"))||!boot.toString().equals(str(o,"boot"))||!GSON.toJsonTree(scope(scope)).equals(o.get("scope")))throw new IllegalArgumentException("wrong worker frame scope");
+  if(!Arrays.equals(raw,canonical(sorted))||!o.keySet().equals(Set.of("schema","scope","boot","sequence","issued","expires","current","permits","settled","earned"))||!OUT.equals(str(o,"schema"))||!boot.toString().equals(str(o,"boot"))||!GSON.toJsonTree(scope(scope)).equals(o.get("scope")))throw new IllegalArgumentException("wrong worker frame scope");
   long seq=num(o,"sequence"),issued=num(o,"issued"),expires=num(o,"expires");if(seq<1||issued>now||expires<now||expires-issued!=5)throw new IllegalArgumentException("stale frame");
-  var c=new HashMap<UUID,CorrectedNineTalentCombatProof.Signed>();var p=new ArrayList<CorrectedTalentHost.Wire>();var d=new HashMap<UUID,Settled>();var ids=new HashSet<UUID>();
+  var c=new HashMap<UUID,CorrectedNineTalentCombatProof.Signed>();var p=new ArrayList<CorrectedTalentHost.Wire>();var d=new HashMap<UUID,Settled>();var ids=new HashSet<UUID>();var earned=new HashMap<UUID,byte[]>();
   for(var x:o.getAsJsonArray("current")){var wire=row(x.getAsJsonObject());var claim=GSON.fromJson(new String(wire.raw(),StandardCharsets.US_ASCII),CorrectedNineTalentCombatProof.Claim.class);var value=new CorrectedNineTalentCombatProof.Signed(claim,wire.seal());if(!Arrays.equals(wire.raw(),CorrectedNineTalentCombatProof.canonical(claim))||!inScope(claim)||!CorrectedNineTalentCombatProof.verify(value,claim,proofKey)||c.size()>=50||c.putIfAbsent(claim.owner(),value)!=null)throw new IllegalArgumentException("bad signed talent proof");}
   for(var x:o.getAsJsonArray("permits")){var wire=row(x.getAsJsonObject());var v=CorrectedOwnerPermit.verify(wire.raw(),wire.seal(),common);if(v==null||!inScope(v.plan())||p.size()>=100||!ids.add(v.plan().nonce()))throw new IllegalArgumentException("foreign or duplicate permit");p.add(wire);}
   for(var x:o.getAsJsonArray("settled")){var v=x.getAsJsonObject();if(!v.keySet().equals(Set.of("owner","marker","file","receipt")))throw new IllegalArgumentException("settled shape");var r=new Settled(UUID.fromString(str(v,"owner")),str(v,"marker"),str(v,"file"),str(v,"receipt"));if(!CorrectedNineTalentBudget.hash(r.marker())||!CorrectedNineTalentBudget.hash(r.file())||!CorrectedNineTalentBudget.hash(r.receipt())||d.size()>=50||d.putIfAbsent(r.owner(),r)!=null)throw new IllegalArgumentException("bad settled record");}
-  return new Frame(seq,issued,expires,Map.copyOf(c),List.copyOf(p),Map.copyOf(d));
+  for(var e:o.getAsJsonArray("earned")){
+   var v=e.getAsJsonObject();if(!v.keySet().equals(Set.of("scope","actor","session","realm","role","characterLevel","xp","profileRevision","phase","observed","nativeProfileSha","playerFileSha")))throw new IllegalArgumentException("earned shape");
+   var sc=v.getAsJsonObject("scope");String who=str(v,"actor");if(!who.matches("[a-f0-9]{32}")||!str(v,"session").matches("[a-f0-9]{32}")||!str(sc,"world").equals(scope.world().toString().replace("-",""))||!str(sc,"deployment").equals(scope.deployment().toString().replace("-",""))||!str(sc,"stage").equals(scope.stage())||!str(sc,"archive").equals(scope.geometry())||!str(sc,"packset").equals(scope.packset())||!CorrectedNineTalentBudget.hash(str(v,"nativeProfileSha"))||!CorrectedNineTalentBudget.hash(str(v,"playerFileSha"))||earned.size()>=50)throw new IllegalArgumentException("foreign earned candidate");
+   var id=UUID.fromString(who.substring(0,8)+"-"+who.substring(8,12)+"-"+who.substring(12,16)+"-"+who.substring(16,20)+"-"+who.substring(20));var order=new TreeMap<String,JsonElement>();v.entrySet().forEach(x->order.put(x.getKey(),x.getValue()));
+   if(earned.putIfAbsent(id,canonical(order))!=null)throw new IllegalArgumentException("duplicate earned candidate");
+  }
+  return new Frame(seq,issued,expires,Map.copyOf(c),List.copyOf(p),Map.copyOf(d),Map.copyOf(earned));
  }
  private void refresh(){if(dead)return;try{
   var f=decode(read(folder.resolve("latest.talent-frame"),524288),Instant.now().getEpochSecond());var old=frame.get();if(old==null||f.sequence()>old.sequence()&&f.issued()>=old.issued())frame.set(f);

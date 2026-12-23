@@ -35,6 +35,15 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    default void observed(Observation exact){}
    default boolean exactPaidFileCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedPaidStarterProof proof){return false;}
    default boolean exactPaidResumeCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedStarterServiceWriter.ResumeProof proof){return false;}
+   default boolean exactRespawnRealm(MinecraftServer s,class_3218 w,class_3222 actor,int realm){return false;}
+   default boolean submitStarterInput(ServiceInput exact){return false;}
+ }
+ /** Opaque actual stock menu Apply materials input; old function payment
+  * remains blocked, a separately reviewed native starter preview may queue. */
+ public static final class ServiceInput{
+  private final class_3222 actor;private final class_7822 session;private final int realm;private final long tick;
+  private ServiceInput(class_3222 a,class_7822 s,int r,long t){actor=a;session=s;realm=r;tick=t;}
+  public class_3222 actor(){return actor;}public UUID session(){return session.comp_1085();}public int realm(){return realm;}public long tick(){return tick;}
  }
  public static final class Preflight{
   private final CorrectedOriginMarker before,expected;private final class_3222 actor;private final class_7822 session;private final long observed;
@@ -91,7 +100,7 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    long t=x.world.method_8510();if(x.top!=null||!x.current(t)){x.pending.clear();x.poisoned.clear();x.top=null;return;}x.top=id;x.topTick=t;x.pending.clear();x.poisoned.clear();
  }
  static boolean protectedFunction(String id){
-  return id!=null&&(id.matches("origins_canonical_arrival:choose/(articuno|zapdos|moltres)")||(id.equals("origins_canonical_class:input")||id.matches("origins_canonical_class:adopt/[1-5]"))||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_tool_issue:issue/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:(mouth|field|finish|cancel)/(articuno|zapdos|moltres)"));
+  return id!=null&&(id.matches("origins_canonical_arrival:(choose|respawn)/(articuno|zapdos|moltres)")||(id.equals("origins_canonical_class:input")||id.matches("origins_canonical_class:adopt/[1-5]"))||id.matches("origins_canonical_talents:choose/(2|4|7|10)/[ab]")||id.matches("origins_canonical_tool_issue:issue/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:(start|mouth|field|finish|cancel)/(articuno|zapdos|moltres)")||id.matches("origins_canonical_contract:onboarding/(articuno|zapdos|moltres)/[1-3]"));
  }
  public static boolean withholdNested(class_8868<?> f,class_8839<?> source){
   if(f==null||!(source instanceof class_2168 cmd))return false;var x=active(cmd.method_9211());String id=f.comp_1994().toString();
@@ -102,7 +111,23 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
   // Old stock starter finish pays inventory and score directly. It cannot be
   // used in corrected scope until the distinct actual corrected paid writer
   // exists. Cancellation after durable MOUTH/FIELD would regress signed progress.
-  if(id.startsWith("origins_canonical_contract:finish/"))return true;
+  if(id.startsWith("origins_canonical_contract:finish/")){
+   try{int realm=realm(id.substring(id.lastIndexOf('/')+1));var prior=x.durable(a);var sess=a.method_45163();
+    if(realm!=0&&SERVICE.equals(x.top)&&x.current(x.topTick)&&prior!=null&&"FIELD".equals(prior.phase())&&prior.realm()==realm&&score(x.world.method_8428(),a,"owxw_contract")==3&&x.at(a,HOME.get(realm-1),.9)&&FiftyRegionalAdmission.actor(x.server,x.world,a,sess,(class_2535)x.connection.get(a.field_13987))&&x.host.submitStarterInput(new ServiceInput(a,sess,realm,x.topTick)))a.method_7353(class_2561.method_43470("Hold position while the repair service is recorded."),true);
+   }catch(Exception|LinkageError denied){/* stock payment remains denied */}
+   return true;
+  }
+  if(id.startsWith("origins_canonical_contract:onboarding/")){
+   var pieces=id.split("/");if(pieces.length!=3||pieces[2].equals("3")||!SERVICE.equals(x.top)||!x.current(x.topTick))return true;
+   var p=x.pending.get(a.method_5667());return p==null||p.actor()!=a||p.realm()!=realm(pieces[1])||!(pieces[2].equals("1")?p.phase().equals("MOUTH"):p.phase().equals("FIELD"))||!x.host.retainsBefore(p.preflight());
+  }
+  if(id.startsWith("origins_canonical_contract:start/")){
+   int realm=realm(id.substring(id.lastIndexOf('/')+1));var p=x.durable(a);
+   return realm==0||p==null||!"CLASS".equals(p.phase())||p.realm()!=realm||!SERVICE.equals(x.top)||!x.current(x.topTick)||!x.at(a,HOME.get(realm-1),.9);
+  }
+  if(id.startsWith("origins_canonical_arrival:respawn/")){
+   int realm=realm(id.substring(id.lastIndexOf('/')+1));return realm==0||!ARRIVAL.equals(x.top)||!x.current(x.topTick)||!x.host.exactRespawnRealm(x.server,x.world,a,realm);
+  }
   if(id.startsWith("origins_canonical_contract:cancel/")){
    var p=x.durable(a);return x.routeIngress.containsKey(a.method_5667())||x.classIngress.containsKey(a.method_5667())||p==null||!p.phase().equals("CLASS")||!x.current(x.topTick)||!x.top.equals(SERVICE);
   }

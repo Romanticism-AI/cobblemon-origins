@@ -1903,11 +1903,23 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             exact_roots=root/'corrected-exact-roots.tsv'
             subprocess.run([sys.executable,'-B',str(bonds/'root_policy'/'generate_corrected_exact_roots.py'),'--out',str(exact_roots)],cwd=root,check=True,timeout=20,capture_output=True,text=True)
             corrected_combat_roster=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatRosterTest',str(exact_roots)],cwd=root,text=True,timeout=25).strip()
-            if '221 candidate typed routes, 73/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
+            if '223 candidate typed routes, 75/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
             warrior_transform['correctedCombatRosterOffline']=corrected_combat_roster
             for name,klass in (('correctedFieldProfileOffline','CorrectedFieldProfileSourceTest'),('correctedAronOffline','CorrectedAronNativeTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.'+klass],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedHunterV2Offline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedHunterV2NativeTest',str(bonds/'root_policy'/'corrected_hunter_v2-balance-review.json'),str(bonds/'root_policy'/'corrected_combat_base_curve_v2.tsv')],cwd=root,text=True,timeout=30).strip()
+            if canonical_catalog is not None:
+                warrior_transform['correctedDuskullFieldPrepOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedDuskullFieldPreparationTest',str(exact_roots),str(Path(canonical_catalog).resolve(strict=True))],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedDropHardCapacityOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.wilddrops.CorrectedDropHostCapacityTest'],cwd=root,text=True,timeout=30).strip()
             runtime_dir=HERE.parents[2]/'runtime'
+            origin_fixture=root/'origin-control-fixture'
+            subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_origin_worker_loop.py')],cwd=root,env={**os.environ,'ORIGIN_WORKER_CONTROL_FIXTURE':str(origin_fixture)},check=True,timeout=45)
+            subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_origin_worker.py')],cwd=root,check=True,timeout=45)
+            warrior_transform['correctedOriginGateProfileOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedOriginProfileTest'],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedOriginWorkerFrameOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedOriginWorkerControlFixtureTest',str(origin_fixture)],cwd=root,text=True,timeout=20).strip()
+            subprocess.run([sys.executable,'-B',str(HERE.parents[2]/'encounters'/'test_selected_hunt_xp.py'),'Test.test_shared_corrected_whole_terminal_ingress'],cwd=root,check=True,timeout=45)
+            warrior_transform['correctedEarnedLatestJournalOffline']='Actual shared corrected XP fixture latest-profile and changed revision/refusals passed; no native player'
+
             owner_fixture=root/'owner-cache-fixture';owner_mailbox=root/'owner-cache-private'/'frame';world_fixture=root/'owner-cache-world';world_fixture.mkdir()
             subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_owner_cache.py')],cwd=root,env={**os.environ,'ORIGINS_CORRECTED_OWNER_CACHE_FIXTURE':str(owner_fixture),'ORIGINS_CORRECTED_OWNER_CACHE_MAILBOX':str(owner_mailbox)},check=True,timeout=30)
             warrior_transform['correctedOwnerCacheOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedOwnerCoordinatorCacheTest',str(owner_fixture),str(owner_mailbox),str(world_fixture)],cwd=root,text=True,timeout=25).strip()

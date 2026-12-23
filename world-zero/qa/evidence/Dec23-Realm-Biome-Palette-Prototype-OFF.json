@@ -1,0 +1,358 @@
+{
+  "actualStockBiomeDefinitions": {
+    "badlands": {
+      "baseGrassRGB": [
+        144,
+        129,
+        77
+      ],
+      "birchFixedRGB": [
+        128,
+        167,
+        85
+      ],
+      "definitionSha": "373aa165aeada618c912ae54a2e22224a0a8efab9145b29f035f9c9fb18fe95c",
+      "downfall": 0.0,
+      "foliageRGB": [
+        158,
+        129,
+        77
+      ],
+      "grassModifier": "none",
+      "precipitation": false,
+      "spawnGroups": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:armadillo"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "spruceFixedRGB": [
+        97,
+        153,
+        97
+      ],
+      "temperature": 2.0,
+      "waterFogRGB": [
+        5,
+        5,
+        51
+      ],
+      "waterRGB": [
+        63,
+        118,
+        228
+      ],
+      "weatherAndSpawnsMustRemainDisabledForReview": true
+    },
+    "plains": {
+      "baseGrassRGB": [
+        145,
+        189,
+        89
+      ],
+      "birchFixedRGB": [
+        128,
+        167,
+        85
+      ],
+      "definitionSha": "aac994b2d16d30c0a2fb9145dba9720c07a86fbe36cb0ad337563c1ee94d4351",
+      "downfall": 0.4,
+      "foliageRGB": [
+        119,
+        171,
+        47
+      ],
+      "grassModifier": "none",
+      "precipitation": true,
+      "spawnGroups": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:horse",
+          "minecraft:donkey"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "spruceFixedRGB": [
+        97,
+        153,
+        97
+      ],
+      "temperature": 0.8,
+      "waterFogRGB": [
+        5,
+        5,
+        51
+      ],
+      "waterRGB": [
+        63,
+        118,
+        228
+      ],
+      "weatherAndSpawnsMustRemainDisabledForReview": true
+    },
+    "snowy_taiga": {
+      "baseGrassRGB": [
+        128,
+        180,
+        151
+      ],
+      "birchFixedRGB": [
+        128,
+        167,
+        85
+      ],
+      "definitionSha": "899eb59aa770491ef0935307d9d8579aefa244c63dbe8519fa18bfb31d81653f",
+      "downfall": 0.4,
+      "foliageRGB": [
+        96,
+        161,
+        123
+      ],
+      "grassModifier": "none",
+      "precipitation": true,
+      "spawnGroups": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:wolf",
+          "minecraft:rabbit",
+          "minecraft:fox"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "spruceFixedRGB": [
+        97,
+        153,
+        97
+      ],
+      "temperature": -0.5,
+      "waterFogRGB": [
+        5,
+        5,
+        51
+      ],
+      "waterRGB": [
+        61,
+        87,
+        214
+      ],
+      "weatherAndSpawnsMustRemainDisabledForReview": true
+    },
+    "swamp": {
+      "baseGrassRGB": [
+        106,
+        196,
+        78
+      ],
+      "birchFixedRGB": [
+        128,
+        167,
+        85
+      ],
+      "definitionSha": "f19a5ef4d49550bac51dc7b50acc13b9897889e6f9080574afb17a2f1d2f5d7d",
+      "downfall": 0.9,
+      "foliageRGB": [
+        106,
+        112,
+        57
+      ],
+      "grassModifier": "swamp",
+      "precipitation": true,
+      "spawnGroups": {
+        "ambient": [
+          "minecraft:bat"
+        ],
+        "axolotls": [],
+        "creature": [
+          "minecraft:sheep",
+          "minecraft:pig",
+          "minecraft:chicken",
+          "minecraft:cow",
+          "minecraft:frog"
+        ],
+        "misc": [],
+        "monster": [
+          "minecraft:spider",
+          "minecraft:zombie",
+          "minecraft:zombie_villager",
+          "minecraft:skeleton",
+          "minecraft:creeper",
+          "minecraft:slime",
+          "minecraft:enderman",
+          "minecraft:witch",
+          "minecraft:slime",
+          "minecraft:bogged"
+        ],
+        "underground_water_creature": [
+          "minecraft:glow_squid"
+        ],
+        "water_ambient": [],
+        "water_creature": []
+      },
+      "spruceFixedRGB": [
+        97,
+        153,
+        97
+      ],
+      "temperature": 0.8,
+      "waterFogRGB": [
+        35,
+        35,
+        23
+      ],
+      "waterRGB": [
+        97,
+        123,
+        100
+      ],
+      "weatherAndSpawnsMustRemainDisabledForReview": true
+    }
+  },
+  "allOtherPacketsByteExact": true,
+  "archive": "b6367b9f13d78794a75a51db434ed217fc5e047668ee7b603481a49c42dc2f70",
+  "base": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "exactRawBlocksInChangedPackets": 8755,
+  "exactSourceWaterInChangedPackets": 109,
+  "nativeChunkAndWorldBlockCensusUnchanged": true,
+  "nativeChunksChanged": 3,
+  "nativeHeightmapsAndEntitiesExact": true,
+  "nativeRouteGeometryUnchanged": true,
+  "nativeSectionsChanged": 6,
+  "nativeSpawnApproved": false,
+  "note": "Three exact existing section palettes only. Missing/empty sections remain default; no extrapolation to chunk neighbors, per-quart transitions or full map. Snow/freeze, swamp spawning/grass modifier, and badlands rain suppression require actual runtime controls and wider native QA.",
+  "realmScopes": {
+    "Articuno": {
+      "allNonBiomeNbtExact": true,
+      "biome": "snowy_taiga",
+      "chunk": [
+        -78,
+        -32
+      ],
+      "definitionSha": "899eb59aa770491ef0935307d9d8579aefa244c63dbe8519fa18bfb31d81653f",
+      "existingSections": 2,
+      "landmark": "Frostpine Erratic Teeth",
+      "newBiome": "minecraft:snowy_taiga",
+      "newChunkRawSha": "dc8870bcdf22eb43ef541a53d607520e155c25cb5afce0b33cc9e0a41bc2c074",
+      "oldBiome": "minecraft:plains",
+      "oldChunkRawSha": "06a53b33deb347178c606aad55e150686b616dd860494892c0bceb08b0f99d8c",
+      "onlyExistingSections": true,
+      "packetIndex": 18,
+      "quartBiomeCellsChanged": 128,
+      "rawBlocksExact": 2245,
+      "region": "region/r.-3.-1.mca",
+      "runtimeWeatherAndSpawnsEnabled": false,
+      "waterCellsExact": 0
+    },
+    "Moltres": {
+      "allNonBiomeNbtExact": true,
+      "biome": "badlands",
+      "chunk": [
+        -52,
+        47
+      ],
+      "definitionSha": "373aa165aeada618c912ae54a2e22224a0a8efab9145b29f035f9c9fb18fe95c",
+      "existingSections": 2,
+      "landmark": "Outwash Basalt Shoulder",
+      "newBiome": "minecraft:badlands",
+      "newChunkRawSha": "a5d825c0ad0649ec0d827971e37b87fbe97c6363da6df342d035f5f5bc64b144",
+      "oldBiome": "minecraft:plains",
+      "oldChunkRawSha": "af6edba5517fbf1717a7b02daf8a21d8122de349ce7588832b0b2cd26375de7d",
+      "onlyExistingSections": true,
+      "packetIndex": 492,
+      "quartBiomeCellsChanged": 128,
+      "rawBlocksExact": 2816,
+      "region": "region/r.-2.1.mca",
+      "runtimeWeatherAndSpawnsEnabled": false,
+      "waterCellsExact": 0
+    },
+    "Zapdos": {
+      "allNonBiomeNbtExact": true,
+      "biome": "swamp",
+      "chunk": [
+        80,
+        29
+      ],
+      "definitionSha": "f19a5ef4d49550bac51dc7b50acc13b9897889e6f9080574afb17a2f1d2f5d7d",
+      "existingSections": 2,
+      "landmark": "Reedlock Sedge Backswale",
+      "newBiome": "minecraft:swamp",
+      "newChunkRawSha": "89ebd3a93d8a2a0963c9ae5531d7ce4cb291b82546bd59cdce948acd41d21232",
+      "oldBiome": "minecraft:plains",
+      "oldChunkRawSha": "80a3c22f1bcf2addbe9029b645e4f90ae082f0279cd6c8e6d83b2a521154bf72",
+      "onlyExistingSections": true,
+      "packetIndex": 944,
+      "quartBiomeCellsChanged": 128,
+      "rawBlocksExact": 3694,
+      "region": "region/r.2.0.mca",
+      "runtimeWeatherAndSpawnsEnabled": false,
+      "waterCellsExact": 109
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/realm-biome-palette-prototype/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false,
+  "weatherApproved": false
+}

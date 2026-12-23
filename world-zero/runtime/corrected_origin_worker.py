@@ -22,7 +22,7 @@ class CorrectedOriginWorker:
     def ingest_ack(self,raw,tag):
         a=auth(raw,tag,self.key,ACK)
         need(set(a)=={"scope","boot","owner","session","phase","intent","nonce","tick","fresh"}
-             and a["scope"]==self.origin.scope and a["boot"]==self.boot and a["phase"] in ("ADMISSION","PREFLIGHT","RESERVED","READBACK")
+             and a["scope"]==self.origin.scope and a["boot"]==self.boot and a["phase"] in ("ADMISSION","PREFLIGHT","RESERVED","READBACK","UNSTARTED")
              and tick(a["tick"]) and type(a["fresh"])is bool,"wrong native ACK")
         owner=str(UUID(a["owner"]));session=str(UUID(a["session"]));need(UUID(owner).hex==a["owner"] and UUID(session).hex==a["session"] and owner!=session,"wrong native identity")
         need(type(a["intent"])is str and len(a["intent"])==64 and all(c in "0123456789abcdef" for c in a["intent"]),"wrong intent")
@@ -37,6 +37,9 @@ class CorrectedOriginWorker:
     def current_authenticated(self,p,now):
         return self._exact(p,"PREFLIGHT",now) is not None or self._exact(p,"RESERVED",now) is not None
     def exclusive_native_freeze(self,p,now):return self._exact(p,"RESERVED",now) is not None
+    def no_native_dispatch(self,p):
+        a=self.current.get((p.owner,"UNSTARTED",p.intent))
+        return a is not None and a["session"]==UUID(p.session).hex and a["nonce"]==UUID(p.nonce).hex and a["tick"]>p.expires
     def exact_native_preflight(self,m,p,now):
         a=self._exact(p,"PREFLIGHT",now)
         return a is not None and hashraw(canonical(m))==p.intent and (m["phase"]!="HOME" or a["fresh"] and any(r["owner"]==p.owner and r["session"]==p.session and r["fresh"] for r in self.admission_rows(now)))
@@ -118,7 +121,16 @@ class CorrectedOriginWorker:
                         if self.origin.durable_lane_commit(proof) and self.origin._row(old)[6] is None:continue
                     empty_history=False;break
             fresh=a["fresh"] and head is None and empty_history and (outstanding is None or home_pending)
-            row=dict(owner=owner,session=str(UUID(a["session"])),fresh=fresh,origin=None,service=None,custody=[],permits=[])
+            self.s._cache_head_verify()
+            all_ops=self.s.db.execute("SELECT plan,state FROM owner_operation WHERE owner=? ORDER BY revision",(owner,)).fetchall()
+            settled_revisions=[];no_talent=True
+            for old_raw,old_state in all_ops:
+                old_body=json.loads(old_raw);old_body.pop("schema");old_plan=Plan(**old_body);self.s._cache_verify(old_plan)
+                if old_state=="settled":settled_revisions.append(old_plan.revision)
+                if old_plan.lane=="TALENT":no_talent=False
+            continuity=settled_revisions==list(range(1,(head_revision[0] if head_revision else 0)+1))
+            no_talent=no_talent and continuity and (outstanding is None or outstanding[0].lane!="TALENT")
+            row=dict(owner=owner,session=str(UUID(a["session"])),fresh=fresh,origin=None,guardianClass=None,emptyTalent=no_talent,service=None,custody=[],permits=[])
             for lane in ("ORIGIN","FIELD_USE"):
                 q=self.s.db.execute("SELECT plan,state FROM owner_operation WHERE owner=? AND lane=? ORDER BY revision DESC LIMIT 1",(owner,lane)).fetchone()
                 if q:
@@ -129,6 +141,14 @@ class CorrectedOriginWorker:
             if head:
                 r=self.s.db.execute("SELECT o.plan FROM corrected_origin_v1 o JOIN owner_operation x ON o.nonce=x.nonce WHERE o.owner=? AND x.state='settled' AND o.receipt IS NOT NULL ORDER BY x.revision DESC LIMIT 1",(owner,)).fetchone()
                 b=json.loads(r[0]);b.pop("schema");p=Plan(**b);raw,tag=self.origin.recover(p);row["origin"]=wire(raw,tag)
+                if head["role"]==6:
+                    previous=None;guardian=None
+                    for v, in self.s.db.execute("SELECT o.plan FROM corrected_origin_v1 o JOIN owner_operation x ON o.nonce=x.nonce WHERE o.owner=? AND x.state='settled' AND o.receipt IS NOT NULL ORDER BY x.revision",(owner,)):
+                        b=json.loads(v);b.pop("schema");q=Plan(**b);rr,tt=self.origin.recover(q);m=self.origin.marker(auth(rr,tt,self.origin.save_key,DURABLE)["marker"]);self.origin._lineage(m,previous)
+                        if m["phase"]=="CLASS" and m["role"]==6:guardian=wire(rr,tt)
+                        previous=m
+                    need(previous==head,"changed full actual Guardian origin lineage")
+                    row["guardianClass"]=guardian
             r=self.s.db.execute("SELECT plan FROM corrected_starter_service_v1 WHERE owner=?",(owner,)).fetchone()
             if r:
                 b=json.loads(r[0]);b.pop("schema");p=Plan(**b);stored=self.starter._row(p)
@@ -151,7 +171,7 @@ class CorrectedOriginWorker:
         return sorted(rows,key=lambda row:row["owner"])
     def control(self,sequence,now,frame_key):
         from time import time
-        need(type(sequence)is int and sequence>0 and tick(now) and type(frame_key)is bytes and len(frame_key)==32 and any(frame_key) and frame_key not in {self.key,self.s._coordinator,self.origin.observe_key,self.origin.save_key,self.starter.preview_key,self.starter.custody_key,self.starter.paid_key,*self.s.keys.values()},"independent control key")
+        need(type(sequence)is int and sequence>0 and tick(now) and type(frame_key)is bytes and len(frame_key)==32 and any(frame_key) and frame_key not in {self.key,self.s._coordinator,self.origin.observe_key,self.origin.save_key,self.origin.no_effect_key,self.origin.resume_key,self.starter.preview_key,self.starter.custody_key,self.starter.paid_key,*self.s.keys.values()},"independent control key")
         issued=int(time())
         raw=canonical(dict(schema="origins/corrected-origin-worker-control/1",scope=self.origin.scope,boot=self.boot,sequence=sequence,issued=issued,expires=issued+5,tick=now,rows=self.admission_rows(now)))
         return raw,digest(frame_key,raw,"sha256")

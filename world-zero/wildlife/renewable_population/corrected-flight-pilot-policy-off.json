@@ -1,0 +1,18 @@
+{
+  "schema": "origins/controlled-flight-pilot-review/1",
+  "mode": "controlled-flight-review-v1",
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "basePhysicalPolicy": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "corridorCorpus": "5dd1a5520ba17fb51498bfdbd978ddc6f0b987c04f27343dae261a0f5ee0c5ad",
+  "slot": "rushwater-flats/bed-01",
+  "family": "F059",
+  "species": "cobblemon:spearow",
+  "level": 2,
+  "startMilli": [933500, 70000, 569500],
+  "circuitMoves": 107,
+  "nativeActivation": false,
+  "captureApproved": false,
+  "battleApproved": false,
+  "rewardApproved": false,
+  "productionApproval": false
+}

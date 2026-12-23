@@ -34,7 +34,7 @@ public final class CorrectedFieldCombatMailbox implements CorrectedFieldCombatHo
  private static byte[] wire(JsonElement v){return CorrectedCaptureBallFingerprint.canonical(v).getBytes(StandardCharsets.US_ASCII);}
  private static String serial(String s){try{return ModeCaptureSpawnProof.serial(s.getBytes(StandardCharsets.US_ASCII));}catch(Exception ex){throw new IllegalStateException(ex);}}
  private static String sha(byte[] b){try{return ModeCaptureSpawnProof.serial(b);}catch(Exception ex){throw new IllegalStateException(ex);}}
- private SecretKey nativeKey(String domain){return switch(domain){case CorrectedFieldCombatHost.PREPARED->keys.prepared();case CorrectedFieldCombatHost.BOUND->keys.bound();case CorrectedFieldCombatHost.HIT,CorrectedFieldCombatHost.EXPIRED->keys.hit();case CorrectedFieldCombatHost.FLUSH->keys.flush();default->null;};}
+ private SecretKey nativeKey(String domain){return switch(domain){case CorrectedFieldCombatHost.PREPARED->keys.prepared();case CorrectedFieldCombatHost.BOUND->keys.bound();case CorrectedFieldCombatHost.HIT,CorrectedFieldCombatHost.EXPIRED->keys.hit();case CorrectedFieldCombatHost.FLUSH,CorrectedFieldCombatHost.UNSTARTED_FLUSH->keys.flush();default->null;};}
  private static Long number(JsonObject b,String k){return b.has(k)&&!b.get(k).isJsonNull()?b.get(k).getAsLong():null;}
  private static String string(JsonObject b,String k){return b.has(k)&&!b.get(k).isJsonNull()?b.get(k).getAsString():null;}
  private boolean game(){return !closed&&Thread.currentThread()==game;}
@@ -76,6 +76,7 @@ public final class CorrectedFieldCombatMailbox implements CorrectedFieldCombatHo
  public CorrectedFieldCombatHost.Signed ticket(long generation,String boundSha,int ordinal,long now){if(!game()||generation<1||ordinal<1||ordinal>64||!FiftyRegionalAdmission.digest(boundSha))return null;return permit(serial("field-ticket/"+generation+"/"+ordinal),CorrectedFieldCombatHost.TICKET,keys.ticket());}
  public CorrectedFieldCombatHost.TerminalState durableTerminal(long generation,String reason,long now){
   var v=currentStatus(now);if(v==null||v.generation==null||v.generation!=generation)return null;boolean lethal="TERMINAL_PENDING".equals(v.phase)&&"FIELD_LETHAL_NO_REWARD".equals(v.terminal);
+  if("UNSTARTED".equals(reason)&&Set.of("PREPARED","INSERTING").contains(v.phase)&&v.boundSha==null&&v.lastHitSha==null)return new CorrectedFieldCombatHost.TerminalState(null,null,false);
   if("KILLED".equals(reason)&&lethal)return new CorrectedFieldCombatHost.TerminalState(v.boundSha,v.lastHitSha,true);
   if("DISCARDED".equals(reason)&&Set.of("INSERTING","ACTIVE","ACTION_ISSUED").contains(v.phase))return new CorrectedFieldCombatHost.TerminalState(v.boundSha,v.lastHitSha,false);return null;
  }

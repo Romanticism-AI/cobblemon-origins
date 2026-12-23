@@ -24,6 +24,7 @@ final class CorrectedTalentHost implements CorrectedCharacterTalentUnit.Host,Cor
   boolean ready(CorrectedWoodlandRuntimeComposition.Token active);
   void join(class_3222 p);void leave(class_3222 p);void tick();void retire();
   Profile exact(class_3218 w,class_3222 p);
+  default CorrectedNineTalentMenu.View earlyView(class_3218 w,class_3222 p){return null;}
   boolean legacyWritersOff(class_3218 w,class_3222 p);
  }
  interface Transport {
@@ -81,6 +82,7 @@ final class CorrectedTalentHost implements CorrectedCharacterTalentUnit.Host,Cor
  public boolean historicalTalentAttachmentAbsent(class_3218 w,class_3222 p){return actor(w,p)&&((AttachmentTarget)p).getAttached(old)==null;}
  public boolean legacyWritersOff(class_3218 w,class_3222 p){return historicalTalentAttachmentAbsent(w,p)&&profiles.legacyWritersOff(w,p)&&profiles.legacyTalentWriterOff(w,p);}
  public boolean legacyTalentWriterOff(class_3218 w,class_3222 p){return legacyWritersOff(w,p);}
+ public CorrectedNineTalentMenu.View earlyView(class_3218 w,class_3222 p){return actor(w,p)&&!fence.frozen(p.method_5667())?profiles.earlyView(w,p):null;}
  public FiftyCurrentHuntProfileProof exactProfile(class_3218 w,class_3222 p){if(!legacyWritersOff(w,p))return null;var v=profiles.exact(w,p);return v==null?null:FiftyCurrentHuntProfileProof.observe(w,p,v.durable(),v.mirror(),profile,profiles);}
  public CorrectedNineTalentCombatProof.Signed current(class_3218 w,class_3222 p,FiftyHuntXpPersistentProfile exact,CorrectedNineTalentBudget.Mark m,long now){
   if(!legacyWritersOff(w,p)||exact==null||!exact.equals(((AttachmentTarget)p).getAttached(profile))||!Objects.equals(m,marker(p)))return null;

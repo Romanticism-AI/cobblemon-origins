@@ -3,13 +3,34 @@
   "basePhysicalPolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
   "captureModeAllowed": false,
   "fieldCandidate": {
+    "actualAuthenticatedAbilityTestVerified": false,
+    "actualNativeStockSample": {
+      "actualStockOperandHp": 1.487,
+      "candidateGazeMilliDamage": 1487,
+      "candidateMilliB": 1750,
+      "duskullFly": true,
+      "duskullHeight": 0.6240000128746033,
+      "duskullWalk": false,
+      "duskullWidth": 0.6240000128746033,
+      "fieldAfter": 7.513,
+      "fieldBefore": 9.0,
+      "fieldMaxHp": 9.0,
+      "level": 7,
+      "mockStockOnly": true,
+      "pokemonAfter": 24,
+      "pokemonBefore": 24,
+      "pokemonMaxHp": 24,
+      "species": "cobblemon:croagunk"
+    },
     "curveSha": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
     "gearNeutralNominalGazeMilliHp": 1487,
     "level7GazePercent": 85,
     "level7MilliB": 1750,
     "nativeActionAndTerminalOnly": true,
-    "nativeStockHealthSampleRequired": true,
-    "nativeStockHealthSampleVerified": false
+    "nativeStockGameTestReceiptSha256": "f5bb4ec929d33883da7910c08d5ea4d6ee81f0a37b073458b856d697c395626b",
+    "nativeStockHealthSampleVerified": true,
+    "nominalGearNeutralHitCount": 7,
+    "stockBalanceRatified": false
   },
   "fieldModeRegistryInstalled": false,
   "fieldTargetExactOriginalRegionBytesUnchanged": true,
@@ -31,7 +52,7 @@
     "Authenticated actual owned standard F041 with selected Guardian Ghost Bond and earned L7+ / regional milestone6 on Zapdos, no synthetic auth or free specimen.",
     "Independent new field mode/policy signature and native implementation; same global physical generation and identity seat for existing F039 target; no parallel ordinary/capture on that bed.",
     "Exact descendant deployment/route/physical receipt review before scope repin; old frozen Articuno field pilot remains unchanged.",
-    "Actual stock Croagunk Lv7 and Duskull native body GameTest; then actual authenticated field gameplay/terminal/saved absence proof; no drop/XP/capture weakening without separate authority."
+    "Actual authenticated field gameplay/terminal/saved absence proof (stock-only Croagunk and Duskull native body GameTest passed); no drop/XP/capture weakening without separate authority."
   ],
   "reviewedDescendantGeometry": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
   "rewardsApproved": false,

@@ -56,6 +56,17 @@ public final class CorrectedCharacterTalentUnit implements CorrectedWoodlandRunt
  @Override public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("unavailable corrected character profile");host.joinNativeCharacterProfile(p,active);}
  @Override public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("unavailable corrected character profile");if(p!=null)fence.lost(p.method_5667());host.leaveNativeCharacterProfile(p,active);}
  /** Current actual earned profile and exact retained native life/room identities. */
+ /** Actual current native identity for other independently authorized
+  * routines. A frozen profile may be read, never changed, only with the exact
+  * same shared native reservation or write token. */
+ public FiftyCurrentHuntProfileProof currentEarnedProof(class_3218 w,class_3222 p){
+  return w==world&&p!=null&&token!=null&&activated(token)&&!fence.frozen(p.method_5667())?host.exactProfile(w,p):null;
+ }
+ public FiftyCurrentHuntProfileProof retainedEarnedProof(class_3218 w,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(w!=world||p==null||plan==null||token==null||!activated(token)||!plan.owner().equals(p.method_5667())||p.method_45163()==null||!plan.session().equals(p.method_45163().comp_1085()))return null;
+  boolean exact=write==null?(fence.reservedExact(p,plan)||fence.startedExactUnclaimed(p,plan)):(write.plan().equals(plan)&&fence.stillFrozen(write));
+  return exact?host.exactProfile(w,p):null;
+ }
  public record EarnedBinding(Stage33ClassProfileView profile,Object session,Object life,Object combatProfile,Object room){}
  public EarnedBinding earnedBinding(class_3218 w,class_3222 p,int tick){
   return w==world&&token!=null&&activated(token)&&host instanceof CorrectedTalentHost nativeHost?nativeHost.earnedBinding(w,p,tick):null;

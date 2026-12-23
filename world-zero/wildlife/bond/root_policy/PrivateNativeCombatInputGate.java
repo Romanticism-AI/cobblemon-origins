@@ -458,6 +458,27 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler correctedPidgeyQuick(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedPidgeyQuickAttack c){
+        if(c==null)throw new IllegalArgumentException("missing F004 V2 Quick Attack");
+        return bind(Skill.CORRECTED_PIDGEY_QUICK_ATTACK,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,p==Phase.START?NativeCorrectedPidgeyQuickAttack.Step.AIM:NativeCorrectedPidgeyQuickAttack.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedPidgeyQuickAttack.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&(r==NativeCorrectedPidgeyQuickAttack.State.HIT||r==NativeCorrectedPidgeyQuickAttack.State.MOVED))return Effect.APPLIED;
+            return r==NativeCorrectedPidgeyQuickAttack.State.OFF||r==NativeCorrectedPidgeyQuickAttack.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
+    static Handler correctedHoothootDream(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedHoothootDreamEater c){
+        if(c==null)throw new IllegalArgumentException("missing F013 V2 Dream Eater");
+        return bind(Skill.CORRECTED_HOOTHOOT_DREAM_EATER,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,p==Phase.START?NativeCorrectedHoothootDreamEater.Step.AIM:NativeCorrectedHoothootDreamEater.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedHoothootDreamEater.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeCorrectedHoothootDreamEater.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r==NativeCorrectedHoothootDreamEater.State.CONSUMED)return Effect.CONSUMED;
+            return r==NativeCorrectedHoothootDreamEater.State.OFF||r==NativeCorrectedHoothootDreamEater.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler correctedAronBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedAronIronBrace c){
         if(c==null)throw new IllegalArgumentException("missing corrected F033 Iron Brace");
         return bind(Skill.CORRECTED_ARON_IRON_BRACE,s,w,a,c::boundTo,(cue,p,t)->{
@@ -1102,6 +1123,10 @@ final class PrivateNativeCombatInputGate {
     boolean classGuardObserved(NativeStage33ClassGuardDebit.Hit hit,int t){
         if(!live(t)||busy||hit==null||retainedClassSkill!=ClassSkill.WARRIOR_FRONT_GUARD||classStrike==null)return false;
         busy=true;try{return advanceClass(t)&&classStrike.observeGuard(hit,t);}catch(RuntimeException|LinkageError ex){retireClass();return false;}finally{busy=false;}
+    }
+    NativeStage33ClassStrike.HunterHit takeNativeHunterHit(ClassCue cue,int t){
+        if(!live(t)||busy||cue==null||cue.request.skill!=ClassSkill.HUNTER_AIM||classStrike==null||retainedClassSkill!=ClassSkill.HUNTER_AIM)return null;
+        return classStrike.takeNativeHunterHit(cue,t);
     }
     private boolean classRecovery(int t){return classAid!=null&&classAid.recovering(t)||classStrike!=null&&classStrike.recovering(t)||classGuardian!=null&&classGuardian.recovering(t);}
     private void retireClass(){

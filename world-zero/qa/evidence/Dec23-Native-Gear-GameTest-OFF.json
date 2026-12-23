@@ -1,0 +1,70 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualLoadedRegistryPlainTitleRoundTrip": true,
+  "allPhysicalCellsOccupied": true,
+  "alphaReady": false,
+  "compileOnlyDependencySourceFiles": {
+    "equipment/native/CorrectedGearScope.java": "e18842718b3885d01ca1237b9298151cf772b5cb55c3d5398d1ecc2a795e5062",
+    "equipment/native/CorrectedSignatureTitle.java": "b38a7fde8eac33b043043822e687144fdfd1fff179b6b752b534525c8ce4de31",
+    "equipment/native/Stage33BasicCraftReceipt.java": "fdff49ead8e6610a1ccf00b9a871650a626ffd51652b35b07e9f25941e25a988",
+    "equipment/native/Stage33BasicVisualStackFactory.java": "53b177775d8c24093e0e0b5e34c71c3fe06464db64f7a520fc2eeb47777aab5e",
+    "equipment/native/Stage33GearOperationReceipt.java": "099cdfc58acc0a9c549335c77e53dabbfe78240bd82bf2777f29ce4a2036de9c",
+    "equipment/native/Stage33GearSavedProjection.java": "2dbb3612f74271b027dad9a8d79e9ccbf65d2d89f163326ae3952b9d8968a8c6"
+  },
+  "compileReferenceManifestSha256": "ba5bac12df3d1c1f5c2437739f01f7874330bc9fd5d65227d357f0dfe43b4c84",
+  "compileReferenceMounted": false,
+  "compressedInMemoryNbtRoundTrip": true,
+  "fixtureClassFiles": {
+    "origins/equipment/CorrectedGearSavedProjection$1.class": "269aeec5dfd04f56ff4e05f139ffb26ceba0d55a6f6f3beea19000956607955b",
+    "origins/equipment/CorrectedGearSavedProjection.class": "1cea385112fe524917ab63ee80b7234804e905fd5c27e8f90a0b6da0aaa3c644",
+    "origins/equipment/CorrectedGearTitle$ListFields.class": "9861531ec04007fae13892eb69378ebd5e3f8d6ae6287e48e27d9bf6fac36f33",
+    "origins/equipment/CorrectedGearTitle.class": "43d46c20b6ecb6ae7c4936604c7010f706529ae0c38489c006879c9f8822b054",
+    "origins/equipment/OriginsGearGameTest.class": "ee82f0dea2fb8c0d62364f74ff5ed8086555eaebc3ab418ddeed19f54f517ffc",
+    "origins/equipment/Stage33BasicNativeGear$1RingChoice.class": "b90833524d9f0bc445ab66a48ab38c9bab41f32d987aa76d5e3dea3f16c65b23",
+    "origins/equipment/Stage33BasicNativeGear$D.class": "508a9cb2fb44e0fde79c552978a49d16bb0cf75272dd5be12704dad7741ff7e7",
+    "origins/equipment/Stage33BasicNativeGear$Index.class": "ca6132bcc5eb6cfbec2ebff45808efb619b69457bd0ca76b89976d1e68936093",
+    "origins/equipment/Stage33BasicNativeGear.class": "0a02e70ed8b4b4bdb2c4194bd518b7b9e5c59dbe30490d1b3f696fb6a750ac0b",
+    "origins/equipment/Stage33GearSlotProjection$Authority.class": "0108501682815eff07222d22dcaa04ac84951b336ce0faf3842ac6ace118bc2e",
+    "origins/equipment/Stage33GearSlotProjection$Identity.class": "dccd99bdc2a8b1c428df8ab2546817272f212d5b8d2ed396c0e60b456fc339bc",
+    "origins/equipment/Stage33GearSlotProjection$Location.class": "a2401e7f047e84549edbde41ccd2e1ec6c0faf49cc5f6ce84d7fb66e6ca463fb",
+    "origins/equipment/Stage33GearSlotProjection$Slot.class": "62df5eb8ca5f8a994e3df268eb80f317cb62c4034acb827e5c77dc1774f3943e",
+    "origins/equipment/Stage33GearSlotProjection$Snapshot.class": "19e308675a797e1756286b8efd6fa08d9f127e0512a4e7a3c4b3431cfd357fca",
+    "origins/equipment/Stage33GearSlotProjection$Title.class": "cca03fabcfb14d2084a13f480c03ea3e7ad33a31d6893bc4a8c99ef2a45b319a",
+    "origins/equipment/Stage33GearSlotProjection$View.class": "b644d26af91dda25e34186736f2524a4f83dbbbccde4000df895af91cb370f1a",
+    "origins/equipment/Stage33GearSlotProjection.class": "3b04af6d837bc0246804bd8f6586ad0350a71c649c12ba795d86531f4e1d0542"
+  },
+  "fixtureJarSha256": "e3c92562874effd85d8d90d06e353a81057eff711e5a4c9af1aaadb1bb51a187",
+  "gameTestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "gearIndexSha256": "9d03b41b544b30779969c0d8b13b87dd9ff84ec381475beed6bc67737b1170c0",
+  "historicalAliasRefused": true,
+  "logSha256": "bbb7c2f14f0a2099acc326e5f2db5ce6dd6ecce4f0d9a5fd5737102f3124ad77",
+  "nativeAuthenticationObserved": false,
+  "nativeOrdinaryGearCarrierRosterCount": 126,
+  "nativePlayerIssueObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "physicalInventoryCells": 41,
+  "productionRuntimeMounted": false,
+  "reportSha256": "75c993ae39e5bd3788c85196246651a0f91182622dd0ee7b08fd4c60e88f6b1e",
+  "runnerSourceSha256": "db6571c866732138fd0837864132ec0ee79b9fa966b671e8e6337c1220906fac",
+  "schema": "origins/native-gear-gametest/1",
+  "sourceFiles": {
+    "equipment/native/CorrectedGearSavedProjection.java": "0b2b94fe55c033e034b4e91a54e85accf52fcfb47f925ec9dd431050d66ac216",
+    "equipment/native/CorrectedGearTitle.java": "0e18c87cd3535ece95dbdd4bb9719a32ba6af782048376c429680d7bfe759d8d",
+    "equipment/native/Stage33BasicNativeGear.java": "c848e8816ebcb7d212aa09deddc1c2130b31577e3b202ca430ac87e8359e24a2",
+    "equipment/native/Stage33GearSlotProjection.java": "cfc14d0ad5bc1d2ff9a0de290d84e31917d8f10d90fe30d5ffbb702b7b600fa0",
+    "qa/native/gametest/OriginsGearGameTest.java": "a92846a97d3896429d5576cbc679868dff9aa9493e4619e38811d8539b5cac16"
+  },
+  "tenSlotSavedProjectionObserved": true,
+  "tests": [
+    "originsgeargametest.nativeallordinarygearcarriers",
+    "originsgeargametest.nativetenslotsavedcodec"
+  ],
+  "titleAuthorityObserved": false,
+  "virtualSlotCount": 4
+}

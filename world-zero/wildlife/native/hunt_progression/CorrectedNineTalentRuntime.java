@@ -16,6 +16,7 @@ import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
 final class CorrectedNineTalentRuntime{
  interface Host extends CorrectedNineTalentMenu.Host,CorrectedNineTalentSave.Host{
   FiftyCurrentHuntProfileProof exactProfile(class_3218 w,class_3222 p);
+  default CorrectedNineTalentMenu.View earlyView(class_3218 w,class_3222 p){return null;}
   boolean submitIntent(byte[] marker,byte[] profile,byte[] profileSeal);
   boolean submitNative(byte[] receipt,byte[] signature);
   boolean independentlySettled(class_3218 w,class_3222 p,CorrectedNineTalentBudget.Mark m,String fileSha,String receiptSha);
@@ -37,7 +38,7 @@ final class CorrectedNineTalentRuntime{
   return new CorrectedNineTalentRuntime(s,w,f,h,CorrectedNineTalentMenu.candidate(true,h,book,p,t),CorrectedNineTalentSave.candidate(true,f,h,t,p,book),p,t,common,prof,nativeKey);
  }
  private boolean main(){return !retired&&server.method_18854()&&Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence);}
- CorrectedNineTalentMenu.View view(class_3222 p){return main()&&p!=null?menu.view(world,p):null;}
+ CorrectedNineTalentMenu.View view(class_3222 p){if(!main()||p==null)return null;var a=menu.view(world,p);return a!=null?a:host.earlyView(world,p);}
  boolean request(class_3222 p,int code,long revision)throws Exception{
   if(!main()||p==null||pending.size()>=50||pending.containsKey(p.method_5667()))return false;
   var req=menu.request(world,p,code,revision);if(req==null)return false;var m=req.mark();var proof=host.exactProfile(world,p);if(proof==null||!menu.current(world,p,req))return false;var fields=proof.fields();var c=m.choice();

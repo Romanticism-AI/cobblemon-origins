@@ -13,7 +13,7 @@ import origins.iceglass.CorrectedCommercialProjection;
 import origins.qa.lifecycle.CorrectedOwnerPermit;
 /** Actual native commercial issue/harvest/forge exchange with independent corrected proof. */
 final class CorrectedFrostironCommercialWriter{
- record Ticket(CorrectedFrostironCommercialReceipt.Mark mark,CorrectedOwnerPermit.Plan plan,CorrectedCommercialProjection.Snapshot before,CorrectedFrostironCommercialReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread){}
+ record Ticket(CorrectedFrostironCommercialReceipt.Mark mark,CorrectedOwnerPermit.Plan plan,CorrectedCommercialProjection.Snapshot before,CorrectedFrostironCommercialReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread,CorrectedFrostironNativeObserver.Observation observation){Ticket(CorrectedFrostironCommercialReceipt.Mark m,CorrectedOwnerPermit.Plan p,CorrectedCommercialProjection.Snapshot b,CorrectedFrostironCommercialReceipt.Mark prior,Path d,class_7225.class_7874 r,Thread t){this(m,p,b,prior,d,r,t,null);}}
  interface Host{
   boolean exactNativeCommercialQualificationAndSource(class_3218 w,class_3222 p,Ticket t);
   boolean sealedSharedStarted(class_3218 w,class_3222 p,Ticket t);
@@ -54,4 +54,7 @@ final class CorrectedFrostironCommercialWriter{
   var root=class_2507.method_10629(new ByteArrayInputStream(bytes),class_2505.method_53899(8*1024*1024));return sameRoot(root,t,type)&&h.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes)):null;
  }
  Proof verifyOffThread(Ticket t){try{return seat.worker()?readback(t,type,host):null;}catch(Exception|LinkageError refused){return null;}}
+ origins.qa.lifecycle.CorrectedNativeOwnerFence.WriteToken commonToken(Ticket t){return host instanceof CorrectedFrostironCommercialCommonHost h?h.heldToken(t):null;}
+ boolean retireCommon(Ticket t){return host instanceof CorrectedFrostironCommercialCommonHost h&&h.retireReleased(t);}
+
 }

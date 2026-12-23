@@ -1,0 +1,101 @@
+{
+  "actualChangedNativeCorridorHeldNoRetry": true,
+  "actualChangedNativeShelterRoofHeldNoRetry": true,
+  "actualControlledFlightCircuit": {
+    "airCells": 246,
+    "fixtureOnly": true,
+    "landed": true,
+    "level": 2,
+    "moves": 107,
+    "rise": 4.0,
+    "species": "cobblemon:spearow"
+  },
+  "actualGameTestServerExecuted": true,
+  "actualGlacierCavityHoverCircuit": {
+    "airCells": 40,
+    "belowClearance": 20,
+    "fixtureOnly": true,
+    "landed": false,
+    "level": 9,
+    "moves": 20,
+    "rise": 0.5,
+    "roofCells": 6,
+    "species": "cobblemon:misdreavus"
+  },
+  "actualHighlandFlightCircuit": {
+    "airCells": 70,
+    "fixtureOnly": true,
+    "landed": true,
+    "level": 9,
+    "moves": 92,
+    "rise": 4.0,
+    "species": "cobblemon:rookidee"
+  },
+  "actualNonwalkingHoverCircuit": {
+    "airCells": 163,
+    "belowClearance": 81,
+    "fixtureOnly": true,
+    "landed": false,
+    "level": 10,
+    "moves": 73,
+    "rise": 1.0,
+    "species": "cobblemon:beldum"
+  },
+  "actualShelteredHoverCircuit": {
+    "airCells": 83,
+    "belowClearance": 37,
+    "fixtureOnly": true,
+    "landed": false,
+    "level": 10,
+    "moves": 43,
+    "rise": 1.0,
+    "roofCells": 14,
+    "species": "cobblemon:dreepy"
+  },
+  "actualStockChallengeGuardMounted": true,
+  "alphaReady": false,
+  "challengePacketAuthenticatedTestObserved": false,
+  "corridorCorpusSha256": "5dd1a5520ba17fb51498bfdbd978ddc6f0b987c04f27343dae261a0f5ee0c5ad",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "glacierCavityHoverCorpusSha256": "6438fe1b97e4cce7756353259a9d0c117cdebba5bf5737a6693ce8f12efe52e4",
+  "hoverCorpusSha256": "cd104eb92d7522512715c1e1942830d8f8d5bbd5d194e37c462d23b6dff962f1",
+  "logSha256": "f8d43f2ae3a5054639c4f4aa737a6c4d9f614c6400430ad1d5d644c5452da296",
+  "nativeAuthenticationObserved": false,
+  "nativeClosedOriginalRearmRefused": true,
+  "nativeDetachedPersistedMarkerAndIdentityObserved": true,
+  "nativeFlightSpawnAuthorityApproved": false,
+  "nativePendingAssociationBeforeOneUseHandoffObserved": true,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "c79b316b16a53db84952bc7cc48854d936429e972232b05ea97c436ee1179716",
+  "schema": "origins/native-controlled-flight-gametest/1",
+  "shelteredHoverCorpusSha256": "ec5c4e262e45c731f8e01b898f5d593b659faa836336643b4090e53c89bb50cc",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsControlledFlightGameTest.java": "e35b9b1e07bea587d49fa3f9c18ff09250fc7b22eda5a5dcfb698401366194a2",
+    "qa/native/gametest/controlled-flight-fixture/fabric.mod.json": "a4ee656e1d23627cb0032231ec7379d34ce328237af04922dd591cf44147c226",
+    "qa/native/gametest/controlled-flight-fixture/origins-flight-fixture.mixins.json": "533936ad453a8c6cea9fcad4e5cd524d6ee8c52010b2ded40d0c6f92f19c0384",
+    "qa/native/gametest/run_controlled_flight_gametest.py": "018233d634b1656cef140bc47606fb4ed429970095c0e97bbd97a8de8f46704b",
+    "wildlife/native/renewable_population/CorrectedNativeFlightMotion.java": "1d8d22b77f76326e12a33078898a3330bd8da15cb9be8041b8153030e5f6e4b6",
+    "wildlife/native/renewable_population/mixin/CorrectedFlightBattleMixin.java": "1fc0eba2e71e8bb73f2b4cd1fa93c743bc451c7fba3c477c9dc5066728aad41a",
+    "wildlife/native/renewable_population/mixin/CorrectedFlightMovementMixin.java": "2550f5f11de688c889d8cfc5392c9f25a0b6500745fa0c8d5b5f947d7fa40c4e",
+    "wildlife/native/renewable_population/mixin/CorrectedFlightPositionMixin.java": "9fc5c7ef5136fa72f4f532299c141700ecd98450661784479830fb41289a77fd"
+  },
+  "stockMovementAndDirectPositionGuardObserved": true,
+  "tests": [
+    "originscontrolledflightgametest.beldumnonwalkinghoverneverlands",
+    "originscontrolledflightgametest.dreepychangedshelterfailsclosed",
+    "originscontrolledflightgametest.dreepyshelteredhoverneverlands",
+    "originscontrolledflightgametest.misdreavusglaciercavityhoverneverlands",
+    "originscontrolledflightgametest.rookideecontrolledhighlandlanding",
+    "originscontrolledflightgametest.spearowchangedcorridorfailsclosed",
+    "originscontrolledflightgametest.spearowcontrolledcircuitandlanding",
+    "originscontrolledflightgametest.spearowpendingnativeassociationandnorearm"
+  ],
+  "translatedGeometryFixtureOnly": true
+}

@@ -1,0 +1,38 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "00c64740548a49481122ea2f134113b5ceb6c4b2fe494618cdb09878fce93f4e",
+  "nativeAuthenticationObserved": false,
+  "nativeDreamEaterObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "c61f43dfb9f9ebc1890c06f9ef3f6e9a7e527c33598394d0292fe17130cf8ec7",
+  "schema": "origins/native-stock-sleep-predecessor-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsStockSleepGameTest.java": "cc28a857b2607dfb9bb75ecaef6154c399bddb0aaf68d24bdfc939c63680300e",
+    "qa/native/gametest/run_stock_sleep_gametest.py": "cc51e013fc291ebd0621c6d6d1fa0aa8b2f7e0956acd2bdb95785418199b0c86",
+    "wildlife/bond/root_policy/NativeCobblemonSleepWitness.java": "5675c40048b150d184e86164245b329ab2f5b791c10668cf0f4247bbe6b96849"
+  },
+  "stockSleepTaskProof": {
+    "expiredRejected": true,
+    "fixtureStockStatusSeeded": true,
+    "memoryOnlyRejected": true,
+    "naturalSleepObserved": false,
+    "replacedInstanceRejected": true,
+    "sleepStatusAndMemoryObserved": true,
+    "species": "cobblemon:swinub",
+    "statusOnlyRejected": true,
+    "stockTaskExecuted": true,
+    "wakeRejected": true
+  },
+  "tests": [
+    "originsstocksleepgametest.stocksleeptaskandwitness"
+  ]
+}

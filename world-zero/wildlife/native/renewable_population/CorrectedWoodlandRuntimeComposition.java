@@ -7,6 +7,7 @@ import java.util.*;
 import java.util.concurrent.atomic.AtomicBoolean;
 import com.google.gson.Gson;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
@@ -46,10 +47,11 @@ public final class CorrectedWoodlandRuntimeComposition {
   private Token(CorrectedWoodlandRuntimeComposition c){owner=c;}
   public boolean current(MinecraftServer s,CorrectedNativeOwnerFence.Scope scope){return owner.live.get()&&s==owner.server&&s.method_18854()&&owner.scope.equals(scope)&&Stage33OwnerFreezeHooks.installedCorrectedExact(s,owner.fence)&&owner.exactCurrent();}
   public boolean active(){return owner.live.get();}
+  String originGatePublicKeySha(CorrectedNativeOwnerFence.Scope scope){return current(owner.server,scope)?owner.op.compositionPublicKeySha(scope):null;}
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence.Scope scope;private final CorrectedNativeOwnerFence fence;
  private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final Operator op;
- private final Map<Kind,Unit> units;private final Map<Kind,String> adapters;private final String loadedWitness;private final AtomicBoolean live=new AtomicBoolean();private final AtomicBoolean retired=new AtomicBoolean();private final Token token;private volatile long expires;
+ private final Map<Kind,Unit> units;private final Map<Kind,String> adapters;private final String loadedWitness;private final AtomicBoolean live=new AtomicBoolean();private final AtomicBoolean retired=new AtomicBoolean();private final Token token;private volatile long expires;private CorrectedAlphaRules alphaRules;private final Map<UUID,class_3222> online=new HashMap<>();
  private CorrectedWoodlandRuntimeComposition(MinecraftServer server,class_3218 world,CorrectedNativeOwnerFence fence,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,Operator op,Map<Kind,Unit> units,Map<Kind,String> adapters,String loaded,long expires){this.server=server;this.world=world;scope=fence.scope();this.fence=fence;this.permit=permit;this.files=files;this.code=code;this.op=op;this.units=Map.copyOf(units);this.adapters=Map.copyOf(adapters);loadedWitness=loaded;this.expires=expires;token=new Token(this);}
  static String sha(byte[] b){try{return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(b));}catch(GeneralSecurityException e){throw new IllegalStateException(e);}}
  static boolean hash(String x){return x!=null&&x.matches("[a-f0-9]{64}")&&!x.equals("0".repeat(64));}
@@ -73,12 +75,21 @@ public final class CorrectedWoodlandRuntimeComposition {
   return scope!=null&&scope.valid()&&p!=null&&adapters!=null&&p.keySet().equals(EnumSet.allOf(Kind.class))&&adapters.keySet().equals(p.keySet())&&p.entrySet().stream().allMatch(e->e.getValue()!=null&&e.getValue().kind()==e.getKey()&&scope.equals(e.getValue().scope())&&fence!=null&&e.getValue().ownerFence()==fence&&adapters.get(e.getKey()).equals(e.getValue().adapterHash())&&e.getValue().receipt()!=null)&&p.values().stream().map(Prepared::receipt).distinct().count()==Kind.values().length;
  }
  private boolean exactCurrent(){
-  try{return !retired.get()&&server.method_18854()&&Instant.now().getEpochSecond()<=expires&&fence.accepts(server,scope)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&op.exactActive(server,world,scope,adapters,loadedWitness);}
+  try{return !retired.get()&&server.method_18854()&&Instant.now().getEpochSecond()<=expires&&fence.accepts(server,scope)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&op.exactActive(server,world,scope,adapters,loadedWitness)&&CorrectedAlphaRules.currentSettings(server,world)&&(alphaRules==null||alphaRules.ready());}
   catch(RuntimeException|LinkageError e){return false;}
  }
  private boolean current(){if(!live.get()||!exactCurrent()){retire();return false;}return true;}
- private void join(class_3222 p){if(!current())return;try{if(p==null||!op.authenticated(server,p,scope))return;for(var k:ORDER){if(!current())return;units.get(k).join(server,p,token);}}catch(RuntimeException|LinkageError e){retire();}}
- private void leave(class_3222 p){if(p!=null)fence.lost(p.method_5667());if(!current())return;try{for(var k:ORDER)units.get(k).leave(server,p,token);}catch(RuntimeException|LinkageError e){retire();}}
+ static void deny(class_3222 p){if(p!=null&&p.field_13987!=null)try{p.field_13987.method_52396(class_2561.method_43470("ORIGINS private alpha runtime unavailable. Reconnect when the reviewed runtime is ready."));}catch(RuntimeException|LinkageError refused){}}
+ private void join(class_3222 p){
+  if(!current()||p==null||!op.authenticated(server,p,scope)||fence.frozen(p.method_5667())){deny(p);return;}
+  try{var old=online.putIfAbsent(p.method_5667(),p);if(old==p)return;if(old!=null){deny(p);return;}for(var k:ORDER){if(!current()){deny(p);return;}units.get(k).join(server,p,token);}}
+  catch(RuntimeException|LinkageError e){retire();}
+ }
+ private void leave(class_3222 p){if(p==null||!online.remove(p.method_5667(),p))return;fence.lost(p.method_5667());if(!current())return;try{for(var k:ORDER){if(!current())return;units.get(k).leave(server,p,token);}}catch(RuntimeException|LinkageError e){retire();}}
+ private void respawn(class_3222 before,class_3222 after){
+  if(!current()||before==null||after==null||before==after||!before.method_5667().equals(after.method_5667())||online.get(before.method_5667())!=before||before.field_13987!=after.field_13987||before.method_45163()==null||after.method_45163()==null||!before.method_45163().comp_1085().equals(after.method_45163().comp_1085())||!op.authenticated(server,after,scope)){deny(after);return;}
+  leave(before);if(!live.get()||fence.frozen(after.method_5667())){deny(after);return;}join(after);
+ }
  private void tick(){if(!current())return;try{for(var k:ORDER){if(!current())return;units.get(k).tick(server,token);}}catch(RuntimeException|LinkageError e){retire();}}
  /** Signed same-scope extension; no new adapters, no token replacement,
   * no owner lock release, and no resurrection of a retired composition. */
@@ -88,10 +99,12 @@ public final class CorrectedWoodlandRuntimeComposition {
   try{if(!signature(activation(scope,adapters,permit.payloadSha(),marker,loadedWitness,permit.boot().toString(),issued,nextExpiry),sig,independentDer,op.compositionPublicKeySha(scope))||!op.exactActive(server,world,scope,adapters,loadedWitness))return false;expires=nextExpiry;return true;}catch(RuntimeException|LinkageError e){return false;}
  }
  public boolean liveOnNativeThread(){return server.method_18854()&&live.get()&&!retired.get();}
- public void retire(){live.set(false);if(!retired.compareAndSet(false,true))return;Stage33OwnerFreezeHooks.retireCorrected(server,fence);for(var u:units.values())try{u.retire();}catch(RuntimeException|LinkageError refused){/* each unit still retired independently */}}
+ public void retire(){boolean wasLive=live.getAndSet(false);if(!retired.compareAndSet(false,true))return;
+  if(server.method_18854()){if(wasLive)for(var p:List.copyOf(server.method_3760().method_14571()))deny(p);online.clear();}
+  if(alphaRules!=null)alphaRules.close();Stage33OwnerFreezeHooks.retireCorrected(server,fence);for(var u:units.values())try{u.retire();}catch(RuntimeException|LinkageError refused){/* each unit still retired independently */}}
  public static CorrectedWoodlandRuntimeComposition install(boolean requested,MinecraftServer s,class_3218 w,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,Operator op,Map<Kind,Unit> units,byte[] sig,byte[] independentDer,long issued,long expires){
   if(!requested)return null;
-  long now=Instant.now().getEpochSecond();if(s==null||w==null||fence==null||op==null||permit==null||code==null||files==null||units==null||!units.keySet().equals(EnumSet.allOf(Kind.class))||!s.method_18854()||s.method_3788()!=0||now<issued||now>expires||expires-issued>14400||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedWoodlandRuntimeComposition.class)||!fence.accepts(s,fence.scope()))return null;
+  long now=Instant.now().getEpochSecond();if(s==null||w==null||fence==null||op==null||permit==null||code==null||files==null||units==null||!units.keySet().equals(EnumSet.allOf(Kind.class))||!s.method_18854()||s.method_3788()!=0||now<issued||now>expires||expires-issued>14400||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedWoodlandRuntimeComposition.class)||!code.matchesActualClassOrigin(CorrectedAlphaRules.class)||!code.matchesActualClassOrigin(NativeCuratedStockRules.class)||!CorrectedAlphaRules.currentSettings(s,w)||!fence.accepts(s,fence.scope()))return null;
   var scope=fence.scope();var p=permit.scope();if(!p.exact()||!scope.world().equals(p.world())||!scope.deployment().equals(p.deployment())||!scope.stage().equals(p.reviewStage())||!scope.geometry().equals(p.geometry())||!scope.packset().equals(p.providerPackset())||!scope.runtime().equals(permit.candidateRuntimeSha()))return null;
   var nativeLoaded=Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit);if(nativeLoaded==null)return null;
   String loaded=stableLoadedIdentity(nativeLoaded.fields());var exact=code.fields();if(!(exact.get("adapterPins") instanceof Map<?,?> cp)||!(exact.get("markerSha") instanceof String marker))return null;
@@ -104,11 +117,13 @@ public final class CorrectedWoodlandRuntimeComposition {
    if(!Stage33OwnerFreezeHooks.attachCorrected(s,scope,fence))throw new IllegalStateException("corrected actual owner freeze hooks missing");
    for(var k:Kind.values())if(!units.get(k).attach(s,w,c.token,prepared.get(k))||c.token.active())throw new IllegalStateException("inert corrected adapter registration refused");
    ServerPlayConnectionEvents.JOIN.register((handler,sender,nativeServer)->{if(nativeServer==s&&c.live.get())c.join(handler.method_32311());});
+   ServerPlayerEvents.AFTER_RESPAWN.register((oldPlayer,newPlayer,alive)->{if(c.live.get())c.respawn(oldPlayer,newPlayer);else deny(newPlayer);});
    ServerPlayConnectionEvents.DISCONNECT.register((handler,nativeServer)->{if(nativeServer==s&&c.live.get())c.leave(handler.method_32311());});
    ServerTickEvents.END_SERVER_TICK.register(nativeServer->{if(nativeServer==s&&c.live.get())c.tick();});
    if(!c.exactCurrent())throw new IllegalStateException("composition changed before final activation");
    // Same game-thread call: no JOIN or main tick may interleave after token
    // issue but before every unit has actually completed its first activation.
+   c.alphaRules=CorrectedAlphaRules.mount(s,w);if(c.alphaRules==null)throw new IllegalStateException("curated alpha rules not mounted");
    c.live.set(true);c.tick();
    if(!c.live.get()||s.method_3788()!=0||!c.exactCurrent())throw new IllegalStateException("corrected zero-client first activation failed");
    for(var k:Kind.values())if(!units.get(k).activated(c.token))throw new IllegalStateException("unit did not arm "+k);

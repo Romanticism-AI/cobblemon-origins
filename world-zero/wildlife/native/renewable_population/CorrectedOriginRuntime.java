@@ -63,6 +63,8 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
    public boolean independentFreshOrigin(MinecraftServer ss,class_3218 ww,class_3222 actor){return !out.pending.containsKey(actor.method_5667())&&host.independentFreshOrigin(ss,ww,actor);}
    public boolean exactPaidFileCurrent(MinecraftServer ss,class_3218 ww,class_3222 actor,CorrectedPaidStarterProof proof){return host.exactPaidFileCurrent(ss,ww,actor,proof);}
    public boolean exactPaidResumeCurrent(MinecraftServer ss,class_3218 ww,class_3222 actor,CorrectedStarterServiceWriter.ResumeProof proof){return host.exactPaidResumeCurrent(ss,ww,actor,proof);}
+   public boolean exactRespawnRealm(MinecraftServer ss,class_3218 ww,class_3222 actor,int realm){return host.exactRespawnRealm(ss,ww,actor,realm);}
+   public boolean submitStarterInput(CorrectedOriginNativeObserver.ServiceInput p){return host.submitStarterInput(p);}
    public boolean reserveBefore(CorrectedOriginNativeObserver.Preflight exact){return out.prebindCanonical(exact);}
    public boolean submitPlannedClass(CorrectedOriginNativeObserver.Preflight exact){return out.submitPlannedClass(exact);}
    public boolean submitPlannedRoute(CorrectedOriginNativeObserver.Preflight exact){return out.submitPlannedRoute(exact);}
@@ -152,6 +154,11 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  }
  /** No native score command ran: only independently durable common EXPIRED
   * of a still-unstarted exact planned intent can permit repeating that click. */
+ public boolean proveUnstarted(byte[] raw,byte[] tag){
+  if(!main()||host.nativeAck()==null)return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"RESERVED".equals(q.phase())||world.method_8510()<=q.plan().expires())return false;var p=plannedClasses.get(q.plan().owner());var r=canonicalReservations.get(q.plan().owner());
+  if(p==null||pending.containsKey(q.plan().owner())||r!=null&&(r.startedRaw!=null||!r.plan.equals(q.plan())))return false;
+  return host.nativeAck().expiredOrigin(p,q.plan());
+ }
  public boolean expirePlanned(byte[] raw,byte[] tag){
   if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"EXPIRED".equals(q.phase())||world.method_8510()<q.tick())return false;var plan=q.plan();var pre=plannedClasses.get(plan.owner());if(pre==null||pending.containsKey(plan.owner()))return false;var m=pre.expected();var r=canonicalReservations.get(plan.owner());
   if(!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!m.owner().equals(plan.owner())||!m.session().equals(plan.session())||!"ORIGIN".equals(plan.lane())||!m.digest().equals(plan.intent())||plan.observed()!=pre.observed()||m.savedTick()>plan.expires())return false;
@@ -198,6 +205,10 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  public boolean consumeGuardian(class_3222 actor,CorrectedGuardianClassObserver.Observation proof){return main()&&observer.consumeGuardian(actor,proof);}
  public boolean consumePaid(class_3222 actor,CorrectedPaidStarterProof proof){return main()&&observer.consumePaid(actor,proof);}
  public boolean consumePaidResume(class_3222 actor,CorrectedStarterServiceWriter.ResumeProof proof){return main()&&observer.consumePaidResume(actor,proof);}
+ CorrectedOriginNativeSave.DurableProof historicalPaid(class_3222 actor,byte[] raw,byte[] tag,origins.huntxp.FiftyCurrentHuntProfileProof earned){return main()&&actor!=null&&!pending.containsKey(actor.method_5667())?saver.recoverHistoricalPaid(world,actor,raw,tag,saveKey,earned):null;}
+ CorrectedOriginNativeSave combatReader(){return main()?saver:null;}
+ CorrectedOriginNativeSave.DurableProof currentCombatProof(class_3222 a){if(!main()||a==null)return null;var p=durable.get(a.method_5667());return p!=null&&saver.currentRead(world,a,p)!=null?p:null;}
+ CorrectedOriginNativeSave.DurableProof guardianClass(class_3222 a,CorrectedOriginNativeSave.DurableProof p,byte[] raw,byte[] tag){return main()&&currentCombatProof(a)==p?saver.recoverGuardianClass(world,a,p,raw,tag,saveKey):null;}
  public CorrectedOriginNativeSave.CurrentProof currentCharacter(class_3222 actor){return main()&&actor!=null?saver.currentRead(world,actor,durable.get(actor.method_5667())):null;}
  public CorrectedOriginNativeSave.FreshFirstServiceProof freshFirstService(class_3222 actor)throws GeneralSecurityException{return main()&&actor!=null?saver.freshFirstService(world,actor,durable.get(actor.method_5667())):null;}
  public void close(){if(!main())throw new IllegalStateException("server thread");closed=true;for(var p:pending.values())if(p.ticket!=null)fence.quarantine(p.ticket.writeToken());for(var p:missed.values())fence.quarantine(p.ticket.token());missed.clear();missedWorkers.clear();observer.close();pending.clear();durable.clear();workerTickets.clear();guardianReservations.clear();canonicalReservations.clear();plannedClasses.clear();}

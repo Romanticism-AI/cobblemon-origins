@@ -24,5 +24,6 @@ final class CorrectedFrostironCommercialCommonHost implements CorrectedFrostiron
  @Override public synchronized boolean stillFrozen(CorrectedFrostironCommercialWriter.Ticket t){var token=held.get(t);return exact(token,t)&&fence.stillFrozen(token);}
  @Override public Path directory(class_3218 w){return source.directory(w);}
  @Override public synchronized void quarantine(class_3218 w,class_3222 p,CorrectedFrostironCommercialWriter.Ticket t){var token=held.get(t);if(exact(token,t))fence.quarantine(token);}
+ synchronized CorrectedNativeOwnerFence.WriteToken heldToken(CorrectedFrostironCommercialWriter.Ticket t){var token=held.get(t);return exact(token,t)&&fence.stillFrozen(token)?token:null;}
  synchronized boolean retireReleased(CorrectedFrostironCommercialWriter.Ticket t){var token=held.get(t);if(!exact(token,t)||fence.frozen(token.plan().owner()))return false;held.remove(t);return true;}
 }

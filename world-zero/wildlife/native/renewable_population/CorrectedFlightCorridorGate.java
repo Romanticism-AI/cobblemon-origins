@@ -84,7 +84,7 @@ public final class CorrectedFlightCorridorGate{
  public static class_243 choose(class_1314 e,Supplier<class_243> original){
   if(!(e instanceof PokemonEntity p)||!(p.method_37908() instanceof class_3218 w))return original.get();
   // Persistent controlled-flight originals never regain stock wander on restart.
-  if(p.method_5752().contains("origins_corrected_controlled_flight_v1"))return null;CorrectedFlightCorridorGate g;
+  if((p.method_5752().contains("origins_corrected_controlled_flight_v1")||p.method_5752().contains("origins_corrected_pending_flight_v1")))return null;CorrectedFlightCorridorGate g;
   synchronized(CorrectedFlightCorridorGate.class){g=ACTIVE.get(w.method_8503());}
   if(g==null||g.world!=w)return original.get();try{return g.target(p,original);}catch(RuntimeException|LinkageError denied){return null;}
  }

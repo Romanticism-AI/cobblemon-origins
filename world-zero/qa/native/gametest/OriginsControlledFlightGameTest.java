@@ -13,10 +13,10 @@ public final class OriginsControlledFlightGameTest implements FabricGameTest {
  private static CorrectedNativeFlightMotion.Route route(class_4516 ctx){return route(ctx,false,"rushwater-flats/bed-01");}
  private static CorrectedNativeFlightMotion.Route route(class_4516 ctx,boolean hover){return route(ctx,hover,"rushwater-flats/bed-01");}
  private static CorrectedNativeFlightMotion.Route route(class_4516 ctx,boolean hover,String slot){
-  boolean sheltered=hover&&slot.equals("thunderhead-weatherhouse/f040-hover");
-  try(var in=OriginsControlledFlightGameTest.class.getResourceAsStream(sheltered?"/origins-corrected-dreepy-hover.json":hover?"/origins-corrected-beldum-hover.json":"/origins-corrected-flight-corridors.json")){
+  boolean sheltered=hover&&slot.equals("thunderhead-weatherhouse/f040-hover");boolean misdreavus=hover&&slot.equals("rimeveil-grotto/f015-hover");
+  try(var in=OriginsControlledFlightGameTest.class.getResourceAsStream(misdreavus?"/origins-corrected-misdreavus-hover.json":sheltered?"/origins-corrected-dreepy-hover.json":hover?"/origins-corrected-beldum-hover.json":"/origins-corrected-flight-corridors.json")){
    if(in==null)throw new IllegalStateException("exact corridor source missing");
-   var raw=in.readAllBytes();var r=sheltered?CorrectedNativeFlightMotion.readExactDreepy(raw):hover?CorrectedNativeFlightMotion.readExactHover(raw):CorrectedNativeFlightMotion.readExact(raw,slot);
+   var raw=in.readAllBytes();var r=misdreavus?CorrectedNativeFlightMotion.readExactMisdreavus(raw):sheltered?CorrectedNativeFlightMotion.readExactDreepy(raw):hover?CorrectedNativeFlightMotion.readExactHover(raw):CorrectedNativeFlightMotion.readExact(raw,slot);
    var p=r.points().getFirst();var o=ctx.method_36052(new class_2338(2,3,2));
    var translated=r.translateForGameTest(o.method_10263()-(int)Math.floor(p.x()),o.method_10264()-(int)Math.floor(p.y()),o.method_10260()-(int)Math.floor(p.z()));
    var w=ctx.method_35943();var air=class_7923.field_41175.method_17966(class_2960.method_60654("minecraft:air")).orElseThrow().method_9564();
@@ -27,13 +27,19 @@ public final class OriginsControlledFlightGameTest implements FabricGameTest {
    return translated;
   }catch(java.io.IOException denied){throw new IllegalStateException("exact corridor unavailable",denied);}
  }
- private static PokemonEntity spawn(class_4516 ctx,CorrectedNativeFlightMotion.Route r){
+ private static PokemonEntity spawn(class_4516 ctx,CorrectedNativeFlightMotion.Route r){return spawn(ctx,r,false);}
+ private static PokemonEntity spawn(class_4516 ctx,CorrectedNativeFlightMotion.Route r,boolean pending){
   var w=ctx.method_35943();var props=new PokemonProperties();props.setSpecies(r.species());props.setLevel(r.level());props.setAlpha(false);props.setShiny(false);props.setScaleModifier(1f);props.setOriginalTrainerType(OriginalTrainerType.NONE);
   props.setCustomProperties(List.of(UncatchableProperty.INSTANCE.uncatchable()));
-  var e=props.createEntity(w,null);var p=r.points().getFirst();e.method_5977(true);e.method_5814(p.x(),p.y(),p.z());UncatchableProperty.INSTANCE.uncatchable().apply(e);
+  var e=props.createEntity(w,null);var p=r.points().getFirst();e.method_5977(true);e.method_5814(p.x(),p.y(),p.z());UncatchableProperty.INSTANCE.uncatchable().apply(e);if(pending){ctx.method_46226(e.method_5780(CorrectedNativeFlightMotion.PENDING_MARKER),"Actual pending guard marker missing");}
   ctx.method_46226(w.method_18768(e)&&w.method_14190(e.method_5667())==e&&e.canFly()&&!e.isBattling()&&e.isUncatchable(),"Exact native flight fixture insertion failed");return e;
  }
  private static CorrectedNativeFlightMotion.Point pos(PokemonEntity e){return new CorrectedNativeFlightMotion.Point(e.method_23317(),e.method_23318(),e.method_23321());}
+ private static void denyStockDamage(class_4516 ctx,PokemonEntity e){
+  float hp=e.method_6032();int pokemonHp=e.getPokemon().getCurrentHealth();
+  var mock=ctx.method_36021(class_1934.field_9215);boolean accepted=e.method_5643(mock.method_48923().method_48802(mock),1f);
+  ctx.method_46226(!accepted&&Float.compare(hp,e.method_6032())==0&&pokemonHp==e.getPokemon().getCurrentHealth(),"Marker-bearing original accepted unrelated native damage");
+ }
  private static void denyUnrelatedMoves(class_4516 ctx,PokemonEntity e){
   var q=pos(e);e.method_5784(class_1313.field_6308,new class_243(3,0,0));e.method_5814(q.x()+3,q.y(),q.z());e.method_23327(q.x(),q.y()+3,q.z());
   for(int i=0;i<20;i++){var a=pos(e);e.method_23327(a.x()+1e-6,a.y(),a.z());}
@@ -156,5 +162,37 @@ public final class OriginsControlledFlightGameTest implements FabricGameTest {
    ctx.method_46226(m[0]!=null,"Native sheltered hover initial arm refused");var c=r.roof().keySet().iterator().next();var air=class_7923.field_41175.method_17966(class_2960.method_60654("minecraft:air")).orElseThrow().method_9564();w.method_8652(new class_2338(c.x(),c.y(),c.z()),air,3);
   });
   ctx.method_35951(11,()->{if(m[0]==null)return;ctx.method_46226(m[0].advance(tick[0]+1)==CorrectedNativeFlightMotion.Result.HELD&&h.holds==1&&h.moves==0&&pos(e).distance(start)<1e-5&&m[0].advance(tick[0]+1)==CorrectedNativeFlightMotion.Result.HELD,"Native missing actual sheltered roof not held/no-retry");m[0].close();e.method_31472();ctx.method_36036();});
+ }
+ @class_6302(method_35936=FabricGameTest.EMPTY_STRUCTURE,method_35932=150)
+ public void misdreavusGlacierCavityHoverNeverLands(class_4516 ctx){
+  var r=route(ctx,true,"rimeveil-grotto/f015-hover");var w=ctx.method_35943();var e=spawn(ctx,r);var host=new Host(w,e,r);
+  var m=new CorrectedNativeFlightMotion[1];var tick=new long[1];var start=r.points().getFirst();var maxY=new double[]{start.y()};var done=new boolean[1];var eid=e.method_5667();var pid=e.getPokemon().getUuid();
+  ctx.method_35951(10,()->{
+   e.method_5814(start.x(),start.y(),start.z());e.method_18799(class_243.field_1353);tick[0]=w.method_8510();
+   m[0]=CorrectedNativeFlightMotion.detachedFixture(true,w,e,r,host,tick[0]);
+   ctx.method_46226(m[0]!=null&&r.hover()&&r.roof().size()==6&&!e.getBehaviour().getMoving().getWalk().getCanWalk()&&e.isFlying()&&e.method_5740(),"Native single-mouth Misdreavus hover arm refused");denyUnrelatedMoves(ctx,e);
+  });
+  for(int i=1;i<=100;i++){int d=i;ctx.method_35951(10+i,()->{
+   if(done[0]||m[0]==null)return;var motion=m[0];var result=motion.advance(tick[0]+d);maxY[0]=Math.max(maxY[0],e.method_23318());
+   ctx.method_46226(result==CorrectedNativeFlightMotion.Result.ADVANCED||result==CorrectedNativeFlightMotion.Result.HOVER_COMPLETE,"Native glacier cavity Misdreavus held at "+d);
+   ctx.method_46226(eid.equals(e.method_5667())&&pid.equals(e.getPokemon().getUuid())&&!e.isBattling()&&e.getPokemon().getOwnerUUID()==null&&e.isFlying()&&e.method_5740()&&e.getCurrentPoseType()==PoseType.FLY&&!motion.landed()&&e.method_23318()>=start.y()-1e-6,"Native Misdreavus landed or original changed");
+   if(result==CorrectedNativeFlightMotion.Result.HOVER_COMPLETE){done[0]=true;
+    ctx.method_46226(motion.hoverComplete()&&pos(e).distance(start)<1e-5&&maxY[0]>=start.y()+.49&&host.holds==0&&host.moves==motion.steps()&&host.moves==20,"Native fractional glacier cavity hover incomplete");
+    denyUnrelatedMoves(ctx,e);motion.close();denyUnrelatedMoves(ctx,e);System.out.println("ORIGINS_MISDREAVUS_CIRCUIT {\"species\":\"cobblemon:misdreavus\",\"level\":9,\"moves\":"+host.moves+",\"airCells\":"+r.air().size()+",\"belowClearance\":"+r.clearance().size()+",\"roofCells\":"+r.roof().size()+",\"rise\":"+(maxY[0]-start.y())+",\"landed\":false,\"fixtureOnly\":true}");e.method_31472();ctx.method_36036();
+   }else if(d==100)ctx.method_46226(false,"Native glacier cavity Misdreavus timed out");
+  });}
+ }
+ @class_6302(method_35936=FabricGameTest.EMPTY_STRUCTURE,method_35932=150)
+ public void spearowPendingNativeAssociationAndNoRearm(class_4516 ctx){
+  var r=route(ctx);var w=ctx.method_35943();var e=spawn(ctx,r,true);var h=new Host(w,e,r);var start=r.points().getFirst();
+  ctx.method_35951(2,()->{ctx.method_46226(CorrectedNativeFlightMotion.pending(e)&&pos(e).equals(start),"Native pending original drifted before association");denyUnrelatedMoves(ctx,e);denyStockDamage(ctx,e);});
+  ctx.method_35951(10,()->{
+   long t=w.method_8510();ctx.method_46226(e.getPokemon().getEntity()==e&&pos(e).equals(start)&&CorrectedNativeFlightMotion.pending(e),"Native association readiness moved pending original");
+   ctx.method_46226(CorrectedNativeFlightMotion.handoffPending(false,w,e,r,h,t,true)==null&&CorrectedNativeFlightMotion.pending(e),"Unverified due consumed native pending marker");
+   var motion=CorrectedNativeFlightMotion.handoffPending(true,w,e,r,h,t,true);
+   ctx.method_46226(motion!=null&&!CorrectedNativeFlightMotion.pending(e)&&CorrectedNativeFlightMotion.marked(e)&&e.isFlying()&&e.method_5740(),"Native pending handoff failed at exact retained position");
+   ctx.method_46226(CorrectedNativeFlightMotion.handoffPending(true,w,e,r,h,t,true)==null,"Native pending handoff could be replayed");
+   denyStockDamage(ctx,e);motion.close();denyUnrelatedMoves(ctx,e);denyStockDamage(ctx,e);ctx.method_46226(CorrectedNativeFlightMotion.detachedFixture(true,w,e,r,h,t)==null,"Closed persisted original was automatically rearmed");e.method_31472();ctx.method_36036();
+  });
  }
 }

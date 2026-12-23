@@ -5,7 +5,7 @@ No field activation, no automatic stock mode conversion or reward.
 from pathlib import Path
 import hmac,json,os,stat,tempfile,uuid
 from native_stage33_scheduler import canonical,digest,signed,need,hashid,ticks
-from corrected_field_combat_journal import Journal,PREPARED,BOUND,HIT,EXPIRED,FLUSH,INSERT,TICKET,MODE,SLOT,FIELD_POLICY,BASE_CURVE,wire
+from corrected_field_combat_journal import Journal,PREPARED,BOUND,HIT,EXPIRED,FLUSH,UNSTARTED_FLUSH,INSERT,TICKET,MODE,SLOT,FIELD_POLICY,BASE_CURVE,wire
 from corrected_field_saved_absence import FieldSavedAbsence
 FILE='ORIGINS-CORRECTED-FIELD-NATIVE-FILE-V1'
 OUT='ORIGINS-CORRECTED-FIELD-WORKER-PERMIT-FILE-V1'
@@ -53,8 +53,8 @@ class FileWorker:
         self._write(self.root/(serial+'.permit'),payload,replace=replace)
     def _input(self,path):
         raw=self._read(path);x=json.loads(raw);need(type(x)is list and len(x)==2 and x[0]==FILE and canonical(x)==raw,'foreign field native file')
-        b=x[1];need(type(b)is dict and set(b)=={'domain','raw','tag','runtimeSha'} and b['runtimeSha']==self.runtime and b['domain'] in (PREPARED,BOUND,HIT,EXPIRED,FLUSH),'wrong field native runtime/domain')
-        body=bytes.fromhex(b['raw']);mac=b['tag'];k={PREPARED:'prepared',BOUND:'bound',HIT:'hit',EXPIRED:'hit',FLUSH:'flush'}[b['domain']]
+        b=x[1];need(type(b)is dict and set(b)=={'domain','raw','tag','runtimeSha'} and b['runtimeSha']==self.runtime and b['domain'] in (PREPARED,BOUND,HIT,EXPIRED,FLUSH,UNSTARTED_FLUSH),'wrong field native runtime/domain')
+        body=bytes.fromhex(b['raw']);mac=b['tag'];k={PREPARED:'prepared',BOUND:'bound',HIT:'hit',EXPIRED:'hit',FLUSH:'flush',UNSTARTED_FLUSH:'flush'}[b['domain']]
         v=signed(body,mac,self.field.keys[k],b['domain']);need(path.name==name('field-in/'+b['domain']+'/',digest(body))+'.receipt','wrong native field filename')
         return b['domain'],body,mac,v
     def _create_ticket(self,now):
@@ -91,7 +91,7 @@ class FileWorker:
             elif domain==HIT:self.field.hit(raw,mac,now)
             else:self.field.expire_unused(raw,mac,now)
             self._create_ticket(now)
-        elif domain==FLUSH:
+        elif domain in (FLUSH,UNSTARTED_FLUSH):
             if row and row['phase']=='RETIRED':return True
             if self.absence is None:return False
             stage,stage_tag=self.stage_provider(a,now)
@@ -102,7 +102,7 @@ class FileWorker:
                 snap=self.absence.export(self.live_root,output,raw,mac,stage,stage_tag,now)
                 ar,at=self.absence.issue(snap,now)
             except (OSError,ValueError):return False
-            self.field.retire(raw,mac,ar,at,now)
+            (self.field.retire if domain==FLUSH else self.field.retire_unstarted)(raw,mac,ar,at,now)
         return True
     def status(self,now):
         self._gate(now)

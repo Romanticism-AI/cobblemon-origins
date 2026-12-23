@@ -14,10 +14,11 @@ from compile_rebuilt_reference import PINS,REMAPPER,KOTLIN
 from stage_rebuilt_reference import fetch
 GAME_TEST='e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb'
 URL='https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/fabric-gametest-api-v1-2.0.6%2B6fc22b9919.jar'
-EXPECTED={'originscontrolledflightgametest.spearowcontrolledcircuitandlanding','originscontrolledflightgametest.spearowchangedcorridorfailsclosed','originscontrolledflightgametest.beldumnonwalkinghoverneverlands','originscontrolledflightgametest.rookideecontrolledhighlandlanding','originscontrolledflightgametest.dreepyshelteredhoverneverlands','originscontrolledflightgametest.dreepychangedshelterfailsclosed'}
+EXPECTED={'originscontrolledflightgametest.spearowcontrolledcircuitandlanding','originscontrolledflightgametest.spearowchangedcorridorfailsclosed','originscontrolledflightgametest.beldumnonwalkinghoverneverlands','originscontrolledflightgametest.rookideecontrolledhighlandlanding','originscontrolledflightgametest.dreepyshelteredhoverneverlands','originscontrolledflightgametest.dreepychangedshelterfailsclosed','originscontrolledflightgametest.misdreavusglaciercavityhoverneverlands','originscontrolledflightgametest.spearowpendingnativeassociationandnorearm'}
 CORRIDOR='5dd1a5520ba17fb51498bfdbd978ddc6f0b987c04f27343dae261a0f5ee0c5ad'
 HOVER='cd104eb92d7522512715c1e1942830d8f8d5bbd5d194e37c462d23b6dff962f1'
 DREEPY='ec5c4e262e45c731f8e01b898f5d593b659faa836336643b4090e53c89bb50cc'
+MISDREAVUS='6438fe1b97e4cce7756353259a9d0c117cdebba5bf5737a6693ce8f12efe52e4'
 
 def h(raw):return sha256(raw).hexdigest()
 def need(v,message):
@@ -50,7 +51,7 @@ def run(inputs,out,java,gametest=None):
     classes=out/'classes';classes.mkdir()
     root=Path(__file__).resolve().parent;native=W/'wildlife/native/renewable_population'
     source=root/'OriginsControlledFlightGameTest.java'
-    sources=[source,native/'CorrectedNativeFlightMotion.java',*(native/'mixin'/('CorrectedFlight'+name+'Mixin.java') for name in ('Movement','Position','Battle'))]
+    sources=[source,native/'CorrectedNativeFlightMotion.java',*(native/'mixin'/('CorrectedFlight'+name+'Mixin.java') for name in ('Movement','Position','Battle','Damage'))]
     fixture=root/'controlled-flight-fixture'
     descriptors=[fixture/'fabric.mod.json',fixture/'origins-flight-fixture.mixins.json']
     tracked=[*sources,*descriptors,Path(__file__).resolve()]
@@ -63,11 +64,13 @@ def run(inputs,out,java,gametest=None):
     raw=book.read_bytes();need(h(raw)==CORRIDOR,'wrong exact flight corpus')
     hover=(W/'qa/evidence/Dec23-Beldum-Hover-Geometry-OFF.json').read_bytes();need(h(hover)==HOVER,'wrong exact nonwalking hover corpus')
     dreepy=(W/'qa/evidence/Dec23-Dreepy-Weatherhouse-Hover-Geometry-V2-OFF.json').read_bytes();need(h(dreepy)==DREEPY,'wrong exact sheltered hover corpus')
+    misdreavus=(W/'qa/evidence/Dec23-Misdreavus-Rimeveil-Hover-Geometry-OFF.json').read_bytes();need(h(misdreavus)==MISDREAVUS,'wrong exact glacier cavity hover corpus')
     with ZipFile(mods/'origins-controlled-flight-fixture-only.jar','x') as z:
         for p in descriptors:z.write(p,p.name)
         z.writestr('origins-corrected-flight-corridors.json',raw)
         z.writestr('origins-corrected-beldum-hover.json',hover)
         z.writestr('origins-corrected-dreepy-hover.json',dreepy)
+        z.writestr('origins-corrected-misdreavus-hover.json',misdreavus)
         for p in sorted(classes.rglob('*.class')):z.write(p,p.relative_to(classes).as_posix())
     (out/'server.properties').write_text('server-ip=127.0.0.1\nonline-mode=true\nenable-rcon=false\nenable-query=false\nserver-port=25583\n')
     cp=os.pathsep.join(map(str,(paths['loader'],paths['intermediary'],*selected)))
@@ -85,10 +88,12 @@ def run(inputs,out,java,gametest=None):
     need(rookidee==[{'species':'cobblemon:rookidee','level':9,'moves':92,'airCells':70,'rise':4.0,'landed':True,'fixtureOnly':True}],'native highland Rookidee circuit absent or altered')
     dreepy_samples=[json.loads(line.split('ORIGINS_DREEPY_CIRCUIT ',1)[1]) for line in log.read_text().splitlines() if 'ORIGINS_DREEPY_CIRCUIT {' in line]
     need(dreepy_samples==[{'species':'cobblemon:dreepy','level':10,'moves':43,'airCells':83,'belowClearance':37,'roofCells':14,'rise':1.0,'landed':False,'fixtureOnly':True}],'native sheltered Dreepy hover absent or altered')
+    misdreavus_samples=[json.loads(line.split('ORIGINS_MISDREAVUS_CIRCUIT ',1)[1]) for line in log.read_text().splitlines() if 'ORIGINS_MISDREAVUS_CIRCUIT {' in line]
+    need(misdreavus_samples==[{'species':'cobblemon:misdreavus','level':9,'moves':20,'airCells':40,'belowClearance':20,'roofCells':6,'rise':.5,'landed':False,'fixtureOnly':True}],'native glacier cavity Misdreavus hover absent or altered')
     holds=[line for line in log.read_text().splitlines() if 'ORIGINS_FLIGHT_HELD ' in line]
     need(len(holds)==2 and sum('actual loaded native flight corridor or landing support changed' in x for x in holds)==1 and sum('actual loaded native shelter roof changed' in x for x in holds)==1,'native changed geometry/shelter refusal absent or altered')
     need(source_hashes=={p.relative_to(W).as_posix():h(p.read_bytes()) for p in tracked},'source changed during GameTest')
-    receipt={'schema':'origins/native-controlled-flight-gametest/1','actualGameTestServerExecuted':True,'actualControlledFlightCircuit':samples[0],'actualNonwalkingHoverCircuit':hover_samples[0],'actualHighlandFlightCircuit':rookidee[0],'actualShelteredHoverCircuit':dreepy_samples[0],'actualChangedNativeShelterRoofHeldNoRetry':True,'actualChangedNativeCorridorHeldNoRetry':True,'stockMovementAndDirectPositionGuardObserved':True,'nativeDetachedPersistedMarkerAndIdentityObserved':True,'actualStockChallengeGuardMounted':True,'challengePacketAuthenticatedTestObserved':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gametestJarSha256':GAME_TEST,'sourceFiles':source_hashes,'corridorCorpusSha256':CORRIDOR,'hoverCorpusSha256':HOVER,'shelteredHoverCorpusSha256':DREEPY,'officialSourcePins':PINS,'translatedGeometryFixtureOnly':True,'productionRuntimeMounted':False,'nativeAuthenticationObserved':False,'nativeFlightSpawnAuthorityApproved':False,'alphaReady':False}
+    receipt={'schema':'origins/native-controlled-flight-gametest/1','actualGameTestServerExecuted':True,'actualControlledFlightCircuit':samples[0],'actualNonwalkingHoverCircuit':hover_samples[0],'actualHighlandFlightCircuit':rookidee[0],'actualShelteredHoverCircuit':dreepy_samples[0],'actualGlacierCavityHoverCircuit':misdreavus_samples[0],'actualChangedNativeShelterRoofHeldNoRetry':True,'actualChangedNativeCorridorHeldNoRetry':True,'nativePendingAssociationBeforeOneUseHandoffObserved':True,'nativeClosedOriginalRearmRefused':True,'actualMarkerBearingNativeDamageRefused':True,'stockMovementAndDirectPositionGuardObserved':True,'nativeDetachedPersistedMarkerAndIdentityObserved':True,'actualStockChallengeGuardMounted':True,'challengePacketAuthenticatedTestObserved':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gametestJarSha256':GAME_TEST,'sourceFiles':source_hashes,'corridorCorpusSha256':CORRIDOR,'hoverCorpusSha256':HOVER,'shelteredHoverCorpusSha256':DREEPY,'glacierCavityHoverCorpusSha256':MISDREAVUS,'officialSourcePins':PINS,'translatedGeometryFixtureOnly':True,'productionRuntimeMounted':False,'nativeAuthenticationObserved':False,'nativeFlightSpawnAuthorityApproved':False,'alphaReady':False}
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     return receipt
 if __name__=='__main__':

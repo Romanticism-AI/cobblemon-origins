@@ -34,12 +34,13 @@ class Test(unittest.TestCase):
    m=marker(U(12),1,clock,[0]*9,2)
    with self.assertRaises(Refused):w.ingest(event('PROFILE',dict(profile=profile(clock),marker='none'),U(99)),clock)
    w.ingest(event('PROFILE',dict(profile=profile(clock),marker='none')),clock+1)
-   first=unpack(frame_key,OUT,w.frame(clock+2));self.assertEqual(len(first['current']),1)
+   w.ingest(event('EARNED_CANDIDATE',dict(profile=profile(clock)['raw'])),clock+1)
+   first=unpack(frame_key,OUT,w.frame(clock+2));self.assertEqual(len(first['current']),1);self.assertEqual(len(first['earned']),1)
    # Optional Java cross-wire fixture uses only ephemeral test keys and synthetic source identity.
    fixture=os.getenv('ORIGINS_TALENT_JAVA_FIXTURE')
    if fixture:
     path=Path(fixture);path.mkdir(exist_ok=True)
-    (path/'frame').write_bytes(w.frame(clock+2));(path/'scope.json').write_bytes(canonical(scope))
+    (path/'frame').write_bytes(w.frame(clock+2));(path/'scope.json').write_bytes(canonical(scope));(path/'earned.json').write_bytes(bytes.fromhex(profile(clock)['raw']))
    w.ingest(event('INTENT',dict(profile=profile(clock),marker=canonical(m).hex())),clock+2)
    p,state,_=s.outstanding(owner);self.assertEqual(state,'reserved');permit=s.recovery_permit(p)
    with self.assertRaises(Refused):b.dispatch(p,m,clock+3)

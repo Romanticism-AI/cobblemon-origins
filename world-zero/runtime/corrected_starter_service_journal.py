@@ -51,7 +51,9 @@ class CorrectedStarterServiceJournal:
         keys=(preview_key,custody_key,paid_key)
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys)|set(shared.keys.values())|{shared._coordinator,origin.observe_key,origin.save_key})==len(shared.keys)+6 and origin.paid_key==paid_key and not ({preview_key,custody_key,paid_key}&({origin.resume_key,origin.no_effect_key}-{None})),"distinct shared/native/origin keys and same paid summary pin")
         self.s=shared;self.origin=origin;self.acquisition=acquisition;self.preview_key=preview_key;self.custody_key=custody_key;self.paid_key=paid_key;self.host=host;self.db=shared.db
-        with shared.txn():self.db.execute("CREATE TABLE IF NOT EXISTS corrected_starter_service_v1(nonce TEXT PRIMARY KEY,owner TEXT NOT NULL UNIQUE,plan BLOB NOT NULL,marker BLOB NOT NULL,preview BLOB NOT NULL,previewTag BLOB NOT NULL,custody BLOB,custodyTag BLOB,summary BLOB,summaryTag BLOB,receiptSha TEXT UNIQUE,nativeFile TEXT UNIQUE)")
+        with shared.txn():
+            self.db.execute("CREATE TABLE IF NOT EXISTS corrected_starter_expired_v1(nonce TEXT PRIMARY KEY,owner TEXT NOT NULL,plan BLOB NOT NULL,marker BLOB NOT NULL,preview BLOB NOT NULL,previewTag BLOB NOT NULL)")
+            self.db.execute("CREATE TABLE IF NOT EXISTS corrected_starter_service_v1(nonce TEXT PRIMARY KEY,owner TEXT NOT NULL UNIQUE,plan BLOB NOT NULL,marker BLOB NOT NULL,preview BLOB NOT NULL,previewTag BLOB NOT NULL,custody BLOB,custodyTag BLOB,summary BLOB,summaryTag BLOB,receiptSha TEXT UNIQUE,nativeFile TEXT UNIQUE)")
     def _custody(self,p,m):
         c=self.acquisition.service_custody(p.owner,m["partSha"]);return type(c)is dict and c.get("owner")==p.owner and c.get("realm")==m["realm"] and UUID(c["toolSerial"]).hex==m["toolSerial"] and c.get("toolUnitSHA")==m["toolSha"] and c.get("toolIssueSHA")==m["toolIssueSha"] and c.get("wearBefore")==m["wearBefore"] and c.get("partIssueSHA")==m["partIssueSha"]
     def _field(self,p,m):
@@ -67,6 +69,15 @@ class CorrectedStarterServiceJournal:
         pt=digest(self.s.keys["FIELD_USE"],DOMAIN+b"PLAN\0"+canonical(p.body()),"sha256")
         with self.s.txn():
             self.s._auth(p,pt);permit=self.s._reserve(p,now);self.db.execute("INSERT INTO corrected_starter_service_v1(nonce,owner,plan,marker,preview,previewTag) VALUES(?,?,?,?,?,?)",(p.nonce,p.owner,canonical(p.body()),canonical(m),raw,tag));return permit
+    def expire_unstarted(self,p,now):
+        with self.s.txn():
+            row=self._row(p);m=marker(p,json.loads(row[1]))
+            pre=auth(row[2],row[3],self.preview_key,PLANNED)
+            need(pre["observed"]==p.observed and canonical(pre["marker"])==row[1] and all(v is None for v in row[4:]),"exact unstarted planned starter source")
+            if not self.s._expire(p,now):return None
+            self.db.execute("INSERT INTO corrected_starter_expired_v1 VALUES(?,?,?,?,?,?)",(p.nonce,p.owner,*row[:4]))
+            self.db.execute("DELETE FROM corrected_starter_service_v1 WHERE nonce=?",(p.nonce,))
+        return self.s.release_permit(p)
     def start(self,p,now):
         row=self._row(p);m=marker(p,json.loads(row[1]));need(p.observed<=now<=m["tick"] and row[4] is None and self._field(p,m) and self._custody(p,m) and self._custody(p,m),"starter service custody drift before dispatch")
         pt=digest(self.s.keys["FIELD_USE"],DOMAIN+b"PLAN\0"+canonical(p.body()),"sha256")

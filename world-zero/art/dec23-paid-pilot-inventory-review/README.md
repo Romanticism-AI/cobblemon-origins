@@ -1,0 +1,5 @@
+# Paid-pilot inventory art (OFF)
+
+Two original hand-keyed native32 alternatives for F028 Trackplate Greaves and F075 Pursuit Horn, the exact detached signature-pilot items. All prior selected native32 raw RGBA hashes checked and unchanged. No edits to active art, actual paid receipt policy, title, trackplate armor UV/trim, model selector or signature craft. The original Trackplate icon has rich material but noisy 16px readability; new larger paired felt-lined blue-gray greaves expose metal straps and segmented shin/toe. The original horn remains visually fuller and richer than this alternative; preserve original (the proposed smoked ceramic with cord is a study). Compared actual prior/new at 32px, downsampled16, enlarged nearest and alpha silhouette. User approval/native client visual remain unobserved.
+
+`python build.py CHOICES_JSON HISTORICAL_SOURCE_DIR NEW_OUTPUT_DIR` checks exact historical source, deterministic original binary-alpha 32px candidates, connected shape and clean bounds. `ORIGINS_SIGNATURE_SOURCES=HISTORICAL_SOURCE_DIR python -m unittest discover -s . -v` reruns exact sources and deterministic ZIP. No `pack.mcmeta`, selectors or issuance.

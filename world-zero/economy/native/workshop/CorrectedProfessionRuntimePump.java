@@ -47,18 +47,21 @@ final class CorrectedProfessionRuntimePump implements AutoCloseable {
  }
  /** Call only from independently reviewed actual issue court interaction;
   * source transport re-observes origin profile, physical court and inventory. */
+ boolean commercialBench(class_3222 p,String action,int grade){return actual(p)&&Set.of("issue","smelt","repair","recovery").contains(action)&&start(p,transport.commercialRequest(world,p,null,action,grade));}
+ boolean workshopCourt(class_3222 p,String recipe,int grade){return actual(p)&&start(p,transport.workshopRequest(world,p,recipe,grade));}
  boolean issueCourt(class_3222 p){return actual(p)&&start(p,transport.issueRequest(world,p));}
  /** Call from actual marker attack observer or end tick. Transport checks
   * the stock InteractionEntity attack record's exact actor and saved tick. */
  boolean markerHit(class_3222 p,class_8150 marker){
   if(!actual(p)||marker==null||marker.method_37908()!=world||world.method_14190(marker.method_5667())!=marker||marker.method_49107()!=p||pending.containsKey(p.method_5667())||fence.frozen(p.method_5667()))return false;
-  var f=transport.harvestRequest(world,p,marker);if(f==null)f=transport.foodHarvestRequest(world,p,marker);
+  var f=transport.harvestRequest(world,p,marker);if(f==null)f=transport.foodHarvestRequest(world,p,marker);if(f==null)f=transport.sampleRequest(world,p,marker);if(f==null)f=transport.commercialRequest(world,p,marker,"harvest",1);
   return start(p,f);
  }
  /** Exact dry marker roster only. No chunk generation or client-supplied ID. */
  private void scanHits(){
   for(var entry:CorrectedStarterHarvestSites.SITES.entrySet())scan(CorrectedResourceMarkerHost.shape("STARTER",entry.getKey()));
   for(var entry:CorrectedFoodHarvestReceipt.SITES.entrySet())scan(CorrectedResourceMarkerHost.shape("FOOD",entry.getKey()));
+  for(String face:List.of("west","lee","upper"))scan(CorrectedResourceMarkerHost.shape("FROSTIRON_SAMPLE",face));scan(CorrectedResourceMarkerHost.shape("FROSTIRON_COMMERCIAL","commercial"));
  }
  private void scan(CorrectedResourceMarkerHost.Shape shape){
   if(shape==null||!world.method_8398().method_12123(shape.cx(),shape.cz()))return;

@@ -22,12 +22,24 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   /** Retire all old gate-bound controllers on a character profile/room rebind; retain server admission. */
   void scopeChanged(class_3218 w,class_3222 p,int t);
   void left(class_3218 w,class_3222 p);
+  default NativeCorrectedPidgeyQuickAttack pidgeyDirectController(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,int tick){return null;}
  }
  private record Seat(class_3222 actor,Object connection,CorrectedCombatCommandAuthority commands,CorrectedNativeBondSelection selection) {}
  private final Source source;private final CorrectedCombatRoster bonds;private final CorrectedClassControllerRoster classes;private final RootBondPolicy catalog;private final CorrectedBondDeck deck;private final CorrectedCombatBaseCurve base;
  private final HashMap<UUID,Seat> seats=new HashMap<>();
  private record Detached(class_3222 actor,Object connection,int tick,CorrectedNativeBondSelection selection){}
  private final Map<UUID,Detached> rebinds=new HashMap<>();
+ private record FieldController(PrivateNativeCombatInputGate gate,NativeCorrectedDuskullGaze controller){}
+ private final Map<UUID,FieldController> fieldControllers=new HashMap<>();
+ private record PidgeyController(PrivateNativeCombatInputGate gate,NativeCorrectedPidgeyQuickAttack controller){}
+ private final Map<UUID,PidgeyController> pidgeyControllers=new HashMap<>();
+ private CorrectedDuskullFieldSource.Prepared fieldPrepared;
+ boolean bindFieldEffects(CorrectedDuskullFieldSource.Prepared prepared,UUID deploymentWorld){
+  if(fieldPrepared!=null||prepared==null||!prepared.currentThread()||!Objects.equals(prepared.world(),deploymentWorld)||!prepared.sameRoots(catalog)||!base.policySha().equals(CorrectedCombatBaseCurve.STOCK_REVIEW_V2_PIN)||!bonds.supports(Skill.CORRECTED_DUSKULL_GAZE)||!seats.isEmpty()||!rebinds.isEmpty())return false;
+  fieldPrepared=prepared;return true;
+ }
+ private void retireField(UUID owner){var f=fieldControllers.remove(owner);if(f!=null)f.controller.revoke();var p=pidgeyControllers.remove(owner);if(p!=null)p.controller.revoke();}
+
  CorrectedCombatGameplayHost(Source independentlyTrusted,RootBondPolicy catalog,CorrectedBondDeck deck,CorrectedCombatBaseCurve base,Set<Skill> signedBond,Set<ClassSkill> signedClasses){
   source=Objects.requireNonNull(independentlyTrusted);this.catalog=Objects.requireNonNull(catalog);this.deck=Objects.requireNonNull(deck);this.base=Objects.requireNonNull(base);bonds=CorrectedCombatRoster.exact(catalog,CorrectedNativeBondFactories.explicit(source,signedBond),signedBond);classes=new CorrectedClassControllerRoster(source,signedClasses);
   if(bonds.wired().isEmpty())throw new IllegalArgumentException("no exact callable Bond routes");
@@ -55,7 +67,27 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
  }
  public CorrectedRootBondEligibility.Authority bondAuthority(class_3218 w,class_3222 p){return (s,q,a,t)->{var x=exact(w,p,t);return q==w&&a==p&&x!=null?x.selection.admission(t):null;};}
  public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&gate.bindBase(base,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
- public Handler bondHandler(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,Skill skill,int t){if(exact(w,p,t)==null)return null;var h=bonds.resolve(w.method_8503(),w,p,gate,original,skill,t);return h!=null&&gate.prepareController(h,t)?h:null;}
+ private NativeCorrectedPidgeyQuickAttack pidgey(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){
+  var selected=gate.selectedBond(t);if(exact(w,p,t)==null||selected==null||!gate.fieldV2(t)||selected.role()!=Role.HUNTER||!"F004".equals(selected.family())||!bonds.supports(Skill.CORRECTED_PIDGEY_QUICK_ATTACK))return null;
+  var existing=pidgeyControllers.get(p.method_5667());if(existing!=null&&(existing.gate!=gate||!existing.controller.boundTo(w.method_8503(),w,p))){pidgeyControllers.remove(p.method_5667());existing.controller.revoke();existing=null;}
+  if(existing==null){var c=original==null?source.pidgeyDirectController(w,p,gate,t):source.get(NativeCorrectedPidgeyQuickAttack.class,Skill.CORRECTED_PIDGEY_QUICK_ATTACK,w.method_8503(),w,p,gate,original,t);
+   if(c==null||!c.boundTo(w.method_8503(),w,p))return null;existing=new PidgeyController(gate,c);pidgeyControllers.put(p.method_5667(),existing);}
+  return existing.controller;
+ }
+ void nativeHunterHit(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,ClassCue cue,int t){
+  if(exact(w,p,t)==null||gate==null)return;var witness=gate.takeNativeHunterHit(cue,t);if(witness==null)return;var c=pidgey(w,p,gate,null,t);if(c!=null)c.observeNativeAim(witness,t);
+ }
+ public Handler bondHandler(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,Skill skill,int t){
+  if(exact(w,p,t)==null)return null;var s=w.method_8503();Handler h;
+  if(skill==Skill.CORRECTED_DUSKULL_GAZE&&origins.nativeproof.CorrectedFieldCombatHost.room(s,p,t)!=null){
+   if(fieldPrepared==null||!fieldPrepared.currentThread()||fieldAdmission(w,p,t)==null||!bonds.supports(skill)||!gate.fieldV2(t))return null;
+   var f=fieldControllers.get(p.method_5667());if(f!=null&&(f.gate!=gate||!f.controller.boundTo(s,w,p))){retireField(p.method_5667());f=null;}
+   if(f==null){var c=CorrectedDuskullFieldSource.candidatePrepared(s,w,p,gate,fieldPrepared,t);if(c==null)return null;f=new FieldController(gate,c);fieldControllers.put(p.method_5667(),f);}
+   h=PrivateNativeCombatInputGate.correctedDuskull(s,w,p,f.controller,NativeCorrectedDuskullGaze.Ability.GAZE);
+  }else if(skill==Skill.CORRECTED_PIDGEY_QUICK_ATTACK){var c=pidgey(w,p,gate,original,t);if(c==null)return null;h=PrivateNativeCombatInputGate.correctedPidgeyQuick(s,w,p,c);}
+  else h=bonds.resolve(s,w,p,gate,original,skill,t);
+  return h!=null&&gate.prepareController(h,t)?h:null;
+ }
  public boolean showSkills(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){
   var x=exact(w,p,t);var b=current(w,p,t);if(x==null||b==null||gate==null||!gate.boundTo(w.method_8503(),w,p)||original==null||original.actor()!=p||original.tick()!=t||original.saved()!=w.method_8510()||!original.action().equals("skills")||!original.direction().equals("none")||!CorrectedCombatBondCompositionUnit.exactOriginal(original))return false;
   return CorrectedCombatMenu.send(p,b.profile().role(),b.profile().level(),x.selection,gate.selectedBond(t),bonds,t);
@@ -67,7 +99,7 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   else if(action.matches("bond_slot_[1-6]"))result=x.selection.select(action.charAt(action.length()-1)-'1',t);
   else return null;
   if(result==CorrectedNativeBondSelection.Result.REFUSED)return null;
-  if(result==CorrectedNativeBondSelection.Result.CHANGED)source.bondChanged(w,p,t);
+  if(result==CorrectedNativeBondSelection.Result.CHANGED){retireField(p.method_5667());source.bondChanged(w,p,t);}
   return x.selection.label(t);
  }
  public boolean acceptedOriginal(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){var x=exact(w,p,t);return x!=null&&x.commands.acceptOriginal(original,t);}
@@ -77,9 +109,9 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
  public void reap(class_3218 w,class_3222 p,int t){var x=exact(w,p,t);if(x!=null)x.commands.reap(t);}
  public boolean detachForRebind(class_3218 w,class_3222 p,int t){
   var x=exact(w,p,t);if(x==null||!x.selection.detach(t))return false;
-  seats.remove(p.method_5667());x.commands.retire();
+  seats.remove(p.method_5667());x.commands.retire();retireField(p.method_5667());
   var old=rebinds.put(p.method_5667(),new Detached(p,p.field_13987,t,x.selection));if(old!=null)old.selection.retire();
   try{source.scopeChanged(w,p,t);return true;}catch(RuntimeException|LinkageError ex){rebinds.remove(p.method_5667());x.selection.retire();seats.put(p.method_5667(),x);return false;}
  }
- public void left(class_3218 w,class_3222 p){if(p==null||w==null||!w.method_8503().method_18854())return;var x=seats.get(p.method_5667());var detached=rebinds.get(p.method_5667());boolean had=false;if(x!=null&&x.actor==p){seats.remove(p.method_5667());x.commands.retire();x.selection.retire();had=true;}if(detached!=null&&detached.actor==p){rebinds.remove(p.method_5667());detached.selection.retire();had=true;}if(had)source.left(w,p);}
+ public void left(class_3218 w,class_3222 p){if(p==null||w==null||!w.method_8503().method_18854())return;var x=seats.get(p.method_5667());var detached=rebinds.get(p.method_5667());boolean had=false;if(x!=null&&x.actor==p){seats.remove(p.method_5667());x.commands.retire();x.selection.retire();had=true;}if(detached!=null&&detached.actor==p){rebinds.remove(p.method_5667());detached.selection.retire();had=true;}if(had){retireField(p.method_5667());source.left(w,p);}}
 }

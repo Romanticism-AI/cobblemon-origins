@@ -18,16 +18,17 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
  private final CorrectedOriginNativeAck ack;private final CorrectedOriginWorkerControl control;private final CorrectedOwnerCoordinatorCache coordinator;
  private final Full43RuntimeCodeWitness.Witness code;private final String adapter;private final SecretKey common,paidKey,resumeKey;
  private final Map<UUID,class_3222> actors=new HashMap<>();
- private CorrectedOriginRuntime activeOrigin;private CorrectedWoodlandRuntimeComposition.Token activeToken;
+ private final Map<UUID,CorrectedOriginNativeSave.DurableProof> historical=new HashMap<>(),guardianClasses=new HashMap<>();
+ private CorrectedOriginRuntime activeOrigin;private CorrectedStarterServiceRuntime activeStarter;private CorrectedWoodlandRuntimeComposition.Token activeToken;
  private final ArrayBlockingQueue<Wire> outbound=new ArrayBlockingQueue<>(256);
  private final ArrayBlockingQueue<Work> work=new ArrayBlockingQueue<>(100),returned=new ArrayBlockingQueue<>(100);
  public CorrectedOriginPrivateAdmission(MinecraftServer s,class_3218 w,CorrectedOriginScope scope,CorrectedNativeOwnerFence fence,CorrectedOriginNativeAck ack,CorrectedOriginWorkerControl control,CorrectedOwnerCoordinatorCache coordinator,Full43RuntimeCodeWitness.Witness code,String adapter,SecretKey common,SecretKey paidKey,SecretKey resumeKey){
-  if(s==null||w==null||scope==null||!scope.exact()||fence==null||ack==null||control==null||coordinator==null||code==null||!code.matchesActualClassOrigin(getClass())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!Objects.equals(adapter,pins.get("ORIGIN"))||!FiftyRegionalAdmission.digest(adapter)||!ModeCaptureSpawnProof.distinct(common,paidKey,resumeKey))throw new IllegalArgumentException("explicit exact reviewed origin host");
+  if(s==null||w==null||scope==null||!scope.exact()||fence==null||ack==null||control==null||coordinator==null||code==null||!code.matchesActualClassOrigin(getClass())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!Objects.equals(adapter,pins.get("ORIGIN"))||!FiftyRegionalAdmission.digest(adapter)||!ModeCaptureSpawnProof.distinct(common,paidKey,resumeKey)||!ack.exact(s,w,scope,fence)||!ack.distinct(common,paidKey,resumeKey)||!control.exact(scope,ack.boot(),Thread.currentThread())||!control.distinct(ack,common,paidKey,resumeKey)||!coordinator.exact(fence.scope(),ack.boot(),Thread.currentThread()))throw new IllegalArgumentException("explicit exact reviewed origin host");
   server=s;world=w;this.scope=scope;this.fence=fence;this.ack=ack;this.control=control;this.coordinator=coordinator;this.code=code;this.adapter=adapter;this.common=common;this.paidKey=paidKey;this.resumeKey=resumeKey;
  }
  @Override public CorrectedOriginNativeAck nativeAck(){return ack;}
  @Override public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope f,CorrectedOriginScope o,String a){return s==server&&w==world&&s.method_18854()&&fence.accepts(s,f)&&scope.equals(o)&&adapter.equals(a)&&code.matchesActualClassOrigin(getClass())&&coordinator.ready()&&control.ready(w.method_8510());}
- @Override public boolean currentCorrectedRuntime(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,long t){return s==server&&w==world&&s.method_18854()&&scope.equals(sc)&&world.method_8510()==t&&fence.accepts(s,fence.scope())&&control.ready(t)&&coordinator.ready();}
+ @Override public boolean currentCorrectedRuntime(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,long t){return s==server&&w==world&&s.method_18854()&&scope.equals(sc)&&world.method_8510()==t&&fence.accepts(s,fence.scope())&&control.ready(t)&&coordinator.ready()&&CorrectedOriginGateAuthority.current(s,w,fence);}
  @Override public boolean currentCorrectedRuntime(class_3218 w,class_3222 a,CorrectedOriginScope sc,long t){return currentCorrectedRuntime(server,w,sc,t)&&ack.actor(a);}
  @Override public boolean noLegacyOrEarned(MinecraftServer s,class_3218 w,class_3222 a){return s==server&&noLegacyOrEarned(w,a);}
  @Override public boolean noLegacyOrEarned(class_3218 w,class_3222 a){return w==world&&ack.noLegacy(a);}
@@ -40,6 +41,10 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
  @Override public CorrectedStarterServiceWriter.Custody exactCustody(class_3218 w,class_3222 a,CorrectedOriginNativeSave.DurableProof p){
   if(!independentlySettledField(w,a,p,w.method_8510()))return null;var r=row(a,w.method_8510());if(r==null)return null;var inv=CorrectedStarterServiceWriter.inventory(a);int slot=a.method_31548().field_7545;if(slot<0||slot>8)return null;
   CorrectedStarterServiceWriter.Custody found=null;for(var c:r.custody())if(CorrectedStarterServiceWriter.tool(inv[slot],w.method_30349(),c)&&CorrectedStarterServiceWriter.grade(inv[40],w.method_30349(),c.realm(),c.partSha())>=0){if(found!=null)return null;found=c;}return found;
+ }
+ @Override public boolean exactRespawnRealm(MinecraftServer s,class_3218 w,class_3222 a,int realm){
+  if(s!=server||w!=world||!server.method_18854()||a==null||fence.frozen(a.method_5667()))return false;var m=ack.loadedRespawn(a);if(m==null||m.realm()!=realm)return false;
+  var r=control.current(a.method_5667(),a.method_45163().comp_1085(),w.method_8510());if(r==null||r.origin()==null||r.fresh())return false;try{var v=com.google.gson.JsonParser.parseString(new String(r.origin().raw(),java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonArray().get(1).getAsJsonObject();return m.digest().equals(ModeV2DeploymentPermit.str(v,"nativeProfileSha"));}catch(RuntimeException denied){return false;}
  }
  @Override public boolean exactPaidFileCurrent(MinecraftServer s,class_3218 w,class_3222 a,CorrectedPaidStarterProof p){var r=row(a,w.method_8510());if(s!=server||w!=world||p==null||r==null||r.service()==null)return false;var x=r.service().summary();var proof=CorrectedPaidStarterProof.verify(scope,x.raw(),x.tag(),paidKey,w.method_8510());return proof!=null&&proof.same(p);}
  @Override public boolean exactPaidResumeCurrent(MinecraftServer s,class_3218 w,class_3222 a,CorrectedStarterServiceWriter.ResumeProof p){
@@ -63,48 +68,70 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
  public record ReleasedProfile(CorrectedOriginNativeSave.CurrentProof proof,String receiptSha){}
  public ReleasedProfile currentProfile(class_3222 actor){return actor==null||fence.frozen(actor.method_5667())?null:exactProfile(actor);}
  private ReleasedProfile exactProfile(class_3222 actor){
-  if(!server.method_18854()||actor==null||activeOrigin==null||activeToken==null||!activeToken.current(server,fence.scope())||actors.get(actor.method_5667())!=actor)return null;
+  if(!server.method_18854()||actor==null||activeOrigin==null||activeToken==null||!activeToken.current(server,fence.scope())||!CorrectedOriginGateAuthority.current(server,world,fence)||actors.get(actor.method_5667())!=actor)return null;
   var r=row(actor,world.method_8510());if(r==null||r.origin()==null)return null;var p=activeOrigin.currentCharacter(actor);if(p==null)return null;
   try{return new ReleasedProfile(p,ModeCaptureSpawnProof.serial(r.origin().raw()));}catch(GeneralSecurityException denied){return null;}
  }
  /** Exact native common RESERVED/STARTED (unclaimed) or claimed token read-only
   * profile joins a specific retained released origin receipt, not an arbitrary frozen actor. */
  public ReleasedProfile retainedProfile(class_3222 actor,String receiptSha,CorrectedOwnerPermit.Plan plan){
-  if(!server.method_18854()||!ack.noLegacy(actor)||plan==null||!"TOOL_ISSUE".equals(plan.lane())||!actor.method_5667().equals(plan.owner())||!Objects.equals(actor.method_45163().comp_1085(),plan.session())||!fence.reservedExact(actor,plan)&&!fence.startedExactUnclaimed(actor,plan))return null;
-  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)?p:null;
+  if(!server.method_18854()||!ack.noLegacy(actor)||plan==null||!Set.of("TOOL_ISSUE","WORKSHOP").contains(plan.lane())||!actor.method_5667().equals(plan.owner())||!Objects.equals(actor.method_45163().comp_1085(),plan.session())||!fence.reservedExact(actor,plan)&&!fence.startedExactUnclaimed(actor,plan))return null;
+  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&(!"WORKSHOP".equals(plan.lane())||"PAID".equals(p.proof().fields().get("phase")))?p:null;
  }
  public ReleasedProfile retainedProfile(class_3222 actor,String receiptSha,CorrectedNativeOwnerFence.WriteToken token){
-  if(!server.method_18854()||!ack.noLegacy(actor)||token==null||!"TOOL_ISSUE".equals(token.plan().lane())||!actor.method_5667().equals(token.plan().owner())||!Objects.equals(actor.method_45163().comp_1085(),token.plan().session())||!fence.stillFrozen(token))return null;
-  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)?p:null;
+  if(!server.method_18854()||!ack.noLegacy(actor)||token==null||!Set.of("TOOL_ISSUE","WORKSHOP").contains(token.plan().lane())||!actor.method_5667().equals(token.plan().owner())||!Objects.equals(actor.method_45163().comp_1085(),token.plan().session())||!fence.stillFrozen(token))return null;
+  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&(!"WORKSHOP".equals(token.plan().lane())||"PAID".equals(p.proof().fields().get("phase")))?p:null;
+ }
+ /** Opaque exact early native combat source. Its proof object cannot be
+  * caller-created; every read rejoins current signed worker and actual attachment. */
+ public static final class CombatBinding{
+  private final CorrectedOriginNativeSave reader;private final CorrectedOriginNativeSave.DurableProof durable,guardian;private final boolean empty;
+  private CombatBinding(CorrectedOriginNativeSave reader,CorrectedOriginNativeSave.DurableProof p,CorrectedOriginNativeSave.DurableProof g,boolean e){this.reader=reader;durable=p;guardian=g;empty=e;}
+  public CorrectedOriginNativeSave reader(){return reader;}public CorrectedOriginNativeSave.DurableProof durable(){return durable;}public CorrectedOriginNativeSave.DurableProof guardianClass(){return guardian;}public boolean emptyTalent(){return empty;}
+ }
+ public CombatBinding currentCombat(class_3222 actor){
+  var profile=currentProfile(actor);if(profile==null)return null;var r=row(actor,world.method_8510());if(r==null||r.origin()==null||!r.emptyTalent())return null;var p=activeOrigin.currentCombatProof(actor);var reader=activeOrigin.combatReader();if(p==null||reader==null||!Arrays.equals(p.payload(),r.origin().raw()))return null;
+  CorrectedOriginNativeSave.DurableProof guardian=null;if(p.marker().role()==6){var source=r.guardianClass();if(source==null)return null;guardian=activeOrigin.guardianClass(actor,p,source.raw(),source.tag());if(guardian==null)return null;var prior=guardianClasses.get(actor.method_5667());if(prior!=null&&Arrays.equals(prior.payload(),guardian.payload()))guardian=prior;else guardianClasses.put(actor.method_5667(),guardian);}
+  return new CombatBinding(reader,p,guardian,true);
  }
  /** Distinct paid phase actual native proof for earned XP migration ingress.
   * Still needs the separately reviewed earned lane and owner permit. */
  public CorrectedOriginNativeSave.FreshFirstServiceProof currentPaidMigration(class_3222 actor)throws GeneralSecurityException{
   var p=currentProfile(actor);return p==null||!"PAID".equals(p.proof().fields().get("phase"))?null:activeOrigin.freshFirstService(actor);
  }
- @Override public void joined(MinecraftServer s,class_3222 a,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact){if(s==server&&exact.current(s,fence.scope())&&ack.noLegacy(a)&&actors.size()<50){activeOrigin=origin;activeToken=exact;actors.put(a.method_5667(),a);ack.admission(a);}}
- @Override public void left(MinecraftServer s,class_3222 a,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact){if(s==server&&a!=null)actors.remove(a.method_5667(),a);}
+ /** Distinct actual PAID origin lineage after earned installation; no fresh,
+  * current origin or inventory write authorization survives this read. */
+ public CorrectedOriginNativeSave.DurableProof historicalPaidLineage(class_3222 actor,origins.huntxp.FiftyCurrentHuntProfileProof earned){
+  if(!server.method_18854()||actor==null||earned==null||activeOrigin==null||activeToken==null||!activeToken.current(server,fence.scope())||!CorrectedOriginGateAuthority.current(server,world,fence)||actors.get(actor.method_5667())!=actor||!ack.historical(actor)||fence.frozen(actor.method_5667()))return null;
+  var r=control.current(actor.method_5667(),actor.method_45163().comp_1085(),world.method_8510());if(r==null||r.fresh()||r.origin()==null)return null;var proof=activeOrigin.historicalPaid(actor,r.origin().raw(),r.origin().tag(),earned);if(proof==null)return null;var prior=historical.get(actor.method_5667());if(prior!=null&&Arrays.equals(prior.payload(),proof.payload()))return prior;historical.put(actor.method_5667(),proof);return proof;
+ }
+ @Override public void joined(MinecraftServer s,class_3222 a,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact){if(s==server&&exact.current(s,fence.scope())&&(ack.noLegacy(a)||ack.historical(a))&&actors.size()<50){activeOrigin=origin;activeStarter=starter;activeToken=exact;actors.put(a.method_5667(),a);ack.admission(a);}}
+ @Override public void left(MinecraftServer s,class_3222 a,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact){if(s==server&&a!=null){actors.remove(a.method_5667(),a);historical.remove(a.method_5667());guardianClasses.remove(a.method_5667());}}
+ @Override public boolean submitStarterInput(CorrectedOriginNativeObserver.ServiceInput p){
+  if(!server.method_18854()||p==null||activeOrigin==null||activeStarter==null||activeToken==null||!activeToken.current(server,fence.scope())||!CorrectedOriginGateAuthority.current(server,world,fence)||p.tick()!=world.method_8510()||actors.get(p.actor().method_5667())!=p.actor()||!ack.noLegacy(p.actor())||!p.session().equals(p.actor().method_45163().comp_1085())||fence.frozen(p.actor().method_5667()))return false;
+  try{var prior=activeOrigin.currentField(p.actor());return prior!=null&&prior.marker().realm()==p.realm()&&activeStarter.preparePlanned(p.actor(),prior,UUID.randomUUID(),world.method_8510()+20)!=null;}catch(GeneralSecurityException denied){return false;}
+ }
  /** Explicit call from separately reviewed native interaction, never auto-service on approach. */
  public CorrectedStarterServiceWriter.Preview requestService(class_3222 a,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact)throws GeneralSecurityException{
   if(!CorrectedStarterServiceInput.actualPath()||a==null||actors.get(a.method_5667())!=a||!exact.current(server,fence.scope())||fence.frozen(a.method_5667()))return null;var p=origin.currentField(a);return p==null?null:starter.preparePlanned(a,p,UUID.randomUUID(),world.method_8510()+20);
  }
  @Override public void pump(MinecraftServer s,CorrectedOriginRuntime origin,CorrectedStarterServiceRuntime starter,CorrectedWoodlandRuntimeComposition.Token exact){
-  if(s!=server||!exact.current(s,fence.scope()))return;activeOrigin=origin;activeToken=exact;long t=world.method_8510();if(t%4==0)ack.clock();
+  if(s!=server||!exact.current(s,fence.scope()))return;CorrectedOriginGateAuthority.enforce(s,world,fence);activeOrigin=origin;activeStarter=starter;activeToken=exact;long t=world.method_8510();if(t%4==0)ack.clock();if(!CorrectedOriginGateAuthority.current(s,world,fence)){for(var a:List.copyOf(actors.values()))if(t%4==0)ack.admission(a);return;}
   Work done;while((done=returned.poll())!=null){try{done.run();}catch(Exception|LinkageError denied){/* retained lock stays closed */}}
   for(var a:List.copyOf(actors.values())){
-   if(!ack.noLegacy(a))continue;if(t%4==0)ack.admission(a);var r=row(a,t);if(r==null)continue;
+   if(!ack.noLegacy(a)){if(t%4==0&&ack.historical(a))ack.admission(a);continue;}if(t%4==0)ack.admission(a);var r=row(a,t);if(r==null)continue;
    if(r.origin()!=null)origin.recoverCurrent(a,r.origin().raw(),r.origin().tag());
    if(r.service()!=null){var p=origin.currentField(a);if(p!=null){starter.recover(a,p,r.service().custody().raw(),r.service().custody().tag(),r.service().summary().raw(),r.service().summary().tag());try{var paid=starter.currentPaid(a);if(paid!=null)origin.consumePaid(a,paid);else{var resume=starter.resume(a);if(resume!=null)origin.consumePaidResume(a,resume);}}catch(GeneralSecurityException denied){/* no new origin authority */}}}
    for(var wire:r.permits()){
     try{var q=CorrectedOwnerPermit.verify(wire.raw(),wire.tag(),common);if(q==null||!q.plan().owner().equals(a.method_5667())||!q.plan().session().equals(a.method_45163().comp_1085()))continue;boolean o="ORIGIN".equals(q.plan().lane());
      switch(q.phase()){
-      case "RESERVED" -> {if(!coordinator.active(q))continue;if(o){if(!origin.reservePlannedClass(wire.raw(),wire.tag())&&!origin.reservePlannedRoute(wire.raw(),wire.tag()))origin.reserve(wire.raw(),wire.tag());}else if("FIELD_USE".equals(q.plan().lane()))starter.reserve(wire.raw(),wire.tag());}
+      case "RESERVED" -> {if(!coordinator.active(q))continue;if(t>q.plan().expires()){if(o)origin.proveUnstarted(wire.raw(),wire.tag());else if("FIELD_USE".equals(q.plan().lane()))starter.proveUnstarted(wire.raw(),wire.tag());continue;}if(o){if(!origin.reservePlannedClass(wire.raw(),wire.tag())&&!origin.reservePlannedRoute(wire.raw(),wire.tag()))origin.reserve(wire.raw(),wire.tag());}else if("FIELD_USE".equals(q.plan().lane()))starter.reserve(wire.raw(),wire.tag());}
       case "STARTED" -> {if(!coordinator.active(q)||work.remainingCapacity()==0)continue;if(o){
        origin.startPlannedClass(wire.raw(),wire.tag());origin.startPlannedRoute(wire.raw(),wire.tag());var ticket=origin.start(wire.raw(),wire.tag());if(ticket!=null)work.offer(()->{var p=origin.verifyWorker(ticket);if(p!=null)returned.put(()->origin.readback(ticket,p));});
        else {var missed=origin.missedPlanned(a.method_5667());if(missed!=null)work.offer(()->{var p=origin.verifyMissedWorker(missed);if(p!=null)returned.put(()->origin.readbackMissed(missed,p));});}
       }else if("FIELD_USE".equals(q.plan().lane())){var ticket=starter.start(wire.raw(),wire.tag());if(ticket!=null)work.offer(()->{var p=starter.verifyWorker(ticket);if(p!=null)returned.put(()->starter.readback(ticket,p));});}}
       case "SETTLED" -> {if(!coordinator.released(q))continue;if(o){if(!origin.settle(wire.raw(),wire.tag()))origin.settleMissed(wire.raw(),wire.tag());}else if("FIELD_USE".equals(q.plan().lane()))starter.settle(wire.raw(),wire.tag());}
-      case "EXPIRED" -> {if(o&&coordinator.released(q))origin.expirePlanned(wire.raw(),wire.tag());}
+      case "EXPIRED" -> {if(coordinator.released(q)){if(o)origin.expirePlanned(wire.raw(),wire.tag());else if("FIELD_USE".equals(q.plan().lane()))starter.expireUnstarted(wire.raw(),wire.tag());}}
       default -> {}
      }
     }catch(Exception|LinkageError denied){/* native owner fence retains unresolved custody */}
@@ -115,6 +142,6 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
   * Does not invoke game methods or hold native thread waiting for I/O. */
  public synchronized int drain(Path directory)throws Exception{
   if(server.method_18854())return 0;int n=ack.drain(directory);Work next;while((next=work.poll())!=null)next.run();
-  Wire e;while((e=outbound.peek())!=null){byte[] b=FiftyRegionalAdmission.canonical(Map.of("raw",Base64.getEncoder().encodeToString(e.raw),"tag",HexFormat.of().formatHex(e.tag)));RenewableNativeReceiptSpool.publishModeV2Exact(directory,ModeCaptureSpawnProof.serial(b),b);outbound.remove();n++;}return n;
+  Wire e;while((e=outbound.peek())!=null){byte[] b=CorrectedOriginWire.canonical(Map.of("raw",Base64.getEncoder().encodeToString(e.raw),"tag",HexFormat.of().formatHex(e.tag)));RenewableNativeReceiptSpool.publishModeV2Exact(directory,ModeCaptureSpawnProof.serial(b),b);outbound.remove();n++;}return n;
  }
 }

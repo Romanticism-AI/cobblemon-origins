@@ -18,16 +18,21 @@ public final class CorrectedNativeFlightMotion {
  static final String PIN="5dd1a5520ba17fb51498bfdbd978ddc6f0b987c04f27343dae261a0f5ee0c5ad";
  static final String HOVER_PIN="cd104eb92d7522512715c1e1942830d8f8d5bbd5d194e37c462d23b6dff962f1";
  static final String DREEPY_PIN="ec5c4e262e45c731f8e01b898f5d593b659faa836336643b4090e53c89bb50cc";
+ static final String MISDREAVUS_PIN="6438fe1b97e4cce7756353259a9d0c117cdebba5bf5737a6693ce8f12efe52e4";
  private static final String GEOMETRY="60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",POLICY="bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74";
  static final String MARKER="origins_corrected_controlled_flight_v1";
+ static final String PENDING_MARKER="origins_corrected_pending_flight_v1";
  static final double STEP=.35,EPS=1e-5;
- public interface MovementMounted{} public interface PositionMounted{} public interface BattleMounted{}
+ public interface MovementMounted{} public interface PositionMounted{} public interface BattleMounted{} public interface DamageMounted{}
  private static final Map<PokemonEntity,CorrectedNativeFlightMotion> ACTIVE=new IdentityHashMap<>();
- public static boolean guardMounted(){return MovementMounted.class.isAssignableFrom(PokemonEntity.class)&&PositionMounted.class.isAssignableFrom(class_1297.class)&&BattleMounted.class.isAssignableFrom(com.cobblemon.mod.common.net.serverhandling.ChallengeHandler.class);}
+ public static boolean guardMounted(){return MovementMounted.class.isAssignableFrom(PokemonEntity.class)&&PositionMounted.class.isAssignableFrom(class_1297.class)&&BattleMounted.class.isAssignableFrom(com.cobblemon.mod.common.net.serverhandling.ChallengeHandler.class)&&DamageMounted.class.isAssignableFrom(PokemonEntity.class);}
  public static boolean marked(PokemonEntity e){return e!=null&&e.method_5752()!=null&&e.method_5752().contains(MARKER);}
- public static synchronized boolean blockMove(PokemonEntity e,class_1313 kind,class_243 delta){if(!marked(e))return false;var m=ACTIVE.get(e);return delta==null||!new Point(delta.field_1352,delta.field_1351,delta.field_1350).finite()||(delta.field_1352!=0||delta.field_1351!=0||delta.field_1350!=0)&&(m==null||!m.permitsMove(e,kind,delta));}
- public static synchronized boolean blockPosition(class_1297 e,double x,double y,double z){if(!(e instanceof PokemonEntity p)||!marked(p))return false;var target=new Point(x,y,z);var m=ACTIVE.get(p);return !target.finite()||!target.equals(pos(p))&&(m==null||!m.permitsPosition(p,x,y,z));}
- public static boolean blockBattle(BattleChallengePacket p,MinecraftServer s,class_3222 a){return p!=null&&s!=null&&a!=null&&s.method_18854()&&a.method_37908().method_8469(p.getTargetedEntityId()) instanceof PokemonEntity e&&marked(e);}
+ public static boolean pending(PokemonEntity e){return e!=null&&e.method_5752()!=null&&e.method_5752().contains(PENDING_MARKER);}
+ private static boolean fenced(PokemonEntity e){return marked(e)||pending(e);}
+ public static boolean blockDamage(PokemonEntity e){return fenced(e);}
+ public static synchronized boolean blockMove(PokemonEntity e,class_1313 kind,class_243 delta){if(!fenced(e))return false;var m=ACTIVE.get(e);return delta==null||!new Point(delta.field_1352,delta.field_1351,delta.field_1350).finite()||(delta.field_1352!=0||delta.field_1351!=0||delta.field_1350!=0)&&(m==null||!m.permitsMove(e,kind,delta));}
+ public static synchronized boolean blockPosition(class_1297 e,double x,double y,double z){if(!(e instanceof PokemonEntity p)||!fenced(p))return false;var target=new Point(x,y,z);var m=ACTIVE.get(p);return !target.finite()||!target.equals(pos(p))&&(m==null||!m.permitsPosition(p,x,y,z));}
+ public static boolean blockBattle(BattleChallengePacket p,MinecraftServer s,class_3222 a){return p!=null&&s!=null&&a!=null&&s.method_18854()&&a.method_37908().method_8469(p.getTargetedEntityId()) instanceof PokemonEntity e&&fenced(e);}
 
  public record Cell(int x,int y,int z){}
  public record Point(double x,double y,double z){
@@ -80,6 +85,18 @@ public final class CorrectedNativeFlightMotion {
   for(int i=0;i+1<ps.size();i++){var cells=sweep(route,ps.get(i),ps.get(i+1));if(!air.containsAll(cells))throw new IllegalArgumentException("hover swept body missing");for(var c:cells){var lower=new Cell(c.x(),c.y()-1,c.z());if(!air.contains(lower)&&!below.contains(lower))throw new IllegalArgumentException("hover clearance missing");}}
   return route;
  }
+ public static Route readExactMisdreavus(byte[] raw){
+  if(raw==null||!MISDREAVUS_PIN.equals(sha(raw)))throw new IllegalArgumentException("exact sheltered hover corpus");
+  var j=JsonParser.parseString(new String(raw,StandardCharsets.UTF_8)).getAsJsonObject();var r=j.getAsJsonObject("row");
+  if(j.get("nativeActive").getAsInt()!=0||j.get("nativePopulationApproved").getAsBoolean()||j.get("nativeHoverContainmentApproved").getAsBoolean()||!j.get("geometry").getAsString().equals("e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c")||!"F015".equals(r.get("family").getAsString())||!"cobblemon:misdreavus".equals(r.get("species").getAsString())||r.get("level").getAsInt()!=9||!r.get("geometryCandidate").getAsBoolean()||!r.get("alwaysAirborne").getAsBoolean()||r.get("landingAllowed").getAsBoolean()||r.get("stockWalk").getAsBoolean()||!r.get("stockFly").getAsBoolean()||j.get("nativeAggressionApproved").getAsBoolean()||!r.get("singleNormalEntrance").getAsBoolean()||r.get("secondIndependentExit").getAsBoolean())throw new IllegalArgumentException("sheltered nonwalking hover scope");
+  var ps=new ArrayList<Point>();ps.add(point(r.getAsJsonArray("start")));for(var a:r.getAsJsonArray("waypoints"))ps.add(point(a.getAsJsonArray()));
+  Set<Cell> air=readCells(r.getAsJsonArray("airWitnessCells")),below=readCells(r.getAsJsonArray("minimumBelowAirWitnessCells"));var roof=new HashMap<Cell,String>();
+  for(var a:r.getAsJsonArray("actualRoofRaw")){var v=a.getAsJsonArray();var b=v.get(0).getAsJsonArray();var block=v.get(1).getAsJsonObject().get("Name").getAsString();if(!Set.of("minecraft:packed_ice","minecraft:andesite").contains(block)||roof.put(new Cell(b.get(0).getAsInt(),b.get(1).getAsInt(),b.get(2).getAsInt()),block)!=null)throw new IllegalArgumentException("native shelter roof");}
+  var route=new Route("rimeveil-grotto/f015-hover","F015","cobblemon:misdreavus",9,r.get("width").getAsDouble(),r.get("height").getAsDouble(),ps,air,below,roof,"minecraft:tuff",false,true);
+  if(ps.size()!=6||!ps.getFirst().equals(ps.getLast())||!ps.get(1).equals(ps.get(4))||ps.stream().anyMatch(p->!p.finite())||air.size()!=40||below.size()!=20||roof.size()!=6||!Collections.disjoint(air,below)||!Collections.disjoint(roof.keySet(),air)||!Collections.disjoint(roof.keySet(),below))throw new IllegalArgumentException("exact sheltered hover circuit");
+  for(int i=0;i+1<ps.size();i++){var cells=sweep(route,ps.get(i),ps.get(i+1));if(!air.containsAll(cells))throw new IllegalArgumentException("hover swept body missing");for(var c:cells){var lower=new Cell(c.x(),c.y()-1,c.z());if(!air.contains(lower)&&!below.contains(lower))throw new IllegalArgumentException("hover clearance missing");}}
+  return route;
+ }
  private static Set<Cell> readCells(JsonArray a){var cells=new HashSet<Cell>();for(var q:a){var v=q.getAsJsonArray();if(!cells.add(new Cell(v.get(0).getAsInt(),v.get(1).getAsInt(),v.get(2).getAsInt())))throw new IllegalArgumentException("duplicate native hover cell");}return cells;}
  private static Point point(JsonArray a){return new Point(a.get(0).getAsDouble(),a.get(1).getAsDouble(),a.get(2).getAsDouble());}
  public static Set<Cell> sweep(Route r,Point a,Point b){var out=new HashSet<Cell>();double m=r.width()/2+.12;int x0=(int)Math.floor(Math.min(a.x,b.x)-m),x1=(int)Math.floor(Math.max(a.x,b.x)+m),y0=(int)Math.floor(Math.min(a.y,b.y)),y1=(int)Math.floor(Math.max(a.y,b.y)+r.height()+.12),z0=(int)Math.floor(Math.min(a.z,b.z)-m),z1=(int)Math.floor(Math.max(a.z,b.z)+m);if(x1-x0>20||y1-y0>20||z1-z0>20)return Set.of(new Cell(Integer.MAX_VALUE,Integer.MAX_VALUE,Integer.MAX_VALUE));for(int x=x0;x<=x1;x++)for(int y=y0;y<=y1;y++)for(int z=z0;z<=z1;z++)out.add(new Cell(x,y,z));return out;}
@@ -95,6 +112,13 @@ public final class CorrectedNativeFlightMotion {
  private CorrectedNativeFlightMotion(class_3218 w,PokemonEntity e,Route r,Authority a,long tick){world=w;entity=e;route=r;authority=a;nativeEntity=e.method_5667();nativePokemon=e.getPokemon().getUuid();last=pos(e);lastTick=tick;}
  public static CorrectedNativeFlightMotion candidate(boolean explicit,class_3218 w,PokemonEntity e,Route r,Authority a,long tick){return arm(explicit,w,e,r,a,tick,false);}
  public static CorrectedNativeFlightMotion detachedFixture(boolean explicit,class_3218 w,PokemonEntity e,Route r,Authority a,long tick){return arm(explicit,w,e,r,a,tick,true);}
+ /** A pending marker is never automatically adopted. Only the private
+  * native owner of a newly inserted retained object may call this after the
+  * independently verified one-use future due. On failure it remains fenced. */
+ static CorrectedNativeFlightMotion handoffPending(boolean exactDue,class_3218 w,PokemonEntity e,Route r,Authority a,long tick,boolean fixture){
+  if(!exactDue||w==null||e==null||!w.method_8503().method_18854()||!guardMounted()||!pending(e)||marked(e)||!e.method_5738(PENDING_MARKER))return null;
+  var m=arm(true,w,e,r,a,tick,fixture);if(m==null&&!marked(e))e.method_5780(PENDING_MARKER);return m;
+ }
  private static CorrectedNativeFlightMotion arm(boolean explicit,class_3218 w,PokemonEntity e,Route r,Authority a,long tick,boolean fixture){
   try{
    if(!explicit||!fixture&&!guardMounted()||w==null||e==null||r==null||a==null||r.fixture()!=fixture||!w.method_8503().method_18854()||w.method_8510()!=tick)return null;
@@ -102,7 +126,7 @@ public final class CorrectedNativeFlightMotion {
    // Only ground-capable flyer circuit here, not a non-walking hover forced onto a floor.
    if(r.hover()?e.getBehaviour().getMoving().getWalk().getCanWalk():!e.getBehaviour().getMoving().getWalk().getCanWalk()||e.getBehaviour().getMoving().getWalk().getAvoidsLand())return null;
    var m=new CorrectedNativeFlightMotion(w,e,r,a,tick);
-   if(guardMounted()){synchronized(CorrectedNativeFlightMotion.class){if(ACTIVE.containsKey(e)||marked(e)||!e.method_5780(MARKER)||!marked(e))return null;ACTIVE.put(e,m);}}
+   if(guardMounted()){synchronized(CorrectedNativeFlightMotion.class){if(ACTIVE.containsKey(e)||fenced(e)||!e.method_5780(MARKER)||!marked(e))return null;ACTIVE.put(e,m);}}
    e.method_5977(true);e.getNavigation().method_6340();e.method_18799(class_243.field_1353);e.setEnablePoseTypeRecalculation(false);e.setFlying(true);e.method_5841().method_12778(PokemonEntity.getPOSE_TYPE(),PoseType.FLY);e.method_5875(true);
    if(!m.exact(tick)||!m.configured()||!a.current(w,e,r,tick)){m.hold("native fly/no-gravity configuration readback refused",tick);m.close();return null;}return m;
   }catch(RuntimeException|LinkageError denied){return null;}

@@ -25,7 +25,7 @@ import net.minecraft.class_9015;
 final class CorrectedWorkshopPaidWriter{
  private static final String ACTIVE_RUNTIME=null;
  private CorrectedProfessionEconomyUnit.Seat composition;
- record Ticket(CorrectedWorkshopPaidReceipt.Mark mark,WorkshopNativeProjection.Plan plan,CorrectedWorkshopPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread){}
+ record Ticket(CorrectedWorkshopPaidReceipt.Mark mark,WorkshopNativeProjection.Plan plan,CorrectedWorkshopPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread,CorrectedProfessionNativeTransport.WorkshopWitness witness){Ticket(CorrectedWorkshopPaidReceipt.Mark m,WorkshopNativeProjection.Plan p,CorrectedWorkshopPaidReceipt.Mark old,Path d,class_7225.class_7874 r,Thread t){this(m,p,old,d,r,t,null);}}
  interface Host{
   String independentlyActivatedRuntime(class_3218 w,class_3222 p);
   /** Exact signed final stage/native authenticated seat, shared WORKSHOP
@@ -90,4 +90,7 @@ final class CorrectedWorkshopPaidWriter{
   return root.method_10550("DataVersion")==3955&&t.mark.equals(CorrectedWorkshopPaidReceipt.extract(root,type,t.registry))&&!root.method_10562("fabric:attachments").method_10545(WorkshopFabricReceipt.ID)&&!root.method_10562("fabric:attachments").method_10545(Stage33WorkshopPaidReceipt.ID)&&WorkshopFabricReceipt.savedInventory(root,t.plan,t.registry)&&host.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes)):null;
  }
  Proof verifyOffThread(Ticket t){if(host==null||composition!=null&&!composition.worker())return null;try{return readback(t,type,legacy,host);}catch(Exception|LinkageError refused){return null;}}
+ origins.qa.lifecycle.CorrectedNativeOwnerFence.WriteToken commonToken(Ticket t){return host instanceof CorrectedWorkshopCommonHost h?h.heldToken(t):null;}
+ boolean retireCommon(Ticket t){return host instanceof CorrectedWorkshopCommonHost h&&h.retireReleased(t);}
+
 }

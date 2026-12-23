@@ -49,6 +49,13 @@ class Worker(unittest.TestCase):
    def emit(m,phase,t,plan=None):
     a=dict(scope=o.scope,boot=UUID(int=9).hex,owner=m["owner"],session=m["session"],phase=phase,intent=hashraw(canonical(m)),nonce="none" if plan is None else UUID(plan.nonce).hex,tick=t,fresh=False)
     worker.ingest_ack(*signed(ACK,a,b'A'*32))
+   # An unstarted expired service cannot consume the tool/part, and
+   # the archived exact intent must not block a new actual paid attempt.
+   stale=dict(sm,nonce=UUID(int=29).hex);emit(stale,"PREFLIGHT",t);oldp,_=worker.reserve(*signed(STARTER_PLANNED,dict(marker=stale,observed=t),b'P'*32),t)
+   with self.assertRaises(Refused):service.expire_unstarted(oldp,oldp.expires+1)
+   emit(stale,"UNSTARTED",oldp.expires+1,oldp);service.expire_unstarted(oldp,oldp.expires+1)
+   self.assertEqual(s._row(oldp)[1],"expired");self.assertIsNotNone(s.db.execute("SELECT 1 FROM corrected_starter_expired_v1 WHERE nonce=?",(oldp.nonce,)).fetchone());self.assertIsNone(service.acquisition.commit)
+   t=oldp.expires+2;sm["tick"]=t+8
    emit(sm,"PREFLIGHT",t);sp,_=worker.reserve(*signed(STARTER_PLANNED,dict(marker=sm,observed=t),b'P'*32),t)
    emit(sm,"RESERVED",t+2,sp);worker.start(sp,t+2)
    summary=dict(scope=o.scope,actor=sm["owner"],session=sm["session"],nonce=sm["nonce"],priorRevision=4,priorDigest=sm["prior"],receiptSha=sp.intent,nativeFileSha="1"*64,inventoryBeforeSha=sm["beforeInv"],inventoryAfterSha=sm["afterInv"],realm="zapdos",role=2,xpBefore=2,xpAfter=3,levelBefore=2,levelAfter=3,routeBefore=3,routeAfter=4,pointsBefore=1,pointsAfter=2,talents=[0]*4,savedTick=t+8)

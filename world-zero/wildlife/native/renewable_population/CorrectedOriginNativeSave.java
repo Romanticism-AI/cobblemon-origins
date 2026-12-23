@@ -144,17 +144,37 @@ public final class CorrectedOriginNativeSave{
  /** Reattach a previously signed, independently settled profile after native
   * playerdata load. Historical file SHA remains the prior write witness, not
   * a claim that current autosaved file bytes are unchanged. No new write. */
- DurableProof recoverReadOnly(class_3218 w,class_3222 a,byte[] raw,byte[] tag,SecretKey key){
-  if(w!=world||a==null||raw==null||raw.length>8192||!current()||fence.frozen(a.method_5667())||!host.noLegacyOrEarned(w,a))return null;
+ DurableProof recoverReadOnly(class_3218 w,class_3222 a,byte[] raw,byte[] tag,SecretKey key){return recoverExact(w,a,raw,tag,key,null);}
+ /** Only a separately issued opaque current earned readback permits reading
+  * the original immutable PAID origin lineage. Never authorizes origin write. */
+ DurableProof recoverHistoricalPaid(class_3218 w,class_3222 a,byte[] raw,byte[] tag,SecretKey key,origins.huntxp.FiftyCurrentHuntProfileProof earned){return earned==null?null:recoverExact(w,a,raw,tag,key,earned);}
+ private DurableProof recoverExact(class_3218 w,class_3222 a,byte[] raw,byte[] tag,SecretKey key,origins.huntxp.FiftyCurrentHuntProfileProof earned){
+  if(w!=world||a==null||raw==null||raw.length>8192||!current()||fence.frozen(a.method_5667())||earned==null&&!host.noLegacyOrEarned(w,a))return null;
   try{
    if(!ModeCaptureSpawnProof.authentic(key,raw,tag)||a.field_13987==null)return null;
    var m=((AttachmentTarget)a).getAttached(type);if(m==null||!m.valid()||!m.scope().equals(scope)||!m.owner().equals(a.method_5667()))return null;
    var f=class_8609.class.getDeclaredField("field_45013");if(!f.trySetAccessible())return null;var session=a.method_45163();var channel=(class_2535)f.get(a.field_13987);if(!FiftyRegionalAdmission.actorIdentity(server,w,a,session,channel))return null;
+   if(earned!=null){var e=earned.fields();if(!"PAID".equals(m.phase())||!scope.fields().equals(e.get("scope"))||!FiftyRegionalAdmission.hex(m.owner()).equals(e.get("actor"))||!FiftyRegionalAdmission.hex(session.comp_1085()).equals(e.get("session"))||!m.realmName().equalsIgnoreCase(String.valueOf(e.get("realm")))||!Objects.equals(m.role(),e.get("role"))||!(e.get("observed") instanceof Long observed)||observed!=w.method_8510()||!(e.get("characterLevel") instanceof Integer level)||level<3||level>10||!(e.get("xp") instanceof Integer xp)||xp<3||!(e.get("nativeProfileSha") instanceof String sha)||!FiftyRegionalAdmission.digest(sha))return null;}
    var arr=com.google.gson.JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonArray();if(arr.size()!=2||!DURABLE.equals(arr.get(0).getAsString()))return null;
    var values=arr.get(1).getAsJsonObject();ModeV2DeploymentPermit.exact(values,Set.of("marker","nativeProfileSha","nativeFileSha","actualWriteTick","originAttachment"));String file=ModeV2DeploymentPermit.str(values,"nativeFileSha");long tick=ModeV2DeploymentPermit.num(values,"actualWriteTick");if(!FiftyRegionalAdmission.digest(file)||tick<m.savedTick()||tick>w.method_8510())return null;
    var encoded=CorrectedOriginMarker.CODEC.encodeStart(w.method_30349().method_57093(class_2509.field_11560),m).getOrThrow();if(!(encoded instanceof class_2487 witness))return null;
    var proof=new DurableProof(m,file,witness,tick,null);
    return Arrays.equals(raw,proof.payload())&&m.equals(((AttachmentTarget)a).getAttached(type))&&FiftyRegionalAdmission.actorIdentity(server,w,a,session,channel)&&!fence.frozen(a.method_5667())?proof:null;
+  }catch(Exception|LinkageError denied){return null;}
+ }
+ /** Independent historical role6 CLASS receipt, only while exact current
+  * actual pre-earned profile is retained. Full intermediate lineage is joined
+  * by independently authenticated worker frame; no permission to mutate. */
+ DurableProof recoverGuardianClass(class_3218 w,class_3222 a,DurableProof currentProof,byte[] raw,byte[] tag,SecretKey key){
+  if(w!=world||a==null||currentProof==null||currentRead(w,a,currentProof)==null||currentProof.marker().role()!=6||raw==null||raw.length>8192)return null;
+  try{
+   if(!ModeCaptureSpawnProof.authentic(key,raw,tag))return null;var arr=com.google.gson.JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonArray();if(arr.size()!=2||!DURABLE.equals(arr.get(0).getAsString()))return null;var v=arr.get(1).getAsJsonObject();ModeV2DeploymentPermit.exact(v,Set.of("marker","nativeProfileSha","nativeFileSha","actualWriteTick","originAttachment"));var x=v.getAsJsonObject("marker");ModeV2DeploymentPermit.exact(x,Set.of("scope","owner","session","phase","realm","role","xp","level","points","talents","revision","savedTick","previous","proof"));var sc=x.getAsJsonObject("scope");ModeV2DeploymentPermit.exact(sc,scope.fields().keySet());for(var e:scope.fields().entrySet())if(!e.getValue().equals(ModeV2DeploymentPermit.str(sc,e.getKey())))return null;
+   var talents=new ArrayList<Integer>();for(var e:x.getAsJsonArray("talents")){if(!e.isJsonPrimitive()||!e.getAsJsonPrimitive().isNumber()||!e.toString().matches("[0-2]"))return null;talents.add(e.getAsInt());}
+   var m=new CorrectedOriginMarker(ModeV2DeploymentPermit.uid(x,"owner"),ModeV2DeploymentPermit.uid(x,"session"),scope,ModeV2DeploymentPermit.str(x,"phase"),Math.toIntExact(ModeV2DeploymentPermit.num(x,"realm")),Math.toIntExact(ModeV2DeploymentPermit.num(x,"role")),Math.toIntExact(ModeV2DeploymentPermit.num(x,"xp")),Math.toIntExact(ModeV2DeploymentPermit.num(x,"level")),Math.toIntExact(ModeV2DeploymentPermit.num(x,"points")),talents,ModeV2DeploymentPermit.num(x,"revision"),ModeV2DeploymentPermit.num(x,"savedTick"),ModeV2DeploymentPermit.str(x,"previous"),ModeV2DeploymentPermit.str(x,"proof"));
+   var head=currentProof.marker();String file=ModeV2DeploymentPermit.str(v,"nativeFileSha");long saved=ModeV2DeploymentPermit.num(v,"actualWriteTick");if(!m.valid()||!"CLASS".equals(m.phase())||m.role()!=6||!m.owner().equals(head.owner())||!scope.equals(head.scope())||m.realm()!=head.realm()||m.savedTick()>head.savedTick()||m.revision()>head.revision()||!FiftyRegionalAdmission.digest(file)||saved<m.savedTick()||saved>world.method_8510()||!m.digest().equals(ModeV2DeploymentPermit.str(v,"nativeProfileSha"))||!CorrectedOriginMarker.ID.equals(ModeV2DeploymentPermit.str(v,"originAttachment")))return null;
+   if("CLASS".equals(head.phase()))return Arrays.equals(raw,currentProof.payload())?currentProof:null;
+   var encoded=CorrectedOriginMarker.CODEC.encodeStart(w.method_30349().method_57093(class_2509.field_11560),m).getOrThrow();if(!(encoded instanceof class_2487 witness))return null;var p=new DurableProof(m,file,witness,saved,null);
+   return Arrays.equals(raw,p.payload())&&currentRead(w,a,currentProof)!=null?p:null;
   }catch(Exception|LinkageError denied){return null;}
  }
  public CurrentProof currentRead(class_3218 w,class_3222 a,DurableProof proof){

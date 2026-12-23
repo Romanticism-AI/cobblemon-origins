@@ -50,3 +50,13 @@ ART['quarry_knuckles']=QUARRY_BACK+QUARRY_FRONT
 PULSE_2=[
  (4,12,'ddd...ddd'),(5,10,'ddwmd.ddwmd...ddd'),(6,9,'dwhhmdhwhhmd.ddwmd'),(7,8,'dwhmmsdhmmmsdhwhhmd'),(8,8,'dhmmssmmhmmssdhmmmd'),(9,7,'dwhmmmhmmmssmmmsssd'),(10,7,'dhmmmssmhhmmmssmmsed'),(11,7,'dhhmmmmmhhmmmmmssed'),(12,7,'dwhhmmmmhWCchmmsed'),(13,7,'dhmmmssmWCchmmmsed'),(14,7,'dmmmmssWCchmmsmsed'),(15,7,'dwhhmmWCchmmssmsed'),(16,7,'dhmmmWCchmmmssmsed'),(17,8,'dmmmWCchmmssmsed'),(18,8,'dwhWCchmmmssmsed'),(19,8,'dhWCchmmmssmmsed'),(20,8,'dWCchmmssmmmed'),(21,9,'dchhmmmssmmed'),(22,9,'dwhhhmmmmmsed'),(23,9,'dhmmmmmmssed'),(24,9,'dmmmsssssmed'),(25,10,'dwwwhhhmmed'),(26,10,'dhmmmmssed'),(27,11,'dmmmmssed'),(28,12,'dddddddd')]
 ART['pulsebound_wraps']=PULSE_2
+# Refine capsule vs dual ring: real distinct openings in both iron ovals;
+# green core is a single thick oval, not a crescent or two green blocks.
+MITOSIS_2=[
+ (4,8,'dddd.........dddd'),(5,7,'dhhmdd.......ddmhhd'),(6,6,'dhmmedd.....ddemmhd'),(7,6,'dhm..ed.....de..mhd'),(8,5,'dhm...ed.vvv.de...mhd'),(9,5,'dhm...eddjKKjdde...mhd'),(10,5,'dhm...edjKZZKjde...mhd'),(11,5,'dhm...edjKZZKjde...mhd'),(12,5,'dhm...edjKZZKjde...mhd'),(13,5,'dhm...edjKKKKjde...mhd'),(14,5,'dhm...edjjKKjjde...mhd'),(15,5,'dhm...edvjKKjvde...mhd'),(16,6,'dhm..ed.vjjv.de..mhd'),(17,6,'dhmmedd..vv..ddemmhd'),(18,7,'dhhmddddddddddmhhd'),(19,8,'ddmmmhhhhhmmmdd'),(20,11,'ddhmmhdd'),(21,12,'dhmmmd'),(22,12,'dtggtd'),(23,12,'dgltld'),(24,12,'dtlltd'),(25,12,'dgltld'),(26,12,'dtlltd'),(27,12,'dggltd'),(28,13,'dddd')]
+ART['mitosis_lens']=MITOSIS_2
+# Wider stepped basalt shield; visibly exposed timber planks behind the dark
+# masonry and through-handle opening. Less like a small gold pendant.
+HEWN_2=[
+ (3,8,'dddddddddddddd'),(4,5,'dddtttttttttttttddd'),(5,4,'dttlllllllggllllttdd'),(6,3,'dtthhhhhhhhmmmmlttld'),(7,3,'dthmmmmmmssmmmslttld'),(8,3,'dthmmmmmmssmmmslttld'),(9,3,'dthssssseeeessslttld'),(10,3,'dthmmmssmmmmmslttld'),(11,3,'dthmmmse....dslttld'),(12,3,'dthmmmse....dslttld'),(13,3,'dthmmmse....dslttld'),(14,3,'dthmmmse....dslttld'),(15,3,'dthmmmse....dslttld'),(16,3,'dthssssseeeessslttld'),(17,3,'dthmmmssmmmmslttld'),(18,4,'dthmmmssmmmmslttld'),(19,4,'dthssssseessslttld'),(20,5,'dthmmmssmmmslttld'),(21,5,'dthmmmssmmmslttld'),(22,6,'dthsssseesslttld'),(23,7,'dthmmmssmslttld'),(24,8,'dthmmssslttld'),(25,9,'dthmsmslttld'),(26,10,'dttllttttdd'),(27,11,'dddddddd')]
+ART['hewn_shelter']=HEWN_2

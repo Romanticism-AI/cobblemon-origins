@@ -1,0 +1,10 @@
+{
+  "archive": "e9dc1b833014f04afd0136e1894a466bbaaba78cd716ac1f5bff2835e93d50ed",
+  "before": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "nativePlayed": false,
+  "nativeReadback": "[14:27:54] [main/INFO]: [STDOUT]: PASS biome snowy_taiga chunk -78,-32 sections=2\n[14:27:54] [main/INFO]: [STDOUT]: PASS biome swamp chunk 80,29 sections=2\n[14:27:54] [main/INFO]: [STDOUT]: PASS biome badlands chunk -52,47 sections=2\n[14:27:54] [main/INFO]: [STDOUT]: PASS native mixed quart: swamp=48 plains=80 exactWater=109\n[14:27:54] [main/INFO]: [STDOUT]: PASS official native ChunkSerializer biome codec: registry=64 sections=6 quartCells=384 identicalBlockCells=24576; no level boot",
+  "officialJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "runtimeActivated": false,
+  "spawnApproved": false,
+  "weatherApproved": false
+}

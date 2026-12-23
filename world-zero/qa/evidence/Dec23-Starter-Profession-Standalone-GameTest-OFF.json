@@ -1,0 +1,81 @@
+{
+  "actualFabricGameTestServerExecuted": true,
+  "actualNativeRegistryProjection": true,
+  "alphaReady": false,
+  "duplicateIssueAndHarvestRefused": true,
+  "fixtureJarSha256": "08eb6181644905f11f4af63c237059ae84f46c66dc9163d62b8eabec4a3b3119",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "gradeCases": [
+    1,
+    2,
+    3
+  ],
+  "logSha256": "5fecddd96752fc4c2b1f2ad43e11ce2d1d94c6853014bff343e769ddcc03157f",
+  "nativeAuthenticationObserved": false,
+  "nativeOwnerFreezeOrPaidPayoutObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "bec5a04e2420e29901b24616a2e51bf6a6beb2321a997883151027ce31bb9dde",
+  "samples": [
+    {
+      "grade": 1,
+      "output": "08b1a3bc6a455d40bab0c33e0ec61a588fea1299d55aaac0c7fcc26bb35ca3fa",
+      "realm": 1,
+      "stock": 1,
+      "tool": "99449d7a0d11181ae94612e56bb6c50e8fe86cb8b0d660c1372234bd88339060"
+    },
+    {
+      "grade": 2,
+      "output": "04dc94f206c23954f721662b8556e99ed36cc145f352f0e2735de1a4fc885de0",
+      "realm": 2,
+      "stock": 1,
+      "tool": "2270685be0aa2788dca2215f9e45762609a4a2da28a1b3f14f2ac3410e299643"
+    },
+    {
+      "grade": 3,
+      "output": "f016e12b60579c4abad9603e4acccfa3fc8e743ec903402447d36731dbba8a7d",
+      "realm": 3,
+      "stock": 1,
+      "tool": "4a3b1496a6b9c8dc7b3531d7fb7b240b93389d44527d8ab0b9d6c52828a01b29"
+    }
+  ],
+  "schema": "origins/starter-profession-stock-gametest/2",
+  "sourceFiles": {
+    "economy/native/workshop/CorrectedStarterHarvestReceipt.java": "60112903d26a2949ebd472dff559d87f65bea4b0db411c34a2b83111909cce39",
+    "economy/native/workshop/CorrectedStarterToolReceipt.java": "08476af53d20fe1256912a78faeabf6f761949db804ff9e33b9374addf62e9c4",
+    "economy/native/workshop/FieldUseAdmission.java": "a84c29c5c0f30c9d928e4346596565a7a7772230acd4fcd5107408959eb52719",
+    "economy/native/workshop/FieldUseNativeProjection.java": "fd9a28bd544214475eaec23b12fb9a11031d2a2582c1156ab326bd6483b2172b",
+    "economy/native/workshop/FinalGatherXpReceipt.java": "ccdf3109ed5b53264f28dad17cf0284cec6f8137532e0fa0cd7c2fda560b1399",
+    "economy/native/workshop/FinalGatherXpWire.java": "b81b4303ff4d87c9b842ae782a95ada07d51a604b0cf6bd5c003fe65e05ee090",
+    "economy/native/workshop/FinalPhysicalStageScope.java": "bd27c34469e4d8a097b3822273d0f780c67d5625b74de54e0bac58c5cf68c21e",
+    "economy/native/workshop/NativeCaptureBallStock.java": "22e2f905d103d014d603311f00b501ea96ef97e4b16982a38922c86cdcd5b786",
+    "economy/native/workshop/NativeCaptureStockReceipt.java": "6ee6fe212c3d2d6c64344c273614d52310ac3b75a971361c1131bd72a9bb23e5",
+    "economy/native/workshop/NativeCaptureSupplyProjection.java": "80118059c8fbeb73ad1bb71c74ad0fd16701b9acfdc353fe7d05ae70b4ead2d5",
+    "economy/native/workshop/NativeGatherCallback.java": "7a1b455306117313977aca6e2f44165571de3bd3611fc64cfd0113560e726c22",
+    "economy/native/workshop/NativeGatherProjection.java": "910db3c253bc5b9d598bd6c18708486bca7811820131fad75140a21fc028271f",
+    "economy/native/workshop/NativeStormfernObserver.java": "e74eb45886602481f4c78b0a0626e8e131afd91419931fdb31b1cf641e3a12a2",
+    "economy/native/workshop/NativeStormfernProjection.java": "300bf67d61e260575474065f09d2523589ae9a74af91d297a0a1957b59556ebe",
+    "economy/native/workshop/Stage33CookPaidReceipt.java": "5d7f97bdc1774900c2f2e4613c2412ddcbf45f9ad40f50dafa269516917a6794",
+    "economy/native/workshop/Stage33GatherContinuityReceipt.java": "b6c3e6b9909d55b7322eb883e67d540e639441d0d50b92f584102c562c396365",
+    "economy/native/workshop/Stage33LockbankPaidReceipt.java": "ca7cbe0994c05d9834b52f662c6c2472664a852f95b1712f941e9d46a1d2aca3",
+    "economy/native/workshop/Stage33WorkshopPaidReceipt.java": "66eec498f619f7a5fa96106dc71a098179006dcb622b73847ad21cefb4ceae26",
+    "economy/native/workshop/WorkshopAdmission.java": "76d75bd6a32f9ca2832aa91d4b54e7146f3069d09d9eda8bfc8903b8c23566de",
+    "economy/native/workshop/WorkshopNativeProjection.java": "ba9fce52fffaf4a950b6e944458eefdd587cfa02bb4aea4751b3418cb52a5468",
+    "economy/native/workshop/WorkshopProgress.java": "0fb162abe030d2da277d739026faaf6a38fa336827ed56ac5354f2cef8fd3787",
+    "qa/native/gametest/OriginsStarterProfessionGameTest.java": "de3d565ed1344fbeea9884beda0df92a7a873060967de5ef5335b55587c602bb",
+    "qa/native/gametest/run_starter_profession_gametest.py": "ea8b9c8516b7b5fac0593a14a4f01aa4ae68afe6ff8643c54866453972bfad03"
+  },
+  "stockInteractionEntityActualRecord": true,
+  "tests": [
+    "originsstarterprofessiongametest.articunostarterstock",
+    "originsstarterprofessiongametest.moltresstarterstock",
+    "originsstarterprofessiongametest.zapdosstarterstock"
+  ],
+  "threeRealms": true
+}

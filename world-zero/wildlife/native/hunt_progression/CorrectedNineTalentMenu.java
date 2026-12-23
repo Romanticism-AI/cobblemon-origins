@@ -6,12 +6,13 @@ import net.minecraft.*;
  * the durable shared TALENT journal and native save writer remain independent. */
 final class CorrectedNineTalentMenu {
  record Selection(int node,int branch,int available){}
- record View(int role,int level,long revision,List<Integer> choices){
+ record View(int role,int level,long revision,List<Integer> choices,boolean spendAllowed){
+  View(int role,int level,long revision,List<Integer> choices){this(role,level,revision,choices,true);}
   View{choices=List.copyOf(choices);}
   int available(){return CorrectedNineTalentBudget.remaining(choices,level);}
  }
  static Selection select(View v,int code,long displayedRevision,CorrectedNineTalentBudget.Book book){
-  if(v==null||book==null||v.role()<1||v.role()>6||v.level()<3||v.level()>10||v.revision()<0||v.revision()>9||displayedRevision!=v.revision()||v.available()<1||code/100!=v.role())return null;
+  if(v==null||!v.spendAllowed()||book==null||v.role()<1||v.role()>6||v.level()<3||v.level()>10||v.revision()<0||v.revision()>9||displayedRevision!=v.revision()||v.available()<1||code/100!=v.role())return null;
   int k=code%100,node=k/2,branch=k%2+1;
   if(!book.accepts(v.role(),node,branch)||node>v.level()||v.choices().get(node-2)!=0)return null;
   var pre=CorrectedNineTalentBudget.PRE.get(node);if(pre!=null&&v.choices().get(pre-2)==0)return null;

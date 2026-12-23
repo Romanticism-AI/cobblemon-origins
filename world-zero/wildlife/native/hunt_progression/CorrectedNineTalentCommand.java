@@ -32,12 +32,12 @@ final class CorrectedNineTalentCommand{
  }
  static <S> int show(Access<S> a,S src,CorrectedNineTalentBudget.Book book){
   if(!a.available(src))return 0;var v=a.current(src);if(v==null||v.role()<1||v.role()>6||v.available()<0){a.message(src,"Talents are unavailable until your current character profile is verified.");return 0;}
-  a.message(src,CorrectedNineTalentBudget.ROLES.get(v.role()-1)+" · Level "+v.level()+" · "+v.available()+" available points");
+  a.message(src,CorrectedNineTalentBudget.ROLES.get(v.role()-1)+" · Level "+v.level()+" · "+v.available()+(v.spendAllowed()?" available points":" earned points · preview until first dungeon reward is verified"));
   for(int node=2;node<=10;node++){
-   int selected=v.choices().get(node-2);String lock=node>v.level()?"locked until Level "+node:selected>0?"chosen":v.available()==0?"no points":CorrectedNineTalentBudget.PRE.containsKey(node)&&v.choices().get(CorrectedNineTalentBudget.PRE.get(node)-2)==0?"requires Level "+CorrectedNineTalentBudget.PRE.get(node)+" choice":"available";
+   int selected=v.choices().get(node-2);String lock=!v.spendAllowed()?"awaiting first verified dungeon reward":node>v.level()?"locked until Level "+node:selected>0?"chosen":v.available()==0?"no points":CorrectedNineTalentBudget.PRE.containsKey(node)&&v.choices().get(CorrectedNineTalentBudget.PRE.get(node)-2)==0?"requires Level "+CorrectedNineTalentBudget.PRE.get(node)+" choice":"available";
    a.message(src,"Level "+node+" · "+lock);for(int b=1;b<=2;b++){var o=book.option(v.role(),node,b);if(o==null)return 0;a.option(src,(selected==b?"[Selected] ":"")+"["+b+"] "+o.name()+" · "+o.effect(),node,b,v.revision(),lock.equals("available"));}
   }
-  a.message(src,"Choose: /"+NAME+" choose <level> <branch> "+v.revision()+" (current revision)");
+  if(v.spendAllowed())a.message(src,"Choose: /"+NAME+" choose <level> <branch> "+v.revision()+" (current revision)");
   return 1;
  }
  static <S> int choose(Access<S> a,S src,int node,int branch,int rev,CorrectedNineTalentBudget.Book book){

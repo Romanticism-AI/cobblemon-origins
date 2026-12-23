@@ -1,0 +1,47 @@
+name: ORIGINS native curated stock rules GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/wildlife/native/renewable_population/NativeCuratedStockRules.java'
+      - 'world-zero/qa/native/gametest/OriginsCuratedRulesGameTest.java'
+      - 'world-zero/qa/native/gametest/run_curated_rules_gametest.py'
+      - '.github/workflows/origins-native-curated-rules-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-curated-rules-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-stock-test-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Actual stock evolution, starter and spawning guard fixture
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          curl -fsSL --retry 2 'https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/fabric-gametest-api-v1-2.0.6%2B6fc22b9919.jar' -o "$RUNNER_TEMP/gametest.jar"
+          echo "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb  $RUNNER_TEMP/gametest.jar" | sha256sum -c -
+          python3 -B world-zero/qa/native/gametest/run_curated_rules_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-curated-rules" --gametest "$RUNNER_TEMP/gametest.jar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-curated-stock-rules-GameTest
+          path: |
+            ${{ runner.temp }}/native-curated-rules/native-gametest.log
+            ${{ runner.temp }}/native-curated-rules/gametest.xml
+            ${{ runner.temp }}/native-curated-rules/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

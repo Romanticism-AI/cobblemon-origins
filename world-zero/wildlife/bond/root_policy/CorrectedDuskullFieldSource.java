@@ -23,6 +23,22 @@ final class CorrectedDuskullFieldSource implements NativeCorrectedDuskullGaze.Au
   if(s==null||w==null||a==null||gate==null||!s.method_18854()||!gate.boundTo(s,w,a)||!CorrectedFieldCombatHost.transformed())throw new IOException("exact separate field-combat source unavailable");
   var source=new CorrectedDuskullFieldSource(s,w,a,gate);return NativeCorrectedDuskullGaze.candidateOnly(true,s,w,a,gate,source,ledger,worldId,roots,catalog);
  }
+ /** Immutable reviewed input preparation. No field host or game profile is manufactured. */
+ static final class Prepared{
+  private final Thread game;private final UUID world;private final RootBondPolicy roots;private final CorrectedDuskullCooldownLedger ledger;
+  private Prepared(Thread game,UUID world,RootBondPolicy roots,CorrectedDuskullCooldownLedger ledger){this.game=game;this.world=world;this.roots=roots;this.ledger=ledger;}
+  boolean currentThread(){return Thread.currentThread()==game;}
+  UUID world(){return world;}CorrectedDuskullCooldownLedger ledger(){return ledger;}
+  boolean sameRoots(RootBondPolicy other){return other!=null&&roots.entries().equals(other.entries());}
+ }
+ static Prepared prepare(boolean explicit,Thread game,UUID world,Path roots,Path catalog,CorrectedDuskullCooldownLedger ledger)throws IOException{
+  if(!explicit||game==null||Thread.currentThread()==game||world==null||ledger==null||!ledger.boundWorld(world)||catalog==null||!"4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2".equals(RootBondPolicy.digest(catalog)))throw new IOException("exact offline Duskull field preparation required");
+  var r=RootBondPolicy.readExact(roots);return new Prepared(game,world,r,ledger);
+ }
+ static NativeCorrectedDuskullGaze candidatePrepared(MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate g,Prepared prepared,int t){
+  if(s==null||w==null||p==null||g==null||prepared==null||!prepared.currentThread()||!s.method_18854()||s.method_3780()!=t||!g.fieldV2(t)||!CorrectedFieldCombatHost.transformed()||CorrectedFieldCombatHost.room(s,p,t)==null)return null;
+  return NativeCorrectedDuskullGaze.fromFieldPrepared(s,w,p,g,new CorrectedDuskullFieldSource(s,w,p,g),prepared);
+ }
  private boolean live(int t){return server.method_18854()&&server.method_3780()==t&&gate.boundTo(server,world,actor)&&actor.field_13987!=null&&actor.field_13987.method_32311()==actor&&world.method_8503()==server;}
  public NativeCorrectedDuskullGaze.Scope current(MinecraftServer s,class_3218 w,class_3222 p,int t){
   if(s!=server||w!=world||p!=actor||!live(t))return null;var root=gate.selectedScopeRead(t);var selected=gate.selectedBond(t);var room=CorrectedFieldCombatHost.room(s,p,t);

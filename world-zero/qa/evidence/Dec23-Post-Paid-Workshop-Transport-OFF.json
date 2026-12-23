@@ -1,0 +1,40 @@
+{
+  "actualDetachedNativeRegistryAndFabricSameFileReadback": true,
+  "actualSqliteSharedOwnerSettlement": true,
+  "alphaReady": false,
+  "detachedCompressedPlayerDataFixture": true,
+  "earnedPerGradeInputProof": true,
+  "nativeAuthenticationObserved": false,
+  "nativeFixtureLogSha256": "41c4ff6228e072bbc5cc4092b05e409218f93b09bace78eb6f5faffec28e426f",
+  "nativeGameSave": false,
+  "productionRuntimeMounted": false,
+  "recipes": [
+    {
+      "award": 16,
+      "grade": 1,
+      "nativeFileSha": "b64a2dbebbe66f0cf2f9682a4377e6575579d5ff8a61876aec52b5a87e3676c3",
+      "realm": "zapdos",
+      "receiptSha": "2d7126f3e180072a7a64e06f4f7afceb3ef3750128a36ff6c1fa774f0ffb99ad",
+      "recipe": "stormfern_wrap",
+      "workerOrderFixtureSha": "6288440f726c71770710c69567443bf86f306eb24d90346d0633f849fd6fb4e5"
+    },
+    {
+      "award": 16,
+      "grade": 1,
+      "nativeFileSha": "ea52b6e28fd2a743d6d3ac7d6acf400c09f2fcea16451995ddafcecaca13f584",
+      "realm": "moltres",
+      "receiptSha": "0dc6a4a195d51fb45d132f15081193ec8f9dea69221dbb305779ec9567689483",
+      "recipe": "blackglass_rivet",
+      "workerOrderFixtureSha": "cc6267812d6c18069e03ba33de1e253e31ba9ec1a36215e694a53f50c7a9e792"
+    }
+  ],
+  "schema": "origins/corrected-post-paid-workshop-native-transport/1",
+  "sourceFiles": {
+    "world-zero/economy/corrected_workshop_transport.py": "c95d103d2f6b5cce9d6a1a2b1260bdd3b753d87b2cdba8d82baaf8ee486ed6d1",
+    "world-zero/economy/native/workshop/CorrectedProfessionNativeTransport.java": "1dca171a61f7ae8ff15914c2a16f5ff6c1e0654f2d68e2cc23c51ca1a47adb3e",
+    "world-zero/economy/native/workshop/CorrectedWorkshopNativeSource.java": "8eee957074ffa3a1e282254cf8f48a640df95a9d3f4f0138091e820ec5752b08",
+    "world-zero/economy/native/workshop/CorrectedWorkshopPaidWriter.java": "6b689d39ab9b67b18f41bddbf2cde003c96fdf6957bcaef286156a3fc0946560",
+    "world-zero/economy/native/workshop/CorrectedWorkshopTransportFixture.java": "e6c739a9894646dd6c9ad5e9ddd39c4d57bb73fba563afe3b6dc9766a51d23e0",
+    "world-zero/economy/test_corrected_workshop_live_transport.py": "2a7c72999acbd837e8038355c66ebb540c3a7fe02d30446c94ca72cfe4a15f56"
+  }
+}

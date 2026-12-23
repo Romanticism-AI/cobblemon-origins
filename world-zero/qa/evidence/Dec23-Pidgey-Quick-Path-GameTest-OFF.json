@@ -1,0 +1,37 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualNativePathProof": {
+    "actualNativeDrySweep": true,
+    "clientAcknowledgementObserved": false,
+    "forwardBlocks": 3.25,
+    "mockMovementWritten": false,
+    "obstructionRejected": true,
+    "restoredExact": true,
+    "supportGapRejected": true
+  },
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "90180fe433498e3077f99d097feeffcd307b4fcdf016659ba7364b0bf5b5a87c",
+  "nativeAuthenticationObserved": false,
+  "nativeQuickAttackObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "8e7c1c7cb1774031a4f12a2717f67511839bb63ad05fed2364e7ac68bf700b2d",
+  "schema": "origins/native-pidgey-quick-path-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsPidgeyQuickPathGameTest.java": "4abca9ced93ebdb02c12fb3840563d3e2e7bbff3e678688655f4f7e47668dcb9",
+    "qa/native/gametest/run_pidgey_quick_path_gametest.py": "519c4ce246e70de29eef1c8ad928c183e52c300ab2902fb0f0393fc66b31e880",
+    "wildlife/bond/root_policy/CorrectedPidgeyQuickPath.java": "2ed3e58087b4cf4c8d25b2da4592d01e09311042484df3b9394a40ee217f80a9",
+    "wildlife/bond/root_policy/RootBondPolicy.java": "8926cd2f2de3ddc789e023fcfdc5ffc167a9c92f615afa5ce625142d084f561d",
+    "wildlife/bond/root_policy/TideSlidePolicy.java": "3cd0ed08cfa7493a8269954725c181bc1e944c6bf9aed49a1f8119fcd66dcc98"
+  },
+  "tests": [
+    "originspidgeyquickpathgametest.nativequickforwarddrysweep"
+  ]
+}

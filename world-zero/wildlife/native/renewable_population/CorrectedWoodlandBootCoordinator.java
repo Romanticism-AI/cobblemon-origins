@@ -6,6 +6,7 @@ import java.time.Instant;
 import javax.crypto.SecretKey;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.class_3218;
 import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
@@ -65,6 +66,7 @@ public final class CorrectedWoodlandBootCoordinator implements AutoCloseable{
  public synchronized boolean register(){
   if(registered||state!=State.PREPARED)return false;registered=true;
   ServerLifecycleEvents.SERVER_STARTED.register(this::started);
+  ServerPlayConnectionEvents.JOIN.register((handler,sender,s)->{if(s==server&&(state!=State.ACTIVE||active==null||!active.liveOnNativeThread()))CorrectedWoodlandRuntimeComposition.deny(handler.method_32311());});
   ServerTickEvents.END_SERVER_TICK.register(this::tick);
   ServerLifecycleEvents.SERVER_STOPPED.register(s->{if(s==server)close();});
   return true;
@@ -72,7 +74,7 @@ public final class CorrectedWoodlandBootCoordinator implements AutoCloseable{
  private void started(MinecraftServer s){
   if(state!=State.PREPARED||server!=null||s==null||!s.method_18854()||s.method_3788()!=0){close();return;}
   try{
-   var w=s.method_30002();if(!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()){close();return;}
+   var w=s.method_30002();if(!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!CorrectedAlphaRules.currentSettings(s,w)){close();return;}
    String loaded=CorrectedWoodlandRuntimeOperator.readStableLoadedIdentity(s,w,files,permit);
    if(loaded==null||!(code.fields().get("markerSha") instanceof String marker)){close();return;}
    var p=permit.scope();var x=new CorrectedNativeOwnerFence.Scope(p.world(),p.deployment(),p.reviewStage(),p.geometry(),p.providerPackset(),permit.candidateRuntimeSha());

@@ -1,7 +1,7 @@
 {
   "authenticatedClientTest": false,
   "canonicalRootSha": "26e2753f32a31ae05ff8518213011003e3421b20d816711996bc3ed4769af6b8",
-  "factorySha": "55e6934d5f497f8e1e8a4bd957ad91464d4298b6085f1577de1ecabfc4ae6174",
+  "factorySha": "d2c465fa5ffd482d1162180bfdfc715f884dfd4169ac417f8d70392435627f25",
   "held": {
     "F001": {
       "blocker": "Cooldown review and native final-loss writer required.",
@@ -29,15 +29,6 @@
       "selectable": [],
       "sourceSha": "84de92df0c708704c9fe6e9c8d0b76d6053fa01d27428e4c8ee0a141a05ff0d1",
       "species": "cobblemon:magikarp"
-    },
-    "F004": {
-      "blocker": "Pure and read-only native mark evidence exists; no current corrected attack/mark writer.",
-      "existingSource": "NativePidgeyKeenEye.java",
-      "neededAuthority": "Exact accepted direct hit, current owned Hunter, native visible mark, Quick Attack movement and follow-up custody.",
-      "role": "Hunter",
-      "selectable": [],
-      "sourceSha": "1e43813edcdfe697b223b3e8835823883b05cd97c5da44c0c3d4a37ebd08a313",
-      "species": "cobblemon:pidgey"
     },
     "F005": {
       "blocker": "Design proposal only; effect and coefficients await review.",
@@ -102,15 +93,6 @@
       "sourceSha": "85af5532cd275b64fcc7b0269aee0160d83e4ccac2b61662fceae2677d9379b8",
       "species": "cobblemon:frillish"
     },
-    "F013": {
-      "blocker": "Native readback adapter exists; sleep/attack issuer and numeric lifesteal review absent.",
-      "existingSource": "NativeHoothootDreamEater.java",
-      "neededAuthority": "Exact actual sleep instance and original Dream Eater hit, positive direct HP loss, exact caster missing-HP heal.",
-      "role": "Hunter",
-      "selectable": [],
-      "sourceSha": "bae5e6d1d17c7c0e6365b3aa492c54272bad4f97ebabff6b062feeed8ee97473",
-      "species": "cobblemon:hoothoot"
-    },
     "F025": {
       "blocker": "Reviewed 7t cast/280t cooldown/80t radius3 available; corrected party+incoming writer needed.",
       "existingSource": "SphealPackShelter.java",
@@ -159,20 +141,19 @@
   },
   "heldByRole": {
     "Guardian": 10,
-    "Hunter": 2,
     "Mage": 1,
     "Priest": 2,
     "Warrior": 2
   },
   "nextReviewedNativeCandidate": [
     "F025",
-    "F004",
-    "F013"
+    "F026",
+    "F007"
   ],
-  "rootsWithSelectables": 73,
+  "rootsWithSelectables": 75,
   "runtimeMounted": false,
-  "schedulerSha": "0b1ddfdaf0bd126e70b799928f889fb461b815eefb3711e08259f3daa0532a5a",
+  "schedulerSha": "e03ba0523ce880a5c1a3bf377c2c20c7afbeb92b21dedc47630d98d382866fb7",
   "schema": "ORIGINS-CORRECTED-ROOT-HELD-EFFECTS-AUDIT-V1",
-  "selectableCandidates": 221,
-  "typedEnum": 224
+  "selectableCandidates": 223,
+  "typedEnum": 226
 }

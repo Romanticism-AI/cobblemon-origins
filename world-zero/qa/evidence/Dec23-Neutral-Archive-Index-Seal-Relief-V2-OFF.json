@@ -1,0 +1,1072 @@
+{
+  "actualExistingNativeMaterialsChanged": 61,
+  "actualNativeAddedBlocks": 43,
+  "actualNativeConnectedArrival": [
+    42,
+    81,
+    17
+  ],
+  "actualNewVoxelRootContacts": 41,
+  "actualRawEdits": [
+    [
+      [
+        39,
+        84,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        39,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        39,
+        85,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        39,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        39,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        39,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        85,
+        -8
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        40,
+        85,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        85,
+        -5
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        40,
+        86,
+        -8
+      ],
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    [
+      [
+        40,
+        86,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        86,
+        -5
+      ],
+      {
+        "Name": "minecraft:blue_ice"
+      }
+    ],
+    [
+      [
+        40,
+        87,
+        -8
+      ],
+      {
+        "Name": "minecraft:packed_ice"
+      }
+    ],
+    [
+      [
+        40,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        40,
+        87,
+        -5
+      ],
+      {
+        "Name": "minecraft:packed_ice"
+      }
+    ],
+    [
+      [
+        40,
+        88,
+        -8
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        40,
+        88,
+        -7
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        40,
+        88,
+        -6
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        40,
+        88,
+        -5
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        41,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        85,
+        -8
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        85,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        85,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        85,
+        -5
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        86,
+        -8
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        86,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        86,
+        -5
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        87,
+        -8
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        41,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        41,
+        87,
+        -5
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        88,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        88,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        89,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        89,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        41,
+        90,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        84,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        85,
+        -8
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        85,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        85,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        85,
+        -5
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        86,
+        -8
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        86,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        86,
+        -5
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        87,
+        -8
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        87,
+        -5
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        88,
+        -8
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        88,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        88,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        88,
+        -5
+      ],
+      {
+        "Name": "minecraft:copper_block"
+      }
+    ],
+    [
+      [
+        42,
+        89,
+        -8
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        42,
+        89,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        89,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        42,
+        89,
+        -5
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        42,
+        90,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        90,
+        -6
+      ],
+      {
+        "Name": "minecraft:calcite"
+      }
+    ],
+    [
+      [
+        42,
+        91,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        42,
+        91,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        43,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        85,
+        -8
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        85,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        43,
+        85,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        43,
+        85,
+        -5
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        86,
+        -8
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        86,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        86,
+        -5
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        87,
+        -8
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        87,
+        -5
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        88,
+        -8
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        88,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        88,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        88,
+        -5
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        43,
+        89,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        43,
+        89,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        44,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        85,
+        -8
+      ],
+      {
+        "Name": "minecraft:smooth_basalt"
+      }
+    ],
+    [
+      [
+        44,
+        85,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        85,
+        -5
+      ],
+      {
+        "Name": "minecraft:smooth_basalt"
+      }
+    ],
+    [
+      [
+        44,
+        86,
+        -8
+      ],
+      {
+        "Name": "minecraft:blackstone"
+      }
+    ],
+    [
+      [
+        44,
+        86,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        86,
+        -5
+      ],
+      {
+        "Name": "minecraft:blackstone"
+      }
+    ],
+    [
+      [
+        44,
+        87,
+        -8
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        44,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:tuff_bricks"
+      }
+    ],
+    [
+      [
+        44,
+        87,
+        -5
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        44,
+        88,
+        -7
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        44,
+        88,
+        -6
+      ],
+      {
+        "Name": "minecraft:polished_tuff"
+      }
+    ],
+    [
+      [
+        45,
+        84,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        45,
+        84,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        45,
+        85,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        45,
+        86,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        45,
+        87,
+        -7
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ],
+    [
+      [
+        45,
+        87,
+        -6
+      ],
+      {
+        "Name": "minecraft:stone_bricks"
+      }
+    ]
+  ],
+  "actualRootedNewVoxels": 43,
+  "allPriorCourtConnectedStancesAndAdjacencyExact": 3615,
+  "archive": "3a70d19ea920d503ca381f6b2009ddf706b4f55ebe591d2f860068f421438c5b",
+  "base": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "name": "Broken Index Court",
+  "regions": {
+    "region/r.0.-1.mca": {
+      "added": 43,
+      "changedPackets": [
+        994
+      ],
+      "materialChanges": 61,
+      "newRegionSha": "a8e57b17c8d654b6e653c9dd2995a26c911ada882526f73ac89d62bc8d735e56",
+      "oldRegionSha": "8b47dcaf2ecf9bd3dbe4f89f179042ebbd1eff3aa49b8568d1e8cd6b949b959e"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/neutral-archive-index-seal-relief/2",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

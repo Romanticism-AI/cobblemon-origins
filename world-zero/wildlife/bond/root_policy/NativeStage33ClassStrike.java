@@ -30,6 +30,17 @@ final class NativeStage33ClassStrike{
  }
  record Contact(PokemonEntity original,UUID entity,UUID pokemon,Kind kind,V at){}
  record History(Contact first,int tick,Scope scope,boolean nextAvailable){}
+ /** Opaque single-use native direct Hunter Aim proof, minted only after actual
+  * normal-return damage and the entire independently validated class cast. */
+ static final class HunterHit{
+  private final NativeStage33ClassStrike owner;private final Scope scope;private final Permit permit;private final Receipt receipt;private final int tick;private boolean taken;
+  private HunterHit(NativeStage33ClassStrike owner,Scope scope,Permit permit,Receipt receipt,int tick){this.owner=owner;this.scope=scope;this.permit=permit;this.receipt=receipt;this.tick=tick;}
+  NativeCorrectedPidgeyQuickAttack.Direct consume(MinecraftServer s,class_3218 w,class_3222 p,PrivateCombatInputScheduler.Scope bond,int t){
+   if(taken||s!=owner.server||w!=owner.world||p!=owner.actor||bond==null||t!=tick||!owner.live(t)||!owner.scope(scope,t)||scope.session!=bond.session()||scope.life!=bond.life()||scope.profile!=bond.profile()||scope.room.generation()!=bond.room()||permit.input.skill!=Skill.AIM||receipt.permit!=permit||!receipt.accepted||!receipt.noProc||receipt.field==null||!receipt.field.confirmedTarget(w,permit.contact.original,t)||receipt.field.battleHpProven()||receipt.field.captureWeakeningProven()||receipt.field.persistentPokemonHpProven())return null;
+   taken=true;return new NativeCorrectedPidgeyQuickAttack.Direct(permit.id,permit.operation,permit.input.cue,permit.contact.original,permit.source,receipt.field,t,true);
+  }
+ }
+
  record GuardHistory(PokemonEntity target,UUID entity,UUID pokemon,float yaw,int tick,Scope scope,boolean nextAvailable){}
  record OrdinarySlow(class_1293 instance,Object provenance,boolean complete,boolean ordinary){}
  record Permit(UUID id,Object operation,Input input,Contact contact,int bonusPct,int gearBps,class_1282 source,float amount,int tick,boolean exclusive){}
@@ -59,7 +70,7 @@ final class NativeStage33ClassStrike{
   Receipt settled(Scope s,Permit p,NativeWildDamageEvidence.Evidence field,boolean accepted,int t);
  }
  private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;private final Authority authority;private final Stage33ClassTalentPlanner planner;private final Stage33ClassCooldownLedger ledger;private final NativeStage33ClassPaceBank pace;private final Stage33ClassGuardBank guard;private final NativeTeleportReceipt correction;private final NativeF023SlowLeaseBank slowBank;
- private Pending pending;private History history;private GuardHistory blocked;private NativeStage33ClassGuardDebit.Hit lastGuardHit;private Scope bound;private Object connection;private boolean busy,retired,stationary,voluntaryMoved;private int last=-1,recoveryUntil=-1,nextWindup;private Skill windupSkill;private int windupUntil=-1;
+ private Pending pending;private HunterHit nativeHunterHit;private History history;private GuardHistory blocked;private NativeStage33ClassGuardDebit.Hit lastGuardHit;private Scope bound;private Object connection;private boolean busy,retired,stationary,voluntaryMoved;private int last=-1,recoveryUntil=-1,nextWindup;private Skill windupSkill;private int windupUntil=-1;
  private V previous;private NativeTeleportReceipt.State previousCorrection;private SandileFlankWindow facing=new SandileFlankWindow();
  private final Set<UUID> ids=new HashSet<>(),permits=new HashSet<>();private final Set<Object> cues=Collections.newSetFromMap(new IdentityHashMap<>()),ops=Collections.newSetFromMap(new IdentityHashMap<>());
  private NativeStage33ClassStrike(MinecraftServer s,class_3218 w,class_3222 p,Authority a,Stage33ClassTalentPlanner plan,Stage33ClassCooldownLedger l,NativeStage33ClassPaceBank pace,Stage33ClassGuardBank guard,NativeTeleportReceipt correction,NativeF023SlowLeaseBank slow){server=s;world=w;actor=p;authority=a;planner=plan;ledger=l;this.pace=pace;this.guard=guard;this.correction=correction;slowBank=slow;}
@@ -92,7 +103,7 @@ final class NativeStage33ClassStrike{
    var p=g.basisPoints().get("power");var r=g.basisPoints().get("recovery");return p!=null&&p>=0&&p<=1200&&r!=null&&r>=0&&r<=400;}
  private boolean sameGear(Scope s,Stage33ClassGearProof g,int t,long now){var b=gear(s,t);return exactGear(s,g,now)&&exactGear(s,b,now)&&g.basisPoints().equals(b.basisPoints())&&g.earnedProfile().sameLoadout(b.earnedProfile());}
  private boolean sameTarget(Contact a,Contact b){return a!=null&&b!=null&&a.original==b.original&&a.entity.equals(b.entity)&&a.pokemon.equals(b.pokemon);}
- private void clear(){if(bound!=null){if(pace!=null)pace.retireDonor(actor,bound.session);if(guard!=null)guard.retireDonor(actor,bound.session);}pending=null;history=null;blocked=null;bound=null;connection=null;previous=null;previousCorrection=null;stationary=false;voluntaryMoved=false;nextWindup=0;windupSkill=null;windupUntil=-1;facing=new SandileFlankWindow();}
+ private void clear(){if(bound!=null){if(pace!=null)pace.retireDonor(actor,bound.session);if(guard!=null)guard.retireDonor(actor,bound.session);}pending=null;nativeHunterHit=null;history=null;blocked=null;bound=null;connection=null;previous=null;previousCorrection=null;stationary=false;voluntaryMoved=false;nextWindup=0;windupSkill=null;windupUntil=-1;facing=new SandileFlankWindow();}
  void revoke(){if(server!=null&&server.method_18854()){retired=true;clear();}}
  boolean advance(int t){if(server==null||!server.method_18854()||busy)return false;if(!live(t)){clear();return false;}busy=true;
    try{var s=authority.current(server,world,actor,t);if(!scope(s,t)){clear();return false;}if(bound==null||!bound.same(s)||connection!=actor.field_13987||last>=0&&(t<last||t>last+1)){clear();bound=s;connection=actor.field_13987;}
@@ -136,8 +147,9 @@ final class NativeStage33ClassStrike{
  }
  private static Result no(State s){return new Result(s,0,0,0,List.of());}
  private record Prepared(Contact contact,Permit permit,int bonus){}
+ HunterHit takeNativeHunterHit(Object cue,int t){var h=nativeHunterHit;nativeHunterHit=null;return h!=null&&h.tick==t&&h.permit.input.cue==cue&&live(t)?h:null;}
  Result cast(Object cue,Skill k,int t,Step phase){
-   if(!live(t)||busy||cue==null||k==null||phase==null||!advance(t))return no(State.OFF);
+   if(!live(t)||busy||cue==null||k==null||phase==null||!advance(t))return no(State.OFF);nativeHunterHit=null;
    if(phase==Step.AIM&&pending!=null||phase==Step.FINISH&&(pending==null||pending.input.cue!=cue||pending.due!=t||pending.input.skill!=k))return no(State.REFUSED);
    int cast=previewWindup(k,t);busy=true;
    try{var s=authority.current(server,world,actor,t);var a=authority.input(s,cue,k,phase,t);if(!scope(s,t)||s.talents.role()!=k.role||!authority.complete(s,k,t)||a==null||!a.valid()||a.cue!=cue||a.skill!=k||!a.same(authority.input(s,cue,k,phase,t))||!authority.accepted(s,a,phase,t)||!bound.same(s))return no(State.REFUSED);
@@ -164,14 +176,14 @@ final class NativeStage33ClassStrike{
       if(p==null||p.id==null||p.operation==null||p.operation==cue||p.input!=a||p.contact!=target||p.bonusPct!=b||p.gearBps!=power||p.source!=src||p.amount!=amount||p.tick!=t||!p.exclusive||permits.size()>=65536||!permits.add(p.id)||ops.size()>=65536||!ops.add(p.operation)||!authority.retained(p,t))return no(State.REFUSED);prepared.add(new Prepared(target,p,b));}
     ids.add(a.id);cues.add(cue);var cd=ledger.reserve(own,k.lane,now);
     if(cd==null||!ledger.retains(cd,now)||world.method_8510()!=now||!scope(s,t)||!authority.complete(s,k,t)||!authority.accepted(s,a,phase,t)||!a.same(authority.input(s,cue,k,phase,t))||!sameGear(s,gear,t,now)||history!=beforeHistory||blocked!=beforeBlock||!targets.equals(survey(s,a,t))||!authority.completeEffects(s,plan,t)){revoke();return no(State.UNKNOWN);}
-    int hits=0;boolean firstPositive=false;
+    int hits=0;boolean firstPositive=false;HunterHit hunterProof=null;
     for(var q:prepared){var target=q.contact;var p=q.permit;if(!scope(s,t)||!authority.retained(p,t)||!sameGear(s,gear,t,now)){revoke();return no(State.UNKNOWN);}
       var actual=q==prepared.getFirst()?primary(s,a,t):secondary(s,target.original,targets.getFirst().at,v(actor.method_33571()),t);if(!target.equals(actual)){revoke();return no(State.UNKNOWN);}
       var before=NativeWildDamageEvidence.observe(world,target.original,t,true);if(before==null){revoke();return no(State.UNKNOWN);}boolean did=target.original.method_5643(p.source,p.amount);var after=NativeWildDamageEvidence.observe(world,target.original,t,false);var field=NativeWildDamageEvidence.settle(before,after);if(field==null){revoke();return no(State.UNKNOWN);}
       boolean miss=!did&&before.worldHealth()==after.worldHealth()&&before.worldAbsorption()==after.worldAbsorption();
       if(!miss&&!NativeRattataSuckerPunch.confirmed(did,before.worldHealth(),before.worldAbsorption(),after.worldHealth(),after.worldAbsorption(),p.amount)){revoke();return no(State.UNKNOWN);}
       var r=authority.settled(s,p,field,did,t);if(r==null||r.observer==null||r.observer==p.operation||r.observer==a.evaluator||r.permit!=p||r.field!=field||r.tick!=t||r.amount!=p.amount||r.accepted!=did||!r.noProc||!scope(s,t)||!authority.retained(p,t)||!ledger.retains(cd,now)){revoke();return no(State.UNKNOWN);}
-      if(!miss){hits++;if(q==prepared.getFirst()){firstPositive=true;if(control!=null&&after.worldHealth()>0){if(!wild(target.original)||authority.classify(s,target.original,t)!=target.kind||target.original.method_5996(class_5134.field_23719)!=control.attribute()||!authority.exactSlow(s,slowBank,t)){revoke();return no(State.UNKNOWN);}var effect=slowBank.apply(NativeF023SlowLeaseBank.Source.STAGE33_CLASS_REPLY,control,slowPct,20,t);if(effect!=NativeF023SlowLeaseBank.Result.APPLIED&&effect!=NativeF023SlowLeaseBank.Result.KEPT){revoke();return no(State.UNKNOWN);}}}}}
+      if(!miss){if(k==Skill.AIM&&(target.kind==Kind.NORMAL||target.kind==Kind.ELITE)&&field.confirmedTarget(world,target.original,t))hunterProof=new HunterHit(this,s,p,r,t);hits++;if(q==prepared.getFirst()){firstPositive=true;if(control!=null&&after.worldHealth()>0){if(!wild(target.original)||authority.classify(s,target.original,t)!=target.kind||target.original.method_5996(class_5134.field_23719)!=control.attribute()||!authority.exactSlow(s,slowBank,t)){revoke();return no(State.UNKNOWN);}var effect=slowBank.apply(NativeF023SlowLeaseBank.Source.STAGE33_CLASS_REPLY,control,slowPct,20,t);if(effect!=NativeF023SlowLeaseBank.Result.APPLIED&&effect!=NativeF023SlowLeaseBank.Result.KEPT){revoke();return no(State.UNKNOWN);}}}}}
     var actualFacts=fs.clone();if(!firstPositive){actualFacts.remove(Stage33ClassTalentPlanner.Fact.ACTUAL_DIRECT);}
     var actualPlan=firstPositive?plan:k==Skill.FRONT_GUARD?planner.selected(s.talents,k.talent,actualFacts):List.<Stage33ClassTalentPlanner.Node>of();
     if(!authority.completeEffects(s,actualPlan,t)){revoke();return no(State.UNKNOWN);}
@@ -189,6 +201,6 @@ final class NativeStage33ClassStrike{
       var consumes=actualPlan.stream().anyMatch(n->n.needs().contains(Stage33ClassTalentPlanner.Fact.NEXT_ONCE));if(firstPositive)history=new History(targets.getFirst(),t,s,!consumes);if(k==Skill.FRONT_GUARD&&consumes&&blocked!=null)blocked=new GuardHistory(blocked.target,blocked.entity,blocked.pokemon,blocked.yaw,blocked.tick,blocked.scope,false);
       int delta=Stage33ClassTalentPlanner.magnitude(actualPlan,Stage33ClassTalentPlanner.Kind.WINDUP);if(delta>0&&old.windup==k.cast){nextWindup=delta;windupSkill=k;windupUntil=t+200;}
     }
-    return new Result(hits>0?State.HIT:k==Skill.FRONT_GUARD?State.GUARDED:State.CONSUMED,hits,recoveryUntil,firstPositive?bonus:0,List.of());
+    nativeHunterHit=hunterProof;return new Result(hits>0?State.HIT:k==Skill.FRONT_GUARD?State.GUARDED:State.CONSUMED,hits,recoveryUntil,firstPositive?bonus:0,List.of());
    }catch(IOException|RuntimeException|LinkageError ex){revoke();return no(State.UNKNOWN);}finally{busy=false;}}
 }

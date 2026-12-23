@@ -9,9 +9,9 @@ import origins.qa.lifecycle.*;
 /** Concrete starter issuing source from independently released ORIGIN
  * native profile and actual canonical court. No scoreboard-only class,
  * no legacy issued tag conversion, no unrelated profession authority. */
-final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent {
+final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent {
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;
- private final CorrectedOriginPrivateAdmission origin;private final Path dir;private final CorrectedOwnerCoordinatorCache cache;
+ private final CorrectedOriginPrivateAdmission origin;private final Path dir;private CorrectedWorkshopNativeSource workshop;private final CorrectedOwnerCoordinatorCache cache;
  CorrectedStarterProvisionHost(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,CorrectedOriginPrivateAdmission origin,CorrectedOwnerCoordinatorCache cache){
   if(s==null||w==null||f==null||origin==null||cache==null||!s.method_18854()||w.method_8503()!=s||!f.accepts(s,f.scope()))throw new IllegalArgumentException("exact active Woodland starter source");
   server=s;world=w;fence=f;this.origin=origin;this.cache=cache;dir=s.method_27050(class_5218.field_24182).toAbsolutePath().normalize();
@@ -58,5 +58,11 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
    return now!=null&&plan.nonce().toString().equals(i.nonce())&&plan.intent().equals(i.intent())&&now.session().toString().equals(i.session())&&p.method_5667().toString().equals(i.owner())&&now.realm()==e.realm()&&now.role()==e.role()&&now.originClassProof().equals(e.originClassProof())&&now.issuerWitness().equals(e.issuerWitness())&&m.scope().source().equals("5ee64492d5ad3d50c93c2df1ce9f3fe84cebbe89fc7a119e58b072b372b25173");
   }catch(RuntimeException|LinkageError refused){return false;}
  }
+
+ boolean workshopBound(){return workshop!=null;}
+ boolean bindWorkshop(CorrectedWorkshopNativeSource source){if(workshop!=null||source==null)return false;workshop=source;return true;}
+ @Override public CorrectedProfessionNativeTransport.WorkshopWitness independentlyVerifiedWorkshop(class_3218 w,class_3222 p,String recipe,int grade){return workshop==null?null:workshop.request(w,p,recipe,grade);}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedWorkshopPaidWriter.Ticket t,String runtime){return workshop!=null&&workshop.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedWorkshopPaidWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return workshop!=null&&workshop.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
 
 }
