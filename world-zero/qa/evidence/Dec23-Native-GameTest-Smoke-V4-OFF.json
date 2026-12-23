@@ -1,0 +1,49 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "dropBookSha256": "62ea5870a6dd47bcb9774e74cf80bc4fe894a56ddbd8c648490a9b7636d35893",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "817ec4a33df4e4669159fdbd089c33017d65501d4cf5d5062b7f6f744e733334",
+  "nativeAuthenticationObserved": false,
+  "nativeEntityNbtRoundTripObserved": true,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "originsFieldDamageReadbackObserved": true,
+  "originsNativeDropBookRegistryObserved": true,
+  "originsNativeStrongestSlowExpiryObserved": true,
+  "productionRuntimeMounted": false,
+  "reportSha256": "505eebcbe87e14fca2d1904e4dfa9d9ab67749532fbe7a3de0a1aae5ddb3a0ee",
+  "schema": "origins/native-gametest-smoke/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsCaptureNurseryGameTest.java": "f2c9a2628718e53e47fb597b2f6e17e7953a203fec51a11186ce64823fe75ab3",
+    "qa/native/gametest/OriginsDropGameTest.java": "4a214cec236931eb5316688e961e285229ed1ce8b28fdccddcaaee6ec44f7bdf",
+    "qa/native/gametest/OriginsFieldDamageGameTest.java": "191ebee65ff5f5cc062590e0e27be0524a028ee1f3a89cb47d17fbd4dc4e397a",
+    "qa/native/gametest/OriginsNativeSmoke.java": "af15f6d9060960f03227413ab0999b0488880f49dff6ae4a50b9cf8540b15205",
+    "wildlife/bond/root_policy/NativeExactMovementSlow.java": "474c49f76a973f6e92b81028cc40f3390e4d1fd790ecbbb17c48003bd6e6380a",
+    "wildlife/bond/root_policy/NativeF023SlowLeaseBank.java": "c82dcf2c500c712d983016b1321562f107dbfa3629bc2c946d27838e24282a50",
+    "wildlife/bond/root_policy/NativeWildDamageEvidence.java": "d3c4431a1ac163752ffcf89d77734ce6905a021e285e748fc8c066a3472be5f0",
+    "wildlife/native/drop_grant/CorrectedDropBook.java": "d8636879f3e38f50b02a6be8a3d770d5c553b3abe3ec781a2b04fba03d8d391a",
+    "wildlife/native/drop_grant/CorrectedDropInventory.java": "5080c50c0338fb6f73c386847caf58a3cd9ec344819843be78b5a55381293cbf"
+  },
+  "sourceSha256": "af15f6d9060960f03227413ab0999b0488880f49dff6ae4a50b9cf8540b15205",
+  "stockApricornNativeStateAndHarvestObserved": true,
+  "stockCobblemonEntityInsertionObserved": true,
+  "stockRecipeCraftAndMissingMaterialRefusalObserved": true,
+  "stockSupplyRegistryObserved": true,
+  "tests": [
+    "originscapturenurserygametest.nativeapricornlootandregrowth",
+    "originscapturenurserygametest.nativeapricornpaletteandattachment",
+    "originscapturenurserygametest.nativeapricornsupportrupture",
+    "originsdropgametest.nativealldropcarriers",
+    "originsdropgametest.nativedropplacementandentityroundtrip",
+    "originsfielddamagegametest.fielddamageisseparatefrompokemonhp",
+    "originsfielddamagegametest.strongestslowandexactexpiry",
+    "originsnativesmoke.nativefloorandstocksupply",
+    "originsnativesmoke.threerealmstockwildentities"
+  ]
+}

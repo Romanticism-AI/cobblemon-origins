@@ -64,6 +64,22 @@ final class NativeF023SlowLeaseBankTest {
             &&NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F050_NUZZLE,12,20)
             &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F050_NUZZLE,24,20)
             &&!NativeF023SlowLeaseBank.reviewed(NativeF023SlowLeaseBank.Source.F050_NUZZLE,12,40));
-        System.out.println("PASS F023 exact native temporary strongest-only ledger, no refresh, inclusive expiry, invalidation, missed tick and close cleanup");
+        // F090's reviewed elite Mud Slap 5% and F085's Pit Marker 9% must reach the exact native primitive.
+        bank=new NativeF023SlowLeaseBank(true,world,auth);
+        ok(bank.canOffer(Source.F090_MUD_SLAP,target,5,15,200)&&!bank.canOffer(Source.F090_MUD_SLAP,target,5,20,200));
+        ok(bank.apply(Source.F090_MUD_SLAP,target,5,15,200)==Result.APPLIED&&Math.abs(a.method_6194()-.475)<1e-12);
+        ok(bank.advance(201)&&bank.canOffer(Source.F085_PIT_MARKER,target,9,20,201)&&!bank.canOffer(Source.F085_PIT_MARKER,target,9,30,201));
+        ok(bank.apply(Source.F085_PIT_MARKER,target,9,20,201)==Result.APPLIED&&Math.abs(a.method_6194()-.455)<1e-12);
+        ok(bank.apply(Source.F090_MUD_SLAP,target,5,15,201)==Result.KEPT&&Math.abs(a.method_6194()-.455)<1e-12);
+        ok(bank.apply(Source.F085_PIT_MARKER,target,9,20,201)==Result.KEPT);
+        for(int tick=202;tick<221;tick++)ok(bank.advance(tick));
+        ok(bank.advance(221)&&a.method_6194()==.5);bank.close();
+        ok(NativeF023SlowLeaseBank.reviewed(Source.CORRECTED_F069_RUBBLE_FAN,25,40)&&NativeF023SlowLeaseBank.reviewed(Source.CORRECTED_F069_RUBBLE_FAN,10,20)&&!NativeF023SlowLeaseBank.reviewed(Source.CORRECTED_F069_RUBBLE_FAN,25,20));
+        // Exhaustive union agreement: future reviewed source lanes must remain executable by the native primitive and vice versa.
+        for(int percent=-1;percent<=100;percent++){
+            boolean allowed=false;for(var source:Source.values())for(int ticks=0;ticks<=40;ticks++)allowed|=NativeF023SlowLeaseBank.reviewed(source,percent,ticks);
+            ok(allowed==NativeExactMovementSlow.supportedPercent(percent));
+        }
+        System.out.println("PASS F023 exact native temporary strongest-only ledger, no refresh, inclusive expiry, invalidation, missed tick and close cleanup; all reviewed percentage lanes match primitive");
     }
 }

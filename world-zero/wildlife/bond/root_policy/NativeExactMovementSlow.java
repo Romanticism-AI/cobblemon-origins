@@ -22,8 +22,9 @@ final class NativeExactMovementSlow {
             &&lease.exactModifier.comp_2447().equals(id())&&lease.exactModifier.comp_2450()==class_1322.class_1323.field_6331
             &&lease.exactModifier.comp_2449()==-lease.percent/100.0;
     }
+    static boolean supportedPercent(int p){return switch(p){case 5,7,8,9,10,12,15,18,20,22,24,25,30,35->true;default->false;};}
     static Applied add(class_1324 a,int percent){
-        if(!valid(a)||(percent!=15&&percent!=8&&percent!=22&&percent!=10&&percent!=35&&percent!=20&&percent!=12&&percent!=24&&percent!=30&&percent!=25&&percent!=18&&percent!=7))return new Applied(Result.REFUSED,null);
+        if(!valid(a)||!supportedPercent(percent))return new Applied(Result.REFUSED,null);
         if(a.method_6199(id())!=null)return new Applied(Result.FOREIGN,null);
         var beforeNbt=a.method_26839();
         double before=a.method_6194();

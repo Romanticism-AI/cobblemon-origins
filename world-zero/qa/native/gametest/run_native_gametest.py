@@ -14,7 +14,7 @@ from compile_rebuilt_reference import PINS,REMAPPER,KOTLIN
 from stage_rebuilt_reference import fetch
 GAME_TEST='e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb'
 URL='https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/fabric-gametest-api-v1-2.0.6%2B6fc22b9919.jar'
-EXPECTED={'originsnativesmoke.nativefloorandstocksupply','originsnativesmoke.threerealmstockwildentities'}
+EXPECTED={'originsnativesmoke.nativefloorandstocksupply','originsnativesmoke.threerealmstockwildentities','originscapturenurserygametest.nativeapricornpaletteandattachment','originscapturenurserygametest.nativeapricornlootandregrowth','originscapturenurserygametest.nativeapricornsupportrupture','originsfielddamagegametest.fielddamageisseparatefrompokemonhp','originsfielddamagegametest.strongestslowandexactexpiry','originsdropgametest.nativealldropcarriers','originsdropgametest.nativedropplacementandentityroundtrip'}
 def h(raw):return sha256(raw).hexdigest()
 def need(v,message):
     if not v:raise ValueError(message)
@@ -45,13 +45,15 @@ def run(inputs,out,java,gametest=None):
     remap=out/'remapped/.fabric/remappedJars/minecraft-1.21.1-0.20.1/server-intermediary.jar'
     classes=out/'classes';classes.mkdir()
     root=Path(__file__).resolve().parent;source=root/'OriginsNativeSmoke.java'
+    sources=[source,root/'OriginsCaptureNurseryGameTest.java',root/'OriginsFieldDamageGameTest.java',W/'wildlife/bond/root_policy/NativeWildDamageEvidence.java',W/'wildlife/bond/root_policy/NativeF023SlowLeaseBank.java',W/'wildlife/bond/root_policy/NativeExactMovementSlow.java',root/'OriginsDropGameTest.java',W/'wildlife/native/drop_grant/CorrectedDropBook.java',W/'wildlife/native/drop_grant/CorrectedDropInventory.java']
     cp=os.pathsep.join(map(str,(remap,paths['cobblemon'],paths['loader'],out/'kotlin.jar',gametest,*sorted(libs.glob('*.jar')))))
-    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(classes),str(source)],cwd=out,check=True,timeout=60)
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(classes),*map(str,sources)],cwd=out,check=True,timeout=60)
     mods=out/'mods';mods.mkdir()
     for name,path in [('fabric-api.jar',paths['fabric']),('cobblemon.jar',paths['cobblemon']),('fabric-gametest-api-v1.jar',gametest)]:shutil.copyfile(path,mods/name)
-    meta={'schemaVersion':1,'id':'origins_native_smoke_test_only','version':'1.0.0','name':'ORIGINS native GameTest smoke fixture','environment':'server','entrypoints':{'fabric-gametest':['origins.gametest.OriginsNativeSmoke']},'depends':{'minecraft':'1.21.1','fabricloader':'0.20.1','fabric-gametest-api-v1':'2.0.6+6fc22b9919','cobblemon':'1.8.4'}}
+    meta={'schemaVersion':1,'id':'origins_native_smoke_test_only','version':'1.0.0','name':'ORIGINS native GameTest smoke fixture','environment':'server','entrypoints':{'fabric-gametest':['origins.gametest.OriginsNativeSmoke','origins.gametest.OriginsCaptureNurseryGameTest','origins.partybond.root.OriginsFieldDamageGameTest','origins.wilddrops.OriginsDropGameTest']},'depends':{'minecraft':'1.21.1','fabricloader':'0.20.1','fabric-gametest-api-v1':'2.0.6+6fc22b9919','cobblemon':'1.8.4'}}
     with ZipFile(mods/'origins-native-smoke-test-only.jar','x') as z:
         z.writestr('fabric.mod.json',json.dumps(meta))
+        book=W/'wildlife/corrected-drop-book-153.json';raw=book.read_bytes();need(h(raw)=='62ea5870a6dd47bcb9774e74cf80bc4fe894a56ddbd8c648490a9b7636d35893','wrong exact native drop book');z.writestr('origins-corrected-drop-book-153.json',raw)
         for p in sorted(classes.rglob('*.class')):z.write(p,p.relative_to(classes).as_posix())
     (out/'server.properties').write_text('server-ip=127.0.0.1\nonline-mode=true\nenable-rcon=false\nenable-query=false\nserver-port=25579\n')
     cp=os.pathsep.join(map(str,(paths['loader'],paths['intermediary'],*selected)))
@@ -61,7 +63,7 @@ def run(inputs,out,java,gametest=None):
     need(report.is_file(),'native GameTest did not produce XML')
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==len(EXPECTED) and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'one or more real GameTests did not pass; inspect XML/log')
-    receipt={'schema':'origins/native-gametest-smoke/1','actualGameTestServerExecuted':True,'stockCobblemonEntityInsertionObserved':True,'stockSupplyRegistryObserved':True,'stockRecipeCraftAndMissingMaterialRefusalObserved':True,'nativeEntityNbtRoundTripObserved':True,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gametestJarSha256':GAME_TEST,'sourceSha256':h(source.read_bytes()),'officialSourcePins':PINS,'productionRuntimeMounted':False,'nativeAuthenticationObserved':False,'alphaReady':False}
+    receipt={'schema':'origins/native-gametest-smoke/1','actualGameTestServerExecuted':True,'stockCobblemonEntityInsertionObserved':True,'stockSupplyRegistryObserved':True,'stockRecipeCraftAndMissingMaterialRefusalObserved':True,'nativeEntityNbtRoundTripObserved':True,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gametestJarSha256':GAME_TEST,'sourceSha256':h(source.read_bytes()),'sourceFiles':{p.relative_to(W).as_posix():h(p.read_bytes()) for p in sources},'stockApricornNativeStateAndHarvestObserved':True,'originsFieldDamageReadbackObserved':True,'originsNativeStrongestSlowExpiryObserved':True,'originsNativeDropBookRegistryObserved':True,'dropBookSha256':'62ea5870a6dd47bcb9774e74cf80bc4fe894a56ddbd8c648490a9b7636d35893','officialSourcePins':PINS,'productionRuntimeMounted':False,'nativeAuthenticationObserved':False,'alphaReady':False}
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     return receipt
 if __name__=='__main__':

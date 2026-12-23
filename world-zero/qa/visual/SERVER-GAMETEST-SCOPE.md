@@ -58,3 +58,17 @@ GitHub Actions workflow `origins-native-gametest.yml` runs this isolated
 lane and uploads its XML/log/receipt, without publishing any production save
 or activating the candidate. Official module:
 https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/
+
+V4 actual execution extends the lane to nine required tests. In addition to
+the stock recipe and wild specimen tests, three native Apricorn tests check
+all sixteen facing/age states, real attachment, outline/aim, harvest, regrowth
+and removal on missing support. A field-only damage test uses a Minecraft
+test actor (not an authenticated player) and the existing ORIGINS native
+readback helper to distinguish world HP from Pokemon data HP. A separate
+actual movement attribute test verifies the reviewed 5% and 9% modifiers,
+strongest-only nonstacking, transient NBT and exact tick expiry. Both were
+previously refused by the lower-level primitive; the exact whitelist was
+corrected and its union with all reviewed sources is now regression tested.
+Two actual drop tests cover all 153 registry carriers, native stack identity,
+full bag refusal, and detached item entity save/reload without duplication.
+This tests actual primitives, never production admission, capture or rewards.
