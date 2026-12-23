@@ -57,6 +57,7 @@ final class CorrectedStarterHarvestContinuationCommonHost implements CorrectedSt
  @Override public synchronized void quarantine(class_3218 w,class_3222 p,CorrectedStarterHarvestContinuationWriter.Ticket t){
   var token=held.get(t);if(exactToken(token,t))fence.quarantine(token);
  }
+ synchronized CorrectedNativeOwnerFence.WriteToken heldToken(CorrectedStarterHarvestContinuationWriter.Ticket t){var token=held.get(t);return exactToken(token,t)&&fence.stillFrozen(token)?token:null;}
  synchronized boolean retireReleased(CorrectedStarterHarvestContinuationWriter.Ticket t){
   var token=held.get(t);if(!exactToken(token,t)||fence.frozen(token.plan().owner()))return false;held.remove(t);return true;
  }

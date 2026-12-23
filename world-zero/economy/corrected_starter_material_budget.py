@@ -18,7 +18,10 @@ class MaterialBudget:
   if lockbank is not None:
    from corrected_lockbank_paid import Journal
    need(type(lockbank)is Journal and lockbank.shared is harvest.shared,'exact distinct Lockbank source')
-  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None
+  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None;self.signature=None
+ def attach_signature(self,signature):
+  from corrected_signature_material_edges import attach
+  self.signature=attach(signature,self.shared)
  def attach_alchemy(self,alchemy):
   from corrected_alchemy_paid import CorrectedAlchemyJournal
   need(type(alchemy)is CorrectedAlchemyJournal and alchemy.shared is self.shared,'exact corrected paid Alchemy input source');self.alchemy=alchemy;alchemy.attach_material_budget(self)
@@ -69,6 +72,11 @@ class MaterialBudget:
      put(p,self.alchemy.durable(p),delta)
   if self.brace is not None:
    for p,t,v in self.brace.released(owner):put(p,v,[('frostpine_timber',t.request.grade,-1),('frostiron_brace',t.request.grade,1)])
+  if self.signature is not None:
+   from corrected_signature_material_edges import released
+   for p,receipt,debits in released(self.signature,self.shared,owner):
+    need(p.nonce not in source,'duplicate exact signature receipt')
+    source[p.nonce]=(p.revision,p.lane,receipt,tuple((key,g,-n) for key,g,n in debits if key in PROTECTED))
   gear=[(n,rev) for n,lane,rev in before if lane=='GEAR_CRAFT']
   if gear:
    bridge=self.w.basic_bridge;need(bridge is not None,'exact gear source required');bridge.calculate(owner)
@@ -77,7 +85,7 @@ class MaterialBudget:
     need(rec is not None and d is not None and rec.plan.owner_plan.revision==rev,'exact actual mixed-grade gear frame source required')
     delta=tuple((d['frame'],g,-d['q'+str(g)]) for g in (1,2,3) if d['frame'] in PROTECTED and d['q'+str(g)])
     source[nonce]=(rev,'GEAR_CRAFT',rec.receipt_sha,delta)
-  watched={'HARVEST','STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY'}
+  watched={'HARVEST','STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY','SIGNATURE_CRAFT'}
   for nonce,lane,rev in before:
    if lane not in watched:continue
    need(nonce in source and source[nonce][:2]==(rev,lane),'missing exact graded paid source')

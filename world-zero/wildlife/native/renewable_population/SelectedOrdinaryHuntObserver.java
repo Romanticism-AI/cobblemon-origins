@@ -45,12 +45,18 @@ public final class SelectedOrdinaryHuntObserver implements AutoCloseable {
     }
     public static final class Terminal {
         private final Map<String,Object> fields;private final byte[] raw;private final String keyPin;
-        private Terminal(Map<String,Object> fields,String keyPin){this.fields=Map.copyOf(fields);this.raw=FiftyRegionalAdmission.canonical(List.of(DOMAIN,this.fields));this.keyPin=keyPin;}
+        private Terminal(Map<String,Object> fields,String keyPin){this.fields=Map.copyOf(fields);this.raw=terminalWire(this.fields);this.keyPin=keyPin;}
         public Map<String,Object> fields(){return fields;}public byte[] payload(){return raw.clone();}
         public byte[] seal(SecretKey key)throws GeneralSecurityException{
             if(!ModeCaptureSpawnProof.key(key)||!ModeCaptureSpawnProof.serial(key.getEncoded()).equals(keyPin))throw new GeneralSecurityException("independent corrected ordinary terminal signer required");
             return ModeCaptureSpawnProof.mac(key,raw);
         }
+    }
+    static byte[] terminalWire(Map<String,Object> f){
+      if(!f.keySet().equals(Set.of("scope","slot","generation","entity","pokemon","actor","session","lead","battle","generationSha","engagementSha","started","ended","observed","reason","faintedAt","faced"))||!Boolean.TRUE.equals(f.get("faced"))||!"NATIVE_PVW_DEFEAT".equals(f.get("reason"))||!(f.get("faintedAt") instanceof Integer faint)||faint<0||!(f.get("generation") instanceof Long gen)||gen<1||!(f.get("started") instanceof Long start)||!(f.get("ended") instanceof Long end)||!(f.get("observed") instanceof Long obs)||start<0||start>end||end>obs||obs-end>40||end-start>12000||!(f.get("scope") instanceof Map<?,?> sc)||sc.size()!=9||!(f.get("slot") instanceof String slot)||!slot.matches("[a-z0-9-]+/bed-01"))throw new IllegalArgumentException("exact actual ordinary terminal fields");
+      for(String k:List.of("actor","session","lead","entity","pokemon","battle"))if(!(f.get(k) instanceof String x)||!x.matches("[a-f0-9]{32}")||x.equals("0".repeat(32)))throw new IllegalArgumentException("exact native identity");
+      for(String k:List.of("generationSha","engagementSha"))if(!(f.get(k) instanceof String x)||!FiftyRegionalAdmission.digest(x))throw new IllegalArgumentException("exact source SHA");
+      return CorrectedCaptureBallFingerprint.canonical(new com.google.gson.GsonBuilder().disableHtmlEscaping().create().toJsonTree(List.of(DOMAIN,f))).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
     }
     private record Live(Seat s,PokemonBattle battle,PlayerBattleActor human,PokemonBattleActor wild,BattlePokemon member,class_3222 actor,PokemonEntity entity,Pokemon original,Pokemon lead,class_7822 session,class_3244 handler,class_2535 channel,long started){}
     private record Ended(Live live,long ended,int faint){}

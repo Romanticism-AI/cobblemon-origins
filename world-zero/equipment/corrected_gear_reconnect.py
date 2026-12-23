@@ -19,7 +19,8 @@ def sign_reconnect(journal,owner,session,observed,revision,file_sha,inventory_di
     with journal.txn():
         start=head();need((start is None and revision==0 or start is not None and start[0]==revision and start[1]<=observed) and common.outstanding(owner)is None,"current owner revision is unresolved or changed")
         all_gear=journal.db.execute("SELECT nonce,revision FROM corrected_gear_operation_v1 WHERE owner=? AND phase='committed' ORDER BY revision",(owner,)).fetchall()
-        common_gear=common.db.execute("SELECT nonce,revision FROM owner_operation WHERE owner=? AND lane IN ('GEAR','GEAR_CRAFT') AND state='settled' ORDER BY revision",(owner,)).fetchall()
+        if journal.signature is not None:all_gear=sorted([*all_gear,*journal.signature.committed_operations(owner)],key=lambda x:x[1])
+        common_gear=common.db.execute("SELECT nonce,revision FROM owner_operation WHERE owner=? AND lane IN ('GEAR','GEAR_CRAFT','SIGNATURE_CRAFT') AND state='settled' ORDER BY revision",(owner,)).fetchall()
         need(all_gear and all_gear==common_gear,"missing independent latest gear source")
         last=journal.settled_receipt(all_gear[-1][0]);need(last is not None and last.plan.owner_plan.intent==last_gear_plan,"native file latest gear marker differs from current settled chain")
         rows=journal.db.execute("SELECT nonce,revision,serial FROM corrected_gear_operation_v1 WHERE owner=? AND lane='GEAR' AND phase='committed' ORDER BY revision",(owner,)).fetchall()

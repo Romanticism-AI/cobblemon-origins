@@ -10,6 +10,9 @@ import os,stat,json,sqlite3,re
 from corrected_owner_fence import Plan,Settlement,DOMAIN as FENCE,canonical,need,uid,sh
 from corrected_starter_acquisition import Journal as IssueJournal,Issue,Cell,Wire as IssueWire,project as issue_project,intent as issue_intent,fields as issue_fields,verify as issue_verify
 from corrected_starter_harvest import Journal as HarvestJournal,Hit,Node,Order,Continuation,RoutineContinuation,Wire as HarvestWire,fields as harvest_fields,verify as harvest_verify,HIT,WIRE,CONTINUATION,ROUTINE
+import corrected_starter_parts as parts
+import corrected_recurring_tool_repair as routine
+import corrected_frostiron_brace as brace
 TRANSPORT='origins/corrected-profession-native-transport/1';ACK='origins/corrected-profession-worker-ack/1'
 def h(raw):return sha256(raw).hexdigest()
 def sign(domain,body,key):
@@ -47,13 +50,34 @@ class SourceHost:
  def exact_starter_harvest_saved_tick(self,t):need(t==self.order,'foreign native harvest receipt');return self.tick
  def exact_starter_harvest_native_wire(self,t):need(t==self.order,'foreign native harvest receipt');return self.wire
  def exact_starter_harvest_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
+ def exact_first_kit_inventory(self,q):return self.after if self.after is not None else cells(self.request['cells'])
+ def exact_corrected_native_FIELD_and_kit_court(self,q,source):return self.request['kind']=='STARTER_REPAIR_CRAFT' and self.request['source']==source and self.request['gate']=='AUTHENTICATED_NATIVE_FIELD_COURT' and asdict(q)==self.request['request']
+ def exact_first_kit_frozen(self,t,p):return self.frozen and t==self.order and p.nonce==t.request.nonce
+ def exact_first_kit_saved_tick(self,t):need(t==self.order,'wrong native kit order');return self.tick
+ def exact_first_kit_native_wire(self,t):need(t==self.order,'wrong native kit order');return self.wire
+ def exact_first_kit_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
+ def exact_recurring_tool_inventory(self,q):return self.after if self.after is not None else cells(self.request['cells'])
+ def exact_recurring_tool_gate(self,q,source):return self.request['kind'] in ('TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE') and self.request['source']==source and self.request['gate']=='AUTHENTICATED_NATIVE_ROUTINE_COURT' and asdict(q)==self.request['request']
+ def exact_recurring_tool_frozen(self,t,p):return self.frozen and t==self.order and p.nonce==t.request.nonce
+ def exact_recurring_tool_saved_tick(self,t):need(t==self.order,'wrong native routine order');return self.tick
+ def exact_recurring_tool_native_wire(self,t):need(t==self.order,'wrong native routine order');return self.wire
+ def exact_recurring_tool_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
+ def exact_corrected_brace_inventory(self,q):return self.after if self.after is not None else cells(self.request['cells'])
+ def exact_corrected_brace_gate(self,q,source):return self.request['kind']=='FROSTIRON_BRACE' and self.request['source']==source and self.request['gate']=='AUTHENTICATED_NATIVE_COMMERCIAL_COURT' and asdict(q)==self.request['request']
+ def exact_corrected_brace_frozen(self,t,p):return self.frozen and t==self.order and p.nonce==t.request.nonce
+ def exact_corrected_brace_saved_tick(self,t):need(t==self.order,'wrong native brace order');return self.tick
+ def exact_corrected_brace_native_wire(self,t):need(t==self.order,'wrong native brace order');return self.wire
+ def exact_corrected_brace_same_file(self,t,p,file):return self.frozen and t==self.order and file==self.file
 class StarterAdapters:
  """Concrete starter native tool issue and all three distinct harvest receipts."""
- def __init__(self,issue,harvest):
+ def __init__(self,issue,harvest,*,kit=None,recurring=None,brace_craft=None):
   need(type(issue)is IssueJournal and type(harvest)is HarvestJournal and harvest.issue is issue and harvest.shared is issue.shared,'exact concrete starter source journals')
-  self.issue=issue;self.harvest=harvest;self.shared=issue.shared
+  self.issue=issue;self.harvest=harvest;self.shared=issue.shared;self.kit=kit;self.recurring=recurring;self.brace=brace_craft
+  need(kit is None or type(kit)is parts.Journal and kit.harvest is harvest,'exact initial paid repair source')
+  need(recurring is None or type(recurring)is routine.Journal and recurring.parts is kit,'exact recurring paid repair source')
+  need(brace_craft is None or type(brace_craft)is brace.Journal and recurring is not None and brace_craft.material is recurring.material_budget,'exact paid commercial Brace source')
  def _plan(self,q,lane,rev,sha):
-  return Plan(self.shared.stage,self.shared.geometry,self.shared.packset,q.world,q.deployment,q.owner,q.session,q.nonce if lane=='TOOL_ISSUE' else q.event,lane,rev,q.tick,q.tick+60,sha)
+  return Plan(self.shared.stage,self.shared.geometry,self.shared.packset,q.world,q.deployment,q.owner,q.session,q.event if lane=='HARVEST' else q.nonce,lane,rev,q.tick,q.tick+60,sha)
  def prepare(self,r,revision):
   host=SourceHost(r)
   if r['kind']=='TOOL_ISSUE':
@@ -70,34 +94,73 @@ class StarterAdapters:
    t=self.harvest.preview(host,q,w)
    if type(t)is Node:self.harvest.observe(host,q,w);return None
    p=self._plan(q,'HARVEST',revision,h(canonical(asdict(t))));return Dispatch(p,self.harvest.observe(host,q,w,p),'HARVEST')
+  kind=r['kind'];need(set(r)=={'kind','source','request','cells','gate'},'exact native repair/craft preflight frame')
+  if kind=='STARTER_REPAIR_CRAFT':
+   j=self.kit;need(j is not None,'exact first kit adapter not attached');q=parts.Request(**r['request']);t=parts.project(q,j.harvest.custody(q.owner),cells(r['cells']));p=self._plan(q,kind,revision,h(canonical(dict(source=parts.source(j.harvest),order=asdict(t)))));old=j.db.execute('SELECT scope FROM kit WHERE nonce=?',(q.nonce,)).fetchone()
+   if old is not None:need(plan_doc(old[0])==p and j.row(p)[1]==t,'changed first kit request');return Dispatch(p,t,kind)
+   return Dispatch(p,j.prepare(host,q,p),kind)
+  if kind in ('TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE'):
+   j=self.recurring;need(j is not None,'exact routine adapter unavailable');q=routine.Request(**r['request']);t,_=j.preview(host,q);p=self._plan(q,kind,revision,routine.intent(j.source,t));old=j.db.execute('SELECT plan FROM recurring_tool_orders WHERE nonce=?',(q.nonce,)).fetchone()
+   if old is not None:need(plan_doc(old[0])==p and j.row(p)[1]==t,'changed routine request');return Dispatch(p,t,kind)
+   return Dispatch(p,j.prepare(host,q,p),kind)
+  if kind=='FROSTIRON_BRACE':
+   j=self.brace;need(j is not None,'exact commercial Brace adapter unavailable');q=brace.Request(**r['request']);t=j.preview(host,q);p=self._plan(q,kind,revision,brace.intent(j.source,t));old=j.db.execute('SELECT plan FROM brace_orders WHERE nonce=?',(q.nonce,)).fetchone()
+   if old is not None:need(plan_doc(old[0])==p and j.row(p)[1]==t,'changed Brace request');return Dispatch(p,t,kind)
+   return Dispatch(p,j.prepare(host,q,p),kind)
   raise ValueError('unsupported native profession request')
+ def cancel_expired(self,p):
+  j=self.journal(p);permit=self.shared.release_permit(p)
+  need(permit is not None and permit.payload==canonical(dict(plan=p.body(),phase='EXPIRED',tick=p.expires)),'exact independently verified unstarted expiry')
+  # Archive immutable local intent and release only the unstarted reservation.
+  table={'TOOL_ISSUE':'issue','HARVEST':'orders','STARTER_REPAIR_CRAFT':'kit','TOOL_REPAIR_CRAFT':'recurring_tool_orders','TOOL_REPAIR_USE':'recurring_tool_orders','FROSTIRON_BRACE':'brace_orders'}[p.lane]
+  tx=j.harvest.tx if p.lane in ('TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE') else j.commercial.tx if p.lane=='FROSTIRON_BRACE' else j.tx
+  with tx():
+   j.db.execute('CREATE TABLE IF NOT EXISTS worker_expired(nonce PRIMARY KEY,plan,document,permit,tag)')
+   old=j.db.execute('SELECT plan,permit,tag FROM worker_expired WHERE nonce=?',(p.nonce,)).fetchone()
+   if old is not None:need(old==(canonical(p.body()),permit.payload,permit.tag),'changed archived exact expiry');return
+   row,t=j.row(p);need(row[0]=='PREPARED','unstarted local source only')
+   j.db.execute('INSERT INTO worker_expired VALUES(?,?,?,?,?)',(p.nonce,canonical(p.body()),canonical(asdict(t)),permit.payload,permit.tag))
+   if p.lane=='HARVEST':
+    from corrected_starter_harvest import Node
+    need(j.node(t.site.key)==t.node,'changed actual node while expiring pending third hit');j.db.execute('UPDATE nodes SET head=? WHERE site=?',(canonical(asdict(Node(t.node.due))),t.site.key))
+   j.db.execute(f"DELETE FROM {table} WHERE nonce=? AND phase='PREPARED'",(p.nonce,))
  def journal(self,p):
-  need(p.lane in ('TOOL_ISSUE','HARVEST'),'foreign native starter lane');return self.issue if p.lane=='TOOL_ISSUE' else self.harvest
+  j={'TOOL_ISSUE':self.issue,'HARVEST':self.harvest,'STARTER_REPAIR_CRAFT':self.kit,'TOOL_REPAIR_CRAFT':self.recurring,'TOOL_REPAIR_USE':self.recurring,'FROSTIRON_BRACE':self.brace}.get(p.lane);need(j is not None,'foreign or unavailable native starter lane');return j
  def row(self,p):return self.journal(p).row(p)
  def start(self,p,r):
   j=self.journal(p);row,t=j.row(p)
   if row[0] in ('STARTED','COMMITTED','RELEASED'):return t
   return j.start(SourceHost(r,frozen=True,order=t),p)
  def marker(self,p,t,tick):
-  return issue_fields(self.issue.book,t,p,tick) if p.lane=='TOOL_ISSUE' else harvest_fields(self.harvest.book,t,p,tick)
- def receipt_key(self,p):return self.issue.key if p.lane=='TOOL_ISSUE' else self.harvest.native_key
+  if p.lane=='TOOL_ISSUE':return issue_fields(self.issue.book,t,p,tick)
+  if p.lane=='HARVEST':return harvest_fields(self.harvest.book,t,p,tick)
+  if p.lane=='STARTER_REPAIR_CRAFT':return parts.fields(self.harvest,t,p,tick)
+  if p.lane in ('TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE'):return routine.fields(self.recurring.source,t,p,tick)
+  if p.lane=='FROSTIRON_BRACE':return brace.fields(self.brace.source,t,p,tick)
+  raise ValueError('foreign native receipt')
+ def receipt_key(self,p):
+  return {'TOOL_ISSUE':self.issue.key,'HARVEST':self.harvest.native_key,'STARTER_REPAIR_CRAFT':None if self.kit is None else self.kit.key,'TOOL_REPAIR_CRAFT':None if self.recurring is None else self.recurring.craft_key,'TOOL_REPAIR_USE':None if self.recurring is None else self.recurring.repair_key,'FROSTIRON_BRACE':None if self.brace is None else self.brace.key}[p.lane]
  def recover(self,p,r,raw,tag):
   j=self.journal(p);row,t=j.row(p)
   d=json.loads(raw);tick=d['tick'];file=d['nativeFileSha']
   if p.lane=='TOOL_ISSUE':
    wire=IssueWire(raw,tag);v=issue_verify(j.book,t,p,tick,wire,j.key);after=t.after
-  else:
+  elif p.lane=='HARVEST':
    wire=HarvestWire(raw,tag);v=harvest_verify(j.book,t,p,tick,wire,j.native_key);after=t.inventoryAfter
+  elif p.lane=='STARTER_REPAIR_CRAFT':
+   wire=parts.Wire(raw,tag);v=parts.verify(j.harvest,t,p,tick,wire,j.key);after=t.inventoryAfter
+  else:
+   wire=HarvestWire(raw,tag);v=j.verify(p,t,tick,wire);after=t.inventoryAfter
   returned=j.recover(SourceHost(r,frozen=True,order=t,wire=wire,file=file,tick=tick,after=after),p)
   need(returned==v,'changed exact durable native receipt');return returned
  def durable(self,p):return self.journal(p).durable(p)
  def release(self,p):
   if p.lane=='HARVEST':return self.harvest.release(p)
-  return self.issue.durable(p)
+  return self.journal(p).durable(p)
 class Worker:
  def __init__(self,path,adapters,shared,request_key,ack_key,*,explicit=False,create=False):
   need(explicit is True and type(adapters)is StarterAdapters and adapters.shared is shared and all(type(k)is bytes and len(k)==32 and any(k) for k in (request_key,ack_key)) and len({request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact explicit native worker and separate keys')
-  self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
+  extra=tuple(k for k in (None if adapters.kit is None else adapters.kit.key,None if adapters.recurring is None else adapters.recurring.craft_key,None if adapters.recurring is None else adapters.recurring.repair_key,None if adapters.brace is None else adapters.brace.key) if k is not None);need(len(set(extra)|{request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6+len(extra),'actual native transport keys cannot alias attached paid source');self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private worker journal');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA synchronous=EXTRA')
   self.scope=dict(stage=shared.stage,geometry=shared.geometry,packset=shared.packset,world=shared.world,deployment=shared.deployment)
@@ -143,6 +206,10 @@ class Worker:
     self.db.execute("UPDATE pending SET phase='STARTING' WHERE nonce=?",(p.nonce,));response=permit_doc(permit);state='STARTED'
    elif phase=='STARTED_FROZEN':
     need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('STARTING','DISPATCH'),'exact actual native STARTED ACK');held=self.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'started') and now<=p.expires,'actual native STARTED missing');t=self.adapters.start(p,r);due=retained[3] if retained[3] is not None else now+6;need(now<due<=min(p.expires,p.observed+40),'exact future native dispatch window expired');marker=self.adapters.marker(p,t,due);self.db.execute("UPDATE pending SET phase='DISPATCH',due=? WHERE nonce=?",(due,p.nonce));response=dict(kind=p.lane,order=asdict(t),marker=marker,due=due);state='DISPATCH'
+   elif phase=='EXPIRE':
+    need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('RESERVED','EXPIRED') and now>p.expires,'actual unstarted exact native lease expiry only')
+    if self.shared._row(p)[1]!='expired':need(self.shared.expire(p,now),'actual no native dispatch not proved')
+    self.adapters.cancel_expired(p);self.db.execute("UPDATE pending SET phase='EXPIRED' WHERE nonce=?",(p.nonce,));response=permit_doc(self.shared.release_permit(p));state='EXPIRED'
    elif phase=='SAVED':
     need(retained[2] in ('DISPATCH','SETTLED') and type(v['proof'])is str and type(v['proofTag'])is str,'exact actual worker-received native save');proof=bytes.fromhex(v['proof']);sig=bytes.fromhex(v['proofTag']);need(json.loads(proof)['tick']==retained[3],'actual native save tick differs from exact worker dispatch due');settlement=self.adapters.recover(p,r,proof,sig);seal=digest(self.shared.keys[p.lane],FENCE+b'SETTLE\0'+canonical(settlement.body()),'sha256');self.shared.settle(settlement,seal);self.adapters.release(p);response=permit_doc(self.shared.release_permit(p));self.db.execute("UPDATE pending SET phase='SETTLED' WHERE nonce=?",(p.nonce,));state='SETTLED'
    else:raise ValueError('unknown native profession worker phase')
@@ -152,7 +219,7 @@ class Worker:
 class Spool:
  """Private immutable local native-worker receipt/ACK handoff. Off-thread only."""
  def __init__(self,root,worker):
-  need(type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root and type(worker)is Worker,'exact private spool');a=root.stat();need(stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700 and a.st_uid==os.geteuid(),'private owner spool');self.root=root;self.pin=(a.st_dev,a.st_ino);self.worker=worker
+  need(type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root and type(worker)is Worker,'exact private spool');a=root.stat();need(stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700 and a.st_uid==os.geteuid(),'private owner spool');self.root=root;self.pin=(a.st_dev,a.st_ino);self.worker=worker;self.cursor=None
  def exact(self):
   a=self.root.stat();need(self.root.resolve(strict=True)==self.root and (a.st_dev,a.st_ino)==self.pin and stat.S_IMODE(a.st_mode)==0o700 and a.st_uid==os.geteuid(),'actual spool changed')
  def _read(self,name):
@@ -175,8 +242,10 @@ class Spool:
    if tmp.exists():tmp.unlink()
  def drain(self,now,limit=16):
   self.exact();need(type(limit)is int and 1<=limit<=64,'bounded native worker drain');out=[]
-  for p in sorted(self.root.glob('*.receipt')):
-   if len(out)>=limit:break
+  paths=sorted(p for p in self.root.glob('*.receipt') if not (self.root/(p.stem+'.ack')).exists());need(len(paths)<=4096,'bounded native pending spool')
+  if self.cursor is not None:paths=[p for p in paths if p.name>self.cursor]+[p for p in paths if p.name<=self.cursor]
+  for p in paths[:limit]:
+   self.cursor=p.name
    if not re.fullmatch('[0-9a-f]{64}\\.receipt',p.name):continue
    try:
     envelope=self._read(p.name);d=json.loads(envelope);need(type(d)is dict and set(d)=={'raw','tag'} and canonical(d)==envelope,'exact private native transport frame');raw=bytes.fromhex(d['raw']);tag=bytes.fromhex(d['tag']);need(h(raw)==p.stem,'native receipt filename differs')

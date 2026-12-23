@@ -32,5 +32,16 @@ class Test(unittest.TestCase):
    with self.assertRaises(ValueError):frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=('0'*64))
    a=frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');self.assertEqual(hj.custody(owner).uses,9)
    ww.close();ww=Worker(Path(d)/'w',aa,f,b'r'*32,b'a'*32,explicit=True);self.assertEqual(frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex())['phase'],'SETTLED')
+   # Exact immutable spool roundtrip of already settled native frame; no new grant.
+   root=Path(d)/'spool';root.mkdir(mode=0o700);body=dict(scope=ww.scope,phase='SAVED',owner=owner,nonce=p.nonce,request=None,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());envelope,et=sign(TRANSPORT,body,b'r'*32);file=root/(h(envelope)+'.receipt');fd=os.open(file,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.write(fd,canonical(dict(raw=envelope.hex(),tag=et.hex())));os.close(fd);sp=Spool(root,ww);self.assertEqual(sp.drain(due+1),((h(envelope),'accepted'),));self.assertEqual(sp.drain(due+1),());ack=json.loads((root/(h(envelope)+'.ack')).read_bytes());self.assertEqual(auth(bytes.fromhex(ack['raw']),bytes.fromhex(ack['tag']),b'a'*32,ACK)['phase'],'SETTLED')
+   # Exact unstarted expiry before any native dispatch permits fresh hit nonce.
+   _,past=hj.row(p);inv=past.inventoryAfter;head=hj.custody(owner)
+   for tick in (2000,2009,2018):
+    qh=replace(qh,tick=tick,event=U(99),uses=head.uses);qh=replace(qh,event=event_id(hb,qh));wire=canonical(hit_fields(hb,qh));tag=digest(hj.hit_key,(HIT+'\0').encode()+wire,'sha256');r=dict(kind='STARTER_HIT',source=hb.identity,request=asdict(qh),cells=[asdict(c) if c else None for c in inv],gate='AUTHENTICATED_NATIVE_DIRECT_STRIKE',observation=wire.hex(),observationTag=tag.hex());a=frame('REQUEST',qh.event,tick,request=r)
+   expired=plan_doc(a['plan']);self.assertEqual(a['phase'],'RESERVED');a=frame('EXPIRE',expired.nonce,expired.expires+1,plan=expired.body());self.assertEqual(a['phase'],'EXPIRED');self.assertEqual(hj.custody(owner),head);self.assertIsNone(f.outstanding(owner))
+   self.assertIsNotNone(hj.db.execute('SELECT 1 FROM worker_expired WHERE nonce=?',(expired.nonce,)).fetchone())
+   for tick in (3000,3009,3018):
+    qh=replace(qh,tick=tick,event=U(99));qh=replace(qh,event=event_id(hb,qh));wire=canonical(hit_fields(hb,qh));tag=digest(hj.hit_key,(HIT+'\0').encode()+wire,'sha256');r=dict(kind='STARTER_HIT',source=hb.identity,request=asdict(qh),cells=[asdict(c) if c else None for c in inv],gate='AUTHENTICATED_NATIVE_DIRECT_STRIKE',observation=wire.hex(),observationTag=tag.hex());a=frame('REQUEST',qh.event,tick,request=r)
+   fresh=plan_doc(a['plan']);self.assertEqual(fresh.revision,expired.revision);self.assertNotEqual(fresh.nonce,expired.nonce)
    ww.close();hj.close();ij.close();mj.close();f.close()
 if __name__=='__main__':unittest.main()

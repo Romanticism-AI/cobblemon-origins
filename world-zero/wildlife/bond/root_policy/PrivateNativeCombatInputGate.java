@@ -19,6 +19,7 @@ final class PrivateNativeCombatInputGate {
         Request accepted(Scope scope,Object nativeEvent,int tick);
         /** Same immutable accepted event, phase and exact due tick from independent scheduler/encounter owner. */
         boolean stillAccepted(Scope scope,Request request,Phase phase,int tick);
+        default boolean previewAccepted(Scope s,Request r,int t){return stillAccepted(s,r,Phase.START,t);}
         /** Separate provisional role proof; selectable class scoreboard is not a Guardian authorization. */
         boolean reservedGuardian(Scope scope,int tick);
         /** Existing trusted exclusive gate lease; only one gate identity may be current for a native connection/session. */
@@ -38,6 +39,7 @@ final class PrivateNativeCombatInputGate {
         ClassScope current(MinecraftServer s,class_3218 w,class_3222 p,int t);
         ClassRequest accepted(ClassScope s,Object originalNativeEvent,int t);
         boolean stillAccepted(ClassScope s,ClassRequest r,Phase phase,int t);
+        default boolean previewAccepted(ClassScope s,ClassRequest r,int t){return stillAccepted(s,r,Phase.START,t);}
         boolean exclusiveGate(ClassScope s,Object gateIdentity,int t);
     }
     static final class ClassCue{
@@ -49,6 +51,8 @@ final class PrivateNativeCombatInputGate {
     private interface Binding{boolean current(MinecraftServer s,class_3218 w,class_3222 a);}
     private interface Execute{Effect run(Cue cue,Phase phase,int tick);}
     private interface Tick{boolean run(int t);}
+    boolean prepareController(Handler h,int t){if(!live(t)||!(h instanceof BoundHandler b)||!b.bound(server,world,actor))return false;return b.tick==null?!b.skill.background():retainSouthernBackground(h,t);}
+    static boolean exactController(Handler h,Skill expected,MinecraftServer s,class_3218 w,class_3222 p){return h instanceof BoundHandler b&&b.skill==expected&&b.bound(s,w,p);}
     private static final class BoundHandler implements Handler{
         private final Skill skill;private final MinecraftServer server;private final class_3218 world;private final class_3222 actor;
         private final Binding binding;private final Execute execute;private final Runnable retirement;private final Object controller;private final Tick tick;
@@ -961,6 +965,8 @@ final class PrivateNativeCombatInputGate {
     CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
     int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}
     boolean hasClassAt(int t){return live(t)&&retainedClassSkill!=null&&classScope(t)!=null;}
+    Request previewBond(Object event,int t){if(event==null||!live(t)||busy)return null;busy=true;try{var s=scope(t);if(s==null)return null;var r=authority.accepted(s,event,t);return r!=null&&r.nativeAcceptedEvent()==event&&r.valid(s)&&s.same(scope(t))&&authority.previewAccepted(s,r,t)?r:null;}catch(RuntimeException|LinkageError ex){return null;}finally{busy=false;}}
+    ClassRequest previewClass(Object event,int t){if(event==null||!live(t)||busy)return null;busy=true;try{var s=classScope(t);if(s==null)return null;var r=classAuthority.accepted(s,event,t);return r!=null&&r.valid()&&r.nativeEvent()==event&&(classGuardian!=null?r.skill().guardian!=null:r.skill()==retainedClassSkill)&&s.same(classScope(t))&&classAuthority.previewAccepted(s,r,t)?r:null;}catch(RuntimeException|LinkageError ex){return null;}finally{busy=false;}}
     private boolean live(int t){return !retired&&server!=null&&server.method_18854()&&server.method_3780()==t&&server.method_3860()&&server.method_3828()&&server.method_43500()
         &&!server.method_3724()&&actor.method_37908()==world&&!actor.method_31481()&&actor.method_5805()
         &&actor.field_13987!=null&&actor.field_13987.method_32311()==actor&&server.method_3760().method_14602(actor.method_5667())==actor;}
@@ -1043,7 +1049,7 @@ final class PrivateNativeCombatInputGate {
         if(!live(t))return new ClassStage(State.OFF,null);if(busy)return new ClassStage(State.BUSY,null);if(nativeEvent==null)return new ClassStage(State.INVALID,null);
         busy=true;try{if(!advanceClass(t))return new ClassStage(State.STALE,null);if(classPending!=null||classRecovery(t))return new ClassStage(State.BUSY,null);
             var s=classScope(t);var r=s==null?null:classAuthority.accepted(s,nativeEvent,t);
-            if(r==null||!r.valid()||r.nativeEvent!=nativeEvent||(classGuardian!=null?r.skill.guardian==null:r.skill!=retainedClassSkill)||!s.same(classScope(t))||!classAuthority.stillAccepted(s,r,Phase.START,t))return new ClassStage(State.INVALID,null);
+            if(r==null||!r.valid()||r.nativeEvent!=nativeEvent||(classGuardian!=null?r.skill.guardian==null:r.skill!=retainedClassSkill)||!s.same(classScope(t))||!classAuthority.previewAccepted(s,r,t))return new ClassStage(State.INVALID,null);
             int windup=classAid!=null?NativeStage33PriestAid.CAST:classGuardian!=null?r.skill.guardian.cast:classStrike.previewWindup(retainedClassSkill.strike,t);if(windup<3)return new ClassStage(State.STALE,null);
             State reserved=scheduler.reserveClassAction(r.id,r.nativeEvent,t);if(reserved!=State.STAGED)return new ClassStage(reserved,null);
             classPending=new ClassCue(s,r,t,windup);classStarted=false;return new ClassStage(State.STAGED,classPending);
@@ -1108,7 +1114,7 @@ final class PrivateNativeCombatInputGate {
             var s=scope(t);if(s==null){scheduler.advance(t,null);retireBackground();return new Stage(State.STALE,null);}
             if((bound.skill.southern()||bound.controller instanceof NativeStarlyFlockline||bound.controller instanceof NativeSwinubScentline||bound.controller instanceof NativeZoruaMirage||bound.controller instanceof NativeLitwickField||bound.controller instanceof NativePiplupRanged)&&(!advanceBackground(s,t)||!backgroundReady(bound,t)))return new Stage(State.STALE,null);
             var r=authority.accepted(s,nativeEvent,t);
-            if(r==null||r.nativeAcceptedEvent()!=nativeEvent||!r.valid(s)||!s.same(scope(t))||!authority.stillAccepted(s,r,Phase.START,t))
+            if(r==null||r.nativeAcceptedEvent()!=nativeEvent||!r.valid(s)||!s.same(scope(t))||!authority.previewAccepted(s,r,t))
                 return new Stage(State.INVALID,null);
             return scheduler.stage(s,r,bound,t);
         }catch(RuntimeException|LinkageError uncertain){close();return new Stage(State.OFF,null);}

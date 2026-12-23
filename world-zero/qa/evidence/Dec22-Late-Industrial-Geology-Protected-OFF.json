@@ -1,0 +1,129 @@
+{
+  "actualNativeRecoloredBlocks": 3983,
+  "actualPostWriteLocalNativeProof": true,
+  "archive": "e2c7b1f2c7a56ba54519541747c7ceca792c2deccade43251b57167df6c59f3f",
+  "base": "e85695635b42cbfcbb39cc98ebeaa51be62e9d12761d763e482fe9e4f0f87996",
+  "paidMaterialAuthority": false,
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-3.-4.mca": {
+      "nativeRecoloredBlocks": 1812,
+      "packets": [
+        225,
+        226,
+        227,
+        228,
+        229,
+        257,
+        258,
+        259,
+        260,
+        261
+      ],
+      "sourceRegion": "79ea7c9edc03230dd0d9cdfc7629be22a8b825ba593058bd9d22970e365c0a12",
+      "targetRegion": "720df5e73fa4fad79006c0f973147dc5befb7aaec09bdb1f2e05ed2a49a42afd"
+    },
+    "region/r.-3.4.mca": {
+      "nativeRecoloredBlocks": 1192,
+      "packets": [
+        120,
+        121,
+        152,
+        153,
+        184,
+        185,
+        216,
+        217
+      ],
+      "sourceRegion": "f08a92d1713fe46491e87a664250aaef933d85605c12867e2f6a9562abbe0b6e",
+      "targetRegion": "4ba0da7300a6d01df7428e70fa7422e681e262bf81e4b88e635b26d01eae3a09"
+    },
+    "region/r.4.0.mca": {
+      "nativeRecoloredBlocks": 979,
+      "packets": [
+        465,
+        466,
+        497,
+        498,
+        529,
+        530
+      ],
+      "sourceRegion": "b2214c7e500108ca7b3e1203069c260ed5b2a20bb15fb7d79a513e36fb493dae",
+      "targetRegion": "845586c36233fc1bcfb593003bea66843a59747bcb4d92984dccc0960a9f50cf"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/late-industrial-geology/1",
+  "sites": {
+    "Blackglass Furnace Escarpment": {
+      "affectedNativeColumns": 778,
+      "centerXZ": [
+        -1153,
+        2128
+      ],
+      "priorDryAdjacencyStancesExact": 3214,
+      "realm": "moltres",
+      "recoloredNativeFullBlocks": 1192,
+      "sourceMaterials": {
+        "minecraft:basalt": 316,
+        "minecraft:blackstone": 50,
+        "minecraft:calcite": 25,
+        "minecraft:tuff": 801
+      },
+      "targetMaterials": {
+        "minecraft:basalt": 135,
+        "minecraft:blackstone": 658,
+        "minecraft:smooth_basalt": 399
+      }
+    },
+    "Fulgar Rainward Ridge": {
+      "affectedNativeColumns": 504,
+      "centerXZ": [
+        2315,
+        251
+      ],
+      "priorDryAdjacencyStancesExact": 3147,
+      "realm": "zapdos",
+      "recoloredNativeFullBlocks": 979,
+      "sourceMaterials": {
+        "minecraft:andesite": 207,
+        "minecraft:basalt": 426,
+        "minecraft:moss_block": 118,
+        "minecraft:stone": 79,
+        "minecraft:tuff": 149
+      },
+      "targetMaterials": {
+        "minecraft:andesite": 535,
+        "minecraft:moss_block": 98,
+        "minecraft:stone": 238,
+        "minecraft:tuff": 108
+      }
+    },
+    "Iceglass Glacial Fracture": {
+      "affectedNativeColumns": 572,
+      "centerXZ": [
+        -1480,
+        -1939
+      ],
+      "priorDryAdjacencyStancesExact": 2545,
+      "realm": "articuno",
+      "recoloredNativeFullBlocks": 1812,
+      "sourceMaterials": {
+        "minecraft:andesite": 502,
+        "minecraft:calcite": 69,
+        "minecraft:stone": 834,
+        "minecraft:tuff": 407
+      },
+      "targetMaterials": {
+        "minecraft:andesite": 507,
+        "minecraft:calcite": 441,
+        "minecraft:snow_block": 308,
+        "minecraft:stone": 320,
+        "minecraft:tuff": 236
+      }
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

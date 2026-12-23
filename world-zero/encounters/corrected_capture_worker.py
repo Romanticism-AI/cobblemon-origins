@@ -12,6 +12,7 @@ DOMAIN='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-V1'
 ACK='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-TRANSPORT-ACK-V1'
 CONTROL='ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-CONTROL-V1'
 THROW_READY='ORIGINS-STAGE33-CORRECTED-CAPTURE-THROW-READY-V1'
+WRITE_PROJECTION='ORIGINS-STAGE33-CORRECTED-CAPTURE-WRITE-PROJECTION-V1'
 KEY={'REQUEST':'request','PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','DROP_OFFER':'miss-drop','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
@@ -114,6 +115,31 @@ class Worker:
   if sr[0]=='PREPARED':stock.start(self.host,plan)
   sr,o=stock._row(plan);need(sr[0]=='STARTED' and sr[8] is None and stock.shared.outstanding(plan.owner)==held,'native paid throw already used or no exact start')
   return wrap(THROW_READY,dict(scope=self.pop.scope,seat=seat,plan=plan.body(),observed=now,expires=min(now+20,plan.expires)),self.pop.keys['witness'])
+ def recover_throw(self,slot,gen,now):
+  with self.pop.j.txn():
+   self.pop._gate(now);r,p=self.pop._row(slot,gen);need(r[0] not in ('prepared','inserting','bound','seated') and r[9] is not None,'actual selected native debit not yet observed');plan=self.pop._stock_plan(r,p);seat=self.pop._seat(r,p)
+  stock=self.pop.stock;shared=stock.shared;receipt=stock.recover(self.host,plan);release=shared.release_permit(plan)
+  if release is None:
+   tag=stable(self.host.authorize_capture_stock_settlement,receipt);shared.settle(receipt,tag);release=shared.release_permit(plan)
+  need(release is not None and stock.paid_use(plan)['seat']==seat,'actual independently durable paid throw common release')
+  return release
+ def write_projection(self,slot,gen,now,*,returned=False):
+  """Independent immutable inventory/credit projection before native debit
+  or pickup. Native callback adds actual projectile/debit or MissToken
+  fields and same actual tick; never waits for worker before native save."""
+  from dataclasses import asdict
+  from corrected_capture_stock import inventory_digest,ITEMS
+  with self.pop.j.txn():
+   self.pop._gate(now);r,p=self.pop._row(slot,gen);seat=self.pop._seat(r,p);prior=self.pop._stock_plan(r,p)
+  if returned:
+   need(r[0]=='debited' and getattr(self.pop,'return_offers',None) is not None,'actual missed return projection unavailable')
+   plan,a,tag=self.pop.return_offers._order(slot,gen,now);row,o,actual_prior=self.pop.returns.row(plan);need(actual_prior==prior and row[0]=='STARTED','actual native return not yet started')
+   extra=dict(priorReceipt=o.priorReceipt,priorFile=o.priorFile,paidDebit=o.paidDebit,projectile=o.request.projectile,returnedItem=o.request.returnedItemEntity,received=o.request.receivedSlot,modeBefore=o.request.modeBefore,modeAfter=o.request.modeAfter);selected=o.request.selected
+  else:
+   need(r[0]=='seated','actual native throw projection unavailable');plan=prior;row,o=self.pop.stock._row(plan);need(row[0]=='STARTED' and row[8] is None and json.loads(row[5])==seat,'actual native selected stock not independently started')
+   extra=None;selected=o.selected
+  held=self.pop.stock.shared.outstanding(plan.owner);need(held is not None and held[:2]==(plan,'started') and plan.observed<=now<=plan.expires,'exact independently durable common STARTED stock projection')
+  return wrap(WRITE_PROJECTION,dict(scope=self.pop.scope,seat=seat,plan=plan.body(),action='miss_return' if returned else 'ball_throw',realm=o.before.realm,revision=o.after.revision,priorNonce=o.before.last_nonce,selected=selected,beforeCells=[None if x is None else asdict(x) for x in o.before.cells],beforeInventory=inventory_digest(o.before),afterInventory=inventory_digest(o.after),creditsBefore=list(o.before.credits),creditsAfter=list(o.after.credits),stockDigests=[self.pop.stock.units[x] for x in ITEMS],extra=extra,observed=now,expires=min(plan.expires,now+20)),self.pop.keys['witness'])
  def control(self,now):
   """Exact signed worker snapshot; native reads only in-memory immutable
   verified frame, no synchronous SQLite or future-tick mutation from polling."""

@@ -117,7 +117,7 @@ final class PrivateCombatInputScheduler {
     }
     record Request(UUID id,Object nativeAcceptedEvent,Skill skill,Direction direction){
         boolean valid(Scope s){return real(id)&&nativeAcceptedEvent!=null&&skill!=null&&direction!=null&&s!=null&&s.valid()
-            &&skill.family.equals(s.family)&&skill.role==s.role&&(skill==Skill.TIDE_SLIDE?direction!=Direction.NONE:skill==Skill.SHADOW_OUT?direction==Direction.LEFT||direction==Direction.RIGHT:direction==Direction.NONE);}
+            &&java.util.Objects.equals(CorrectedCombatRoster.canonical(skill.family),CorrectedCombatRoster.canonical(s.family))&&skill.role==s.role&&(skill==Skill.TIDE_SLIDE?direction!=Direction.NONE:skill==Skill.SHADOW_OUT?direction==Direction.LEFT||direction==Direction.RIGHT:direction==Direction.NONE);}
         boolean same(Request r){return r!=null&&id.equals(r.id)&&nativeAcceptedEvent==r.nativeAcceptedEvent&&skill==r.skill&&direction==r.direction;}
     }
     interface Handler{

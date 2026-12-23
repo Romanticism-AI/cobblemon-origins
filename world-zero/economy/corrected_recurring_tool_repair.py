@@ -88,6 +88,9 @@ class Journal:
    for raw, in self.material_budget.alchemy.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED'",(owner,)):
     p=self._scope(raw);_,t=self.material_budget.alchemy.row(p)
     if self.shared.release_permit(p) is not None:spent+=sum(n for i,n in t.debits if t.before.cells[i].key=='frostpine_timber')
+  if self.material_budget.signature is not None:
+   from corrected_signature_material_edges import released
+   spent+=sum(n for _,_,deb in released(self.material_budget.signature,self.shared,owner) for k,_,n in deb if k=='frostpine_timber')
   budget=sum(head.stock)-spent;need(budget>=0,'unearned or already spent Timber');return budget
  def part_source(self,owner,q):
   used=self.parts.db.execute('SELECT partIssue FROM service WHERE owner=?',(owner,)).fetchone();need(used is not None and used[0]!=q.partIssue,'first service part already consumed')

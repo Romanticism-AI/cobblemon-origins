@@ -85,7 +85,7 @@ class Journal:
   need(type(book) is Book and type(shared) is OwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and all(type(k) is bytes and len(k)==32 and any(k) for k in (obs_key,native_key)) and len({obs_key,native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+3,'distinct exact commercial keys')
   from corrected_profession_aggregation import CommercialRanks
   need(type(progress) is CommercialRanks and progress.shared is shared,'exact read-only corrected profession source required')
-  self.progress=progress;self.brace=None;self.qualification=None;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
+  self.progress=progress;self.brace=None;self.signature=None;self.qualification=None;self.book=book;self.shared=shared;self.obs_key=obs_key;self.native_key=native_key;path=Path(path).absolute();need(not path.is_symlink(),'no journal symlink')
   if create:fd=os.open(path,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(path.is_file() and path.stat().st_nlink==1 and path.stat().st_mode&0o077==0,'private exact journal')
   self.db=sqlite3.connect(path.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
@@ -107,6 +107,20 @@ class Journal:
  def node(self):return decode_node(json.loads(self.db.execute('SELECT node FROM meta').fetchone()[0]))
  def current(self,owner):
   r=self.db.execute('SELECT head FROM owners WHERE owner=?',(owner,)).fetchone();return None if r is None else decode_head(json.loads(r[0]))
+ def attach_signature(self,signature):
+  from corrected_signature_material_edges import attach
+  self.signature=attach(signature,self.shared)
+ def _signature_edges(self,owner):
+  if self.signature is None:
+   need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='SIGNATURE_CRAFT' AND state='settled'",(owner,)).fetchone(),'missing independently settled signature ingot source')
+   return ()
+  from corrected_signature_material_edges import released
+  return released(self.signature,self.shared,owner)
+ def _commercial_spends(self,owner):
+  rows=[(p,t.request.grade,1,v.receipt) for p,t,v in self._brace_edges(owner)]
+  for p,receipt,debits in self._signature_edges(owner):
+   rows.extend((p,g,n,receipt) for k,g,n in debits if k=='frostiron_ingot')
+  return tuple(sorted(rows,key=lambda x:x[0].revision))
  def attach_qualification(self,qualification):
   from corrected_frostiron_qualification import Journal
   need(type(qualification)is Journal and qualification.shared is self.shared and qualification.book.identity==self.book.identity and qualification.key not in (self.obs_key,self.native_key),'distinct actual shelf qualification source');self.qualification=qualification
@@ -121,13 +135,16 @@ class Journal:
    return ()
   return self.brace.released(owner)
  def _after_braces(self,head,edges,lower,upper=None):
-  for p,t,v in edges:
+  # Backward pure fixture accepts exact Brace edge tuple; production normalized here.
+  for edge in edges:
+   if len(edge)==3:p,t,v=edge;g=t.request.grade;n=1
+   else:p,g,n,_=edge
    if p.revision<=lower or upper is not None and p.revision>=upper:continue
    need(head is not None and head.owner==p.owner,'Brace before earned commercial tool')
-   g=t.request.grade;c=list(head.credits);need(c[g+2]>=1,'commercial Brace spent unavailable grade');c[g+2]-=1;head=replace(head,credits=tuple(c))
+   c=list(head.credits);need(c[g+2]>=n,'commercial material spent unavailable grade');c[g+2]-=n;head=replace(head,credits=tuple(c))
   return head
  def effective_current(self,owner):
-  head=self.current(owner);edges=self._brace_edges(owner)
+  head=self.current(owner);edges=self._commercial_spends(owner)
   if head is None:need(not edges,'missing commercial owner');return None
   row=self.shared.db.execute("SELECT revision FROM owner_operation WHERE nonce=? AND owner=?",(head.last,owner)).fetchone();need(row is not None,'exact last commercial shared revision');return self._after_braces(head,edges,row[0])
  def paid_ingot(self,owner,grade):
@@ -141,9 +158,9 @@ class Journal:
    if t.seat.action=='smelt' and t.seat.grade==grade:normal+=1
    if t.seat.action=='repair' and t.seat.grade==grade:spent+=1
    trace.append((p.nonce,v.receipt,t.seat.action,t.seat.grade))
-  edges=self._brace_edges(owner);spent+=sum(t.request.grade==grade for _,t,_ in edges)
+  edges=self._commercial_spends(owner);spent+=sum(n for _,g,n,_ in edges if g==grade)
   need(normal>spent,'commercial recovery/training Ingot cannot fund Brace; all normal smelt credits consumed')
-  return h(canonical(dict(source=self.book.identity,owner=owner,grade=grade,head=asdict(head),native=trace,brace=[(p.nonce,v.receipt) for p,_,v in edges])))
+  return h(canonical(dict(source=self.book.identity,owner=owner,grade=grade,head=asdict(head),native=trace,external=[(p.nonce,g,n,proof) for p,g,n,proof in edges])))
  def preview(self,host,q,w):
   need(type(q) is Seat and q.valid() and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.exact_qualification(q) and stable(host.exact_commercial_profile_and_native_source,q,self.book.identity) is True,'actual authenticated exact commercial scope, three unique shelf work receipts and ranks')
   need((q.minerXP,q.smithXP)==self.progress.commercial_xp(q.owner,self),'signed commercial ranks differ from independently settled profession sources')
@@ -197,7 +214,7 @@ class Journal:
 
  def earned(self,owner):
   """Read only fully released native XP. No alternate profile setter."""
-  prior=None;paid=None;released=set();edges=self._brace_edges(owner);last_revision=0
+  prior=None;paid=None;released=set();edges=self._commercial_spends(owner);last_revision=0
   for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase IN ('COMMITTED','RELEASED') ORDER BY rowid",(owner,)):
    d=json.loads(raw);d.pop('schema');s=SharedPlan(**d);r,t=self.row(s);v=self.durable(s);prior=self._after_braces(prior,edges,last_revision,s.revision);last_revision=s.revision;need(t.before==prior,'changed commercial head without prior native receipt');prior=t.after;p=self.shared.release_permit(s)
    if p is not None:

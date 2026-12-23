@@ -22,6 +22,7 @@ TERMINAL='ORIGINS-STAGE33-SELECTED-GUARDIAN-TERMINAL-V1'
 EGG='ORIGINS-STAGE33-SELECTED-GUARDIAN-EGG-V1'
 RETURN='ORIGINS-STAGE33-SELECTED-GUARDIAN-RETURN-V1'
 RETIRE='ORIGINS-STAGE33-SELECTED-GUARDIAN-RETIRE-V1'
+ABANDON='ORIGINS-STAGE33-SELECTED-GUARDIAN-UNRETURNED-ABANDON-V1'
 PARTS={'prepared':'ORIGINS-STAGE33-SELECTED-GUARDIAN-PREPARED-V1','bound':'ORIGINS-STAGE33-SELECTED-GUARDIAN-BOUND-V1'}
 SCHEMA="""
 CREATE TABLE IF NOT EXISTS selected_scope(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
@@ -32,6 +33,8 @@ CREATE TABLE IF NOT EXISTS selected_active_seat(actor TEXT PRIMARY KEY,session T
 CREATE TABLE IF NOT EXISTS selected_egg(run TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT UNIQUE NOT NULL);
 CREATE TABLE IF NOT EXISTS selected_return(run TEXT NOT NULL,role INTEGER NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT UNIQUE NOT NULL,PRIMARY KEY(run,role));
 CREATE TABLE IF NOT EXISTS selected_milestone(actor TEXT NOT NULL,site TEXT NOT NULL,run TEXT NOT NULL,completed INTEGER NOT NULL,PRIMARY KEY(actor,site));
+CREATE TABLE IF NOT EXISTS selected_native_survey(run TEXT PRIMARY KEY,nonce TEXT UNIQUE NOT NULL,native_nonce INTEGER UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT UNIQUE NOT NULL);
+CREATE TABLE IF NOT EXISTS selected_abandoned_unreturned(run TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT UNIQUE NOT NULL);
 CREATE TABLE IF NOT EXISTS selected_retire(run TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,sha TEXT UNIQUE NOT NULL);
 """
 def scope(v):
@@ -44,8 +47,9 @@ def _signed_large(raw,tag,key,domain):
     return d[1]
 class SelectedJournal:
     def __init__(self,path,approval,mac,deploy_key,keys,now,*,explicit=False):
-        need(explicit is True and set(keys) in ({'permit','admission','spawn','terminal'},{'permit','admission','spawn','terminal','completion'}) and len(set([deploy_key,*keys.values()]))==1+len(keys) and all(type(x) is bytes and len(x)==32 and any(x) for x in [deploy_key,*keys.values()]),'independent explicit keys')
+        need(explicit is True and set(keys) in ({'permit','admission','spawn','terminal'},{'permit','admission','spawn','terminal','completion'},{'permit','admission','spawn','terminal','completion','survey'}) and len(set([deploy_key,*keys.values()]))==1+len(keys) and all(type(x) is bytes and len(x)==32 and any(x) for x in [deploy_key,*keys.values()]),'independent explicit keys')
         a=signed(approval,mac,deploy_key,DEPLOYMENT);self.scope=scope(a['scope'])
+        if 'survey' in keys:need(self.scope['archive']=='60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba' and self.scope['stage']=='cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65','exact corrected Woodland survey scope')
         need(set(a)=={'scope','keys','issued','expires','review','installationProofSha','rawWitnessRetentionSha','puzzleInstallationSha','nativeHostProofSha'} and a['review']=='explicit-selected-corrected-native-guardian-terminal-no-reward' and a['keys']=={k:digest(v) for k,v in keys.items()} and len({hashid(a[x]) for x in ('installationProofSha','rawWitnessRetentionSha','puzzleInstallationSha','nativeHostProofSha')})==4 and ticks(a['issued'])<=ticks(now)<ticks(a['expires']) and a['expires']-a['issued']<=1440000,'exact independently reviewed selected deployment')
         self.a,self.approval,self.mac,self.keys,self.deploy_key=a,approval,mac,dict(keys),deploy_key
         path=Path(path).absolute();need(path.parent==path.parent.resolve(strict=True) and stat.S_IMODE(path.parent.stat().st_mode)==0o700 and (not path.exists() or path.is_file() and path==path.resolve(strict=True)),'private separate selected journal')
@@ -73,11 +77,32 @@ class SelectedJournal:
         ids=[self.scope['deployment'],self.scope['world'],p['run'],p['nonce'],*(v for x in p['seats'] for v in x)];need(len(set(map(hexid,ids)))==len(ids),'selected aliases')
         need(self.a['issued']<=ticks(p['issued'])<=now and p['issued']<ticks(p['expires'])<=p['issued']+12000 and (history or now<p['expires']),'permit expired')
         return p
+    def _survey(self,raw,tag):
+        need('survey' in self.keys,'exact native survey key required')
+        v=signed(raw,tag,self.keys['survey'],'ORIGINS-STAGE33-CORRECTED-GUARDIAN-SURVEY-V1')
+        need(set(v)=={'scope','run','nonce','site','mode','nativeNonce','roster','started','observed','expires','anchors','transitions','nativeAuthProofSha','currentPuzzleProofSha'} and v['scope']==self.scope and v['site'] in SITES and v['mode'] in ('solo','pair') and (v['mode']=='pair' or SITES[v['site']][1]<10) and type(v['nativeNonce']) is int and 0<v['nativeNonce']<=2147483647 and v['anchors']=='f244f6a02348a0cb5153e71b0964b0841aa50afd4d1fe6fc01d160f18349579e','wrong exact selected native survey')
+        n=2 if v['mode']=='pair' else 1;realm,floor=SITES[v['site']];roster=v['roster']
+        need(type(roster) is list and len(roster)==n and all(r['realm']==realm and r['level']>=floor for r in map(profile,roster)),'wrong exact surveyed roots')
+        ids=[self.scope['world'],self.scope['deployment'],v['run'],v['nonce'],*(r[k] for r in roster for k in ('actor','session','lead'))];need(len(set(map(hexid,ids)))==len(ids),'native survey identity alias')
+        ts=v['transitions'];need(type(ts) is list and len(ts)==4 and all(type(x) is list and len(x)==3 for x in ts) and [x[0] for x in ts]==['start','prepare','test','combine'] and [x[2] for x in ts]==([1,1,2,1] if n==2 else [1,1,1,1]) and all(type(x[2]) is int for x in ts),'wrong native puzzle transition order/roles')
+        marks=[ticks(x[1]) for x in ts];need(ticks(v['started'])<marks[0]<marks[1]<marks[2]<marks[3]==ticks(v['observed'])<ticks(v['expires'])<=v['started']+12000,'wrong continuous native survey tick order')
+        want=digest(canonical(['ORIGINS-STAGE33-NATIVE-ORDERED-PUZZLE-V1',self.scope,v['run'],v['nativeNonce'],v['anchors'],ts]));need(v['currentPuzzleProofSha']==want and len({want,hashid(v['nativeAuthProofSha']),digest(raw)})==3,'wrong independent selected survey provenance');return v
+    def register_survey(self,raw,tag,now):
+        with self.txn():
+            self._gate(now);v=self._survey(raw,tag)
+            row=self.db.execute('SELECT nonce,native_nonce,raw,mac,sha FROM selected_native_survey WHERE run=?',(v['run'],)).fetchone();want=(v['nonce'],v['nativeNonce'],raw,tag,digest(raw))
+            if row is not None:need(row==want,'changed selected native survey replay');return digest(raw)
+            need(v['observed']<=now<=v['observed']+40 and now<v['expires'],'stale native survey')
+            self.db.execute('INSERT INTO selected_native_survey VALUES(?,?,?,?,?,?)',(v['run'],*want));return digest(raw)
+    def _retained_survey(self,p,d):
+        row=self.db.execute('SELECT nonce,native_nonce,raw,mac,sha FROM selected_native_survey WHERE run=?',(p['run'],)).fetchone();need(row is not None,'missing exact retained native survey')
+        v=self._survey(row[2],row[3]);need(row==(v['nonce'],v['nativeNonce'],row[2],row[3],digest(row[2])) and d['surveyProofSha']==row[4] and all(v[k]==p[k]==d[k] for k in ('scope','run','nonce','site','mode')) and d['roster']==v['roster'] and d['nativeAuthProofSha']==v['nativeAuthProofSha'] and d['currentPuzzleProofSha']==v['currentPuzzleProofSha'] and v['observed']<=d['observed']<=v['observed']+40 and p['expires']<=v['expires'],'changed exact survey/admission lineage')
     def _admission(self,p,raw,tag):
         d=signed(raw,tag,self.keys['admission'],ADMISSION)
         need(set(d)=={'scope','run','site','mode','nonce','roster','observed','surveyProofSha','nativeAuthProofSha','currentPuzzleProofSha'} and all(d[x]==p[x] for x in ('scope','run','site','mode','nonce')),'wrong selected admission')
         realm,floor=SITES[p['site']];r=d['roster'];need(type(r) is list and len(r)==len(p['seats']) and [[x['actor'],x['session'],x['lead']] for x in map(profile,r)]==p['seats'] and all(x['realm']==realm and x['level']>=floor for x in r),'wrong original linked roots')
         need(p['issued']<=ticks(d['observed'])<p['expires'] and len({hashid(d[x]) for x in ('surveyProofSha','nativeAuthProofSha','currentPuzzleProofSha')})==3,'missing native admission/survey provenance')
+        if 'survey' in self.keys:self._retained_survey(p,d)
         return d
     def admit(self,permit,tag,admission,admission_tag,now):
         with self.txn():

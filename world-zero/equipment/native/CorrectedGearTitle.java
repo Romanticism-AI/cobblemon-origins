@@ -31,6 +31,8 @@ public final class CorrectedGearTitle {
         String a=m.method_10558("appearance");
         return CorrectedGearScope.STAGE.equals(m.method_10558("stage"))&&CorrectedGearScope.GEOMETRY.equals(m.method_10558("geometry"))&&CorrectedGearScope.PACKSET.equals(m.method_10558("packset"))&&Stage33BasicNativeGear.INDEX.equals(m.method_10558("catalog"))&&(VISUAL.equals(a)&&visual(n)||PLAIN.equals(a)&&!n.method_10541().contains("origins_visual_review"));
     }
+    /** Corrected signatures are separate newly marked native titles, never old ordinary aliases. */
+    public static boolean correctedAny(class_1799 stack){return correctedOrdinary(stack)||CorrectedSignatureTitle.valid(stack);}
     private static final class ListFields{static final Set<String> TEXT=Set.of("stage","geometry","packset","catalog","appearance");}
     /** Only a structural candidate; the independent corrected title/role proof is still mandatory.
      * Historic role mask is not widened. Guardian weapons/shields require an independent role and title approval. */

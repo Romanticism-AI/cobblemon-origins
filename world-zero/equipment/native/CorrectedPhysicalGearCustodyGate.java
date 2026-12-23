@@ -40,7 +40,7 @@ public final class CorrectedPhysicalGearCustodyGate{
  }
  public static synchronized boolean install(CorrectedPhysicalGearCustodyGate g){if(g==null||!transformed()||!g.server.method_18854()||!scope(g.fence.scope(),g.code)||!Stage33OwnerFreezeHooks.installedCorrectedExact(g.server,g.fence)||!g.host.exactReviewedPhysicalCustody(g.server,g.fence.scope(),g.code)||INSTALLED.containsKey(g.server))return false;INSTALLED.put(g.server,g);return true;}
  private static CorrectedPhysicalGearCustodyGate gate(class_1657 p){if(!(p instanceof class_3222 actor)||!(p.method_37908() instanceof class_3218 w)||w.method_8503()==null)return null;var s=w.method_8503();synchronized(CorrectedPhysicalGearCustodyGate.class){var g=INSTALLED.get(s);return g!=null&&actor.method_37908()==w?g:null;}}
- static boolean marked(class_1799 stack){return CorrectedGearTitle.correctedOrdinary(stack);}
+ static boolean marked(class_1799 stack){return CorrectedGearTitle.correctedAny(stack);}
  static boolean weapon(class_1799 stack){var id=marked(stack)?Stage33GearSlotProjection.identity(stack):null;return id!=null&&"weapon".equals(id.kind());}
  static boolean destination(int index,int selected,class_1799 stack){return marked(stack)&&(index>=36&&index<=40||index==selected&&weapon(stack));}
  static boolean source(int index,class_1799 stack,boolean signedUnbound){return marked(stack)&&(index>=36&&index<=40||!signedUnbound);}

@@ -75,4 +75,6 @@ final class CorrectedStarterHarvestContinuationWriter{
   var root=class_2507.method_10629(new ByteArrayInputStream(bytes),class_2505.method_53899(8*1024*1024));return CorrectedStarterHarvestContinuationReceipt.exactSameRoot(root,t.mark,t.before,type,t.registry)&&t.initial.equals(CorrectedStarterHarvestReceipt.extract(root,initialType,t.registry))&&host.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes)):null;
  }
  Proof verifyOffThread(Ticket t){if(host==null||composition!=null&&!composition.worker())return null;try{return readback(t,type,initialType,host);}catch(Exception|LinkageError refusal){return null;}}
+ origins.qa.lifecycle.CorrectedNativeOwnerFence.WriteToken commonToken(Ticket t){return host instanceof CorrectedStarterHarvestContinuationCommonHost h?h.heldToken(t):null;}
+ boolean retireCommon(Ticket t){return host instanceof CorrectedStarterHarvestContinuationCommonHost h&&h.retireReleased(t);}
 }

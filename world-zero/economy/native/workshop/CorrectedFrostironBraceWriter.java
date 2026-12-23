@@ -52,4 +52,6 @@ final class CorrectedFrostironBraceWriter{
   var root=class_2507.method_10629(new ByteArrayInputStream(bytes),class_2505.method_53899(8*1024*1024));return sameRoot(root,t,type)&&h.stillFrozen(t)?new Proof(t.mark,FinalPhysicalStageScope.digest(bytes)):null;
  }
  Proof verifyOffThread(Ticket t){try{return seat.worker()?readback(t,type,host):null;}catch(Exception|LinkageError refused){return null;}}
+ origins.qa.lifecycle.CorrectedNativeOwnerFence.WriteToken commonToken(Ticket t){return host instanceof CorrectedFrostironBraceCommonHost h?h.heldToken(t):null;}
+ boolean retireCommon(Ticket t){return host instanceof CorrectedFrostironBraceCommonHost h&&h.retireReleased(t);}
 }

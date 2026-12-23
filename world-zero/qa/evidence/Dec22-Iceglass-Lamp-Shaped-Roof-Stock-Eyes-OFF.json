@@ -1,0 +1,166 @@
+{
+  "images": {
+    "Iceglass Lamp House East Beacon": {
+      "after": {
+        "actualExposedPartialHalfFaces": 1292,
+        "actualFeet": [
+          -1467,
+          142,
+          -1922
+        ],
+        "actualNativeFaces": 40833,
+        "actualPartialHalfCells": 726,
+        "aim": [
+          -1478,
+          139,
+          -1938
+        ],
+        "archive": "7fa68850894d07093bd275c4842ba9dd2e83a494d2a0055b8649b759c1ea846a",
+        "exactNativePartialShapeCount": 127,
+        "sha256": "c81a7140f045146d9354791f5b2ae37caa54ba2f7a6e8f579124072dfa0242fe",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1467,
+          142,
+          -1922
+        ],
+        "actualNativeFaces": 39653,
+        "aim": [
+          -1478,
+          139,
+          -1938
+        ],
+        "archive": "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1",
+        "sha256": "22786839748a6082eb44d709e4e15baf74fbac31b00e9545c4b6c4786b30d751",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e",
+          "white_terracotta": "1d226054984bbbafb9ab517747c5903f557e546e7aaa2e6c4e725e8ff3ffa4b3"
+        }
+      }
+    },
+    "Iceglass Lamp House Southwest": {
+      "after": {
+        "actualExposedPartialHalfFaces": 1292,
+        "actualFeet": [
+          -1501,
+          132,
+          -1928
+        ],
+        "actualNativeFaces": 42478,
+        "actualPartialHalfCells": 726,
+        "aim": [
+          -1478,
+          139,
+          -1939
+        ],
+        "archive": "7fa68850894d07093bd275c4842ba9dd2e83a494d2a0055b8649b759c1ea846a",
+        "exactNativePartialShapeCount": 127,
+        "sha256": "9f5c4c23490a748795f26e4881308c568ad20d5de62bb25dd70066818ad562d6",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1501,
+          132,
+          -1928
+        ],
+        "actualNativeFaces": 41298,
+        "aim": [
+          -1478,
+          139,
+          -1939
+        ],
+        "archive": "acc26b5883ab073938966b62e6443ae4d3a773e0bcb2d17293fd9cd6af63bde1",
+        "sha256": "10423b220513c0932bde3b67d8a1bcfebd1bc1ff0a7eff7f94a499c422adce0e",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "cyan_terracotta": "0a5b6294554ab6152626f48aa9ac35d0a6239302f3e8f5199f90c103393df7d2",
+          "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+          "deepslate_bricks": "18bd891e8b1b9520005c6dd436560873faadcac113eeac6948499ca52a3f9a2a",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "sea_lantern": "ad97e4c8432dc62d96d911a50dd9532403187d568d966e9b5c794bb85d530152",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "nativeStockGeometryModelHashes": {
+    "blockstates/dark_oak_slab": "a1b45bc7f7c59924bfb1c7fee9e5f0f45f7aafa549c142d85781cd2a4a6c8a0d",
+    "blockstates/dark_oak_stairs": "47ccdfa336b837d4e59ea75d80f264094c133e1981c9b9c5a2a9f7ec5fad6ab8",
+    "blockstates/spruce_slab": "7ea4b492623eca71de079c65e809b72a3d5dd63d65613bfafe3fc2c428463c1b",
+    "blockstates/spruce_stairs": "5a9883be55d784b71b85fc4782c3bc69634633c2f8e3e8d490bdc96a3a390dcb",
+    "blockstates/stone_brick_stairs": "effb2d6acdd74ef663fb34f1638763fdce3961eaf00be59936e76fef8b615011",
+    "models/block/slab": "bd869ebe3ba380d46349e5c6e988b9b1ccf1ab25212ab1de66e2fdcc067edc1d",
+    "models/block/slab_top": "c02e81cd0b59698040db7a682d32d08ddeb0de64756e309d62ecfbda4af804f9",
+    "models/block/stairs": "962dc154fd3337d6b7e165e2b734e171c4b3595c2b838a5da1e01f5bdcdcae3b"
+  },
+  "schema": "origins/lamp-shaped-roof-native-stock-review/1",
+  "visualApproval": false,
+  "visualReview": "HOLD: actual stair/slab roof, visible eave and front timber detailing increase legibility, but beacon crown cropped, broad empty gray terrain horizon, masonry still generic. No live visual approval."
+}

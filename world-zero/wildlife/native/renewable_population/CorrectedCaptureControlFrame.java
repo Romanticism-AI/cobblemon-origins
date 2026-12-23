@@ -23,6 +23,7 @@ public final class CorrectedCaptureControlFrame {
  private boolean matches(Row r,CorrectedCaptureSpawnHost.Bound b,long now){try{return b!=null&&matches(r,b.prepared(),now)&&Objects.equals(r.bound(),b.sha());}catch(Exception e){return false;}}
  public boolean bound(CorrectedCaptureSpawnHost.Bound b,long now){if(b==null)return false;var r=rows.get(b.prepared().slot());return matches(r,b,now)&&!List.of("prepared","inserting","retired").contains(r.state());}
  public CorrectedCaptureNativeObserver.Seat seat(CorrectedCaptureSpawnHost.Bound b,long now){if(!bound(b,now))return null;var r=rows.get(b.prepared().slot());return r.seat()!=null&&Objects.equals(CorrectedCaptureSpawnHost.seatWitness(b),r.seat().witness())?r.seat():null;}
+ public CorrectedCaptureNativeObserver.Seat seatAt(CorrectedOriginScope expected,String slot,long generation,long now){if(!current(expected,now))return null;var r=rows.get(slot);return r!=null&&r.gen()==generation?r.seat():null;}
  public byte[] witness(CorrectedCaptureNativeObserver.Seat seat,long now){if(seat==null||!current(seat.scope(),now))return null;var r=rows.get(seat.slot());return r!=null&&seat.equals(r.seat())&&r.witness()!=null?r.witness().clone():null;}
  public boolean retired(CorrectedCaptureSpawnHost.Bound b,long now){if(b==null)return false;var r=rows.get(b.prepared().slot());return matches(r,b,now)&&"retired".equals(r.state())&&FiftyRegionalAdmission.digest(r.retired());}
  private static String str(JsonObject v,String k){return ModeV2DeploymentPermit.str(v,k);}

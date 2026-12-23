@@ -594,7 +594,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
             sources += sorted(physical_workshops.glob('*.java'))
             sources += sorted((physical_workshops/'bridge').glob('*.java'))
-            sources += sorted((physical_workshops.parent/'iceglass').glob('Corrected*.java'))
+            sources += sorted((physical_workshops.parent/'iceglass').glob('*.java'))
             sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
             sources += sorted((wildlife/'native'/'dungeon_reward').glob('*.java'))
             sources+=sorted((wildlife/'native'/'capture_throw'/'mixin').glob('*.java'))
@@ -1875,6 +1875,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedWoodlandCompositionOffline']=corrected_composition.strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedOrdinaryCompositionUnitOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinaryCompositionUnitTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedManaStaminaMailboxOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatResourceMailboxTest'],cwd=root,text=True,timeout=25).strip()
             ordinary_offline=wildlife/'native'/'renewable_population'/'offline'
             ordinary_out=root/'corrected-ordinary-transform-check';ordinary_out.mkdir()
             ordinary_cfg=ordinary_offline/'origins.corrected-ordinary.offline-test.mixins.json';(ordinary_out/ordinary_cfg.name).write_bytes(ordinary_cfg.read_bytes())

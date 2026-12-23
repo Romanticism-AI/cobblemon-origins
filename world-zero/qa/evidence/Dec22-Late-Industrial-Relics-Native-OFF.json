@@ -1,0 +1,130 @@
+{
+  "actualNativeAddedBlocks": 412,
+  "actualPostWriteLocalNativeProof": true,
+  "archive": "e85695635b42cbfcbb39cc98ebeaa51be62e9d12761d763e482fe9e4f0f87996",
+  "base": "7fa68850894d07093bd275c4842ba9dd2e83a494d2a0055b8649b759c1ea846a",
+  "paidMaterialAuthority": false,
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-3.4.mca": {
+      "nativeAddedBlocks": 172,
+      "packets": [
+        151,
+        152,
+        183,
+        184
+      ],
+      "sourceRegion": "dd669b76f380d6cd008a24526614967c6e0ef3662c2bb8e4d3a0d4828139d3e8",
+      "targetRegion": "f08a92d1713fe46491e87a664250aaef933d85605c12867e2f6a9562abbe0b6e"
+    },
+    "region/r.4.0.mca": {
+      "nativeAddedBlocks": 240,
+      "packets": [
+        496,
+        528
+      ],
+      "sourceRegion": "02ffa876a7a9ce350ce86f8eccb2595efc8a2a79b65510879662074012c4c1fa",
+      "targetRegion": "b2214c7e500108ca7b3e1203069c260ed5b2a20bb15fb7d79a513e36fb493dae"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/late-industrial-relics/1",
+  "sites": {
+    "Blackglass Furnace Stack": {
+      "actualFaceRootedBlocks": 172,
+      "centerXZ": [
+        -1153,
+        2128
+      ],
+      "floorY": 122,
+      "localTopology": {
+        "actualBoundaryStances": 246,
+        "actualProtectedAndBoundaryTerminals": 246,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 3044,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3048,
+        "orderedPriorPairsExact": 60516
+      },
+      "materials": {
+        "minecraft:basalt": 44,
+        "minecraft:blackstone": 30,
+        "minecraft:deepslate_bricks": 50,
+        "minecraft:smooth_basalt": 48
+      },
+      "narrativePurpose": "Abandoned deep slate smelter with open furnace throat, exposed heat shield and irregular fractured chimney",
+      "nativeAddedBlocks": 172,
+      "realm": "moltres",
+      "rootColumns": [
+        [
+          -1153,
+          2124
+        ],
+        [
+          -1153,
+          2132
+        ],
+        [
+          -1152,
+          2124
+        ],
+        [
+          -1152,
+          2132
+        ]
+      ]
+    },
+    "Fulgar Storm Wheel": {
+      "actualFaceRootedBlocks": 240,
+      "centerXZ": [
+        2315,
+        251
+      ],
+      "floorY": 96,
+      "localTopology": {
+        "actualBoundaryStances": 223,
+        "actualProtectedAndBoundaryTerminals": 333,
+        "changedPriorDistances": 0,
+        "lostOutsideRockFootprint": 0,
+        "newReachableD8SupportProbes": 0,
+        "newReachableStances": 3016,
+        "newlyReachableStances": 0,
+        "oldReachableStances": 3020,
+        "orderedPriorPairsExact": 110889
+      },
+      "materials": {
+        "minecraft:copper_block": 96,
+        "minecraft:dark_oak_planks": 60,
+        "minecraft:polished_tuff": 18,
+        "minecraft:spruce_planks": 26,
+        "minecraft:tuff_bricks": 40
+      },
+      "narrativePurpose": "Abandoned elevated copper hydraulic storm relay with timber gantry and projecting axle",
+      "nativeAddedBlocks": 240,
+      "realm": "zapdos",
+      "rootColumns": [
+        [
+          2315,
+          245
+        ],
+        [
+          2315,
+          257
+        ],
+        [
+          2316,
+          245
+        ],
+        [
+          2316,
+          257
+        ]
+      ]
+    }
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

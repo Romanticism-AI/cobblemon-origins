@@ -1,0 +1,16 @@
+{
+  "allNativeTopColumns": 13155224,
+  "changedNativeTop": 1763,
+  "changedPackets": 30,
+  "changedRegions": 3,
+  "desktopMobileBrowserTests": [
+    "1280 \u00d7 820 PASS 13,155,224 actual columns, two industrial landmarks and retained water habitats, corrected hunt status, exact interaction",
+    "390 \u00d7 844 PASS 13,155,224 actual columns, two industrial landmarks and retained water habitats, corrected hunt status, exact interaction"
+  ],
+  "geometry": "e2c7b1f2c7a56ba54519541747c7ceca792c2deccade43251b57167df6c59f3f",
+  "htmlSha256": "0e477b8e235b48c74da343a4e87e27f28a18559e7e669f4553eb2fbfd91bd3fd",
+  "nativeNewTopColumns": 0,
+  "populationAuthority": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "runtimeActivated": false,
+  "visualApproval": false
+}

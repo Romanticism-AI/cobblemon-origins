@@ -1,0 +1,33 @@
+{
+  "actualNativeDistrictApproaches": {
+    "Blackglass Furnace Stack": {
+      "actualBeforeAfterReciprocalDrySteps": 102,
+      "anchorFeet": [
+        -1208,
+        101,
+        2053
+      ],
+      "observerFeet": [
+        -1165,
+        121,
+        2112
+      ]
+    },
+    "Fulgar Storm Wheel": {
+      "actualBeforeAfterReciprocalDrySteps": 110,
+      "anchorFeet": [
+        2381,
+        113,
+        227
+      ],
+      "observerFeet": [
+        2295,
+        95,
+        251
+      ]
+    }
+  },
+  "archive": "e85695635b42cbfcbb39cc98ebeaa51be62e9d12761d763e482fe9e4f0f87996",
+  "runtimeActivated": false,
+  "visualApproval": false
+}

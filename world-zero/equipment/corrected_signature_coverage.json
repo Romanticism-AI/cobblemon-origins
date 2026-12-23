@@ -1,0 +1,1267 @@
+{
+  "activeNativeIssuance": 0,
+  "detachedReviewEligible": 79,
+  "exactPaidPilotPieces": 2,
+  "exactPaidPilotRoutes": 4,
+  "families": 90,
+  "pieces": 106,
+  "roots": {
+    "F001": [
+      {
+        "active": false,
+        "identity": "origins_signature:f001/bedrock_shield",
+        "label": "Bedrock Shield",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:geodude",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f001/boulder_mace",
+        "label": "Boulder Mace",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "weapon",
+        "species": "cobblemon:geodude",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f001/stonefist_gauntlets",
+        "label": "Stonefist Gauntlets",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "weapon",
+        "species": "cobblemon:geodude",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f001/stonehide_chestplate",
+        "label": "Stonehide Chestplate",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "chest",
+        "species": "cobblemon:geodude",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F002": [
+      {
+        "active": false,
+        "identity": "origins_signature:f002/decoy_balloon",
+        "label": "Decoy Balloon",
+        "pilot": null,
+        "role": "Priest",
+        "slot": null,
+        "species": "cobblemon:igglybuff",
+        "status": "unresolved_name_slot_no_selector"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f002/lullaby_microphone",
+        "label": "Lullaby Microphone",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "weapon",
+        "species": "cobblemon:igglybuff",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f002/topknot_pendant",
+        "label": "Topknot Pendant",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "necklace",
+        "species": "cobblemon:igglybuff",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F003": [
+      {
+        "active": false,
+        "identity": "origins_signature:f003/carpscale_chestplate",
+        "label": "Carpscale Chestplate",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "chest",
+        "species": "cobblemon:magikarp",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f003/crown_of_the_karp",
+        "label": "Crown of the Karp",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "head",
+        "species": "cobblemon:magikarp",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f003/crownfin_sword",
+        "label": "Crownfin Sword",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": null,
+        "species": "cobblemon:magikarp",
+        "status": "unresolved_name_slot_no_selector"
+      }
+    ],
+    "F004": [
+      {
+        "active": false,
+        "identity": "origins_signature:f004/windfeather_bow",
+        "label": "Windfeather Bow",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "weapon",
+        "species": "cobblemon:pidgey",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f004/windward_mantle",
+        "label": "Windward Mantle",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "chest",
+        "species": "cobblemon:pidgey",
+        "status": "held_name_or_art_no_issuance"
+      }
+    ],
+    "F005": [
+      {
+        "active": false,
+        "identity": "origins_signature:f005/mindcrest_staff",
+        "label": "Mindcrest Staff",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "weapon",
+        "species": "cobblemon:psyduck",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f005/quietmind_circlet",
+        "label": "Quietmind Circlet",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "head",
+        "species": "cobblemon:psyduck",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F006": [
+      {
+        "active": false,
+        "identity": "origins_signature:f006/burrowers_boots",
+        "label": "Burrower\u2019s Boots",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "feet",
+        "species": "cobblemon:rattata",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f006/twin_incisors",
+        "label": "Twin Incisors",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:rattata",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F007": [
+      {
+        "active": false,
+        "identity": "origins_signature:f007/rift_ring",
+        "label": "Rift Ring",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "ring",
+        "species": "cobblemon:abra",
+        "status": "held_name_or_art_no_issuance"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f007/rift_scepter",
+        "label": "Rift Scepter",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:abra",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F008": [
+      {
+        "active": false,
+        "identity": "origins_signature:f008/glacier_bulwark",
+        "label": "Glacier Bulwark",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:bergmite",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F009": [
+      {
+        "active": false,
+        "identity": "origins_signature:f009/floatguard_vest",
+        "label": "Floatguard Vest",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "chest",
+        "species": "cobblemon:buizel",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f009/twinfin_glaive",
+        "label": "Twinfin Glaive",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:buizel",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F010": [
+      {
+        "active": false,
+        "identity": "origins_signature:f010/harmony_ribbon",
+        "label": "Harmony Ribbon",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "necklace",
+        "species": "cobblemon:chingling",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f010/resonant_bell",
+        "label": "Resonant Bell",
+        "pilot": null,
+        "role": "Priest",
+        "slot": null,
+        "species": "cobblemon:chingling",
+        "status": "unresolved_name_slot_no_selector"
+      }
+    ],
+    "F011": [
+      {
+        "active": false,
+        "identity": "origins_signature:f011/lunar_aegis",
+        "label": "Lunar Aegis",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:cleffa",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f011/starweaver_mace",
+        "label": "Starweaver Mace",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "weapon",
+        "species": "cobblemon:cleffa",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F012": [
+      {
+        "active": false,
+        "identity": "origins_signature:f012/abyssal_lash",
+        "label": "Abyssal Lash",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "weapon",
+        "species": "cobblemon:frillish",
+        "status": "guardian_signature_reserved_no_paid_title"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f012/wraithsilk_mantle",
+        "label": "Wraithsilk Mantle",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": null,
+        "species": "cobblemon:frillish",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F013": [
+      {
+        "active": false,
+        "identity": "origins_signature:f013/nightglass_visor",
+        "label": "Nightglass Visor",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "head",
+        "species": "cobblemon:hoothoot",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      },
+      {
+        "active": false,
+        "identity": "origins_signature:f013/nightwatch_longbow",
+        "label": "Nightwatch Longbow",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "weapon",
+        "species": "cobblemon:hoothoot",
+        "status": "held_name_or_art_no_issuance"
+      }
+    ],
+    "F014": [
+      {
+        "active": false,
+        "identity": "origins_signature:f014/wickglass_lantern",
+        "label": "Wickglass Lantern",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:litwick",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F015": [
+      {
+        "active": false,
+        "identity": "origins_signature:f015/hushbead_choker",
+        "label": "Hushbead Choker",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "necklace",
+        "species": "cobblemon:misdreavus",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F016": [
+      {
+        "active": false,
+        "identity": "origins_signature:f016/ribshell_buckler",
+        "label": "Ribshell Buckler",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "shield",
+        "species": "cobblemon:oshawott",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F017": [
+      {
+        "active": false,
+        "identity": "origins_signature:f017/breakwater_treads",
+        "label": "Breakwater Treads",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "feet",
+        "species": "cobblemon:piplup",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F018": [
+      {
+        "active": false,
+        "identity": "origins_signature:f018/concord_prism",
+        "label": "Concord Prism",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:ralts",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F019": [
+      {
+        "active": false,
+        "identity": "origins_signature:f019/cliffhook_bracers",
+        "label": "Cliffhook Bracers",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "relic",
+        "species": "cobblemon:rufflet",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F020": [
+      {
+        "active": false,
+        "identity": "origins_signature:f020/floebraid_mantle",
+        "label": "Floebraid Mantle",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "chest",
+        "species": "cobblemon:seel",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F021": [
+      {
+        "active": false,
+        "identity": "origins_signature:f021/hinged_spike_rail",
+        "label": "Hinged Spike Rail",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:shellder",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F022": [
+      {
+        "active": false,
+        "identity": "origins_signature:f022/rimeclaw_wraps",
+        "label": "Rimeclaw Wraps",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "relic",
+        "species": "cobblemon:sneasel",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F023": [
+      {
+        "active": false,
+        "identity": "origins_signature:f023/reed_loom_focus",
+        "label": "Reed Loom Focus",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:snom",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F024": [
+      {
+        "active": false,
+        "identity": "origins_signature:f024/hollowstone_focus",
+        "label": "Hollowstone Focus",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:snorunt",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F025": [
+      {
+        "active": false,
+        "identity": "origins_signature:f025/roundwood_harness",
+        "label": "Roundwood Harness",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "chest",
+        "species": "cobblemon:spheal",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F026": [
+      {
+        "active": false,
+        "identity": "origins_signature:f026/riverhull_shield",
+        "label": "Riverhull Shield",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:squirtle",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F027": [
+      {
+        "active": false,
+        "identity": "origins_signature:f027/flockfork_sight",
+        "label": "Flockfork Sight",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:starly",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F028": [
+      {
+        "active": false,
+        "identity": "origins_signature:f028/trackplate_greaves",
+        "label": "Trackplate Greaves",
+        "pilot": {
+          "grade": 1,
+          "requiresLevel": 3,
+          "routes": [
+            "common_only",
+            "rare_substitution"
+          ]
+        },
+        "role": "Hunter",
+        "slot": "feet",
+        "species": "cobblemon:swinub",
+        "status": "corrected_paid_pilot_candidate"
+      }
+    ],
+    "F029": [
+      {
+        "active": false,
+        "identity": "origins_signature:f029/fortune_mosaic",
+        "label": "Fortune Mosaic",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:togepi",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F030": [
+      {
+        "active": false,
+        "identity": "origins_signature:f030/rimeglass_nozzle",
+        "label": "Rimeglass Nozzle",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:vanillite",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F031": [
+      {
+        "active": false,
+        "identity": "origins_signature:f031/falsegrain_clasp",
+        "label": "Falsegrain Clasp",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "relic",
+        "species": "cobblemon:zorua",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F032": [
+      {
+        "active": false,
+        "identity": "origins_signature:f032/sounding_fletch",
+        "label": "Sounding Fletch",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:zubat",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F033": [
+      {
+        "active": false,
+        "identity": "origins_signature:f033/riveted_oreguard",
+        "label": "Riveted Oreguard",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "chest",
+        "species": "cobblemon:aron",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F034": [
+      {
+        "active": false,
+        "identity": "origins_signature:f034/lode_slider",
+        "label": "Lode Slider",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:beldum",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F035": [
+      {
+        "active": false,
+        "identity": "origins_signature:f035/dewcup_brooch",
+        "label": "Dewcup Brooch",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:budew",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F036": [
+      {
+        "active": false,
+        "identity": "origins_signature:f036/seedline_crook",
+        "label": "Seedline Crook",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:bulbasaur",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F037": [
+      {
+        "active": false,
+        "identity": "origins_signature:f037/spoolgrip_bracer",
+        "label": "Spoolgrip Bracer",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:caterpie",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F038": [
+      {
+        "active": false,
+        "identity": "origins_signature:f038/herbal_wind_fan",
+        "label": "Herbal Wind Fan",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "weapon",
+        "species": "cobblemon:chikorita",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F039": [
+      {
+        "active": false,
+        "identity": "origins_signature:f039/reedseal_gauntlets",
+        "label": "Reedseal Gauntlets",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:croagunk",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F040": [
+      {
+        "active": false,
+        "identity": "origins_signature:f040/drift_reed_bow",
+        "label": "Drift Reed Bow",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "weapon",
+        "species": "cobblemon:dreepy",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F041": [
+      {
+        "active": false,
+        "identity": "origins_signature:f041/sentry_eye_torque",
+        "label": "Sentry Eye Torque",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "necklace",
+        "species": "cobblemon:duskull",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F042": [
+      {
+        "active": false,
+        "identity": "origins_signature:f042/crosswind_anklets",
+        "label": "Crosswind Anklets",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "feet",
+        "species": "cobblemon:fletchling",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F043": [
+      {
+        "active": false,
+        "identity": "origins_signature:f043/smokeglass_globe",
+        "label": "Smokeglass Globe",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:gastly",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F044": [
+      {
+        "active": false,
+        "identity": "origins_signature:f044/spool_talons",
+        "label": "Spool Talons",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:joltik",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F045": [
+      {
+        "active": false,
+        "identity": "origins_signature:f045/floatleaf_ladle",
+        "label": "Floatleaf Ladle",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:lotad",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F046": [
+      {
+        "active": false,
+        "identity": "origins_signature:f046/quarry_knuckles",
+        "label": "Quarry Knuckles",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:machop",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F047": [
+      {
+        "active": false,
+        "identity": "origins_signature:f047/bipolar_fork",
+        "label": "Bipolar Fork",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:magnemite",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F048": [
+      {
+        "active": false,
+        "identity": "origins_signature:f048/fleece_grounder",
+        "label": "Fleece Grounder",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "chest",
+        "species": "cobblemon:mareep",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F049": [
+      {
+        "active": false,
+        "identity": "origins_signature:f049/spore_mortar",
+        "label": "Spore Mortar",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:oddish",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F050": [
+      {
+        "active": false,
+        "identity": "origins_signature:f050/sparkwell_cap",
+        "label": "Sparkwell Cap",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "head",
+        "species": "cobblemon:pichu",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F051": [
+      {
+        "active": false,
+        "identity": "origins_signature:f051/pulsebound_wraps",
+        "label": "Pulsebound Wraps",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:riolu",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F052": [
+      {
+        "active": false,
+        "identity": "origins_signature:f052/briar_crest",
+        "label": "Briar Crest",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "head",
+        "species": "cobblemon:rookidee",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F053": [
+      {
+        "active": false,
+        "identity": "origins_signature:f053/canopy_recurve",
+        "label": "Canopy Recurve",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "weapon",
+        "species": "cobblemon:rowlet",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F054": [
+      {
+        "active": false,
+        "identity": "origins_signature:f054/mantid_sickles",
+        "label": "Mantid Sickles",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:scyther",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F055": [
+      {
+        "active": false,
+        "identity": "origins_signature:f055/foldleaf_buckler",
+        "label": "Foldleaf Buckler",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:sewaddle",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F056": [
+      {
+        "active": false,
+        "identity": "origins_signature:f056/forkflash_claws",
+        "label": "Forkflash Claws",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:shinx",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F057": [
+      {
+        "active": false,
+        "identity": "origins_signature:f057/silt_gill_censer",
+        "label": "Silt Gill Censer",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:shroomish",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F058": [
+      {
+        "active": false,
+        "identity": "origins_signature:f058/mitosis_lens",
+        "label": "Mitosis Lens",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:solosis",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F059": [
+      {
+        "active": false,
+        "identity": "origins_signature:f059/scree_fletch_bow",
+        "label": "Scree Fletch Bow",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "weapon",
+        "species": "cobblemon:spearow",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F060": [
+      {
+        "active": false,
+        "identity": "origins_signature:f060/forktail_knives",
+        "label": "Forktail Knives",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:taillow",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F061": [
+      {
+        "active": false,
+        "identity": "origins_signature:f061/riverbed_carapace",
+        "label": "Riverbed Carapace",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "chest",
+        "species": "cobblemon:turtwig",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F062": [
+      {
+        "active": false,
+        "identity": "origins_signature:f062/canopy_lancet",
+        "label": "Canopy Lancet",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:weedle",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F063": [
+      {
+        "active": false,
+        "identity": "origins_signature:f063/renewal_axe",
+        "label": "Renewal Axe",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:axew",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F064": [
+      {
+        "active": false,
+        "identity": "origins_signature:f064/crag_crest_helm",
+        "label": "Crag Crest Helm",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "head",
+        "species": "cobblemon:bagon",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F065": [
+      {
+        "active": false,
+        "identity": "origins_signature:f065/cinderrail_focus",
+        "label": "Cinderrail Focus",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "weapon",
+        "species": "cobblemon:charmander",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F066": [
+      {
+        "active": false,
+        "identity": "origins_signature:f066/twinpit_brooch",
+        "label": "Twinpit Brooch",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:cherubi",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F067": [
+      {
+        "active": false,
+        "identity": "origins_signature:f067/smolder_weave",
+        "label": "Smolder Weave",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "chest",
+        "species": "cobblemon:cyndaquil",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F068": [
+      {
+        "active": false,
+        "identity": "origins_signature:f068/hewjaw_cestus",
+        "label": "Hewjaw Cestus",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:deino",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F069": [
+      {
+        "active": false,
+        "identity": "origins_signature:f069/hewn_shelter",
+        "label": "Hewn Shelter",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "shield",
+        "species": "cobblemon:dwebble",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F070": [
+      {
+        "active": false,
+        "identity": "origins_signature:f070/adderline_sash",
+        "label": "Adderline Sash",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "legs",
+        "species": "cobblemon:ekans",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F071": [
+      {
+        "active": false,
+        "identity": "origins_signature:f071/hearthreed_mouthpiece",
+        "label": "Hearthreed Mouthpiece",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:fuecoco",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F072": [
+      {
+        "active": false,
+        "identity": "origins_signature:f072/faultline_spurs",
+        "label": "Faultline Spurs",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "feet",
+        "species": "cobblemon:gible",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F073": [
+      {
+        "active": false,
+        "identity": "origins_signature:f073/scentglass_visor",
+        "label": "Scentglass Visor",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "head",
+        "species": "cobblemon:growlithe",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F074": [
+      {
+        "active": false,
+        "identity": "origins_signature:f074/pebblekeeper_satchel",
+        "label": "Pebblekeeper Satchel",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:happiny",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F075": [
+      {
+        "active": false,
+        "identity": "origins_signature:f075/pursuit_horn",
+        "label": "Pursuit Horn",
+        "pilot": {
+          "grade": 3,
+          "requiresLevel": 7,
+          "routes": [
+            "common_only",
+            "rare_substitution"
+          ]
+        },
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:houndour",
+        "status": "corrected_paid_pilot_candidate"
+      }
+    ],
+    "F076": [
+      {
+        "active": false,
+        "identity": "origins_signature:f076/strata_ram",
+        "label": "Strata Ram",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "weapon",
+        "species": "cobblemon:larvitar",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F077": [
+      {
+        "active": false,
+        "identity": "origins_signature:f077/brine_sifter",
+        "label": "Brine Sifter",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:nacli",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F078": [
+      {
+        "active": false,
+        "identity": "origins_signature:f078/basalt_bellows",
+        "label": "Basalt Bellows",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:numel",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F079": [
+      {
+        "active": false,
+        "identity": "origins_signature:f079/sunleaf_cowl",
+        "label": "Sunleaf Cowl",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "head",
+        "species": "cobblemon:petilil",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F080": [
+      {
+        "active": false,
+        "identity": "origins_signature:f080/cinder_cleats",
+        "label": "Cinder Cleats",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "feet",
+        "species": "cobblemon:ponyta",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F081": [
+      {
+        "active": false,
+        "identity": "origins_signature:f081/quarry_gorget",
+        "label": "Quarry Gorget",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "necklace",
+        "species": "cobblemon:rhyhorn",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F082": [
+      {
+        "active": false,
+        "identity": "origins_signature:f082/duneglass_goggles",
+        "label": "Duneglass Goggles",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "head",
+        "species": "cobblemon:sandile",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F083": [
+      {
+        "active": false,
+        "identity": "origins_signature:f083/spinefold_cuirass",
+        "label": "Spinefold Cuirass",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "chest",
+        "species": "cobblemon:sandshrew",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F084": [
+      {
+        "active": false,
+        "identity": "origins_signature:f084/kindle_greaves",
+        "label": "Kindle Greaves",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "feet",
+        "species": "cobblemon:torchic",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F085": [
+      {
+        "active": false,
+        "identity": "origins_signature:f085/surveyors_jaw",
+        "label": "Surveyor's Jaw",
+        "pilot": null,
+        "role": "Hunter",
+        "slot": "relic",
+        "species": "cobblemon:trapinch",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F086": [
+      {
+        "active": false,
+        "identity": "origins_signature:f086/saffron_shutter",
+        "label": "Saffron Shutter",
+        "pilot": null,
+        "role": "Mage",
+        "slot": "relic",
+        "species": "cobblemon:vulpix",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F087": [
+      {
+        "active": false,
+        "identity": "origins_signature:f087/pilgrim_spore_tin",
+        "label": "Pilgrim Spore Tin",
+        "pilot": null,
+        "role": "Priest",
+        "slot": "relic",
+        "species": "cobblemon:paras",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F088": [
+      {
+        "active": false,
+        "identity": "origins_signature:f088/whorl_knot_sash",
+        "label": "Whorl-Knot Sash",
+        "pilot": null,
+        "role": "Warrior",
+        "slot": "relic",
+        "species": "cobblemon:poliwag",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ],
+    "F089": [
+      {
+        "active": false,
+        "identity": "origins_signature:f089/faultline_chain",
+        "label": "Faultline Chain",
+        "pilot": null,
+        "role": "Guardian",
+        "slot": "necklace",
+        "species": "cobblemon:onix",
+        "status": "guardian_signature_reserved_no_paid_title"
+      }
+    ],
+    "F090": [
+      {
+        "active": false,
+        "identity": "origins_signature:f090/plumbhook",
+        "label": "Plumbhook",
+        "pilot": null,
+        "role": "Rogue",
+        "slot": "weapon",
+        "species": "cobblemon:diglett",
+        "status": "detached_visual_eligible_no_exact_paid_native_rule"
+      }
+    ]
+  },
+  "schema": "origins/corrected-signature-coverage/1",
+  "source": "7ca80bf3f6f3a49fa826de954434e7ab9afc82a9e7c1e2d0c09c065343be3176"
+}
+

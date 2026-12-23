@@ -105,6 +105,9 @@ public final class CorrectedNativeOwnerFence {
  }
  /** Exact durable STARTED before the first native score mutation.
   * A crash now cannot be mistaken for an expirable unstarted reservation. */
+ /** No native dispatch proof from actual retained RESERVED actor after expiry. */
+ public synchronized boolean expiredUnstartedExact(class_3222 p,CorrectedOwnerPermit.Plan plan){if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<=plan.expires())return false;var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.RESERVED&&!e.used&&!e.inputClaimed&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);}
+ public synchronized boolean releasePlanExact(CorrectedOwnerPermit.Plan plan,String phase,byte[] raw,byte[] seal){var q=exact(raw,seal);return plan!=null&&Set.of("EXPIRED","SETTLED").contains(phase)&&q!=null&&phase.equals(q.phase())&&q.plan().equals(plan)&&release(raw,seal);}
  public synchronized boolean startedExactUnclaimed(class_3222 p,CorrectedOwnerPermit.Plan plan){
   if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<plan.observed()||world.method_8510()>plan.expires())return false;
   var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.STARTED&&!e.used&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);

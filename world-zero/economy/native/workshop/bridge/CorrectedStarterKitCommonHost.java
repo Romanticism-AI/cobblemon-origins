@@ -55,6 +55,7 @@ final class CorrectedStarterKitCommonHost implements CorrectedStarterKitWriter.H
  @Override public synchronized void quarantine(class_3218 w,class_3222 p,CorrectedStarterKitWriter.Ticket t){
   var token=held.get(t);if(exactToken(token,t))fence.quarantine(token);
  }
+ synchronized CorrectedNativeOwnerFence.WriteToken heldToken(CorrectedStarterKitWriter.Ticket t){var token=held.get(t);return exactToken(token,t)&&fence.stillFrozen(token)?token:null;}
  synchronized boolean retireReleased(CorrectedStarterKitWriter.Ticket t){
   var token=held.get(t);if(!exactToken(token,t)||fence.frozen(token.plan().owner()))return false;held.remove(t);return true;
  }
