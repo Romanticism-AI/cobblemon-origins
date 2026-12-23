@@ -5,7 +5,7 @@ import json
 from uuid import UUID, uuid4
 from hmac import digest, compare_digest
 from corrected_owner_fence import Plan, Settlement, canonical, need, tick
-from corrected_origin_journal import auth, hashraw, PLANNED_CLASS, PLANNED_ROUTE, OBSERVED, DURABLE, NO_EFFECT, RESUME
+from corrected_origin_journal import auth, hashraw, PLANNED_CLASS, PLANNED_ROUTE, PLANNED_GUARDIAN, OBSERVED, DURABLE, NO_EFFECT, RESUME
 from corrected_starter_service_journal import PLANNED as STARTER_PLANNED, marker as starter_marker
 
 ACK="ORIGINS-CORRECTED-ORIGIN-NATIVE-ACK-V1"
@@ -65,7 +65,7 @@ class CorrectedOriginWorker:
         return Plan(self.s.stage,self.s.geometry,self.s.packset,self.s.world,self.s.deployment,owner,session,nonce,lane,1 if row is None else row[0]+1,observed,due,hashraw(canonical(m)))
     def reserve(self,raw,tag,now):
         domain=json.loads(raw)[0]
-        if domain in (PLANNED_CLASS,PLANNED_ROUTE):
+        if domain in (PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN):
             b=auth(raw,tag,self.origin.observe_key,domain);m=self.origin.marker(b["marker"]);p=self._plan(m,"ORIGIN",b["observed"],m["savedTick"]+20,str(uuid4()))
             return p,self.origin.reserve(p,raw,tag,now)
         if domain==OBSERVED:
@@ -128,7 +128,7 @@ class CorrectedOriginWorker:
                 old_body=json.loads(old_raw);old_body.pop("schema");old_plan=Plan(**old_body);self.s._cache_verify(old_plan)
                 if old_state=="settled":settled_revisions.append(old_plan.revision)
                 if old_plan.lane=="TALENT":no_talent=False
-            continuity=settled_revisions==list(range(1,(head_revision[0] if head_revision else 0)+1))
+            continuity=len(settled_revisions)==(head_revision[0] if head_revision else 0) and all(r==i for i,r in enumerate(settled_revisions,1))
             no_talent=no_talent and continuity and (outstanding is None or outstanding[0].lane!="TALENT")
             row=dict(owner=owner,session=str(UUID(a["session"])),fresh=fresh,origin=None,guardianClass=None,emptyTalent=no_talent,service=None,custody=[],permits=[])
             for lane in ("ORIGIN","FIELD_USE"):
@@ -173,5 +173,5 @@ class CorrectedOriginWorker:
         from time import time
         need(type(sequence)is int and sequence>0 and tick(now) and type(frame_key)is bytes and len(frame_key)==32 and any(frame_key) and frame_key not in {self.key,self.s._coordinator,self.origin.observe_key,self.origin.save_key,self.origin.no_effect_key,self.origin.resume_key,self.starter.preview_key,self.starter.custody_key,self.starter.paid_key,*self.s.keys.values()},"independent control key")
         issued=int(time())
-        raw=canonical(dict(schema="origins/corrected-origin-worker-control/1",scope=self.origin.scope,boot=self.boot,sequence=sequence,issued=issued,expires=issued+5,tick=now,rows=self.admission_rows(now)))
+        raw=canonical(dict(schema="origins/corrected-origin-worker-control/2",scope=self.origin.scope,boot=self.boot,sequence=sequence,issued=issued,expires=issued+5,tick=now,rows=self.admission_rows(now)))
         return raw,digest(frame_key,raw,"sha256")

@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "origins.nativeproof.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["CorrectedFieldStockDropMixin","CorrectedFieldDelayedDropMixin"],
+  "injectors": {"defaultRequire": 1}
+}

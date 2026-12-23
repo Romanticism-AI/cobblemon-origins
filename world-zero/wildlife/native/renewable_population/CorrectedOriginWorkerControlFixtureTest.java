@@ -12,9 +12,13 @@ public final class CorrectedOriginWorkerControlFixtureTest {
   byte[] b=Files.readAllBytes(Path.of(args[0]));byte[] raw=Arrays.copyOfRange(b,32,b.length),tag=Arrays.copyOf(b,32),key=new byte[32];Arrays.fill(key,(byte)'F');var control=new CorrectedOriginWorkerControl(scope,new UUID(0,9),Thread.currentThread(),new SecretKeySpec(key,"HmacSHA256"));
   if(control.install(raw,tag))throw new AssertionError("native thread verification forbidden");
   var accepted=new AtomicBoolean();var worker=new Thread(()->accepted.set(control.install(raw,tag)));worker.start();worker.join();if(!accepted.get())throw new AssertionError("valid actual Python journal frame");
-  long tick=(1L<<33)+9;var row=control.current(new UUID(0,3),new UUID(0,4),tick);if(row==null||row.fresh()||row.origin()==null||row.permits().size()!=1||control.current(new UUID(0,3),new UUID(0,5),tick)!=null||control.current(new UUID(0,3),new UUID(0,4),tick+21)!=null)throw new AssertionError("exact settled actor session / clock");
+  long tick=(1L<<33)+9;var row=control.current(new UUID(0,3),new UUID(0,4),tick);if(row==null||row.fresh()||row.origin()==null||!row.emptyTalent()||row.guardianClass()!=null||row.permits().size()!=1||control.current(new UUID(0,3),new UUID(0,5),tick)!=null||control.current(new UUID(0,3),new UUID(0,4),tick+21)!=null)throw new AssertionError("exact settled actor session / clock");
   var mutated=row.origin().raw();mutated[0]^=1;if(Arrays.equals(mutated,row.origin().raw()))throw new AssertionError("mutable native bytes");
   worker=new Thread(()->accepted.set(control.install(raw,tag)));worker.start();worker.join();if(accepted.get())throw new AssertionError("replayed frame");
-  System.out.println("Python SQLite exact settled origin frame: 9 checks PASS (detached, no client)");
+  if(args.length>1){
+   byte[] gb=Files.readAllBytes(Path.of(args[1]));var g=new CorrectedOriginWorkerControl(scope,new UUID(0,9),Thread.currentThread(),new SecretKeySpec(key,"HmacSHA256"));worker=new Thread(()->accepted.set(g.install(Arrays.copyOfRange(gb,32,gb.length),Arrays.copyOf(gb,32))));worker.start();worker.join();var gr=g.current(new UUID(0,3),new UUID(0,4),(1L<<33)+60);
+   if(!accepted.get()||gr==null||!gr.emptyTalent()||gr.guardianClass()==null||gr.origin()==null||Arrays.equals(gr.guardianClass().raw(),gr.origin().raw()))throw new AssertionError("distinct exact historical Guardian CLASS and current role6 MOUTH");
+  }
+  System.out.println("Python SQLite exact settled origin frame: 9 + optional Guardian lineage checks PASS (detached, no client)");
  }
 }

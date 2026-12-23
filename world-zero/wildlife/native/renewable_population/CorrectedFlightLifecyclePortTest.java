@@ -19,7 +19,7 @@ public final class CorrectedFlightLifecyclePortTest{
   need(args.length==3,"scope, spool, phase");var j=JsonParser.parseString(Files.readString(Path.of(args[0]))).getAsJsonObject();var q=j.getAsJsonObject("scope");
   var scope=new CorrectedOriginScope(id(val(q,"deployment")),id(val(q,"world")),val(q,"archive"),val(q,"stage"),val(q,"packset"),val(q,"policy"),val(q,"geometryBasis"),val(q,"pairSelection"),val(q,"soloSelection"));need(scope.exact(),"exact detached scope");
   String runtime=val(j,"runtime");long now=j.get("now").getAsLong();Path root=Path.of(args[1]);Thread game=Thread.currentThread();var frameKey=key(62);
-  var p=worker(()->CorrectedFlightLifecyclePort.openOffThread(true,game,root,scope,runtime,frameKey,CorrectedNativeFlightMotion.sha(frameKey.getEncoded())));need(p!=null,"port startup");
+  var p=worker(()->CorrectedFlightLifecyclePort.openOffThread(true,game,root,scope,runtime,new UUID(0,45),frameKey,CorrectedNativeFlightMotion.sha(frameKey.getEncoded())));need(p!=null,"port startup");
   need(!p.refreshOffThread()&&!p.drainOffThread(),"native thread may not perform I/O");need(worker(p::refreshOffThread),"actual Python signed frame");need(p.current(scope,CorrectedFlightLifecycleHost.POLICY,now),"fresh exact control");
   var d=base(scope,1);String phase=args[2],domain;int k;
   switch(phase){

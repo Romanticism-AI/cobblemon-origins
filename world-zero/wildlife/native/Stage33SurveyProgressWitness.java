@@ -79,7 +79,10 @@ final class Stage33SurveyProgressWitness {
                     hashes.put(n,HexFormat.of().formatHex(sha.digest()));
                 }
             }
-            return hashes.size()==43&&CONTROLLER.equals(hashes.get("ORIGINS-Canonical-Room-Authority-OFF.zip"))&&
+            // The actual selected world has the canonical dormant core plus
+            // 43 providers, not merely an isolated overlay archive.
+            if(hashes.size()!=44||!Woodland43NativeRoster.PINS.get("core").equals(hashes.remove(Full43NativeRoster.CORE_NAME)))return false;
+            return hashes.equals(new TreeMap<>(Full43NativeRoster.PROVIDERS))&&CONTROLLER.equals(hashes.get("ORIGINS-Canonical-Room-Authority-OFF.zip"))&&
                 CORRECTED_PACKSET.equals(Stage33SoloGuardianEventExporter.sha(Stage33PairGuardianEventExporter.canonical(hashes)));
         }catch(Exception|LinkageError denied){return false;}
     }
@@ -174,7 +177,7 @@ final class Stage33SurveyProgressWitness {
     private static int flag(class_3218 w,String holder,String objective){return score(w,class_9015.method_55422(holder),objective);}
     private static String block(class_3218 w,int x,int y,int z){
         var chunk=w.method_14178().method_21730(x>>4,z>>4);if(chunk==null)return null;
-        var state=chunk.method_8320(new class_2338(x,y,z));if(!state.method_26227().method_15771())return null;
+        var state=chunk.method_8320(new class_2338(x,y,z));if(!state.method_26227().method_15769())return null;
         return class_7923.field_41175.method_10221(state.method_26204()).toString();
     }
     private static boolean dry(class_3218 w,Stage33ReturnPathWitness.Position p,boolean grounded){

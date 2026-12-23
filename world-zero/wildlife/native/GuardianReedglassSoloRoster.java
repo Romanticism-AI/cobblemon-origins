@@ -151,7 +151,7 @@ final class GuardianReedglassSoloRoster {
         var chunk=world.method_14178().method_21730(c.x()>>4,c.z()>>4);
         if(chunk==null)return null;
         var state=chunk.method_8320(new class_2338(c.x(),c.y(),c.z()));
-        return state.method_26227().method_15771()?class_7923.field_41175.method_10221(state.method_26204()).toString():null;
+        return state.method_26227().method_15769()?class_7923.field_41175.method_10221(state.method_26204()).toString():null;
     }
     private boolean ready(class_3222 p,Object session,PlayerPartyStore party,Pokemon mon,GuardianMultiEvidence.Specimen g){
         try{

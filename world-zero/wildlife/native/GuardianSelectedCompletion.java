@@ -39,7 +39,7 @@ final class GuardianSelectedCompletion {
         var a=actor(i);var s=permit.seats().get(i);
         return world.method_8510()==now&&s.actor().equals(a.method_5667())&&a.method_45163()!=null&&s.session().equals(a.method_45163().comp_1085())&&seats.get(i).same(Stage33ReturnEventExporter.session(world,a,connection))&&FiftyRegionalAdmission.actorIdentity(world.method_8503(),world,a,a.method_45163(),(class_2535)connection.get(a.field_13987))&&host.originalCurrent(terminal,i+1,a,now)&&host.exactDurableTerminal(terminal,now);
     }
-    private String at(int x,int y,int z){var chunk=world.method_14178().method_21730(x>>4,z>>4);if(chunk==null)return null;var s=chunk.method_8320(new class_2338(x,y,z));if(!s.method_26227().method_15771())return null;return class_7923.field_41175.method_10221(s.method_26204()).toString();}
+    private String at(int x,int y,int z){var chunk=world.method_14178().method_21730(x>>4,z>>4);if(chunk==null)return null;var s=chunk.method_8320(new class_2338(x,y,z));if(!s.method_26227().method_15769())return null;return class_7923.field_41175.method_10221(s.method_26204()).toString();}
     private boolean pad(int x,int y,int z,String material){return ("minecraft:"+material).equals(at(x,y-1,z))&&"minecraft:air".equals(at(x,y,z))&&"minecraft:air".equals(at(x,y+1,z));}
     private boolean dry(Stage33ReturnPathWitness.Position p,boolean grounded){
         if(!p.finite()||p.x()<Integer.MIN_VALUE||p.x()>Integer.MAX_VALUE||p.z()<Integer.MIN_VALUE||p.z()>Integer.MAX_VALUE||p.y()<-64||p.y()>320)return false;

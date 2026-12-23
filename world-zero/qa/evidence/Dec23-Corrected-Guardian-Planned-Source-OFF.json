@@ -1,0 +1,37 @@
+{
+  "checks": [
+    "strict Java21 actual native compile including Guardian observer, runtime, origin host, secure capture actor gate and actual selected assembly source",
+    "8 detached actual SQLite suites incl distinct planned Guardian source, normal class role6 denied, exact native RESERVED ACK, native no-effect receipt and readback ACK unchanged HOME, successful retry under next shared revision; role6 historical CLASS + shared empty talent source",
+    "44 native detached origin/profile/gate/realm checks, Guardian exact source scope, all realm shape and due digest checks, Python exact source realm regression",
+    "Capture worker actor gate and private profile source require strict origin lowercase vs earned TitleCase, exact known gate TitleCase; no arbitrary mixed case"
+  ],
+  "files": {
+    "world-zero/encounters/corrected_capture_actor_gate.py": "852d707c276e66a0117f208dab6cbe0507bea9b4a744ca1b12a7f16905f37e36",
+    "world-zero/encounters/corrected_capture_runtime_worker_host.py": "cf327dff2c93a641b5226ab964af32a7742757099d6674d9fce0c0d3901689ae",
+    "world-zero/encounters/test_corrected_capture_actor_realm.py": "fe0b5797796e4abf0c46e8dc32d2a61f6a7402d018a1824c0eceb4d4bb0e401e",
+    "world-zero/runtime/corrected_origin_journal.py": "e692c3379019f77383e9324fc88877caf67b786fd160a8d38d4f388f311fdf65",
+    "world-zero/runtime/corrected_origin_worker.py": "9ed20e3c64f529c34eb6ad6f53f460a0310b76850febbd5d3964194647993fd9",
+    "world-zero/runtime/corrected_origin_worker_loop.py": "0b09d68edda3fc8c3ec83fd03845cf79f62f98fd4f6fb28848223547b5f809c6",
+    "world-zero/runtime/test_corrected_origin_guardian_view.py": "66bf8d91b15f8dc83a9ec12d0359d8f029e1a23b6f73683d9d1894dd0079b2bf",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureActorGate.java": "a4a2121cc5bef8db0db09af5c000352e0fdfa4ce213b33ad57886b1d3737880e",
+    "world-zero/wildlife/native/renewable_population/CorrectedGuardianClassObserver.java": "e6e7bae42e0c0cce6405246022798a88e1537ef1833d5fa836695ca7697cc97e",
+    "world-zero/wildlife/native/renewable_population/CorrectedGuardianClassObserverTest.java": "003d11db4ff9ca75b954814818d0313b2dd885821da8de4ee085062d189bba44",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginCompositionUnit.java": "2367c2a45585a594f83c6ea0888a3190de675973aa0a09ba2d3bc9966472c132",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginFactory.java": "0664c8b4729b74bc4632804d889d1d6b944158d244f330c4b7aee77d9bb5c6f3",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginNativeAck.java": "defeffd2ab685325e756856075c0f2776f0d6b9761bda4e99144727054326d5f",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginNativeObserver.java": "7f08155dc541f21488f616c6070ccb1e50c1ae038803ea7e53472d9aaa1ff2de",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginNativeSave.java": "45ba392a0873d511e81f4cc0c98ddbf53f219dca247a4cda43251637d44ab86d",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginPrivateAdmission.java": "826713826285d6ace05b4b3e8f2b2fd34a305f8fa409b59704f4cf09362a8f7a",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginProfileTest.java": "f90cb670cad57cc4b230f5841a467998e50dbc5b5b225661cf93fe029a640db4",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginRuntime.java": "61d25907407cfcf64aa35e5b5eafe772f6d07733274d0bfc11d98f126643703a"
+  },
+  "limits": [
+    "No actual authenticated client, no actual native Guardian role6 selection, no live battle or production activation",
+    "Listed native checks compiled actual source but fixture HMACs remain detached; no fake actor or key",
+    "Actual reviewed Guardian room source must be bound through factory Assembly.guardianRoom prior to active gate, actual worker + shared owner mailbox and native transforms required",
+    "Missed STARTED recovery requires actual same original authenticated session and unchanged native inventory/profile; disconnect or changed source remains quarantined",
+    "No early talent spending or external earned fallback claimed"
+  ],
+  "schema": "origins/corrected-guardian-planned-source-evidence/1",
+  "status": "OFF_DETACHED_NO_AUTHENTICATED_PLAYER"
+}

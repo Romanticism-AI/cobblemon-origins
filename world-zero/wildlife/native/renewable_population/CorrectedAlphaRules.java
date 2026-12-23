@@ -6,8 +6,12 @@ import net.minecraft.server.MinecraftServer;
 final class CorrectedAlphaRules implements AutoCloseable {
  private final NativeCuratedStockRules delegate;
  private CorrectedAlphaRules(NativeCuratedStockRules d){delegate=d;}
- static boolean currentSettings(MinecraftServer s,class_3218 w){return NativeCuratedStockRules.currentSettings(s,w);}
- static CorrectedAlphaRules mount(MinecraftServer s,class_3218 w){if(!FiftyRegionalAdmission.runtime(s,w))return null;var q=NativeCuratedStockRules.mount(s,w);return q==null?null:new CorrectedAlphaRules(q);}
+ static boolean currentSettings(MinecraftServer s,class_3218 w){
+  if(!NativeCuratedClimateRules.currentSettings(s,w))return false;
+  try{var a=com.cobblemon.mod.common.Cobblemon.INSTANCE.getStarterConfig();return a.getUseConfigStarters()&&a.getStarters().isEmpty()&&"0".equals(w.method_8450().method_8358().method_10558("randomTickSpeed"));}
+  catch(RuntimeException|LinkageError refused){return false;}
+ }
+ static CorrectedAlphaRules mount(MinecraftServer s,class_3218 w){if(!FiftyRegionalAdmission.runtime(s,w)||!currentSettings(s,w))return null;var q=NativeCuratedStockRules.mount(s,w);return q==null?null:new CorrectedAlphaRules(q);}
  boolean ready(){return delegate.ready();}
  public void close(){delegate.close();}
 }

@@ -1,0 +1,46 @@
+{
+  "design": [
+    "actual active native stock battle current original participants, exact signed local air geometry, opaque stable room identity",
+    "independent worker-signed complete roster matches actual persistent unresolved selected actor seats",
+    "signed closure needed before absence, restart holds retained seats",
+    "local survey/prepare/bound/active/pending holds block exploration",
+    "three explicit results EXPLORATION / ACTIVE_DUNGEON / UNAVAILABLE",
+    "corrected native fluid emptiness predicate in guardian geometry checks",
+    "bounded immutable worker poll processes guardian sources before publishing current signed room frame; actual authenticated native clock/boot still supplied externally"
+  ],
+  "detachedJavaLifecycleTransport": "PASS bounded 180k exact guardian source transport; authenticated ACK/replay/wrong runtime refusal; boot-bound complete room cache, absence/held/wrong session/stale/tamper refusal",
+  "detachedPythonGuardianScheduleSuiteCases": 3,
+  "geometryProfiles": 15,
+  "limitations": [
+    "worker poll must publish fresh current signed room frame under actual boot",
+    "no native dungeon admission, battle clear, or authenticated transport claimed",
+    "complete room history currently bounded to 4096 runs and 128 concurrent rows, exceeding bounds fails closed"
+  ],
+  "returnEndpointExclusions": 15,
+  "sources": {
+    "encounters/selected_guardian_worker.py": "aff40fbe704ad9889c3b9d68a223889db937070b78ae494bc029e8e92139c058",
+    "encounters/test_selected_guardian_schedule.py": "eabe108452b4166fe0b99e9af2ab791c92e04662f624a81e5950576f10fdc7e5",
+    "wildlife/native/GuardianMultiArena.java": "af7f81f930be90e8a666160841ae98ad35b8187015c273291397b5eeba27ba9c",
+    "wildlife/native/GuardianReedglassCurrentPairReview.java": "086eafc8e5a2875d369fd8fdd0bfd12f1fe04cf9587167207a69a6549c1a02c3",
+    "wildlife/native/GuardianReedglassOptionalPairObservation.java": "b2c062ca17aceecd9471b763a5bc23d23590ec8a4506208b1f44a979880a778f",
+    "wildlife/native/GuardianReedglassSoloRoster.java": "8024af7b32db96b2f3926c0a1fb7c96bf0e5d26714be423133c992175a42c47d",
+    "wildlife/native/GuardianSelectedBattleSession.java": "9401b6a583c508e42789da18b50e275a70fa3d4e774879c54d5de48f6e2a0f3a",
+    "wildlife/native/GuardianSelectedCompletion.java": "268e6727a08127361b13784b0b61c280aa4c15962638b306112a9d177bf3b71e",
+    "wildlife/native/GuardianSelectedNativeScope.java": "4ad9fa51b1c062287ef184f23b14d2746dd607037630d92b57bb09286461dc7d",
+    "wildlife/native/GuardianSelectedRuntimeBridge.java": "366dac79d7675fd996f079807f4693ed9ee1ba73700ffe5322056100c6c81c35",
+    "wildlife/native/GuardianSelectedSpawnHost.java": "b51aafcea1b1940c73ee4190e5878b6ca6d100033f4e438e9ed1dd93fbaca3d8",
+    "wildlife/native/GuardianStage33LaterSelectionReview.java": "c17f684e0865cc917184365698d1dd34b4dc95089c351a0b79f0d97b51308f72",
+    "wildlife/native/GuardianStage33LowerRealmPairReview.java": "c31aba7b2c78c86d4ee94da65f091e93a33c101ea5a49f514cfd1122452a9cd0",
+    "wildlife/native/GuardianStage33SoloSelectionReview.java": "2d89b64c1b4a375aa8f7efb5aaaeb8d64f4e7c6158d18c79ac3522305e76a57f",
+    "wildlife/native/Stage33EggEventExporter.java": "695dfe77af1ae84f2c1b601c421fc7dd2d25f0ed8e68a0d91583cd502378af9b",
+    "wildlife/native/Stage33ReturnEventExporter.java": "223d0d06a242b2ff2f8503563ce91b4070116e12c1c4ec95894352680c43ea3f",
+    "wildlife/native/Stage33SurveyProgressWitness.java": "8febb9e313ead9fa44ab81098a3598534e5e1d055bab14d90678c0f7788de677",
+    "wildlife/native/renewable_population/CorrectedGuardianLifecyclePort.java": "4995f26d6ed8bf94e976da79b77a2717984bbb5f68cfb4ecce4bbeb73b8d9b5f",
+    "wildlife/native/renewable_population/CorrectedGuardianLifecyclePortTest.java": "747124f200fad260474257da83971bb5bf33123bcaa8bbc97a548d9a44bbe6ac",
+    "wildlife/native/renewable_population/CorrectedGuardianSurveyHost.java": "24d2566639832129056bb78dbfbda76fb529ac6ec03578e8c7fcca830328b96e",
+    "wildlife/native/renewable_population/CorrectedPartyDungeonCompositionUnit.java": "ca11ea004e4683324d417e3de961dc2aa931410babd59544f2e4dd5859c4eefb",
+    "wildlife/native/renewable_population/CorrectedPartyDungeonRoomGeometryTest.java": "89cb801059bb1da40718a143a4f117b6a6b7b15dfd996c7c68b066af9b777f6b"
+  },
+  "status": "OFF; source and detached proof, no native dungeon admission or authenticated client",
+  "strictNativeJdk21Compilation": "PASS actual Minecraft1.21.1 and Cobblemon1.8.4"
+}

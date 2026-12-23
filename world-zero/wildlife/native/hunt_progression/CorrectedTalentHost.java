@@ -93,6 +93,13 @@ final class CorrectedTalentHost implements CorrectedCharacterTalentUnit.Host,Cor
   if(!legacyWritersOff(w,p)||fence.frozen(p.method_5667()))return null;var x=profiles.exact(w,p);if(x==null)return null;
   return Stage33SelectedEarnedCombatView.observe(w,p,x.durable(),x.mirror(),profile,old,viewHost);
  }
+ Stage33RetainedCaptureProfile.State retainedCaptureState(class_3218 w,class_3222 p,int tick,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(!Stage33RetainedCaptureProfile.exactPlan(server,w,p,tick,fence,plan,write))return null;
+  var proof=exactProfile(w,p);var id=profiles.exactClassIdentity(w,p,tick);var b=((AttachmentTarget)p).getAttached(profile);var m=marker(p);
+  if(proof==null||id==null||!id.valid()||b==null)return null;List<Integer> choices=CorrectedNineTalentBudget.EMPTY;long revision=0;
+  if(m!=null){var sc=m.scope();var c=m.choice();if(!CorrectedNineTalentBudget.valid(m)||!sc.owner().equals(b.owner())||!sc.world().equals(b.world())||!sc.deployment().equals(b.deployment())||c.role()!=b.role()||c.xp()>b.xp()||c.profileRevision()>b.revision()||c.profileRevision()==b.revision()&&!c.profileSha().equals(proof.fields().get("nativeProfileSha"))||!CorrectedNineTalentBudget.vector(c.after(),b.level()))return null;choices=c.after();revision=c.revision();}
+  return new Stage33RetainedCaptureProfile.State(proof.fields(),choices,revision,id.admittedSession(),id.life(),id.combatProfile(),id.room(),false);
+ }
  CorrectedCharacterTalentUnit.EarnedBinding earnedBinding(class_3218 w,class_3222 p,int tick){
   if(!actor(w,p)||server.method_3780()!=tick)return null;var a=earnedView(w,p);var id=profiles.exactClassIdentity(w,p,tick);
   return a!=null&&id!=null&&id.valid()&&a.current(server,w,p,id.admittedSession(),id.life(),id.combatProfile(),id.room(),tick)?new CorrectedCharacterTalentUnit.EarnedBinding(a,id.admittedSession(),id.life(),id.combatProfile(),id.room()):null;

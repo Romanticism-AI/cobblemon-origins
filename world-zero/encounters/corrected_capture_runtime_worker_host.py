@@ -8,7 +8,7 @@ from pathlib import Path
 from uuid import UUID,uuid5
 from corrected_capture_population import *
 from corrected_capture_snapshot_source import Spool as Snapshots
-from corrected_capture_actor_gate import ORIGIN,EARNED,DOMAIN as GATE
+from corrected_capture_actor_gate import ORIGIN,EARNED,DOMAIN as GATE,canonical_realm
 from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact,STAGE
 from corrected_capture_worker import DOMAIN as EVENT_FILE
 from corrected_capture_request_journal import REQUEST
@@ -75,7 +75,7 @@ class Host:
         kind=v['kind'];a=self.snapshots.authority.actor
         need(kind in ('origin','earned'),'actual native origin/earned profile kind')
         p=auth(raw,tag,a.origin_key if kind=='origin' else a.earned_key,ORIGIN if kind=='origin' else EARNED)
-        need(p['scope']==self.pop.j.scope and p['actor']==UUID(owner).hex and p['realm'] in ('articuno','zapdos','moltres') and ticks(p['observed'])<=now<=p['observed']+20,'foreign or stale authenticated native profile')
+        need(p['scope']==self.pop.j.scope and p['actor']==UUID(owner).hex and canonical_realm(kind,p['realm']) is not None and ticks(p['observed'])<=now<=p['observed']+20,'foreign or stale authenticated native profile')
         return raw,tag,kind,p
     def current_native_profile_wires(self,now):
         need(self._tick()==now,'exact current stage tick');self.profiles.current()

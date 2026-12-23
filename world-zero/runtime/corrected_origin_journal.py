@@ -9,6 +9,7 @@ from corrected_owner_fence import (CorrectedOwnerFenceJournal,Plan,Settlement,WO
 PREFLIGHT="ORIGINS-STAGE33-CORRECTED-PREFLIGHT-ORIGIN-V1"
 PLANNED_CLASS="ORIGINS-STAGE33-CORRECTED-PLANNED-CLASS-PREFLIGHT-V2"
 PLANNED_ROUTE="ORIGINS-STAGE33-CORRECTED-PLANNED-ROUTE-PREFLIGHT-V2"
+PLANNED_GUARDIAN="ORIGINS-STAGE33-CORRECTED-PLANNED-GUARDIAN-PREFLIGHT-V1"
 OBSERVED="ORIGINS-STAGE33-CORRECTED-OBSERVED-ORIGIN-V1"
 DURABLE="ORIGINS-STAGE33-CORRECTED-DURABLE-ORIGIN-V1"
 PAID="ORIGINS-STAGE33-CORRECTED-PAID-STARTER-SERVICE-V1"
@@ -66,9 +67,9 @@ class CorrectedOriginJournal:
         need((m["phase"]=="CLASS" or m["role"]==old["role"]) and m["talents"]==old["talents"] and m["points"]==old["points"]+(1 if m["phase"] in ("MOUTH","PAID") else 0),"changed role/talent/pending points")
     def reserve(self,p,raw,tag,now):
         need(type(raw)is bytes and 0<len(raw)<=8192,"bounded actual origin preflight");domain=json.loads(raw)[0]
-        if domain in (PLANNED_CLASS,PLANNED_ROUTE):
+        if domain in (PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN):
             pre=auth(raw,tag,self.observe_key,domain);need(set(pre)=={"marker","observed"} and type(pre["observed"])is int and pre["observed"]==p.observed,"wrong actual class planned clock")
-            m=self.marker(pre["marker"]);need(((domain==PLANNED_CLASS and m["phase"]=="CLASS" and 1<=m["role"]<=5) or (domain==PLANNED_ROUTE and m["phase"] in ("HOME","MOUTH","FIELD"))) and m["savedTick"]-p.observed==8 and p.observed<=now<=m["savedTick"]<=p.expires,"wrong planned actual class click/due")
+            m=self.marker(pre["marker"]);need(((domain==PLANNED_CLASS and m["phase"]=="CLASS" and 1<=m["role"]<=5) or (domain==PLANNED_GUARDIAN and m["phase"]=="CLASS" and m["role"]==6) or (domain==PLANNED_ROUTE and m["phase"] in ("HOME","MOUTH","FIELD"))) and m["savedTick"]-p.observed==8 and p.observed<=now<=m["savedTick"]<=p.expires,"wrong planned actual class click/due")
         else:
             m=self.marker(auth(raw,tag,self.observe_key,PREFLIGHT));need(m["phase"]!="PAID" and p.observed==m["savedTick"]==now,"paid service needs independent actual source or exact same-tick preflight")
         self.s._scope(p);need(p.lane=="ORIGIN" and UUID(p.owner).hex==m["owner"] and UUID(p.session).hex==m["session"] and p.intent==hashraw(canonical(m)) and p.observed<=now<=m["savedTick"] and self.host.exact_native_preflight(m,p,now) is True and self.host.exact_native_preflight(m,p,now) is True,"wrong native preflight/plan")
@@ -98,7 +99,7 @@ class CorrectedOriginJournal:
             return permit
     def expire_planned(self,p,now):
         row=self._row(p);need(row[4] is None and row[6] is None and self.s._row(p)[1]=="reserved","only actual unstarted planned origin may expire")
-        domain=json.loads(row[2])[0];need(domain in (PLANNED_CLASS,PLANNED_ROUTE),"not a planned native ingress")
+        domain=json.loads(row[2])[0];need(domain in (PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN),"not a planned native ingress")
         v=auth(row[2],row[3],self.observe_key,domain);need(canonical(v["marker"])==row[1] and v["observed"]==p.observed,"changed planned native ingress")
         if not self.s.expire(p,now):return None
         return self.s.release_permit(p)
@@ -125,7 +126,7 @@ class CorrectedOriginJournal:
     def _no_effect(self,p,raw,tag):
         need(self.no_effect_key is not None,"native no-effect route disabled");v=auth(raw,tag,self.no_effect_key,NO_EFFECT);row=self._row(p);m=self.marker(json.loads(row[1]))
         need(set(v)=={"scope","owner","session","intended","prior","due","observed","nativeFileSha","outcome"} and v["scope"]==self.scope and v["owner"]==m["owner"] and v["session"]==m["session"] and v["intended"]==p.intent==hashraw(row[1]) and v["prior"]==m["previous"] and v["due"]==m["savedTick"] and tick(v["observed"]) and v["observed"]>v["due"] and sh(v["nativeFileSha"]) and v["outcome"]=="NO_NATIVE_SCORE_DISPATCH" and row[4] is None and row[6] is None,"wrong native no-effect outcome")
-        domain=json.loads(row[2])[0];need(domain in (PLANNED_CLASS,PLANNED_ROUTE),"no-effect only exact planned ingress")
+        domain=json.loads(row[2])[0];need(domain in (PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN),"no-effect only exact planned ingress")
         pre=auth(row[2],row[3],self.observe_key,domain);need(canonical(pre["marker"])==row[1] and pre["observed"]==p.observed,"changed original planned ingress")
         return v
     def commit_no_effect(self,p,raw,tag):

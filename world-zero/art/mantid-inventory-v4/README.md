@@ -1,0 +1,3 @@
+# Mantid Sickles full-height native32 pair (OFF)
+
+Original manually keyed crescent sickle pixel rows, physical mirror and no fake dual wield. The first V3 separate model package's flat pair was too short at inventory scale (only y3–20); this revision uses true native32 margins (2,2–30,30), 176+176 separate mirrored opaque components, fuller blade arcs and longer dark leather grips. Prior exact selected inventory RGBA remains unchanged outside optional successor; no title, selector shift, equipment or combat mechanics. `python build.py EXACT_SELECTED_PRIOR_ICON NEW_OUTPUT_DIR` reconstructs the candidate and contact board deterministically.

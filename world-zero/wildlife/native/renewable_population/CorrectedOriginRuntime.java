@@ -12,7 +12,7 @@ import origins.qa.lifecycle.CorrectedOwnerPermit;
  * proposals/readbacks and returns independently settled common owner permits.
  * No default host, key generation, scheduler or mod activation. */
 public final class CorrectedOriginRuntime implements AutoCloseable{
- public static final String PREFLIGHT="ORIGINS-STAGE33-CORRECTED-PREFLIGHT-ORIGIN-V1",PLANNED="ORIGINS-STAGE33-CORRECTED-PLANNED-CLASS-PREFLIGHT-V2",PLANNED_ROUTE="ORIGINS-STAGE33-CORRECTED-PLANNED-ROUTE-PREFLIGHT-V2";
+ public static final String PREFLIGHT="ORIGINS-STAGE33-CORRECTED-PREFLIGHT-ORIGIN-V1",PLANNED="ORIGINS-STAGE33-CORRECTED-PLANNED-CLASS-PREFLIGHT-V2",PLANNED_ROUTE="ORIGINS-STAGE33-CORRECTED-PLANNED-ROUTE-PREFLIGHT-V2",PLANNED_GUARDIAN="ORIGINS-STAGE33-CORRECTED-PLANNED-GUARDIAN-PREFLIGHT-V1";
  public static final String OBSERVED="ORIGINS-STAGE33-CORRECTED-OBSERVED-ORIGIN-V1";
  public interface Host extends CorrectedOriginNativeObserver.Host,CorrectedOriginNativeSave.Host {
   /** Must enqueue immutable bytes only; actual off-thread durable coordinator transport. */
@@ -24,6 +24,7 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
   default SignedReserve startedOrigin(CorrectedOriginNativeObserver.Preflight exact,CorrectedOwnerPermit.Plan plan){return null;}
   default boolean submitPlannedClass(byte[] raw,byte[] tag){return false;}
   default boolean submitPlannedRoute(byte[] raw,byte[] tag){return false;}
+  default boolean submitPlannedGuardian(byte[] raw,byte[] tag){return false;}
   boolean submitDurable(byte[] payload,byte[] tag);
   default boolean submitNoEffect(byte[] raw,byte[] tag){return false;}
   default boolean settledNoEffect(class_3218 world,CorrectedOriginNativeSave.NoEffectProof proof,long tick){return false;}
@@ -41,7 +42,7 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
   Pending(CorrectedOriginNativeObserver.Observation o){observation=o;}
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final Host host;private final CorrectedNativeOwnerFence fence;
- private final SecretKey coordinator,observationKey,saveKey;private SecretKey noEffectKey;private final Map<UUID,Pending> pending=new HashMap<>();private final Map<UUID,GuardianReservation> guardianReservations=new HashMap<>();private final Map<UUID,GuardianReservation> canonicalReservations=new HashMap<>();private final Map<UUID,CorrectedOriginNativeObserver.Preflight> plannedClasses=new HashMap<>();private final Map<UUID,CorrectedOriginNativeSave.DurableProof> durable=new HashMap<>();
+ private final SecretKey coordinator,observationKey,saveKey;private SecretKey noEffectKey;private final Map<UUID,Pending> pending=new HashMap<>();private final Map<UUID,GuardianReservation> guardianReservations=new HashMap<>();private final Map<UUID,CorrectedGuardianClassObserver.Planned> guardianPlans=new HashMap<>();private final Map<UUID,GuardianReservation> canonicalReservations=new HashMap<>();private final Map<UUID,CorrectedOriginNativeObserver.Preflight> plannedClasses=new HashMap<>();private final Map<UUID,CorrectedOriginNativeSave.DurableProof> durable=new HashMap<>();
  private static final class Missed{final GuardianReservation reservation;final CorrectedOriginNativeSave.NoEffectTicket ticket;CorrectedOriginNativeSave.NoEffectProof proof;String receipt;Missed(GuardianReservation r,CorrectedOriginNativeSave.NoEffectTicket t){reservation=r;ticket=t;}}
  private final Map<UUID,Missed> missed=new HashMap<>();private final Set<CorrectedOriginNativeSave.NoEffectTicket> missedWorkers=java.util.concurrent.ConcurrentHashMap.newKeySet();
  private CorrectedOriginNativeObserver observer;private CorrectedOriginNativeSave saver;private volatile boolean closed;private final Set<CorrectedOriginNativeSave.Ticket> workerTickets=java.util.concurrent.ConcurrentHashMap.newKeySet();
@@ -70,6 +71,7 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
    public boolean submitPlannedRoute(CorrectedOriginNativeObserver.Preflight exact){return out.submitPlannedRoute(exact);}
    public boolean retainsBefore(CorrectedOriginNativeObserver.Preflight exact){return out.retainsCanonical(exact);}
    public boolean retainsMissed(CorrectedOriginNativeObserver.Preflight exact){return out.retainsMissed(exact);}
+   public boolean retainsGuardianMissed(CorrectedGuardianClassObserver.Planned p,CorrectedOriginMarker expected){return out.retainsGuardianMissed(p,expected);}
    public void observed(CorrectedOriginNativeObserver.Observation o){out.observe(o);}
   },fence,permit,files,code);return out.observer==null?null:out;
  }
@@ -80,7 +82,7 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  private boolean main(){return !closed&&server.method_18854();}
  private boolean currentDurable(class_3222 actor,CorrectedOriginNativeSave.DurableProof proof,long t){return main()&&actor!=null&&proof!=null&&durable.get(actor.method_5667())==proof&&!pending.containsKey(actor.method_5667())&&host.settledCurrent(world,actor,proof,t);}
  private void observe(CorrectedOriginNativeObserver.Observation o){
-  if(!main()||o==null||!scope.equals(o.after().scope())||pending.size()>=50||pending.containsKey(o.after().owner()))return;var p=new Pending(o);var g=guardianReservations.get(o.after().owner());var c=canonicalReservations.get(o.after().owner());if(g!=null||c!=null){if(g!=null&&c!=null)return;var r=g==null?c:g;if(!r.marker.equals(o.after())||r.actor!=o.actor()||!fence.startedExactUnclaimed(r.actor,r.plan))return;p.plan=r.plan;p.startedRaw=r.startedRaw.clone();p.phase=Phase.STARTED;guardianReservations.remove(o.after().owner());canonicalReservations.remove(o.after().owner());plannedClasses.remove(o.after().owner());}else if(!o.after().phase().equals("PAID"))return;pending.put(o.after().owner(),p);
+  if(!main()||o==null||!scope.equals(o.after().scope())||pending.size()>=50||pending.containsKey(o.after().owner()))return;var p=new Pending(o);var g=guardianReservations.get(o.after().owner());var c=canonicalReservations.get(o.after().owner());if(g!=null||c!=null){if(g!=null&&c!=null)return;var r=g==null?c:g;if(!r.marker.equals(o.after())||r.actor!=o.actor()||!fence.startedExactUnclaimed(r.actor,r.plan))return;p.plan=r.plan;p.startedRaw=r.startedRaw.clone();p.phase=Phase.STARTED;guardianReservations.remove(o.after().owner());guardianPlans.remove(o.after().owner());canonicalReservations.remove(o.after().owner());plannedClasses.remove(o.after().owner());}else if(!o.after().phase().equals("PAID"))return;pending.put(o.after().owner(),p);
   try{byte[] raw=FiftyRegionalAdmission.canonical(List.of(OBSERVED,o.after().wire()));if(o.after().phase().equals("PAID")&&host.nativeAck()!=null&&!host.nativeAck().paidObserved(o)||o.resume()!=null&&!host.submitPaidResume(o.resume())||!host.submitObserved(raw,ModeCaptureSpawnProof.mac(observationKey,raw)))p.phase=Phase.FAILED;}
   catch(Exception|LinkageError e){p.phase=Phase.FAILED;}
  }
@@ -116,11 +118,11 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
   durable.put(actor.method_5667(),proof);return true;
  }
  private boolean submitPlannedClass(CorrectedOriginNativeObserver.Preflight exact){
-  if(!main()||exact==null)return false;var m=exact.expected();var a=exact.actor();if(m==null||a==null||!scope.equals(m.scope())||!m.phase().equals("CLASS")||m.role()<1||m.role()>5||exact.observed()!=world.method_8510()||m.savedTick()-exact.observed()!=8||plannedClasses.containsKey(m.owner())||pending.containsKey(m.owner())||guardianReservations.containsKey(m.owner())||canonicalReservations.containsKey(m.owner()))return false;
+  if(!main()||exact==null)return false;var m=exact.expected();var a=exact.actor();if(m==null||a==null||!scope.equals(m.scope())||!m.phase().equals("CLASS")||m.role()<1||m.role()>5||exact.observed()!=world.method_8510()||m.savedTick()-exact.observed()!=8||plannedClasses.containsKey(m.owner())||pending.containsKey(m.owner())||guardianReservations.containsKey(m.owner())||guardianPlans.containsKey(m.owner())||canonicalReservations.containsKey(m.owner()))return false;
   try{byte[] raw=FiftyRegionalAdmission.canonical(List.of(PLANNED,Map.of("marker",m.wire(),"observed",exact.observed())));if(host.nativeAck()!=null&&!host.nativeAck().planned(exact)||!host.submitPlannedClass(raw,ModeCaptureSpawnProof.mac(observationKey,raw)))return false;plannedClasses.put(m.owner(),exact);return true;}catch(Exception|LinkageError denied){return false;}
  }
  private boolean submitPlannedRoute(CorrectedOriginNativeObserver.Preflight exact){
-  if(!main()||exact==null)return false;var m=exact.expected();var a=exact.actor();if(m==null||a==null||!scope.equals(m.scope())||!Set.of("HOME","MOUTH","FIELD").contains(m.phase())||exact.observed()!=world.method_8510()||m.savedTick()-exact.observed()!=8||plannedClasses.containsKey(m.owner())||pending.containsKey(m.owner())||guardianReservations.containsKey(m.owner())||canonicalReservations.containsKey(m.owner()))return false;
+  if(!main()||exact==null)return false;var m=exact.expected();var a=exact.actor();if(m==null||a==null||!scope.equals(m.scope())||!Set.of("HOME","MOUTH","FIELD").contains(m.phase())||exact.observed()!=world.method_8510()||m.savedTick()-exact.observed()!=8||plannedClasses.containsKey(m.owner())||pending.containsKey(m.owner())||guardianReservations.containsKey(m.owner())||guardianPlans.containsKey(m.owner())||canonicalReservations.containsKey(m.owner()))return false;
   try{byte[] raw=FiftyRegionalAdmission.canonical(List.of(PLANNED_ROUTE,Map.of("marker",m.wire(),"observed",exact.observed())));if(host.nativeAck()!=null&&!host.nativeAck().planned(exact)||!host.submitPlannedRoute(raw,ModeCaptureSpawnProof.mac(observationKey,raw)))return false;plannedClasses.put(m.owner(),exact);return true;}catch(Exception|LinkageError denied){return false;}
  }
  public boolean reservePlannedClass(byte[] raw,byte[] tag){return reservePlannedOrigin(raw,tag,true);}
@@ -138,6 +140,10 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  private boolean retainsMissed(CorrectedOriginNativeObserver.Preflight exact){
   if(!main()||noEffectKey==null||exact==null)return false;var m=exact.expected();var r=canonicalReservations.get(m.owner());return plannedClasses.get(m.owner())==exact&&r!=null&&r.startedRaw!=null&&r.actor==exact.actor()&&r.marker.equals(m)&&world.method_8510()>m.savedTick()&&fence.startedExactUnclaimed(r.actor,r.plan);
  }
+ private boolean retainsGuardianMissed(CorrectedGuardianClassObserver.Planned p,CorrectedOriginMarker m){if(!main()||noEffectKey==null||p==null||m==null||guardianPlans.get(m.owner())!=p)return false;var r=guardianReservations.get(m.owner());return r!=null&&r.startedRaw!=null&&r.actor==p.actor()&&r.marker.equals(m)&&world.method_8510()>m.savedTick()&&fence.startedExactUnclaimed(r.actor,r.plan);}
+ public CorrectedOriginNativeSave.NoEffectTicket missedGuardian(UUID owner)throws Exception{
+  if(!main()||owner==null||missed.containsKey(owner)||pending.containsKey(owner))return null;var p=guardianPlans.get(owner);var r=guardianReservations.get(owner);if(p==null||r==null||!retainsGuardianMissed(p,r.marker))return null;var e=observer.proveGuardianMissed(p,r.marker);if(e==null)return null;var t=saver.beginNoEffect(world,e,r.plan.nonce());if(t==null)return null;missed.put(owner,new Missed(r,t));missedWorkers.add(t);return t;
+ }
  public CorrectedOriginNativeSave.NoEffectTicket missedPlanned(UUID owner)throws Exception{
   if(!main()||noEffectKey==null||owner==null||missed.containsKey(owner)||pending.containsKey(owner))return null;var pre=plannedClasses.get(owner);var r=canonicalReservations.get(owner);if(pre==null||r==null||!retainsMissed(pre))return null;
   var e=observer.proveMissed(owner,r.marker);if(e==null)return null;var t=saver.beginNoEffect(world,e,r.plan.nonce());if(t==null)return null;missed.put(owner,new Missed(r,t));missedWorkers.add(t);return t;
@@ -150,7 +156,7 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  }
  public boolean settleMissed(byte[] raw,byte[] tag){
   if(!main()||noEffectKey==null)return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"SETTLED".equals(q.phase()))return false;var p=missed.get(q.plan().owner());if(p==null||p.proof==null||!p.reservation.plan.equals(q.plan())||!Objects.equals(p.receipt,q.receipt())||!host.settledNoEffect(world,p.proof,world.method_8510())||!fence.release(raw,tag))return false;
-  if(!observer.expirePlanned(q.plan().owner(),p.reservation.marker))return false;canonicalReservations.remove(q.plan().owner());plannedClasses.remove(q.plan().owner());missed.remove(q.plan().owner());return true;
+  var guardian=guardianPlans.get(q.plan().owner());if(guardian!=null){if(!guardian.expireUnchanged())return false;guardianPlans.remove(q.plan().owner());guardianReservations.remove(q.plan().owner());}else{if(!observer.expirePlanned(q.plan().owner(),p.reservation.marker))return false;canonicalReservations.remove(q.plan().owner());plannedClasses.remove(q.plan().owner());}missed.remove(q.plan().owner());return true;
  }
  /** No native score command ran: only independently durable common EXPIRED
   * of a still-unstarted exact planned intent can permit repeating that click. */
@@ -178,13 +184,37 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  }
  /** Exact Guardian intent is deterministic BEFORE stock class score writes;
   * the independent common owner coordinator may sign this precise marker. */
- public CorrectedOriginMarker guardianExpected(class_3222 actor,CorrectedGuardianClassObserver.Home home){
+ public CorrectedOriginMarker guardianExpected(class_3222 actor,CorrectedGuardianClassObserver.Home home){return guardianExpectedAt(actor,home,world.method_8510());}
+ private CorrectedOriginMarker guardianExpectedAt(class_3222 actor,CorrectedGuardianClassObserver.Home home,long due){
   if(!main()||actor==null||home==null||pending.containsKey(actor.method_5667())||!scope.fields().equals(home.scope()))return null;
   var prior=durable.get(actor.method_5667());long tick=world.method_8510();var session=actor.method_45163();
   if(prior==null||!currentDurable(actor,prior,tick)||home.durableHome()!=prior||!prior.marker().phase().equals("HOME")||!home.owner().equals(actor.method_5667())||!home.session().equals(session.comp_1085())||home.realm()!=prior.marker().realm()||!home.priorHomeDigest().equals(prior.marker().digest()))return null;
   var m=prior.marker();var zero=List.of(0,0,0,0);
-  String proof;try{proof=FiftyStage33NativeInventory.sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-CORRECTED-NATIVE-GUARDIAN-CLASS-V1",scope.fields(),"origins_guardian",FiftyRegionalAdmission.hex(m.owner()),FiftyRegionalAdmission.hex(home.session()),m.realm(),m.digest(),tick,6,1,0,zero,1)));}catch(GeneralSecurityException denied){return null;}
-  var after=new CorrectedOriginMarker(m.owner(),home.session(),scope,"CLASS",m.realm(),6,0,1,0,zero,2,tick,m.digest(),proof);return after.follows(m)?after:null;
+  String proof;try{proof=CorrectedGuardianClassObserver.guardianDigest(home,due);}catch(GeneralSecurityException denied){return null;}
+  var after=new CorrectedOriginMarker(m.owner(),home.session(),scope,"CLASS",m.realm(),6,0,1,0,zero,2,due,m.digest(),proof);return after.follows(m)?after:null;
+ }
+ public boolean submitGuardianPlanned(CorrectedGuardianClassObserver.Planned p){
+  if(!main()||p==null||!p.originalCurrent()||p.observed()!=world.method_8510()||p.due()-p.observed()!=8||guardianPlans.containsKey(p.home().owner())||guardianReservations.containsKey(p.home().owner())||plannedClasses.containsKey(p.home().owner())||pending.containsKey(p.home().owner()))return false;
+  var marker=guardianExpectedAt(p.actor(),p.home(),p.due());if(marker==null||!marker.proof().equals(p.digest()))return false;
+  try{byte[] raw=FiftyRegionalAdmission.canonical(List.of(PLANNED_GUARDIAN,Map.of("marker",marker.wire(),"observed",p.observed())));if(host.nativeAck()!=null&&!host.nativeAck().plannedGuardian(p,marker)||!host.submitPlannedGuardian(raw,ModeCaptureSpawnProof.mac(observationKey,raw)))return false;guardianPlans.put(marker.owner(),p);return true;}catch(GeneralSecurityException denied){return false;}
+ }
+ public boolean reservePlannedGuardian(byte[] raw,byte[] tag){
+  if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"RESERVED".equals(q.phase()))return false;var p=guardianPlans.get(q.plan().owner());if(p==null||guardianReservations.containsKey(q.plan().owner())||!p.originalCurrent()||world.method_8510()>p.due())return false;var marker=guardianExpectedAt(p.actor(),p.home(),p.due());var plan=q.plan();
+  if(marker==null||!scope.stage().equals(plan.stage())||!scope.archive().equals(plan.geometry())||!scope.packset().equals(plan.packset())||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!marker.owner().equals(plan.owner())||!marker.session().equals(plan.session())||!"ORIGIN".equals(plan.lane())||!marker.digest().equals(plan.intent())||plan.observed()!=p.observed()||p.due()>plan.expires()||!fence.installReserved(raw,tag,p.actor()))return false;
+  var r=new GuardianReservation(plan,p.actor(),marker);guardianReservations.put(marker.owner(),r);return host.nativeAck()==null||host.nativeAck().reserved(r.actor,plan);
+ }
+ public boolean startPlannedGuardian(byte[] raw,byte[] tag){
+  if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"STARTED".equals(q.phase()))return false;var p=guardianPlans.get(q.plan().owner());var r=guardianReservations.get(q.plan().owner());if(p==null||r==null||r.startedRaw!=null||world.method_8510()>p.due()||!r.plan.equals(q.plan())||!fence.reservedExact(r.actor,r.plan)||!fence.advance(raw,tag)||!fence.startedExactUnclaimed(r.actor,r.plan))return false;r.startedRaw=raw.clone();return true;
+ }
+ public GuardianReservation plannedGuardianOperation(CorrectedGuardianClassObserver.Planned p){if(!main()||p==null||guardianPlans.get(p.home().owner())!=p)return null;var r=guardianReservations.get(p.home().owner());return guardianReservedExact(r)?r:null;}
+ public boolean proveGuardianUnstarted(byte[] raw,byte[] tag){
+  if(!main()||host.nativeAck()==null)return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"RESERVED".equals(q.phase())||world.method_8510()<=q.plan().expires())return false;var p=guardianPlans.get(q.plan().owner());var r=guardianReservations.get(q.plan().owner());if(p==null||r!=null&&(r.startedRaw!=null||!r.plan.equals(q.plan())))return false;var marker=guardianExpectedAt(p.actor(),p.home(),p.due());return marker!=null&&host.nativeAck().expiredGuardian(p,marker,q.plan());
+ }
+ public boolean expireGuardianUnstarted(byte[] raw,byte[] tag,CorrectedGuardianClassObserver observer){
+  if(!main()||observer==null)return false;var q=CorrectedOwnerPermit.verify(raw,tag,coordinator);if(q==null||!"EXPIRED".equals(q.phase())||world.method_8510()<q.tick())return false;var p=guardianPlans.get(q.plan().owner());var r=guardianReservations.get(q.plan().owner());if(p==null||pending.containsKey(q.plan().owner()))return false;
+  var marker=guardianExpectedAt(p.actor(),p.home(),p.due());if(marker==null||!marker.digest().equals(q.plan().intent())||p.observed()!=q.plan().observed())return false;
+  if(r!=null){if(r.startedRaw!=null||!r.plan.equals(q.plan())||!fence.release(raw,tag))return false;}else if(fence.frozen(q.plan().owner()))return false;
+  if(!observer.expire(p))return false;guardianPlans.remove(q.plan().owner());guardianReservations.remove(q.plan().owner());return true;
  }
  public SignedReserve guardianPreflight(class_3222 actor,CorrectedGuardianClassObserver.Home home){
   var m=guardianExpected(actor,home);if(m==null)return null;try{byte[] raw=FiftyRegionalAdmission.canonical(List.of(PREFLIGHT,m.wire()));return new SignedReserve(raw,ModeCaptureSpawnProof.mac(observationKey,raw));}catch(GeneralSecurityException denied){return null;}
@@ -211,5 +241,5 @@ public final class CorrectedOriginRuntime implements AutoCloseable{
  CorrectedOriginNativeSave.DurableProof guardianClass(class_3222 a,CorrectedOriginNativeSave.DurableProof p,byte[] raw,byte[] tag){return main()&&currentCombatProof(a)==p?saver.recoverGuardianClass(world,a,p,raw,tag,saveKey):null;}
  public CorrectedOriginNativeSave.CurrentProof currentCharacter(class_3222 actor){return main()&&actor!=null?saver.currentRead(world,actor,durable.get(actor.method_5667())):null;}
  public CorrectedOriginNativeSave.FreshFirstServiceProof freshFirstService(class_3222 actor)throws GeneralSecurityException{return main()&&actor!=null?saver.freshFirstService(world,actor,durable.get(actor.method_5667())):null;}
- public void close(){if(!main())throw new IllegalStateException("server thread");closed=true;for(var p:pending.values())if(p.ticket!=null)fence.quarantine(p.ticket.writeToken());for(var p:missed.values())fence.quarantine(p.ticket.token());missed.clear();missedWorkers.clear();observer.close();pending.clear();durable.clear();workerTickets.clear();guardianReservations.clear();canonicalReservations.clear();plannedClasses.clear();}
+ public void close(){if(!main())throw new IllegalStateException("server thread");closed=true;for(var p:pending.values())if(p.ticket!=null)fence.quarantine(p.ticket.writeToken());for(var p:missed.values())fence.quarantine(p.ticket.token());missed.clear();missedWorkers.clear();observer.close();pending.clear();durable.clear();workerTickets.clear();guardianReservations.clear();guardianPlans.clear();canonicalReservations.clear();plannedClasses.clear();}
 }

@@ -23,6 +23,7 @@ final class Stage33GuardianGuardBank{
  Head install(Seat s,Kind k,Object cue,int t){return install(s,k,cue,Stage33GuardianTalentPlan.base(),t);}
  Head install(Seat s,Kind k,Object cue,Stage33GuardianTalentPlan.Plan plan,int t){if(cue==null||plan==null||!plan.valid()||plan.lease()!=0||!canInstall(s,k,t))return null;var h=new Head(s,k,cue,t+k.duration+plan.guard(),plan);var e=entries.computeIfAbsent(s.actual.recipient(),x->new Entry());e.head=h;e.firstUsed=false;return h;}
  Head current(Seat s,int t){if(!advance(t)||!exact(s,t))return null;var e=entries.get(s.actual.recipient());return e==null||e.fault||e.pending!=null||e.head==null||!same(e.head.seat,s)?null:e.head;}
+ Head currentRecipient(net.minecraft.class_3222 actor,int t){if(actor==null||!advance(t))return null;var e=entries.get(actor.method_5667());return e!=null&&!e.fault&&e.pending==null&&e.head!=null&&e.head.seat.actual.recipientActor()==actor&&exact(e.head.seat,t)?e.head:null;}
  static boolean same(Seat a,Seat b){return a!=null&&b!=null&&a.valid()&&b.valid()&&a.actual.same(b.actual)&&a.shieldProof==b.shieldProof;}
  static float reduce(float stock,Kind k){return reduce(stock,k,0);}
  static float reduce(float stock,Kind k,int firstBps){if(k==null||!Float.isFinite(stock)||stock<=0||firstBps<0||firstBps>500||firstBps%100!=0)return stock;double d=(double)stock*(10000-Math.min(3500,k.pct*100+firstBps))/10000;float r=(float)d;return r<d?Math.nextUp(r):r;}

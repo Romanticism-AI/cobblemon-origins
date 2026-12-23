@@ -1,0 +1,27 @@
+{
+  "status": "OFF",
+  "scope": "actual worker SQLite and detached native compressed-file fixture; no authenticated production client",
+  "paidChain": {
+    "copperHarvests": 3,
+    "rivetOutput": 1,
+    "rivetCopperCost": 2,
+    "remainingCopperAfterRivet": 1,
+    "fittingCost": {
+      "rivetQ1": 1,
+      "copperQ1": 1
+    },
+    "outputFittingQ1": 1,
+    "remainingCredits": {
+      "copperQ1": 0,
+      "rivetQ1": 0,
+      "fittingQ1": 1
+    }
+  },
+  "nativePredecessor": "exact previous revision marker, worker material source/intent hashes recomputed from actual prior native receipt",
+  "proofs": {
+    "workshop-cistern-native.log": "5bae6651e0680ec7661c8137c67b1b19b4e3426746c6350d8022788b74d04851",
+    "workshop-cistern-native2.log": "4099e1884560d6f7a55acc35860aed646c0f2cee94920d0f331293871a9c9990",
+    "workshop-cistern-crosswire.log": "9d1d3c38875997ddb62d9653497d9b3972a04ab7c7fae5d52e7b777473556944"
+  },
+  "crosswire": "PASS"
+}

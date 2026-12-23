@@ -7,7 +7,7 @@ import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
 import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
 /** Actual selected 9-party / 6-solo candidate. No callback registration until the active composition token. */
-public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWoodlandRuntimeComposition.Unit {
+public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWoodlandRuntimeComposition.Unit, CorrectedWorldRoomSource.DungeonRooms {
  static final Set<String> NINE=Set.of("moraine","reedglass","cinderline","iceglass","fulgar","blackglass","whiteout","thunderhead","ashencrown");
  static final Set<String> SIX=Set.of("moraine","reedglass","cinderline","iceglass","fulgar","blackglass");
  public record Survey(byte[] raw,String tag,List<class_3222> actors){public Survey{raw=raw.clone();actors=List.copyOf(actors);}@Override public byte[] raw(){return raw.clone();}}
@@ -15,6 +15,7 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
  public record DueWire(byte[] raw,String tag){public DueWire{raw=raw.clone();}@Override public byte[] raw(){return raw.clone();}}
  public interface Admission extends GuardianSelectedSpawnHost.Host,GuardianSelectedBattleSession.Host,GuardianSelectedCompletion.Host,CorrectedGuardianSurveyHost.Host {
   @Override boolean publish(byte[] raw,String mac);
+  default boolean bindingReady(){return true;}
   boolean reviewReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedOriginScope scope,String adapter);
   boolean deploymentCurrent(CorrectedOriginScope scope,class_3218 w,long tick);
   Survey nextSurvey(CorrectedOriginScope scope,class_3218 world,long tick);
@@ -24,10 +25,47 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
   default DueWire insertionWire(GuardianSelectedSpawnHost.Prepared p,long tick){return null;}
   default DueWire battleWire(GuardianSelectedSpawnHost.Bound b,long tick){return null;}
   void retired(String run);
+  default void completed(String run){}
+  default void closeAdmission(){}
   default void unreturned(GuardianSelectedBattleSession.Terminal terminal,long now){}
   void joined(MinecraftServer s,class_3222 p);
   void left(MinecraftServer s,class_3222 p);
  }
+ /** Stable opaque room identity, emitted exclusively from an active retained
+  * native selected battle. Bounds are signed local arena-anchor envelope,
+  * not the full return trail or a generic whole dungeon region. Only actual
+  * signed air cells can contain original player bodies at readback. */
+ public static final class RoomGeometry{
+  private final Object identity=new Object();private final double minX,minY,minZ,maxX,maxY,maxZ;
+  private final Map<GuardianMultiArena.Cell,String> cells;private final String geometrySha;
+  private RoomGeometry(double x,double y,double z,double X,double Y,double Z,Map<GuardianMultiArena.Cell,String> cells,String sha){minX=x;minY=y;minZ=z;maxX=X;maxY=Y;maxZ=Z;this.cells=Map.copyOf(cells);geometrySha=sha;}
+  public Object identity(){return identity;}public Object collider(){return this;}public boolean stockBattleOnly(){return true;}
+  public double minX(){return minX;}public double minY(){return minY;}public double minZ(){return minZ;}public double maxX(){return maxX;}public double maxY(){return maxY;}public double maxZ(){return maxZ;}public String geometrySha(){return geometrySha;}
+  public boolean contains(double x,double y,double z){return Double.isFinite(x)&&Double.isFinite(y)&&Double.isFinite(z)&&x>=minX&&x<maxX&&y>=minY&&y<maxY&&z>=minZ&&z<maxZ;}
+  boolean actorInside(class_3222 actor){try{
+   if(actor==null||!contains(actor.method_23317(),actor.method_23318(),actor.method_23321()))return false;
+   var b=actor.method_5829();if(b.field_1323<minX||b.field_1322<minY-.01||b.field_1321<minZ||b.field_1320>maxX||b.field_1325>maxY||b.field_1324>maxZ)return false;
+   for(int x=(int)Math.floor(b.field_1323);x<=(int)Math.floor(Math.nextDown(b.field_1320));x++)for(int y=(int)Math.floor(b.field_1322);y<=(int)Math.floor(Math.nextDown(b.field_1325));y++)for(int z=(int)Math.floor(b.field_1321);z<=(int)Math.floor(Math.nextDown(b.field_1324));z++)if(!"minecraft:air".equals(cells.get(new GuardianMultiArena.Cell(x,y,z))))return false;
+   return true;
+  }catch(RuntimeException|LinkageError denied){return false;}}
+  static RoomGeometry create(GuardianSelectedNativeScope.Selected s){try{
+   if(s==null||!FiftyRegionalAdmission.digest(s.geometryManifest())||s.roomAnchors().size()!=(s.mode()==GuardianSelectedNativeScope.Mode.solo?3:5)||s.profiles().isEmpty())return null;
+   var a=s.roomAnchors();int y=s.profiles().getFirst().seat().y();if(a.stream().anyMatch(p->p.y()!=y))return null;
+   int x=a.stream().mapToInt(GuardianMultiArena.Cell::x).min().orElseThrow(),X=a.stream().mapToInt(GuardianMultiArena.Cell::x).max().orElseThrow()+1,z=a.stream().mapToInt(GuardianMultiArena.Cell::z).min().orElseThrow(),Z=a.stream().mapToInt(GuardianMultiArena.Cell::z).max().orElseThrow()+1;
+   if(X-x<2||Z-z<1||X-x>32||Z-z>32)return null;
+   var local=new HashMap<GuardianMultiArena.Cell,String>();for(var entry:s.witnesses().entrySet()){var p=entry.getKey();if(p.x()>=x&&p.x()<X&&p.y()>=y&&p.y()<y+3&&p.z()>=z&&p.z()<Z)local.put(p,entry.getValue());}
+   for(var p:a)if(!"minecraft:air".equals(local.get(p))||!"minecraft:air".equals(local.get(new GuardianMultiArena.Cell(p.x(),p.y()+1,p.z()))))return null;
+   return new RoomGeometry(x,y,z,X,y+3,Z,local,s.geometryManifest());
+  }catch(RuntimeException|LinkageError denied){return null;}}
+ }
+ /** Exact current active selected dungeon geometry for character/combat room
+  * adapters. Opaque identity is never derived from scoreboard, site labels,
+  * nearest coordinates, or a stale prepared/returned guardian. */
+ private RoomGeometry nativeRoom(class_3218 w,class_3222 actor,int tick){return w==world&&actor!=null&&active()&&server.method_3780()==tick&&bridge!=null&&bridge.attached()?bridge.originalRoom(actor,tick):null;}
+ public RoomGeometry originalRoom(class_3218 w,class_3222 actor,int tick){try{
+  if(w!=world||actor==null||server==null||!server.method_18854()||!activated(token)||!exactReviewed(server,w,owner)||!CorrectedWoodlandRuntimeOperator.authenticatedNative(server,w,actor)||actor.method_45163()==null)return null;
+  var g=nativeRoom(w,actor,tick);if(g==null)return null;var durable=lifecyclePort.roomSeat(permit.boot(),actor.method_5667(),actor.method_45163().comp_1085(),w.method_8510());return durable.started()&&Objects.equals(durable.run(),bridge.originalRoomRun(g))?g:null;
+ }catch(RuntimeException|LinkageError denied){return null;}}
  private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final Admission source;private final String adapter;private final CorrectedGuardianLifecyclePort lifecyclePort;
  private final byte[] permitKey,terminalKey,completionKey,pairSelection,soloSelection,returnGeometry,eggGeometry,surveyKey,anchorBytes,spawnKey,dueKey;private final String permitPin,terminalPin,completionPin,surveyPin,spawnPin,duePin;private final Stage33SurveyProgressWitness.PhysicalReview physical;
  private final Map<String,byte[]> pairGeometry,soloGeometry,lowerProfiles;
@@ -43,8 +81,25 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
   for(var id:NINE){var rows=id.equals("reedglass")?GuardianMultiArena.stage33ReedglassRows(pairGeometry.get(id)):GuardianMultiArena.stage33Rows(pairGeometry.get(id));if(!rows.containsKey(id))return false;}
   for(var d:GuardianStage33SoloSelectionReview.DRAFTS)if(GuardianStage33SoloSelectionReview.cells(d,soloGeometry.get(d.site())).size()!=d.witnesses())return false;
   return true;}catch(Exception|LinkageError denied){return false;}}
+ private MinecraftServer reviewedServer;private class_3218 reviewedWorld;private CorrectedNativeOwnerFence.Scope reviewedOwner;
+ public CorrectedWorldRoomSource.DungeonRooms dungeonRooms(){return this;}
+ public boolean exactReviewed(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact){try{
+  if(retired||s==null||w==null||exact==null||!s.method_18854()||!code.matches(permit)||!code.matchesActualClassOrigin(getClass())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||adapter==null||!adapter.equals(pins.get("PARTY_DUNGEON"))||!Full43NativeInventory.currentWoodlandRuntimeReadOnly(s,w,files,permit)||lifecyclePort==null||!GuardianMultiHpBoundary.transformed())return false;
+  var sc=CorrectedOriginScope.from(permit.scope());if(sc==null||!exact.world().equals(sc.world())||!exact.deployment().equals(sc.deployment())||!exact.stage().equals(sc.stage())||!exact.geometry().equals(sc.archive())||!exact.packset().equals(sc.packset())||!lifecyclePort.matches(Thread.currentThread(),sc,permit.candidateRuntimeSha(),surveyPin,spawnPin,terminalPin,completionPin,permitPin,duePin)||!source.deploymentCurrent(sc,w,w.method_8510()))return false;
+  if(reviewedServer==null){if(s.method_3788()!=0||!review()||!source.reviewReady(s,w,exact,sc,adapter))return false;reviewedServer=s;reviewedWorld=w;reviewedOwner=exact;}
+  return reviewedServer==s&&reviewedWorld==w&&reviewedOwner.equals(exact);
+ }catch(RuntimeException|LinkageError denied){return false;}}
+ public CorrectedWorldRoomSource.Room current(class_3218 w,class_3222 p,int tick){
+  var unavailable=new CorrectedWorldRoomSource.Room(CorrectedWorldRoomSource.Kind.UNAVAILABLE,null);try{
+   if(w!=world||p==null||server==null||!server.method_18854()||server.method_3780()!=tick||!activated(token)||!exactReviewed(server,w,owner)||!CorrectedWoodlandRuntimeOperator.authenticatedNative(server,w,p)||p.method_45163()==null)return unavailable;
+   UUID actor=p.method_5667(),session=p.method_45163().comp_1085();var durable=lifecyclePort.roomSeat(permit.boot(),actor,session,w.method_8510());if(!durable.known())return unavailable;
+   var room=nativeRoom(w,p,tick);if(room!=null&&durable.started()&&Objects.equals(durable.run(),bridge.originalRoomRun(room)))return new CorrectedWorldRoomSource.Room(CorrectedWorldRoomSource.Kind.ACTIVE_DUNGEON,room.identity());
+   if(!durable.absent()||room!=null||survey.holdsActor(actor)||bridge.holdsActor(actor))return unavailable;
+   return new CorrectedWorldRoomSource.Room(CorrectedWorldRoomSource.Kind.EXPLORATION,null);
+  }catch(RuntimeException|LinkageError denied){return unavailable;}
+ }
  public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedNativeOwnerFence f){
-  if(retired||prepared!=null||s==null||w==null||exact==null||f==null||!f.accepts(s,exact)||!code.matches(permit)||!code.matchesActualClassOrigin(getClass())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||adapter==null||!adapter.equals(pins.get("PARTY_DUNGEON"))||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null||!review()||lifecyclePort==null||!lifecyclePort.matches(Thread.currentThread(),CorrectedOriginScope.from(permit.scope()),permit.candidateRuntimeSha(),surveyPin,spawnPin,terminalPin,completionPin,permitPin,duePin)||!GuardianMultiHpBoundary.transformed())return null;
+  if(retired||prepared!=null||!source.bindingReady()||s==null||w==null||exact==null||f==null||!f.accepts(s,exact)||!code.matches(permit)||!code.matchesActualClassOrigin(getClass())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||adapter==null||!adapter.equals(pins.get("PARTY_DUNGEON"))||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null||!review()||lifecyclePort==null||!lifecyclePort.matches(Thread.currentThread(),CorrectedOriginScope.from(permit.scope()),permit.candidateRuntimeSha(),surveyPin,spawnPin,terminalPin,completionPin,permitPin,duePin)||!GuardianMultiHpBoundary.transformed())return null;
   var sc=CorrectedOriginScope.from(permit.scope());if(sc==null||!exact.world().equals(sc.world())||!exact.deployment().equals(sc.deployment())||!exact.stage().equals(sc.stage())||!exact.geometry().equals(sc.archive())||!exact.packset().equals(sc.packset())||!source.reviewReady(s,w,exact,sc,adapter)||!source.deploymentCurrent(sc,w,w.method_8510()))return null;
   server=s;world=w;owner=exact;scope=sc;fence=f;prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.PARTY_DUNGEON,owner,adapter,new Object(),f);return prepared;
  }
@@ -83,7 +138,7 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
    public GuardianSelectedCompletion completion(GuardianSelectedBattleSession.Terminal t,long now){return completionSession(t,now);}
    public void retired(String run){source.retired(run);}
    public void unreturned(GuardianSelectedBattleSession.Terminal terminal,long now){source.unreturned(terminal,now);}
-   public void completed(String run){lifecyclePort.forget(run);}
+   public void completed(String run){source.completed(run);lifecyclePort.forget(run);}
   });if(bridge==null)throw new IllegalStateException("actual guardian native bridge refused");
  }
  private boolean insertion(GuardianSelectedSpawnHost.Prepared p,long t,boolean begin){var wire=lifecyclePort.insertion(p);return due!=null&&wire!=null&&due.insertion(p,wire.raw(),wire.tag(),t,begin);}
@@ -110,12 +165,12 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
  }
  public boolean activated(CorrectedWoodlandRuntimeComposition.Token a){return a==token&&active()&&survey!=null&&survey.ready()&&spawn!=null&&spawn.attached()&&bridge!=null&&bridge.attached();}
  public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token a){
-  if(s!=server||a!=token||!active())throw new IllegalStateException("wrong PARTY_DUNGEON composition");activate();if(!activated(a))throw new IllegalStateException("selected guardian native bridge lost readiness");lifecyclePort.pump();survey.tick();long n=world.method_8510();if(last!=Long.MIN_VALUE&&n-last<5)return;last=n;
+  if(s!=server||a!=token||!active())throw new IllegalStateException("wrong PARTY_DUNGEON composition");activate();if(!activated(a))throw new IllegalStateException("selected guardian native bridge lost readiness");lifecyclePort.pump();lifecyclePort.pumpRoom(permit.boot());survey.tick();long n=world.method_8510();if(last!=Long.MIN_VALUE&&n-last<5)return;last=n;
   var q=lifecyclePort.next(world,n);if(q==null)return;var p=GuardianSelectedNativeScope.verify(scope.fields(),q.raw(),q.tag(),permitKey,n);if(p==null||!originals(p,q.actors(),n))return;
   byte[] g=(p.mode()==GuardianSelectedNativeScope.Mode.solo?soloGeometry:pairGeometry).get(p.site());if(g==null)return;
   if(bridge.prepare(scope.fields(),q.raw(),q.tag(),pairSelection,soloSelection,lowerProfiles.get(p.site()),g,q.actors())!=null)lifecyclePort.consumePermit(p.run());
  }
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s!=server||!activated(a))throw new IllegalStateException("party dungeon not armed before client");source.joined(s,p);}
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s==server&&activated(a))source.left(s,p);}
- public void retire(){if(retired)return;retired=true;var b=bridge;var sp=spawn;Runnable stop=()->{if(survey!=null)survey.close();if(due!=null)due.close();if(lifecyclePort!=null)lifecyclePort.close();Arrays.fill(spawnKey,(byte)0);Arrays.fill(dueKey,(byte)0);if(b!=null)b.close();else if(sp!=null)sp.close();Arrays.fill(permitKey,(byte)0);Arrays.fill(terminalKey,(byte)0);Arrays.fill(completionKey,(byte)0);};if(server==null||server.method_18854())stop.run();else server.execute(stop);}
+ public void retire(){if(retired)return;retired=true;var b=bridge;var sp=spawn;Runnable stop=()->{if(survey!=null)survey.close();if(due!=null)due.close();if(lifecyclePort!=null)lifecyclePort.close();Arrays.fill(spawnKey,(byte)0);Arrays.fill(dueKey,(byte)0);if(b!=null)b.close();else if(sp!=null)sp.close();source.closeAdmission();Arrays.fill(permitKey,(byte)0);Arrays.fill(terminalKey,(byte)0);Arrays.fill(completionKey,(byte)0);};if(server==null||server.method_18854())stop.run();else server.execute(stop);}
 }

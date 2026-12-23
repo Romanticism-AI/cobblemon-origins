@@ -10,6 +10,8 @@ final class Stage33CorrectedClassProfileTest{
   var early=new CorrectedOriginMarker(u(1),u(4),scope,"CLASS",1,5,0,1,0,zeros,2,20,"a".repeat(64),"b".repeat(64));
   var guardian=new CorrectedOriginMarker(u(1),u(4),scope,"CLASS",1,6,0,1,0,zeros,2,20,"a".repeat(64),"b".repeat(64));
   ok(Stage33CorrectedOriginCombatView.lineage(early,true,true,true,true,null)&&!Stage33CorrectedOriginCombatView.lineage(guardian,true,true,true,true,null)&&!Stage33CorrectedOriginCombatView.lineage(early,false,true,true,true,null));
+  ok(!Stage33CorrectedOriginCombatView.lineage(early,true,false,true,true,null)&&!Stage33CorrectedOriginCombatView.lineage(early,true,true,false,true,null)&&!Stage33CorrectedOriginCombatView.lineage(early,true,true,true,false,null));
+  ok(CorrectedOriginFactory.registerDormant(false,null,null)==null&&CorrectedEarlyOriginCombatFacade.candidate(false,null,null,null,null,null,null,null,null)==null);
   var selected=new FiftyHuntXpPersistentProfile(u(1),u(3),u(2),u(4),"c".repeat(64),"d".repeat(64),"migration/selected-scope",1,scope.archive(),scope.stage(),scope.packset(),scope.policy(),1,5,3,3,2,zeros,0,2,3,3,2,"SCOPE_MIGRATION");
   var selectedGuardian=new FiftyHuntXpPersistentProfile(u(1),u(3),u(2),u(4),"c".repeat(64),"d".repeat(64),"migration/selected-scope",1,scope.archive(),scope.stage(),scope.packset(),scope.policy(),1,6,3,3,2,zeros,0,2,3,3,2,"SCOPE_MIGRATION");
   ok(selected.valid()&&selectedGuardian.valid()&&Stage33SelectedEarnedCombatView.base(selected,true,true,true,null)&&!Stage33SelectedEarnedCombatView.base(selectedGuardian,true,true,true,null)&&!Stage33SelectedEarnedCombatView.base(selected,true,true,false,null));

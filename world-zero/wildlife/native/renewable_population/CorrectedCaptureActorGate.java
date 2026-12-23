@@ -16,8 +16,12 @@ public final class CorrectedCaptureActorGate {
  public String realm(){return realm;}public UUID actor(){return actor;}public UUID session(){return session;}
  public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,class_3222 p,Profile profile,long now){
   try{if(!scope.equals(sc)||now<observed||now>expires||w.method_8503()!=s||w.method_8510()!=now||p==null||p.method_45163()==null||!actor.equals(p.method_5667())||!session.equals(p.method_45163().comp_1085())||profile==null||profile.nativeProfile()==null)return false;
-   var v=profile.nativeProfile();return v.correctedSelected()&&actor.equals(v.account())&&v.level()==level&&profileSha.equals(v.nativeProfileSha())&&realm.toLowerCase(Locale.ROOT).equals(v.fields().get("realm"))&&v.current(s,w,p,profile.admittedSession(),profile.life(),profile.combatProfile(),profile.room(),s.method_3780());
+   var v=profile.nativeProfile();return v.correctedSelected()&&actor.equals(v.account())&&v.level()==level&&profileSha.equals(v.nativeProfileSha())&&exactRealm(realm,v.fields().get("realm"),v.originOnly())&&v.current(s,w,p,profile.admittedSession(),profile.life(),profile.combatProfile(),profile.room(),s.method_3780());
   }catch(RuntimeException|LinkageError denied){return false;}
+ }
+ static boolean exactRealm(String gate,Object nativeRealm,boolean originOnly){
+  if(!(nativeRealm instanceof String realm))return false;
+  return switch(gate){case "Articuno"->(originOnly?"articuno":"Articuno").equals(realm);case "Zapdos"->(originOnly?"zapdos":"Zapdos").equals(realm);case "Moltres"->(originOnly?"moltres":"Moltres").equals(realm);default->false;};
  }
  public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,class_3222 p,Profile profile,CorrectedOrdinarySiteCatalog.Site site,long now){
   return site!=null&&realm.equals(site.realm())&&level>=site.level()&&milestone>=site.regionalFloor()&&current(sc,s,w,p,profile,now)?new CorrectedCaptureSpawnHost.Gate(level,milestone,profileSha,authSha,regionalSha):null;

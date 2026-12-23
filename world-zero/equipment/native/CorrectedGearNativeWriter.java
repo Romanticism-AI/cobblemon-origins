@@ -44,6 +44,8 @@ final class CorrectedGearNativeWriter{
   CorrectedGearAdmissionProof.Signed earnedRank(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   CorrectedGearAdmissionProof.Signed exactCurrentTitle(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   default CorrectedGearEquipAdmission.Context exactCurrentEquipProfile(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
+  /** Distinct actual claimed GEAR owner token. Ordinary preview profile is never reused after freeze. */
+  default CorrectedGearEquipAdmission.Context retainedEquipProfile(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark,CorrectedNativeOwnerFence.WriteToken claimed){return null;}
   /** Separate independently configured expanded loaded visual profile approval; core packset alone is never enough. */
   default String reviewedLoadedVisualProfile(CorrectedNativeOwnerFence.Scope scope){return null;}
   default String reviewedSignatureVisualProfile(CorrectedNativeOwnerFence.Scope scope){return null;}
@@ -78,13 +80,13 @@ final class CorrectedGearNativeWriter{
  private Stage33GearSlotProjection.Snapshot capture(class_3222 p,boolean fresh){var actor=(AttachmentTarget)p;var map=actor.getAttached(virtual);if(map==null&&!fresh)return null;try{var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(map!=null)map.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var items=new class_1799[41];for(int i=0;i<41;i++)items[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,items,v);}catch(RuntimeException|LinkageError refused){return null;}}
  private static Map<String,class_1799> packed(Stage33GearSlotProjection.Snapshot s){var m=new TreeMap<String,class_1799>();s.virtual().forEach((k,v)->m.put(k.name(),v));return Collections.unmodifiableMap(m);}
  private record Admission(CorrectedGearAdmissionProof required,CorrectedGearAdmissionProof visual,CorrectedGearEquipAdmission.Context equip,CorrectedSignatureAffinityWitness signatureAffinity){}
- private Admission admission(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection projection){
+ private Admission admission(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedGearReceipt.Projection projection,CorrectedNativeOwnerFence.WriteToken claimed){
   long now=w.method_8510();String kind=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearAdmissionProof.RANK:CorrectedGearAdmissionProof.TITLE;
   var required=CorrectedGearAdmissionProof.verify(CorrectedGearReceipt.CRAFT.equals(m.lane())?host.earnedRank(w,p,m):host.exactCurrentTitle(w,p,m),m,kind,now,CorrectedGearReceipt.CRAFT.equals(m.lane())?rankKey:titleKey,projection.legacyTitle(),null);
   if(required==null)return null;CorrectedGearAdmissionProof v=null;
   if(!CorrectedGearReceipt.NONE.equals(m.loadedVisualProfile())&&!(m.move().isPresent()&&!m.move().get().equip())){String reviewed=CorrectedSignatureTitle.valid(projection.title())?host.reviewedSignatureVisualProfile(fence.scope()):host.reviewedLoadedVisualProfile(fence.scope());v=CorrectedGearAdmissionProof.verify(host.loadedVisualProof(w,p,m),m,CorrectedGearAdmissionProof.VISUAL,now,visualKey,false,reviewed);if(v==null)return null;}
   CorrectedGearEquipAdmission.Context e=null;CorrectedSignatureAffinityWitness affinity=null;
-  if(CorrectedGearEquipAdmission.required(m)){e=host.exactCurrentEquipProfile(w,p,m);boolean sig=CorrectedSignatureTitle.valid(projection.title());if(sig)affinity=host.signatureAffinity(w,p,m);if(!CorrectedGearEquipAdmission.current(e,w,p,m,projection.title(),equipRoles,affinity,sig?host.completeSignatureSeat(w,p,m):null))return null;}
+  if(CorrectedGearEquipAdmission.required(m)){e=host.retainedEquipProfile(w,p,m,claimed);boolean sig=CorrectedSignatureTitle.valid(projection.title());if(sig)affinity=host.signatureAffinity(w,p,m);if(!CorrectedGearEquipAdmission.current(e,w,p,m,projection.title(),equipRoles,affinity,sig?host.completeSignatureSeat(w,p,m):null))return null;}
   return new Admission(required,v,e,affinity);
  }
  private static boolean same(Admission a,Admission b){return a!=null&&b!=null&&a.required.same(b.required)&&(a.visual==null?b.visual==null:a.visual.same(b.visual))&&(a.equip==null?b.equip==null:CorrectedGearEquipAdmission.same(a.equip,b.equip))&&(a.signatureAffinity==null?b.signatureAffinity==null:a.signatureAffinity.same(b.signatureAffinity));}
@@ -113,9 +115,9 @@ final class CorrectedGearNativeWriter{
    boolean fresh=actor.getAttached(virtual)==null&&previous==null&&oldSig==null&&host.freshVirtualInventory(w,p,m);var before=capture(p,fresh);var titles=CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null;
    var visuals=CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null;
    var projected=CorrectedGearReceipt.project(m,before,recipes,gear,titles,w.method_30349(),quality,visuals);Path dir=host.playerdata(w);
-   if(projected==null||dir==null){quarantine(token,m);return null;}var a=admission(w,p,m,projected);
+   if(projected==null||dir==null){quarantine(token,m);return null;}var a=admission(w,p,m,projected,token);
    var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
-   if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
+   if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat,token))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
    var inv=p.method_31548();var after=projected.expected();
    var materials=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearFrameDebit.project(m,recipes,before,after,w.method_30349()):null;
    if(CorrectedGearReceipt.CRAFT.equals(m.lane())&&(!CorrectedGearCraftCourt.current(w,p,m.craft().get().realm())||materials==null||!materials.equals(CorrectedGearFrameDebit.project(m,recipes,before,repeat.expected(),w.method_30349()))||!host.exactCreditedFrameDebit(w,p,m,materials)||!held(token,m,intent)||!host.exactCreditedFrameDebit(w,p,m,materials))){quarantine(token,m);return null;}

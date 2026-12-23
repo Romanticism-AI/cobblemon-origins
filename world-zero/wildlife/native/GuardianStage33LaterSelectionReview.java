@@ -44,7 +44,7 @@ final class GuardianStage33LaterSelectionReview {
     }
     private static String block(class_3218 w,GuardianMultiArena.Cell c){
         var chunk=w.method_14178().method_21730(c.x()>>4,c.z()>>4);if(chunk==null)return null;
-        var state=chunk.method_8320(new class_2338(c.x(),c.y(),c.z()));if(!state.method_26227().method_15771())return null;
+        var state=chunk.method_8320(new class_2338(c.x(),c.y(),c.z()));if(!state.method_26227().method_15769())return null;
         return class_7923.field_41175.method_10221(state.method_26204()).toString();
     }
     private static boolean specimen(class_3218 w,Profile p,PokemonEntity e){

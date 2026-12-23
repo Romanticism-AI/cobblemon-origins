@@ -22,6 +22,9 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   /** Retire all old gate-bound controllers on a character profile/room rebind; retain server admission. */
   void scopeChanged(class_3218 w,class_3222 p,int t);
   void left(class_3218 w,class_3222 p);
+  default boolean attachToken(origins.nativeproof.CorrectedWoodlandRuntimeComposition.Token token){return true;}
+  default boolean tick(class_3218 w,int t){return true;}
+  default void retireSource(){}
   default NativeCorrectedPidgeyQuickAttack pidgeyDirectController(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,int tick){return null;}
  }
  private record Seat(class_3222 actor,Object connection,CorrectedCombatCommandAuthority commands,CorrectedNativeBondSelection selection) {}
@@ -42,8 +45,11 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
 
  CorrectedCombatGameplayHost(Source independentlyTrusted,RootBondPolicy catalog,CorrectedBondDeck deck,CorrectedCombatBaseCurve base,Set<Skill> signedBond,Set<ClassSkill> signedClasses){
   source=Objects.requireNonNull(independentlyTrusted);this.catalog=Objects.requireNonNull(catalog);this.deck=Objects.requireNonNull(deck);this.base=Objects.requireNonNull(base);bonds=CorrectedCombatRoster.exact(catalog,CorrectedNativeBondFactories.explicit(source,signedBond),signedBond);classes=new CorrectedClassControllerRoster(source,signedClasses);
-  if(bonds.wired().isEmpty())throw new IllegalArgumentException("no exact callable Bond routes");
+  // Explicit class-only preparation is valid; never auto-enable missing Bond factories.
  }
+ boolean attachToken(origins.nativeproof.CorrectedWoodlandRuntimeComposition.Token token){return source.attachToken(token);}
+ boolean tickSource(class_3218 w,int t){return source.tick(w,t);}
+ void retireSource(){source.retireSource();}
  private boolean live(class_3218 w,class_3222 p,int t){if(w==null||p==null)return false;var s=w.method_8503();return s!=null&&s.method_18854()&&s.method_3780()==t&&p.method_37908()==w&&p.method_5805()&&!p.method_31481()&&p.field_13987!=null&&p.field_13987.method_32311()==p&&s.method_3760().method_14602(p.method_5667())==p;}
  private Seat exact(class_3218 w,class_3222 p,int t){if(!live(w,p,t))return null;var x=seats.get(p.method_5667());return x!=null&&x.actor==p&&x.connection==p.field_13987?x:null;}
  public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,String adapter){return source.readOnlyReady(s,w,scope,adapter)&&nativeRosterReady(s,w,scope);}

@@ -9,9 +9,13 @@ import origins.qa.lifecycle.*;
 /** Concrete starter issuing source from independently released ORIGIN
  * native profile and actual canonical court. No scoreboard-only class,
  * no legacy issued tag conversion, no unrelated profession authority. */
-final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent {
+final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent {
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;
- private final CorrectedOriginPrivateAdmission origin;private final Path dir;private CorrectedWorkshopNativeSource workshop;private final CorrectedOwnerCoordinatorCache cache;
+ private final java.util.concurrent.atomic.AtomicBoolean recurringRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedRecurringRuntimeCache recurringCache;private CorrectedRecurringRuntimeSource recurring;private Path recurringMailbox;private java.util.concurrent.Executor recurringExecutor;private long recurringPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean starterRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedStarterCustodyCache starterCache;private CorrectedStarterHarvestSource starterHarvest;private Path starterMailbox;private java.util.concurrent.Executor starterExecutor;private long starterPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean frostironRead=new java.util.concurrent.atomic.AtomicBoolean();
+ private origins.huntxp.CorrectedCharacterTalentUnit earnedCharacter;private CorrectedFrostironRuntimeCache frostironCache;private java.util.concurrent.Executor frostironExecutor;private Path frostironMailbox;private long frostironPoll=-1;
+ private final CorrectedOriginPrivateAdmission origin;private final Path dir;private CorrectedWorkshopNativeSource workshop;private CorrectedStarterRepairSource repair;private CorrectedFrostironRuntimeSource frostiron;private final CorrectedOwnerCoordinatorCache cache;
  CorrectedStarterProvisionHost(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,CorrectedOriginPrivateAdmission origin,CorrectedOwnerCoordinatorCache cache){
   if(s==null||w==null||f==null||origin==null||cache==null||!s.method_18854()||w.method_8503()!=s||!f.accepts(s,f.scope()))throw new IllegalArgumentException("exact active Woodland starter source");
   server=s;world=w;fence=f;this.origin=origin;this.cache=cache;dir=s.method_27050(class_5218.field_24182).toAbsolutePath().normalize();
@@ -21,7 +25,7 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
  @Override public Path playerData(class_3218 w){return w==world&&fence.accepts(server,fence.scope())?dir:null;}
  @Override public Path directory(class_3218 w){return playerData(w);}
  @Override public String exactApprovedRuntime(class_3218 w,class_3222 p){return p!=null&&p.method_45163()!=null&&retainedActualSession(w,p,p.method_45163().comp_1085())?fence.scope().runtime():null;}
- @Override public CorrectedProfessionNativeTransport.RepairWitness independentlyVerifiedRepair(class_3218 w,class_3222 p,String lane,int grade,boolean residual){return null;}
+ @Override public CorrectedProfessionNativeTransport.RepairWitness independentlyVerifiedRepair(class_3218 w,class_3222 p,String lane,int grade,boolean residual){return lane.equals("STARTER_REPAIR_CRAFT")?(repair==null?null:repair.request(w,p,lane,grade,residual)):(recurring==null?null:recurring.request(w,p,lane,grade,residual));}
  private CorrectedProfessionNativeTransport.IssueWitness issue(class_3218 w,class_3222 player,CorrectedOriginPrivateAdmission.ReleasedProfile profile){
   try{
    if(profile==null||player==null||player.method_45163()==null||!retainedActualSession(w,player,player.method_45163().comp_1085())||!NativeCaptureStockReceipt.hash(profile.receiptSha()))return null;
@@ -59,10 +63,52 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
   }catch(RuntimeException|LinkageError refused){return false;}
  }
 
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedStarterKitWriter.Ticket t,String runtime){return repair!=null&&repair.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedStarterKitWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return repair!=null&&repair.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+ @Override public boolean exactPaidSourceAndPriorWear(class_3218 w,class_3222 p,CorrectedRecurringToolWriter.Ticket t){return recurring!=null&&recurring.exactPaidSourceAndPriorWear(w,p,t);}
+ @Override public boolean exactPaidSourceAfterClaim(class_3218 w,class_3222 p,CorrectedRecurringToolWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken token){return recurring!=null&&recurring.exactPaidSourceAfterClaim(w,p,t,token);}
+ boolean bindRecurringMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor,net.fabricmc.fabric.api.attachment.v1.AttachmentType<CorrectedStarterToolReceipt.Mark> type){
+  if(recurring!=null||starterCache==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedRecurringRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedRecurringRuntimeSource(server,world,fence,cache,origin,earnedCharacter,starterCache,c,type);
+   recurring=source;recurringCache=c;recurringExecutor=executor;recurringMailbox=privateRoot.resolve("recurring-runtime.cache");return true;
+  }catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshRecurringMailbox(){
+  if(recurringCache==null||!server.method_18854())return;long tick=world.method_8510();if(recurringPoll>=0&&tick>=recurringPoll&&tick-recurringPoll<3)return;
+  if(!recurringRead.compareAndSet(false,true))return;recurringPoll=tick;
+  try{recurringExecutor.execute(()->{try{recurringCache.refresh(recurringMailbox,dir.getParent());}finally{recurringRead.set(false);}});}catch(RuntimeException rejected){recurringRead.set(false);}
+ }
+ CorrectedStarterHarvestSource starterHitSource(){return starterHarvest;}
+ boolean bindStarterWorkshopMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor,net.fabricmc.fabric.api.attachment.v1.AttachmentType<CorrectedStarterToolReceipt.Mark> type){
+  if(workshop!=null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedStarterCustodyCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedWorkshopNativeSource(server,world,fence,cache,origin,c,type);var harvest=new CorrectedStarterHarvestSource(fence,c,type);
+   if(!bindWorkshop(source))return false;starterCache=c;starterHarvest=harvest;starterExecutor=executor;starterMailbox=privateRoot.resolve("starter-custody.cache");return true;
+  }catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshStarterMailbox(){
+  if(starterCache==null||!server.method_18854())return;long tick=world.method_8510();if(starterPoll>=0&&tick>=starterPoll&&tick-starterPoll<3)return;
+  if(!starterRead.compareAndSet(false,true))return;starterPoll=tick;
+  try{starterExecutor.execute(()->{try{starterCache.refresh(starterMailbox,dir.getParent());}finally{starterRead.set(false);}});}catch(RuntimeException rejected){starterRead.set(false);}
+ }
  boolean workshopBound(){return workshop!=null;}
- boolean bindWorkshop(CorrectedWorkshopNativeSource source){if(workshop!=null||source==null)return false;workshop=source;return true;}
+ boolean bindWorkshop(CorrectedWorkshopNativeSource source){if(workshop!=null||source==null)return false;if(earnedCharacter!=null&&!source.bindCharacter(earnedCharacter))return false;repair=source.repairSource();workshop=source;return true;}
  @Override public CorrectedProfessionNativeTransport.WorkshopWitness independentlyVerifiedWorkshop(class_3218 w,class_3222 p,String recipe,int grade){return workshop==null?null:workshop.request(w,p,recipe,grade);}
  @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedWorkshopPaidWriter.Ticket t,String runtime){return workshop!=null&&workshop.exactStageGateAndSource(w,p,t,runtime);}
  @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedWorkshopPaidWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return workshop!=null&&workshop.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+
+ boolean bindFrostiron(CorrectedFrostironRuntimeSource source){if(source==null||frostiron!=null)return false;frostiron=source;return true;}
+ boolean bindFrostironMailbox(origins.huntxp.CorrectedCharacterTalentUnit character,javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor){
+  if(frostiron!=null||character==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedFrostironRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedFrostironRuntimeSource(server,world,fence,character,origin,c);
+   if(workshop!=null&&!workshop.bindCharacter(character))return false;if(!bindFrostiron(source))return false;earnedCharacter=character;frostironCache=c;frostironExecutor=executor;frostironMailbox=privateRoot.resolve("frostiron-runtime.cache");return true;
+  }catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshFrostironMailbox(){
+  if(frostironCache==null||!server.method_18854())return;long tick=world.method_8510();if(frostironPoll>=0&&tick>=frostironPoll&&tick-frostironPoll<3)return;
+  if(!frostironRead.compareAndSet(false,true))return;frostironPoll=tick;
+  try{frostironExecutor.execute(()->{try{frostironCache.refresh(frostironMailbox,dir.getParent());}finally{frostironRead.set(false);}});}catch(RuntimeException rejected){frostironRead.set(false);}
+ }
+ CorrectedFrostironRuntimeSource frostiron(){return frostiron;}
+ @Override public String commercialMarkerProof(class_3218 w,class_3222 p,class_8150 m){return frostiron==null?null:frostiron.markerProof(w,p,m);}
 
 }

@@ -54,6 +54,14 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  private MinecraftServer server;private class_3218 world;private CorrectedNativeOwnerFence.Scope scope;private CorrectedNativeOwnerFence fence;private CorrectedWoodlandRuntimeComposition.Token token;private CorrectedWoodlandRuntimeComposition.Prepared prepared;private CommandNode<class_2168> node;private volatile boolean retired;private final Map<UUID,Seat> seats=new HashMap<>();private NativeCommand frame;
  private static volatile CorrectedCombatBondCompositionUnit active;
  CorrectedCombatBondCompositionUnit(Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,String adapter,CorrectedCombatGameplayHost admission,Path roots,CorrectedCombatResourceMailbox resources){this.resources=resources;this.permit=permit;this.files=files;this.code=code;this.adapter=adapter;this.admission=admission;this.roots=roots;}
+ /** Existing actual Unit's same selected Bond/profile becomes the field
+  * mailbox read-only source. A field host must still mount independent slot,
+  * generation, approval, native transforms and worker. Never synthesize a
+  * second GameplayHost or player profile. */
+ public CorrectedFieldCombatMailbox.ProfileSource fieldProfileSource(CorrectedCaptureWorkerBundle.Reader regional){
+  if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
+  var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime());
+ }
  public static boolean transformed(){return Mounted.class.isAssignableFrom(class_3244.class);}
  private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> p&&adapter!=null&&adapter.equals(p.get("COMBAT_BOND"));}
  public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope x,CorrectedNativeOwnerFence f){
@@ -61,10 +69,10 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   var p=permit.scope();if(!p.exact()||!x.world().equals(p.world())||!x.deployment().equals(p.deployment())||!x.stage().equals(p.reviewStage())||!x.geometry().equals(p.geometry())||!x.packset().equals(p.providerPackset())||!x.runtime().equals(permit.candidateRuntimeSha()))return null;
   try{RootBondPolicy.readExact(roots);}catch(IOException ex){return null;}server=s;world=w;scope=x;fence=f;return prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.COMBAT_BOND,scope,adapter,new PreparedProof(adapter,RootBondPolicy.MANIFEST_PIN),fence);
  }
- public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence))return false;token=inactive;return true;}
+ public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence)||!admission.attachToken(inactive))return false;token=inactive;return true;}
  private boolean current(){return !retired&&token!=null&&token.current(server,scope)&&Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence);}
  private boolean actor(class_3222 p){return current()&&p!=null&&p.method_37908()==world&&p.method_5805()&&!p.method_31481()&&p.field_13987!=null&&p.field_13987.method_32311()==p&&p.method_45163()!=null&&!p.method_45163().method_51466()&&p.field_13974.method_14257()==class_1934.field_9216&&server.method_3760().method_14602(p.method_5667())==p&&!fence.frozen(p.method_5667());}
- private Binding binding(class_3222 p,int t){if(!actor(p))return null;var b=admission.current(world,p,t);return b!=null&&b.same(b)&&b.profile.correctedSelected()&&b.profile.account().equals(p.method_5667())&&b.profile.current(server,world,p,b.session,b.life,b.combatProfile,b.room,t)&&b.same(admission.current(world,p,t))?b:null;}
+ private Binding binding(class_3222 p,int t){if(!actor(p))return null;var b=admission.current(world,p,t);return b!=null&&b.same(b)&&b.profile.correctedSelected()&&!b.profile.retainedOnly()&&b.profile.account().equals(p.method_5667())&&b.profile.current(server,world,p,b.session,b.life,b.combatProfile,b.room,t)&&b.same(admission.current(world,p,t))?b:null;}
  private void remove(UUID owner){var last=seats.remove(owner);if(last!=null){try{last.gate.close();}finally{last.jobs.clear();admission.left(world,last.player);}}}
  private Seat inspect(class_3222 p,int t){if(p==null)return null;var b=binding(p,t);var old=seats.get(p.method_5667());if(b==null){remove(p.method_5667());return null;}if(old!=null&&old.player==p&&old.handler==p.field_13987&&old.binding.same(b)&&old.gate.boundTo(server,world,p)&&old.gate.hasClassAt(t))return old;
   boolean rebind=old!=null&&old.player==p&&old.handler==p.field_13987&&old.gate.boundTo(server,world,p)&&!old.binding.same(b)&&!pendingOwner(p.method_5667())&&CorrectedNativeBondSelection.sameCharacter(old.binding.session,old.binding.life,old.binding.profile.role(),b.session,b.life,b.profile.role())&&admission.detachForRebind(world,p,t);
@@ -132,8 +140,8 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token exact){if(s!=server||!activated(exact))throw new IllegalStateException("COMBAT_BOND not armed before native join");inspect(p,s.method_3780());}
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token exact){if(s==server&&exact==token&&p!=null)remove(p.method_5667());}
  public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token exact){if(s!=server||exact!=token||!current())throw new IllegalStateException("incorrect COMBAT_BOND token");arm();int t=s.method_3780();
-  if(!resources.active())throw new IllegalStateException("resource worker unavailable");
+  if(!resources.active()||!admission.tickSource(world,t))throw new IllegalStateException("resource/class controller worker unavailable");
   for(var p:List.copyOf(s.method_3760().method_14571())){var seat=inspect(p,t);if(seat==null)continue;admission.reap(world,p,t);seat.gate.advance(t);var jobs=new ArrayList<>(seat.jobs);jobs.sort(Comparator.comparingInt(j->j.phase==Phase.DELIVERY?0:1));
    for(var j:jobs){if(j.due>t)continue;seat.jobs.remove(j);if(j.due!=t||!phase(seat,j,t)){remove(p.method_5667());break;}}}processCosts(t);if(!resources.active())throw new IllegalStateException("resource worker unavailable");}
- public void retire(){if(retired)return;retired=true;if(resources!=null)resources.close();if(active==this)active=null;Runnable cleanup=()->{frame=null;pendingCosts.clear();for(var owner:List.copyOf(seats.keySet()))remove(owner);};if(server==null||server.method_18854())cleanup.run();else server.execute(cleanup);}
+ public void retire(){if(retired)return;retired=true;if(resources!=null)resources.close();if(active==this)active=null;Runnable cleanup=()->{frame=null;pendingCosts.clear();for(var owner:List.copyOf(seats.keySet()))remove(owner);admission.retireSource();};if(server==null||server.method_18854())cleanup.run();else server.execute(cleanup);}
 }

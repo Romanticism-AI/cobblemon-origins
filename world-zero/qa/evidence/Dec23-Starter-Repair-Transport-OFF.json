@@ -1,0 +1,35 @@
+{
+  "status": "OFF",
+  "scope": "strict native typed host + detached compressed actual native projections and SQLite crosswire; not actual authenticated gameplay",
+  "nativeWire": {
+    "starter-tool.log": {
+      "sha256": "f2d17cb904f08b1ee3e3523d71476e4997f8ab4c0e4efb244dc904088738b1fe",
+      "goldens": 6
+    },
+    "starter-harvest.log": {
+      "sha256": "df42b471d498124f9fe531e593e42f2a4b400c31fcc1ad3c40cfab7af41458db",
+      "goldens": 20
+    },
+    "starter-kit.log": {
+      "sha256": "c76e01ea6d53d216931c8d6b4390f756ac504361f911f78bc6cb89143a6e25cb",
+      "goldens": 2
+    }
+  },
+  "sqliteSuites": 4,
+  "passed": 4,
+  "articuno": {
+    "paidStarterIssue": 1,
+    "initialHarvests": 3,
+    "wearBeforeKit": 3,
+    "earnedQ3TimberBefore": 3,
+    "kitInputQ3": 2,
+    "remainingQ3Timber": 1,
+    "kitOutput": 1,
+    "professionXpMint": 0
+  },
+  "proofLimitations": [
+    "native detached fixtureOnly=true nativeGameSave=false",
+    "final FIELD_USE proof detached synthetic verifier signatures",
+    "actual authenticated actor and approved live server not run"
+  ]
+}

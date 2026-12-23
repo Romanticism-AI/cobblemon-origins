@@ -201,6 +201,7 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
     public CorrectedGearAdmissionProof.Signed earnedRank(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.earnedRank(w,p,m):null;}
     public CorrectedGearAdmissionProof.Signed exactCurrentTitle(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.exactCurrentTitle(w,p,m):null;}
     public CorrectedGearEquipAdmission.Context exactCurrentEquipProfile(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.exactCurrentEquipProfile(w,p,m):null;}
+    public CorrectedGearEquipAdmission.Context retainedEquipProfile(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedNativeOwnerFence.WriteToken claimed){return ready(p)&&claimed!=null&&m.scope().matches(claimed.plan(),m.lane(),CorrectedGearReceipt.planSha(m))&&fence.stillFrozen(claimed)?adm.retainedEquipProfile(w,p,m,claimed):null;}
     public String reviewedLoadedVisualProfile(CorrectedNativeOwnerFence.Scope x){return current()?adm.reviewedLoadedVisualProfile(x):null;}
     public CorrectedGearAdmissionProof.Signed loadedVisualProof(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.loadedVisualProof(w,p,m):null;}
     public Stage33BasicVisualStackFactory.Seat completeVisualSeat(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.completeVisualSeat(w,p,m):null;}

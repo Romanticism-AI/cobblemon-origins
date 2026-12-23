@@ -72,6 +72,7 @@ class Test(unittest.TestCase):
      settle(f,Settlement(p,e.receiptSha,e.nativeFileSha,5501));hj.apply_first_service(s.owner)
      host.cells=tuple(None if i==wp.output_slot or c is None else Cell(c.native_unit_sha,c.count,c.key,c.grade) for i,c in enumerate(wp.after.cells))
      routine=RecurringJournal(j,b'c'*32,b'd'*32)
+     last_harvest={}
      def gather(clock,prior,expected,domain):
       fh.ledger=hj;head=hj.custody(s.owner)
       if None not in host.cells[:36]:
@@ -80,7 +81,7 @@ class Test(unittest.TestCase):
        q=replace(t.hit,tick=tick,event=U(99),uses=head.uses);q=replace(q,event=event_id(book,q));raw=canonical(hit_fields(book,q));wire=HarvestWire(raw,digest(b'h'*32,(HIT+'\0').encode()+raw,'sha256'))
        if tick<clock+18:hj.observe(host,q,wire);continue
        order=hj.preview(host,q,wire);self.assertIsInstance(order,expected);hs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.event,'HARVEST',prior.revision+1,tick,tick+60,h(canonical(asdict(order))));hj.observe(host,q,wire,hs)
-      start(f,hs);hj.start(host,hs);host.cells=order.inventoryAfter;host.tick=clock+19;doc=harvest_fields(book,order,hs,host.tick);doc['nativeFileSha']=h(f'{realm}:{clock}'.encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
+      start(f,hs);hj.start(host,hs);host.cells=order.inventoryAfter;host.tick=clock+19;doc=harvest_fields(book,order,hs,host.tick);doc['nativeFileSha']=h(f'{realm}:{clock}'.encode());last_harvest.clear();last_harvest.update(doc);raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
      hs=p
      for time in (6500,7500,8500):hs=gather(time,hs,Continuation,CONTINUATION)
      wear=2 if realm==2 else 1;self.assertEqual(j.current_wear(s.owner),wear);host.wear=wear
@@ -95,7 +96,36 @@ class Test(unittest.TestCase):
      if realm==3:_,hs,_=craft('blackglass_rivet',9500,9001,hs)
      res,hs,paidpart=craft('stormfern_wrap' if realm==2 else 'cistern_fitting',9600,9002,hs)
      inv=list(host.cells);inv[40],inv[res.output_slot]=inv[res.output_slot],inv[40];host.cells=tuple(inv)
-     q=RoutineRequest(s.owner,s.world,s.deployment,s.session,U(9003),9800,7,'repair',part,paidpart.receipt,1,False);rr,_=routine.preview(host,q);rs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.nonce,'TOOL_REPAIR_USE',hs.revision+1,9800,9860,routine_intent(routine.source,rr));routine.prepare(host,q,rs);fh.ledger=routine;start(f,rs);routine.start(host,rs);host.cells=rr.inventoryAfter;host.tick=9801;doc=routine_fields(routine.source,rr,rs,host.tick);doc['nativeFileSha']=h(f'{realm}:9801'.encode());raw=canonical(doc);host.wire=Wire(raw,digest(b'd'*32,(ROUTINE_REPAIR+'\0').encode()+raw,'sha256'));v=routine.recover(host,rs);settle(f,v);hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),10 if realm==2 else 11)
+     from corrected_recurring_runtime_frame import frame as repair_frame,publish as repair_publish
+     from corrected_profession_worker import LiveOwnerEvidence,StarterAdapters,Worker,LIVE,ACK,auth,sign,plan_doc
+     cachekey=b'Z'*32;boot=U(777);raw,tag=repair_frame(routine,boot,mj.scope[2],1,9799,[s.owner],cachekey);framebody=json.loads(raw)[1]
+     candidate=framebody['owners'][0]['parts'];self.assertEqual(candidate,[dict(grade=1,partSha=part,partIssue=paidpart.receipt)])
+     q=RoutineRequest(s.owner,s.world,s.deployment,s.session,U(9003),9800,7,'repair',part,paidpart.receipt,1,False)
+     scope=dict(stage=s.stage,geometry=s.geometry,packset=s.packset,world=s.world,deployment=s.deployment);live=LiveOwnerEvidence(scope,boot,b'R'*32)
+     adapters=StarterAdapters(ij,hj,kit=j,recurring=routine);f.host=live;live.bind(adapters)
+     worker=Worker(Path(tmp)/'repair-worker',adapters,f,b'R'*32,b'A'*32,explicit=True,create=True,live_evidence=live)
+     def send(phase,now,request=None,plan=None,proof=None,proofTag=None):
+      observed=json.loads(bytes.fromhex(proof))['tick'] if phase=='SAVED' else now
+      x,mac=sign(LIVE,dict(scope=scope,phase=phase,owner=q.owner,nonce=q.nonce,request=request,plan=plan,proof=proof,proofTag=proofTag,boot=boot,observed=observed),b'R'*32)
+      x,mac=worker.ingest(x,mac,now);return auth(x,mac,b'A'*32,ACK)
+     req=dict(kind='TOOL_REPAIR_USE',source=routine.source,request=asdict(q),cells=[asdict(c) if c else None for c in host.cells],gate='AUTHENTICATED_NATIVE_ROUTINE_COURT')
+     a=send('REQUEST',9800,request=req);self.assertEqual(a['phase'],'RESERVED');rs=plan_doc(a['plan'])
+     a=send('RESERVED_FROZEN',9801,plan=rs.body());self.assertEqual(a['phase'],'STARTED')
+     a=send('STARTED_FROZEN',9802,plan=rs.body());self.assertEqual(a['phase'],'DISPATCH');due=a['payload']['due'];doc=a['payload']['marker'];_,rr=routine.row(rs)
+     fixture=os.getenv('ORIGINS_RECURRING_RUNTIME_NATIVE_FIXTURE_'+str(realm))
+     if fixture:Path(fixture).write_bytes(canonical(dict(fields=doc,issue=json.loads(issue_row['raw']),continuation=last_harvest,service=m,before=[asdict(c) if c else None for c in rr.inventoryBefore],after=[asdict(c) if c else None for c in rr.inventoryAfter])))
+     golden=os.getenv('ORIGINS_RECURRING_RUNTIME_NATIVE_GOLDEN')
+     if golden:
+      native_row=next(row for row in gold('ORIGINS_RECURRING_RUNTIME_NATIVE_GOLDEN','CORRECTED_RECURRING_RUNTIME_GOLDEN') if row['realm']==realm);payload=native_row["raw"].encode();seal=bytes.fromhex(native_row["tag"]);saved=json.loads(payload);saved.pop('nativeFileSha');self.assertEqual(saved,doc)
+     else:
+      doc['nativeFileSha']=h(f'{realm}:9801'.encode());payload=canonical(doc);seal=digest(b'd'*32,(ROUTINE_REPAIR+'\0').encode()+payload,'sha256')
+     with self.assertRaises(ValueError):send('SAVED',due+1,plan=rs.body(),proof=payload.hex(),proofTag='0'*64)
+     self.assertEqual(send('SAVED',due+1,plan=rs.body(),proof=payload.hex(),proofTag=seal.hex())['phase'],'SETTLED');worker.close();f.host=fh;fh.ledger=routine
+     host.cells=rr.inventoryAfter;host.tick=due;hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),10 if realm==2 else 11)
+     raw2,tag2=repair_frame(routine,boot,mj.scope[2],2,due+1,[s.owner],cachekey);self.assertEqual(json.loads(raw2)[1]['owners'][0]['parts'],[])
+     out=os.getenv('ORIGINS_RECURRING_RUNTIME_CACHE_FIXTURE_'+str(realm))
+     if out:Path(out).write_text(raw.hex()+':'+tag.hex()+'\n'+raw2.hex()+':'+tag2.hex()+'\n')
+     private=Path(tmp)/'private';private.mkdir(mode=0o700);file=private/'recurring-runtime.cache';self.assertEqual(repair_publish(file,routine,boot,mj.scope[2],2,due+1,[s.owner],cachekey),len(raw2));self.assertEqual(file.read_bytes(),tag2+raw2)
      hs=gather(10500,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),7 if realm==2 else 8);self.assertEqual(routine.material_budget.available(s.owner,'stormfern_wrap' if realm==2 else 'cistern_fitting',1),0)
      j.close();wj.close();hj.close();mj.close()
     finally:ij.close();f.close()

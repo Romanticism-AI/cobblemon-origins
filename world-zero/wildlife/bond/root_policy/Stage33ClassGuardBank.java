@@ -23,6 +23,8 @@ final class Stage33ClassGuardBank{
  boolean advance(int t){if(!thread())return false;busy=true;try{return sweep(t);}catch(RuntimeException|LinkageError e){closed=true;entries.clear();return false;}finally{busy=false;}}
  static boolean allowed(int p){return p==5||p==8||p==10||p==12;}
  Head exact(Seat s,int t){if(!advance(t)||!current(s,t))return null;var e=entries.get(s.recipient);return e!=null&&!e.fault&&e.pending==null&&e.head!=null&&e.head.seat.sameRecipient(s)?e.head:null;}
+ Head currentRecipient(net.minecraft.class_3222 actor,int t){if(actor==null||!advance(t))return null;var e=entries.get(actor.method_5667());return e!=null&&!e.fault&&e.pending==null&&e.head!=null&&e.head.seat.recipientActor()==actor&&current(e.head.seat,t)?e.head:null;}
+ void close(){if(thread()){closed=true;entries.clear();}}
  boolean canInstall(Seat s,int pct,int t){if(!allowed(pct)||!advance(t)||!current(s,t))return false;var e=entries.get(s.recipient);return e==null?entries.size()<64:!e.fault&&e.pending==null&&(e.head==null||e.head.seat.sameRecipient(s));}
  Install install(Seat s,Object cast,int pct,int t){return install(s,cast,pct,t,false,false);}
  Install install(Seat s,Object cast,int pct,int t,boolean frontOnly,boolean groundedOnly){if(cast==null||!canInstall(s,pct,t))return Install.REFUSED;busy=true;

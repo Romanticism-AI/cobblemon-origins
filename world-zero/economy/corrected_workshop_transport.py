@@ -8,7 +8,7 @@ from corrected_owner_fence import Plan,canonical,need,sh
 import corrected_workshop_paid as paid
 import workshop_native_cas as w
 from field_gather_wear import material_digest
-SUPPORTED=frozenset(('stormfern_wrap','blackglass_rivet'))
+SUPPORTED=frozenset(('stormfern_wrap','blackglass_rivet','cistern_fitting'))
 @dataclass(frozen=True)
 class Order:
  projection:w.Plan;eligibility:w.Eligibility;gate:paid.Gate
@@ -49,7 +49,7 @@ class Lane:
  def eligibility(self,r,q,b):
   g=r['gate'];recipe=self.j.book.recipes.get((q.recipe,q.grade))
   need(q.recipe in SUPPORTED and recipe is not None and set(g)=={'phase','originReceipt','stationSha','realm','issuedTool','wear','authenticated','oldWritersOff'} and g['phase']=='PAID' and g['realm']==recipe.realm and sh(g['originReceipt']) and sh(g['stationSha']) and g['issuedTool'] is True and type(g['wear'])is int and 0<=g['wear']<=12 and g['authenticated'] is True and g['oldWritersOff'] is True,'actual post-PAID origin/court/issued tool witness')
-  # Both supported recipes use independently earned raw materials only.
+  # All supported inputs require independently earned protected grade credits.
   # No inferred ordinary tool or residual fitting authority. The Blackglass
   # reserve check will refuse remaining stock below one physical Copper.
   return w.Eligibility(q,w.snapsha(b),recipe.check_sha,recipe.court_sha,w.digest(recipe.output_spec),recipe.native_output_sha,native_check_passed=True,authenticated=True,adventure=True,living=True,grounded=True,station_loaded=True,screen_empty=True,xp_gate=True,exclusive_owner_fence=True,other_transaction_pending=False,forge_qualified=False,issued_herbal_tool=recipe.realm=='zapdos',herbal_wear=g['wear'] if recipe.realm=='zapdos' else 0,ordinary_herbal_tool=False,issued_mining_tool=recipe.realm=='moltres',mining_wear=g['wear'] if recipe.realm=='moltres' else 0,residual_fitting_eligible=False,credit=None)

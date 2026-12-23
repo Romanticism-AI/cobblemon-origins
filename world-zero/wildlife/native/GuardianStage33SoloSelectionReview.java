@@ -54,7 +54,7 @@ final class GuardianStage33SoloSelectionReview {
         return Map.of();
     }
     private static String block(class_3218 w,GuardianMultiArena.Cell c){
-        var chunk=w.method_14178().method_21730(c.x()>>4,c.z()>>4);if(chunk==null)return null;var state=chunk.method_8320(new class_2338(c.x(),c.y(),c.z()));if(!state.method_26227().method_15771())return null;return class_7923.field_41175.method_10221(state.method_26204()).toString();
+        var chunk=w.method_14178().method_21730(c.x()>>4,c.z()>>4);if(chunk==null)return null;var state=chunk.method_8320(new class_2338(c.x(),c.y(),c.z()));if(!state.method_26227().method_15769())return null;return class_7923.field_41175.method_10221(state.method_26204()).toString();
     }
     static boolean nativeShape(Draft p,byte[] selection,byte[] geometry,class_3218 w,PokemonEntity e){
         try{

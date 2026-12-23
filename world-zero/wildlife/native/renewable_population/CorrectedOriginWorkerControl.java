@@ -9,7 +9,7 @@ import com.google.gson.*;
 /** Worker-only signed, boot-scoped complete native admission and exact durable
  * receipt frame; no live actor, inventory or score access off thread. */
 public final class CorrectedOriginWorkerControl {
- public static final String SCHEMA="origins/corrected-origin-worker-control/1";
+ public static final String SCHEMA="origins/corrected-origin-worker-control/2";
  public record Wire(byte[] raw,byte[] tag){public Wire{raw=raw.clone();tag=tag.clone();}public byte[] raw(){return raw.clone();}public byte[] tag(){return tag.clone();}}
  public record Service(Wire custody,Wire summary){}
  public record Row(UUID owner,UUID session,boolean fresh,Wire origin,Wire guardianClass,boolean emptyTalent,Service service,List<CorrectedStarterServiceWriter.Custody> custody,List<Wire> permits){public Row{custody=List.copyOf(custody);permits=List.copyOf(permits);}}

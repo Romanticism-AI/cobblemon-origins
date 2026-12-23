@@ -20,13 +20,15 @@ class LoopTest(unittest.TestCase):
    owner=UUID(int=3).hex;session=UUID(int=4).hex;tick=2**33
    m=dict(scope=o.scope,owner=owner,session=session,phase="HOME",realm=2,role=0,xp=0,level=1,points=0,talents=[0]*4,revision=1,savedTick=tick+8,previous="none",proof="a"*64)
    def pub(domain,body,key):
-    raw=canonical([domain,body]);wire=canonical(dict(raw=base64.b64encode(raw).decode(),tag=digest(key,raw,"sha256").hex()));p=base/'source'/(hashraw(wire)+".receipt");p.write_bytes(wire);p.chmod(0o600)
+    raw=canonical([domain,body]);wire=canonical(dict(raw=base64.b64encode(raw).decode(),tag=digest(key,raw,"sha256").hex()));p=base/'source'/("current.clock" if domain==CLOCK else str(UUID(body["owner"]))+".admission" if domain==ACK and body["phase"]=="ADMISSION" else hashraw(wire)+".receipt");p.write_bytes(wire);p.chmod(0o600)
    def ack(phase,now,p=None):
     pub(ACK,dict(scope=o.scope,boot=UUID(int=9).hex,owner=owner,session=session,phase=phase,intent="0"*64 if phase=="ADMISSION" else hashraw(canonical(m)),nonce="none" if p is None else UUID(p.nonce).hex,tick=now,fresh=phase in ("PREFLIGHT","ADMISSION")),b'A'*32)
    def step(t):
     pub(CLOCK,dict(scope=o.scope,boot=UUID(int=9).hex,tick=t),b'A'*32);return loop.step()
    ack("ADMISSION",tick);step(tick)
    self.assertTrue(json.loads((base/'control'/'frame').read_bytes()[32:])["rows"][0]["fresh"])
+   # A truncated latest admission file is not actor absence while old signed tick is valid.
+   latest=base/'source'/(uid(3)+".admission");saved=latest.read_bytes();latest.write_bytes(b"{");step(tick);self.assertTrue(json.loads((base/'control'/'frame').read_bytes()[32:])["rows"][0]["fresh"]);latest.write_bytes(saved)
    ack("PREFLIGHT",tick);pub(PLANNED_ROUTE,dict(marker=m,observed=tick),b'Y'*32);step(tick)
    p=s.outstanding(uid(3))[0];self.assertEqual(s._row(p)[1],"reserved")
    self.assertTrue(json.loads((base/'control'/'frame').read_bytes()[32:])["rows"][0]["fresh"])

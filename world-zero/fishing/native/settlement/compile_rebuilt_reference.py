@@ -503,6 +503,23 @@ public final class CorrectedTalentCommandInput {
         receipts[mode]=lines[0]
     return {'correctedGuardianClassOfflineTransforms':receipts,'correctedGuardianClassDescriptorStubOnly':True,'correctedGuardianClassAuthenticatedAdmissionObserved':False,'correctedGuardianClassMounted':False}
 
+def corrected_hud_transform_review(root,wildlife,out,test_cp,java):
+    src=HERE.parents[2]/'equipment/native';stage=root/'corrected-hud-outbound-transform';stage.mkdir()
+    for config in ('origins.corrected-hud-outbound.offline-test.mixins.json','origins.corrected-presentation-status.offline-test.mixins.json'):
+        (stage/config).write_bytes((src/'offline'/config).read_bytes())
+    hud=stage/'CorrectedHudPacketArbiter.java';hud.write_text("package origins.equipment; import net.minecraft.*; public final class CorrectedHudPacketArbiter { public interface Mounted{} public static void outbound(class_8609 h,class_2596<?> p){} }")
+    status=stage/'CorrectedPresentationCompositionUnit.java';status.write_text("package origins.equipment; import net.minecraft.*; public final class CorrectedPresentationCompositionUnit { public interface StatusMounted{} public static void observe(class_3222 p,class_2856 q){} }")
+    cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
+    subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(hud),str(status),str(src/'mixin/CorrectedHudOutboundMixin.java'),str(src/'mixin/CorrectedPresentationStatusMixin.java'),str(src/'offline/CorrectedHudOutboundTransformCheck.java'),str(src/'offline/CorrectedPresentationStatusTransformCheck.java')],cwd=root,check=True,timeout=45)
+    command=[java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp))]
+    evidence={}
+    for name,klass,args in (('hudExact','CorrectedHudOutboundTransformCheck',['exact']),('hudUnmounted','CorrectedHudOutboundTransformCheck',['unmounted']),('packStatus','CorrectedPresentationStatusTransformCheck',[])):
+        msg=subprocess.check_output([*command,klass,*args],cwd=root,text=True,timeout=40)
+        lines=[x for x in msg.splitlines() if x.startswith('PASS ')];need_native=len(lines)==1
+        if not need_native:raise ValueError('missing exact native HUD/status transform '+name)
+        evidence[name]=lines[0]
+    return evidence
+
 def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_root_bond=False,
            hunter_private_review_jar=None,retained_remap_review=None,lifecycle_archives=None,review_class_directory=None,canonical_catalog=None):
     if retained_remap_review is not None and hunter_private_review_jar is not None:
@@ -1784,7 +1801,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 return all(code.count(k)==n for k,n in exact.items()) and all(k in code for k in required) and all(k not in code for k in forbidden)
             guardian_class=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.nativeproof.CorrectedGuardianClassObserver'],text=True,timeout=15)
             guardian_class_observation=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.nativeproof.CorrectedGuardianClassObserver$Observation'],text=True,timeout=15)
-            if not combat_calls(combat_method(guardian_class,'arm'),{'CommandDispatcher.register:':1},('FabricLoader.isModLoaded:','method_9235:','method_9247:')) or not combat_calls(combat_method(guardian_class,'execute'),{'method_1180:':1,'method_55410:':1,'reserve:':1,'observed:':1},('FiftyRegionalAdmission.actor:','Method sameInventory:','exactSelectedRuntime:','Method adopted:'),('method_44252:','method_9249:','method_5643:')) or not combat_calls(combat_method(guardian_class_observation,'current'),{'FiftyRegionalAdmission.actor:':1},('exactSelectedRuntime:','retains:','CorrectedGuardianClassObserver.sameInventory:')) or not combat_calls(combat_method(guardian_class,'head'),{'Method exactStack:':1,'Method capture:':1}) or not combat_calls(combat_method(guardian_class,'tail'),{'Method exactStack:':1}):
+            if not combat_calls(combat_method(guardian_class,'arm'),{'Method mount:':1},('FabricLoader.isModLoaded:',),('CommandDispatcher.register:',)) or not combat_calls(combat_method(guardian_class,'armWoodland'),{'Method mount:':1},('plannedMode:','matchesActualClassOrigin:','method_3788:','isAssignableFrom:'),('CommandDispatcher.register:',)) or not combat_calls(combat_method(guardian_class,'mount'),{'CommandDispatcher.register:':1},('method_9235:','method_9247:')) or not combat_calls(combat_method(guardian_class,'pump'),{'method_1180:':1,'method_55410:':1,'plannedOperation:':1,'observed:':1},('plannedMode:','Method planCurrent:','retains:','FiftyRegionalAdmission.actor:','Method sameInventory:'),('method_44252:','method_9249:','method_5643:')) or not combat_calls(combat_method(guardian_class,'execute'),{'method_1180:':1,'method_55410:':1,'reserve:':1,'observed:':1},('FiftyRegionalAdmission.actor:','Method sameInventory:','exactSelectedRuntime:','Method adopted:'),('method_44252:','method_9249:','method_5643:')) or not combat_calls(combat_method(guardian_class_observation,'current'),{'FiftyRegionalAdmission.actor:':1},('exactSelectedRuntime:','retains:','CorrectedGuardianClassObserver.sameInventory:')) or not combat_calls(combat_method(guardian_class,'head'),{'Method exactStack:':1,'Method capture:':1}) or not combat_calls(combat_method(guardian_class,'tail'),{'Method exactStack:':1}):
                 raise ValueError('corrected Guardian native private command accepted witness, fresh score commit or exact current proof drift')
             class_strike=subprocess.check_output([java,'-m','jdk.jdeps/com.sun.tools.javap.Main','-c','-p','-classpath',str(out),'origins.partybond.root.NativeStage33ClassStrike'],text=True,timeout=15)
             if class_strike.count('method_5643:')!=1 or 'NativeWildDamageEvidence.settle:' not in class_strike or 'Stage33ClassGearProof.project:' not in class_strike or 'Stage33ClassCooldownLedger.reserveRecovery:' not in class_strike or 'NativeStage33ClassStrike$Skill' not in shared_class_gate:
@@ -1912,6 +1929,15 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 warrior_transform['correctedDuskullFieldPrepOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedDuskullFieldPreparationTest',str(exact_roots),str(Path(canonical_catalog).resolve(strict=True))],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedDropHardCapacityOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.wilddrops.CorrectedDropHostCapacityTest'],cwd=root,text=True,timeout=30).strip()
             runtime_dir=HERE.parents[2]/'runtime'
+            warrior_transform['correctedPrivateBootHostsOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPrivateBootHostsTest'],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedDungeonRoomGeometryOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPartyDungeonRoomGeometryTest',str(HERE.parents[2]/'encounters/native_pair')],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedHudPacketsOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.equipment.CorrectedHudPacketArbiterTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedHudTransformsOffline']=corrected_hud_transform_review(root,wildlife,out,test_cp,java)
+            warrior_transform['correctedCombatAssemblyOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedCombatRuntimeAssemblyTest',str(exact_roots),str(bonds/'root_policy'/'corrected_combat_base_curve_v2.tsv'),str(HERE.parents[2]/'combat/stage33_nine_talent_native_tree.json'),str(HERE.parents[2]/'combat/corrected_woodland_nine_talent_tree.json')],cwd=root,text=True,timeout=40).strip()
+            flight_worker=wildlife/'renewable_population'/'test_corrected_flight_lifecycle_worker.py'
+            subprocess.run([sys.executable,'-B',str(flight_worker)],cwd=root,env={**os.environ,'ORIGINS_FLIGHT_PORT_CP':frostpine_cp},check=True,timeout=90)
+            warrior_transform['correctedFlightLifecycleOffline']='Actual native compiled port, Python SQLite source and independent saved-absence fixture passed; no live mount'
+
             origin_fixture=root/'origin-control-fixture'
             subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_origin_worker_loop.py')],cwd=root,env={**os.environ,'ORIGIN_WORKER_CONTROL_FIXTURE':str(origin_fixture)},check=True,timeout=45)
             subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_origin_worker.py')],cwd=root,check=True,timeout=45)

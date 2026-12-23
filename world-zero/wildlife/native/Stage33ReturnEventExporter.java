@@ -150,7 +150,7 @@ final class Stage33ReturnEventExporter implements AutoCloseable {
     private String at(int x,int y,int z){
         var chunk=world.method_14178().method_21730(x>>4,z>>4);if(chunk==null)return null;
         var state=chunk.method_8320(new class_2338(x,y,z));
-        if(!state.method_26227().method_15771())return null;
+        if(!state.method_26227().method_15769())return null;
         return class_7923.field_41175.method_10221(state.method_26204()).toString();
     }
     private boolean exactPad(Stage33ReturnPathWitness.Pad p){

@@ -30,10 +30,10 @@ class Test(unittest.TestCase):
      ra,tag=sign(LIVE,dict(scope=ww.scope,phase=phase,owner=owner,nonce=nonce,request=request,plan=plan,proof=proof,proofTag=proofTag,boot=boot,observed=observed),b'R'*32);ack,mac=ww.ingest(ra,tag,now);return auth(ack,mac,b'A'*32,ACK)
     def settle(a,t,key,domain):
      self.assertEqual(a['phase'],'RESERVED');p=plan_doc(a['plan']);a=send('RESERVED_FROZEN',p.nonce,t+1,plan=p.body());a=send('STARTED_FROZEN',p.nonce,t+2,plan=p.body());self.assertEqual(a['phase'],'DISPATCH')
-     doc=a['payload']['marker'];due=a['payload']['due'];fixture=os.getenv('ORIGINS_CORRECTED_WORKSHOP_TRANSPORT_GOLDEN')
+     doc=a['payload']['marker'];due=a['payload']['due'];fixture=os.getenv('ORIGINS_CORRECTED_WORKSHOP_CISTERN_GOLDEN' if doc.get('recipe')=='cistern_fitting' else 'ORIGINS_CORRECTED_WORKSHOP_TRANSPORT_GOLDEN')
      if domain==WORKSHOP_DOMAIN and fixture:
       rows=[json.loads(line.split('CORRECTED_WORKSHOP_TRANSPORT_GOLDEN ',1)[1]) for line in Path(fixture).read_text().splitlines() if 'CORRECTED_WORKSHOP_TRANSPORT_GOLDEN ' in line]
-      native=next(v for v in rows if v['realm']==realm);raw=native['raw'].encode();tag=bytes.fromhex(native['tag']);saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(saved,doc)
+      native=next(v for v in rows if v['realm']==realm and json.loads(v['raw'])['recipe']==doc['recipe']);raw=native['raw'].encode();tag=bytes.fromhex(native['tag']);saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(saved,doc)
      else:
       doc['nativeFileSha']=h(canonical(doc)+b'detached actual source fixture');raw=canonical(doc);tag=digest(key,domain+raw,'sha256')
      with self.assertRaises(ValueError):send('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag='0'*64)
@@ -65,5 +65,17 @@ class Test(unittest.TestCase):
      self.assertEqual(wj.levels(owner)[0],(16,0,0) if realm==2 else (0,16,0))
      out=os.getenv('ORIGINS_CORRECTED_WORKSHOP_TRANSPORT_'+str(realm))
      if out:Path(out).write_bytes(canonical(payload))
+     if realm==3:
+      # The last independently earned Copper and actual paid Rivet close
+      # this chain into a native Cistern Fitting, without stock mint.
+      current=wj.current(owner);_,wo=lane.row(p);before=wo.projection.after
+      req=request(U(24),4400,[None if c is None else Cell(c.native_unit_sha,c.count,c.key,c.grade) for c in before.cells])
+      req['request']['recipe']='cistern_fitting';req['fresh']=False
+      req['snapshot']['revision']=current[0];req['snapshot']['last_nonce']=current[1];req['snapshot']['progress']=asdict(current[2])
+      p2,pay2=settle(send('REQUEST',U(24),4400,request=req),4400,wj._key,WORKSHOP_DOMAIN)
+      self.assertEqual(routine.material_budget.available(owner,material,1),0);self.assertEqual(routine.material_budget.available(owner,recipe,1),0);self.assertEqual(routine.material_budget.available(owner,'cistern_fitting',1),1)
+      out2=os.getenv('ORIGINS_CORRECTED_WORKSHOP_TRANSPORT_CISTERN')
+      if out2:Path(out2).write_bytes(canonical(dict(pay2,prior=payload['marker'])))
+
     finally:ww.close();kit.close();wj.close();hj.close();ij.close();mj.close();f.close()
 if __name__=='__main__':unittest.main()

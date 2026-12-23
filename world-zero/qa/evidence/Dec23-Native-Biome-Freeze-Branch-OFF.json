@@ -1,0 +1,10 @@
+{
+  "actualNativeAudit": "[14:40:06] [main/INFO]: [STDOUT]: PASS official randomTickSpeed getter\u2192native tickChunk\u2192iceandsnow random48\u2192cold freeze\u2192actual ICE before rain predicate; no level boot",
+  "actualOfficialInnerSha": "c301de10f575027d13eac18c7f34409d60648cf56a35d566aa1f530ff617840a",
+  "gameTestRequiredForActualWorldMutation": true,
+  "officialServerJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "randomTickSpeedZeroSuppressesNativeIceandsnowLoop": true,
+  "runtimeActivated": false,
+  "schema": "origins/native-climate-freeze-branch-audit/1",
+  "weatherClearAloneProtectsColdSourceWater": false
+}

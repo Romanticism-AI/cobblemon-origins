@@ -1,0 +1,262 @@
+{
+  "clientSHA1": "30c73b1c5da787909b2f73340419fdf13b9def88",
+  "clientWindowObserved": false,
+  "exactDropPixelHashes": 153,
+  "exactNativePoseModels": {
+    "bipolar_fork": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.2173181632779081,
+              0.21731816327790818
+            ],
+            [
+              -0.40947944000000003,
+              0.40947939905742325
+            ]
+          ],
+          "margin": 0.09052055999999997
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.22694482520624998,
+              0.22694477464173363
+            ],
+            [
+              -0.381490142903125,
+              0.3814901185784529
+            ]
+          ],
+          "margin": 0.118509857096875
+        }
+      },
+      "cubes": 43,
+      "faces": 258,
+      "modelSHA256": "72bc304dc365ba96884388cee7efaf35eefc18b936367f88c1208ab6d43d62bc",
+      "nativePoseSHA256": "c10d0a0ff874bf47997159a74ca5b5086e56230331fe01e421421f657fe32cf5",
+      "receipt": "PASS actual official client model: 43 cuboids, 258 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    },
+    "boulder_mace": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.249818257125,
+              0.24981830512499997
+            ],
+            [
+              -0.4349999062625,
+              0.43499980671874994
+            ]
+          ],
+          "margin": 0.06500009373749999
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.26954083028125,
+              0.26954069283750004
+            ],
+            [
+              -0.43500024623875,
+              0.43500033984375
+            ]
+          ],
+          "margin": 0.06499966015625003
+        }
+      },
+      "cubes": 30,
+      "faces": 180,
+      "modelSHA256": "6f4d751a0c89478d19dc590ec42f51fa8de136dd64116fc483348837abd232db",
+      "nativePoseSHA256": "0fc131118eb6885869b286f2ccd63cdf89cf94ee3da57b729fbc4c1d149dfdcb",
+      "receipt": "PASS actual official client model: 30 cuboids, 180 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    },
+    "mindcrest_staff": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.18192291952598152,
+              0.18192296196875
+            ],
+            [
+              -0.43500007035625,
+              0.4350000095725197
+            ]
+          ],
+          "margin": 0.06499992964375001
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.263556767625,
+              0.2953023758375001
+            ],
+            [
+              -0.40387229870624997,
+              0.45047915330731264
+            ]
+          ],
+          "margin": 0.04952084669268736
+        }
+      },
+      "cubes": 18,
+      "faces": 108,
+      "modelSHA256": "74d13b5762371c347eb2834dd69487c508d5b38c798363837d0f89437564e367",
+      "nativePoseSHA256": "8a60b7091346ac64ae436044cdba535e5b9f43451d1671f586bdc229d99164ad",
+      "receipt": "PASS actual official client model: 18 cuboids, 108 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    },
+    "riverhull_shield": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.41095858654591166,
+              0.41125468460815634
+            ],
+            [
+              -0.3483719877975,
+              0.32997134234250003
+            ]
+          ],
+          "margin": 0.08874531539184366
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.4350000385509997,
+              0.4350000350715397
+            ],
+            [
+              -0.3551610931875,
+              0.35516106086875004
+            ]
+          ],
+          "margin": 0.06499996144900028
+        }
+      },
+      "cubes": 37,
+      "faces": 222,
+      "modelSHA256": "cf3978c5aea5c59e0892382ffe88cd3975c9a7806007c2561f0723a4239b095e",
+      "nativePoseSHA256": "1817871d9fd466fcb36f9678d13c0e231e5d0a1228fb18c9d587de2ed5fb7783",
+      "receipt": "PASS actual official client model: 37 cuboids, 222 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    },
+    "topknot_pendant": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.2401875,
+              0.2401875
+            ],
+            [
+              -0.40451249999999994,
+              0.40451250000000005
+            ]
+          ],
+          "margin": 0.09548749999999995
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.3402727734375,
+              0.26854153489375
+            ],
+            [
+              -0.44672706149999997,
+              0.44863084135
+            ]
+          ],
+          "margin": 0.051369158650000024
+        }
+      },
+      "cubes": 28,
+      "faces": 168,
+      "modelSHA256": "68c933e60d84d7c4056799b013d17988e2fdb9dffe698895d5037256064ba904",
+      "nativePoseSHA256": "7cf914bb6aeb1f4b57efe16caa91a973a5d30e02995b60951f6cf19807d0814f",
+      "receipt": "PASS actual official client model: 28 cuboids, 168 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    },
+    "windfeather_bow": {
+      "bounds": {
+        "fixed": {
+          "bounds": [
+            [
+              -0.1320378338927493,
+              0.13203788066781827
+            ],
+            [
+              -0.454876275,
+              0.45487627499999994
+            ]
+          ],
+          "margin": 0.045123725
+        },
+        "gui": {
+          "bounds": [
+            [
+              -0.28220340774307123,
+              0.28220341549981376
+            ],
+            [
+              -0.35536380768930126,
+              0.3553637693323462
+            ]
+          ],
+          "margin": 0.14463619231069874
+        }
+      },
+      "cubes": 67,
+      "faces": 402,
+      "modelSHA256": "c864ecacfd2f86f26c05b3997fee65234ce4673aff44b4b50f493322777721e3",
+      "nativePoseSHA256": "c5965630a54e8b592eee6c7e0c424b8e8f4d0f17de994a3a16283a0ada63817d",
+      "receipt": "PASS actual official client model: 67 cuboids, 402 exact UV faces, 7 stock display matrices",
+      "stockMatrices": 7
+    }
+  },
+  "mounted": false,
+  "nativeCarrierCount": 7,
+  "nativeCrossCarrierThresholdChecks": 10668,
+  "nativeGlobalReservations": 381,
+  "nativeInventoryRoutes": 376,
+  "nativePlayerObserved": false,
+  "nativeSignature3D": 43,
+  "nativeSignatureCubes": 1165,
+  "nativeSignatureFlat": 54,
+  "negativeCases": {
+    "changed_pixel": "exact drop native pixel bytes",
+    "invalid_angle": "JsonParseException",
+    "wrong_selector": "exact native route"
+  },
+  "officialReceipts": {
+    "inventory": "official native model parser: 43 signature 3D, 54 signature flat, 1165 cuboids, 18 tint-safe flat leather, 5 raised shields, 9 held/unallocated, 126 unchanged basic source models, 6 stock carriers, 5472 native threshold and cross-carrier fallback cases; no render or mount\nComplete native 1.21.1 inventory review: 376 exact selected routes (126 basic, 97 signature, 153 drop), 381 disjoint code/fallback reservations, 7 actual carriers, 10,668 native cross-carrier threshold/fallback checks; 153 exact drop ImageIO pixels incl 150x16 and 3x32; no mounted world/client/render",
+    "wearAtlas": "Native 1.21.1 atlas loader merged 3 sources across stock and combined candidate; 504 stock + 94 custom unique sprite IDs, 94 exact palette permutations / 192512 pixels; actual stock palette operator, ImageIO PNG decode; no native texture stitch/GPU/world/client/server",
+    "wearRegistry": "[14:48:13] [main/INFO]: [STDOUT]: Native offline frozen trim registry: 18 vanilla plus 11 custom and 10 stock materials, 38 exact validated ItemStack component round trips twice, 76 registered trim sprite path checks, 36 basic and 2 signature title-free model/dye/trim probes, 76 negative unknown pattern controls; no mounted world/server/client/network"
+  },
+  "resourcePackSHA256": "da91f66a76126befdf6fd0d93926ba17f4e635e91a4113b52869edfa15e07a0d",
+  "schema": "origins/unified-visual-v1-native-stock-review/1",
+  "serverSHA256": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "serverStarted": false,
+  "sourceAuditSHA256": {
+    "CompleteInventoryAudit.java": "445e72d6130b49858f214f10404200418d0d6ff702ea3dd4c8a5e16851103016",
+    "NativeSignatureCarrierAudit.java": "ff26bbbf82e3364245891b38b68967f4ea8aaab5e7f72f791daf73c66766d0ea"
+  },
+  "successorAuditSHA256": {
+    "CombinedWearAtlasAudit.java": "5f88b3054960a8a6992d877805f9c96c9f31a6fddd82e438f42258f3b8cba59e",
+    "CombinedWearRegistryAudit.java": "7d05f5931a7585a117e5c8bf3b54f041bf3a80b24689694f4d27bace013601a1",
+    "NightwatchPoseAudit.java": "a1d76ff39810311205d3d287e79ffd35ffd43095e19a036d647c7857e07edebb",
+    "UnifiedCompleteInventoryAudit.java": "da23a28101acc64f87857a0262703af40c3cd1140ea6bf3663a3f6b813d5ce81",
+    "UnifiedSignatureCarrierAudit.java": "8f12e92e30dc4ff2dc852791d68cfc67bf0ed1ad9e3cf842b195618c66bc30d2"
+  },
+  "trimDataSHA256": "211ad7d0309997b54c09cc9b4aac9ff2c1976ccc2744fbf9c0e5ccb1aae729e1",
+  "verifiedLibraries": 30,
+  "visualApproved": false,
+  "wearPalettePermutations": 94,
+  "wearStackProbes": 38
+}

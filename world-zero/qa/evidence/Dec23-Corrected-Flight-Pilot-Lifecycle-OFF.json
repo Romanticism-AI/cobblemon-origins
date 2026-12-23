@@ -1,0 +1,41 @@
+{
+  "claims": [
+    "same selected SQLite identity custody and permanent burns",
+    "future one-use schedule",
+    "explicit native pending/active/terminal lifecycle candidate",
+    "boot-bound control frame and untrusted replay refusal",
+    "signed removal + independent saved native-shaped entity and storage absence",
+    "no automatic restart movement rearm"
+  ],
+  "detachedCases": {
+    "journal": 3,
+    "savedNativeShapeAbsence": 1,
+    "total": 6,
+    "workerAndJavaFileTransport": 2
+  },
+  "limitations": [
+    "no actual flight lifecycle composition mounted",
+    "no authenticated player interaction",
+    "no ordinary capture battle reward or alpha approval"
+  ],
+  "nativeHostStrictJdk21Compile": "PASS actual pinned official Minecraft 1.21.1/Cobblemon 1.8.4 compile",
+  "nativeSeparateGameTest": {
+    "cases": 8,
+    "receiptSha256": "fa4d72718e17244d9a24fbf05a881d3f6190c559a1e998f1def6a272a430bb7c",
+    "scope": "stock primitive and interactivity guards, no authenticated integration"
+  },
+  "sources": {
+    "wildlife/native/renewable_population/CorrectedFlightLifecycleHost.java": "d10649e93a2b44e90fadce883e776cbf43f605262210535bc7c8973a0ee79802",
+    "wildlife/native/renewable_population/CorrectedFlightLifecyclePort.java": "fd55002a17e49456261c649c41dc349cc2d395d08da7d2cd528799efebb74c29",
+    "wildlife/native/renewable_population/CorrectedFlightLifecyclePortTest.java": "9a565949413e2a5cbd2015bbd4c6ee34fa19b68767a68a447676ebf8c13217f9",
+    "wildlife/native/renewable_population/CorrectedNativeFlightMotion.java": "8931222e29a51529ddcf1a72dcddef0a1c32df2e7791c45c37ac9ec52ce8593b",
+    "wildlife/renewable_population/corrected-flight-pilot-policy-off.json": "743f5ff0d85d161023c8fb6a860bd8b7084f9efdd19885e3233cea1734fa6dda",
+    "wildlife/renewable_population/corrected_flight_lifecycle_journal.py": "c4a092f23b8b05a30cc5f2c73c64ddbad3f1b90dfd8885dbd288316565fc3aff",
+    "wildlife/renewable_population/corrected_flight_lifecycle_worker.py": "928a7068fcc731b56e27e6bc1e944123da99df11559f3573d72911a05c74a2fd",
+    "wildlife/renewable_population/corrected_flight_saved_absence.py": "b9d09ec5ae7c2b21bf5a572fda3789dd486c2aa66eadd036e323f990bbd2f5ce",
+    "wildlife/renewable_population/test_corrected_flight_lifecycle_journal.py": "89c02f0b6ed334e1404677a5fd22b6edfd4271b8d236fe732252ded44df041a3",
+    "wildlife/renewable_population/test_corrected_flight_lifecycle_worker.py": "e0223768c0348cfa85797ebdd9a89c035ca2040d347651e114c10670d68d2823",
+    "wildlife/renewable_population/test_corrected_flight_saved_absence.py": "1c09ae30e24f8bfdcd5cae58a9c34181ef2dec25e18edec48e21a2e3f3035b69"
+  },
+  "status": "OFF candidate; not mounted or deployment repin"
+}

@@ -1,0 +1,45 @@
+{
+  "status": "OFF",
+  "scope": "actual SQLite V2 worker and detached actual native compressed same-file readback; first service fixture prior signed synthetic, no authenticated production user",
+  "nativeSignedReceiptCache": {
+    "separateKey": true,
+    "canonicalBootScoped": true,
+    "nativeThreadDenial": true,
+    "wrongBootTagReplayExpiredDenied": true,
+    "private0600Mailbox": true,
+    "consumedReceiptsDisappear": true
+  },
+  "paidRepairs": [
+    {
+      "realm": "Zapdos",
+      "part": "Stormfern Wrap",
+      "grade": 1,
+      "wearBefore": 2,
+      "wearAfter": 10,
+      "offhandDebit": 1,
+      "remainingPartCredit": 0
+    },
+    {
+      "realm": "Moltres",
+      "part": "Cistern Fitting",
+      "grade": 1,
+      "wearBefore": 1,
+      "wearAfter": 11,
+      "offhandDebit": 1,
+      "remainingPartCredit": 0
+    }
+  ],
+  "native": {
+    "actualSameFileProofs": 2,
+    "alteredInventoryDenied": true,
+    "nativeThreadReadbackDenied": true
+  },
+  "worker": "PASS; incorrect proof tag rejected, exact native save settled once, subsequent paid harvest allowed; no XP from repair",
+  "proofs": {
+    "recurring-native.log": "d9991ffc4e23425ee1d33eef126d5957e7adbc2b2b8c77faa69503ad3efcbdb1",
+    "recurring-crosswire.log": "ce4e6f6a1875c2e89505d5d29456371c544490124c98a7b8db3241d1a2cdaf7e",
+    "recurring-cache-native.log": "32cb57fd4d6b5bac328947f7331d88a91ece1bb13da362943842cd1fcd3e73dc",
+    "recurring-cache-2.txt": "367ff29565a874fcf8c7bff47f9b9a72384f8a8cf9e926ed82a7dcccdb1fb91a",
+    "recurring-cache-3.txt": "59b907e931a6e4f2cbf19afeae24be04d9c55b15a6fc95f4741d5ada1f9d6d2b"
+  }
+}

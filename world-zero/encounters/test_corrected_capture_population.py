@@ -144,11 +144,23 @@ class Test(unittest.TestCase):
      sr,st=wrap(SNAPSHOT,v,K(193));put(snapdir/(U(1)+'.snapshot'),'ORIGINS-STAGE33-CORRECTED-CAPTURE-NATIVE-SNAPSHOT-FILE-V1',dict(raw=sr.hex(),tag=st));actual.current_capture_worker_stage(auth(native_stage,nt,K(180),STAGE),t)
      return g
     g=observation(520);self.assertEqual(actual.snapshot(U(1)),host.state)
+    # Exact earned TitleCase is a different native signed source kind.
+    from corrected_capture_actor_gate import EARNED
+    profile_path=profdir/(U(1)+'.profile');origin_bytes=profile_path.read_bytes()
+    ep=dict(scope=scope,actor=X(1),session=X(3),realm="Articuno",role=1,characterLevel=3,xp=3,profileRevision=1,phase="HUNT_XP",observed=520,nativeProfileSha=H(800),playerFileSha=H(801))
+    er,et=wrap(EARNED,ep,K(191));put(profile_path,PROFILE_FILE,dict(kind="earned",raw=er.hex(),tag=et));self.assertEqual(actual._profile(U(1),520)[2],"earned");self.assertEqual(auth(*gate.issue(er,et,"earned",520),K(192),GATE)["realm"],"Articuno")
+    bad,bt=wrap(EARNED,dict(ep,realm="articuno"),K(191));put(profile_path,PROFILE_FILE,dict(kind="earned",raw=bad.hex(),tag=bt))
+    with self.assertRaises(ValueError):actual._profile(U(1),520)
+    with self.assertRaises(ValueError):gate.issue(bad,bt,"earned",520)
+    profile_path.write_bytes(origin_bytes)
     def clock_observation(boot,t,cb):
      r,k=wrap(CLOCK,dict(scope=ledger.scope,boot=boot,tick=t,callbackTick=cb),K(194));put(clockdir/'current.clock',CLOCK_FILE,dict(raw=r.hex(),tag=k))
     clock_observation(X(998),520,10)
     with self.assertRaises(ValueError):loop.control_step()
     clock_observation(X(999),520,10);self.assertEqual(loop.control_step(),2);self.assertIsNone(loop.control_step())
+    import os
+    fixture=os.environ.get("ORIGINS_CAPTURE_CONTROL_FIXTURE")
+    if fixture:Path(fixture).write_bytes((control/"current.bundle").read_bytes())
     import os,time
     os.utime(clockdir/'current.clock',ns=(time.time_ns()-20_000_000_000,time.time_ns()-20_000_000_000))
     with self.assertRaises(ValueError):loop.control_step()

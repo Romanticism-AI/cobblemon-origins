@@ -63,9 +63,37 @@ class Test(unittest.TestCase):
         b,bt=sign(PARTS['bound'],dict(v,observed=n+8),self.keys['spawn']);self.assertEqual(w.accept_bound(b,bt,n+9),v['run'])
         raw,tag=w.due('battle',v['run'],digest(b),n+9,n+12);self.assertEqual(signed(raw,tag,key(74),DUE)['sourceSha'],digest(b))
         self.assertEqual(file_worker(PARTS['bound'],b,bt,n+9)['kind'],'due')
+        report=files.poll(n+10,uid(900));self.assertEqual(report['accepted'],());self.assertTrue(report['roomFrame'].exists())
         self.j.close();self.j=self.open();self.physical=self.open_physical()
         w=SelectedGuardianWorker(self.j,self.physical,a,t,key(75),key(74),'f'*64,n,explicit=True)
         self.assertEqual(w.due('battle',v['run'],digest(b),n+10,n+12),(raw,tag))
+    def test_complete_room_control_missing_seat_refuses_and_restart_holds(self):
+        from selected_guardian_worker import SelectedGuardianWorker,GuardianFileWorker,APPROVAL as WAPP,ROOM
+        n=self.now;a,t=sign(WAPP,dict(scope=self.scope,physicalApproval=self.physical.approvalPin,dueKey=digest(key(74)),runtimeSha='f'*64,issued=n,expires=n+9999,review='explicit-corrected-guardian-worker-no-native-dispatch'),key(75))
+        def opened():return SelectedGuardianWorker(self.j,self.physical,a,t,key(75),key(74),'f'*64,n,explicit=True)
+        w=opened();boot=uid(901);root=self.path.parent/'guardian-room';root.mkdir(mode=0o700)
+        def frame(now,worker=w):
+            raw,tag=worker.room_frame(now,boot);v=signed(raw,tag,key(74),ROOM)
+            self.assertEqual((v['scope'],v['boot'],v['observed'],v['expires']),(self.scope,boot,now,now+12));return v['rows']
+        self.assertEqual(frame(n),[])
+        v,prep,seats=self.fixture(w);run=v['run'];who=seats[0][:2]
+        self.assertEqual(frame(n+6),[[*who,run,'prepared']])
+        files=GuardianFileWorker(w,root,explicit=True);dest=files.room_frame(n+6,boot)
+        wrap=json.loads(dest.read_bytes());self.assertEqual(signed(bytes.fromhex(wrap['raw']),wrap['tag'],key(74),ROOM)['rows'],[[*who,run,'prepared']])
+        self.j.db.execute('DELETE FROM selected_active_seat WHERE run=?',(run,))
+        with self.assertRaises(ValueError):w.room_frame(n+7,boot)
+        self.j.db.execute('INSERT INTO selected_active_seat VALUES(?,?,?,?)',(*seats[0],run))
+        self.j.close();self.j=self.open();self.physical=self.open_physical();w=opened()
+        self.assertEqual(frame(n+7,w),[[*who,run,'prepared']])
+        self.j.db.execute("UPDATE selected_run SET state='retired' WHERE run=?",(run,))
+        self.j.db.execute('DELETE FROM selected_active_seat WHERE run=?',(run,))
+        with self.assertRaises(ValueError):w.room_frame(n+8,boot)
+        self.j.db.execute("UPDATE selected_run SET state='prepared' WHERE run=?",(run,))
+        self.j.db.execute('INSERT INTO selected_active_seat VALUES(?,?,?,?)',(*seats[0],run))
+        q=dict(scope=self.scope,run=run,nonce=v['nonce'],seats=seats,permitSha=v['permitSha'],reason='cancelled',observed=n+8,nativeAbsenceSha='a'*64,safeOriginalSeatsSha='b'*64)
+        self.j.retire(*sign(RETIRE,q,self.keys['completion']),n+8)
+        self.assertEqual(frame(n+8,w),[])
+        with self.assertRaises(ValueError):w.room_frame(n+9,self.scope['world'])
     def test_future_schedule_reopen_and_exact_terminal(self):
         n=self.now;v,prep,seats=self.fixture();run=v['run']
         with self.assertRaises(ValueError):self.j.start_insertion(run,n+8)

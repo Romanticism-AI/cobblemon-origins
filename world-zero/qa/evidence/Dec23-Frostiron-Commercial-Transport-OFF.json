@@ -1,0 +1,46 @@
+{
+  "status": "OFF",
+  "scope": "Detached local worker/native fixture, not authenticated gameplay or production authority",
+  "evidence": {
+    "commercial-markers.log": "0a1a6a1d05196778a92582f004aea8f2ed2b2c86714416c1ac9a0f4bae4d96f9",
+    "commercial-transport-native.log": "0400f9de70a687624a56fa622d96c9e0b49911fcd78bd10845279d90c284e9e6",
+    "commercial-cache.fixture": "93c4f53f0fbfa2aab94dabe58c563228c4be78894fca78838720875fbcd0c71d",
+    "commercial-test.log": "d4c7b9f3372fadd57dcf57338f20ea0e7867d9bcf06ad2e0491fd23f11ca9902"
+  },
+  "native": {
+    "paidSameFileStockProjections": 5,
+    "nativeRegionFileMarkerGoldens": 4,
+    "cache": "PASS signed rank, boot, stale/replay, private mailbox worker only"
+  },
+  "sqlite": {
+    "suites": 6,
+    "passed": 6,
+    "independentPaidCopperWash": 20,
+    "independentPaidRefinement": 8,
+    "minerXPBefore": 100,
+    "minerXPAfter": 118,
+    "smithXPBefore": 40,
+    "smithXPAfter": 64,
+    "qualificationDirectStrikes": 9,
+    "qualifications": 3,
+    "commercialToolIssue": 1,
+    "q3Harvests": 2,
+    "q3Smelts": 1,
+    "q3Repairs": 1,
+    "restoredToolWear": 18,
+    "remainingGradeCredits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "notProven": [
+    "authenticated actor admission",
+    "loaded native actual commercial geometry and marker installation under approved keys",
+    "commercial source production runtime/cache refresh wiring",
+    "live gameplay quality"
+  ]
+}

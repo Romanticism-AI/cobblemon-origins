@@ -10,11 +10,16 @@ from native_stage33_scheduler import digest
 from test_saved_absence import root,compound,integer,long,region,ordinary
 from test_capture_save_artifact import party,pc
 class Worker(fixture.Test):
+ def test_only_signed_expired_control_frames_pruned(self):
+  n=self.now;spool=Path(self.t.name)/'prune';spool.mkdir(mode=0o700);w=FlightFileWorker(self.f,spool,sha(55),uid(45),key(62),explicit=True)
+  for i in range(12):w.frame(n+i*10)
+  keep=spool/'unrelated.receipt';keep.write_bytes(b'not a flight frame')
+  self.assertEqual(w.prune_frames(n+120),4);self.assertTrue(keep.exists());self.assertEqual(len(list(spool.glob('flight-control-*.receipt'))),8)
  def test_actual_java_port_to_sqlite_and_saved_absence(self):
   cp=os.environ.get('ORIGINS_FLIGHT_PORT_CP')
   if not cp:self.skipTest('exact JDK21 native compiled Java port not available')
   n=self.now;spool=Path(self.t.name)/'spool';spool.mkdir(mode=0o700);runtime=sha(55)
-  w=FlightFileWorker(self.f,spool,runtime,key(62),explicit=True);config=Path(self.t.name)/'fixture.json'
+  w=FlightFileWorker(self.f,spool,runtime,uid(45),key(62),explicit=True);config=Path(self.t.name)/'fixture.json'
   def call(phase,frame_time,native_time,process_time,extra=None):
    w.frame(frame_time);config.write_text(json.dumps(dict(scope=self.scope,runtime=runtime,now=native_time,**(extra or {}))))
    before={p.name for p in spool.glob('*.receipt')};r=subprocess.run(['java','-cp',cp,'origins.nativeproof.CorrectedFlightLifecyclePortTest',str(config),str(spool),phase],text=True,capture_output=True,timeout=20)

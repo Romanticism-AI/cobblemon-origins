@@ -26,6 +26,7 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
  public record Durable(String boundSha,String dueSha,String armSha,String endSha){boolean exact(Object b,Object d,Object a,Object e){return Objects.equals(boundSha,b)&&Objects.equals(dueSha,d)&&Objects.equals(armSha,a)&&Objects.equals(endSha,e);}}
  public interface Worker{
   boolean current(CorrectedOriginScope scope,String policy,long tick);
+  boolean boot(UUID boot);
   Long nextGeneration(long tick); // only one durable reviewed next generation
   boolean publish(String domain,Signed exact);
   Signed insertion(long generation,String preparedSha,long tick);
@@ -50,7 +51,7 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
  }
  private CorrectedFlightLifecycleHost(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,CorrectedNativeOwnerFence f,CorrectedWoodlandRuntimeComposition.Token t,Woodland43NativeDeploymentPrerequisite.Permit rp,Full43RuntimeCodeWitness.Witness c,CorrectedNativeSpeciesJarWitness.Witness j,CorrectedOrdinarySiteCatalog cat,Worker worker,Keys keys,CorrectedNativeFlightMotion.Route r){server=s;world=w;scope=sc;fence=f;token=t;runtimePermit=rp;code=c;jar=j;catalog=cat;this.worker=worker;this.keys=keys;route=r;}
  public static synchronized CorrectedFlightLifecycleHost candidateOnly(boolean explicit,MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,CorrectedWoodlandRuntimeComposition.Token t,Woodland43NativeDeploymentPrerequisite.Permit rp,Full43RuntimeCodeWitness.Witness c,CorrectedNativeSpeciesJarWitness.Witness jar,CorrectedOrdinarySiteCatalog cat,Worker worker,Keys keys,byte[] raw){
-  if(!explicit||s==null||w==null||f==null||t==null||rp==null||c==null||jar==null||cat==null||worker==null||keys==null||!keys.valid()||!CorrectedNativeFlightMotion.guardMounted()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!c.matches(rp)||!c.matchesActualClassOrigin(CorrectedFlightLifecycleHost.class)||!jar.matchesLoaded(cat)||cat.site(SLOT)!=null||poisoned||ACTIVE.containsKey(s)||!t.current(s,f.scope()))return null;
+  if(!explicit||s==null||w==null||f==null||t==null||rp==null||c==null||jar==null||cat==null||worker==null||keys==null||!keys.valid()||!CorrectedNativeFlightMotion.guardMounted()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!c.matches(rp)||!c.matchesActualClassOrigin(CorrectedFlightLifecycleHost.class)||!jar.matchesLoaded(cat)||cat.site(SLOT)!=null||poisoned||ACTIVE.containsKey(s)||!t.current(s,f.scope())||!worker.boot(rp.boot()))return null;
   try{
    var sc=CorrectedOriginScope.from(rp.scope());var r=CorrectedNativeFlightMotion.readExact(raw,SLOT);
    if(sc==null||!sc.exact()||!"cobblemon:spearow".equals(r.species())||r.level()!=2||r.fixture()||r.hover()||!worker.current(sc,POLICY,w.method_8510()))return null;
@@ -62,7 +63,7 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
    var h=new CorrectedFlightLifecycleHost(s,w,sc,f,t,rp,c,jar,cat,worker,keys,r);ACTIVE.put(s,h);return h;
   }catch(RuntimeException|LinkageError denied){return null;}
  }
- private boolean current(long now){return !closed&&ACTIVE.get(server)==this&&server.method_18854()&&world.method_8510()==now&&CorrectedNativeFlightMotion.guardMounted()&&token.current(server,fence.scope())&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&code.matches(runtimePermit)&&jar.matchesLoaded(catalog)&&worker.current(scope,POLICY,now);}
+ private boolean current(long now){return !closed&&ACTIVE.get(server)==this&&server.method_18854()&&world.method_8510()==now&&CorrectedNativeFlightMotion.guardMounted()&&token.current(server,fence.scope())&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&code.matches(runtimePermit)&&jar.matchesLoaded(catalog)&&worker.boot(runtimePermit.boot())&&worker.current(scope,POLICY,now);}
  private static String hex(UUID x){return FiftyRegionalAdmission.hex(x);}
  private static String hash(Signed x){return CorrectedNativeFlightMotion.sha(x.raw());}
  private static byte[] canonical(String domain,Map<String,Object> v){return CorrectedCaptureBallFingerprint.canonical(new GsonBuilder().serializeNulls().create().toJsonTree(List.of(domain,v))).getBytes(StandardCharsets.US_ASCII);}
@@ -78,6 +79,15 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
  private static List<Long> point(PokemonEntity e){return List.of(Math.round(e.method_23317()*1000),Math.round(e.method_23318()*1000),Math.round(e.method_23321()*1000));}
  private static final List<Long> START=List.of(933500L,70000L,569500L);
  private boolean exactStart(PokemonEntity e){var p=route.points().getFirst();return p.distance(new CorrectedNativeFlightMotion.Point(e.method_23317(),e.method_23318(),e.method_23321()))<=CorrectedNativeFlightMotion.EPS;}
+ private boolean preparedShape(PokemonEntity e){
+  if(e==null||!exactStart(e)||e.method_37908()!=world||e.method_31481()||!e.method_5805()||e.field_5960||!e.canFly()||e.hasRider()||!e.method_5685().isEmpty()||e.isBattling()||e.getBattleId()!=null||e.isBattleClone()||!e.isUncatchable())return false;
+  var p=e.getPokemon();if(p==null||p.getUuid().equals(e.method_5667())||p.getOwnerUUID()!=null||p.isPlayerOwned()||p.isNPCOwned()||p.getOriginalTrainer()!=null||p.getOriginalTrainerType()!=OriginalTrainerType.NONE||p.getStoreCoordinates().get()!=null||!p.isUncatchable()||p.isAlpha()||p.getShiny()||Float.compare(p.getScaleModifier(),1f)!=0||p.isBattleClone()||p.getSpecies()==null||!route.species().equals(p.getSpecies().getResourceIdentifier().toString())||p.getLevel()!=route.level()||p.getForm()!=p.getSpecies().getStandardForm()||p.getCurrentHealth()<=0||!e.getBehaviour().getMoving().getWalk().getCanWalk()||e.getBehaviour().getMoving().getWalk().getAvoidsLand())return false;
+  var box=e.method_5829();if(box.field_1320-box.field_1323>route.width()+.001||box.field_1324-box.field_1321>route.width()+.001||box.field_1325-box.field_1322>route.height()+.001)return false;
+  var pt=route.points().getFirst();var pos=new class_2338((int)Math.floor(pt.x()),(int)Math.floor(pt.y())-1,(int)Math.floor(pt.z()));if(!world.method_8398().method_12123(pos.method_10263()>>4,pos.method_10260()>>4))return false;
+  var floor=world.method_8320(pos);if(!route.support().equals(class_7923.field_41175.method_10221(floor.method_26204()).toString())||!floor.method_26227().method_15769()||!CorrectedNativeFlightMotion.realAir(world,route.air()))return false;
+  var m=route.width()/2+.12;var envelope=new class_238(pt.x()-m,pt.y(),pt.z()-m,pt.x()+m,pt.y()+route.height()+.12,pt.z()+m);
+  return world.method_8587(e,envelope)&&world.method_8333(e,envelope,z->z instanceof class_1309&&z.method_5805()).isEmpty();
+ }
  private boolean unique(PokemonEntity e,boolean present){int seen=0,count=0;UUID eid=e.method_5667(),pid=e.getPokemon().getUuid();for(var w:server.method_3738())for(var x:w.method_27909()){
    if(++count>8192)return false;if(x==e){if(!present||++seen>1)return false;continue;}
    if(x.method_5667().equals(eid)||x.method_5667().equals(pid))return false;
@@ -89,7 +99,7 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
   var gen=worker.nextGeneration(now);if(gen==null||gen<1)return;
   var props=new PokemonProperties();props.setSpecies(route.species());props.setLevel(route.level());props.setAlpha(false);props.setShiny(false);props.setScaleModifier(1f);props.setOriginalTrainerType(OriginalTrainerType.NONE);props.setCustomProperties(List.of(UncatchableProperty.INSTANCE.uncatchable()));
   var e=props.createEntity(world,null);var pt=route.points().getFirst();e.method_5977(true);e.method_5814(pt.x(),pt.y(),pt.z());UncatchableProperty.INSTANCE.uncatchable().apply(e);
-  if(!exactStart(e)||!unique(e,false)||!CorrectedNativeFlightMotion.realAir(world,route.air())||!e.isUncatchable())return;
+  if(!preparedShape(e)||!unique(e,false))return;
   var doc=base(gen,e);doc.put("species",route.species());doc.put("level",route.level());doc.put("positionMilli",START);doc.put("originalUnowned",true);doc.put("markerPresent",false);doc.put("observed",now);
   var signed=sign(PREPARED,doc,keys.prepared());var p=new Pending(gen,now,e,signed);pending=p;
   if(!worker.publish(PREPARED,signed))quarantine(p);
@@ -98,7 +108,7 @@ public final class CorrectedFlightLifecycleHost implements AutoCloseable{
   var permit=worker.insertion(p.generation,hash(p.prepared),now);var j=json(permit,INSERT);var issued=exactLong(j,"issued");var expires=exactLong(j,"expires");
   if(issued==null||expires==null)return;
   var d=base(p);d.put("preparedSha",hash(p.prepared));d.put("issued",issued);d.put("expires",expires);d.put("insertOnce",true);
-  if(issued<p.created||issued>now||expires!=issued+20||now>expires||!match(permit,INSERT,d)||!unique(p.e,false)||!exactStart(p.e)||!CorrectedNativeFlightMotion.realAir(world,route.air())||!p.e.method_5780(CorrectedNativeFlightMotion.PENDING_MARKER)){quarantine(p);return;}
+  if(issued<p.created||issued>now||expires!=issued+20||now>expires||!match(permit,INSERT,d)||!unique(p.e,false)||!preparedShape(p.e)||!p.e.method_5780(CorrectedNativeFlightMotion.PENDING_MARKER)){quarantine(p);return;}
   p.insertSha=hash(permit);p.insertExpires=expires;p.phase=Phase.INSERTED;p.inserted=now;loading=p.e;loadSeen=false;duplicate=false;
   boolean inserted;try{inserted=world.method_18768(p.e);}finally{loading=null;}
   if(!inserted||!loadSeen||duplicate||world.method_14190(p.nativeEntity)!=p.e||!unique(p.e,true)){quarantine(p);}

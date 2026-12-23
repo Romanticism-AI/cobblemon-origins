@@ -245,6 +245,7 @@ class StarterAdapters:
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return self.commercial.marker(p,t,tick)
   raise ValueError('foreign native receipt')
  def receipt_key(self,p):
+  if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return None if self.commercial is None else self.commercial.key
   return {'TOOL_ISSUE':self.issue.key,'HARVEST':self.harvest.native_key,'STARTER_REPAIR_CRAFT':None if self.kit is None else self.kit.key,'TOOL_REPAIR_CRAFT':None if self.recurring is None else self.recurring.craft_key,'TOOL_REPAIR_USE':None if self.recurring is None else self.recurring.repair_key,'FROSTIRON_BRACE':None if self.brace is None else self.brace.key,'FOOD_HARVEST':None if self.food is None else self.food.key,'COOK':None if self.cook is None else self.cook.key,'ALCHEMY':None if self.alchemy is None else self.alchemy.key,'ALCHEMY_USE':None if self.salve is None else self.salve.key,'WORKSHOP':None if self.workshop is None else self.workshop.key}[p.lane]
  def recover(self,p,r,raw,tag):
   if p.lane=='WORKSHOP':return self.workshop.recover(p,r,raw,tag)

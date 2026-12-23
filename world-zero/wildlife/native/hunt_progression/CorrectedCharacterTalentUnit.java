@@ -67,6 +67,14 @@ public final class CorrectedCharacterTalentUnit implements CorrectedWoodlandRunt
   boolean exact=write==null?(fence.reservedExact(p,plan)||fence.startedExactUnclaimed(p,plan)):(write.plan().equals(plan)&&fence.stillFrozen(write));
   return exact?host.exactProfile(w,p):null;
  }
+ public origins.nativeproof.CorrectedCaptureActorGate.Profile retainedCaptureBinding(class_3218 w,class_3222 p,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(w!=world||plan==null||!"CAPTURE_STOCK".equals(plan.lane())||token==null||!activated(token)||!(host instanceof CorrectedTalentHost nativeHost))return null;
+  return Stage33RetainedCaptureProfile.observe(server,w,p,tick,fence,plan,write,nativeHost::retainedCaptureState);
+ }
+ public origins.nativeproof.CorrectedCaptureActorGate.Profile retainedGearBinding(class_3218 w,class_3222 p,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(w!=world||plan==null||!"GEAR".equals(plan.lane())||token==null||!activated(token)||!(host instanceof CorrectedTalentHost nativeHost))return null;
+  return Stage33RetainedCaptureProfile.observe(server,w,p,tick,fence,plan,write,nativeHost::retainedCaptureState);
+ }
  public record EarnedBinding(Stage33ClassProfileView profile,Object session,Object life,Object combatProfile,Object room){}
  public EarnedBinding earnedBinding(class_3218 w,class_3222 p,int tick){
   return w==world&&token!=null&&activated(token)&&host instanceof CorrectedTalentHost nativeHost?nativeHost.earnedBinding(w,p,tick):null;

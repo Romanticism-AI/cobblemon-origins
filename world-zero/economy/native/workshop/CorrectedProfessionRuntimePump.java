@@ -47,8 +47,10 @@ final class CorrectedProfessionRuntimePump implements AutoCloseable {
  }
  /** Call only from independently reviewed actual issue court interaction;
   * source transport re-observes origin profile, physical court and inventory. */
- boolean commercialBench(class_3222 p,String action,int grade){return actual(p)&&Set.of("issue","smelt","repair","recovery").contains(action)&&start(p,transport.commercialRequest(world,p,null,action,grade));}
- boolean workshopCourt(class_3222 p,String recipe,int grade){return actual(p)&&start(p,transport.workshopRequest(world,p,recipe,grade));}
+ boolean recurringRepair(class_3222 p,boolean craft,int grade,boolean residual){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.repairRequest(world,p,craft?"TOOL_REPAIR_CRAFT":"TOOL_REPAIR_USE",grade,residual));}
+ boolean firstRepairKit(class_3222 p){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.repairRequest(world,p,"STARTER_REPAIR_CRAFT",0,false));}
+ boolean commercialBench(class_3222 p,String action,int grade){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&Set.of("issue","smelt","repair","recovery").contains(action)&&start(p,transport.commercialRequest(world,p,null,action,grade));}
+ boolean workshopCourt(class_3222 p,String recipe,int grade){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.workshopRequest(world,p,recipe,grade));}
  boolean issueCourt(class_3222 p){return actual(p)&&start(p,transport.issueRequest(world,p));}
  /** Call from actual marker attack observer or end tick. Transport checks
   * the stock InteractionEntity attack record's exact actor and saved tick. */

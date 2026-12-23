@@ -1,0 +1,734 @@
+{
+  "actualNativeParserPending": false,
+  "changes": [
+    {
+      "assets": [
+        {
+          "candidateSHA256": "f113c85d74e806f0b68a0e72ebd7172a76090505fc6f774c89cd0b108a380a12",
+          "path": "assets/origins_drop/textures/item/drop_f023_frost_silk.png",
+          "priorSHA256": "3fff5aa4b1e7052f25803e8cba3cb568184d0a810a576d68ff7c07059fef13bd"
+        }
+      ],
+      "identity": "origins:drop_f023_frost_silk",
+      "kind": "drop_sprite",
+      "reason": "Flattened woven hank wrapped at center; icy split loose ends instead of an unknotted single loop.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "47b7e2c548312bfef0d60807e4b44186dc6d4aa9ff8911e3e5e095e433bcf320",
+          "path": "assets/origins_drop/textures/item/drop_f028_scentstone_nodule.png",
+          "priorSHA256": "ecbde3c8d2f7f48337eddd8319df2d4df2d9e5e0344b251e110ccd2ea2e1cecf"
+        }
+      ],
+      "identity": "origins:drop_f028_scentstone_nodule",
+      "kind": "drop_sprite",
+      "reason": "Irregular fractured mineral with three recessed warm scent pores; no circular coin silhouette.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "5361650cb7afe20ab2d3997fcaa8ba58dccfcfed82b92e36d41d93f629cd4e75",
+          "path": "assets/origins_drop/textures/item/drop_f030_cloudglass_needle.png",
+          "priorSHA256": "b2e53a26a6c6e26d13eb2f119c29bfa2f5a0a8145693a47ae4c61e8b2d165af8"
+        }
+      ],
+      "identity": "origins:drop_f030_cloudglass_needle",
+      "kind": "drop_sprite",
+      "reason": "Faceted translucent icy needle, split aperture in wide tail and taper to one glinting point.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "cd6cedb4268ddc1d93d414a089ee3adf9b44bf9c89746b1182a08104ddcc603a",
+          "path": "assets/origins_drop/textures/item/drop_f033_magnetite_scale.png",
+          "priorSHA256": "5b64ec7b5c36d90e9bd15241a0da3b5665ae4f16ee95f3c93c3102361960575d"
+        }
+      ],
+      "identity": "origins:drop_f033_magnetite_scale",
+      "kind": "drop_sprite",
+      "reason": "Chipped hard blue steel plate with two polished ribs, dark oxide fracture and edge rivulet.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "564c30b0d5b7cdf09eb666fbb66fcba8f3f3392855ae1e94a481ad7fe0838876",
+          "path": "assets/origins_drop/textures/item/drop_f044_tacking_silk.png",
+          "priorSHA256": "b10068c7f51cab082433773716e7f646e02b218f59686c15a313eb6a39b517f4"
+        }
+      ],
+      "identity": "origins:drop_f044_tacking_silk",
+      "kind": "drop_sprite",
+      "reason": "A sticky joltik web fragment: angular crossing threads, two distinct open gaps and one pale adhesive bead.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "93dd10d11a47be135e245aadcb983af277fed29ebb25d3c5a74d4fe4a52b001a",
+          "path": "assets/origins_drop/textures/item/drop_f048_coiled_fleece.png",
+          "priorSHA256": "90a3bb33822be34ed7a1a688794e69251cbf715af6ac0bea7895c644eeca81a2"
+        }
+      ],
+      "identity": "origins:drop_f048_coiled_fleece",
+      "kind": "drop_sprite",
+      "reason": "Irregular tuft with visibly coiled wool strands and curled lower tail; not flat felt.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "d4cd666473573fc0444ffb0bce25a66f96cbe356fa0330bf64daae2e1514829c",
+          "path": "assets/origins_drop/textures/item/drop_f053_canopy_barb.png",
+          "priorSHA256": "0b71060f30ef770c4e04d66e827e8821cdcd63ac7ecedf635a6049d50226d200"
+        }
+      ],
+      "identity": "origins:drop_f053_canopy_barb",
+      "kind": "drop_sprite",
+      "reason": "Rowlet canopy thorn with green outer husk and exposed tan woody bent hook; no straight lance shape.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "8344b84fe6d05e4e836832beb2200038bccc5bc67242c141e5973f89599b39e8",
+          "path": "assets/origins_drop/textures/item/drop_f054_chitin_shaving.png",
+          "priorSHA256": "f89229a2cf35efcb8d0455eed08b870360d2cfc113ed3b538c36c1388e265485"
+        }
+      ],
+      "identity": "origins:drop_f054_chitin_shaving",
+      "kind": "drop_sprite",
+      "reason": "Bent Scyther armor shaving with broad iridescent pale outer facet and dark ribbed broken inner edge.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "e9235300cb370ba8e1a931fd5c13b87b8c2ba853934c7b5073eaffee8c2ccbce",
+          "path": "assets/origins_drop/textures/item/drop_f054_shear_serration.png",
+          "priorSHA256": "9d70be537509aec765c96410c56fa92ef6f4c35067c9a0588eaa62eb7c60df52"
+        }
+      ],
+      "identity": "origins:drop_f054_shear_serration",
+      "kind": "drop_sprite",
+      "reason": "Rigid chitin saw edge three wide, angular serrations and straight pale beveled spine.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "a0ca7612e11e34ee5744e2cdd86e974fe71d9f0fbe53d185dff0061414d93a00",
+          "path": "assets/origins_drop/textures/item/drop_f055_dewspun_cord.png",
+          "priorSHA256": "4d29851b57e86410a38efa78e1037ea32f66f7051d6ced2545309852062d19e4"
+        }
+      ],
+      "identity": "origins:drop_f055_dewspun_cord",
+      "kind": "drop_sprite",
+      "reason": "Knotted vine cord in an open figure-eight, with one pale dew bead embedded at its lower tail.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "3a5ea30c168fad2164bf09be613ea59018f45795eb603f392a0aa2c62f126990",
+          "path": "assets/origins_drop/textures/item/drop_f056_conductive_tuft.png",
+          "priorSHA256": "6f2cde4e976c8c7bae416e0c228cf4a53926eabb0c3fbc1ed6865c6076f4bfee"
+        }
+      ],
+      "identity": "origins:drop_f056_conductive_tuft",
+      "kind": "drop_sprite",
+      "reason": "Forked midnight-blue Shinx fur with a bright yellow central charged strand and two blue frayed tips.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "6d3505d8b14440a4fecff79bc9598a6a8794cd7c43b7aec4429efcd6f510632a",
+          "path": "assets/origins_drop/textures/item/drop_f057_gill_pulp.png",
+          "priorSHA256": "1175be35d9b1d6115355080e3b1d82fa7a5b3522fd557a0a967486a49bcca356"
+        }
+      ],
+      "identity": "origins:drop_f057_gill_pulp",
+      "kind": "drop_sprite",
+      "reason": "Opened fan of folded mushroom gills, ribbed underside and cream scalloped edges, not heart-shaped.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "9de0b894e2d700df87eeb0bdce86c4bb503439774545ca2cb7c15e2ee971bb82",
+          "path": "assets/origins_drop/textures/item/drop_f059_scree_quill.png",
+          "priorSHA256": "7fcf3367f285faa372858de8a138e54cc0f9109cec98da807c3d49dfe6fdb6c3"
+        }
+      ],
+      "identity": "origins:drop_f059_scree_quill",
+      "kind": "drop_sprite",
+      "reason": "Spearow feather with broad cream vane, asymmetric stepped tip and graphite feather shaft.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "a18592fa70a371032dbfb3c59e33f527606013f2a675896c1e25fd796e9e9b15",
+          "path": "assets/origins_drop/textures/item/drop_f059_serrate_barb.png",
+          "priorSHA256": "183769358974c40fc03c50960f90c49cb080df811bab67ad3288919a4004a8b4"
+        }
+      ],
+      "identity": "origins:drop_f059_serrate_barb",
+      "kind": "drop_sprite",
+      "reason": "Curved, rigid rust-brown barb; hooked point, uneven dark teeth and a pale keratin spine.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "728993c304361fc33cbfe70b3b451ce634fa416637a4696514ea0fd3d1789c16",
+          "path": "assets/origins_drop/textures/item/drop_f060_crimson_barb.png",
+          "priorSHA256": "93d74807566cf4d91515bbb4e9fc803ac64c41b803d839377898f362d02482a1"
+        }
+      ],
+      "identity": "origins:drop_f060_crimson_barb",
+      "kind": "drop_sprite",
+      "reason": "Long hooked crimson thorn with oblique shaft, broad serration and two separate angled teeth.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "3597b231d79b925d38afa991df6770cdf2866f9fe7eca5038c0bc258b7aa43b3",
+          "path": "assets/origins_drop/textures/item/drop_f060_fork_quill.png",
+          "priorSHA256": "f5f8a469eedd28021ac270843c43c7fa8977d0dc4139c2025fa7b2f51273a2dd"
+        }
+      ],
+      "identity": "origins:drop_f060_fork_quill",
+      "kind": "drop_sprite",
+      "reason": "Two separated rose-colored feather tines meet at a short darker shaft; bifurcation visible at inventory scale.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "f70f947f0b5a62774f2a92f843b6dead176afc6ca7d70f24817d10564ac5cb04",
+          "path": "assets/origins_drop/textures/item/drop_f069_scree_chip.png",
+          "priorSHA256": "89390d3ef84dcf6ec1b1def7384a04425af0a8c16b67197674885e44061944da"
+        }
+      ],
+      "identity": "origins:drop_f069_scree_chip",
+      "kind": "drop_sprite",
+      "reason": "Thin angular layered flake of sandstone with pale upper plane and dark broken underside.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "430fff78f1150829eac5eabe03521463ceabae74c54f298fd3e0bbba488a4955",
+          "path": "assets/origins_drop/textures/item/drop_f073_scentglass_lens.png",
+          "priorSHA256": "f88f4554ae5932a0fed0e3a750dd4a4f3408e3fb309dd17e824829d9c74a75ff"
+        }
+      ],
+      "identity": "origins:drop_f073_scentglass_lens",
+      "kind": "drop_sprite",
+      "reason": "Oblique amber optical lens, distinct copper rim, specular light on glass and shaped mounting lip.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "5963748dc62a4e45b7d4d185404c319d11efc4d62723c957cd8935fb0d5bf847",
+          "path": "assets/origins_drop/textures/item/drop_f073_warm_fur.png",
+          "priorSHA256": "9710f0cf73836e6a9181b263b868b907cb94b270506842af101499b0b284517e"
+        }
+      ],
+      "identity": "origins:drop_f073_warm_fur",
+      "kind": "drop_sprite",
+      "reason": "Growlithe torn shaggy orange pelt with an exposed dark stripe and three ragged soft fringes.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "36cc7ab51f11f88540d13aa3fb3c7865bf19977d6046e48b8076dd086b8cd80c",
+          "path": "assets/origins_drop/textures/item/drop_f074_softfelt_tuft.png",
+          "priorSHA256": "96f12c162689157a9b9a036f4db0862df5d89b72daed6ad9fb24f0d27cef3bad"
+        }
+      ],
+      "identity": "origins:drop_f074_softfelt_tuft",
+      "kind": "drop_sprite",
+      "reason": "Happiny soft tuft with cream clustered lobes, pale rose core and soft curved lower edge.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "a6efc2da61c176a9da1fa5b8567ce216835793a1acf601d66446c28298393468",
+          "path": "assets/origins_drop/textures/item/drop_f075_hollow_hornstone.png",
+          "priorSHA256": "c9465fa91c04cf02a64cbc621b5232cd5fa156559a26f0eb9b487559b226a192"
+        }
+      ],
+      "identity": "origins:drop_f075_hollow_hornstone",
+      "kind": "drop_sprite",
+      "reason": "Obsidian-like fossil horn: chipped bone rim, visible hollow dark throat, taper curling right.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "c5b6c6f9bb69feffcf9fc20409d847b004549283738e9252e201289df2a904a2",
+          "path": "assets/origins_drop/textures/item/drop_f076_scree_meal.png",
+          "priorSHA256": "49cbf4c3f74d80a3f0ce7bc48802355389b6254769aef65d9bc639f3f533a641"
+        }
+      ],
+      "identity": "origins:drop_f076_scree_meal",
+      "kind": "drop_sprite",
+      "reason": "Low rough mound of crushed pale grit with visible chunky grains rather than one round nugget.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "ccb0ed04b57bae78e6f15525e7bfb876f2a4c0d56ae47e58e28f6f5625d5713d",
+          "path": "assets/origins_drop/textures/item/drop_f078_magma_nodule.png",
+          "priorSHA256": "403b87e188621708f0c318bbf80ec4775445352b1a1df56e89e818469f5b562f"
+        }
+      ],
+      "identity": "origins:drop_f078_magma_nodule",
+      "kind": "drop_sprite",
+      "reason": "Heavy asymmetric basalt rind interrupted by bright magma fissure; red glow belongs inside the mineral.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "0f9d848fda305bfe961b869af3fe166cccd07fbc2d5b395d3ae238c0b1ba87b9",
+          "path": "assets/origins_drop/textures/item/drop_f086_counterglow_wick.png",
+          "priorSHA256": "c6abd66802017dc5dd4e05c5f88d64123f74dd9d51c4f90b1677b5aade198c56"
+        }
+      ],
+      "identity": "origins:drop_f086_counterglow_wick",
+      "kind": "drop_sprite",
+      "reason": "Short dark wax column with red ember crater, single curved blue inner flame and amber outer tongue.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "4943b49163782b3ebb36e3aed1f23d6ce473759c708d5fac81dd8b315054bf0b",
+          "path": "assets/origins_drop/textures/item/drop_f087_spore_fiber.png",
+          "priorSHA256": "5f39e39f0856c892139524a77bf8ba96521ab9289656f18a4b65974c1f5c3564"
+        }
+      ],
+      "identity": "origins:drop_f087_spore_fiber",
+      "kind": "drop_sprite",
+      "reason": "Branched paras root fibers carrying two red fungal buds; soft pale root ends and visible separations.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "f43ed44b270f9510ea2baa8c66572f77399be7ee5e48b178c52f5a77fcbb65ac",
+          "path": "assets/origins_drop/textures/item/drop_f089_fault_eyelet.png",
+          "priorSHA256": "45b03f6d5ca7c116cb042f81fab5939e13a3531a07b77c48fde7259641250c5b"
+        }
+      ],
+      "identity": "origins:drop_f089_fault_eyelet",
+      "kind": "drop_sprite",
+      "reason": "Cut mineral hoop with asymmetric fracture, broad jagged open socket and offset bottom plane.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "55b5a835c89ac8c23ef141f5a91d1908fd4e7207f5192b6fe0b1505e04901c0b",
+          "path": "assets/origins_drop/textures/item/drop_f090_boreweight.png",
+          "priorSHA256": "f03fa47e1237287eec4604c6745627bd01d799c25fa89abd278ac2fa98d9f06d"
+        }
+      ],
+      "identity": "origins:drop_f090_boreweight",
+      "kind": "drop_sprite",
+      "reason": "Chunky solid plumb bob with small hollow suspension eye and sharply faceted lower point.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "013247a1533da694aa2d4e8a7c3bc4f0e9f75111633ea5ed86d50f829f8bd107",
+          "path": "assets/origins_drop/textures/item/drop_shared_dune_fiber.png",
+          "priorSHA256": "9c2f46addff7623bb3204acaffa3bec46862549c6a66c087222cc204e5afeb50"
+        }
+      ],
+      "identity": "origins:drop_shared_dune_fiber",
+      "kind": "drop_sprite",
+      "reason": "Dry sandy roots in three forked straw ends, gathered into a low golden knot.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "221e234a956bd1be650df03dc2c2ada88d12bc8c2c538f67fd24b9090bd0644d",
+          "path": "assets/origins_drop/textures/item/drop_shared_grainstone.png",
+          "priorSHA256": "152f9c3928b6b0d349beeae86b10b25d635ae7dc12d7287eca7df2e1c085f8fc"
+        }
+      ],
+      "identity": "origins:drop_shared_grainstone",
+      "kind": "drop_sprite",
+      "reason": "Layered ochre sediment chip, distinctive parallel bands on flat broad upper plane.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "3c8440fd408f18e5b19b35402f28fd039512bfb58d0b304a731249b90a74193d",
+          "path": "assets/origins_drop/textures/item/drop_shared_heat_treated_fiber.png",
+          "priorSHA256": "3a3eed1968719c70b6996d6193499c5acc26e3a801b0731f595d35484a019b79"
+        }
+      ],
+      "identity": "origins:drop_shared_heat_treated_fiber",
+      "kind": "drop_sprite",
+      "reason": "Soot-dark twisted strands with warm ember seams and two scalloped curls at the base.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "d4992b4b2f4abd9624a84d6b1d971fc16abb571517e354fa91f0b32b79d24d7c",
+          "path": "assets/origins_drop/textures/item/drop_shared_rock_fragment.png",
+          "priorSHA256": "5c3a1d838bb7cbe372602f032480977872f51bdd5ddaed68f849ff3bdc66dcb5"
+        }
+      ],
+      "identity": "origins:drop_shared_rock_fragment",
+      "kind": "drop_sprite",
+      "reason": "Ragged slate rock fragment with three planar facets, irregular silhouette and low dark edge.",
+      "source": "drop_overlay"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "dd7aa5ffaeaa87da0c9a2bb70fa356f37289703eef43543ec41301d0405cd002",
+          "path": "assets/origins_signature_design/textures/item/f046/quarry_knuckles.png",
+          "priorSHA256": "3c03b6c15e3b6a2668201c37092e65ffec719649dba139c826cc6e75ab767c61"
+        }
+      ],
+      "identity": "origins_signature:f046/quarry_knuckles",
+      "kind": "signature_icon",
+      "reason": "Two rectangular beveled slate forearm slabs with visible wraps, not an unrecognizable coin.",
+      "source": "signature_icons"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "ba2ee50fa9998bac5525a7e483de5d142c60c907cd4e58650edb4afd0b0989e6",
+          "path": "assets/origins_signature_design/textures/item/f051/pulsebound_wraps.png",
+          "priorSHA256": "59afd1f76c544fe1be8ee9b142d4a81d5911acbdaa9ee27033709440e3f6f475"
+        }
+      ],
+      "identity": "origins_signature:f051/pulsebound_wraps",
+      "kind": "signature_icon",
+      "reason": "Closed wrapped gray fist, stepped knuckle ridge and distinct cyan pulse seam; no boxing glove silhouette.",
+      "source": "signature_icons"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "bb8d72ad92c373e817215cef4f7168e0cab11693fffbb0c197a9b105b4c726cf",
+          "path": "assets/origins_signature_design/textures/item/f058/mitosis_lens.png",
+          "priorSHA256": "b17d56b12f928804cc98aab9723eaced5d7efd649ca4777b7b664ba83c8d8cdd"
+        }
+      ],
+      "identity": "origins_signature:f058/mitosis_lens",
+      "kind": "signature_icon",
+      "reason": "One green capsule between two visibly open iron rings, short wrapped handle; not goggles.",
+      "source": "signature_icons"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "2d008c1761189e3ce258188b7730811901674700f13eb04a015e5cd23bdd3869",
+          "path": "assets/origins_signature_design/textures/item/f069/hewn_shelter.png",
+          "priorSHA256": "d8818ac239d71ffaaedc86541537d30ad54782ec6e567c6e52dcb5565448d538"
+        }
+      ],
+      "identity": "origins_signature:f069/hewn_shelter",
+      "kind": "signature_icon",
+      "reason": "Basalt masonry courses, exposed warm board edge, true rectangular center hand opening.",
+      "source": "signature_icons"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "caffaf2d9305026bbb42825b0f8375e74f74e3ad741c7813adda3ec6402e9bd0",
+          "path": "assets/origins_signature_design/textures/item/f085/surveyors_jaw.png",
+          "priorSHA256": "2d03d19fd3dbffcfd34228f343c1446fba0cf790c32b860c3e32b55461713b73"
+        }
+      ],
+      "identity": "origins_signature:f085/surveyors_jaw",
+      "kind": "signature_icon",
+      "reason": "Two mechanical jaws holding a square survey stake; no pill/pet silhouette.",
+      "source": "signature_icons"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "b138a5f4977b4a2986022f86756095f70affe8419ffba3fd61efbd43bd838dc5",
+          "path": "assets/origins_signature_design/textures/item/f054/mantid_sickles.png",
+          "priorSHA256": "e7230aac666a3dd1b7004f864c7b3af95357f6f6a79586b2f9907575bf95b13e"
+        }
+      ],
+      "identity": "origins_signature:f054/mantid_sickles",
+      "kind": "signature_icon",
+      "reason": "Full-height two distinct mirrored curved chitin sickles; larger clear silhouettes at native slot scale; no false dual-wield selector.",
+      "source": "mantid"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "c864ecacfd2f86f26c05b3997fee65234ce4673aff44b4b50f493322777721e3",
+          "path": "assets/origins_signature_design/models/item/f004/windfeather_bow.json",
+          "priorSHA256": "993f92f05a78b32332a3ac6504d1b4af24ffb2ae684c16d26a4295c26dc9aca6"
+        },
+        {
+          "candidateSHA256": "d90b33a14948ca97a35f355a006d89793fc635df8562e186d48a3ff7ba1d1e3f",
+          "path": "assets/origins_signature_design/textures/item/f004/windfeather_bow_atlas.png",
+          "priorSHA256": null
+        }
+      ],
+      "identity": "origins_signature:f004/windfeather_bow",
+      "kind": "signature_3d_model",
+      "reason": "Static neutral-carrier idle bow; no draw predicate, stock charge or invented title. Original reference icon retained.",
+      "source": "windfeather"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "72bc304dc365ba96884388cee7efaf35eefc18b936367f88c1208ab6d43d62bc",
+          "path": "assets/origins_signature_design/models/item/f047/bipolar_fork.json",
+          "priorSHA256": "e581dffb1ec0d0c02d07580fe8a64b33a1bf7a850a5ad407828ba0902dea6f60"
+        },
+        {
+          "candidateSHA256": "929a8e1a7ba9b57d414630c733674d75bb5b67583d15a47c27127e27246d3e7c",
+          "path": "assets/origins_signature_design/textures/item/f047/bipolar_fork_atlas.png",
+          "priorSHA256": "edb0397361e4cb5216172167eeab600b8b6d342ec56d74994fc1b13fd9433504"
+        }
+      ],
+      "identity": "origins_signature:f047/bipolar_fork",
+      "kind": "signature_3d_model",
+      "reason": "Curved twin-pole focus with real aperture and centered native stock poses.",
+      "source": "bipolar"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "6f4d751a0c89478d19dc590ec42f51fa8de136dd64116fc483348837abd232db",
+          "path": "assets/origins_signature_design/models/item/f001/boulder_mace.json",
+          "priorSHA256": "51c7df6bd9068e521fefbe771e71a418231353b126c165132cb57310e8192411"
+        }
+      ],
+      "identity": "origins_signature:f001/boulder_mace",
+      "kind": "display_pose",
+      "reason": "Recenter and narrow margin on fixed, gui only. Shield blocking sibling unchanged.",
+      "source": "pose"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "68c933e60d84d7c4056799b013d17988e2fdb9dffe698895d5037256064ba904",
+          "path": "assets/origins_signature_design/models/item/f002/topknot_pendant.json",
+          "priorSHA256": "4cb7328b8c2140edb9d2e80a0efdc316cc41f3e4aaf5643b1d44b8c0f2fb67cf"
+        }
+      ],
+      "identity": "origins_signature:f002/topknot_pendant",
+      "kind": "display_pose",
+      "reason": "Recenter and narrow margin on fixed only. Shield blocking sibling unchanged.",
+      "source": "pose"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "74d13b5762371c347eb2834dd69487c508d5b38c798363837d0f89437564e367",
+          "path": "assets/origins_signature_design/models/item/f005/mindcrest_staff.json",
+          "priorSHA256": "d805dcc5d171886a35fd4f547596c3937961a9c0f6597a2fec39c3edbf27bf7b"
+        }
+      ],
+      "identity": "origins_signature:f005/mindcrest_staff",
+      "kind": "display_pose",
+      "reason": "Recenter and narrow margin on fixed only. Shield blocking sibling unchanged.",
+      "source": "pose"
+    },
+    {
+      "assets": [
+        {
+          "candidateSHA256": "cf3978c5aea5c59e0892382ffe88cd3975c9a7806007c2561f0723a4239b095e",
+          "path": "assets/origins_signature_design/models/item/f026/riverhull_shield.json",
+          "priorSHA256": "7a5703c4fc0e0afbbdbb11ccc09fb28e60e18472688017c8e1e63c40dd222fda"
+        }
+      ],
+      "identity": "origins_signature:f026/riverhull_shield",
+      "kind": "display_pose",
+      "reason": "Recenter and narrow margin on gui only. Shield blocking sibling unchanged.",
+      "source": "pose"
+    }
+  ],
+  "dataPackChanged": false,
+  "dropAlternatives": 31,
+  "existingSelectorFiles": {
+    "assets/minecraft/models/item/heart_of_the_sea.json": "9c3e035cd5c70a4a16c6d88f8883e7eccc57bb914f132e4388e580757affea59",
+    "assets/minecraft/models/item/leather_boots.json": "af050a8beb1eb006274b20418e175e72eb4e52161505e928bb86c9a326001968",
+    "assets/minecraft/models/item/leather_chestplate.json": "a60a73e306b081d4fbd8e7c6ce7a68b3671ea9a7a37634c2fea248641fe396db",
+    "assets/minecraft/models/item/leather_helmet.json": "4e0c9f3b51b60a95a2474e9870d2b57feb88c407090b11e0cb76942219a3c2c4",
+    "assets/minecraft/models/item/leather_leggings.json": "803ce16908a6738d6f9ec91842b750d7e5cfd3adf6562a6dd3bf373023d4d334",
+    "assets/minecraft/models/item/prismarine_crystals.json": "25223c1e12aa5a97e66445a45815db2a9911897cd07e67c636b0db7dd23e1247",
+    "assets/minecraft/models/item/shield.json": "3232ef34437f9a73d952b7660454cb160c15cd71d8979ba7e42ee3c24eb0e3b3"
+  },
+  "existingVisualProfileHashCompatible": false,
+  "globalReservationPairs": 381,
+  "held": [
+    {
+      "code": null,
+      "identity": "origins_signature:f002/decoy_balloon",
+      "label": "Decoy Balloon",
+      "status": "unresolved_name"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f003/crownfin_sword",
+      "label": "Crownfin Sword",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660260,
+      "identity": "origins_signature:f004/windward_mantle",
+      "label": "Windward Mantle",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": 660468,
+      "identity": "origins_signature:f007/rift_ring",
+      "label": "Rift Ring",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f010/resonant_bell",
+      "label": "Resonant Bell",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660736,
+      "identity": "origins_signature:f011/lunar_aegis",
+      "label": "Lunar Aegis",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": 660732,
+      "identity": "origins_signature:f011/starweaver_mace",
+      "label": "Starweaver Mace",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f012/wraithsilk_mantle",
+      "label": "Wraithsilk Mantle",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660860,
+      "identity": "origins_signature:f013/nightwatch_longbow",
+      "label": "Nightwatch Longbow",
+      "status": "resolved_hold_no_selector"
+    }
+  ],
+  "mountAuthorized": false,
+  "mounted": false,
+  "nativePlayerObserved": false,
+  "nativeStockParserPassed": true,
+  "nativeStockProofSHA256": "55d946046ab13334a97c8c9cbeaa47f1a198a468db5064861bfc605dcdbf937a",
+  "newAssetFiles": [
+    "assets/origins_signature_design/textures/item/f004/windfeather_bow_atlas.png"
+  ],
+  "packFiles": 987,
+  "preservedExistingAssetFiles": 936,
+  "rejected": [
+    {
+      "identity": "origins:drop_f046_tension_fiber",
+      "kind": "drop",
+      "priorSHA256": "a57f2c93045159b2f77ad9df2c8dd4658368fe4104ea87e2369f25a18f3735b0",
+      "reason": "New broad gold loop loses the separate slender strand impression of the old art; retain old.",
+      "rejectedSHA256": "3aed1a727819fd83b1c2665521953bc13f7a8bb5b5f21c7e4467b56bf46e8988"
+    },
+    {
+      "identity": "origins:drop_f049_night_pollen",
+      "kind": "drop",
+      "priorSHA256": "fbbf2465723507a51a03c377df4b3ae553d5916095adc3efc6eeede59c9741c1",
+      "reason": "New reads as a leaf or icy crystalline twig, rather than dust/pollen; neither candidate resolved, retain old.",
+      "rejectedSHA256": "31aececd2047ceb94b59db00ca2ebcefc4803e0914c1fbff896d19b93dc665c0"
+    },
+    {
+      "identity": "origins:drop_f069_keystone_nodule",
+      "kind": "drop",
+      "priorSHA256": "e138f0b4b2b81d415e6577e6917e9b2d90ed1b0cc5a1f9fdda9fcc72699ceaf6",
+      "reason": "New C-shaped socket resembles a ring; original more clearly a stone nodule.",
+      "rejectedSHA256": "e5ca1cff3c8ab4deb7bfe511d5cf2b873330b73d1da410bca5aa23aa2f05fdcc"
+    },
+    {
+      "identity": "origins_signature:f027/flockfork_sight",
+      "kind": "signature_icon",
+      "priorSHA256": "a3a33b9916259e2cba8f64b9b99ed7bc210a424f396032e775e364a76ac411df",
+      "reason": "Existing hand32 retains warmer wooden rails, gold eyelets and clearer feather; new similar metallic rods not improved.",
+      "rejectedSHA256": "ab8fdad1bab6d8a3a423d8e41d25dc805e3f73e0ed46991eda864804cf6f14a3"
+    },
+    {
+      "identity": "origins_signature:f028/trackplate_greaves",
+      "kind": "signature_icon",
+      "priorSHA256": "1419853d82e3a74c8c83f924c66e6a9570d59805b17ebe2ddc326ad05f7c2a72",
+      "reason": "Existing 32px has richer distinct plate/boot material; cleaner new has repetitive flat armored columns. Keep prior paid-pilot visual.",
+      "rejectedSHA256": "0c398d0813dc78770c4b90e9376c563d92ff57b5ad4e3f5ab9684193135c1758"
+    },
+    {
+      "identity": "origins_signature:f075/pursuit_horn",
+      "kind": "signature_icon",
+      "priorSHA256": "a051355fe1fe10e0f9c1b06dfb189826e960f18916faba5b93150423d46b2e20",
+      "reason": "Existing smoked ceramic curved horn is fuller and more recognizable; alternative loses bend and material. Keep prior paid-pilot visual.",
+      "rejectedSHA256": "c3c96870d353b63ab3cfa8d6c30d86ef1394f98938ba4dad63dca0c58604a95d"
+    }
+  ],
+  "resourcePackSHA256": "da91f66a76126befdf6fd0d93926ba17f4e635e91a4113b52869edfa15e07a0d",
+  "schema": "origins/unified-visual-candidate-v1/1",
+  "selectedRoutes": 376,
+  "signatureAlternatives": 12,
+  "sourceBasicReportUnchanged": true,
+  "sourcePins": {
+    "base": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+    "bipolar": "5b2b4584577ece9b8c7fb26cd5b58d86792c4684a198151a1f4eb0260904f95b",
+    "data": "211ad7d0309997b54c09cc9b4aac9ff2c1976ccc2744fbf9c0e5ccb1aae729e1",
+    "drop": "b4afca28bcf134899ea2d2b514e3281b1e3fbe66b5826b0b3e234a24e140e137",
+    "drop_overlay": "392075e870a90c4dc56d138d6f950bb757bf65dd7c86c4f1e44d01ec803d4022",
+    "drop_proof": "9900ee1bb5085e6433cfe002d0bb8d15d10440299c498ab9cbaa561f38d81871",
+    "equipment": "c2d4b3b356d9426ac056c9bf602fb4efd957bbe3cb5f5fb55b5a45acf92dc4f9",
+    "mantid": "357b39fd78498b1bd1252d3adaa3a78552c833c56fed78a014cd65f57e503123",
+    "pilot_icons": "035abad0eed9f88d82fb2022f174fc9fa5862f5af1b86503bb7b51a2e874ef60",
+    "pose": "2a2926da3566c2979477af8c88fa71e15e0546d9087b55e26a459e418dc3779d",
+    "signature_icons": "dc9dd92e6a422b53f22ab0a226b98f08b122d83e3f71013a6a5f8fa486bc2552",
+    "windfeather": "054ad51389e6e3b49cc7a77be685b4c9d58c738380b54a248733213dd64cb787"
+  },
+  "sourceReports": {
+    "origins-basic-all-preview.json": "793b6de9c740bcfe0bcaa537afe4ddfe7f8de89a8731230bad7f3addb787983b",
+    "origins-complete-visual-review.json": "6129b970a6d65a7ccabb0afd266ca0aa7696cf5bd219a04ca89e85e7addd8560",
+    "origins-stage33-drop-review.json": "f30315c0d92009ce9851d7b6d0726692a86c4f8226b9fccfd2cde4c6a0044418",
+    "origins-stage33-signature-native-review.json": "aca8a837962d233cf95442e9ed41aa63857ab12db2352f6863558c4a7c170785"
+  },
+  "trimDataReferenceSHA256": "211ad7d0309997b54c09cc9b4aac9ff2c1976ccc2744fbf9c0e5ccb1aae729e1",
+  "unallocatedNames": [
+    "Decoy Balloon",
+    "Crownfin Sword",
+    "Resonant Bell",
+    "Wraithsilk Mantle"
+  ],
+  "unchangedDropTextures": 122,
+  "updatedExistingAssetFiles": 44,
+  "version": "Dec23-V1",
+  "visualApproved": false,
+  "wearAssetsChanged": false
+}

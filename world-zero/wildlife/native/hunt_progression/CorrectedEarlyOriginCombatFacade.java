@@ -40,6 +40,23 @@ public final class CorrectedEarlyOriginCombatFacade {
  public Stage33CorrectedOriginCombatView view(class_3218 w,class_3222 a,int tick){
   var b=binding(w,a,tick);return b==null?null:Stage33CorrectedOriginCombatView.observe(w,a,b.reader(),b.durable(),origin,earned,old,host);
  }
+ /** Exact frozen CAPTURE_STOCK-only retained profile. Never returned by
+  * normal current combat view; actual origin PAID, no native earned/talent
+  * attachment or selected talent operation, exact original actor and room. */
+ public CorrectedCaptureActorGate.Profile retainedCapture(class_3218 w,class_3222 a,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claimed){
+  return plan==null||!"CAPTURE_STOCK".equals(plan.lane())?null:retainedLane(w,a,tick,plan,claimed,false);
+ }
+ /** Separate frozen GEAR-only actual native readback. Never capture/combat. */
+ public CorrectedCaptureActorGate.Profile retainedGear(class_3218 w,class_3222 a,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claimed){
+  return plan==null||!"GEAR".equals(plan.lane())?null:retainedLane(w,a,tick,plan,claimed,true);
+ }
+ private CorrectedCaptureActorGate.Profile retainedLane(class_3218 w,class_3222 a,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claimed,boolean gear){
+  return Stage33RetainedCaptureProfile.observe(server,w,a,tick,fence,plan,claimed,(world,p,t,q,token)->{
+   if(world!=this.world||p==null||!server.method_18854()||server.method_3780()!=t||!rooms.exactReviewed(server,w,fence.scope())||!CorrectedOriginGateAuthority.current(server,w,fence)||AttachmentRegistryImpl.get(origin.identifier())!=origin||AttachmentRegistryImpl.get(earned.identifier())!=earned||AttachmentRegistryImpl.get(selected.identifier())!=selected||AttachmentRegistryImpl.get(old.identifier())!=old)return null;
+   var target=(AttachmentTarget)p;if(target.getAttached(earned)!=null||target.getAttached(selected)!=null||target.getAttached(old)!=null)return null;
+   var b=gear?admission.retainedGearProfile(p,q,token):admission.retainedCaptureProfile(p,q,token);if(b==null||!b.durable().marker().equals(target.getAttached(origin)))return null;var room=rooms.originalRoom(w,p,t);var session=p.method_45163();return room==null||session==null?null:new Stage33RetainedCaptureProfile.State(b.proof().fields(),Collections.nCopies(9,0),0,session,p,b.durable().marker(),room,true);
+  });
+ }
  /** Shared exact cross-package combat/capture view + native identity tuple. */
  public CorrectedCaptureActorGate.Profile profile(class_3218 w,class_3222 a,int tick){
   var b=binding(w,a,tick);if(b==null)return null;var id=identity(w,a,b,tick);var v=view(w,a,tick);return id!=null&&v!=null&&v.current(server,w,a,id.admittedSession(),id.life(),id.combatProfile(),id.room(),tick)?new CorrectedCaptureActorGate.Profile(v,id.admittedSession(),id.life(),id.combatProfile(),id.room()):null;

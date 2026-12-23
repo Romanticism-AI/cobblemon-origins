@@ -16,8 +16,8 @@ final class GuardianSelectedNativeScope {
     record Profile(String species,int level,String ability,List<GuardianLoadoutSpec.MoveSpec> moves,GuardianMultiArena.Cell seat,String basic,String signature,String opening,int openingTurn,int rhythm,int pressure,boolean alpha){
         Profile{moves=List.copyOf(moves);}
     }
-    record Selected(String site,Mode mode,List<Profile> profiles,Map<GuardianMultiArena.Cell,String> witnesses,String geometryManifest,String selectionManifest){
-        Selected{profiles=List.copyOf(profiles);witnesses=Map.copyOf(witnesses);}
+    record Selected(String site,Mode mode,List<Profile> profiles,Map<GuardianMultiArena.Cell,String> witnesses,String geometryManifest,String selectionManifest,List<GuardianMultiArena.Cell> roomAnchors){
+        Selected{profiles=List.copyOf(profiles);witnesses=Map.copyOf(witnesses);roomAnchors=List.copyOf(roomAnchors);}
     }
     /** Native PokemonServerDelegate only links the stock active state on an entity tick.
      * A newly inserted entity may be unassociated, but a battle cannot be. */
@@ -71,6 +71,16 @@ final class GuardianSelectedNativeScope {
             return new Permit(Map.copyOf(scope),run,site,mode,nonce,List.copyOf(seats),issued,expires,Stage33SoloGuardianEventExporter.sha(raw));
         }catch(RuntimeException|LinkageError denied){return null;}
     }
+    /** Signed geometry includes return trails. Room must be restricted to
+     * actual guardian/player/combine arena anchors, never the entire trail. */
+    static List<GuardianMultiArena.Cell> soloRoomAnchors(String site,byte[] geometry){
+        try{var root=JsonParser.parseString(new String(geometry,StandardCharsets.US_ASCII)).getAsJsonObject();
+            for(var v:root.getAsJsonArray("physicalRows")){var row=v.getAsJsonObject();if(!(row.has("site")?row.get("site").getAsString():"reedglass").equals(site))continue;
+                var out=new ArrayList<GuardianMultiArena.Cell>();for(String k:List.of("guardian","player","combine")){var a=row.getAsJsonArray(k);if(a==null||a.size()!=3)return List.of();out.add(new GuardianMultiArena.Cell(a.get(0).getAsInt(),a.get(1).getAsInt(),a.get(2).getAsInt()));}
+                return out.size()==3?List.copyOf(out):List.of();
+            }
+        }catch(RuntimeException|LinkageError denied){}return List.of();
+    }
     static Selected select(Permit p,byte[] pairSelection,byte[] soloSelection,byte[] lowerProfile,byte[] geometry){
         try{
             if(p==null||!exactScope(p.scope())||!site(p.site(),p.mode(),p.seats().size()))return null;
@@ -78,7 +88,7 @@ final class GuardianSelectedNativeScope {
                 if(!GuardianStage33SoloSelectionReview.exact(soloSelection))return null;
                 var d=GuardianStage33SoloSelectionReview.DRAFTS.stream().filter(x->x.site().equals(p.site())).findFirst().orElse(null);
                 if(d==null)return null;var cells=GuardianStage33SoloSelectionReview.cells(d,geometry);
-                return cells.size()!=d.witnesses()?null:new Selected(p.site(),p.mode(),List.of(new Profile(d.species(),d.level(),d.ability(),d.moves(),d.seat(),d.basic(),d.signature(),d.opening(),d.openingTurn(),d.rhythm(),d.pressure(),true)),cells,d.geometry(),SOLO);
+                return cells.size()!=d.witnesses()?null:new Selected(p.site(),p.mode(),List.of(new Profile(d.species(),d.level(),d.ability(),d.moves(),d.seat(),d.basic(),d.signature(),d.opening(),d.openingTurn(),d.rhythm(),d.pressure(),true)),cells,d.geometry(),SOLO,soloRoomAnchors(p.site(),geometry));
             }
             if(!GuardianStage33LaterSelectionReview.exact(pairSelection))return null;
             var row=("reedglass".equals(p.site())?GuardianMultiArena.stage33ReedglassRows(geometry):GuardianMultiArena.stage33Rows(geometry)).get(p.site());if(row==null)return null;
@@ -105,7 +115,7 @@ final class GuardianSelectedNativeScope {
                     var existing=witnesses.putIfAbsent(cell.getKey(),cell.getValue());if(existing!=null&&!existing.equals(cell.getValue()))return null;
                 }
             }
-            return new Selected(p.site(),p.mode(),profiles,witnesses,GuardianMultiArena.stage33PairScope(p.site()).manifest(),PAIR);
+            return new Selected(p.site(),p.mode(),profiles,witnesses,GuardianMultiArena.stage33PairScope(p.site()).manifest(),PAIR,List.of(row.guardian(),row.support(),row.first(),row.second(),row.combine()));
         }catch(java.io.IOException|java.security.NoSuchAlgorithmException|RuntimeException|LinkageError denied){return null;}
     }
 }

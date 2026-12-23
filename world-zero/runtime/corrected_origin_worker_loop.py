@@ -5,7 +5,7 @@ import os, stat, json, base64, tempfile, time
 from pathlib import Path
 from uuid import UUID
 from corrected_owner_fence import canonical,need,Refused,Plan
-from corrected_origin_journal import auth,hashraw,PLANNED_CLASS,PLANNED_ROUTE,OBSERVED,DURABLE,NO_EFFECT,PAID,RESUME
+from corrected_origin_journal import auth,hashraw,PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN,OBSERVED,DURABLE,NO_EFFECT,PAID,RESUME
 from corrected_starter_service_journal import PLANNED as STARTER_PLANNED,CUSTODY
 from corrected_origin_worker import CorrectedOriginWorker,ACK
 CLOCK="ORIGINS-CORRECTED-ORIGIN-NATIVE-CLOCK-V1"
@@ -24,13 +24,15 @@ class OriginWorkerLoop:
  @staticmethod
  def _dir(path):
     a=path.lstat();need(stat.S_ISDIR(a.st_mode) and a.st_uid==os.getuid() and stat.S_IMODE(a.st_mode)==0o700,"private exact directory");return a
- def _wire(self,path):
-    need(path.parent==self.root and path.name.endswith(".receipt") and len(path.stem)==64,"fixed immutable source")
+ def _wire(self,path,latest=False):
+    if latest:
+      need(path.parent==self.root and (path.name=="current.clock" or path.suffix==".admission" and str(UUID(path.stem))==path.stem),"fixed latest native projection")
+    else:need(path.parent==self.root and path.name.endswith(".receipt") and len(path.stem)==64,"fixed immutable source")
     d=self._dir(self.root)
     fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
     try:
       f=os.fstat(fd);need(stat.S_ISREG(f.st_mode) and f.st_uid==d.st_uid and stat.S_IMODE(f.st_mode)==0o600 and f.st_nlink==1 and 0<f.st_size<=8192,"exact private native receipt")
-      raw=os.read(fd,8193);a=os.fstat(fd);b=path.lstat();need((a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(f.st_dev,f.st_ino,f.st_size,f.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns) and len(raw)==f.st_size and hashraw(raw)==path.stem,"changed receipt")
+      raw=os.read(fd,8193);a=os.fstat(fd);b=path.lstat();need((a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(f.st_dev,f.st_ino,f.st_size,f.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns) and len(raw)==f.st_size and (latest or hashraw(raw)==path.stem),"changed receipt")
       nd=self._dir(self.root);need((nd.st_dev,nd.st_ino)==(d.st_dev,d.st_ino),"changed source directory")
       o=json.loads(raw);need(set(o)=={"raw","tag"} and canonical(o)==raw,"wrong immutable wire")
       p=base64.b64decode(o["raw"],validate=True);t=bytes.fromhex(o["tag"]);need(len(t)==32 and base64.b64encode(p).decode()==o["raw"] and t.hex()==o["tag"],"wrong wire encoding")
@@ -51,7 +53,7 @@ class OriginWorkerLoop:
     w=self.w
     if domain==RESUME:
       w.ingest_resume(raw,tag);return True
-    if domain in (PLANNED_CLASS,PLANNED_ROUTE,STARTER_PLANNED,OBSERVED):
+    if domain in (PLANNED_CLASS,PLANNED_ROUTE,PLANNED_GUARDIAN,STARTER_PLANNED,OBSERVED):
       key=w.starter.preview_key if domain==STARTER_PLANNED else w.origin.observe_key
       b=auth(raw,tag,key,domain);m=b["marker"] if domain!=OBSERVED else b
       lane="FIELD_USE" if domain==STARTER_PLANNED else "ORIGIN";owner=str(UUID(m["owner"]));intent=hashraw(canonical(m))
@@ -83,33 +85,33 @@ class OriginWorkerLoop:
  def step(self):
     """Only actual native signed saved clock drives the worker, no caller tick.
     Every operation further joins independent signed actor ACK."""
-    clocks=[]
-    for p in self.root.glob("*.receipt"):
-      try:
-        raw,tag,mtime=self._wire(p)
-        if json.loads(raw)[0]!=CLOCK or not 0<=time.time_ns()-mtime<=2_000_000_000:continue
-        v=auth(raw,tag,self.w.key,CLOCK);need(set(v)=={"scope","boot","tick"} and v["scope"]==self.w.origin.scope and v["boot"]==self.w.boot and type(v["tick"])is int and v["tick"]>=0,"wrong actual native clock")
-        clocks.append(v["tick"])
-      except (ValueError,OSError,TypeError,KeyError):continue
-    need(clocks and max(clocks)>=self.frontier>=-1,"actual native clock missing or regressed")
-    actual_tick=max(clocks);self.frontier=actual_tick;rows=[]
-    # Keep only current native event projections, preserving raw immutable files.
+    raw,tag,mtime=self._wire(self.root/"current.clock",latest=True)
+    need(0<=time.time_ns()-mtime<=2_000_000_000,"stale actual native latest clock")
+    v=auth(raw,tag,self.w.key,CLOCK);need(set(v)=={"scope","boot","tick"} and v["scope"]==self.w.origin.scope and v["boot"]==self.w.boot and type(v["tick"])is int and v["tick"]>=self.frontier>=-1,"actual native clock missing or regressed")
+    actual_tick=v["tick"];self.frontier=actual_tick;rows=[]
+    # Keep old valid live projections until their authenticated tick expires.
+    # An unreadable/truncated current file never represents actor absence.
     self.w.current={k:v for k,v in self.w.current.items() if 0<=actual_tick-v["tick"]<=80}
     self.w.resumes={k:v for k,v in self.w.resumes.items() if 0<=actual_tick-k[3]<=80}
+    admissions=sorted(self.root.glob("*.admission"));need(len(admissions)<=4096,"bounded current admission file roster")
+    for p in admissions:
+      try:
+        raw,tag,mtime=self._wire(p,latest=True)
+        if not 0<=time.time_ns()-mtime<=5_000_000_000:continue
+        a=auth(raw,tag,self.w.key,ACK);need(a["phase"]=="ADMISSION" and a["owner"]==UUID(p.stem).hex and 0<=actual_tick-a["tick"]<=20,"wrong current native admission projection");self.w.ingest_ack(raw,tag)
+      except (ValueError,OSError,TypeError,KeyError):continue
     for p in sorted(self.root.glob("*.receipt")):
-      if self.db.execute("SELECT 1 FROM corrected_origin_worker_event WHERE sha=?",(p.stem,)).fetchone():continue
+      if p.stem in self.ack_seen or self.db.execute("SELECT 1 FROM corrected_origin_worker_event WHERE sha=?",(p.stem,)).fetchone():continue
       try:
         raw,tag,mtime=self._wire(p);domain=json.loads(raw)[0]
-        if domain==CLOCK:continue
         if domain==ACK:
-          if p.stem in self.ack_seen:continue
           if not 0<=time.time_ns()-mtime<=5_000_000_000:continue
-          a=auth(raw,tag,self.w.key,ACK);need(a["tick"]<=actual_tick,"future actual native ACK");self.w.ingest_ack(raw,tag);self.ack_seen.add(p.stem)
-        else:rows.append((p.stem,domain,raw,tag))
+          a=auth(raw,tag,self.w.key,ACK);need(a["phase"]!="ADMISSION" and a["tick"]<=actual_tick,"future or nontransactional native ACK");self.w.ingest_ack(raw,tag);self.ack_seen.add(p.stem)
+        elif domain!=CLOCK:rows.append((p.stem,domain,raw,tag))
       except (ValueError,OSError,TypeError,KeyError):continue
     # Stage source proposals before observed and durable. Revisit exact retained
     # proofs next step if prerequisite source or readback not yet arrived.
-    order={RESUME:-1,PLANNED_CLASS:0,PLANNED_ROUTE:0,STARTER_PLANNED:0,OBSERVED:1,DURABLE:2,NO_EFFECT:2,CUSTODY:3,PAID:3}
+    order={RESUME:-1,PLANNED_CLASS:0,PLANNED_ROUTE:0,PLANNED_GUARDIAN:0,STARTER_PLANNED:0,OBSERVED:1,DURABLE:2,NO_EFFECT:2,CUSTODY:3,PAID:3}
     for sha,domain,raw,tag in sorted(rows,key=lambda r:order.get(r[1],9)):
       try:
         if self._process(sha,domain,raw,tag) and domain!=RESUME:self._store(sha,domain)

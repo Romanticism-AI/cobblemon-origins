@@ -72,29 +72,47 @@ class Test(unittest.TestCase):
     # Further exact signed detached recurrence after first service; physical
     # inventory fixtures and durable SQL, not a native client gameplay claim.
     routine=RecurringJournal(j,b'c'*32,b'd'*32)
+    last_harvest={}
     def gather(clock,prior,expected,domain,spacing=9):
      fh.ledger=hj
      for tick in (clock,clock+spacing,clock+2*spacing):
       q=replace(t.hit,tick=tick,event=U(99),uses=hj.custody(s.owner).uses);q=replace(q,event=event_id(book,q));raw=canonical(hit_fields(book,q));w=HarvestWire(raw,digest(b'h'*32,(HIT+'\0').encode()+raw,'sha256'))
       if tick<clock+2*spacing:hj.observe(host,q,w);continue
       post=hj.preview(host,q,w);self.assertIsInstance(post,expected);hs=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.event,'HARVEST',prior.revision+1,tick,tick+60,h(canonical(asdict(post))));hj.observe(host,q,w,hs)
-     start(f,hs);hj.start(host,hs);host.cells=post.inventoryAfter;host.tick=clock+2*spacing+1;doc=harvest_fields(book,post,hs,host.tick);doc['nativeFileSha']=h(str(clock).encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
+     start(f,hs);hj.start(host,hs);host.cells=post.inventoryAfter;host.tick=clock+2*spacing+1;doc=harvest_fields(book,post,hs,host.tick);doc['nativeFileSha']=h(str(clock).encode());last_harvest.clear();last_harvest.update(doc);raw=canonical(doc);host.wire=HarvestWire(raw,digest(b'z'*32,(domain+'\0').encode()+raw,'sha256'));v=hj.recover(host,hs);settle(f,v);hj.release(hs);return hs
     hs=gather(6000,hs,Continuation,CONTINUATION);hs=gather(7000,hs,Continuation,CONTINUATION)
     self.assertEqual(j.current_wear(s.owner),3);self.assertEqual(hj.custody(s.owner).stock,(0,0,6))
     inv=list(host.cells);spare=next(i for i,c in enumerate(inv[:36]) if i!=7 and c is not None and c.key is None);inv[spare]=None;host.cells=tuple(inv)
-    from corrected_profession_worker import Worker,StarterAdapters,TRANSPORT,ACK,sign,auth,plan_doc
-    aa=StarterAdapters(ij,hj,kit=j,recurring=routine);ww=Worker(Path(tmp)/'worker',aa,f,b'Y'*32,b'Z'*32,explicit=True,create=True)
+    from corrected_profession_worker import Worker,StarterAdapters,LiveOwnerEvidence,LIVE,ACK,sign,auth,plan_doc
+    from corrected_recurring_runtime_frame import frame as repair_frame
+    aa=StarterAdapters(ij,hj,kit=j,recurring=routine);boot=U(777);live=LiveOwnerEvidence(dict(stage=s.stage,geometry=s.geometry,packset=s.packset,world=s.world,deployment=s.deployment),boot,b'Y'*32);f.host=live;live.bind(aa);ww=Worker(Path(tmp)/'worker',aa,f,b'Y'*32,b'A'*32,explicit=True,create=True,live_evidence=live)
     def worker_frame(phase,nonce,now,request=None,plan=None,proof=None,proofTag=None):
-     raw,tag=sign(TRANSPORT,dict(scope=ww.scope,phase=phase,owner=s.owner,nonce=nonce,request=request,plan=plan,proof=proof,proofTag=proofTag),b'Y'*32);ar,at=ww.ingest(raw,tag,now);self.assertEqual(ww.ingest(raw,tag,now),(ar,at));return auth(ar,at,b'Z'*32,ACK)
+     observed=json.loads(bytes.fromhex(proof))['tick'] if phase=='SAVED' else now;raw,tag=sign(LIVE,dict(scope=ww.scope,phase=phase,owner=s.owner,nonce=nonce,request=request,plan=plan,proof=proof,proofTag=proofTag,boot=boot,observed=observed),b'Y'*32);ar,at=ww.ingest(raw,tag,now);self.assertEqual(ww.ingest(raw,tag,now),(ar,at));return auth(ar,at,b'A'*32,ACK)
     def order(prior,kind,partIssue,clock,nonce):
      q=RoutineRequest(s.owner,s.world,s.deployment,s.session,U(nonce),clock,7,kind,KIT,partIssue,0,False);rr,_=routine.preview(host,q);lane='TOOL_REPAIR_CRAFT' if kind=='craft' else 'TOOL_REPAIR_USE';fh.ledger=aa
      r=dict(kind=lane,source=routine.source,request=asdict(q),cells=[asdict(c) if c else None for c in host.cells],gate='AUTHENTICATED_NATIVE_ROUTINE_COURT');a=worker_frame('REQUEST',q.nonce,clock,request=r);self.assertEqual(a['phase'],'RESERVED');rs=plan_doc(a['plan']);self.assertEqual(rs.revision,prior.revision+1);self.assertEqual(rs.intent,routine_intent(routine.source,rr))
-     a=worker_frame('RESERVED_FROZEN',q.nonce,clock+1,plan=rs.body());self.assertEqual(a['phase'],'STARTED');a=worker_frame('STARTED_FROZEN',q.nonce,clock+2,plan=rs.body());self.assertEqual(a['phase'],'DISPATCH');due=a['payload']['due'];doc=a['payload']['marker'];self.assertEqual(canonical(doc),canonical(routine_fields(routine.source,rr,rs,due)));doc['nativeFileSha']=h(str(clock).encode());raw=canonical(doc);domain,key=(ROUTINE_CRAFT,b'c'*32) if kind=='craft' else (ROUTINE_REPAIR,b'd'*32);tag=digest(key,(domain+'\0').encode()+raw,'sha256')
+     a=worker_frame('RESERVED_FROZEN',q.nonce,clock+1,plan=rs.body());self.assertEqual(a['phase'],'STARTED');a=worker_frame('STARTED_FROZEN',q.nonce,clock+2,plan=rs.body());self.assertEqual(a['phase'],'DISPATCH');due=a['payload']['due'];doc=a['payload']['marker'];self.assertEqual(canonical(doc),canonical(routine_fields(routine.source,rr,rs,due)))
+     fixture=os.getenv('ORIGINS_RECURRING_RUNTIME_NATIVE_FIXTURE_1_'+kind.upper())
+     if fixture:Path(fixture).write_bytes(canonical(dict(fields=doc,issue=json.loads(issue_row['raw']),continuation=last_harvest,service=m,before=[asdict(c) if c else None for c in rr.inventoryBefore],after=[asdict(c) if c else None for c in rr.inventoryAfter])))
+     golden=os.getenv('ORIGINS_RECURRING_RUNTIME_NATIVE_GOLDEN_1_'+kind.upper())
+     if golden:
+      row=next(json.loads(line.split('CORRECTED_RECURRING_RUNTIME_GOLDEN ',1)[1]) for line in Path(golden).read_text().splitlines() if 'CORRECTED_RECURRING_RUNTIME_GOLDEN ' in line and json.loads(json.loads(line.split('CORRECTED_RECURRING_RUNTIME_GOLDEN ',1)[1])['raw'])['kind']==kind);raw=row['raw'].encode();tag=bytes.fromhex(row['tag']);saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(saved,doc)
+     else:
+      doc['nativeFileSha']=h(str(clock).encode());raw=canonical(doc);domain,key=(ROUTINE_CRAFT,b'c'*32) if kind=='craft' else (ROUTINE_REPAIR,b'd'*32);tag=digest(key,(domain+'\0').encode()+raw,'sha256')
+
      a=worker_frame('SAVED',q.nonce,due+1,plan=rs.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');host.cells=rr.inventoryAfter;host.tick=due;v=routine.verify(rs,rr,due,Wire(raw,tag));self.assertTrue(routine.durable(rs));return rr,rs,v
-    rr,rs,rv=order(hs,'craft',routine.kit_source_proof(s.owner),8100,9001);self.assertEqual(rr.after,rr.before)
+    key=b'Z'*32;cache=[]
+    def snapshot(seq,tick):
+     raw,tag=repair_frame(routine,boot,mj.scope[2],seq,tick,[s.owner],key);cache.append(raw.hex()+':'+tag.hex());return json.loads(raw)[1]['owners'][0]
+    before=snapshot(1,8099);self.assertEqual(before['craft'],routine.kit_source_proof(s.owner));self.assertEqual(before['parts'],[])
+    rr,rs,rv=order(hs,'craft',before['craft'],8100,9001);self.assertEqual(rr.after,rr.before)
+    mid=snapshot(2,8199);self.assertEqual(mid['parts'],[dict(grade=0,partSha=KIT,partIssue=rv.receipt)])
     inv=list(host.cells);inv[40],inv[rr.slot]=inv[rr.slot],None;host.cells=tuple(inv)
     rr,rs,rv=order(rs,'repair',rv.receipt,8200,9002);self.assertEqual(rr.after.uses,12);hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),12)
-    ww.close();hs=gather(9000,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),9);self.assertEqual(hj.custody(s.owner).stock,(0,0,7));self.assertEqual(hj.custody(s.owner).xp,42)
+    final=snapshot(3,8300);self.assertEqual(final['parts'],[]);self.assertEqual(final['head']['uses'],12)
+    fixture=os.getenv('ORIGINS_RECURRING_RUNTIME_CACHE_FIXTURE_1')
+    if fixture:Path(fixture).write_text('\n'.join(cache)+'\n')
+    ww.close();f.host=fh;hs=gather(9000,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),9);self.assertEqual(hj.custody(s.owner).stock,(0,0,7));self.assertEqual(hj.custody(s.owner).xp,42)
     from corrected_starter_material_budget import MaterialBudget
     budget=routine.material_budget;self.assertEqual(budget.available(s.owner,"frostpine_timber",3),3);self.assertEqual(budget.available(s.owner,"frostpine_timber",1),0);self.assertEqual(len(budget.exact_frame(s.owner,"frostpine_timber",0,0,3)),64)
     with self.assertRaises(ValueError):budget.exact_frame(s.owner,"frostpine_timber",1,0,0)

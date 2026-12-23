@@ -32,6 +32,7 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    default boolean submitPlannedRoute(Preflight exact){return false;}
    default boolean retainsBefore(Preflight exact){return false;}
    default boolean retainsMissed(Preflight exact){return false;}
+   default boolean retainsGuardianMissed(CorrectedGuardianClassObserver.Planned p,CorrectedOriginMarker expected){return false;}
    default void observed(Observation exact){}
    default boolean exactPaidFileCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedPaidStarterProof proof){return false;}
    default boolean exactPaidResumeCurrent(MinecraftServer s,class_3218 w,class_3222 actor,CorrectedStarterServiceWriter.ResumeProof proof){return false;}
@@ -280,16 +281,23 @@ public final class CorrectedOriginNativeObserver implements AutoCloseable{
    }catch(Exception|LinkageError unavailable){/* no origin marker */}finally{top=null;pending.clear();poisoned.clear();}
  }
  public static final class NoEffect{
-  private final CorrectedOriginNativeObserver issuer;private final Preflight pre;private final class_1799[] inventory;private final int selected;private final long observed;
-  private NoEffect(CorrectedOriginNativeObserver issuer,Preflight p,class_1799[] inv,int slot,long t){this.issuer=issuer;pre=p;inventory=copy(inv);selected=slot;observed=t;}
+  private final CorrectedOriginNativeObserver issuer;private final Preflight pre;private final class_1799[] inventory;private final int selected;private final long observed;private final CorrectedGuardianClassObserver.Planned guardian;
+  private NoEffect(CorrectedOriginNativeObserver issuer,Preflight p,class_1799[] inv,int slot,long t){this(issuer,p,inv,slot,t,null);}
+  private NoEffect(CorrectedOriginNativeObserver issuer,Preflight p,class_1799[] inv,int slot,long t,CorrectedGuardianClassObserver.Planned guardian){this.issuer=issuer;pre=p;inventory=copy(inv);selected=slot;observed=t;this.guardian=guardian;}
   public CorrectedOriginMarker intended(){return pre.expected;}public CorrectedOriginMarker prior(){return pre.before;}public long observed(){return observed;}public class_3222 actor(){return pre.actor;}
   class_1799[] inventory(){return copy(inventory);}int selected(){return selected;}class_7822 session(){return pre.session;}
   boolean current(){return issuer.noEffectCurrent(this);}
  }
+ NoEffect proveGuardianMissed(CorrectedGuardianClassObserver.Planned p,CorrectedOriginMarker expected){
+  if(p==null||expected==null||!p.unchangedAfterDue()||!"CLASS".equals(expected.phase())||expected.role()!=6||!expected.proof().equals(p.digest())||!expected.owner().equals(p.actor().method_5667())||!host.retainsGuardianMissed(p,expected))return null;
+  var prior=durable(p.actor());if(prior==null||!expected.follows(prior)||!prior.digest().equals(p.home().priorHomeDigest()))return null;
+  var pre=new Preflight(prior,expected,p.actor(),p.originalSession(),p.observed());var no=new NoEffect(this,pre,p.originalInventory(),p.originalSelected(),world.method_8510(),p);return no.current()?no:null;
+ }
  private static boolean sameProfileScores(Scores a,Scores b){return a.realm==b.realm&&a.home==b.home&&a.role==b.role&&a.xp==b.xp&&a.level==b.level&&a.points==b.points&&a.talents.equals(b.talents)&&a.route==b.route&&a.step==b.step&&a.protection==b.protection&&a.slot1==b.slot1;}
  private boolean noEffectCurrent(NoEffect e){
-  if(e==null||e.issuer!=this||closed||!server.method_18854()||world.method_8510()!=e.observed||!current(e.observed)||e.observed<=e.intended().savedTick()||pending.containsKey(e.intended().owner())||!host.retainsMissed(e.pre))return false;
+  if(e==null||e.issuer!=this||closed||!server.method_18854()||world.method_8510()!=e.observed||!current(e.observed)||e.observed<=e.intended().savedTick()||pending.containsKey(e.intended().owner())||!(e.guardian==null?host.retainsMissed(e.pre):host.retainsGuardianMissed(e.guardian,e.intended())))return false;
   try{var a=e.actor();if(a.method_45163()!=e.session()||a.field_13987==null||!FiftyRegionalAdmission.actorIdentity(server,world,a,e.session(),(class_2535)connection.get(a.field_13987))||!Objects.equals(e.prior(),durable(a))||!host.noLegacyOrEarned(server,world,a)||e.prior()==null&&(!host.independentFreshOrigin(server,world,a)||host.durablePrevious(server,world,a)!=null))return false;
+   if(e.guardian!=null)return e.guardian.unchangedAfterDue()&&sameInventory(e.inventory,inventory(a))&&a.method_31548().field_7545==e.selected;
    var c=classIngress.get(e.intended().owner());var r=routeIngress.get(e.intended().owner());Scores b;if(c!=null&&r==null&&!c.released&&c.pre==e.pre)b=c.before;else if(r!=null&&c==null&&!r.released&&r.pre==e.pre)b=r.before;else return false;
    return sameProfileScores(b,scores(a,e.intended().realm()))&&sameInventory(e.inventory,inventory(a))&&a.method_31548().field_7545==e.selected;
   }catch(Exception|LinkageError denied){return false;}

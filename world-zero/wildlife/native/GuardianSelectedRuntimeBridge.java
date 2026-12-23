@@ -25,7 +25,7 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
     }
     private static final Map<MinecraftServer,GuardianSelectedRuntimeBridge> ACTIVE=new IdentityHashMap<>();
     private static boolean hooks,poisoned;
-    private record Work(String run,GuardianSelectedBattleSession battle,GuardianSelectedCompletion completion,AtomicBoolean busy){}
+    private record Work(String run,GuardianSelectedBattleSession battle,GuardianSelectedCompletion completion,AtomicBoolean busy,CorrectedPartyDungeonCompositionUnit.RoomGeometry room){}
     private final class_3218 world;private final GuardianSelectedSpawnHost spawn;private final Host host;
     private final Map<String,GuardianSelectedSpawnHost.Prepared> prepared=new HashMap<>();private final Map<String,GuardianSelectedSpawnHost.Bound> bound=new HashMap<>();
     private final Map<String,Work> active=new HashMap<>();private final Set<String> consumed=new HashSet<>();
@@ -51,6 +51,17 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
         if(closed||!world.method_8503().method_18854()||!host.deploymentCurrent(world,world.method_8510())||prepared.size()+bound.size()+active.size()>=9)return null;
         var p=spawn.prepare(scope,permit,tag,pair,solo,lower,geometry,actors);if(p==null||consumed.contains(p.permit().run())||prepared.putIfAbsent(p.permit().run(),p)!=null)return null;return p;
     }
+    CorrectedPartyDungeonCompositionUnit.RoomGeometry originalRoom(class_3222 actor,int tick){
+        if(closed||actor==null||!world.method_8503().method_18854()||world.method_8503().method_3780()!=tick||!host.deploymentCurrent(world,world.method_8510()))return null;
+        CorrectedPartyDungeonCompositionUnit.RoomGeometry found=null;
+        for(var w:active.values())if(w.completion()==null&&w.room()!=null&&w.battle().roomCurrent(actor,tick)&&w.room().actorInside(actor)){
+            if(found!=null)return null;found=w.room();
+        }
+        return found;
+    }
+    private boolean seats(GuardianSelectedNativeScope.Permit p,UUID actor){return p.seats().stream().anyMatch(x->x.actor().equals(actor));}
+    boolean holdsActor(UUID actor){return prepared.values().stream().anyMatch(p->seats(p.permit(),actor))||bound.values().stream().anyMatch(b->seats(b.prepared().permit(),actor))||active.values().stream().anyMatch(w->seats(w.battle().bound().prepared().permit(),actor));}
+    String originalRoomRun(CorrectedPartyDungeonCompositionUnit.RoomGeometry g){if(g==null)return null;for(var w:active.values())if(w.room()==g)return w.run();return null;}
     private void use(class_1657 a,class_1937 level,class_1268 hand,class_3965 hit){
         if(closed||!world.method_8503().method_18854()||!host.deploymentCurrent(world,world.method_8510()))return;
         for(var w:List.copyOf(active.values()))if(w.completion()!=null)w.completion().use(a,level,hand,hit);
@@ -69,14 +80,14 @@ final class GuardianSelectedRuntimeBridge implements AutoCloseable {
             if(!spawn.ready(b))continue; // native first entity tick + durable bound, never same-tick battle
             var session=host.battle(b,now);if(session==null)continue;
             if(!session.belongs(b)){bound.remove(q.getKey(),b);host.retired(q.getKey());continue;}
-            bound.remove(q.getKey(),b);if(session.dispatch()==GuardianSelectedBattleSession.Dispatch.STARTED)active.put(q.getKey(),new Work(q.getKey(),session,null,new AtomicBoolean()));else host.retired(q.getKey());
+            bound.remove(q.getKey(),b);if(session.dispatch()==GuardianSelectedBattleSession.Dispatch.STARTED)active.put(q.getKey(),new Work(q.getKey(),session,null,new AtomicBoolean(),CorrectedPartyDungeonCompositionUnit.RoomGeometry.create(b.prepared().selected())));else host.retired(q.getKey());
         }
         for(var q:List.copyOf(active.entrySet())){
             var w=q.getValue();
             if(w.completion()==null&&w.battle().failedOrExpired()){w.battle().close();active.remove(q.getKey(),w);host.retired(q.getKey());continue;}
             if(w.completion()==null){
                 var terminal=w.battle().publishedTerminal();
-                if(terminal!=null){var c=host.completion(terminal,now);if(c!=null&&c.belongs(terminal)){w=new Work(w.run(),w.battle(),c,w.busy());active.put(q.getKey(),w);}}
+                if(terminal!=null){var c=host.completion(terminal,now);if(c!=null&&c.belongs(terminal)){w=new Work(w.run(),w.battle(),c,w.busy(),w.room());active.put(q.getKey(),w);}}
                 if(w.completion()==null&&w.battle().hasPendingTerminal())submit(w);
             }
             if(w.completion()!=null){w.completion().tick(world);if(w.completion().hasPending())submit(w);if(w.completion().completePublished()){w.completion().close();spawn.forgetCompleted(w.battle().bound());active.remove(q.getKey(),w);host.completed(q.getKey());}else if(w.completion().expired(now)){w.completion().close();active.remove(q.getKey(),w);var terminal=w.battle().publishedTerminal();if(terminal!=null)host.unreturned(terminal,now);else host.retired(q.getKey());}}

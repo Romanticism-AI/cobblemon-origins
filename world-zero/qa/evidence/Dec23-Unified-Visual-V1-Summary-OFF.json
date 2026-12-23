@@ -1,0 +1,104 @@
+{
+  "allStockSelectorsUnchanged": true,
+  "boards": {
+    "Drops-Review.png": "2797613c6eae7b28abea485f42cb1fa22a0c4d12e267243bd29744d2f1e32688",
+    "Pose-Review.png": "f59ae4ae0816119063e732511b664acac4ad26a9067f7a715b40b93d83314b33",
+    "Signature-Review.png": "d7a190988ad90f0a4e256e880f56b2413048eda475c4486f22959a96936a0ef2"
+  },
+  "dropSpriteChanges": 31,
+  "existingModelPoseChanges": 4,
+  "flatSignatureIconChanges": 6,
+  "held": [
+    {
+      "code": null,
+      "identity": "origins_signature:f002/decoy_balloon",
+      "label": "Decoy Balloon",
+      "status": "unresolved_name"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f003/crownfin_sword",
+      "label": "Crownfin Sword",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660260,
+      "identity": "origins_signature:f004/windward_mantle",
+      "label": "Windward Mantle",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": 660468,
+      "identity": "origins_signature:f007/rift_ring",
+      "label": "Rift Ring",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f010/resonant_bell",
+      "label": "Resonant Bell",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660736,
+      "identity": "origins_signature:f011/lunar_aegis",
+      "label": "Lunar Aegis",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": 660732,
+      "identity": "origins_signature:f011/starweaver_mace",
+      "label": "Starweaver Mace",
+      "status": "resolved_hold_no_selector"
+    },
+    {
+      "code": null,
+      "identity": "origins_signature:f012/wraithsilk_mantle",
+      "label": "Wraithsilk Mantle",
+      "status": "unresolved_name"
+    },
+    {
+      "code": 660860,
+      "identity": "origins_signature:f013/nightwatch_longbow",
+      "label": "Nightwatch Longbow",
+      "status": "resolved_hold_no_selector"
+    }
+  ],
+  "nativePlayerVisualObserved": false,
+  "nativeProofSHA256": "55d946046ab13334a97c8c9cbeaa47f1a198a468db5064861bfc605dcdbf937a",
+  "poseContexts": 5,
+  "resourcePackMountAuthorized": false,
+  "resourcePackSHA256": "da91f66a76126befdf6fd0d93926ba17f4e635e91a4113b52869edfa15e07a0d",
+  "retainedDropHolds": [
+    {
+      "label": "Tension Fiber",
+      "reason": "New broad gold loop loses the separate slender strand impression of the old art; retain old."
+    },
+    {
+      "label": "Night Pollen",
+      "reason": "New reads as a leaf or icy crystalline twig, rather than dust/pollen; neither candidate resolved, retain old."
+    },
+    {
+      "label": "Keystone Nodule",
+      "reason": "New C-shaped socket resembles a ring; original more clearly a stone nodule."
+    }
+  ],
+  "retainedSignatureAlternatives": [
+    {
+      "label": "Flockfork Sight",
+      "reason": "Existing hand32 retains warmer wooden rails, gold eyelets and clearer feather; new similar metallic rods not improved."
+    },
+    {
+      "label": "Trackplate Greaves",
+      "reason": "Existing 32px has richer distinct plate/boot material; cleaner new has repetitive flat armored columns. Keep prior paid-pilot visual."
+    },
+    {
+      "label": "Pursuit Horn",
+      "reason": "Existing smoked ceramic curved horn is fuller and more recognizable; alternative loses bend and material. Keep prior paid-pilot visual."
+    }
+  ],
+  "schema": "origins/unified-visual-v1-summary/1",
+  "selectedRoutes": 376,
+  "signature3DChanges": 2,
+  "visualApproved": false
+}

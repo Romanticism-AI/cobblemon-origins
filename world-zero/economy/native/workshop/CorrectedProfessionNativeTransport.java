@@ -111,7 +111,7 @@ final class CorrectedProfessionNativeTransport{
  }
  private static JsonObject workshopProgressJson(WorkshopProgress p){var o=new JsonObject();var gson=new Gson();o.add("rank",gson.toJsonTree(p.rank()));o.add("practice",gson.toJsonTree(p.practice()));o.add("xp",gson.toJsonTree(p.xp()));o.add("first_paid",gson.toJsonTree(p.firstPaid()));return o;}
  Frame workshopRequest(class_3218 w,class_3222 p,String recipe,int grade){
-  if(w==null||p==null||!Set.of("stormfern_wrap","blackglass_rivet").contains(recipe)||grade<1||grade>3||!unit.actorReady(p,active))return null;
+  if(w==null||p==null||!Set.of("stormfern_wrap","blackglass_rivet","cistern_fitting").contains(recipe)||grade<1||grade>3||!unit.actorReady(p,active))return null;
   try{
    var i=host.independentlyVerifiedWorkshop(w,p,recipe,grade);if(i==null||!actor(w,p,i.session())||!recipe.equals(i.recipe())||i.grade()!=grade||!NativeCaptureStockReceipt.hash(i.originReceipt())||!NativeCaptureStockReceipt.hash(i.stationSha())||!i.equals(host.independentlyVerifiedWorkshop(w,p,recipe,grade))||!(p instanceof AttachmentTarget at)||!CorrectedWorkshopPaidWriter.oldOff(w))return null;
    var a=unit.captureAttachments(active);if(at.getAttached(a.legacyWorkshop())!=null||at.getAttached(a.historicalWorkshop())!=null)return null;
@@ -227,13 +227,13 @@ final class CorrectedProfessionNativeTransport{
   private final CorrectedOwnerPermit.Plan plan;private final Object ticket;private final CorrectedNativeOwnerFence.WriteToken claim;private final JsonObject planJson;
   private Saved(CorrectedOwnerPermit.Plan p,Object t,CorrectedNativeOwnerFence.WriteToken c,JsonObject j){plan=p;ticket=t;claim=c;planJson=j.deepCopy();}
  }
- private static CorrectedStarterToolReceipt.Mark issueMark(JsonObject f){
+ static CorrectedStarterToolReceipt.Mark issueMark(JsonObject f){
   return new CorrectedStarterToolReceipt.Mark(new CorrectedStarterToolReceipt.Scope(s(f,"stage"),s(f,"geometry"),s(f,"packset"),s(f,"source")),new CorrectedStarterToolReceipt.Identity(s(f,"owner"),s(f,"world"),s(f,"deployment"),s(f,"session"),s(f,"nonce"),s(f,"serial"),l(f,"requestTick"),l(f,"tick"),l(f,"sharedRevision"),s(f,"fencePlanSha"),s(f,"intent")),new CorrectedStarterToolReceipt.Evidence(n(f,"realm"),n(f,"role"),n(f,"selected"),n(f,"slot"),s(f,"originClassProof"),s(f,"issuerWitness"),s(f,"toolUnitSHA"),s(f,"inventoryBefore"),s(f,"inventoryAfter")));
  }
  private static CorrectedStarterHarvestReceipt.Mark initialMark(JsonObject f){
   return new CorrectedStarterHarvestReceipt.Mark(new CorrectedStarterHarvestReceipt.Scope(s(f,"stage"),s(f,"geometry"),s(f,"packset"),s(f,"source"),s(f,"markerProof")),new CorrectedStarterHarvestReceipt.Identity(s(f,"owner"),s(f,"world"),s(f,"deployment"),s(f,"session"),s(f,"nonce"),s(f,"serial"),s(f,"marker"),l(f,"hitTick"),l(f,"tick"),l(f,"revision"),l(f,"sharedRevision"),s(f,"fencePlanSha"),s(f,"intent"),s(f,"priorNonce")),new CorrectedStarterHarvestReceipt.Evidence(s(f,"site"),n(f,"realm"),n(f,"selected"),n(f,"slot"),n(f,"grade"),s(f,"toolSha"),s(f,"issueSha"),s(f,"hitSha"),l(f,"priorDue"),l(f,"nextDue"),s(f,"inventoryBefore"),s(f,"inventoryAfter")),new CorrectedStarterHarvestReceipt.Progress(n(f,"usesBefore"),n(f,"usesAfter"),n(f,"xpBefore"),n(f,"xpAfter"),nums(f,"stockBefore"),nums(f,"stockAfter")));
  }
- private static CorrectedStarterHarvestContinuationReceipt.Mark firstMark(JsonObject f){
+ static CorrectedStarterHarvestContinuationReceipt.Mark firstMark(JsonObject f){
   return new CorrectedStarterHarvestContinuationReceipt.Mark(new CorrectedStarterHarvestContinuationReceipt.Scope(s(f,"stage"),s(f,"geometry"),s(f,"packset"),s(f,"source"),s(f,"markerProof")),new CorrectedStarterHarvestContinuationReceipt.Identity(s(f,"owner"),s(f,"world"),s(f,"deployment"),s(f,"session"),s(f,"nonce"),s(f,"serial"),s(f,"marker"),l(f,"hitTick"),l(f,"tick"),l(f,"revision"),l(f,"sharedRevision"),s(f,"fencePlanSha"),s(f,"intent"),s(f,"priorNonce")),new CorrectedStarterHarvestContinuationReceipt.Evidence(s(f,"site"),n(f,"realm"),n(f,"selected"),n(f,"slot"),n(f,"grade"),s(f,"toolSha"),s(f,"issueSha"),s(f,"hitSha"),l(f,"priorDue"),l(f,"nextDue"),s(f,"inventoryBefore"),s(f,"inventoryAfter")),new CorrectedStarterHarvestContinuationReceipt.Progress(n(f,"usesBefore"),n(f,"usesAfter"),n(f,"xpBefore"),n(f,"xpAfter"),nums(f,"stockBefore"),nums(f,"stockAfter")),new CorrectedStarterHarvestContinuationReceipt.Service(s(f,"serviceProof"),s(f,"serviceFile"),l(f,"serviceTick"),n(f,"serviceWearBefore"),n(f,"serviceWearAfter"),l(f,"serviceRevision")));
  }
  private static CorrectedRoutineHarvestReceipt.Mark routineMark(JsonObject f){

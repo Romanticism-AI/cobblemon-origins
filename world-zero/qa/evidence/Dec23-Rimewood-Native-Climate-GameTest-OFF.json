@@ -1,0 +1,33 @@
+{
+  "actualGameTestServerExecuted": true,
+  "fixtureCorpus": "1d22585dc027723e9b6df69ca5690667c6fb790b9c2aee72073b91d939c2790d",
+  "fixtureOnly": true,
+  "logSha256": "6508db15802e2511b4fdfb39279ad0164f630a8a9dfe560b03ae0dcaa79150a7",
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionBiomeApproved": false,
+  "reportSha256": "3f98ee20a910c1f8d6281a0e0a7758595519613b375c122ac13735461efa2086",
+  "runtimeActivated": false,
+  "samples": [
+    {
+      "actualClearWeatherFreeze": true,
+      "actualColdBiome": true,
+      "allSourcesRetained": true,
+      "fixtureSourceWater": 108,
+      "laterNativeTickWindow": 50,
+      "runtimeActivation": false,
+      "zeroRandomTickChunkCalls": 512
+    }
+  ],
+  "schema": "origins/rimewood-native-climate-gametest/1",
+  "sourceHashes": {
+    "qa/native/gametest/OriginsRimewoodClimateGameTest.java": "57081712beb2380288de78c18b5342413fa322e55ff602adacbadc1408ff4108",
+    "qa/native/gametest/run_rimewood_climate_gametest.py": "38d803f97598f1d7be443a5ba3d80d5d92c06e82e862781d014862f4f869f326"
+  },
+  "testCases": 1
+}

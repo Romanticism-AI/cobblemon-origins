@@ -1,0 +1,69 @@
+{
+  "actualColdWaterRiskHeldQuarts": 847,
+  "actualNativeChunks": 52822,
+  "actualNativeOccupiedColumns": 13159641,
+  "actualNativeOccupiedQuarts": 827514,
+  "actualNativeSections": 107358,
+  "actualProtectedQuarts": 1722,
+  "actualQuartMixedOrNeutralBoundaryPlains": 29384,
+  "actualSourceWaterCells": 2283,
+  "archive": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "classificationUsesActualNativeTopMaterialAndHeight": true,
+  "coldWaterRiskMarksSeparateHold": true,
+  "nativeEncoded": false,
+  "planBiomeQuartCensus": {
+    "minecraft:badlands": 207872,
+    "minecraft:eroded_badlands": 29809,
+    "minecraft:plains": 180793,
+    "minecraft:snowy_plains": 232159,
+    "minecraft:snowy_taiga": 24475,
+    "minecraft:swamp": 60879,
+    "minecraft:windswept_hills": 69512,
+    "minecraft:wooded_badlands": 22015,
+    "unoccupied": 1132486
+  },
+  "planPureRealmQuartCensus": {
+    "Articuno": {
+      "minecraft:badlands": 0,
+      "minecraft:eroded_badlands": 0,
+      "minecraft:plains": 0,
+      "minecraft:snowy_plains": 232159,
+      "minecraft:snowy_taiga": 24475,
+      "minecraft:swamp": 0,
+      "minecraft:windswept_hills": 5708,
+      "minecraft:wooded_badlands": 0
+    },
+    "Moltres": {
+      "minecraft:badlands": 207872,
+      "minecraft:eroded_badlands": 29809,
+      "minecraft:plains": 0,
+      "minecraft:snowy_plains": 0,
+      "minecraft:snowy_taiga": 0,
+      "minecraft:swamp": 0,
+      "minecraft:windswept_hills": 0,
+      "minecraft:wooded_badlands": 22015
+    },
+    "Zapdos": {
+      "minecraft:badlands": 0,
+      "minecraft:eroded_badlands": 0,
+      "minecraft:plains": 151409,
+      "minecraft:snowy_plains": 0,
+      "minecraft:snowy_taiga": 0,
+      "minecraft:swamp": 60879,
+      "minecraft:windswept_hills": 63804,
+      "minecraft:wooded_badlands": 0
+    }
+  },
+  "quartRaster": "2d008bd1bd0f92a731e258754331367745732b5bb7b29105cc8ffc13a0443e5d",
+  "quartWidth": 4,
+  "runtimeActivated": false,
+  "schema": "origins/actual-native-realm-quart-biome-review-plan/1",
+  "signedOwnerRaster": "d041de9f93d0a95de81b6557bc89574a857a9ffbc605eecf8937e4c1dae86722",
+  "spawnApproved": false,
+  "visualApproval": false,
+  "weatherApproved": false,
+  "worldOffsetXZ": [
+    -2688,
+    -2912
+  ]
+}

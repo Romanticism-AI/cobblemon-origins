@@ -18,6 +18,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public interface Profiles{
   boolean ready(CorrectedOriginScope scope,MinecraftServer server,class_3218 world);
   CorrectedCaptureActorGate.Profile currentNativeProfile(class_3222 actor,long tick);
+  default CorrectedCaptureActorGate.Profile retainedNativeProfile(class_3222 actor,long tick,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken token){return null;}
   default void joined(class_3222 actor){}
   default void left(class_3222 actor){}
  }
@@ -27,6 +28,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  private final AtomicBoolean frameJob=new AtomicBoolean(),receiptJob=new AtomicBoolean(),speciesJob=new AtomicBoolean();private final Set<CorrectedNativeOwnerFence.WriteToken> stockJobs=ConcurrentHashMap.newKeySet();
  private final Map<UUID,ActualClaim> claims=new HashMap<>();private final Set<CorrectedNativeOwnerFence.WriteToken> published=ConcurrentHashMap.newKeySet();private final Map<UUID,Long> notified=new HashMap<>();
  private final Map<UUID,CorrectedOwnerPermit.Plan> observedPlans=new HashMap<>();private final Map<UUID,Long> snapshotTicks=new HashMap<>();private final Set<UUID> snapshotJobs=ConcurrentHashMap.newKeySet();
+ private CorrectedCaptureStageSpool stageSpool;private Woodland43NativeDeploymentPrerequisite.Permit stagePermit;private Full43NativeInventory.Witness stageFiles;private Full43RuntimeCodeWitness.Witness stageCode;private final AtomicBoolean stageJob=new AtomicBoolean();private long stageTick=Long.MIN_VALUE;
  private CorrectedCaptureSnapshotSpool snapshots;private SecretKey snapshotKey;private CorrectedCaptureProfileSpool profileSpool;private CorrectedCaptureWorkerClock workerClock;private CorrectedCaptureReturnExpirySpool returnExpiry;private final Map<UUID,CorrectedOwnerPermit.Plan> returnPlans=new HashMap<>();private final Set<UUID> expiryJobs=ConcurrentHashMap.newKeySet(),expiryDone=ConcurrentHashMap.newKeySet();private final AtomicBoolean clockJob=new AtomicBoolean();private long clockTick=Long.MIN_VALUE;
  private final Set<UUID> profileJobs=ConcurrentHashMap.newKeySet();private final Map<UUID,Long> profileTicks=new HashMap<>();
  private CorrectedCaptureCompositionUnit unit;private volatile CorrectedWoodlandRuntimeComposition.Token active;private volatile boolean closed;private long lastFlush=Long.MIN_VALUE;
@@ -38,6 +40,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public boolean bindProfileSource(CorrectedCaptureProfileSpool source){if(Thread.currentThread()!=gameThread||closed||unit!=null||profileSpool!=null||source==null||snapshotKey==null||!source.distinctFrom(snapshotKey,removalKey))return false;profileSpool=source;return true;}
  public boolean bindWorkerClock(CorrectedCaptureWorkerClock clock){if(Thread.currentThread()!=gameThread||closed||unit!=null||workerClock!=null||clock==null||!clock.matches(scope,boot,snapshotKey,removalKey,profileSpool))return false;workerClock=clock;return true;}
  public boolean bindReturnExpiry(CorrectedCaptureReturnExpirySpool spool){if(Thread.currentThread()!=gameThread||closed||unit!=null||returnExpiry!=null||spool==null||!spool.matches(scope,boot,snapshotKey,removalKey,profileSpool,workerClock))return false;returnExpiry=spool;return true;}
+ public boolean bindStage(CorrectedCaptureStageSpool spool,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code){if(Thread.currentThread()!=gameThread||closed||unit!=null||stageSpool!=null||spool==null||permit==null||files==null||code==null||!scope.equals(CorrectedOriginScope.from(permit.scope()))||!boot.equals(permit.boot())||!code.matches(permit))return false;stageSpool=spool;stagePermit=permit;stageFiles=files;stageCode=code;return true;}
  public boolean bind(CorrectedCaptureCompositionUnit exact){if(Thread.currentThread()!=gameThread||unit!=null||exact==null||closed||snapshots==null||profileSpool==null||workerClock==null||returnExpiry==null)return false;unit=exact;return true;}
  private CorrectedCaptureWorkerBundle bundle(long t){var b=reader.current(t);return b!=null&&b.current(scope,boot,t)?b:null;}
  public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return !closed&&Thread.currentThread()==gameThread&&unit!=null&&s==server&&w==world&&scope.equals(sc)&&w.method_8510()==t&&fence.accepts(s,fence.scope())&&bundle(t)!=null&&profiles.ready(scope,s,w);}
@@ -45,9 +48,13 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public CorrectedCaptureControlFrame controlFrame(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.frame():null;}
  public CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.roster():null;}
  public List<CorrectedCaptureNativeSaveBoundary.Pending> pending(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.pending():List.of();}
+ private CorrectedCaptureActorGate.Profile currentProfile(class_3222 actor,long t){
+  if(actor==null)return null;var owner=actor.method_5667();if(!fence.frozen(owner))return profiles.currentNativeProfile(actor,t);var c=claims.get(owner);var plan=c==null?observedPlans.get(owner):c.token().plan();
+  return plan==null?null:profiles.retainedNativeProfile(actor,t,plan,c==null?null:c.token());
+ }
  public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,long t){
   if(!current(sc,server,world,t)||actor==null||active==null||!economy.actorReady(actor,active))return null;
-  var p=profiles.currentNativeProfile(actor,t);var b=bundle(t);var g=b==null?null:b.actorGate(actor.method_5667());return g==null?null:g.gate(sc,server,world,actor,p,site,t);
+  var p=currentProfile(actor,t);var b=bundle(t);var g=b==null?null:b.actorGate(actor.method_5667());return g==null?null:g.gate(sc,server,world,actor,p,site,t);
  }
  public boolean stillGate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 a,CorrectedCaptureSpawnHost.Gate old,CorrectedCaptureSpawnHost.Gate next,long t){
   var actual=gate(sc,site,a,t);return old!=null&&next!=null&&next.equals(actual)&&old.characterLevel()==next.characterLevel()&&old.regionalMilestoneLevel()==next.regionalMilestoneLevel()&&old.profileProofSha().equals(next.profileProofSha())&&old.regionalProofSha().equals(next.regionalProofSha())&&old.authProofSha().equals(next.authProofSha());
@@ -80,14 +87,14 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public void requested(CorrectedCaptureRequestObserver.Request exact){if(exact!=null){Object id=exact.fields().get("actor");if(id instanceof String hex&&hex.matches("[a-f0-9]{32}")){var a=actor(UUID.fromString(hex.replaceFirst("(.{8})(.{4})(.{4})(.{4})(.{12})","$1-$2-$3-$4-$5")));if(a!=null)observeSnapshot(a,true);}}}
  private void observeProfile(class_3222 a){
   if(profileSpool==null||a==null||closed)return;long t=world.method_8510();UUID id=a.method_5667();if(t-profileTicks.getOrDefault(id,t-4)<4||profileJobs.size()>=100||!profileJobs.add(id))return;
-  var write=profileSpool.observe(scope,server,world,a,profiles.currentNativeProfile(a,t),t);if(write==null){profileJobs.remove(id);return;}profileTicks.put(id,t);
+  var write=profileSpool.observe(scope,server,world,a,currentProfile(a,t),t);if(write==null){profileJobs.remove(id);return;}profileTicks.put(id,t);
   try{executor.execute(()->{try{write.run();}finally{profileJobs.remove(id);}});}catch(RuntimeException denied){profileJobs.remove(id);}
  }
  private void observeSnapshot(class_3222 a,boolean force){
   if(active==null||a==null||snapshots==null||snapshotKey==null||closed)return;long tick=world.method_8510();UUID id=a.method_5667();if(!force&&tick-snapshotTicks.getOrDefault(id,tick-5)<5||snapshotJobs.size()>=100||!snapshotJobs.add(id))return;
   var b=bundle(tick);var g=b==null?null:b.actorGate(id);var claim=claims.get(id);var plan=claim==null?observedPlans.get(id):claim.token().plan();
   if(plan!=null&&!fence.frozen(id)){observedPlans.remove(id);plan=null;}
-  var proof=CorrectedCaptureSnapshot.observe(economy,active,fence,scope,server,world,a,g,profiles.currentNativeProfile(a,tick),plan,claim==null?null:claim.token(),snapshotKey);
+  var proof=CorrectedCaptureSnapshot.observe(economy,active,fence,scope,server,world,a,g,currentProfile(a,tick),plan,claim==null?null:claim.token(),snapshotKey);
   if(proof==null){snapshotJobs.remove(id);return;}snapshotTicks.put(id,tick);
   try{executor.execute(()->{try{if(Thread.currentThread()!=gameThread)snapshots.publish(id,tick,proof);}catch(Exception|LinkageError denied){}finally{snapshotJobs.remove(id);}});}catch(RuntimeException denied){snapshotJobs.remove(id);}
  }
@@ -112,7 +119,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  }
  public void pump(MinecraftServer s,CorrectedCaptureSpawnHost capture,CorrectedCaptureNativeSaveBoundary save,CorrectedWoodlandRuntimeComposition.Token token){
   if(s!=server||token==null||!token.current(server,fence.scope())||closed||workerClock==null)throw new IllegalStateException("actual corrected capture worker unbound");
-  long now=world.method_8510();if(clockTick==Long.MIN_VALUE||now-clockTick>=3){var publish=workerClock.observe(server,world,fence,token);if(publish!=null&&submit(clockJob,publish))clockTick=now;}
+  long now=world.method_8510();if(stageSpool!=null&&(stageTick==Long.MIN_VALUE||now-stageTick>=200)){var publish=stageSpool.observeActive(server,world,fence,token,stagePermit,stageFiles,stageCode);if(publish!=null&&submit(stageJob,publish))stageTick=now;}if(clockTick==Long.MIN_VALUE||now-clockTick>=3){var publish=workerClock.observe(server,world,fence,token);if(publish!=null&&submit(clockJob,publish))clockTick=now;}
   // Worker control can expire while the independent service is busy. No
   // native mutation on stale control, but signed world clock remains live
   // so it can recover without inventing a tick or stopping other units.
@@ -121,10 +128,10 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
   for(var a:b.actions()){
    var p=actor(a.actor());try{
     switch(a.kind()){
-     case "REQUEST_RESERVED"->{if(p!=null){var ack=(CorrectedCaptureRequestAck)a.proof();if(unit.acceptRequestAck(token,ack,p)||fence.reservedExact(p,ack.plan())){observedPlans.put(a.actor(),ack.plan());observeSnapshot(p,true);}}}
+     case "REQUEST_RESERVED"->{if(p!=null){var ack=(CorrectedCaptureRequestAck)a.proof();observedPlans.put(a.actor(),ack.plan());if(unit.acceptRequestAck(token,ack,p)||fence.reservedExact(p,ack.plan())){observeSnapshot(p,true);}else if(!fence.frozen(a.actor()))observedPlans.remove(a.actor(),ack.plan());}}
      case "THROW_STARTED"->{if(p!=null&&unit.acceptThrowStarted(token,p,a.raw(),a.tag()))observeSnapshot(p,true);}
      case "THROW_SETTLED"->release(a.actor(),false,a);
-     case "RETURN_RESERVED"->{if(p!=null){var ack=(CorrectedCaptureReturnAuthorization)a.proof();if(unit.acceptReturnReserved(token,ack,p)){observedPlans.put(a.actor(),ack.plan());returnPlans.put(a.actor(),ack.plan());observeSnapshot(p,true);}}}
+     case "RETURN_RESERVED"->{if(p!=null){var ack=(CorrectedCaptureReturnAuthorization)a.proof();observedPlans.put(a.actor(),ack.plan());if(unit.acceptReturnReserved(token,ack,p)){returnPlans.put(a.actor(),ack.plan());observeSnapshot(p,true);}else if(!fence.frozen(a.actor()))observedPlans.remove(a.actor(),ack.plan());}}
      case "RETURN_STARTED"->{if(p!=null&&unit.acceptReturnStarted(token,p,a.raw(),a.tag()))observeSnapshot(p,true);}
      case "RETURN_SETTLED"->release(a.actor(),true,a);
      case "RETURN_EXPIRED"->{var plan=returnPlans.get(a.actor());if(plan!=null&&fence.releasePlanExact(plan,"EXPIRED",a.raw(),a.tag())){returnPlans.remove(a.actor());observedPlans.remove(a.actor());expiryDone.remove(plan.nonce());returnExpiry.forget(plan.nonce());if(p!=null)observeSnapshot(p,true);}}

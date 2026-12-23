@@ -17,7 +17,7 @@ final class CorrectedNativeCombatValueAuthority {
  private final PrivateNativeCombatInputGate gate;private final CorrectedCombatBaseCurve curve;private final IdentityHashMap<Object,Witness> witnesses=new IdentityHashMap<>();
  CorrectedNativeCombatValueAuthority(PrivateNativeCombatInputGate gate,CorrectedCombatBaseCurve curve){this.gate=Objects.requireNonNull(gate);this.curve=Objects.requireNonNull(curve);}
  Witness current(Object cue,Stage33ClassProfileView profile,UUID specimen,String family,int tick){
-  if(!gate.retainedBase(this)||cue==null||profile==null||!profile.correctedSelected()||profile.role()<1||profile.role()>6||tick<0||((specimen==null)!=(family==null)))return null;
+  if(!gate.retainedBase(this)||cue==null||profile==null||!profile.correctedSelected()||profile.retainedOnly()||profile.role()<1||profile.role()>6||tick<0||((specimen==null)!=(family==null)))return null;
   var v=curve.at(profile.level());if(v==null)return null;prune(tick);var old=witnesses.get(cue);
   if(old!=null)return old.same(cue,profile,specimen,family,v,tick)?old:null;
   if(witnesses.size()>=8)return null;var next=new Witness(cue,profile,specimen,family,v,curve.policySha(),tick);witnesses.put(cue,next);return next;

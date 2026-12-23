@@ -1,0 +1,789 @@
+{
+  "actualAuthenticatedGameplay": false,
+  "actualLoadedFilePacks": [
+    "ORIGINS-World-Zero-1.21.1.zip",
+    "Ashen-Vows-OFF.zip",
+    "Blackglass-Shared-Lever-OFF.zip",
+    "Cinderline-Tram-OFF.zip",
+    "Fulgar-Loop-OFF.zip",
+    "Iceglass-Cross-Lens-OFF.zip",
+    "Moraine-Clarifier-OFF.zip",
+    "ORIGINS-Blackglass-Survey-Chalk-OFF.zip",
+    "ORIGINS-Canonical-Arrival-OFF.zip",
+    "ORIGINS-Canonical-Blackglass-Copper-OFF.zip",
+    "ORIGINS-Canonical-Class-OFF.zip",
+    "ORIGINS-Canonical-Discovery-OFF.zip",
+    "ORIGINS-Canonical-Drills-OFF.zip",
+    "ORIGINS-Canonical-Expedition-XP-OFF.zip",
+    "ORIGINS-Canonical-Frostpine-OFF.zip",
+    "ORIGINS-Canonical-Repair-Kit-OFF.zip",
+    "ORIGINS-Canonical-Rift-Ring-OFF.zip",
+    "ORIGINS-Canonical-Room-Authority-OFF.zip",
+    "ORIGINS-Canonical-Solo-Admission-OFF.zip",
+    "ORIGINS-Canonical-Starter-Service-OFF.zip",
+    "ORIGINS-Canonical-Stormfern-OFF.zip",
+    "ORIGINS-Canonical-Talents-OFF.zip",
+    "ORIGINS-Canonical-Tools-OFF.zip",
+    "ORIGINS-Canonical-Workshops-OFF.zip",
+    "ORIGINS-Ember-Scrape-Sootcap-Cook-OFF.zip",
+    "ORIGINS-Field-Signs-OFF.zip",
+    "ORIGINS-Iceglass-Commercial-Input-OFF.zip",
+    "ORIGINS-Iceglass-Observation-Private.zip",
+    "ORIGINS-Iceglass-Physical-Qualification-OFF.zip",
+    "ORIGINS-Lockbank-Clay-Shared-OFF.zip",
+    "ORIGINS-Meltwater-Lantern-Salve-Q2-OFF.zip",
+    "ORIGINS-Native-Gather-Markers-OFF.zip",
+    "ORIGINS-Native-Workshop-Input-OFF.zip",
+    "ORIGINS-Private-Priest-Aid-Talent-OFF.zip",
+    "ORIGINS-Private-Priest-Cleanse-OFF.zip",
+    "ORIGINS-Private-Rogue-Sidestep-Talent-OFF.zip",
+    "ORIGINS-Regional-Cook-Expansion-OFF.zip",
+    "ORIGINS-Rushwater-Field-Poultice-OFF.zip",
+    "ORIGINS-Rushwater-Siltbud-Cook-LINKED-OFF.zip",
+    "Reedglass-Gangboard-Stage33-Review-OFF.zip",
+    "Reedglass-Load-OFF.zip",
+    "Shore-Field-Cook-Scoped-XP-OFF.zip",
+    "Thunderhead-Shunt-OFF.zip",
+    "Whiteout-Compass-OFF.zip"
+  ],
+  "allGatesDormant": true,
+  "alphaReady": false,
+  "curatedPolicyReadback": {
+    "actualNativeFlags": {
+      "cobblemonNatural": false,
+      "players": 0,
+      "randomTickSpeed": "0",
+      "starterCategories": 0,
+      "starterOnJoin": false,
+      "useConfigStarters": true,
+      "vanillaNatural": "false",
+      "weatherCycle": "false"
+    },
+    "sourceSha": "3d92ce8fadf2b4652087d2a5af5a211f891a66adffafbbe3544310320f19cef7",
+    "testOnlyJarSha": "244747c66c2545c1349bab8c07e2c89b6b92f1a1fdef7e0b837bf31fe3ab37ce"
+  },
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "joinedPlayers": 0,
+  "loopbackOnly": true,
+  "nativeGateScoresBeforeAfter": {
+    "#armed/ocs_ctl": 0,
+    "#armed/osa_state": null,
+    "#armed/owad_gate": 0,
+    "#armed/owca_gate": 0,
+    "#armed/owdsc_gate": 0,
+    "#armed/owfs_gate": 0,
+    "#armed/owpa_gate": 0,
+    "#armed/owrg_gate": 0,
+    "#armed/owxb_gate": 0,
+    "#armed/owxft_gate": 0,
+    "#armed/owxk_gate": 0,
+    "#armed/owxsf_gate": 0,
+    "#armed/owxt_gate": 0,
+    "#articuno/owrp_gate": 0,
+    "#articuno/owxw_gate": 0,
+    "#baked/owad_gate": 0,
+    "#geometry/ocs_ctl": 0,
+    "#moltres/owrp_gate": 0,
+    "#moltres/owxw_gate": 0,
+    "#onboard/owxw_xp_gate": 0,
+    "#private/owio_gate": 0,
+    "#room_ashencrown/ocs_ctl": 0,
+    "#room_blackglass/ocs_ctl": 0,
+    "#room_cinderline/ocs_ctl": 0,
+    "#room_fulgar/ocs_ctl": 0,
+    "#room_iceglass/ocs_ctl": 0,
+    "#room_moraine/ocs_ctl": 0,
+    "#room_reedglass/ocs_ctl": 0,
+    "#room_thunderhead/ocs_ctl": 0,
+    "#room_whiteout/ocs_ctl": 0,
+    "#skinning/owrp_gate": 0,
+    "#survey/owsuv_gate": 0,
+    "#talents/owtal_gate": 0,
+    "#zapdos/owrp_gate": 0,
+    "#zapdos/owxw_gate": 0
+  },
+  "nativeHostRegistered": false,
+  "nativeRawCells": 63,
+  "nativeRunningWorldObserved": true,
+  "nativeWaypointReadbacks": 21,
+  "nativeWitnesses": {
+    "Ashen Crown": {
+      "anchor": [
+        132,
+        162,
+        2128
+      ],
+      "blocks": [
+        [
+          132,
+          161,
+          2128,
+          "minecraft:polished_andesite"
+        ],
+        [
+          132,
+          162,
+          2128,
+          "minecraft:air"
+        ],
+        [
+          132,
+          163,
+          2128,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        8,
+        133
+      ],
+      "loadedAndExact": true
+    },
+    "Blackglass Hoist": {
+      "anchor": [
+        -1208,
+        101,
+        2053
+      ],
+      "blocks": [
+        [
+          -1208,
+          100,
+          2053,
+          "minecraft:andesite"
+        ],
+        [
+          -1208,
+          101,
+          2053,
+          "minecraft:air"
+        ],
+        [
+          -1208,
+          102,
+          2053,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -76,
+        128
+      ],
+      "loadedAndExact": true
+    },
+    "Cinderline Quarry": {
+      "anchor": [
+        -1755,
+        96,
+        1249
+      ],
+      "blocks": [
+        [
+          -1755,
+          95,
+          1249,
+          "minecraft:tuff_bricks"
+        ],
+        [
+          -1755,
+          96,
+          1249,
+          "minecraft:air"
+        ],
+        [
+          -1755,
+          97,
+          1249,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -110,
+        78
+      ],
+      "loadedAndExact": true
+    },
+    "Clinker Lee": {
+      "anchor": [
+        -1179,
+        125,
+        2422
+      ],
+      "blocks": [
+        [
+          -1179,
+          124,
+          2422,
+          "minecraft:polished_tuff"
+        ],
+        [
+          -1179,
+          125,
+          2422,
+          "minecraft:air"
+        ],
+        [
+          -1179,
+          126,
+          2422,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -74,
+        151
+      ],
+      "loadedAndExact": true
+    },
+    "Ember Scrape": {
+      "anchor": [
+        -1009,
+        87,
+        614
+      ],
+      "blocks": [
+        [
+          -1009,
+          86,
+          614,
+          "minecraft:tuff"
+        ],
+        [
+          -1009,
+          87,
+          614,
+          "minecraft:air"
+        ],
+        [
+          -1009,
+          88,
+          614,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -64,
+        38
+      ],
+      "loadedAndExact": true
+    },
+    "Emberwell Sanctuary": {
+      "anchor": [
+        -896,
+        104,
+        673
+      ],
+      "blocks": [
+        [
+          -896,
+          103,
+          673,
+          "minecraft:polished_tuff"
+        ],
+        [
+          -896,
+          104,
+          673,
+          "minecraft:air"
+        ],
+        [
+          -896,
+          105,
+          673,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -56,
+        42
+      ],
+      "loadedAndExact": true
+    },
+    "Frostpine Hollow": {
+      "anchor": [
+        -1285,
+        108,
+        -472
+      ],
+      "blocks": [
+        [
+          -1285,
+          107,
+          -472,
+          "minecraft:andesite"
+        ],
+        [
+          -1285,
+          108,
+          -472,
+          "minecraft:air"
+        ],
+        [
+          -1285,
+          109,
+          -472,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -81,
+        -30
+      ],
+      "loadedAndExact": true
+    },
+    "Frostpine Woodland": {
+      "anchor": [
+        -1265,
+        103,
+        -423
+      ],
+      "blocks": [
+        [
+          -1265,
+          102,
+          -423,
+          "minecraft:andesite"
+        ],
+        [
+          -1265,
+          103,
+          -423,
+          "minecraft:air"
+        ],
+        [
+          -1265,
+          104,
+          -423,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -80,
+        -27
+      ],
+      "loadedAndExact": true
+    },
+    "Fulgar Runworks": {
+      "anchor": [
+        2381,
+        113,
+        227
+      ],
+      "blocks": [
+        [
+          2381,
+          112,
+          227,
+          "minecraft:tuff_bricks"
+        ],
+        [
+          2381,
+          113,
+          227,
+          "minecraft:air"
+        ],
+        [
+          2381,
+          114,
+          227,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        148,
+        14
+      ],
+      "loadedAndExact": true
+    },
+    "Galespine Pasture": {
+      "anchor": [
+        2228,
+        143,
+        -581
+      ],
+      "blocks": [
+        [
+          2228,
+          142,
+          -581,
+          "minecraft:polished_tuff"
+        ],
+        [
+          2228,
+          143,
+          -581,
+          "minecraft:air"
+        ],
+        [
+          2228,
+          144,
+          -581,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        139,
+        -37
+      ],
+      "loadedAndExact": true
+    },
+    "Hangingwater Cirque": {
+      "anchor": [
+        -1731,
+        111,
+        -1603
+      ],
+      "blocks": [
+        [
+          -1731,
+          110,
+          -1603,
+          "minecraft:andesite"
+        ],
+        [
+          -1731,
+          111,
+          -1603,
+          "minecraft:air"
+        ],
+        [
+          -1731,
+          112,
+          -1603,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -109,
+        -101
+      ],
+      "loadedAndExact": true
+    },
+    "Iceglass Relay": {
+      "anchor": [
+        -1450,
+        123,
+        -1902
+      ],
+      "blocks": [
+        [
+          -1450,
+          122,
+          -1902,
+          "minecraft:andesite"
+        ],
+        [
+          -1450,
+          123,
+          -1902,
+          "minecraft:air"
+        ],
+        [
+          -1450,
+          124,
+          -1902,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -91,
+        -119
+      ],
+      "loadedAndExact": true
+    },
+    "Moraine Intake": {
+      "anchor": [
+        -1791,
+        84,
+        -1092
+      ],
+      "blocks": [
+        [
+          -1791,
+          83,
+          -1092,
+          "minecraft:andesite"
+        ],
+        [
+          -1791,
+          84,
+          -1092,
+          "minecraft:air"
+        ],
+        [
+          -1791,
+          85,
+          -1092,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -112,
+        -69
+      ],
+      "loadedAndExact": true
+    },
+    "Reedglass Sluice": {
+      "anchor": [
+        1534,
+        69,
+        672
+      ],
+      "blocks": [
+        [
+          1534,
+          68,
+          672,
+          "minecraft:stone_bricks"
+        ],
+        [
+          1534,
+          69,
+          672,
+          "minecraft:air"
+        ],
+        [
+          1534,
+          70,
+          672,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        95,
+        42
+      ],
+      "loadedAndExact": true
+    },
+    "Rushwater Flats": {
+      "anchor": [
+        919,
+        69,
+        614
+      ],
+      "blocks": [
+        [
+          919,
+          68,
+          614,
+          "minecraft:polished_tuff"
+        ],
+        [
+          919,
+          69,
+          614,
+          "minecraft:air"
+        ],
+        [
+          919,
+          70,
+          614,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        57,
+        38
+      ],
+      "loadedAndExact": true
+    },
+    "Rushwater Washlands": {
+      "anchor": [
+        828,
+        72,
+        524
+      ],
+      "blocks": [
+        [
+          828,
+          71,
+          524,
+          "minecraft:polished_tuff"
+        ],
+        [
+          828,
+          72,
+          524,
+          "minecraft:air"
+        ],
+        [
+          828,
+          73,
+          524,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        51,
+        32
+      ],
+      "loadedAndExact": true
+    },
+    "Scoria Foothills": {
+      "anchor": [
+        -1040,
+        94,
+        661
+      ],
+      "blocks": [
+        [
+          -1040,
+          93,
+          661,
+          "minecraft:polished_tuff"
+        ],
+        [
+          -1040,
+          94,
+          661,
+          "minecraft:air"
+        ],
+        [
+          -1040,
+          95,
+          661,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -65,
+        41
+      ],
+      "loadedAndExact": true
+    },
+    "Stillwing Sanctuary": {
+      "anchor": [
+        -1176,
+        116,
+        -502
+      ],
+      "blocks": [
+        [
+          -1176,
+          115,
+          -502,
+          "minecraft:polished_andesite"
+        ],
+        [
+          -1176,
+          116,
+          -502,
+          "minecraft:air"
+        ],
+        [
+          -1176,
+          117,
+          -502,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -74,
+        -32
+      ],
+      "loadedAndExact": true
+    },
+    "Stormlee Sanctuary": {
+      "anchor": [
+        672,
+        79,
+        290
+      ],
+      "blocks": [
+        [
+          672,
+          78,
+          290,
+          "minecraft:andesite"
+        ],
+        [
+          672,
+          79,
+          290,
+          "minecraft:air"
+        ],
+        [
+          672,
+          80,
+          290,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        42,
+        18
+      ],
+      "loadedAndExact": true
+    },
+    "Thunderhead Array": {
+      "anchor": [
+        1945,
+        137,
+        -918
+      ],
+      "blocks": [
+        [
+          1945,
+          136,
+          -918,
+          "minecraft:polished_andesite"
+        ],
+        [
+          1945,
+          137,
+          -918,
+          "minecraft:air"
+        ],
+        [
+          1945,
+          138,
+          -918,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        121,
+        -58
+      ],
+      "loadedAndExact": true
+    },
+    "Whiteout Roost": {
+      "anchor": [
+        -645,
+        158,
+        -2298
+      ],
+      "blocks": [
+        [
+          -645,
+          157,
+          -2298,
+          "minecraft:polished_tuff"
+        ],
+        [
+          -645,
+          158,
+          -2298,
+          "minecraft:air"
+        ],
+        [
+          -645,
+          159,
+          -2298,
+          "minecraft:air"
+        ]
+      ],
+      "chunk": [
+        -41,
+        -144
+      ],
+      "loadedAndExact": true
+    }
+  },
+  "onlineMode": true,
+  "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+  "productionRuntimeMounted": false,
+  "schema": "origins/woodland-native-dormant-boot/1",
+  "sourceFiles": 44,
+  "whitelistEmpty": true
+}

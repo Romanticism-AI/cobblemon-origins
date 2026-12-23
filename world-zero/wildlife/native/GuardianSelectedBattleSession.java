@@ -153,6 +153,9 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         private Terminal(GuardianSelectedSpawnHost.Bound b,long t,String d){bound=b;tick=t;digest=d;}
         GuardianSelectedSpawnHost.Bound bound(){return bound;}long tick(){return tick;}String digest(){return digest;}
     }
+    boolean roomCurrent(class_3222 actor,int tick){
+        try{return actor!=null&&phase==Phase.ACTIVE&&world.method_8503().method_3780()==tick&&battle!=null&&!battle.getEnded()&&BattleRegistry.getBattle(battle.getBattleId())==battle&&current()&&sides(battle)&&spawn.roomGeometryCurrent(bound,world.method_8510())&&leads.stream().anyMatch(x->x.player()==actor)&&actor.method_37908()==world;}catch(RuntimeException|LinkageError denied){return false;}
+    }
     boolean belongs(GuardianSelectedSpawnHost.Bound b){return bound==b;}
     boolean failedOrExpired(){return phase==Phase.CLOSED&&frozen==null||phase!=Phase.CLOSED&&world.method_8510()>=bound.prepared().permit().expires();}
     synchronized boolean hasPendingTerminal(){return frozen!=null&&!published;}

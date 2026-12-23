@@ -6,6 +6,7 @@ from native_stage33_scheduler import canonical,digest,signed,need,ticks,hashid
 from corrected_physical_mode_fence import CorrectedPhysicalModeFence
 APPROVAL='ORIGINS-CORRECTED-GUARDIAN-WORKER-APPROVAL-V1'
 DUE='ORIGINS-CORRECTED-GUARDIAN-FUTURE-NATIVE-DUE-V1'
+ROOM='ORIGINS-CORRECTED-GUARDIAN-ROOM-CONTROL-V1'
 class SelectedGuardianWorker:
     def __init__(self,journal,physical,approval,tag,approval_key,due_key,runtime_sha,now,*,explicit=False):
         need(explicit is True and type(journal) is SelectedJournal and 'survey' in journal.keys and type(physical) is CorrectedPhysicalModeFence and physical.j is journal and hashid(runtime_sha),'exact strict selected guardian worker')
@@ -21,6 +22,39 @@ CREATE TABLE IF NOT EXISTS corrected_guardian_future_due(run TEXT NOT NULL,phase
         self.j._gate(now);need(self.j.db.in_transaction and self.a['issued']<=ticks(now)<self.a['expires'] and self.j.db.execute('SELECT raw,mac,pin FROM corrected_guardian_worker_policy WHERE id=1').fetchone()==self.approval,'inactive exact strict guardian broker');self.physical._gate(now)
     def _sign(self,domain,v,key):
         r=canonical([domain,v]);return r,hmac.digest(key,r,'sha256').hex()
+    def room_frame(self,now,boot):
+        # Complete seat snapshot, not a permissive lookup of an absent row.
+        from selected_guardian_journal import RETIRE,ABANDON
+        from native_stage33_scheduler import hexid
+        with self.j.txn():
+            self._gate(now);hexid(boot);need(boot not in (self.j.scope['world'],self.j.scope['deployment']),'exact current boot')
+            db=self.j.db;runs=db.execute('SELECT run FROM selected_run ORDER BY run LIMIT 4097').fetchall();need(len(runs)<=4096,'room control history bound')
+            held=[];expected=set()
+            for (run,) in runs:
+                p,row=self.j._row(run,now);state=row[4]
+                if state=='complete':self.j._completion(run,now);continue
+                if state in ('retired','abandoned-unreturned'):
+                    table,domain=('selected_retire',RETIRE) if state=='retired' else ('selected_abandoned_unreturned',ABANDON)
+                    proof=db.execute(f'SELECT raw,mac,sha FROM {table} WHERE run=?',(run,)).fetchone()
+                    need(proof and digest(proof[0])==proof[2],'missing signed room closure')
+                    v=signed(proof[0],proof[1],self.j.keys['completion'],domain)
+                    need(all(v[k]==p[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and ticks(v['observed'])<=now,'changed signed room closure')
+                    if state=='abandoned-unreturned':need(v['terminalSha']==row[13]==digest(row[11]),'changed abandoned terminal');self.j._terminal(p,row,row[11],row[12],now)
+                    continue
+                need(state in ('admitted','prepared','inserting','bound','started','terminal'),'unknown selected room phase')
+                for actor,session,lead in p['seats']:
+                    expected.add((actor,session,lead,run));held.append([actor,session,run,state])
+            need(expected==set(db.execute('SELECT actor,session,lead,run FROM selected_active_seat')) and len(expected)==len(held),'missing or extra selected room seat')
+            # An independently retained puzzle survey might not yet have a permit.
+            surveys=db.execute('SELECT run,raw,mac,sha FROM selected_native_survey WHERE NOT EXISTS(SELECT 1 FROM selected_run WHERE selected_run.run=selected_native_survey.run) LIMIT 4097').fetchall()
+            need(len(surveys)<=4096,'pending survey history bound')
+            for run,raw,tag,sha in surveys:
+                v=self.j._survey(raw,tag);need(v['run']==run and digest(raw)==sha,'changed retained pending survey')
+                if now<v['expires']:
+                    for r in v['roster']:held.append([r['actor'],r['session'],run,'survey'])
+            need(len(held)<=128 and len({r[0] for r in held})==len(held) and len({r[1] for r in held})==len(held),'duplicate or excessive room actors')
+            until=min(now+12,self.a['expires'],self.j.a['expires'],self.physical.a['expires']);need(now<until,'expired room controls')
+            return self._sign(ROOM,dict(scope=self.j.scope,runtimeSha=self.runtime,boot=boot,observed=now,expires=until,rows=sorted(held)),self.key)
     def accept_survey(self,raw,tag,now):
         survey_sha=self.j.register_survey(raw,tag,now);v=self.j._survey(raw,tag)
         with self.j.txn():
@@ -98,3 +132,48 @@ class GuardianFileWorker(TerminalFileWorker):
         ack=w._sign(ACK,dict(scope=w.j.scope,run=v['run'],sourceSha=source,runtimeSha=w.runtime,domain=domain,kind=kind,payload=payload),w.key)
         dest=self.root/(digest(('origins-guardian-lifecycle-ack/'+source).encode())+'.receipt')
         self._write(dest,canonical(dict(raw=ack[0].hex(),tag=ack[1])));return source
+
+    def room_frame(self,now,boot):
+        raw,tag=self.worker.room_frame(now,boot)
+        dest=self.root/f'guardian-room-control-{boot}-{now:020d}.receipt'
+        if not dest.exists():self._write(dest,canonical(dict(raw=raw.hex(),tag=tag)))
+        else:
+            import json
+            old=json.loads(self._read(dest));v=signed(bytes.fromhex(old['raw']),old['tag'],self.worker.key,ROOM)
+            need(v['scope']==self.worker.j.scope and v['boot']==boot and v['runtimeSha']==self.worker.runtime and v['observed']==now,'changed retained guardian room control')
+        # Retain a bounded recent immutable cache. Never touch source/ACK files.
+        import re
+        paths=sorted(p for p in self.root.glob(f'guardian-room-control-{boot}-*.receipt') if re.fullmatch(r'guardian-room-control-'+boot+r'-[0-9]{20}\.receipt',p.name))
+        for p in paths[:-8]:
+            import json
+            try:
+                v=json.loads(self._read(p));old=signed(bytes.fromhex(v['raw']),v['tag'],self.worker.key,ROOM)
+                if old['scope']==self.worker.j.scope and old['boot']==boot and old['runtimeSha']==self.worker.runtime and old['expires']<=now:p.unlink()
+            except (ValueError,TypeError,KeyError,OSError):pass
+        return dest
+
+    def poll(self,now,boot,*,limit=64):
+        """One bounded private worker pass. Caller must supply authenticated
+        actual world clock and current native process boot; never wall clock.
+        Invalid unrelated files are not interpreted, sources remain immutable."""
+        import re
+        need(type(limit) is int and 1<=limit<=128,'bounded guardian worker pass')
+        self._current();paths=sorted(p for p in self.root.glob('*.receipt') if re.fullmatch(r'[a-f0-9]{64}\.receipt',p.name))
+        need(len(paths)<=8192,'guardian spool history bound')
+        candidates=[]
+        for p in paths:
+            try:
+                data=self._read(p);parts=data.split(b'\n',5)
+                if len(parts)!=6 or parts[0]!=FILE.encode():continue
+                domain=parts[2].decode();source=digest(parts[5])
+                if p.name!=digest(('origins-guardian-lifecycle/'+source).encode())+'.receipt' or domain not in DOMAINS:continue
+                ack=self.root/(digest(('origins-guardian-lifecycle-ack/'+source).encode())+'.receipt')
+                if ack.exists():continue  # Retained native host independently verifies exact ACK; never rewrite.
+                order=(SURVEY,PARTS['prepared'],PARTS['bound'],TERMINAL,EGG,RETURN).index(domain)
+                candidates.append((order,p))
+            except (ValueError,TypeError,KeyError,UnicodeError,OSError):continue
+        accepted=[]
+        for _,p in sorted(candidates)[:limit]:
+            try:accepted.append(self.process(p,now))
+            except (ValueError,TypeError,KeyError,UnicodeError,OSError):continue
+        return dict(accepted=tuple(accepted),roomFrame=self.room_frame(now,boot))
