@@ -21,6 +21,9 @@ def main():
   log=case.with_suffix('.native.log')
   with log.open('w') as f:run(['java','-cp',cp,'origins.workshop.'+name,str(case),'actual-worker-fixture'],stdout=f,stderr=subprocess.STDOUT)
   env[key]=str(log)
+  # Salve custody is derived from actual released Alchemy native file hash.
+  # Recompute downstream case after replacing synthetic predecessor with native proof.
+  if key=="ORIGINS_ALCHEMY_ACTUAL_WORKER_GOLDEN":run(test,env=env)
  run(test,env=env)
  run(['java','-cp',cp,'origins.workshop.'+names[2],str(acache),str(alchemy),Path(str(alchemy)+'.custody').read_text()])
  run(['java','-cp',cp,'origins.workshop.'+names[3],str(scache),str(salve)+'.request',str(salve)])

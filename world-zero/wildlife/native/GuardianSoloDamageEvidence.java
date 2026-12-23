@@ -20,7 +20,7 @@ final class GuardianSoloDamageEvidence {
     record Hit(int turn,String move,int before,int after) {}
     record Contribution(UUID battle,UUID player,UUID originalLead,UUID guardianPokemon,int total,List<Hit> hits) {}
     private final List<Hit> hits=new ArrayList<>();
-    private int total,receipts;
+    private int total,receipts;private Contribution endedContribution;
     private boolean retired;
     private GuardianSoloDamageEvidence(PokemonBattle b,BattleSide h,BattleSide w,BattlePokemon p,BattlePokemon t){battle=b;humans=h;wilds=w;lead=p;target=t;}
     static synchronized GuardianSoloDamageEvidence attach(PokemonBattle b,BattleSide h,BattleSide w){
@@ -90,14 +90,27 @@ final class GuardianSoloDamageEvidence {
             }
         };
     }
-    Optional<Contribution> contribution(UUID actualBattle,UUID player,UUID originalLead,UUID guardianPokemon){
+    private Optional<Contribution> terminalSnapshot(UUID actualBattle,UUID player,UUID originalLead,UUID guardianPokemon,boolean registered){
         try{
-            if(total()<=0||actualBattle==null||!battle.getBattleId().equals(actualBattle)||!lead.getActor().getUuid().equals(player)||
+            if(retired||find(battle)!=this||!battle.getEnded()||!sides()||(registered?BattleRegistry.getBattle(battle.getBattleId())!=battle:BattleRegistry.getBattle(battle.getBattleId())!=null)
+                ||total<=0||receipts<=0||actualBattle==null||!battle.getBattleId().equals(actualBattle)||!lead.getActor().getUuid().equals(player)||
                 !lead.getOriginalPokemon().getUuid().equals(originalLead)||!target.getOriginalPokemon().getUuid().equals(guardianPokemon)||
+                target.getHealth()!=0||target.getFaintedAt()==null||target.getFaintedAt()<0||
                 hits.size()!=receipts||hits.stream().mapToInt(h->h.before()-h.after()).sum()!=total)return Optional.empty();
             return Optional.of(new Contribution(actualBattle,player,originalLead,guardianPokemon,total,List.copyOf(hits)));
         }catch(RuntimeException|LinkageError denied){return Optional.empty();}
     }
-    int total(){try{return !retired&&battle.getEnded()&&sides()&&BattleRegistry.getBattle(battle.getBattleId())==null&&total>0&&receipts>0?total:0;}
+    /** Stock BATTLE_ENDED fires before the native registry closes. Freeze
+     * this exact contribution but do not expose terminal authority yet. */
+    Optional<Contribution> endedContribution(UUID actualBattle,UUID player,UUID originalLead,UUID guardianPokemon){
+        if(endedContribution!=null)return Optional.empty();
+        var result=terminalSnapshot(actualBattle,player,originalLead,guardianPokemon,true);result.ifPresent(c->endedContribution=c);return result;
+    }
+    /** Post-close BATTLE_VICTORY must retain the same immutable direct HP witnesses. */
+    Optional<Contribution> contribution(UUID actualBattle,UUID player,UUID originalLead,UUID guardianPokemon){
+        if(endedContribution==null)return Optional.empty();
+        return terminalSnapshot(actualBattle,player,originalLead,guardianPokemon,false).filter(endedContribution::equals);
+    }
+    int total(){try{return endedContribution!=null?contribution(endedContribution.battle(),endedContribution.player(),endedContribution.originalLead(),endedContribution.guardianPokemon()).map(Contribution::total).orElse(0):0;}
         catch(RuntimeException|LinkageError denied){return 0;}}
 }

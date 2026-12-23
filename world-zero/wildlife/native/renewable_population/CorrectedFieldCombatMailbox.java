@@ -84,6 +84,7 @@ public final class CorrectedFieldCombatMailbox implements CorrectedFieldCombatHo
   if("KILLED".equals(reason)&&lethal)return new CorrectedFieldCombatHost.TerminalState(v.boundSha,v.lastHitSha,true);
   if("DISCARDED".equals(reason)&&Set.of("INSERTING","ACTIVE","ACTION_ISSUED").contains(v.phase))return new CorrectedFieldCombatHost.TerminalState(v.boundSha,v.lastHitSha,false);return null;
  }
+ public boolean durableHit(long generation,String boundSha,String hitSha,long now){var v=currentStatus(now);return classMode&&v!=null&&v.generation!=null&&v.generation==generation&&Set.of("ACTIVE","ACTION_ISSUED").contains(v.phase)&&FiftyRegionalAdmission.digest(boundSha)&&FiftyRegionalAdmission.digest(hitSha)&&boundSha.equals(v.boundSha)&&hitSha.equals(v.lastHitSha);}
  public boolean durableRetired(long generation,long now){var v=currentStatus(now);if(v==null||v.generation==null||v.generation!=generation||!"RETIRED".equals(v.phase))return false;permits.clear();return true;}
  private void closeFailure(){closed=true;status=null;permits.clear();}
  @Override public void close(){closeFailure();io.shutdown();}

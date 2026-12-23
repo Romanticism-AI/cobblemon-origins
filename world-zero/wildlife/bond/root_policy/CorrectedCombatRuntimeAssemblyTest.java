@@ -36,6 +36,9 @@ public final class CorrectedCombatRuntimeAssemblyTest{
    var blankUnit=new CorrectedCombatBondCompositionUnit(null,null,null,null,null,null,null);
    ok(blankUnit.currentSignatureAffinity(null,null,0,null)==null);
    ok(CorrectedSignatureAffinityWitness.observe(null,null,null,0)==null);
+   ok(blankUnit.reserveSignatureAffinity(null,null,0,null,null,null)==null);
+   ok(blankUnit.retainedSignatureAffinity(null,null,0,null,null,null,null)==null);
+   ok(CorrectedSignatureAffinityWitness.reserve(blankUnit,null,null)==null);
   }finally{try(var walk=Files.walk(temp)){for(Path p:walk.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
   System.out.println("Corrected combat runtime assembly checks="+checks+"; exact dual trees/keys/durable preparation and no fake native actor");
  }

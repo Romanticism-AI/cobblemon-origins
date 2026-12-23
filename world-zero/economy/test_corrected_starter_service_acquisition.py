@@ -186,7 +186,18 @@ class Test(unittest.TestCase):
      def exact_corrected_brace_saved_tick(self,*a):return self.tick
      def exact_corrected_brace_native_wire(self,*a):return self.wire
      def exact_corrected_brace_same_file(self,*a):return True
-    bh=BraceHost();bh.cells=bcells;rq=BraceRequest(s.owner,s.world,s.deployment,s.session,U(9430),43000,7,1);bo=bj.preview(bh,rq);bp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,rq.nonce,'FROSTIRON_BRACE',hs.revision+1,rq.tick,rq.tick+60,brace_intent(bj.source,bo));bj.prepare(bh,rq,bp);fh.ledger=bj;start(f,bp);bj.start(bh,bp);bh.cells=bo.inventoryAfter;bh.tick=43001;doc=brace_fields(bj.source,bo,bp,bh.tick);doc['nativeFileSha']=h(b'brace-fixture-file');raw=canonical(doc);bh.wire=Wire(raw,digest(b'R'*32,(BRACE_DOMAIN+'\0').encode()+raw,'sha256'));v=bj.recover(bh,bp);settle(f,v)
+    from corrected_brace_runtime_frame import frame as brace_frame
+    pre_brace=brace_frame(bj,U(777),'a'*64,1,43000,[s.owner],b'Y'*32)
+    bh=BraceHost();bh.cells=bcells;rq=BraceRequest(s.owner,s.world,s.deployment,s.session,U(9430),43000,7,1);bo=bj.preview(bh,rq);bp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,rq.nonce,'FROSTIRON_BRACE',hs.revision+1,rq.tick,rq.tick+60,brace_intent(bj.source,bo));bj.prepare(bh,rq,bp);fh.ledger=bj;start(f,bp);bj.start(bh,bp);bh.cells=bo.inventoryAfter;bh.tick=43001;doc=brace_fields(bj.source,bo,bp,bh.tick);emit=os.getenv('ORIGINS_BRACE_ACTUAL_WORKER_CASE')
+    if emit:Path(emit).write_bytes(canonical([dict(fields=doc,serial=issue.request.serial,before=[asdict(c) if c else None for c in bo.inventoryBefore],after=[asdict(c) if c else None for c in bo.inventoryAfter])]))
+    golden=os.getenv('ORIGINS_BRACE_ACTUAL_WORKER_GOLDEN')
+    if golden:
+     rows=[json.loads(l.split('CORRECTED_BRACE_GOLDEN ',1)[1]) for l in Path(golden).read_text().splitlines() if 'CORRECTED_BRACE_GOLDEN ' in l];self.assertEqual(len(rows),1);raw=rows[0]['raw'].encode();saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(canonical(saved),canonical(doc));bh.wire=Wire(raw,bytes.fromhex(rows[0]['tag']))
+    else:doc['nativeFileSha']=h(b'brace-fixture-file');raw=canonical(doc);bh.wire=Wire(raw,digest(b'R'*32,(BRACE_DOMAIN+'\0').encode()+raw,'sha256'))
+    v=bj.recover(bh,bp);settle(f,v)
+    post_brace=brace_frame(bj,U(777),'a'*64,2,43010,[s.owner],b'Y'*32)
+    out=os.getenv('ORIGINS_BRACE_RUNTIME_CACHE_FIXTURE')
+    if out:Path(out).write_text('\n'.join(raw.hex()+':'+tag.hex() for raw,tag in (pre_brace,post_brace)))
     self.assertEqual((bj.prior(s.owner).xp,cj.effective_current(s.owner).credits),(20,(0,)*6));self.assertEqual(budget.available(s.owner,'frostpine_timber',1),0);self.assertEqual(budget.available(s.owner,'frostiron_brace',1),1)
     with self.assertRaises(ValueError):cj.paid_ingot(s.owner,1)
     removed=list(ch.cells.cells);removed[material_slot]=None;ch.cells=replace(ch.cells,cells=tuple(removed));hs=bp

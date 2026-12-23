@@ -123,7 +123,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
             if(!current()||!sides(battle)||BattleRegistry.getBattle(battle.getBattleId())!=battle||!battle.getEnded()||!e.isPvW()||!e.getWasVictory()||e.getWasCapture()||e.getWasFled()||e.getWasForfeit()||e.getWasStopped()||e.getForfeitedBy()!=null||!exactOutcome(battle.getWinners(),battle.getLosers())){close();return;}
             if(pair!=null){if(!pair.ended(e)){close();return;}}
             else{
-                var mon=((PokemonBattleActor)wild.getActors()[0]).getPokemon();var f=mon.getFaintedAt();if(mon.getHealth()!=0||f==null||f<0||solo.contribution(battle.getBattleId(),leads.get(0).player().method_5667(),leads.get(0).pokemon().getUuid(),bound.entities().get(0).getPokemon().getUuid()).isEmpty()){close();return;}soloFaint=f;
+                var mon=((PokemonBattleActor)wild.getActors()[0]).getPokemon();var f=mon.getFaintedAt();if(mon.getHealth()!=0||f==null||f<0||solo.endedContribution(battle.getBattleId(),leads.get(0).player().method_5667(),leads.get(0).pokemon().getUuid(),bound.entities().get(0).getPokemon().getUuid()).isEmpty()){close();return;}soloFaint=f;
             }
             ended=world.method_8510();phase=Phase.ENDED;
         }catch(RuntimeException|LinkageError denied){close();}

@@ -507,9 +507,17 @@ public final class CorrectedCaptureProcurementCommand {
  public static void head(class_3244 h,class_7472 p){}
  public static void tail(class_3244 h,class_7472 p){}
 }""")
+    profession_stub=stage/'CorrectedProfessionCommandIngress.java'
+    profession_stub.write_text("""package origins.workshop;
+import net.minecraft.*;
+public final class CorrectedProfessionCommandIngress {
+ public interface Mounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
     cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
-        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(talent_stub),str(faction_stub),str(stock_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(talent_stub),str(faction_stub),str(stock_stub),str(profession_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
     receipts={}
     for mode in ('exact','missing','extra-return','unmounted'):
         response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
@@ -1948,9 +1956,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             runtime_dir=HERE.parents[2]/'runtime'
             warrior_transform['correctedPrivateBootHostsOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPrivateBootHostsTest'],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedProgressionNativeWire']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionWireTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedClassFieldFactoryOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedClassFieldFactoryTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedFieldLethalWindow']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldLethalWindowTest'],cwd=root,text=True,timeout=20).strip()
             root_env={**os.environ,'PYTHONPATH':os.pathsep.join(str(HERE.parents[2]/x) for x in ('encounters','runtime','wildlife'))}
             subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_progression_worker.Test.test_progression_worker_exact_dual_lane'],cwd=root,env=root_env,check=True,timeout=45)
+            subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_owner_cache_publisher','test_corrected_class_field_combat_journal'],cwd=root,env=root_env,check=True,timeout=60)
+            warrior_transform['correctedOwnerFirstPhaseAndClassFieldOffline']='Actual SQLite pre-mux read-only owner cache handoff and independently shared physical mode class-field custody; no live authenticated runtime'
+
             warrior_transform['correctedProgressionRewardAndXpOffline']='Actual signed native-shaped file ingress, exact selected SQLite guardian/ordinary journals and common owner reserve/freeze/start/receipt/release; no authenticated native grant'
             wire=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionWireTest','frame'],cwd=root,text=True,timeout=20).strip().splitlines()
             fixture=root/'progression-java-frame.txt';fixture.write_text('\n'.join(wire)+'\n')

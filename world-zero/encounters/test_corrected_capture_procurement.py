@@ -18,7 +18,7 @@ from corrected_capture_runtime_worker_host import Host,PROFILE_FILE,STAGE_FILE,S
 from corrected_capture_snapshot_source import Authority as SnapAuth,Spool as SnapSpool,DOMAIN as SNAPSHOT
 from corrected_capture_worker_bundle import Bundle
 from corrected_capture_nursery_authority import Authority as Nursery,POLICY as NPOL,OBSERVED as INSTALLED,LAYOUT,FILE as NFILE
-from corrected_capture_procurement import Procurement,APPROVAL as PAPP,BENCH,FILE,FRAME,court_sha
+from corrected_capture_procurement import Procurement,APPROVAL as PAPP,BENCH,FILE,FRAME,EXPIRY,court_sha
 class Test(unittest.TestCase):
  def test_all_paid_stock_from_actual_signed_sources(self):
   with tempfile.TemporaryDirectory() as td:
@@ -27,9 +27,14 @@ class Test(unittest.TestCase):
    for p in dirs.values():p.mkdir(mode=0o700)
    def put(path,domain,body):path.write_bytes(canonical([domain,body]));path.chmod(0o600)
    lane={k:K(i+1) for i,k in enumerate(sorted(LANES))};sk={k:K(i+100) for i,k in enumerate(('registry','hit','native','debit','ball'))};host=SetupHost()
-   book=object.__new__(stock.Book);book.stage=WOODLAND;book.geometry=GEOMETRY[WOODLAND];book.packset=PACKSET;book.identity="3a2e372579a1a10182e062b56ef0518acee1fc7918b6d4503e38ec55bc943d3d"
-   palette=json.loads((Path(__file__).resolve().parents[1]/'qa/evidence/Dec22-Capture-Nursery-Native-Palette-Plan-OFF.json').read_bytes())
-   book.nodes={x['id']:dict(realm=x['realm'],resource=x['materialOutput'],target=tuple(x['target'])) for x in palette['nodes']}
+   actual_env=('ORIGINS_CORRECTED_WOODLAND','ORIGINS_CORRECTED_PROVIDER_CONTAINER','ORIGINS_CORRECTED_COBBLEMON')
+   if all(os.getenv(k) for k in actual_env):
+    book=stock.Book(*(Path(os.environ[k]).read_bytes() for k in actual_env));self.assertEqual(book.identity,"3a2e372579a1a10182e062b56ef0518acee1fc7918b6d4503e38ec55bc943d3d")
+   else:
+    book=object.__new__(stock.Book);book.stage=WOODLAND;book.geometry=GEOMETRY[WOODLAND];book.packset=PACKSET;book.identity="3a2e372579a1a10182e062b56ef0518acee1fc7918b6d4503e38ec55bc943d3d"
+    palette=json.loads((Path(__file__).resolve().parents[1]/'qa/evidence/Dec22-Capture-Nursery-Native-Palette-Plan-OFF.json').read_bytes())
+    book.nodes={x['id']:dict(realm=x['realm'],resource=x['materialOutput'],target=tuple(x['target'])) for x in palette['nodes']}
+   self.assertEqual(len(book.nodes),15)
    shared=stock.CorrectedOwnerFenceJournal(root/'owner',U(2),U(4),WOODLAND,GEOMETRY[WOODLAND],PACKSET,lane,K(90),host)
    reg=stock.sign(stock.REGISTRY,dict(scope=stock.mode_scope(shared),source=book.identity,units={x:H(i+1) for i,x in enumerate(stock.ITEMS)},modeUnit=stock.MODE_UNIT),sk['registry'])
    from corrected_capture_registry_bootstrap import read as registry_read,FILE as REGFILE
@@ -84,6 +89,25 @@ class Test(unittest.TestCase):
     observation(due,'STARTED',plan);r,o=ledger._row(plan);fields=ledger.fields(plan,o,r,due);raw,tag=stock.sign(stock.NATIVE,dict(fields,nativeFileSha=H(10000+state.revision)),sk['native']);state=o.after;observation(due,'CLAIMED',plan)
     proof=dirs['stockproof']/(digest(('origins-corrected-stock-proof/'+nonce).encode())+'.receipt');put(proof,STOCK_FILE,dict(returned=False,raw=raw.hex(),tag=tag.hex()));settled=frame(due);self.assertTrue(any(x['kind']=='SETTLED' and x['plan']==plan.body() for x in settled));self.assertIsNone(shared.outstanding(U(1)));return due
    t=110
+   # Native fixture signs expiry only for the retained exact never-dispatched
+   # original. A missing/wrong-boot proof must keep the common and node hold.
+   cancelled_site=next(k for k,v in sorted(book.nodes.items()) if v['realm']=='Articuno')
+   for hit in range(3):
+    tick=t+hit*6;observation(tick);nonce=stock.hit_event(book.geometry,U(1),U(3),cancelled_site,str(UUID(hex=roster[cancelled_site]['marker'])),tick);source=event(stock.HIT,dict(scope=ledger.scope,source=book.identity,actor=U(1),session=U(3),event=nonce,node=cancelled_site,marker=str(UUID(hex=roster[cancelled_site]['marker'])),tick=tick),sk['hit']);frame(tick)
+   held=shared.outstanding(U(1));self.assertIsNotNone(held);p=held[0];now=p.expires+1;observation(now,'RESERVED',p)
+   self.assertFalse(any(x['kind']=='EXPIRED' for x in frame(now)));self.assertIsNotNone(shared.outstanding(U(1)))
+   expiry_path=dirs['procevents']/(digest(('origins-corrected-procurement-expiry/'+p.nonce).encode())+'.expiry')
+   body=dict(scope=ledger.scope,boot=X(998),source=book.identity,sourceSha=source,plan=p.body(),observed=now,kind='EXACT_RETAINED_RESERVED_NEVER_DISPATCHED')
+   raw,tag=wrap(EXPIRY,body,K(204));put(expiry_path,FILE,dict(raw=raw.hex(),tag=tag))
+   self.assertFalse(any(x['kind']=='EXPIRED' for x in frame(now)));self.assertIsNotNone(shared.outstanding(U(1)))
+   body['boot']=X(999);raw,tag=wrap(EXPIRY,body,K(204));put(expiry_path,FILE,dict(raw=raw.hex(),tag=tag))
+   with self.assertRaises(ValueError):ledger.expire_procurement(actual,p,raw,bytes.fromhex(tag))
+   self.assertTrue(any(x['kind']=='EXPIRED' and x['plan']==p.body() for x in frame(now)));self.assertIsNone(shared.outstanding(U(1)))
+   self.assertEqual(ledger._row(p)[0][0],'EXPIRED');self.assertEqual(ledger.head(U(1)),('Articuno',0,None,(0,0,0,0)))
+   self.assertEqual(ledger.db.execute('SELECT owner,actorSession,marker,hits FROM nodes WHERE node=?',(cancelled_site,)).fetchone(),(None,None,None,0))
+   ef=os.environ.get('ORIGINS_PROCUREMENT_EXPIRY_FIXTURE')
+   if ef:Path(ef).write_bytes((dirs['proccontrol']/'current.procurement').read_bytes())
+   t=now+20
    for site in sorted(k for k,v in book.nodes.items() if v['realm']=='Articuno'):
     for hit in range(3):
      tick=t+hit*6;observation(tick);nonce=stock.hit_event(book.geometry,U(1),U(3),site,str(UUID(hex=roster[site]['marker'])),tick);event(stock.HIT,dict(scope=ledger.scope,source=book.identity,actor=U(1),session=U(3),event=nonce,node=site,marker=str(UUID(hex=roster[site]['marker'])),tick=tick),sk['hit']);frame(tick)
@@ -92,5 +116,12 @@ class Test(unittest.TestCase):
    for index,action in enumerate(('blacksmith_refine','artisan_assemble')):
     observation(t);nonce=U(700+index);event(BENCH,dict(scope=ledger.scope,source=book.identity,actor=U(1),session=U(3),nonce=nonce,action=action,realm='Articuno',selected=0,observed=t,profileSha=H(800),courtSha=court_sha('Articuno',action)),K(204));frame(t);t=settle(t,nonce)+20
    self.assertEqual(state.credits,(0,0,0,4));self.assertEqual(sum(x.count for x in state.cells if x is not None and x.item==stock.BALL),4);self.assertEqual(j.db.execute("SELECT count(*) FROM corrected_nursery_install WHERE state='INSTALLED'").fetchone()[0],15)
+   # Old exact index form migrates transactionally without re-enrolling the
+   # player or laundering cancellation into a prize after process reopen.
+   with ledger.tx():
+    ledger.db.execute('DROP INDEX pending_owner');ledger.db.execute("CREATE UNIQUE INDEX pending_owner ON orders(owner) WHERE phase!='COMMITTED'")
+    ledger.db.execute('DROP INDEX pending_node');ledger.db.execute("CREATE UNIQUE INDEX pending_node ON orders(node) WHERE phase!='COMMITTED' AND node IS NOT NULL")
+   ledger.close();ledger=stock.Journal(root/'stock',book,shared,*reg,sk)
+   self.assertEqual(ledger._row(p)[0][0],'EXPIRED');self.assertEqual(ledger.head(U(1)),('Articuno',state.revision,state.last_nonce,state.credits));self.assertTrue(all('EXPIRED' in v[0] for v in ledger.db.execute("SELECT sql FROM sqlite_master WHERE name IN ('pending_owner','pending_node')")))
    ledger.close();shared.close();j.close()
 if __name__=='__main__':unittest.main()

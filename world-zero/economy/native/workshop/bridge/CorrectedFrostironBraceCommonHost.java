@@ -9,6 +9,7 @@ final class CorrectedFrostironBraceCommonHost implements CorrectedFrostironBrace
  interface Independent{
   String exactApprovedRuntime(class_3218 w,class_3222 p);
   boolean exactPaidCommercialAndTimber(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t);
+  default boolean exactPaidCommercialAndTimberAfterClaim(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken token){return false;}
   Path directory(class_3218 w);
  }
  private final CorrectedNativeOwnerFence fence;private final Independent source;
@@ -20,7 +21,7 @@ final class CorrectedFrostironBraceCommonHost implements CorrectedFrostironBrace
   var m=q.mark().body();var p=m.getAsJsonObject("plan");var n=t.plan();
   return CorrectedFrostironBraceReceipt.s(p,"stage").equals(n.stage())&&CorrectedFrostironBraceReceipt.s(p,"geometry").equals(n.geometry())&&CorrectedFrostironBraceReceipt.s(p,"packset").equals(n.packset())&&CorrectedFrostironBraceReceipt.s(p,"world").equals(n.world().toString())&&CorrectedFrostironBraceReceipt.s(p,"deployment").equals(n.deployment().toString())&&CorrectedFrostironBraceReceipt.s(p,"owner").equals(n.owner().toString())&&CorrectedFrostironBraceReceipt.s(p,"session").equals(n.session().toString())&&CorrectedFrostironBraceReceipt.s(p,"nonce").equals(n.nonce().toString())&&CorrectedFrostironBraceReceipt.s(p,"lane").equals(n.lane())&&CorrectedFrostironBraceReceipt.l(p,"revision")==n.revision()&&CorrectedFrostironBraceReceipt.l(p,"observed")==n.observed()&&CorrectedFrostironBraceReceipt.l(p,"expires")==n.expires()&&CorrectedFrostironBraceReceipt.s(p,"intent").equals(n.intent());
  }
- @Override public boolean exactPaidCommercialAndTimber(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t){return source.exactPaidCommercialAndTimber(w,p,t)&&source.exactPaidCommercialAndTimber(w,p,t);}
+ @Override public synchronized boolean exactPaidCommercialAndTimber(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t){var token=held.get(t);return token==null?source.exactPaidCommercialAndTimber(w,p,t)&&source.exactPaidCommercialAndTimber(w,p,t):fence.stillFrozen(token)&&source.exactPaidCommercialAndTimberAfterClaim(w,p,t,token)&&source.exactPaidCommercialAndTimberAfterClaim(w,p,t,token);}
  @Override public synchronized boolean sealedSharedStarted(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t){
   if(w==null||p==null||!CorrectedFrostironBraceWriter.exact(t)||!fence.accepts(w.method_8503(),fence.scope())||!fence.scope().runtime().equals(source.exactApprovedRuntime(w,p))||!exactPaidCommercialAndTimber(w,p,t))return false;
   var m=t.mark().body().getAsJsonObject("plan");var token=held.get(t);

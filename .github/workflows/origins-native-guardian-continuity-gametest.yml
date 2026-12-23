@@ -1,0 +1,53 @@
+name: ORIGINS guardian native battle continuity and detached relay
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianBattleContinuityGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_battle_continuity_gametest.py'
+      - 'world-zero/encounters/test_native_guardian_contribution_relay.py'
+      - 'world-zero/encounters/selected_guardian_journal.py'
+      - 'world-zero/encounters/selected_guardian_worker.py'
+      - 'world-zero/wildlife/native/Guardian*.java'
+      - '.github/workflows/origins-native-guardian-continuity-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-continuity-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  actual-stock-mock-and-detached-relay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual Cobblemon stock PvW nonlethal and terminal GameTest
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_battle_continuity_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-continuity"
+      - name: Verify this run’s actual stock mock evidence strict worker relay
+        working-directory: world-zero/encounters
+        env:
+          ORIGINS_GUARDIAN_RELAY_FIXTURE: ${{ runner.temp }}/native-guardian-continuity
+        run: python3 -B -m unittest test_native_guardian_contribution_relay.Relay.test_recorded_mock_battle_to_strict_worker_terminal_only -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-selected-guardian-stock-continuity
+          path: |
+            ${{ runner.temp }}/native-guardian-continuity/native-gametest.log
+            ${{ runner.temp }}/native-guardian-continuity/gametest.xml
+            ${{ runner.temp }}/native-guardian-continuity/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

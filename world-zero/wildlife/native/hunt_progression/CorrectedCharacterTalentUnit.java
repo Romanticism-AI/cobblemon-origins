@@ -79,6 +79,10 @@ public final class CorrectedCharacterTalentUnit implements CorrectedWoodlandRunt
   if(w!=world||plan==null||!"GEAR".equals(plan.lane())||token==null||!activated(token)||!(host instanceof CorrectedTalentHost nativeHost))return null;
   return Stage33RetainedCaptureProfile.observe(server,w,p,tick,fence,plan,write,nativeHost::retainedCaptureState);
  }
+ public origins.nativeproof.CorrectedCaptureActorGate.Profile retainedSignatureBinding(class_3218 w,class_3222 p,int tick,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(w!=world||plan==null||write==null||!"SIGNATURE_CRAFT".equals(plan.lane())||token==null||!activated(token)||!(host instanceof CorrectedTalentHost nativeHost))return null;
+  return Stage33RetainedCaptureProfile.observe(server,w,p,tick,fence,plan,write,nativeHost::retainedCaptureState);
+ }
  public record EarnedBinding(Stage33ClassProfileView profile,Object session,Object life,Object combatProfile,Object room){}
  public EarnedBinding earnedBinding(class_3218 w,class_3222 p,int tick){
   return w==world&&token!=null&&activated(token)&&host instanceof CorrectedTalentHost nativeHost?nativeHost.earnedBinding(w,p,tick):null;

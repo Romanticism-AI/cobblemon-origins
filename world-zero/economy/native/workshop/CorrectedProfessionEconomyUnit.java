@@ -57,7 +57,7 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
   * The caller supplies a distinct operator-approved key; no automatic key
   * creation, grant, policy pin, or activation. Private mailbox is read only by
   * the retained profession worker executor. */
- private byte[] paidStarterKey,commercialRankKey,recurringKey,clockKey,foodKey,cookKey,alchemyKey,salveKey;private CorrectedProfessionRuntimeClock runtimeClock;
+ private byte[] paidStarterKey,commercialRankKey,recurringKey,clockKey,foodKey,cookKey,alchemyKey,salveKey,braceKey;private CorrectedProfessionRuntimeClock runtimeClock;private CorrectedProfessionCommandIngress commandIngress;
  public boolean bindFrostironRuntime(origins.huntxp.CorrectedCharacterTalentUnit character,SecretKey key){
   if(retired||prepared!=null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||character==null||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
   var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
@@ -110,6 +110,12 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
   var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
   if(Arrays.equals(encoded,cookKey)||Arrays.equals(encoded,foodKey)||Arrays.equals(encoded,paidStarterKey)||Arrays.equals(encoded,commercialRankKey)||Arrays.equals(encoded,recurringKey)||Arrays.equals(encoded,clockKey)||Arrays.equals(encoded,transportBinding.request().getEncoded())||Arrays.equals(encoded,transportBinding.ack().getEncoded())||!source.bindAlchemyMailbox(key,transportBinding.boot(),transportBinding.root(),transportBinding.executor()))return false;
   alchemyKey=encoded.clone();return true;
+ }
+ public boolean bindBraceRuntime(SecretKey key){
+  if(retired||prepared!=null||braceKey!=null||salveKey==null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
+  var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
+  if(Arrays.equals(encoded,salveKey)||Arrays.equals(encoded,alchemyKey)||Arrays.equals(encoded,cookKey)||Arrays.equals(encoded,foodKey)||Arrays.equals(encoded,paidStarterKey)||Arrays.equals(encoded,commercialRankKey)||Arrays.equals(encoded,recurringKey)||Arrays.equals(encoded,clockKey)||Arrays.equals(encoded,transportBinding.request().getEncoded())||Arrays.equals(encoded,transportBinding.ack().getEncoded())||!source.bindBraceMailbox(key,transportBinding.boot(),transportBinding.root(),transportBinding.executor()))return false;
+  braceKey=encoded.clone();return true;
  }
  public boolean bindSalveRuntime(SecretKey key){
   if(retired||prepared!=null||salveKey!=null||alchemyKey==null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
@@ -181,16 +187,17 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
    var b=transportBinding;
    var transport=CorrectedProfessionNativeTransport.composed(this,token,fence,b.host(),b.request(),b.ack(),keys.get("issue"),keys.get("harvest"),keys.get("harvest-hit"),keys.get("kit"),keys.get("routine-kit"),keys.get("routine-repair"),keys.get("frostiron-brace"),keys.get("food"),keys.get("food-hit"),keys.get("cook"),keys.get("alchemy"),keys.get("salve-use"),keys.get("workshop"),keys.get("frostiron-qualification"),keys.get("frostiron-commercial-hit"),keys.get("frostiron-commercial-save"),b.root(),b.rootKey(),b.boot());
    pump=CorrectedProfessionRuntimePump.composed(server,world,this,token,fence,transport,b.executor());
-   if(pump==null)throw new IllegalStateException("actual profession worker pump not bound");
+   if(pump==null)throw new IllegalStateException("actual profession worker pump not bound");commandIngress=CorrectedProfessionCommandIngress.arm(server,world,this,token);if(commandIngress==null)throw new IllegalStateException("exact native profession command ingress unavailable");
   }catch(Exception|LinkageError refused){throw new IllegalStateException("corrected profession source arm failed",refused);}
  }
  boolean transportReady(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&runtime!=null&&CorrectedCaptureNurseryProtection.protectedWorld(world);}
  public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return transportReady(active)&&pump!=null;}
- public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong actual profession token");activate();if(runtimeClock!=null)runtimeClock.tick(active);if(transportBinding.host() instanceof CorrectedStarterProvisionHost source){source.refreshStarterMailbox();source.refreshFrostironMailbox();source.refreshRecurringMailbox();source.refreshFoodMailbox();source.refreshCookMailbox();source.refreshAlchemyMailbox();source.refreshSalveMailbox();}for(var p:List.copyOf(s.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);admission.pump(s,this,token);pump.tick();}
+ public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong actual profession token");activate();if(runtimeClock!=null)runtimeClock.tick(active);if(transportBinding.host() instanceof CorrectedStarterProvisionHost source){source.refreshStarterMailbox();source.refreshFrostironMailbox();source.refreshRecurringMailbox();source.refreshFoodMailbox();source.refreshCookMailbox();source.refreshAlchemyMailbox();source.refreshSalveMailbox();source.refreshBraceMailbox();}for(var p:List.copyOf(s.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);admission.pump(s,this,token);pump.tick();}
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("profession source not armed");attempted.remove(p.method_5667());inspect(p);}
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||p==null)return;var a=ready.remove(p.method_5667());attempted.remove(p.method_5667());if(a!=null&&a.player()==p&&activated(active))admission.left(s,p,this,token);}
  public boolean requestFrostiron(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,String action,int grade){return activated(active)&&pump.commercialBench(p,action,grade);}
  public boolean requestWorkshop(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,String recipe,int grade){return activated(active)&&pump.workshopCourt(p,recipe,grade);}
+ public boolean requestFrostironBrace(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int grade){return activated(active)&&braceKey!=null&&pump.braceCourt(p,grade);}
  public boolean requestSalve(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int quality){return activated(active)&&salveKey!=null&&pump.salveUse(p,quality);}
  public boolean requestAlchemy(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int realm,int quality){return activated(active)&&alchemyKey!=null&&pump.alchemyCourt(p,realm,quality);}
  public boolean requestCook(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int realm,int quality){return activated(active)&&cookKey!=null&&pump.cookCourt(p,realm,quality);}
@@ -207,5 +214,5 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
  public boolean retainsPaidThrow(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claim){return actorReady(p,active)&&runtime.stockHost.retainsNativeThrow(plan,claim);}
  public CorrectedNativeOwnerFence.WriteToken claimPaidReturn(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,net.minecraft.class_1542 entity,String priorReceipt,long tick){return actorReady(p,active)?runtime.returnHost.claimNativeReturn(world,p,plan,entity,priorReceipt,tick):null;}
  public boolean retainsPaidReturn(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claim){return actorReady(p,active)&&runtime.returnHost.retainsNativeReturn(plan,claim);}
- public void retire(){if(retired)return;retired=true;if(pump!=null)pump.close();ready.clear();attempted.clear();runtime=null;/* protected terrain stays fail-closed after retire; no mutation token survives. */}
+ public void retire(){if(retired)return;retired=true;if(commandIngress!=null)commandIngress.close();if(pump!=null)pump.close();ready.clear();attempted.clear();runtime=null;/* protected terrain stays fail-closed after retire; no mutation token survives. */}
 }

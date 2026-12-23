@@ -42,11 +42,12 @@ final class GuardianMultiHpTransformCheck {
         for(var entry:Map.of(
             "battles.interpreter.instructions.DamageInstruction",List.of("lethal","nonlethal"),
             "battles.interpreter.instructions.HealInstruction",List.of("heal"),
+            "battles.interpreter.instructions.FaintInstruction",List.of("faint"),
             "battles.dispatch.InstructionSet",List.of("invoke"),
             "pokemon.Pokemon",List.of("observe")).entrySet()){
             String dotted=ROOT+entry.getKey();
             ClassNode result=new ClassNode();new ClassReader(transform.transformClass(env,dotted,bytes(loader,dotted))).accept(result,0);
-            String marker=switch(entry.getKey()){case "battles.interpreter.instructions.DamageInstruction"->"DamageMounted";case "battles.interpreter.instructions.HealInstruction"->"HealMounted";case "battles.dispatch.InstructionSet"->"InstructionMounted";case "pokemon.Pokemon"->"SetterMounted";default->throw new AssertionError();};if(!result.interfaces.contains("origins/nativeproof/GuardianMultiHpBoundary$"+marker))throw new AssertionError("Missing actual guardian mounted marker "+marker);
+            String marker=switch(entry.getKey()){case "battles.interpreter.instructions.DamageInstruction"->"DamageMounted";case "battles.interpreter.instructions.HealInstruction"->"HealMounted";case "battles.interpreter.instructions.FaintInstruction"->"FaintMounted";case "battles.dispatch.InstructionSet"->"InstructionMounted";case "pokemon.Pokemon"->"SetterMounted";default->throw new AssertionError();};if(!result.interfaces.contains("origins/nativeproof/GuardianMultiHpBoundary$"+marker))throw new AssertionError("Missing actual guardian mounted marker "+marker);
             for(String suffix:entry.getValue()){
                 String name="$origins$"+suffix;
                 var methods=result.methods.stream().filter(m->m.name.endsWith(name)).toList();

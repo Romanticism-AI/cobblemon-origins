@@ -1,0 +1,43 @@
+{
+  "actualAddedRootedNativeBlocks": 443,
+  "actualAffectedNativeD8Probes": 15360,
+  "actualAllHistoricalStatesUnchanged": true,
+  "actualAllPriorLocalBoundaryReachable": 428,
+  "actualChangedGroundColumns": 408,
+  "actualMaterialChanges": 1177,
+  "actualNewLocalReachableStances": 11466,
+  "actualPriorLocalReachableStances": 11466,
+  "actualProtectedColumnsUntouched": true,
+  "actualRemappedReachableFloorStances": 408,
+  "actualRemovedOnlyFormerBasinTerrainBlocks": 212,
+  "actualUnsafeFalls": 0,
+  "archive": "41f5593a4fe146e934207d73844ddb5525378b156f54a610406b430e64547e8d",
+  "base": "a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360",
+  "regions": {
+    "region/r.-3.3.mca": {
+      "added": 443,
+      "changedPackets": [
+        645,
+        646,
+        647,
+        648,
+        677,
+        678,
+        679,
+        680,
+        681,
+        709,
+        710,
+        711,
+        712
+      ],
+      "materialChanges": 1177,
+      "removed": 212,
+      "sourceRegion": "e4ccbfa356b4684c6fa52cb1a010f958ce529fc7a3543ddb516a595004992995",
+      "targetRegion": "4c1704bcffd97e029e349e34281e697cfc6cdfc3042a2965c97c90be4461cd8e"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/kilnfall-actual-contiguous-ash-strata-erosion/1",
+  "visualApproval": false
+}

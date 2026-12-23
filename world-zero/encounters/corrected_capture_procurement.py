@@ -13,6 +13,7 @@ import corrected_capture_stock as stock
 BENCH='ORIGINS-CORRECTED-CAPTURE-STOCK-BENCH-V1'
 FILE='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-FILE-V1'
 FRAME='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-CONTROL-V1'
+EXPIRY='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-NO-DISPATCH-V1'
 APPROVAL='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-POLICY-V1'
 COURTS={'Articuno':(-1176,115,-502,'polished_andesite'),'Zapdos':(672,78,290,'andesite'),'Moltres':(-896,103,673,'polished_tuff')}
 ACTIONS=('harvest_apricorn','harvest_raw_copper','blacksmith_refine','artisan_assemble')
@@ -78,21 +79,46 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
   with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request VALUES(?,?,?,?,'PREPARED',?,NULL)",(nonce,source,raw,tag,canonical(plan.body())))
   seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(plan.body()),'sha256');self.shared.reserve(plan,seal,now)
   with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='RESERVED' WHERE nonce=?",(nonce,))
+ def expiry_proof(self,p,now):
+  request=self.stock.db.execute('SELECT source,plan FROM corrected_procurement_request WHERE nonce=?',(p.nonce,)).fetchone()
+  need(request is not None and request[1]==canonical(p.body()),'exact retained procurement expiry request')
+  r,o=self.stock._row(p);need(r[0] in ('PREPARED','EXPIRED') and all(x is None for x in r[4:]) and o.source==request[0] and o.action in ACTIONS,'no dispatched native procurement')
+  serial=digest(('origins-corrected-procurement-expiry/'+p.nonce).encode('ascii'))
+  if r[0]=='EXPIRED':
+   retained=self.stock.db.execute('SELECT raw,tag FROM corrected_procurement_expiry WHERE nonce=?',(p.nonce,)).fetchone();need(retained is not None,'missing durable actual expiry witness');raw,tag=retained
+  else:_,raw,tag=self.events.wire(serial+'.expiry',FILE,{'raw','tag'},8192)
+  v=signed(raw,tag.hex(),self.bench,EXPIRY)
+  need(set(v)=={'scope','boot','source','sourceSha','plan','observed','kind'} and v['scope']==self.pop.scope and v['boot']==self.host.boot and v['source']==self.stock.book.identity and v['sourceSha']==o.source and v['plan']==p.body() and p.expires<ticks(v['observed'])<=now and v['kind']=='EXACT_RETAINED_RESERVED_NEVER_DISPATCHED','exact native never-dispatched procurement witness')
+  return raw,tag
+ def no_native_dispatch(self,p):
+  try:
+   now=self.host._tick();held=self.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'reserved') and now>p.expires,'exact unstarted shared procurement')
+   r,_=self.stock._row(p);need(r[0]=='PREPARED','stock order is not untouched')
+   self.expiry_proof(p,now);return True
+  except (ValueError,KeyError,TypeError,OSError):return False
  def _rows(self,now):
   out=[]
-  for nonce,source,state,rawplan,due in self.stock.db.execute("SELECT nonce,source,state,plan,due FROM corrected_procurement_request WHERE state NOT IN ('OBSERVED','HELD') ORDER BY CASE state WHEN 'SETTLED' THEN 1 ELSE 0 END,rowid DESC LIMIT 50"):
+  for nonce,source,state,rawplan,due in self.stock.db.execute("SELECT nonce,source,state,plan,due FROM corrected_procurement_request WHERE state NOT IN ('OBSERVED','HELD') ORDER BY CASE WHEN state IN ('SETTLED','EXPIRED') THEN 1 ELSE 0 END,rowid DESC LIMIT 50"):
    try:
     b=json.loads(rawplan);b.pop('schema');p=Plan(**b);r,o=self.stock._row(p);held=self.shared.outstanding(p.owner);release=self.shared.release_permit(p)
     if release is not None:
-     if state!='SETTLED':
-      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='SETTLED' WHERE nonce=?",(nonce,))
+     phase=json.loads(release.payload)['phase'];need(phase in ('SETTLED','EXPIRED'),'exact procurement terminal release')
+     if phase=='EXPIRED':
+      raw,tag=self.expiry_proof(p,now);self.stock.expire_procurement(self.host,p,raw,tag)
+     if state!=phase:
+      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state=? WHERE nonce=?",(phase,nonce))
      if now-json.loads(release.payload)['tick']>1200:continue
-     out.append(dict(kind='SETTLED',sourceSha=source,plan=p.body(),common=wire(release.payload,release.tag),projection=None));continue
+     out.append(dict(kind=phase,sourceSha=source,plan=p.body(),common=wire(release.payload,release.tag),projection=None));continue
     if held is None and state=='PREPARED' and r[0]=='PREPARED' and now<=p.expires:
      need(self.preflight(p,o),'exact retained native pre-reserve source');seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(p.body()),'sha256');self.shared.reserve(p,seal,now);held=self.shared.outstanding(p.owner)
     need(held is not None and held[0]==p,'missing exact shared procurement lock')
     if held[1]=='reserved':
-     if now>p.expires:continue
+     if now>p.expires:
+      if not self.no_native_dispatch(p):continue
+      need(self.shared.expire(p,now),'actual independently proved pre-dispatch procurement expiry')
+      raw,tag=self.expiry_proof(p,now);self.stock.expire_procurement(self.host,p,raw,tag);q=self.shared.release_permit(p)
+      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='EXPIRED' WHERE nonce=?",(nonce,))
+      out.append(dict(kind='EXPIRED',sourceSha=source,plan=p.body(),common=wire(q.payload,q.tag),projection=None));continue
      if self.host.exact_corrected_stock_reserved(p,now):
       seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(p.body()),'sha256');self.shared.start(p,seal,now);held=self.shared.outstanding(p.owner)
      else:

@@ -1,0 +1,52 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStockSamples": [
+    {
+      "attackerHpAfter": 17.0,
+      "attackerHpBefore": 20.0,
+      "brainTargetObserved": true,
+      "customEntityRetaliates": true,
+      "entityBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "legacyTargetObserved": false,
+      "stockBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "stockWillDefendSelf": false,
+      "stockWillFlee": true
+    },
+    {
+      "attackerHpAfter": 19.0,
+      "attackerHpBefore": 20.0,
+      "brainTargetObserved": false,
+      "customEntityRetaliates": false,
+      "entityBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "legacyTargetObserved": false,
+      "stockBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "stockWillDefendSelf": false,
+      "stockWillFlee": true
+    }
+  ],
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "1c398837b5d932c358f590e9a0f00429d41bd44c5621b2d027e0045119afabcf",
+  "nativeAuthenticationObserved": false,
+  "nativeFieldAbilityObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "f497ee3b1bb2a628fd4c664142794e19a6fc2498573c69e4d1f7e5ca3498ae6b",
+  "schema": "origins/native-stock-temperament-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsStockTemperamentGameTest.java": "ad181f6dc2b0f693c2dc4f1ef307c45ab5b1e3141d37cf68d6156f858c964ae6",
+    "qa/native/gametest/run_stock_temperament_gametest.py": "b675563bf01fecf314a0810dd1a08c10e5657d3abeb4b7b870f386859e592999",
+    "wildlife/bond/root_policy/CorrectedCombatBaseCurve.java": "20b839f19437f015f05c5aa29fa46e62222ceabeb0c523b4d5410c3e817a5784",
+    "wildlife/bond/root_policy/NativeWildDamageEvidence.java": "d3c4431a1ac163752ffcf89d77734ce6905a021e285e748fc8c066a3472be5f0"
+  },
+  "tests": [
+    "originsstocktemperamentgametest.entityretaliationcandidate",
+    "originsstocktemperamentgametest.stockflee"
+  ]
+}

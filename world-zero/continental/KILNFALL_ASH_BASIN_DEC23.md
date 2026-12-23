@@ -112,3 +112,63 @@ shoulder improves the previous post silhouette; the old rim and
 foreground still need much deeper material and geological authoring.
 No production geometry, authority, spawn/capture/rates or paid
 resource enablement.
+
+## V4 basalt fracture ribs and ash drainage
+
+Exact a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360.
+Two hand-row native basalt fracture spurs (153 columns) interrupt the
+near-gate slope; crooked dry ash drainage material and warmer brown
+mineral treatment replace some red patches. Actual +1,015 six-face
+rooted native voxels and 504 material-only changes affect the previous
+new basin only. All 328 prior local boundary stances retained, 5,944
+local strict D8 probes clear, no newly reachable high stances.
+Full actual strict audit: 100,583 eligible dry floor stances all connected,
+0 disconnected, 804,664 strict D8 support checks zero unsafe, 1,641 extra
+blocks rooted, 228,981 original historical raw states exact, intended
+15/20 gate contacts. Official Mojang native readback: 53,658 chunks,
+110,014 sections, 160,798,627 dry native blocks, and unchanged 2,283
+source water cells. Independent F063/F080 prospects retain actual body
+shape/rays and routes (55,703 bounded stances), as do all nine historical
+dungeons (3,116 distinct witnesses/162 ritual rays).
+
+Actual combined world realm parity independently decoded from every
+native WORLD_SURFACE heightmap and checked against its top block value
+and signed realm ownership raster: Articuno 4,177,502, Zapdos 4,547,987,
+Moltres 4,232,854, Neutral 452,678, total 13,411,021 occupied columns.
+Largest/smallest realm ratio 1.0886858 (~8.9% spread). Native extent
+[-2477,-2749,2874,2641] in X/Z; only 46.48% of the bounding rectangle is
+occupied, not a filled square. There are still 176 enclosed smaller
+unmaterialized native voids (largest 20,356, 11,713, 7,304 columns).
+These require separate purposeful world review; do not call intentional
+lakes without actual water or playable content.
+
+Visual HOLD: stock-eye view shows real fracture masses and a dry ash
+channel articulated against the backdrop, but material checkerboarding
+and the old broad homogeneous rim remain too obvious for the desired
+MMO quality. Further weathering needs large contiguous authored
+material clusters, not per-block alternating colors. No client,
+production activation, paid or spawn authority.
+
+## V5 contiguous mineral strata and near-gate actual erosion
+
+Exact 41f5593a4fe146e934207d73844ddb5525378b156f54a610406b430e64547e8d.
+Hand-row asymmetric western talus apron and two shallow erosion gullies
+change 408 actual dry floor heights; broad contiguous ash/tuff, brown
+earth, smooth basalt and narrow iron-rich layers replace the previous
+checkerboard surface treatment. Actual +443 rooted native blocks,
+−212 former Kilnfall-only terrain and 1,177 material changes. All 428
+prior local boundary stances stay reachable; prior/new local reach is
+11,466 and all 15,360 affected native D8 probes pass.
+Independent whole basin actual 2,017,091 contiguous ground blocks,
+1,641 six-face rooted extras, 100,583 eligible native floor stances all
+connected with 804,664 strict D8 checks and zero unsafe. Same original
+228,981 historical raw states exact and 15/20 gate contacts. Native Mojang
+codec: 53,658 chunks,110,014 sections,160,798,858 dry blocks, unchanged
+2,283 source waters. Actual Blackglass F063/F080 static habitat proof
+and all nine dungeon raw/ray checks retained.
+
+Matched stock eyes confirm the visible foreground checkerboard is
+replaced by coherent contiguous ash-channel strata and an actual lower
+path, but larger distant red sheets and broad repeated contour slopes
+remain unapproved visual quality. HOLD, no native client/play or
+production geometry/authority changes.

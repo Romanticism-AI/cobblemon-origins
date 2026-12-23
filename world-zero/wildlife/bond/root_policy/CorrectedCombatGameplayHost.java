@@ -17,6 +17,7 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,String adapter);
   boolean nativeRosterReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,Set<Skill> bond,Set<ClassSkill> classes);
   CorrectedCombatBondCompositionUnit.Binding current(class_3218 w,class_3222 p,int tick);
+  default origins.nativeproof.CorrectedCaptureActorGate.Profile retainedAffinityProfile(class_3218 w,class_3222 p,int t,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){return null;}
   /** Retire per-owner old exact native effect controllers, without mutating the selected specimen. */
   void bondChanged(class_3218 w,class_3222 p,int t);
   /** Retire all old gate-bound controllers on a character profile/room rebind; retain server admission. */
@@ -76,6 +77,7 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   if(a==null||b==null||a.profile().role()<1||a.profile().role()>4||b.role()!=CorrectedRootBondEligibility.role(a.profile().role())||!a.specimen().equals(b.specimen())||!(a.affinity() instanceof CorrectedBondDeck.Affinity affinity)||!affinity.valid())return null;
   var fresh=x.selection.admission(t);return a.same(fresh)?fresh:null;
  }
+ origins.nativeproof.CorrectedCaptureActorGate.Profile retainedAffinityProfile(class_3218 w,class_3222 p,int t,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){return source.retainedAffinityProfile(w,p,t,plan,write);}
  public CorrectedRootBondEligibility.Authority bondAuthority(class_3218 w,class_3222 p){return (s,q,a,t)->{var x=exact(w,p,t);return q==w&&a==p&&x!=null?x.selection.admission(t):null;};}
  public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&gate.bindBase(base,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
  private NativeCorrectedPidgeyQuickAttack pidgey(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){

@@ -19,6 +19,8 @@ on:
       - 'world-zero/equipment/stage33_basic_native_index.json'
       - 'world-zero/qa/native/gametest/OriginsGearGameTest.java'
       - 'world-zero/qa/native/gametest/run_gear_gametest.py'
+      - 'world-zero/qa/native/gametest/OriginsIntegratedDormantGameTest.java'
+      - 'world-zero/qa/native/gametest/run_integrated_dormant_gametest.py'
       - 'world-zero/wildlife/native/renewable_population/**'
       - 'world-zero/wildlife/native/dungeon_reward/**'
       - 'world-zero/wildlife/corrected-drop-book-153.json'
@@ -92,7 +94,7 @@ concurrency:
 jobs:
   closed-reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -161,6 +163,24 @@ jobs:
             ${{ runner.temp }}/native-gear-gametest/native-gametest.log
             ${{ runner.temp }}/native-gear-gametest/gametest.xml
             ${{ runner.temp }}/native-gear-gametest/receipt.json
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Execute all corrected native Mixin seams together, dormant only
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/qa/native/gametest/run_integrated_dormant_gametest.py \
+            "$RUNNER_TEMP/origins-fishing-inputs" "$RUNNER_TEMP/native-integrated-gametest" \
+            --compile-reference "$RUNNER_TEMP/compiled-woodland-OFF" --sealed-source world-zero \
+            --gametest "$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-integrated-dormant-GameTest-OFF
+          path: |
+            ${{ runner.temp }}/native-integrated-gametest/native-gametest.log
+            ${{ runner.temp }}/native-integrated-gametest/gametest.xml
+            ${{ runner.temp }}/native-integrated-gametest/receipt.json
           retention-days: 14
           if-no-files-found: warn
 

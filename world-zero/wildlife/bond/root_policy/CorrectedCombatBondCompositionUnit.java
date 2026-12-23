@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import origins.huntxp.Stage33ClassProfileView;
 import origins.nativeproof.*;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 import origins.qa.lifecycle.Stage33OwnerFreezeHooks;
 import static origins.partybond.root.PrivateCombatInputScheduler.*;
 /** Corrected actual per-owner combat admission, original native input and phase pump. OFF until whole composition token, actual transformed native plain command, independent controller roster. */
@@ -83,6 +84,14 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   var seat=seats.get(p.method_5667());var now=binding(p,t);
   if(seat==null||seat.player!=p||seat.handler!=p.field_13987||now==null||!seat.binding.same(now)||!seat.gate.boundTo(server,world,p))return null;
   var selected=seat.gate.currentSignatureAffinity(t);return selected!=null&&selected.current(w,p,t)?selected:null;
+ }
+ public CorrectedSignatureAffinityWitness.RetainedSeat reserveSignatureAffinity(class_3218 w,class_3222 p,int t,CorrectedOwnerPermit.Plan plan,CorrectedSignatureAffinityWitness preview,CorrectedWoodlandRuntimeComposition.Token exact){
+  if(plan==null||scope==null||!scope.world().equals(plan.world())||!scope.deployment().equals(plan.deployment())||!scope.stage().equals(plan.stage())||!scope.geometry().equals(plan.geometry())||!scope.packset().equals(plan.packset()))return null;
+  var fresh=currentSignatureAffinity(w,p,t,exact);return fresh!=null&&fresh.same(preview)?CorrectedSignatureAffinityWitness.reserve(this,fresh,plan):null;
+ }
+ public CorrectedSignatureAffinityWitness retainedSignatureAffinity(class_3218 w,class_3222 p,int t,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write,CorrectedSignatureAffinityWitness.RetainedSeat retained,CorrectedWoodlandRuntimeComposition.Token exact){
+  if(w!=world||p==null||plan==null||write==null||retained==null||exact==null||exact!=token||active!=this||!current()||!server.method_18854()||server.method_3780()!=t||!plan.equals(write.plan())||!retained.exact(this,plan,w,p)||!fence.claimedFromExactNativeFreeze(write,p,retained.installed()))return null;
+  return CorrectedSignatureAffinityWitness.retained(retained,write,w,p,t,()->admission.retainedAffinityProfile(w,p,t,plan,write),()->active==this&&exact==token&&current()&&server.method_3780()==t&&retained.exact(this,plan,w,p)&&fence.claimedFromExactNativeFreeze(write,p,retained.installed()));
  }
  /** Narrow optional F001 passive source; no generic gate or caller-selected profile. */
  boolean sturdyScope(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope expected){return active==this&&s==server&&w==world&&scope.equals(expected)&&current()&&s.method_18854();}

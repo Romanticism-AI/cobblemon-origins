@@ -33,7 +33,7 @@ public final class CorrectedNativeOwnerFence {
  private enum Phase{RESERVED,STARTED,QUARANTINED}
  private static final class Entry{
   final CorrectedOwnerPermit.Plan plan;final Object generation=new Object();Phase phase=Phase.RESERVED;
-  boolean used,inputClaimed;class_3222 player;class_7822 session;class_2535 connection;
+  boolean used,inputClaimed;long installedTick=-1;class_3222 player;class_7822 session;class_2535 connection;
   Entry(CorrectedOwnerPermit.Plan p){plan=p;}
  }
  public static final class WriteToken{
@@ -96,7 +96,7 @@ public final class CorrectedNativeOwnerFence {
  public synchronized boolean installReserved(byte[] raw,byte[] seal,class_3222 p){
   var q=exact(raw,seal);if(q==null||!"RESERVED".equals(q.phase())||p==null||locks.containsKey(q.plan().owner())||world.method_8510()<q.tick()||world.method_8510()>q.plan().expires())return false;
   var ss=p.method_45163();var conn=connection(p);if(!actor(p,q.plan(),ss,conn)||p.field_7512!=p.field_7498||!p.field_7512.method_34255().method_7960()||p.method_6115()||p.method_5765()||!host.safeToFreeze(world,p,q.plan()))return false;
-  var e=new Entry(q.plan());e.player=p;e.session=ss;e.connection=conn;locks.put(q.plan().owner(),e);return true;
+  var e=new Entry(q.plan());e.installedTick=world.method_8510();e.player=p;e.session=ss;e.connection=conn;locks.put(q.plan().owner(),e);return true;
  }
  /** Native main-thread read-only prebind; no claim/start or second permit. */
  public synchronized boolean reservedExact(class_3222 p,CorrectedOwnerPermit.Plan plan){
@@ -153,6 +153,12 @@ public final class CorrectedNativeOwnerFence {
  }
  /** Worker-safe; never touches a native object from background thread. */
  public synchronized boolean stillFrozen(WriteToken t){if(t==null||t.fence!=this)return false;var e=locks.get(t.owner);return e!=null&&e.used&&e.generation==t.generation&&e.plan.equals(t.plan)&&e.phase==Phase.STARTED;}
+ /** Native read-only ancestry of an actual pre-freeze witness. Recovery
+  * entries never receive an invented install tick. No token is claimed here. */
+ public synchronized boolean claimedFromExactNativeFreeze(WriteToken t,class_3222 p,long installedTick){
+  if(!current()||t==null||p==null||installedTick<0||!stillFrozen(t)||world.method_8510()<installedTick||world.method_8510()>t.plan.expires())return false;
+  var e=locks.get(t.owner);return e!=null&&e.installedTick==installedTick&&e.installedTick>=e.plan.observed()&&e.installedTick<=e.plan.expires()&&e.player==p&&actor(p,e.plan,e.session,e.connection);
+ }
  public synchronized void quarantine(WriteToken t){if(t==null||t.fence!=this)return;var e=locks.get(t.owner);if(e!=null&&e.generation==t.generation&&e.used&&e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;}
  public synchronized void lost(UUID owner){var e=locks.get(owner);if(e==null)return;if(e.phase==Phase.STARTED)e.phase=Phase.QUARANTINED;e.player=null;e.session=null;e.connection=null;}
  public synchronized boolean releaseExact(WriteToken t,byte[] raw,byte[] seal){if(t==null||t.fence!=this)return false;var q=exact(raw,seal);return q!=null&&"SETTLED".equals(q.phase())&&q.plan().equals(t.plan)&&stillFrozen(t)&&release(raw,seal);}

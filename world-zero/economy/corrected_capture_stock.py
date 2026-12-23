@@ -99,10 +99,21 @@ class Journal:
      self.db.executemany('INSERT INTO nodes VALUES(?,0,NULL,NULL,NULL,0,0)',[(n,) for n in book.nodes])
      self.db.execute('CREATE TABLE hits(event PRIMARY KEY,raw UNIQUE,tag)')
      self.db.execute('CREATE TABLE orders(nonce PRIMARY KEY,owner,phase,plan,orderRaw,node,started,binding,entity UNIQUE,pokemon UNIQUE,debitRaw,debitTag,projectile UNIQUE,saveRaw,saveTag,receipt UNIQUE,nativeFile UNIQUE,saved)')
-     self.db.execute("CREATE UNIQUE INDEX pending_owner ON orders(owner) WHERE phase!='COMMITTED'")
-     self.db.execute("CREATE UNIQUE INDEX pending_node ON orders(node) WHERE phase!='COMMITTED' AND node IS NOT NULL")
+     self.db.execute("CREATE UNIQUE INDEX pending_owner ON orders(owner) WHERE phase NOT IN ('COMMITTED','EXPIRED')")
+     self.db.execute("CREATE UNIQUE INDEX pending_node ON orders(node) WHERE phase NOT IN ('COMMITTED','EXPIRED') AND node IS NOT NULL")
     fd=os.open(p.parent,os.O_RDONLY|os.O_DIRECTORY);os.fsync(fd);os.close(fd)
    need(self.db.execute('SELECT * FROM meta').fetchall()==[meta],'foreign/historical stock journal')
+   # Exact same schema lineage, only independent pre-dispatch EXPIRED rows
+   # become terminal; old builds fail closed on those rows, never grant stock.
+   with self.tx():
+    for name,columns,tail in (('pending_owner','owner',''),('pending_node','node',' AND node IS NOT NULL')):
+     old=f"CREATE UNIQUE INDEX {name} ON orders({columns}) WHERE phase!='COMMITTED'"+tail
+     new=f"CREATE UNIQUE INDEX {name} ON orders({columns}) WHERE phase NOT IN ('COMMITTED','EXPIRED')"+tail
+     row=self.db.execute('SELECT sql FROM sqlite_master WHERE type=? AND name=?',('index',name)).fetchone()
+     need(row is not None and row[0] in (old,new),'foreign stock pending index')
+     if row[0]==old:self.db.execute('DROP INDEX '+name);self.db.execute(new)
+    self.db.execute("CREATE TABLE IF NOT EXISTS corrected_procurement_expiry(nonce TEXT PRIMARY KEY,raw BLOB NOT NULL,tag BLOB NOT NULL)")
+
   except BaseException:self.db.close();raise
  @contextmanager
  def tx(self):
@@ -125,7 +136,7 @@ class Journal:
   need(self.matches(s) and s.realm==n['realm'] and self.shared.outstanding(s.owner) is None and stable(host.exact_corrected_nursery_hit,hit,n,s) is True,'actual installed native crop/source protection missing')
   with self.tx():
    due,actor,session,marker,count,last=self.db.execute('SELECT due,owner,actorSession,marker,hits,last FROM nodes WHERE node=?',(hit['node'],)).fetchone()
-   need(now>=due and now>=last and not self.db.execute("SELECT 1 FROM orders WHERE node=? AND phase!='COMMITTED'",(hit['node'],)).fetchone(),'node recovering or unresolved')
+   need(now>=due and now>=last and not self.db.execute("SELECT 1 FROM orders WHERE node=? AND phase NOT IN ('COMMITTED','EXPIRED')",(hit['node'],)).fetchone(),'node recovering or unresolved')
    if actor is not None and now-last>=100:actor=None;count=0
    if actor is not None:need((actor,session,marker)==(hit['actor'],hit['session'],hit['marker']) and now-last>=6,'first-hitter lease')
    self.db.execute('INSERT INTO hits VALUES(?,?,?)',(hit['event'],raw,tag));count+=1;need(count<=3,'third strike already pending')
@@ -195,6 +206,22 @@ class Journal:
    if r[3]:self.db.execute('UPDATE nodes SET due=?,owner=NULL,actorSession=NULL,marker=NULL,hits=0,last=? WHERE node=?',(o.observed+1200,s.settled_tick,r[3]))
    self.db.execute("UPDATE orders SET phase='COMMITTED',saveRaw=?,saveTag=?,receipt=?,nativeFile=?,saved=? WHERE nonce=?",(raw,tag,s.receipt,s.native_file,s.settled_tick,p.nonce))
   return s
+ def expire_procurement(self,host,p,raw,tag):
+  # Shared owner journal is the sole release authority; this lane cannot
+  # cancel a started/quarantined throw/return, inventory or character write.
+  release=self.shared.release_permit(p)
+  need(release is not None and release.payload==canonical(dict(plan=p.body(),phase='EXPIRED',tick=p.expires)),'exact durable never-started common expiry')
+  r,o=self._row(p);need(o.action in ('harvest_apricorn','harvest_raw_copper','blacksmith_refine','artisan_assemble') and type(raw)is bytes and len(raw)>0 and type(tag)is bytes and len(tag)==32 and stable(host.exact_procurement_expiry,p,raw,tag) is True,'exact independently retained procurement expiry proof')
+  with self.tx():
+   prior=self.db.execute('SELECT raw,tag FROM corrected_procurement_expiry WHERE nonce=?',(p.nonce,)).fetchone()
+   if r[0]=='EXPIRED':
+    need(prior==(raw,tag) and all(x is None for x in r[4:]),'changed retained expired stock proof');return
+   need(r[0]=='PREPARED' and all(x is None for x in r[4:]) and prior is None and self._row(p)==(r,o) and self.matches(o.before),'stock already started or changed')
+   if r[3]:
+    n=self.db.execute('SELECT owner,actorSession,hits,last FROM nodes WHERE node=?',(r[3],)).fetchone();need(n==(p.owner,p.session,3,p.observed),'changed native third-strike lease')
+    self.db.execute('UPDATE nodes SET owner=NULL,actorSession=NULL,marker=NULL,hits=0 WHERE node=?',(r[3],))
+   self.db.execute('INSERT INTO corrected_procurement_expiry VALUES(?,?,?)',(p.nonce,raw,tag))
+   self.db.execute("UPDATE orders SET phase='EXPIRED' WHERE nonce=?",(p.nonce,))
  def paid_use(self,p):
   r,o=self._row(p);s=self.durable(p);permit=self.shared.release_permit(p)
   need(o.action=='ball_throw' and permit is not None and permit.payload==canonical(dict(plan=p.body(),phase='SETTLED',tick=s.settled_tick,receipt=s.receipt)),'actual released paid stock only')

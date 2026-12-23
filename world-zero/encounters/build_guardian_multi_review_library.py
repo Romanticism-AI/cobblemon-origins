@@ -8,7 +8,7 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE='origins/nativeproof/'
 MIXIN_PACKAGE=PACKAGE+'guardianmixins/'
-MIXINS={'GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiInstructionMixin','GuardianMultiSetterMixin'}
+MIXINS={'GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiFaintMixin'}
 ROSTERS={'Full43NativeRoster','Woodland43NativeRoster'}
 def class_path(name):return (MIXIN_PACKAGE if name in MIXINS else PACKAGE)+name+'.class'
 PROOF='origins-review/BUILD-PROOF.json'
@@ -25,7 +25,7 @@ CLASSES={
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
  'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter','Stage33ReturnPathWitness','Stage33ReturnEventExporter','Stage33EggContactWitness','Stage33EggEventExporter','Stage33SurveyProgressWitness','GuardianReedglassCurrentPairReview','GuardianStage33LowerRealmPairReview',
 }
-CLASSES |= ROSTERS
+CLASSES |= ROSTERS | MIXINS
 GEOMETRY={
  'moraine-stage33-rime-watch-profile-review.json':'c61e2b2bd527a75de1f69818c0a40f4fac3d435bdc5f9a4e916f94746250c308',
  'cinderline-stage33-warm-ash-profile-review.json':'a8d15020b1a15d0037e629ce0363b7e38fab8a320351575032c25b7276323abd',
@@ -124,10 +124,10 @@ def verify_archive(path):
         need(proof['reviewLibraryOnly'] is True,'review-only scope')
         class_names=set(proof['classesSha256']);geometry=set(proof['geometrySha256']);stages=set(proof['stagePacksetSha256'])
         need(set(names)==class_names|geometry|stages|{PROOF,MANIFEST},'unlisted archive member')
-        need({Path(n).name.split('$',1)[0].removesuffix('.class') for n in class_names} in (CLASSES,CLASSES-ROSTERS),
+        need({Path(n).name.split('$',1)[0].removesuffix('.class') for n in class_names} in (CLASSES,CLASSES-ROSTERS,CLASSES-ROSTERS-{"GuardianMultiFaintMixin"},CLASSES-{"GuardianMultiFaintMixin"}),
              'wrong production class allowlist')
         moved=[name for name in MIXINS if class_path(name) in class_names]
-        need(len(moved) in (0,len(MIXINS)) and all(n==((MIXIN_PACKAGE if moved and Path(n).stem.split('$')[0] in MIXINS else PACKAGE)+Path(n).name) for n in class_names),'wrong mixin package or alias')
+        need(len(moved) in (0,len(MIXINS)-1,len(MIXINS)) and all(n==((MIXIN_PACKAGE if moved and Path(n).stem.split('$')[0] in MIXINS else PACKAGE)+Path(n).name) for n in class_names),'wrong mixin package or alias')
         need(all(n.startswith(PACKAGE) and n.endswith('.class') and
                  not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in class_names),'test or entrypoint class included')
         need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in GEOMETRY.items()},'wrong map review pins')

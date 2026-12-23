@@ -15,11 +15,11 @@ from compile_rebuilt_reference import PINS,REMAPPER,KOTLIN
 from stage_rebuilt_reference import fetch
 GAME_TEST='e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb'
 URL='https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/fabric-gametest-api-v1-2.0.6%2B6fc22b9919.jar'
-EXPECTED={'originsintegrateddormantgametest.allrequirednativeseams','originsintegrateddormantgametest.unmountedstockworldandplayer'}
+EXPECTED={'originsintegrateddormantgametest.allrequirednativeseams','originsintegrateddormantgametest.unmountedstockworldandplayer','originsintegrateddormantgametest.noauthordinarycoexistencemarkerroutes'}
 def h(raw):return sha256(raw).hexdigest()
 def need(v,message):
     if not v:raise ValueError(message)
-def run(inputs,out,java,compile_reference,sealed_source,gametest=None):
+def run(inputs,out,java,compile_reference,sealed_source,gametest=None,allow_mixed_source_preview=False):
     inputs=inputs.resolve(strict=True);out=out.resolve()
     need(not out.exists() and 'mods' not in out.parts,'new isolated test output required')
     compile_reference=compile_reference.resolve(strict=True);manifest_path=compile_reference/'review-class-manifest.json';manifest_raw=manifest_path.read_bytes();ref=json.loads(manifest_raw)
@@ -53,6 +53,11 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None):
 
     root=Path(__file__).resolve().parent;source=root/'OriginsIntegratedDormantGameTest.java'
     sealed_source=sealed_source.resolve(strict=True)
+    mismatch=[]
+    for key,expected in ref['sourceFiles'].items():
+        src=sealed_source/key
+        if not src.is_file() or h(src.read_bytes())!=expected:mismatch.append(key)
+    need(not mismatch or allow_mixed_source_preview,'OFF reference differs from sealed source; explicit mixed-source preview only')
     config_paths=(
         'qa/native/private_lifecycle/offline/origins.stage33-owner-freeze.offline-test.mixins.json',
         'qa/native/private_lifecycle/staging/workshop-executor/origins.workshop-executor.private.mixins.json',
@@ -87,6 +92,8 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None):
                 extra_sources.extend(candidates)
                 mixins.add(binary)
     extra_sources.append(sealed_source/"wildlife/native/renewable_population/CorrectedOrdinaryCoexistence.java")
+    additional_mismatch=[p.relative_to(sealed_source).as_posix() for p in extra_sources if ref['sourceFiles'].get(p.relative_to(sealed_source).as_posix())!=h(p.read_bytes())]
+    need(not additional_mismatch or allow_mixed_source_preview,'native transform sources are not exact compiled reference')
     cp=os.pathsep.join(map(str,(compile_reference,remap,paths['cobblemon'],paths['loader'],out/'kotlin.jar',gametest,*sorted(libs.glob('*.jar')))))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror','-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(classes),str(source),*map(str,extra_sources)],cwd=out,check=True,timeout=60)
     mods=out/'mods';mods.mkdir()
@@ -109,8 +116,8 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None):
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==len(EXPECTED) and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'one or more real GameTests did not pass; inspect XML/log')
 
-    receipt={'schema':'origins/native-integrated-dormant-gametest/1','actualGameTestServerExecuted':True,'allRequiredMarkers':32,'jointMixins':sorted(mixins),'configs':{k:h(v) for k,v in configs.items()},'additionalSealedSourceFiles':{str(p.relative_to(sealed_source)):h(p.read_bytes()) for p in extra_sources},'nativePrivateRuntimeActivated':False,'nativeAuthenticatedClientObserved':False,'alphaReady':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gameTestJarSha256':GAME_TEST,'compileReferenceManifestSha256':h(manifest_raw),'fixtureJarSha256':h((mods/'origins-integrated-dormant-test-only.jar').read_bytes()),'runnerSourceSha256':h(Path(__file__).read_bytes()),'fixtureSourceSha256':h(source.read_bytes()),'officialSourcePins':PINS}
+    receipt={'schema':'origins/native-integrated-dormant-gametest/1','actualGameTestServerExecuted':True,'allRequiredMarkers':35,'ordinaryMarkerRoutesNoAuth':5,'jointMixins':sorted(mixins),'configs':{k:h(v) for k,v in configs.items()},'additionalSealedSourceFiles':{str(p.relative_to(sealed_source)):h(p.read_bytes()) for p in extra_sources},'classReferenceSourceExact':not mismatch and not additional_mismatch,'mixedSourcePreview':bool(mismatch or additional_mismatch),'compileReferenceSourceMismatches':sorted(set(mismatch+additional_mismatch)),'nativePrivateRuntimeActivated':False,'nativeAuthenticatedClientObserved':False,'alphaReady':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gameTestJarSha256':GAME_TEST,'compileReferenceManifestSha256':h(manifest_raw),'fixtureJarSha256':h((mods/'origins-integrated-dormant-test-only.jar').read_bytes()),'runnerSourceSha256':h(Path(__file__).read_bytes()),'fixtureSourceSha256':h(source.read_bytes()),'officialSourcePins':PINS}
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     return receipt
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--java',default='java');p.add_argument('--compile-reference',type=Path,required=True);p.add_argument('--sealed-source',type=Path,required=True);p.add_argument('--gametest',type=Path);a=p.parse_args();print(json.dumps(run(**vars(a)),indent=2,sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--java',default='java');p.add_argument('--compile-reference',type=Path,required=True);p.add_argument('--sealed-source',type=Path,required=True);p.add_argument('--gametest',type=Path);p.add_argument('--allow-mixed-source-preview',action='store_true');a=p.parse_args();print(json.dumps(run(**vars(a)),indent=2,sort_keys=True))

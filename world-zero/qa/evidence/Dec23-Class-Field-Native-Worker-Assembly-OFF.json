@@ -2,12 +2,14 @@
   "addedPhysicalBeds": 0,
   "authenticatedClassCastProven": false,
   "checks": {
+    "classFieldFactory": 7,
     "classSkillCoefficients": 4,
     "fieldLethalWindow": 14,
-    "nativeAssembly": 19,
+    "nativeAssembly": 22,
     "nativeWireDomains": 14,
     "pythonSharedSQLiteFullSuites": 2
   },
+  "classFieldProvisioning": "OFF concrete explicit bootstrap with deferred actual active combat profile, actual signed regional and mailbox status; no automatic activation",
   "exactSaveHook": {
     "injection": "AFTER exact full flush call; cardinality exactly one; signed absence still required",
     "nativeCommonReturn": 74,
@@ -17,18 +19,22 @@
   },
   "files": {
     "world-zero/encounters/corrected_physical_mode_fence.py": "33a80289ddf8a3f5aca333cd07c3f8cfa6834a9ab96804ce2fc9d929304a0369",
-    "world-zero/wildlife/bond/root_policy/CorrectedCombatBondCompositionUnit.java": "0e7ba4c45a735b935944606f4ed79483687a35659245df4d4c47d1fcd0f47d3a",
-    "world-zero/wildlife/bond/root_policy/CorrectedCombatGameplayHost.java": "7e142d4f548fd814d56f64e746093e53e3e67d7cf7b3f3b86ccc695c28712940",
-    "world-zero/wildlife/bond/root_policy/CorrectedCombatRuntimeAssembly.java": "ea0076eee832e52d2dd3c0637ca944da8d8b56e75557a9561cd1eef7de0e09d6",
-    "world-zero/wildlife/bond/root_policy/CorrectedCombatRuntimeAssemblyTest.java": "2a674012a5ce77ec4f17651d1ab8f9e608e99dad02b693fa710399dcdd4ea273",
+    "world-zero/qa/native/private_lifecycle/CorrectedNativeOwnerFence.java": "f23f6a300a13eea1d0d5175d6a3fcc34f89f497ca4f197b6b142b4add5f7b80d",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatBondCompositionUnit.java": "648770e1566dab66cc96bb2cebb806d335a8c14315f59f5c64c8660bbec1ddb8",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatGameplayHost.java": "761590871000a1f7a5df1a7179e449ee899c467d397b1ad12a5f210353edf220",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatRuntimeAssembly.java": "be19aebe2497584a0682aa001b48dcaa16137ab97dfd90b50839e5f394446ef3",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatRuntimeAssemblyTest.java": "8216ae129e44546dbd6d768d3f05da0103cc6b5d87bb9f9c5498fbf36db14b9a",
     "world-zero/wildlife/bond/root_policy/CorrectedFieldProfileSource.java": "7302c62fdc7c9410b36faed6f4bb23bdc2f02de4a4ce2e6d2e17e29343a9a9bf",
-    "world-zero/wildlife/bond/root_policy/CorrectedSignatureAffinityWitness.java": "513ab3bc2428d177583b0a8eeb9ee34ef54d3aa9a21943ea28d67f4e3fce2b37",
+    "world-zero/wildlife/bond/root_policy/CorrectedRootBondEligibility.java": "471e693c1d8df88bfbfe0ae9060cbb18fb115fb30217d62ee01b0e43ee9a97bd",
+    "world-zero/wildlife/bond/root_policy/CorrectedSignatureAffinityWitness.java": "21c5f934800bc24fd445743d007e5fa38c4da728c2ce20360a30de9d1fc65df0",
     "world-zero/wildlife/bond/root_policy/NativeFieldEntryWitness.java": "f09f896494ed6334c83ee74c6d5d03ea9f3b8602ed54f2825d08453dccb036b9",
     "world-zero/wildlife/bond/root_policy/PrivateNativeCombatInputGate.java": "888d81d89c3475bb8453f69352bb90fa2d51a23332febfbd5f32f3d107c7c60b",
     "world-zero/wildlife/corrected-class-field-combat-slot-review.json": "67beddcc1f30f66e7a87abbed3ed432d4dd8d0f709cdde503f4c1f43245c19de",
     "world-zero/wildlife/corrected_class_field_combat_journal.py": "987c97259a6d05bc6190a7d262ef4faeb1acffcd82cdc03245729e60ed513777",
     "world-zero/wildlife/corrected_class_field_file_worker.py": "1973f563785401f5673545e0a537ae394efa93f59aab23c67e6540fcb7403670",
     "world-zero/wildlife/corrected_class_field_saved_absence.py": "f5f7533fa08242105d65e6b3210d3a674ee22dc225a5b65d131cb0aee4d08f6e",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldFactory.java": "008f0b3bf20ea1f8f0ba449119609a1d2f3c7e3b762f19bf7977c611a493c05f",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldFactoryTest.java": "fad37e6e8b66ce83dd58e6fa03cb7e443f8256dfebe8f83d200d37c69ce4137f",
     "world-zero/wildlife/native/renewable_population/CorrectedFieldCombatHost.java": "b3a16817d6e75cd7950023df8ea49b1f20793eeb9dbdedd76e500e87ca82cbda",
     "world-zero/wildlife/native/renewable_population/CorrectedFieldCombatMailbox.java": "18777a83158a774b0491b67786c160ec8d28ed7f8fd827089cba2157b83f6528",
     "world-zero/wildlife/native/renewable_population/CorrectedFieldWireTest.java": "b30275172cf8228f0be0a28e5a4bfebe9d907b34670e996194db6ff093c2c8af",
@@ -36,6 +42,7 @@
     "world-zero/wildlife/test_corrected_class_field_combat_journal.py": "b5b2113a31367441808c2b6fc4e2612c97fcd8256a031d9359a29626a7bbf3b8"
   },
   "globalOriginalSlots": 40,
+  "incomingDefenseDuringTicketWait": true,
   "independentlyReviewedModes": [
     "class-field-combat-review-v2"
   ],
@@ -48,10 +55,11 @@
   "nativeActivation": false,
   "nativeCompile": "strict Java 21 actual remapped Cobblemon 1.8.4 and Minecraft classpath PASS",
   "readOnlySignatureAffinityPreview": true,
-  "retainedFrozenSignatureAuthority": false,
+  "retainedFrozenSignatureAuthority": "NARROW_TYPED_SOURCE_ONLY_NO_AUTHENTICATED_WRITE",
   "rewardsApproved": false,
   "schema": "origins/class-field-source-review/2",
   "scope": "Frostpine Hollow bed-01, actual Articuno Lv3 Swinub",
   "status": "OFF_NATIVE_TYPED_SOURCE_AND_DETACHED_WORKER_TESTS",
-  "stockBattleOrCaptureConversion": false
+  "stockBattleOrCaptureConversion": false,
+  "stockTemperamentReceiptSha": "c19f5c44a70157f0fd35ab7c76831e7156bce5bf2e2f595d6d81e9a2558e0366"
 }

@@ -38,7 +38,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
   }catch(RuntimeException|LinkageError refused){return null;}
  }
  public record Party(Path events,CorrectedPartyDungeonFactory.Geometry geometry,CorrectedPartyDungeonFactory.Keys keys){}
- public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense){}
+ public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense,CorrectedClassFieldFactory.Config classField){}
  public record Drop(Path control,Path proof,byte[] book,SecretKey quote,SecretKey projection,SecretKey receipt,Map<String,String> pins,SecretKey ingress,SecretKey controlKey,String ingressPin,String controlPin){
   public Drop{book=book.clone();pins=Map.copyOf(pins);}
   @Override public byte[] book(){return book.clone();}
@@ -75,24 +75,40 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
     var a=cap.get(pair.getKey());var b=eco.get(pair.getValue());if(a==null||b==null||!Arrays.equals(a.getEncoded(),b.getEncoded()))return null;
    }
    var pc=c.profession().procurement();if(pc==null||!pc.keys().keySet().equals(Set.of("nursery-frame","nursery-native","procurement-frame","procurement-bench"))||!pc.keys().keySet().equals(pc.pins().keySet()))return null;
-   var digests=new HashSet<String>();for(var k:eco.values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));for(var k:cap.values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+   var digests=existingPins(c);
    for(var e:pc.keys().entrySet()){var b=e.getValue().getEncoded();if(b==null||b.length!=32||Arrays.equals(b,new byte[32])||!"HmacSHA256".equals(e.getValue().getAlgorithm()))return null;String hash=CorrectedWoodlandRuntimeComposition.sha(b);if(!hash.equals(pc.pins().get(e.getKey()))||!digests.add(hash))return null;}
+   if(c.combat().classField()!=null&&(c.combat().fieldWrites()!=null||c.combat().defense()!=null||!CorrectedClassFieldFactory.keyPins(c.combat().classField(),digests)))return null;
    return new CorrectedPrivateProvisioning(c);
-  }catch(RuntimeException|LinkageError denied){return null;}
+  }catch(Exception|LinkageError denied){return null;}
+ }
+ private static Set<String> existingPins(Config c){
+   var digests=new HashSet<String>();
+   for(var group:List.of(c.profession().keys().values(),c.capture().keys().values(),c.population().keys().values(),c.gear().keys().values()))for(var k:group.values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+   var o=c.core().originKeys();var ch=c.core().characterKeys();var d=c.drop();var x=c.combat();var f=c.faction();var r=c.rewards();
+   for(var k:List.of(o.coordinator(),o.observation(),o.durable(),o.noEffect(),o.starterPreview(),o.starterCustody(),o.paid(),o.resume(),o.nativeAck(),o.workerFrame(),ch.currentProfile(),ch.nativeReceipt(),ch.ingress(),ch.workerFrame(),ch.currentTalent(),c.core().hudKey(),d.quote(),d.projection(),d.receipt(),d.ingress(),d.controlKey(),x.capabilityKey(),x.resourceKey()))digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+   for(var k:c.party().keys().values().values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k));
+   for(var k:List.of(f.frameKey(),f.effectKey(),f.nativeKey(),f.replyKey(),r.rewardProfile(),r.xpProfile(),r.freshOrigin(),r.rewardReceipt(),r.xpReceipt(),r.factionKey(),c.progression().ingress(),c.progression().control()))digests.add(CorrectedWoodlandRuntimeComposition.sha(k));
+   return digests;
  }
  private boolean exact(CorrectedPrivateBootHosts.Preparation b){return b!=null&&Thread.currentThread()!=b.nativeThread()&&b.request().scope().world().equals(scope.world())&&b.request().scope().deployment().equals(scope.deployment())&&b.request().scope().stage().equals(scope.stage())&&b.request().scope().geometry().equals(scope.archive())&&b.request().scope().packset().equals(scope.packset())&&b.request().scope().runtime().equals(c.permit().candidateRuntimeSha())&&b.request().boot().equals(c.permit().boot())&&b.actualWorld().equals(c.permit().root())&&c.capture().paths().actualWorld().equals(b.actualWorld())&&c.population().paths().world().equals(b.actualWorld())&&c.profession().paths().world().equals(b.actualWorld());}
  @Override public CorrectedIntegratedUnitFactory.Initial initial(CorrectedPrivateBootHosts.Preparation b)throws Exception{
   if(!exact(b))return null;Thread game=b.nativeThread();var p=c.party();var d=c.drop();var x=c.combat();
   var party=CorrectedPartyDungeonFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),p.events(),b.actualWorld().resolve("datapacks"),p.geometry(),p.keys());
   if(party==null)return null;var core=CorrectedCoreRuntimeAssembly.prepareOffThread(true,b,c.descriptors(),c.core(),party);if(core==null)return null;
-  CorrectedDropNativeFactory.Prepared drop=null;CorrectedProgressionMailbox progression=null;
+  CorrectedDropNativeFactory.Prepared drop=null;CorrectedProgressionMailbox progression=null;CorrectedClassFieldFactory.Prepared field=null;
   try{
    var combat=CorrectedCombatRuntimeAssembly.prepareOffThread(true,game,scope.world(),scope.deployment(),x.roots(),x.curve(),x.tree(),x.guardianTree(),x.cooldown(),x.resources(),x.capabilityKey(),x.capabilityPin(),x.floor(),x.resourceKey(),x.resourcePin(),x.initializeNew(),x.fieldCooldown(),x.design());if(combat==null){core.close();return null;}
    drop=CorrectedDropNativeFactory.prepareOffThread(true,game,b.request().scope(),b.request().boot(),b.actualWorld(),d.control(),d.proof(),d.book(),c.core().originKeys().coordinator(),d.quote(),d.projection(),d.receipt(),d.pins(),d.ingress(),d.controlKey(),d.ingressPin(),d.controlPin());
    if(drop==null){core.close();return null;}
    progression=new CorrectedProgressionMailbox(true,c.progression().mailbox(),b.actualWorld(),game,scope,b.request().boot(),c.progression().ingress(),c.progression().control(),c.core().originKeys().coordinator());
-   return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards());
-  }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();return null;}
+   if(x.classField()!=null){
+    var ps=existingPins(c);for(var k:c.profession().procurement().keys().values())ps.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+    var cap=c.capture();var pop=c.population();var eco=c.profession();var pc=eco.procurement();
+    var paths=new HashSet<>(List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),cap.paths().control(),cap.paths().events(),cap.paths().snapshots(),cap.paths().profiles(),cap.paths().stockProofs(),cap.paths().clock(),cap.paths().returnExpiry(),pop.paths().frame(),pop.paths().lifecycle(),pop.paths().terminal(),pop.paths().profiles(),pop.paths().stage(),pop.paths().flush(),pop.paths().clock(),c.core().originReceipts(),c.core().originControl(),c.core().talentRoot(),c.party().events(),c.drop().control(),c.drop().proof(),c.progression().mailbox(),c.gear().profiles(),c.gear().controls(),c.gear().requests(),c.gear().responses(),c.faction().effectRoot(),c.faction().issuerRoot()));
+    field=CorrectedClassFieldFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField());if(field==null)throw new IllegalArgumentException("missing independent class field source");
+   }
+   return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards(),field);
+  }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();if(field!=null)field.close();return null;}
  }
  @Override public CorrectedIntegratedUnitFactory.Fenced fenced(CorrectedPrivateBootHosts.Preparation b,CorrectedNativeOwnerFence fence,CorrectedIntegratedUnitFactory.Initial initial)throws Exception{
   if(!exact(b)||fence==null||initial==null||!fence.scope().equals(b.request().scope()))return null;var cap=c.capture();var pop=c.population();var eco=c.profession();
@@ -106,7 +122,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
    var registryPath=cap.registry();if(registryPath==null||!registryPath.isAbsolute()||registryPath.startsWith(b.actualWorld())||b.actualWorld().startsWith(registryPath)||registryPath.startsWith(cap.stage())||cap.stage().startsWith(registryPath)){bootstrap.close();capture.close();population.close();return null;}
    registry=CorrectedCaptureStockRegistrySpool.prepareOffThread(true,registryPath,b.nativeThread(),scope,b.request().boot(),b.request().scope().runtime(),eco.keys().values().get("stock-registry"),eco.keys().pins().get("stock-registry"));
    if(registry==null){bootstrap.close();capture.close();population.close();return null;}
-   var pc=eco.procurement();var paths=List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),b.actualWorld());
+   var pc=eco.procurement();var paths=List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),b.actualWorld(),cap.paths().control(),cap.paths().events(),cap.paths().snapshots(),cap.paths().profiles(),cap.paths().stockProofs(),cap.paths().clock(),cap.paths().returnExpiry(),pop.paths().frame(),pop.paths().lifecycle(),pop.paths().terminal(),pop.paths().profiles(),pop.paths().stage(),pop.paths().flush(),pop.paths().clock(),c.core().originReceipts(),c.core().originControl(),c.core().talentRoot(),c.party().events(),c.drop().control(),c.drop().proof(),c.progression().mailbox(),c.gear().profiles(),c.gear().controls(),c.gear().requests(),c.gear().responses(),c.faction().effectRoot(),c.faction().issuerRoot());
    for(int i=0;i<4;i++){var x=paths.get(i);if(x==null||!x.isAbsolute()||!x.equals(x.toRealPath()))throw new IllegalArgumentException("non-private source root");for(int j=i+1;j<paths.size();j++)if(x.startsWith(paths.get(j))||paths.get(j).startsWith(x))throw new IllegalArgumentException("overlapping source root");}
    var nk=pc.keys();var np=pc.pins();
    nursery=CorrectedCaptureNurserySource.prepareOffThread(true,pc.nurseryControl(),pc.nurseryEvents(),b.nativeThread(),scope,b.request().boot(),b.request().scope().runtime(),nk.get("nursery-frame"),nk.get("nursery-native"),np.get("nursery-frame"),np.get("nursery-native"));

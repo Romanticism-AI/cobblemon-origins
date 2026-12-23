@@ -21,6 +21,9 @@ public final class OriginsIntegratedDormantGameTest implements FabricGameTest{
    {"origins.huntxp.CorrectedTalentCommandInput$Mounted","net.minecraft.class_3244"},
    {"origins.nativeproof.CorrectedFactionMembershipNative$CommandMounted","net.minecraft.class_3244"},
    {"origins.workshop.CorrectedCaptureProcurementCommand$Mounted","net.minecraft.class_3244"},
+   {"origins.workshop.CorrectedProfessionCommandIngress$Mounted","net.minecraft.class_3244"},
+   {"origins.nativeproof.ModeOrdinaryFirstEngagementHost$GateMounted","com.cobblemon.mod.common.net.serverhandling.ChallengeHandler"},
+   {"origins.nativeproof.CorrectedOrdinaryFirstEngagementHost$GateMounted","com.cobblemon.mod.common.net.serverhandling.ChallengeHandler"},
    {"origins.nativeproof.CorrectedOrdinarySaveBoundary$SaveMounted","net.minecraft.class_3218"},
    {"origins.nativeproof.ModeCaptureNativeSaveBoundary$SaveMounted","net.minecraft.class_3218"},
    {"origins.equipment.CorrectedPresentationCompositionUnit$StatusMounted","net.minecraft.class_8609"},
@@ -44,5 +47,20 @@ public final class OriginsIntegratedDormantGameTest implements FabricGameTest{
   var a=c.method_36021(class_1934.field_9215);c.method_46226(a!=null&&!origins.equipment.CorrectedGearDeathRetention.frozen(a),"Unmounted stock mock actor unexpectedly frozen");
   float hp=a.method_6032();boolean accepted=a.method_5643(w.method_48963().method_48820(),2.0f);c.method_46226(accepted&&a.method_6032()<hp,"Unmounted stock native damage suppressed");
   System.out.println("ORIGINS_INTEGRATED_DORMANT_STOCK PASS");c.method_36036();
+ }
+ @class_6302(method_35936=FabricGameTest.EMPTY_STRUCTURE,method_35932=200)
+ public void noAuthOrdinaryCoexistenceMarkerRoutes(class_4516 c){
+  var w=c.method_35943();var server=w.method_8503();var foot=c.method_36052(new class_2338(2,2,2));
+  c.method_35984(new class_2338(2,1,2),class_2246.field_10340);
+  var props=new PokemonProperties();props.setSpecies("cobblemon:swinub");props.setLevel(3);props.setAlpha(false);props.setShiny(false);props.setOriginalTrainerType(com.cobblemon.mod.common.pokemon.OriginalTrainerType.NONE);
+  PokemonEntity e=props.createEntity(w,null);e.method_5977(true);e.method_5814(foot.method_10263()+.5,foot.method_10264(),foot.method_10260()+.5);
+  c.method_46226(w.method_18768(e)&&w.method_14190(e.method_5667())==e,"Actual native wild target identity");
+  var ordinary=ModeOrdinarySpawnHost.MARKER;var corrected=CorrectedOrdinarySpawnHost.MARKER;
+  c.method_46226(CorrectedOrdinaryCoexistence.routeNativeTarget(server,e)==CorrectedOrdinaryCoexistence.Route.UNMANAGED,"Unmanaged native ordinary target must remain transparent");
+  c.method_46226(e.method_5780(ordinary)&&CorrectedOrdinaryCoexistence.routeNativeTarget(server,e)==CorrectedOrdinaryCoexistence.Route.MODE,"Exact legacy ordinary marker only");
+  c.method_46226(e.method_5780(corrected)&&CorrectedOrdinaryCoexistence.routeNativeTarget(server,e)==CorrectedOrdinaryCoexistence.Route.ALIAS,"Dual native marker must route to deny, never two authorities");
+  c.method_46226(e.method_5738(ordinary)&&CorrectedOrdinaryCoexistence.routeNativeTarget(server,e)==CorrectedOrdinaryCoexistence.Route.CORRECTED,"Exact corrected ordinary marker only");
+  c.method_46226(e.method_5738(corrected)&&CorrectedOrdinaryCoexistence.routeNativeTarget(server,e)==CorrectedOrdinaryCoexistence.Route.UNMANAGED,"Normal native marker removal restores transparent route");
+  e.method_31472();System.out.println("ORIGINS_INTEGRATED_ORDINARY_MARKER_ROUTES PASS nativeTarget=1 routeChecks=5 noAuth=true");c.method_36036();
  }
 }

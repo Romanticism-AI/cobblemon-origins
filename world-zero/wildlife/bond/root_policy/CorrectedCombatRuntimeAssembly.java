@@ -11,6 +11,7 @@ import origins.huntxp.CorrectedUnifiedProfileSource;
 import origins.equipment.*;
 import origins.nativeproof.*;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 import static origins.partybond.root.PrivateCombatInputScheduler.*;
 import static origins.partybond.root.PrivateNativeCombatInputGate.*;
 import static origins.partybond.root.PidgeyKeenEye.V;
@@ -140,15 +141,15 @@ public final class CorrectedCombatRuntimeAssembly {
   private record GuardFrame(NativeStage33ClassGuardDebit ordinary,NativeStage33GuardianDebit guardian){}
   public boolean live(class_3222 p,int t){return defense instanceof NativeFieldDefense&&guardHook!=null&&CorrectedClassDamageHook.installed(server,world,this)&&currentBinding(world,p,t)!=null;}
   public CorrectedClassDamageHook.Frame prepare(class_3222 actor,class_1282 src,int t){
-   if(!live(actor,t)||!(src.method_5526() instanceof PokemonEntity attacker)||src.method_5529()!=attacker||!managed(actor,attacker,t))return null;
+   if(!live(actor,t)||!(src.method_5526() instanceof PokemonEntity attacker)||src.method_5529()!=attacker||!incomingManaged(actor,attacker,t))return null;
    var c=guard.currentRecipient(actor,t);var g=guardianGuard.currentRecipient(actor,t);if((c==null)==(g==null))return null;
    Object op=new Object();UUID id=UUID.randomUUID();
    NativeStage33ClassGuardDebit x=c==null?null:new NativeStage33ClassGuardDebit(server,world,actor,guard,new NativeStage33ClassGuardDebit.Authority(){
-    public NativeStage33ClassGuardDebit.Evidence current(MinecraftServer s,class_3218 w,class_3222 p,class_1282 q,int tick){return s==server&&w==world&&p==actor&&q==src&&tick==t&&live(actor,t)&&managed(actor,attacker,t)?new NativeStage33ClassGuardDebit.Evidence(id,op,c.seat(),attacker,src,t,true,false):null;}
+    public NativeStage33ClassGuardDebit.Evidence current(MinecraftServer s,class_3218 w,class_3222 p,class_1282 q,int tick){return s==server&&w==world&&p==actor&&q==src&&tick==t&&live(actor,t)&&incomingManaged(actor,attacker,t)?new NativeStage33ClassGuardDebit.Evidence(id,op,c.seat(),attacker,src,t,true,false):null;}
     public boolean exclusive(Stage33ClassGuardBank b,Stage33ClassGuardBank.Seat seat,int tick){return b==guard&&seat==c.seat()&&validGuard(seat,tick)&&defense.guardWriterCurrent(world,(class_3222)seat.donorActor(),actor,seat.room(),false,tick);}
    });
    NativeStage33GuardianDebit y=g==null?null:new NativeStage33GuardianDebit(server,world,actor,guardianGuard,new NativeStage33GuardianDebit.Authority(){
-    public NativeStage33GuardianDebit.Attack current(MinecraftServer s,class_3218 w,class_3222 p,class_1282 q,int tick){return s==server&&w==world&&p==actor&&q==src&&tick==t&&live(actor,t)&&managed(actor,attacker,t)?new NativeStage33GuardianDebit.Attack(id,op,g.seat(),attacker,src,t,true,false):null;}
+    public NativeStage33GuardianDebit.Attack current(MinecraftServer s,class_3218 w,class_3222 p,class_1282 q,int tick){return s==server&&w==world&&p==actor&&q==src&&tick==t&&live(actor,t)&&incomingManaged(actor,attacker,t)?new NativeStage33GuardianDebit.Attack(id,op,g.seat(),attacker,src,t,true,false):null;}
     public boolean exclusive(Stage33GuardianGuardBank b,Stage33GuardianGuardBank.Seat seat,int tick){return b==guardianGuard&&seat==g.seat()&&validGuard(seat.actual(),tick)&&defense.guardWriterCurrent(world,(class_3222)seat.actual().donorActor(),actor,seat.actual().room(),true,tick);}
    });
    return new CorrectedClassDamageHook.Frame(actor,src,t,new GuardFrame(x,y));
@@ -181,9 +182,17 @@ public final class CorrectedCombatRuntimeAssembly {
   }
   static boolean contains(RoomGeometry r,class_3222 p){var box=p.method_5829();return box.field_1323>=r.minX&&box.field_1322>=r.minY&&box.field_1321>=r.minZ&&box.field_1320<=r.maxX&&box.field_1325<=r.maxY&&box.field_1324<=r.maxZ;}
   NativeLitwickWicklight.Room room(class_3222 p,CorrectedCombatBondCompositionUnit.Binding b,int t){var r=rooms.geometry(world,p,t);return r!=null&&r.valid()&&b!=null&&r.identity()==b.room()&&contains(r,p)?new NativeLitwickWicklight.Room(r.identity(),r.collider(),new V(r.minX,r.minY,r.minZ),new V(r.maxX,r.maxY,r.maxZ)):null;}
+  public CorrectedCaptureActorGate.Profile retainedAffinityProfile(class_3218 w,class_3222 p,int t,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+   if(!active(t)||w!=world||p==null||plan==null||write==null)return null;
+   return switch(plan.lane()){case "SIGNATURE_CRAFT"->profiles.retainedSignature(w,p,t,plan,write);case "GEAR"->profiles.retainedGear(w,p,t,plan,write);default->null;};
+  }
   public CorrectedCombatBondCompositionUnit.Binding current(class_3218 w,class_3222 p,int t){return currentBinding(w,p,t);}
   CorrectedGearCombatView.Verified gear(class_3222 p,int t){if(!active(t)||p==null)return null;var b=currentBinding(world,p,t);var reader=gearUnit.combat(token);var g=reader==null?null:reader.exact(world,p,world.method_8510());return b!=null&&g!=null&&g.sameActor(world,p,world.method_8510())&&b.profile().sameLoadout(g.earnedProfile())?g:null;}
   boolean managed(class_3222 a,PokemonEntity p,int t){return active(t)&&p!=null&&CorrectedFieldCombatHost.controlled(server,a,p,t)==p&&CorrectedNativeFirstContact.wild(world,p);}
+  // Incoming defense observes the same original native actor/target after
+  // a signed class hit even while the independent next action ticket arrives.
+  // This is never an outgoing damage or focus authorization.
+  boolean incomingManaged(class_3222 a,PokemonEntity p,int t){return managed(a,p,t)||active(t)&&p!=null&&CorrectedFieldCombatHost.classEffectTarget(server,a,p,t)&&CorrectedNativeFirstContact.wild(world,p);}
   PartyMember party(class_3222 p,int t){if(parties==null||p==null)return null;var a=parties.current(world,p,t);var b=currentBinding(world,p,t);return a!=null&&b!=null&&a.original()==p&&a.session()==b.session()&&a.life()==b.life()&&a.room()==b.room()&&a.party()!=null&&a.revision()!=null?a:null;}
   boolean consent(class_3222 donor,PartyMember target,int t){var a=party(donor,t);var b=target==null?null:party(target.original(),t);return a!=null&&b!=null&&b.original()==target.original()&&b.session()==target.session()&&b.life()==target.life()&&b.party()==target.party()&&b.revision()==target.revision()&&b.consent()==target.consent()&&b.room()==target.room()&&donor!=target.original()&&a.party()==target.party()&&a.revision()==target.revision()&&a.room()==target.room()&&target.consent()!=null&&parties.consent(world,donor,target,t);}
   boolean validOwner(class_3222 p,Object session,Object life,Object profile,Object room,int t){var a=currentBinding(world,p,t);return a!=null&&a.session()==session&&a.life()==life&&a.combatProfile()==profile&&a.room()==room;}

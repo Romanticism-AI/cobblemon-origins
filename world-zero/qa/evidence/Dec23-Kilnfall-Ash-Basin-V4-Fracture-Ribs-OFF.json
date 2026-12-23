@@ -1,0 +1,38 @@
+{
+  "actualAddedRootedNativeBlocks": 1015,
+  "actualAffectedNativeD8Probes": 5944,
+  "actualAllPriorLocalBoundaryReachable": 328,
+  "actualMaterialOnlyChanges": 504,
+  "actualNativeRockSpurColumns": 153,
+  "actualNewLocalReachableStances": 6872,
+  "actualNewlyReachableStances": 0,
+  "actualNoHistoricalStateChanged": true,
+  "actualNoProtectedColumnChanged": true,
+  "actualPriorLocalReachableStances": 7025,
+  "actualUnsafeFalls": 0,
+  "archive": "a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360",
+  "base": "c5eb2d54c5b88a6439b952f18555d540c541a3d32a437d883ec0e3f434f5e3da",
+  "regions": {
+    "region/r.-3.3.mca": {
+      "added": 1015,
+      "changedPackets": [
+        646,
+        647,
+        648,
+        649,
+        678,
+        679,
+        680,
+        681,
+        711,
+        712
+      ],
+      "materialChanges": 504,
+      "sourceRegion": "dcc6bb4ae75ce8001974ecefc2c0a44f2394f7b996ed5e3500c7828466e98913",
+      "targetRegion": "e4ccbfa356b4684c6fa52cb1a010f958ce529fc7a3543ddb516a595004992995"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/kilnfall-actual-fracture-ribs-ash-drainage/1",
+  "visualApproval": false
+}

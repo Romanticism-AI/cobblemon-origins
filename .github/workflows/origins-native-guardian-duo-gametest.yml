@@ -1,0 +1,49 @@
+name: ORIGINS native selected guardian stock duo GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianDuoStockGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_duo_stock_gametest.py'
+      - 'world-zero/wildlife/native/Guardian*.java'
+      - 'world-zero/wildlife/native/Stage33*.java'
+      - 'world-zero/wildlife/native/ReceiptAuthority.java'
+      - 'world-zero/wildlife/native/renewable_population/mixin/GuardianSelected*GuardMixin.java'
+      - 'world-zero/wildlife/native/renewable_population/staging/corrected_selected_guardian/**'
+      - '.github/workflows/origins-native-guardian-duo-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-duo-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-mock-duo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual Fabric and Cobblemon stock two-actor PvW mock GameTest
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_duo_stock_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-duo"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-selected-guardian-stock-duo
+          path: |
+            ${{ runner.temp }}/native-guardian-duo/native-gametest.log
+            ${{ runner.temp }}/native-guardian-duo/gametest.xml
+            ${{ runner.temp }}/native-guardian-duo/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

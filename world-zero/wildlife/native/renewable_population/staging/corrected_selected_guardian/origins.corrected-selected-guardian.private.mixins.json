@@ -7,7 +7,8 @@
     "GuardianMultiDamageMixin",
     "GuardianMultiHealMixin",
     "GuardianMultiInstructionMixin",
-    "GuardianMultiSetterMixin"
+    "GuardianMultiSetterMixin",
+    "GuardianMultiFaintMixin"
   ],
   "injectors": {
     "defaultRequire": 1

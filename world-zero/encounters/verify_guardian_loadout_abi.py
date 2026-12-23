@@ -436,7 +436,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         (out/'origins.guardian-multi-hp.offline-test.mixins.json').write_text(json.dumps({
             'required':True,'minVersion':'0.8.7','package':'origins.nativeproof.guardianmixins',
             'compatibilityLevel':'JAVA_21','mixins':['GuardianMultiDamageMixin','GuardianMultiHealMixin',
-                'GuardianMultiInstructionMixin','GuardianMultiSetterMixin'],'injectors':{'defaultRequire':1}}))
+                'GuardianMultiInstructionMixin','GuardianMultiSetterMixin','GuardianMultiFaintMixin'],'injectors':{'defaultRequire':1}}))
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),
             'GuardianMultiHpTransformCheck'],text=True,timeout=30)
         print(result.strip())

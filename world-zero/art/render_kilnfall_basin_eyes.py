@@ -8,8 +8,15 @@ OLD='4ac05523217dd39d6334a84ae5078ed21ee83f53d8d5116727ab75548b09b63b'
 NEW='09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add'
 V2='ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6'
 V3='c5eb2d54c5b88a6439b952f18555d540c541a3d32a437d883ec0e3f434f5e3da'
+V4='a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360'
+V5='41f5593a4fe146e934207d73844ddb5525378b156f54a610406b430e64547e8d'
 def render(before,after,client,out):
-    scope=(h(before),h(after));assert scope in[(OLD,NEW),(NEW,V2),(V2,V3)]and h(client)==CLIENT;out.mkdir();r={'schema':'origins/kilnfall-native-stock-eyes/1','before':scope[0],'archive':scope[1],'nativeClient':False,'visualApproval':False,'images':{}}
+    scope=(h(before),h(after));assert scope in[(OLD,NEW),(NEW,V2),(V2,V3),(V3,V4),(V4,V5)]and h(client)==CLIENT;out.mkdir();r={'schema':'origins/kilnfall-native-stock-eyes/1','before':scope[0],'archive':scope[1],'nativeClient':False,'visualApproval':False,'images':{}}
+    if scope in((V3,V4),(V4,V5)):
+        for name,feet,aim,radius,lens in [('Kilnfall Gate Crest',(-1377,112,1908),(-1400,95,1850),100,21),('Kilnfall Ash Drain',(-1400,94,1854),(-1408,100,1876),85,20)]:
+            r['images'][name]={}
+            for kind,a in [('before',before),('after',after)]:r['images'][name][kind]=draw(a,client,out,kind,name,feet,aim,radius,lens,plains_foliage_review=True)
+        (out/'Stock-Eyes.json').write_text(json.dumps(r,sort_keys=True,indent=2)+'\n');return
     if scope==(V2,V3):
         for name,feet,aim,radius,lens in [('Blackglass South Approach',(-1370,108,1918),(-1379,111,1907),90,22),('Kilnfall Gate Crest',(-1377,112,1908),(-1400,95,1850),100,21)]:
             r['images'][name]={}

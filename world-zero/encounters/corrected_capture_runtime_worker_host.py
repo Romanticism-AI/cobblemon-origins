@@ -207,7 +207,11 @@ class Host:
         x=PrivateRoot(root);paths=(self.live,self.profiles.path,self.events.path,self.proofs.path,self.stage.path,self.snapshots.root)+(() if self.clock_root is None else (self.clock_root,))
         need(all(x.path!=v and x.path not in v.parents and v not in x.path.parents for v in paths),'separate actual expiry root')
         self.expiry,self.expiry_key=x,key
+    def exact_procurement_expiry(self,p,raw,tag):
+        try:return self.procurement is not None and self.procurement.expiry_proof(p,self._tick())==(raw,tag)
+        except (ValueError,KeyError,TypeError,OSError):return False
     def no_native_dispatch(self,p):
+        if self.procurement is not None and self.procurement.no_native_dispatch(p):return True
         # Only an exact actual retained RESERVED return operation can expire.
         # Missing snapshot, disconnected actor or missing entity are not proof.
         try:

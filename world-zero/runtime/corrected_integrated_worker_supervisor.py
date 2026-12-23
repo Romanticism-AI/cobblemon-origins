@@ -91,3 +91,20 @@ class CorrectedIntegratedArtifactSupervisor:
   self.loop=loop
  def step(self):
   return self.loop.artifact_step(limit=1)
+
+class CorrectedIntegratedClassFieldSupervisor:
+ """Separate process-local field worker: a full native absence scan may be
+ slow and must never delay capture, progression or owner-control publication.
+ The same actual signed native saved clock is the only tick source."""
+ def __init__(self,worker,clock,boot,runtime,*,explicit=False):
+  from corrected_class_field_file_worker import FileWorker
+  from corrected_capture_runtime_loop import ClockSource
+  need(explicit is True and type(worker)is FileWorker and type(clock)is ClockSource and uid(boot) and sh(runtime) and clock.host.boot==UUID(boot).hex and worker.runtime==runtime and worker.field.j is clock.host.pop.j and worker.field.p is clock.host.pop.physical,'exact shared class field/native clock and physical-mode authority')
+  self.worker,self.clock=worker,clock;self.frontier=-1;self.callback=-1;self.active=False
+ def step(self):
+  v=self.clock.read();now,cb,bootstrap=v['tick'],v['callbackTick'],v['bootstrap']
+  need(now>=self.frontier and cb>=self.callback and (not self.active or not bootstrap),'class field native clock regressed or bootstrap reentry')
+  if now==self.frontier:return None
+  if bootstrap:self.worker.status(now) # no ingress, generation, tickets or terminal writes
+  else:self.worker.pump(now,limit=8);self.active=True
+  self.frontier,self.callback=now,cb;return now

@@ -1,0 +1,50 @@
+{
+  "actualAuth": false,
+  "actualHPChain": [
+    [
+      1,
+      "tackle",
+      14,
+      8
+    ],
+    [
+      2,
+      "tackle",
+      8,
+      2
+    ],
+    [
+      3,
+      "tackle",
+      2,
+      0
+    ]
+  ],
+  "actualStockMockBattleEvidence": true,
+  "alphaReady": false,
+  "durableTerminalAckAfterReopen": true,
+  "exactNativeBattlePlayerLeadPokemonIdsRetained": true,
+  "foreignPrematureAndMissingTerminalRejected": true,
+  "freshNativeFixtureRelayVerified": true,
+  "originalActiveSeatHeldUntilReturn": true,
+  "returnObserved": false,
+  "rewardObserved": false,
+  "schema": "origins-native-guardian-recorded-stock-HP-detached-worker-relay-v1",
+  "sourceSha256": {
+    "world-zero/encounters/selected_guardian_journal.py": "a04b1da8114d50b61aa9939474913f34d473c18d640e6ef10ab66c26ccb4249d",
+    "world-zero/encounters/selected_guardian_worker.py": "a6fc3df9761816e582a3a08e0c34799b479bd83c7e8effbc12499fe900ebab21",
+    "world-zero/encounters/test_native_guardian_contribution_relay.py": "9e8b1efbea93c6d191de4da4eb9fbd8038bc329b47e8025699a68ba5a19d55d1",
+    "world-zero/qa/evidence/Dec23-Native-Guardian-Moraine-Stock-Continuity-GameTest-OFF.json": "566036ccff300fc596fbf6d34abae3c708dbc01db2e5fb1b0f287f548337e25b"
+  },
+  "strictActualSqliteWorkerReceiptRelay": true,
+  "syntheticDetachedFields": [
+    "runtime scope",
+    "survey",
+    "session",
+    "entity",
+    "permit",
+    "clock",
+    "test-only independent HMAC keys"
+  ],
+  "testsPassed": 2
+}

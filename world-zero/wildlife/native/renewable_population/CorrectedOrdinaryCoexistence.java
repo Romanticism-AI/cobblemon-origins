@@ -10,11 +10,14 @@ import net.minecraft.server.MinecraftServer;
  * authorities. The marker tests also cover retired/in-flight native identity;
  * neither inactive authority grants an old marker and no alias can dispatch. */
 public final class CorrectedOrdinaryCoexistence {
- private enum Route {UNMANAGED,MODE,CORRECTED,ALIAS}
+ enum Route {UNMANAGED,MODE,CORRECTED,ALIAS}
  private static Route route(BattleChallengePacket packet,MinecraftServer s,class_3222 actor){
   if(packet==null||s==null||actor==null||!s.method_18854())return Route.UNMANAGED;
   var raw=actor.method_37908().method_8469(packet.getTargetedEntityId());
-  if(!(raw instanceof PokemonEntity e))return Route.UNMANAGED;
+  return raw instanceof PokemonEntity e?routeNativeTarget(s,e):Route.UNMANAGED;
+ }
+ static Route routeNativeTarget(MinecraftServer s,PokemonEntity e){
+  if(s==null||e==null||!s.method_18854())return Route.UNMANAGED;
   boolean mode=ModeOrdinarySpawnHost.knownNative(s,e),corrected=CorrectedOrdinarySpawnHost.known(s,e);
   return mode?(corrected?Route.ALIAS:Route.MODE):(corrected?Route.CORRECTED:Route.UNMANAGED);
  }

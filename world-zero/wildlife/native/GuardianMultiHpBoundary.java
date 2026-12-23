@@ -11,10 +11,10 @@ import java.util.*;
 /** Explicitly inert without future reviewed native host attach and candidate
  * mixin installation. Keeps stock deferred closure exactly once, even upon refusal. */
 public final class GuardianMultiHpBoundary {
-    public interface DamageMounted{} public interface HealMounted{} public interface InstructionMounted{} public interface SetterMounted{}
-    static boolean transformed(){return DamageMounted.class.isAssignableFrom(DamageInstruction.class)&&HealMounted.class.isAssignableFrom(HealInstruction.class)&&InstructionMounted.class.isAssignableFrom(InstructionSet.class)&&SetterMounted.class.isAssignableFrom(Pokemon.class);}
+    public interface DamageMounted{} public interface HealMounted{} public interface InstructionMounted{} public interface SetterMounted{} public interface FaintMounted{}
+    static boolean transformed(){return DamageMounted.class.isAssignableFrom(DamageInstruction.class)&&HealMounted.class.isAssignableFrom(HealInstruction.class)&&InstructionMounted.class.isAssignableFrom(InstructionSet.class)&&SetterMounted.class.isAssignableFrom(Pokemon.class)&&FaintMounted.class.isAssignableFrom(FaintInstruction.class);}
     private static final Map<PokemonBattle,GuardianMultiEvidence> active=new IdentityHashMap<>();
-    private record Context(InstructionSet set,HealInstruction instruction,PokemonBattle battle) {}
+    private record Context(InstructionSet set,InterpreterInstruction instruction,PokemonBattle battle) {}
     private static final ThreadLocal<Context> scheduling=new ThreadLocal<>();
     static final class WriteFence {
         final Object expected;
@@ -33,9 +33,9 @@ public final class GuardianMultiHpBoundary {
     private static synchronized GuardianMultiEvidence get(PokemonBattle b){return active.get(b);}
     private static synchronized List<GuardianMultiEvidence> snapshot(){return List.copyOf(active.values());}
     public static void invoke(InstructionSet set,InterpreterInstruction instruction,PokemonBattle b){
-        if(instruction instanceof HealInstruction heal&&get(b)!=null){
+        if(instruction instanceof HealInstruction&&get(b)!=null||instruction instanceof FaintInstruction&&(get(b)!=null||GuardianSoloDamageEvidence.find(b)!=null)){
             Context old=scheduling.get();
-            scheduling.set(new Context(set,heal,b));
+            scheduling.set(new Context(set,instruction,b));
             try{instruction.invoke(b);}
             finally{if(old==null)scheduling.remove();else scheduling.set(old);}
         }else instruction.invoke(b);
@@ -46,6 +46,26 @@ public final class GuardianMultiHpBoundary {
         if(review==null){var solo=GuardianSoloDamageEvidence.find(b);return solo==null?stock:solo.wrap(instruction,target,stock);}
         return ()->execute(review,b,target,stock,
             ()->review.beforeHpWrite(instruction),()->review.afterHpWrite(instruction));
+    }
+    /** Pinned stock lethal ordering: FaintInstruction's dispatchFuture
+     * performs the first HP-zero write before DamageInstruction's delayed
+     * duplicate setter. Bind it only to the unique exact preceding direct
+     * lethal DamageInstruction in the same native InstructionSet/Move. */
+    public static <T> Function0<T> faint(PokemonBattle b,FaintInstruction instruction,Function0<T> stock){
+        var c=scheduling.get();if(c==null||c.instruction()!=instruction||c.battle()!=b||instruction==null)return stock;
+        try{
+            var set=c.set();var target=instruction.getFaintingPokemon();
+            if(target==null||instruction.getMessage().battlePokemon(0,b)!=target||!(set.getMostRecentCauser(instruction) instanceof MoveInstruction move))return stock;
+            var all=set.getInstructions();int end=all.indexOf(instruction),start=all.indexOf(move);
+            if(start<0||end<=start||move.getInstructionSet()!=set)return stock;
+            DamageInstruction exact=null;
+            for(int i=start+1;i<end;i++)if(all.get(i) instanceof DamageInstruction d&&d.getExpectedTarget()==target){
+                if(exact!=null||d.getInstructionSet()!=set||d.getActor().getBattle()!=b||d.getPrivateMessage().hasOptionalArgument("from")||d.getPublicMessage().hasOptionalArgument("from")
+                    ||!Set.of("0","0 fnt").contains(d.getPrivateMessage().argumentAt(1))||d.getPublicMessage().battlePokemon(0,b)!=target||set.getMostRecentCauser(d)!=move)return stock;
+                exact=d;
+            }
+            return exact==null?stock:damage(b,exact,target,stock);
+        }catch(RuntimeException|LinkageError denied){return stock;}
     }
     public static <T> Function0<T> heal(PokemonBattle b,HealInstruction instruction,Function0<T> stock){
         var review=get(b);var c=scheduling.get();

@@ -1,0 +1,47 @@
+{
+  "actualAllEnclosedVoidCount": 176,
+  "actualBoundingRectangleArea": 28852632,
+  "actualEnclosedVoidCountsLargestFirst": [
+    20356,
+    11713,
+    7304,
+    7078,
+    6160,
+    3726,
+    2893,
+    1879,
+    1676,
+    1094,
+    1056,
+    1018,
+    858,
+    796,
+    726,
+    683,
+    670,
+    558,
+    512,
+    500
+  ],
+  "actualMainRealmLargestToSmallest": 1.0886857744173433,
+  "actualNativeChunks": 53658,
+  "actualNativeOccupiedBoundingRectangle": [
+    -2477,
+    -2749,
+    2874,
+    2641
+  ],
+  "actualNativeSections": 110014,
+  "actualOccupiedFractionOfBoundingRectangle": 0.46481100926944896,
+  "actualOccupiedNativeColumns": 13411021,
+  "actualRealmOccupiedColumns": {
+    "Articuno": 4177502,
+    "Moltres": 4232854,
+    "Neutral": 452678,
+    "Zapdos": 4547987
+  },
+  "archive": "a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360",
+  "nativeActivation": false,
+  "schema": "origins/native-combined-basin-realm-footprint/1",
+  "visualApproval": false
+}

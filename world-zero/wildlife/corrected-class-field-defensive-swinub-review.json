@@ -1,0 +1,18 @@
+{
+  "schema": "origins/class-field-defensive-swinub-review/1",
+  "classFieldPolicy": "67beddcc1f30f66e7a87abbed3ed432d4dd8d0f709cdde503f4c1f43245c19de",
+  "slot": "frostpine-hollow/bed-01",
+  "species": "cobblemon:swinub",
+  "level": 3,
+  "mode": "class-field-combat-review-v2",
+  "nativeStockTemperamentGameTestSha": "c19f5c44a70157f0fd35ab7c76831e7156bce5bf2e2f595d6d81e9a2558e0366",
+  "stockBehaviourBefore": ["cobblemon:fights_melee","cobblemon:core","cobblemon:pokemon_battles","cobblemon:looks_around","cobblemon:pokemon_sleeps","cobblemon:pokemon_herds","cobblemon:avoids_water","cobblemon:floats","cobblemon:wanders","cobblemon:panics"],
+  "candidateBehaviourAfter": ["cobblemon:fights_melee","cobblemon:core","cobblemon:pokemon_battles","cobblemon:looks_around","cobblemon:pokemon_sleeps","cobblemon:pokemon_herds","cobblemon:avoids_water","cobblemon:floats","cobblemon:wanders","cobblemon:retaliates"],
+  "actualStockAttackOnly": true,
+  "requiredOriginalBrainTarget": "minecraft:attack_target",
+  "requiredDurablePositiveOwnerHit": true,
+  "allowForeignTarget": false,
+  "noGlobalSpeciesChange": true,
+  "rewardsApproved": false,
+  "nativeActivation": false
+}

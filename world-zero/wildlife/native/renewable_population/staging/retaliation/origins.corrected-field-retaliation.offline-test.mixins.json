@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8.7","package":"origins.nativeproof.mixin","compatibilityLevel":"JAVA_21","mixins":["CorrectedFieldRetaliationMixin"],"injectors":{"defaultRequire":1}}

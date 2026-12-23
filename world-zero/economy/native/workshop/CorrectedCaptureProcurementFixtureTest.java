@@ -30,7 +30,7 @@ public final class CorrectedCaptureProcurementFixtureTest{
    var wrong=Map.of("frame",pin(key(206)),"hit",pin(key(101)),"bench",pin(key(204)),"save",pin(key(102)));
    try(var p=CorrectedCaptureProcurementRuntime.prepareOffThread(true,dirs.get(2),dirs.get(3),new Thread(),scope,boot,key(206),key(101),key(204),key(102),wrong)){check(p!=null&&!p.refresh(pt));}
    try(var p=CorrectedCaptureProcurementRuntime.prepareOffThread(true,dirs.get(2),dirs.get(3),new Thread(),scope,UUID.randomUUID(),key(205),key(101),key(204),key(102),pins)){check(p!=null&&!p.refresh(pt));}
-   if(args.length==3){var bootRaw=Files.readAllBytes(Path.of(args[2]));long bt=body(bootRaw).get("observed").getAsLong();check(body(bootRaw).getAsJsonArray("rows").isEmpty());var game=Thread.currentThread();
+   if(args.length>=3){var bootRaw=Files.readAllBytes(Path.of(args[2]));long bt=body(bootRaw).get("observed").getAsLong();check(body(bootRaw).getAsJsonArray("rows").isEmpty());var game=Thread.currentThread();
     try(var pool=java.util.concurrent.Executors.newSingleThreadExecutor()){
      try(var n=pool.submit(()->CorrectedCaptureNurserySource.prepareOffThread(true,dirs.get(0),dirs.get(1),game,scope,boot,nb.get("runtime").getAsString(),key(201),key(202),pin(key(201)),pin(key(202)))).get();
          var p=pool.submit(()->CorrectedCaptureProcurementRuntime.prepareOffThread(true,dirs.get(2),dirs.get(3),game,scope,boot,key(205),key(101),key(204),key(102),pins)).get()){
@@ -45,6 +45,10 @@ public final class CorrectedCaptureProcurementFixtureTest{
       check(p.bootstrapReady(bt)&&!p.bootstrapReady(bt+21));
      }
     }
+   }
+   if(args.length==4){var expired=Files.readAllBytes(Path.of(args[3]));var b=body(expired);long et=b.get("observed").getAsLong();check(b.getAsJsonArray("rows").asList().stream().anyMatch(x->"EXPIRED".equals(x.getAsJsonObject().get("kind").getAsString())&&x.getAsJsonObject().get("projection").isJsonNull()));
+    put(dirs.get(2).resolve("current.procurement"),expired);
+    try(var p=CorrectedCaptureProcurementRuntime.prepareOffThread(true,dirs.get(2),dirs.get(3),new Thread(),scope,boot,key(205),key(101),key(204),key(102),pins)){check(p!=null&&p.refresh(et));check(!p.refresh(et+21));}
    }
   }finally{try(var walk=Files.walk(root)){for(var p:walk.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
   System.out.println("PASS "+n+" exact nursery/install and paid stock SQLite→native decoder detached checks");

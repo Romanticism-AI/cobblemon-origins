@@ -9,10 +9,11 @@ import origins.qa.lifecycle.*;
 /** Concrete starter issuing source from independently released ORIGIN
  * native profile and actual canonical court. No scoreboard-only class,
  * no legacy issued tag conversion, no unrelated profession authority. */
-final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedCookCommonHost.Independent,CorrectedAlchemyCommonHost.Independent,CorrectedSalveCommonHost.Independent {
+final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedCookCommonHost.Independent,CorrectedAlchemyCommonHost.Independent,CorrectedSalveCommonHost.Independent,CorrectedFrostironBraceCommonHost.Independent {
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;
  private final java.util.concurrent.atomic.AtomicBoolean cookRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedCookRuntimeCache cookCache;private CorrectedCookRuntimeSource cook;private Path cookMailbox;private java.util.concurrent.Executor cookExecutor;private long cookPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean alchemyRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedAlchemyRuntimeCache alchemyCache;private CorrectedAlchemyRuntimeSource alchemy;private Path alchemyMailbox;private java.util.concurrent.Executor alchemyExecutor;private long alchemyPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean braceRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedBraceRuntimeCache braceCache;private CorrectedBraceRuntimeSource brace;private Path braceMailbox;private java.util.concurrent.Executor braceExecutor;private long bracePoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean salveRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedSalveRuntimeCache salveCache;private CorrectedSalveRuntimeSource salve;private Path salveMailbox;private java.util.concurrent.Executor salveExecutor;private long salvePoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean foodRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedFoodRuntimeCache foodCache;private CorrectedFoodRuntimeSource food;private Path foodMailbox;private java.util.concurrent.Executor foodExecutor;private long foodPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean recurringRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedRecurringRuntimeCache recurringCache;private CorrectedRecurringRuntimeSource recurring;private Path recurringMailbox;private java.util.concurrent.Executor recurringExecutor;private long recurringPoll=-1;
@@ -29,7 +30,7 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
  @Override public Path playerData(class_3218 w){return w==world&&fence.accepts(server,fence.scope())?dir:null;}
  @Override public Path directory(class_3218 w){return playerData(w);}
  @Override public String exactApprovedRuntime(class_3218 w,class_3222 p){return p!=null&&p.method_45163()!=null&&retainedActualSession(w,p,p.method_45163().comp_1085())?fence.scope().runtime():null;}
- @Override public CorrectedProfessionNativeTransport.RepairWitness independentlyVerifiedRepair(class_3218 w,class_3222 p,String lane,int grade,boolean residual){return lane.equals("STARTER_REPAIR_CRAFT")?(repair==null?null:repair.request(w,p,lane,grade,residual)):(recurring==null?null:recurring.request(w,p,lane,grade,residual));}
+ @Override public CorrectedProfessionNativeTransport.RepairWitness independentlyVerifiedRepair(class_3218 w,class_3222 p,String lane,int grade,boolean residual){return lane.equals("FROSTIRON_BRACE")?brace==null||residual?null:brace.request(w,p,grade):lane.equals("STARTER_REPAIR_CRAFT")?(repair==null?null:repair.request(w,p,lane,grade,residual)):(recurring==null?null:recurring.request(w,p,lane,grade,residual));}
  private CorrectedProfessionNativeTransport.IssueWitness issue(class_3218 w,class_3222 player,CorrectedOriginPrivateAdmission.ReleasedProfile profile){
   try{
    if(profile==null||player==null||player.method_45163()==null||!retainedActualSession(w,player,player.method_45163().comp_1085())||!NativeCaptureStockReceipt.hash(profile.receiptSha()))return null;
@@ -108,6 +109,17 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
   try{alchemyExecutor.execute(()->{try{alchemyCache.refresh(alchemyMailbox,dir.getParent());}finally{alchemyRead.set(false);}});}catch(RuntimeException rejected){alchemyRead.set(false);}
  }
  CorrectedAlchemyRuntimeCache.Owner alchemyHead(UUID owner,long tick){return alchemyCache==null?null:alchemyCache.owner(owner,tick);}
+ @Override public boolean exactPaidCommercialAndTimber(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t){return brace!=null&&brace.exactPaidCommercialAndTimber(w,p,t);}
+ @Override public boolean exactPaidCommercialAndTimberAfterClaim(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken token){return brace!=null&&brace.exactPaidCommercialAndTimberAfterClaim(w,p,t,token);}
+ boolean bindBraceMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor){
+  if(brace!=null||food==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedBraceRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedBraceRuntimeSource(server,world,fence,cache,origin,earnedCharacter,c);brace=source;braceCache=c;braceExecutor=executor;braceMailbox=privateRoot.resolve("brace-runtime.cache");return true;}catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshBraceMailbox(){
+  if(braceCache==null||!server.method_18854())return;long tick=world.method_8510();if(bracePoll>=0&&tick>=bracePoll&&tick-bracePoll<3)return;if(!braceRead.compareAndSet(false,true))return;bracePoll=tick;
+  try{braceExecutor.execute(()->{try{braceCache.refresh(braceMailbox,dir.getParent());}finally{braceRead.set(false);}});}catch(RuntimeException rejected){braceRead.set(false);}
+ }
+ CorrectedBraceRuntimeCache.Owner braceHead(UUID owner,long tick){return braceCache==null?null:braceCache.owner(owner,tick);}
  @Override public boolean retainedSalve(class_3218 w,class_3222 p,CorrectedProfessionNativeTransport.SalveWitness witness,CorrectedOwnerPermit.Plan plan){return salve!=null&&salve.retained(w,p,witness,plan);}
  @Override public CorrectedProfessionNativeTransport.SalveWitness independentlyVerifiedSalve(class_3218 w,class_3222 p,int quality){return salve==null?null:salve.request(w,p,quality);}
  @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String runtime){return salve!=null&&salve.exactStageGateAndSource(w,p,t,runtime);}

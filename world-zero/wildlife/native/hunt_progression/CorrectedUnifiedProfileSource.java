@@ -34,4 +34,13 @@ public final class CorrectedUnifiedProfileSource {
   var a=earned.retainedGearBinding(w,p,tick,plan,write);var b=early.retainedGear(w,p,tick,plan,write);if(a!=null&&b!=null)return null;var q=a!=null?a:b;
   return q==null||q.nativeProfile()==null||!q.nativeProfile().gearOnly()||!q.nativeProfile().correctedSelected()||q.nativeProfile().originOnly()!=(a==null)||!q.nativeProfile().current(server,w,p,q.admittedSession(),q.life(),q.combatProfile(),q.room(),tick)?null:q;
  }
+ /** Claimed exact signature plan only; no ordinary gear/capture/current
+  * fallback. The independent bond authority still has to join this profile. */
+ public CorrectedCaptureActorGate.Profile retainedSignature(class_3218 w,class_3222 p,int tick,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
+  if(w!=world||p==null||plan==null||write==null||!"SIGNATURE_CRAFT".equals(plan.lane())||!Stage33RetainedCaptureProfile.exactPlan(server,w,p,tick,fence,plan,write))return null;
+  var a=earned.retainedSignatureBinding(w,p,tick,plan,write);var b=early.retainedSignature(w,p,tick,plan,write);
+  if(a!=null&&b!=null)return null;var q=a!=null?a:b;
+  return q==null||q.nativeProfile()==null||!q.nativeProfile().signatureOnly()||!q.nativeProfile().correctedSelected()||q.nativeProfile().role()!=3||q.nativeProfile().level()<3||q.nativeProfile().originOnly()!=(a==null)||!q.nativeProfile().current(server,w,p,q.admittedSession(),q.life(),q.combatProfile(),q.room(),tick)?null:q;
+ }
+
 }

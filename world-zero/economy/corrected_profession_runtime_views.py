@@ -13,11 +13,12 @@ import corrected_food_runtime_frame as food
 import corrected_cook_runtime_frame as cook
 import corrected_alchemy_runtime_frame as alchemy
 import corrected_salve_runtime_frame as salve
+import corrected_brace_runtime_frame as brace
 from hmac import digest,compare_digest
 import json
 CLOCK="origins/corrected-profession-runtime-clock/1"
 class RuntimeViews:
- def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,alchemy_key=None,salve_key=None,clock_key=None,marker_admission=None):
+ def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,alchemy_key=None,salve_key=None,brace_key=None,clock_key=None,marker_admission=None):
   need(type(spool)is Spool and spool.worker.live is not None and sh(runtime),'actual boot-scoped live profession spool only')
   w=spool.worker;a=w.adapters
   need(a.harvest.marker_journal.scope[:3]==(w.shared.world,w.shared.deployment,runtime) and (commercial_key is None)==(a.commercial is None) and (recurring_key is None)==(a.recurring is None) and (food_key is None)==(a.food is None) and (cook_key is None)==(a.cook is None),'exact independently configured actual profession view roster')
@@ -35,7 +36,8 @@ class RuntimeViews:
      if hasattr(capture,name):lanes.append(getattr(capture,name))
   need(alchemy_key is None or a.alchemy is not None and a.alchemy.material_budget is not None and a.alchemy.food_credit is not None,"exact attached earned Alchemy ledger for runtime source")
   need(salve_key is None or a.salve is not None and a.salve.credit is not None and alchemy_key is not None,"exact attached actual paid Salve source and Alchemy runtime ledger required")
-  keys=[key for key in (starter_key,commercial_key,recurring_key,food_key,cook_key,alchemy_key,salve_key,clock_key) if key is not None]
+  need(brace_key is None or a.brace is not None and commercial_key is not None and recurring_key is not None,"exact paid commercial/earned graded material Brace source required")
+  keys=[key for key in (starter_key,commercial_key,recurring_key,food_key,cook_key,alchemy_key,salve_key,brace_key,clock_key) if key is not None]
   need(all(type(k)is bytes and len(k)==32 and any(k) and k not in lanes for k in keys) and len(set(keys))==len(keys),'distinct independent runtime view keys')
   if marker_admission is not None:
    from corrected_profession_admission import MarkerAdmission
@@ -51,6 +53,7 @@ class RuntimeViews:
   if a.cook is not None:self.views.append(('cook-runtime.cache',cook,a.cook,cook_key))
   if alchemy_key is not None:self.views.append(('alchemy-runtime.cache',alchemy,a.alchemy,alchemy_key))
   if salve_key is not None:self.views.append(('salve-runtime.cache',salve,a.salve,salve_key))
+  if brace_key is not None:self.views.append(('brace-runtime.cache',brace,a.brace,brace_key))
   if clock_key is None:
    need(w.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='runtime_clock_cursor'").fetchone() is None,'no implicit removal of native clock authority')
   if clock_key is not None:

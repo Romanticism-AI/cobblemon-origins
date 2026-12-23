@@ -9,14 +9,16 @@ from verify_with_minecraft import SERVER_SHA256,JAR_PATH
 CAND='09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add'
 V2='ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6'
 V3='c5eb2d54c5b88a6439b952f18555d540c541a3d32a437d883ec0e3f434f5e3da'
+V4='a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360'
+V5='41f5593a4fe146e934207d73844ddb5525378b156f54a610406b430e64547e8d'
 def audit(archive,server_jar,java):
-    scope=h(archive.read_bytes());need(scope in(CAND,V2,V3)and h(server_jar.read_bytes())==SERVER_SHA256,'wrong exact combined native basin or server')
+    scope=h(archive.read_bytes());need(scope in(CAND,V2,V3,V4,V5)and h(server_jar.read_bytes())==SERVER_SHA256,'wrong exact combined native basin or server')
     with TemporaryDirectory(prefix='origins-kilnfall-native-')as work:
         root=Path(work)
         with ZipFile(server_jar)as z:cp=[z.extract(n,root)for n in z.namelist()if JAR_PATH.fullmatch(n)and '..'not in Path(n).parts]
         with ZipFile(archive)as z:
             r=json.loads(z.read('geometry-receipt.json'));need(len(z.namelist())==len(set(z.namelist()))and set(z.namelist())=={'README.txt','geometry-receipt.json',*r['regions']}and r['schema']=='origins.world-zero.offline-anvil-receipt.v1','wrong native archive')
-            need((r['terrain_chunks'],r['dry_blocks'],r['source_water'])==(53658,160797359 if scope==CAND else 160797583 if scope==V2 else 160797612,2283),'wrong exact combined native census')
+            need((r['terrain_chunks'],r['dry_blocks'],r['source_water'])==(53658,160797359 if scope==CAND else 160797583 if scope==V2 else 160797612 if scope==V3 else 160798627 if scope==V4 else 160798858,2283),'wrong exact combined native census')
             s=r['composition']['kilnfallAshBasin'];need((s['actualNativeNewChunks'],s['actualNativeAddedBlocks'],s['actualNewTerrainColumns'])==(323,2017233,100843),'wrong exact new Moltres scope')
             for n,v in r['regions'].items():
                 need(REGION.fullmatch(n)and z.getinfo(n).file_size<270000000,'wrong region path/size');raw=z.read(n);need(h(raw)==v['sha256'],'native region integrity mismatch')

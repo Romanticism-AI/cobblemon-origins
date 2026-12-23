@@ -44,7 +44,7 @@ class Journal:
   self.shared._scope(p);paid=self.stock.paid_use(prior);b=stable(host.snapshot,p.owner);o=project(self.stock,q,p,b,paid)
   need(p.lane=='CAPTURE_STOCK' and p.nonce!=prior.nonce and (p.owner,p.world,p.deployment,p.session)==(prior.owner,prior.world,prior.deployment,prior.session) and p.observed==q.observed and p.intent==intent(self.stock,o) and auth(raw,tag,self.pre_key,PRE)==self.preflight_fields(p,o) and self.stock.matches(b) and self.shared.outstanding(p.owner) is None and stable(host.exact_corrected_miss_projected,p,o) is True,'actual projected returned item source missing')
   with self.stock.tx():
-   need(not self.db.execute("SELECT 1 FROM orders WHERE owner=? AND phase!='COMMITTED'",(p.owner,)).fetchone(),'normal stock write unresolved')
+   need(not self.db.execute("SELECT 1 FROM orders WHERE owner=? AND phase NOT IN ('COMMITTED','EXPIRED')",(p.owner,)).fetchone(),'normal stock write unresolved')
    self.db.execute("INSERT INTO corrected_miss_return(nonce,owner,priorThrow,returnedItem,phase,plan,priorPlan,orderRaw,pre,preTag) VALUES(?,?,?,?,'PREPARED',?,?,?,?,?)",(p.nonce,p.owner,q.priorThrow,q.returnedItemEntity,canonical(p.body()),canonical(prior.body()),canonical(asdict(o)),raw,tag))
   return o
  def start(self,host,p):

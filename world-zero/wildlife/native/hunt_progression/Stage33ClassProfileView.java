@@ -12,7 +12,8 @@ public sealed interface Stage33ClassProfileView permits Stage33NineTalentCombatV
  /** Exact frozen stock-capture read only, never a combat or gear effect source. */
  default boolean captureOnly(){return false;}
  default boolean gearOnly(){return false;}
- default boolean retainedOnly(){return captureOnly()||gearOnly();}
+ default boolean signatureOnly(){return false;}
+ default boolean retainedOnly(){return captureOnly()||gearOnly()||signatureOnly();}
  boolean sameLoadout(Stage33ClassProfileView a);
  boolean current(MinecraftServer s,class_3218 w,class_3222 actor,Object admittedSession,Object life,Object profile,Object room,int tick);
 }

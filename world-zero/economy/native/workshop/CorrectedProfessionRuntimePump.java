@@ -47,6 +47,7 @@ final class CorrectedProfessionRuntimePump implements AutoCloseable {
  }
  /** Call only from independently reviewed actual issue court interaction;
   * source transport re-observes origin profile, physical court and inventory. */
+ boolean braceCourt(class_3222 p,int grade){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.repairRequest(world,p,"FROSTIRON_BRACE",grade,false));}
  boolean salveUse(class_3222 p,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.salveRequest(world,p,quality));}
  boolean alchemyCourt(class_3222 p,int realm,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.alchemyRequest(world,p,realm,quality));}
  boolean cookCourt(class_3222 p,int realm,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.cookRequest(world,p,realm,quality));}
