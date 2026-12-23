@@ -1,7 +1,7 @@
 """Actual native nursery hit / regional paid bench source into the existing
 CAPTURE_STOCK journal and sole shared owner fence. OFF, no native actor minted.
 A separate bounded signed frame exposes exact RESERVED/STARTED/due/save release."""
-import json,hmac,os,stat,tempfile
+import json,hmac,os,stat,tempfile,heapq,re,ctypes
 from dataclasses import asdict
 from pathlib import Path
 from uuid import UUID
@@ -17,6 +17,21 @@ EXPIRY='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-NO-DISPATCH-V1'
 APPROVAL='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-POLICY-V1'
 COURTS={'Articuno':(-1176,115,-502,'polished_andesite'),'Zapdos':(672,78,290,'andesite'),'Moltres':(-896,103,673,'polished_tuff')}
 ACTIONS=('harvest_apricorn','harvest_raw_copper','blacksmith_refine','artisan_assemble')
+ACTIVE_CAP=40
+TERMINAL_FRAME_CAP=20
+EVENT_RECENT_CAP=96
+EVENT_FAIR_CAP=32
+EVENT_NAME=re.compile(r'[0-9a-f]{64}\.receipt')
+TERMINAL_STATES=('SETTLED','EXPIRED')
+INACTIVE_STATES=('OBSERVED','IGNORED','HELD','SETTLED','EXPIRED')
+def rename_noreplace(source,target):
+ # Linux private native deployment already requires POSIX inode/permissions.
+ # Atomic no-clobber rename avoids a crash window with two hard links.
+ libc=ctypes.CDLL(None,use_errno=True);fn=getattr(libc,'renameat2',None)
+ if fn is None:raise OSError('atomic no-clobber native proof archival unavailable')
+ fn.argtypes=(ctypes.c_int,ctypes.c_char_p,ctypes.c_int,ctypes.c_char_p,ctypes.c_uint);fn.restype=ctypes.c_int
+ if fn(-100,os.fsencode(source),-100,os.fsencode(target),1)!=0:
+  code=ctypes.get_errno();raise OSError(code,os.strerror(code),str(source))
 def court_sha(realm,action):return digest(canonical([BENCH,'EXACT_REGIONAL_STOCK_COURT',realm,action,list(COURTS[realm])]))
 def wire(raw,tag):return dict(raw=raw.hex(),tag=tag.hex() if type(tag)is bytes else tag)
 class Procurement:
@@ -28,16 +43,48 @@ class Procurement:
   self.host,self.pop,self.nursery,self.stock,self.shared,self.a=host,p,nursery,p.stock,p.stock.shared,a;self.bench,self.key=bench_key,frame_key;self.events,self.control=PrivateRoot(events),PrivateRoot(control);self.approval=(approval,tag,digest(approval_key))
   roots=[self.events.path,self.control.path,host.live,host.events.path,host.profiles.path,host.proofs.path,host.stage.path,host.snapshots.root];need(len(set(roots))==len(roots) and all(x==y or x not in y.parents and y not in x.parents for x in roots for y in roots),'separate native procurement roots')
   self.stock.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_procurement_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,source TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,state TEXT NOT NULL,plan BLOB,due INTEGER);""")
-  with self.stock.tx():self.stock.db.execute('INSERT OR IGNORE INTO corrected_procurement_policy VALUES(1,?,?,?)',self.approval)
-  self._gate(now);host.procurement=self
+CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,source TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,state TEXT NOT NULL,plan BLOB,due INTEGER,terminal INTEGER);""")
+  with self.stock.tx():
+   columns=tuple(v[1] for v in self.stock.db.execute('PRAGMA table_info(corrected_procurement_request)'))
+   base=('nonce','source','raw','mac','state','plan','due')
+   need(columns in (base,base+('terminal',)),'foreign procurement request schema')
+   if columns==base:self.stock.db.execute('ALTER TABLE corrected_procurement_request ADD COLUMN terminal INTEGER')
+   self.stock.db.execute('CREATE INDEX IF NOT EXISTS corrected_procurement_state ON corrected_procurement_request(state,terminal)')
+   self.stock.db.execute('INSERT OR IGNORE INTO corrected_procurement_policy VALUES(1,?,?,?)',self.approval)
+  self._gate(now);host.procurement=self;self.active_cursor=0;self.terminal_cursor=0;self.event_cursor=''
+  self.archive=self.events.path/'archive';self.archive.mkdir(mode=0o700,exist_ok=True);self.archived=PrivateRoot(self.archive)
  def _gate(self,now):
   need(self.a['issued']<=ticks(now)<self.a['expires'] and self.stock.db.execute('SELECT raw,mac,pin FROM corrected_procurement_policy WHERE id=1').fetchone()==self.approval,'inactive procurement source')
- def _read(self,path):
-  _,raw,tag=self.events.wire(path.name,FILE,{'raw','tag'},8192);tag=tag.hex();v=json.loads(raw);domain=v[0];need(domain in (stock.HIT,BENCH) and path.name==digest(raw)+'.receipt','exact native procurement receipt')
+ def _authenticate(self,name,raw,tag):
+  v=json.loads(raw);domain=v[0];need(domain in (stock.HIT,BENCH) and name==digest(raw)+'.receipt','exact native procurement receipt')
   b=signed(raw,tag,self.stock.keys['hit'] if domain==stock.HIT else self.bench,domain);need(b['scope']==self.pop.scope and b['source']==self.stock.book.identity,'foreign native procurement scope');return domain,raw,tag,b
+ def _read(self,path):
+  _,raw,tag=self.events.wire(path.name,FILE,{'raw','tag'},8192);return self._authenticate(path.name,raw,tag.hex())
  def _source(self,source):
-  return self._read(self.events.path/(source+'.receipt'))
+  hashid(source);row=self.stock.db.execute('SELECT raw,mac FROM corrected_procurement_request WHERE source=?',(source,)).fetchone()
+  return self._authenticate(source+'.receipt',*row) if row is not None else self._read(self.events.path/(source+'.receipt'))
+ def _archive(self,path,source):
+  # Only independently retained exact immutable bytes leave the active queue.
+  # The archive retains the identical inode or an exact already-retained copy.
+  row=self.stock.db.execute('SELECT raw,mac FROM corrected_procurement_request WHERE source=?',(source,)).fetchone();need(row is not None,'native source not durably retained')
+  domain,raw,tag,_=self._read(path);need(row==(raw,tag) and digest(raw)==source,'changed native source before archive')
+  doc=self.events.file(path.name,8192);self.archived.current();shard=self.archive/source[:2];shard.mkdir(mode=0o700,exist_ok=True);target=PrivateRoot(shard);dst=shard/path.name
+  before=path.lstat()
+  need(stat.S_ISREG(before.st_mode) and before.st_nlink==1 and before.st_uid==os.geteuid() and stat.S_IMODE(before.st_mode)==0o600,'exact one active native source link')
+  try:
+   self.events.current();target.current();need(path.lstat().st_ino==before.st_ino,'native source replaced before archive')
+   rename_noreplace(path,dst);b=dst.lstat()
+   need((b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)==(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns) and b.st_nlink==1,'changed archive source inode')
+  except FileExistsError:
+   need(target.file(path.name,8192)==doc,'different retained native archive')
+   a=path.lstat();need((a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns),'native duplicate source replaced');os.unlink(path)
+  for root in (shard,self.archive,self.events.path):
+   fd=os.open(root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
+   try:os.fsync(fd)
+   finally:os.close(fd)
+  need(target.file(path.name,8192)==doc,'native immutable archive readback mismatch')
+  self.events.current();self.archived.current()
+
  def exact_hit(self,v,node,s):
   domain,raw,tag,b=self._source(digest(canonical([stock.HIT,v])));now=self.host._tick();need(domain==stock.HIT and v==b and v['actor']==s.owner and v['session']==self.host._evidence(s.owner,now).session and v['tick']<=now<=v['tick']+20 and node['realm']==s.realm,'actual current native nursery hit')
   with self.nursery.j.txn():
@@ -56,6 +103,14 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
  def _ingest(self,path,now):
   domain,raw,tag,v=self._read(path);source=digest(raw);owner=v['actor'];nonce=v['event'] if domain==stock.HIT else v['nonce'];old=self.stock.db.execute('SELECT source,raw,mac,state FROM corrected_procurement_request WHERE nonce=?',(nonce,)).fetchone()
   if old is not None:need(old[:3]==(source,raw,tag),'changed native procurement request');return
+  observed=ticks(v['tick'] if domain==stock.HIT else v['observed'])
+  need(observed<=now and str(UUID(owner))==owner and str(UUID(nonce))==nonce,'exact native request identity and time')
+  if now-observed>20 and self.stock.db.execute('SELECT 1 FROM orders WHERE nonce=?',(nonce,)).fetchone() is None:
+   # This is an audited stale source, not stock order cancellation. A
+   # prepared or started order can never be discarded by queue age.
+   with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request(nonce,source,raw,mac,state,plan,due) VALUES(?,?,?,?,'IGNORED',NULL,NULL)",(nonce,source,raw,tag))
+   return
+  need(self._capacity(),'bounded concurrent procurement; source retained for retry, no native order or hit issued')
   e=self.host._evidence(owner,now);need(e.phase=='UNLOCKED' and e.session==v['session'] and self.shared.outstanding(owner) is None,'actual unlocked current procurement actor')
   if self.stock.head(owner) is None:self.stock.enroll(self.host,owner)
   if domain==stock.HIT:
@@ -64,7 +119,7 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
    else:
     need(prior==(raw,bytes.fromhex(tag)),'changed retained native hit replay');r=self.stock.db.execute('SELECT hits,last,owner,actorSession,marker FROM nodes WHERE node=?',(v['node'],)).fetchone();third=source if r==(3,v['tick'],owner,v['session'],v['marker']) else None
    if third is None:
-    with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request VALUES(?,?,?,?,'OBSERVED',NULL,NULL)",(nonce,source,raw,tag))
+    with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request(nonce,source,raw,mac,state,plan,due) VALUES(?,?,?,?,'OBSERVED',NULL,NULL)",(nonce,source,raw,tag))
     return
    action='harvest_apricorn' if self.stock.book.nodes[v['node']]['resource']==stock.APR else 'harvest_raw_copper';observed=v['tick'];selected=e.selected
   else:self._bench(v,now);action=v['action'];observed=v['observed'];selected=v['selected']
@@ -76,7 +131,7 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
    plan=Plan(self.shared.stage,self.shared.geometry,self.shared.packset,self.shared.world,self.shared.deployment,owner,e.session,nonce,'CAPTURE_STOCK',rev,observed,observed+80,stock.intent(self.stock.book,order));self.stock.prepare(self.host,plan,order)
   else:
    b=json.loads(prior[0]);b.pop('schema');plan=Plan(**b);_,order=self.stock._row(plan);need(order.source==source and order.action==action and order.before==e.snapshot,'changed pre-reserve procurement replay')
-  with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request VALUES(?,?,?,?,'PREPARED',?,NULL)",(nonce,source,raw,tag,canonical(plan.body())))
+  with self.stock.tx():self.stock.db.execute("INSERT INTO corrected_procurement_request(nonce,source,raw,mac,state,plan,due) VALUES(?,?,?,?,'PREPARED',?,NULL)",(nonce,source,raw,tag,canonical(plan.body())))
   seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(plan.body()),'sha256');self.shared.reserve(plan,seal,now)
   with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='RESERVED' WHERE nonce=?",(nonce,))
  def expiry_proof(self,p,now):
@@ -96,18 +151,43 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
    r,_=self.stock._row(p);need(r[0]=='PREPARED','stock order is not untouched')
    self.expiry_proof(p,now);return True
   except (ValueError,KeyError,TypeError,OSError):return False
+ def _capacity(self):
+  return self.stock.db.execute("SELECT count(*) FROM corrected_procurement_request WHERE state NOT IN ('OBSERVED','IGNORED','HELD','SETTLED','EXPIRED')").fetchone()[0]<ACTIVE_CAP
+ def _select(self,now):
+  # New admission caps active requests at40, so all reservations and exact
+  # due projections can coexist. Recovery over-cap is bounded and rotates.
+  cols='rowid,nonce,source,state,plan,due,terminal';db=self.stock.db
+  cond="state NOT IN ('OBSERVED','IGNORED','HELD','SETTLED','EXPIRED')"
+  total=db.execute('SELECT count(*) FROM corrected_procurement_request WHERE '+cond).fetchone()[0]
+  if total<=ACTIVE_CAP:active=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' ORDER BY rowid').fetchall()
+  else:
+   urgent=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND due BETWEEN ? AND ? ORDER BY due,rowid LIMIT 20',(now,now+20)).fetchall();ids={r[0] for r in urgent}
+   candidates=[]
+   for cmp in ('>','<='):
+    candidates.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(self.active_cursor,ACTIVE_CAP+20)).fetchall())
+   rest=[r for r in candidates if r[0] not in ids][:ACTIVE_CAP-len(urgent)]
+   if rest:self.active_cursor=rest[-1][0]
+   active=urgent+rest
+  terminal=[]
+  cond="state IN ('SETTLED','EXPIRED') AND (terminal IS NULL OR terminal>=?)"
+  for cmp in ('>','<='):
+   remaining=TERMINAL_FRAME_CAP-len(terminal)
+   if remaining:terminal.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(max(0,now-1200),self.terminal_cursor,remaining)).fetchall())
+  if terminal:self.terminal_cursor=terminal[-1][0]
+  return active+terminal
  def _rows(self,now):
   out=[]
-  for nonce,source,state,rawplan,due in self.stock.db.execute("SELECT nonce,source,state,plan,due FROM corrected_procurement_request WHERE state NOT IN ('OBSERVED','HELD') ORDER BY CASE WHEN state IN ('SETTLED','EXPIRED') THEN 1 ELSE 0 END,rowid DESC LIMIT 50"):
+  for rowid,nonce,source,state,rawplan,due,terminal in self._select(now):
    try:
     b=json.loads(rawplan);b.pop('schema');p=Plan(**b);r,o=self.stock._row(p);held=self.shared.outstanding(p.owner);release=self.shared.release_permit(p)
     if release is not None:
      phase=json.loads(release.payload)['phase'];need(phase in ('SETTLED','EXPIRED'),'exact procurement terminal release')
      if phase=='EXPIRED':
       raw,tag=self.expiry_proof(p,now);self.stock.expire_procurement(self.host,p,raw,tag)
-     if state!=phase:
-      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state=? WHERE nonce=?",(phase,nonce))
-     if now-json.loads(release.payload)['tick']>1200:continue
+     end=json.loads(release.payload)['tick']
+     if state!=phase or terminal!=end:
+      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state=?,terminal=? WHERE nonce=?",(phase,end,nonce))
+     if now-end>1200:continue
      out.append(dict(kind=phase,sourceSha=source,plan=p.body(),common=wire(release.payload,release.tag),projection=None));continue
     if held is None and state=='PREPARED' and r[0]=='PREPARED' and now<=p.expires:
      need(self.preflight(p,o),'exact retained native pre-reserve source');seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(p.body()),'sha256');self.shared.reserve(p,seal,now);held=self.shared.outstanding(p.owner)
@@ -117,7 +197,7 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
       if not self.no_native_dispatch(p):continue
       need(self.shared.expire(p,now),'actual independently proved pre-dispatch procurement expiry')
       raw,tag=self.expiry_proof(p,now);self.stock.expire_procurement(self.host,p,raw,tag);q=self.shared.release_permit(p)
-      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='EXPIRED' WHERE nonce=?",(nonce,))
+      with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='EXPIRED',terminal=? WHERE nonce=?",(p.expires,nonce))
       out.append(dict(kind='EXPIRED',sourceSha=source,plan=p.body(),common=wire(q.payload,q.tag),projection=None));continue
      if self.host.exact_corrected_stock_reserved(p,now):
       seal=hmac.digest(self.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(p.body()),'sha256');self.shared.start(p,seal,now);held=self.shared.outstanding(p.owner)
@@ -125,7 +205,7 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
       q=self.shared.recovery_permit(p);out.append(dict(kind='RESERVED',sourceSha=source,plan=p.body(),common=wire(q.payload,q.tag),projection=None));continue
     if r[0]=='COMMITTED' or r[0]=='STARTED' and self.host._evidence(p.owner,now).phase=='CLAIMED':
      receipt=self.stock.recover(self.host,p);seal=self.host.authorize_capture_stock_settlement(receipt);self.shared.settle(receipt,seal);q=self.shared.release_permit(p)
-     with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='SETTLED' WHERE nonce=?",(nonce,))
+     with self.stock.tx():self.stock.db.execute("UPDATE corrected_procurement_request SET state='SETTLED',terminal=? WHERE nonce=?",(json.loads(q.payload)['tick'],nonce))
      out.append(dict(kind='SETTLED',sourceSha=source,plan=p.body(),common=wire(q.payload,q.tag),projection=None));continue
     need(held[1]=='started' and now<=p.expires,'exact current native procurement STARTED')
     q=self.shared.recovery_permit(p);out.append(dict(kind='STARTED',sourceSha=source,plan=p.body(),common=wire(q.payload,q.tag),projection=None))
@@ -139,12 +219,31 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
     out.append(dict(kind='READY',sourceSha=source,plan=p.body(),common=None,projection=dict(action=o.action,realm=o.before.realm,revision=o.after.revision,priorNonce=o.before.last_nonce,selected=o.selected,beforeCells=[None if x is None else asdict(x) for x in o.before.cells],beforeInventory=stock.inventory_digest(o.before),afterInventory=stock.inventory_digest(o.after),creditsBefore=list(o.before.credits),creditsAfter=list(o.after.credits),stockDigests=[self.stock.units[x] for x in stock.ITEMS],due=due)))
    except (ValueError,KeyError,TypeError,OSError):continue
   return out
+ def _events(self):
+  self.events.current();latest=[];fair=[];wraparound=[];count=0
+  with os.scandir(self.events.path) as entries:
+   for item in entries:
+    if not EVENT_NAME.fullmatch(item.name):continue
+    count+=1;need(count<=50000,'bounded unresolved native procurement source')
+    if not item.is_file(follow_symlinks=False):continue
+    # Bounded memory, prioritizes current native input and rotates a separate
+    # lexical slice so unresolved receipts do not starve behind a hot tail.
+    v=(item.stat(follow_symlinks=False).st_mtime_ns,item.name)
+    if len(latest)<EVENT_RECENT_CAP:heapq.heappush(latest,v)
+    elif v>latest[0]:heapq.heapreplace(latest,v)
+    target=fair if item.name>self.event_cursor else wraparound
+    target.append(item.name)
+    if len(target)>EVENT_FAIR_CAP:target.remove(max(target))
+  names=[n for _,n in sorted(latest,reverse=True)]
+  rotated=sorted(fair)+sorted(wraparound);rotated=rotated[:EVENT_FAIR_CAP]
+  if rotated:self.event_cursor=rotated[-1]
+  return tuple(self.events.path/n for n in dict.fromkeys(names+rotated))
  def step(self,now,*,bootstrap=False):
   self._gate(now)
   if not bootstrap:
-   paths=sorted(self.events.path.glob('*.receipt'),key=lambda p:p.lstat().st_mtime_ns,reverse=True);need(len(paths)<=50000,'bounded native procurement source')
-   for path in paths[:128]:
-    try:self._ingest(path,now)
+   for path in self._events():
+    try:
+     self._ingest(path,now);self._archive(path,path.stem)
     except (ValueError,OSError,KeyError,TypeError):continue
   rows=[] if bootstrap else self._rows(now);raw=canonical([FRAME,dict(scope=self.pop.scope,boot=self.host.boot,source=self.stock.book.identity,observed=now,expires=now+20,rows=rows)]);doc=canonical(wire(raw,hmac.digest(self.key,raw,'sha256')))
   self.control.current();fd,temp=tempfile.mkstemp(prefix='.procurement-',dir=self.control.path)

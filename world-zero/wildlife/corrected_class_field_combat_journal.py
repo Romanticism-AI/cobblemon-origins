@@ -24,6 +24,15 @@ KEYS=('prepared','bound','ticket','hit','flush','absence')
 REVIEW='explicit-class-field-combat-alternate-no-activation-or-reward'
 # Separate class lane permits one exact original native strike and no AoE/reward.
 ALLOWED_SKILLS=frozenset(('FRONT_GUARD','INCISION','AIM','BURST'))
+# Independent minimum-level bound from exact native Stage33ClassTalentPlanner
+# DIRECT_B nodes (strongest eligible only); native actual evidence still
+# proves selected node facts and exact gear custody.
+MIN_BONUS_LEVEL={
+    'FRONT_GUARD':{0:1,10:6,16:9,18:10},
+    'INCISION':{0:1,10:5,14:2,16:9,18:10},
+    'AIM':{0:1,10:5,12:4,14:8,16:9,18:10},
+    'BURST':{0:1,10:4,12:5,14:8,16:4,18:10},
+}
 BASE_CURVE='335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de'
 def keyok(k):return type(k)is bytes and len(k)==32 and any(k)
 def wire(domain,doc,key):
@@ -77,7 +86,7 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
         if new:self.j.db.execute('INSERT INTO corrected_class_field_generation VALUES(?,?,?,?)',(v['generation'],v['phase'],raw,mac))
         else:self.j.db.execute('UPDATE corrected_class_field_generation SET phase=?,raw=?,mac=? WHERE generation=?',(v['phase'],raw,mac,v['generation']))
         need(self._row(v['generation'])==v,'changed field generation write')
-    def _doc(self,v):return dict(scope=self.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=v['generation'],actor=v['actor'],session=v['session'],lead=v['lead'],entity=v['entity'],pokemon=v['pokemon'])
+    def _doc(self,v):return dict(scope=self.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=v['generation'],encounterBoot=v['encounterBoot'],actor=v['actor'],session=v['session'],lead=v['lead'],entity=v['entity'],pokemon=v['pokemon'])
     def _seat_doc(self,v):return dict(scope=self.j.scope,slot=SLOT,generation=v['generation'],mode=MODE,actor=v['actor'],session=v['session'],lead=v['lead'])
     def _burn(self,g,ident,kind):
         need(kind in ('entity','pokemon','field-action') and hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']),'wrong field identity')
@@ -105,7 +114,7 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
         row=self.j.db.execute('SELECT phase,raw,mac FROM corrected_class_field_generation WHERE generation=?',(g,)).fetchone()
         if row is None:return None
         v=signed(row[1],row[2],self.key,ROW)
-        need(v['phase']==row[0] and v['phase'] in PHASES and v['generation']==g and v['scope']==self.j.scope and v['mode']==MODE and v['slot']==SLOT and v['policy']==FIELD_POLICY,'damaged field row')
+        need(v['phase']==row[0] and v['phase'] in PHASES and v['generation']==g and v['scope']==self.j.scope and v['mode']==MODE and v['slot']==SLOT and v['policy']==FIELD_POLICY and hexid(v['encounterBoot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['actor'],v['session'],v['lead'],v['entity'],v['pokemon']),'damaged field row')
         p=self.p.assert_locked(MODE,SLOT,g,v['entity'],v['pokemon'])
         state='held' if v['phase'] in ('PREPARED','INSERTING') else 'retired' if v['phase']=='RETIRED' else 'active'
         need(p['state']==state and p['preparedSha']==v['preparedSha'] and p['boundSha']==v['boundSha'] and p['retirementSha']==v['absenceSha'],'changed shared field row')
@@ -128,10 +137,10 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
         with self.j.txn():
             self._gate(now);last=self._latest();latest=self.p.latest_locked(SLOT);need(last is None or last['phase']=='RETIRED','field encounter unresolved')
             a=self._native(PREPARED,raw,mac,'prepared');g=a.get('generation');ids=tuple(a.get(k) for k in ('actor','session','lead','entity','pokemon'))
-            want=dict(scope=self.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,**dict(zip(('actor','session','lead','entity','pokemon'),ids)),species=self.policy['site']['species'],family=self.policy['site']['family'],level=self.policy['site']['level'],geometryWitness=self.policy['site']['cellWitness'],characterLevel=a.get('characterLevel'),classRole=a.get('classRole'),regionalMilestoneLevel=a.get('regionalMilestoneLevel'),profileSha=a.get('profileSha'),authSha=a.get('authSha'),regionalSha=a.get('regionalSha'),observed=a.get('observed'),actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
-            need(a==want and all(hexid(x) for x in ids) and len(set(ids))==5 and set(ids).isdisjoint((self.j.scope['world'],self.j.scope['deployment'])) and type(g)is int and g>0 and type(a['characterLevel'])is int and 3<=a['characterLevel']<=10 and type(a['classRole']) is int and a['classRole'] in (1,2,3,4) and a['regionalMilestoneLevel'] in (0,3,6,10) and len({hashid(a[k]) for k in ('profileSha','authSha','regionalSha')})==3 and ticks(a['observed'])<=now<=a['observed']+40,'wrong exact native field prepared identity')
+            want=dict(scope=self.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,encounterBoot=a.get('encounterBoot'),**dict(zip(('actor','session','lead','entity','pokemon'),ids)),species=self.policy['site']['species'],family=self.policy['site']['family'],level=self.policy['site']['level'],geometryWitness=self.policy['site']['cellWitness'],characterLevel=a.get('characterLevel'),classRole=a.get('classRole'),regionalMilestoneLevel=a.get('regionalMilestoneLevel'),profileSha=a.get('profileSha'),authSha=a.get('authSha'),regionalSha=a.get('regionalSha'),observed=a.get('observed'),actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
+            need(a==want and hexid(a['encounterBoot']) not in (*ids,self.j.scope['world'],self.j.scope['deployment']) and all(hexid(x) for x in ids) and len(set(ids))==5 and set(ids).isdisjoint((self.j.scope['world'],self.j.scope['deployment'])) and type(g)is int and g>0 and type(a['characterLevel'])is int and 3<=a['characterLevel']<=10 and type(a['classRole']) is int and a['classRole'] in (1,2,3,4) and a['regionalMilestoneLevel'] in (0,3,6,10) and len({hashid(a[k]) for k in ('profileSha','authSha','regionalSha')})==3 and ticks(a['observed'])<=now<=a['observed']+40,'wrong exact native field prepared identity')
             need((latest is None and g==1) or latest and latest['state']=='retired' and latest['readyAt']<=now and g==latest['generation']+1,'physical original bed occupied/cooling or wrong global generation')
-            v=dict(**{k:a[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon')},phase='PREPARED',preparedSha=digest(raw),boundSha=None,absenceSha=None,due=None,observed=now,preparedNativeTick=a['observed'],lastHitSha=None,characterLevel=a['characterLevel'],classRole=a['classRole'],profileSha=a['profileSha'],fieldBits=None,fieldMaxBits=None,absBits=None,pokemonHp=None,pokemonMax=None,ticketCount=0,activeAction=None,ticketSha=None,terminal=None)
+            v=dict(**{k:a[k] for k in ('scope','mode','policy','slot','generation','encounterBoot','actor','session','lead','entity','pokemon')},phase='PREPARED',preparedSha=digest(raw),boundSha=None,absenceSha=None,due=None,observed=now,preparedNativeTick=a['observed'],lastHitSha=None,characterLevel=a['characterLevel'],classRole=a['classRole'],profileSha=a['profileSha'],fieldBits=None,fieldMaxBits=None,absBits=None,pokemonHp=None,pokemonMax=None,ticketCount=0,activeAction=None,ticketSha=None,terminal=None)
             self._seat(v,claim=True);self._burn(g,v['entity'],'entity');self._burn(g,v['pokemon'],'pokemon');self._registry(g);self._physical(v,new=True);self._write(v,new=True);return v
     def schedule(self,g,now,due):
         with self.j.txn():
@@ -154,7 +163,7 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
     def _operand(self,v,a):
         review=self.policy['classStrikes'][a['skill']]
         bonus=a['bonusPct'];gear=a['gearPowerBps'];base=a['baseMilliB']
-        return v['classRole']==review['role'] and type(bonus)is int and bonus in review['bonuses'] and type(gear)is int and 0<=gear<=self.policy['gearPowerBpsMax'] and type(base)is int and type(a['nominalMilliDamage'])is int and a['nominalMilliDamage']==(base*(review['percent']+bonus)//100)*(10000+gear)//10000
+        return v['classRole']==review['role'] and type(bonus)is int and bonus in review['bonuses'] and v['characterLevel']>=MIN_BONUS_LEVEL[a['skill']][bonus] and type(gear)is int and 0<=gear<=self.policy['gearPowerBpsMax'] and type(base)is int and type(a['nominalMilliDamage'])is int and a['nominalMilliDamage']==(base*(review['percent']+bonus)//100)*(10000+gear)//10000
     def hit(self,raw,mac,now):
         with self.j.txn():
             self._gate(now);v=self._latest();need(v and v['phase']=='ACTION_ISSUED','no one-use active native field write')
@@ -181,7 +190,7 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
     def _verify_unstarted_locked(self,v,f,now):
         need(self.j.db.in_transaction and v and v['phase'] in ('PREPARED','INSERTING') and v['boundSha'] is None and v['lastHitSha'] is None and v['ticketCount']==0 and v['activeAction'] is None,'unstarted proof cannot retire an inserted/bound/action field generation')
         want=dict(**self._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=f.get('observed'),flushTick=f.get('flushTick'),boot=f.get('boot'),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
-        need(f==want and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong distinct native unstarted true-flush boundary')
+        need(f==want and f['boot']==v['encounterBoot'] and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong distinct native unstarted true-flush boundary')
     def retire_unstarted(self,flush_raw,flush_mac,raw,mac,now):
         with self.j.txn():
             self._gate(now);v=self._latest();f=self._native(UNSTARTED_FLUSH,flush_raw,flush_mac,'flush');self._verify_unstarted_locked(v,f,now)
@@ -193,7 +202,7 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
         with self.j.txn():
             self._gate(now);v=self._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no known native field attempt to retire')
             f=self._native(FLUSH,flush_raw,flush_mac,'flush');expected_flush=dict(**self._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f.get('reason'),observed=f.get('observed'),flushTick=f.get('flushTick'),boot=f.get('boot'),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
-            need(f==expected_flush and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong independent native true-flush boundary')
+            need(f==expected_flush and f['boot']==v['encounterBoot'] and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong independent native true-flush boundary')
             a=self._native(ABSENCE,raw,mac,'absence');reason=a.get('reason')
             want=dict(**self._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=reason,observed=f['observed'],flushTick=f['flushTick'],flushSha=digest(flush_raw),entityFileSha=a.get('entityFileSha'),actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
             need(a==want and reason==f['reason'] and reason in ('KILLED','DISCARDED') and (reason=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(a['observed'])<=ticks(a['flushTick'])<=now and hashid(a['entityFileSha']),'unproven native field retirement')

@@ -5,12 +5,12 @@ from corrected_owner_fence import CorrectedOwnerFenceJournal,Plan,Settlement,LAN
 from uuid import UUID
 class CorrectedOwnerRuntimeMux:
  def __init__(self,boot,*,explicit=False):
-  need(explicit is True and uid(boot),'explicit corrected native boot mux');self.boot=boot;self.shared=None;self.sources={};self.sealed=False
+  need(explicit is True and uid(boot),'explicit corrected native boot mux');self.boot=boot;self.shared=None;self.sources={};self.sealed=False;self.retired=False
  def attach(self,shared):
-  need(self.shared is None and type(shared)is CorrectedOwnerFenceJournal and shared.host is self and self.boot not in (shared.world,shared.deployment),'exact common corrected owner journal')
+  need(not self.retired and self.shared is None and type(shared)is CorrectedOwnerFenceJournal and shared.host is self and self.boot not in (shared.world,shared.deployment),'exact common corrected owner journal')
   self.shared=shared;return self
  def _bind(self,source,lanes,shared):
-  need(not self.sealed and self.shared is shared and shared is not None and shared.host is self and lanes and set(lanes)<=LANES and all(k not in self.sources for k in lanes),'distinct exact common lane binding')
+  need(not self.retired and not self.sealed and self.shared is shared and shared is not None and shared.host is self and lanes and set(lanes)<=LANES and all(k not in self.sources for k in lanes),'distinct exact common lane binding')
   need(all(callable(getattr(source,n,None)) for n in ('current_authenticated','exclusive_native_freeze','no_native_dispatch','independently_durable_lane_commit')),'complete independent lane evidence')
   epoch=getattr(source,'boot',None)
   if epoch is not None:need(str(UUID(str(epoch)))==self.boot,'foreign native source boot')
@@ -30,6 +30,10 @@ class CorrectedOwnerRuntimeMux:
  def bind_gear(self,source):
   from corrected_ordinary_gear_worker import CorrectedOrdinaryGearWorker
   need(type(source)is CorrectedOrdinaryGearWorker,'actual ordinary gear worker');return self._bind(source,('GEAR','GEAR_CRAFT'),source.c)
+ def bind_signature(self,source):
+  from corrected_signature_private_worker import CorrectedSignaturePrivateWorker
+  need(type(source)is CorrectedSignaturePrivateWorker and source.ordinary.c is source.c and self.sources.get('GEAR') is source.ordinary,'exact independently constructed signature worker joins actual ordinary title source')
+  return self._bind(source,('SIGNATURE_CRAFT',),source.c)
  def bind_drop(self,source):
   from corrected_drop_native_worker import CorrectedDropNativeWorker
   need(type(source)is CorrectedDropNativeWorker and source.drop is not None,'actual drop worker and durable journal');return self._bind(source,('DROP',),source.common)
@@ -43,10 +47,12 @@ class CorrectedOwnerRuntimeMux:
   return self._bind(source,lanes,adapters.shared)
  def has_source(self,source):return any(x is source for x in self.sources.values())
  def seal(self,required):
-  need(not self.sealed and self.shared is not None and type(required) in (list,tuple,set,frozenset) and set(required)<=set(self.sources) and set(required),'missing required independently bound native lanes')
+  need(not self.retired and not self.sealed and self.shared is not None and type(required) in (list,tuple,set,frozenset) and set(required)<=set(self.sources) and set(required),'missing required independently bound native lanes')
   self.sealed=True;return frozenset(self.sources)
+ def retire(self):
+  self.retired=True;self.sealed=False;self.sources.clear()
  def _source(self,p):
-  if not self.sealed or type(p)is not Plan or not p.valid() or self.shared is None or self.shared.host is not self:return None
+  if self.retired or not self.sealed or type(p)is not Plan or not p.valid() or self.shared is None or self.shared.host is not self:return None
   try:self.shared._scope(p);return self.sources.get(p.lane)
   except (ValueError,TypeError,AttributeError):return None
  def _call(self,p,name,*args):

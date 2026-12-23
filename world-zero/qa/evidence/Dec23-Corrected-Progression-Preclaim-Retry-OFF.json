@@ -1,0 +1,19 @@
+{
+  "actualAuthenticatedRewardObserved": false,
+  "claimedExceptionQuarantines": true,
+  "exactTokenClaimSuppressesReoffer": true,
+  "nativeAuthGateChanged": false,
+  "nativeWireTestPassed": true,
+  "schema": "origins-corrected-progression-preclaim-retry-OFF-v1",
+  "selectionPredicatesPassed": 12,
+  "sourceSha256": {
+    "world-zero/runtime/test_corrected_progression_worker.py": "af4a5b665add62462736e825305061a9d58aba2b81b04daa6f8906d60a52db81",
+    "world-zero/wildlife/native/hunt_progression/CorrectedProgressionAdmission.java": "b110ee685203338324e0515f7cf79b0ca3f9aa03395df4c573698bb4e793c3fd",
+    "world-zero/wildlife/native/hunt_progression/CorrectedProgressionPreclaimTest.java": "544b408a921d955fc9c6e88b8df038b4b7fd876d75ef11bbaf02fbc66c8ba183",
+    "world-zero/wildlife/native/hunt_progression/CorrectedProgressionWireTest.java": "ce68ac300b1662edc04c3f3b9cbb89f7b7182cd5fcf262d246196ff8e7a2e10b",
+    "world-zero/wildlife/native/hunt_progression/CorrectedRewardsCompositionUnit.java": "b758b8e6a2e0c102ac957a666e04acba3f0fc13b2e9268744cf4cf68b38275cc"
+  },
+  "strictJava21NativeCompile": true,
+  "strictPythonWorkerDualLanePassed": true,
+  "transientPreclaimReoffer": true
+}

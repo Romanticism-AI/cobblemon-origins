@@ -6,11 +6,13 @@ V2='ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6'
 V3='c5eb2d54c5b88a6439b952f18555d540c541a3d32a437d883ec0e3f434f5e3da'
 V4='a55ba20164135a1e794c397fe14fb7e04952eaf36d3801b6ba6b07837938b360'
 V5='41f5593a4fe146e934207d73844ddb5525378b156f54a610406b430e64547e8d'
-def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_erosion=None):
-    scope=h(after.read_bytes());need(tuple(h(p.read_bytes())for p in(old,parent,surface))==(OLD,PARENT,SURFACE)and scope in(CAND,V2,V3,V4,V5),'wrong exact Kilnfall archive scope')
+V6='fb1915b3988cb5299528cadbf901aaf0f63f650ae11e851bc526bcd981eefcd5'
+V7='171ded9458a7d158fc3e749c95d86c459b7057a22a46f9ee2567a5444affe109'
+def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_erosion=None,prior_lobe=None,ecology=None,prior_escarpment=None):
+    scope=h(after.read_bytes());need(tuple(h(p.read_bytes())for p in(old,parent,surface))==(OLD,PARENT,SURFACE)and scope in(CAND,V2,V3,V4,V5,V6,V7),'wrong exact Kilnfall archive scope')
     g=guard_data(guards,topo);H,T,O,ramp,X,Z,extra,links=kilnplan(old,surface,g);witnesses,gaps=foundations(parent,H,T,O,X,Z,extra,g)
     need(not witnesses and gaps==0,'unexpected old native foundation diagnostic')
-    if scope in(V2,V3,V4,V5):
+    if scope in(V2,V3,V4,V5,V6,V7):
         from kilnfall_settling_works import sculpt,C,R
         need(prior is not None and h(prior.read_bytes())==CAND,'exact V1 source required for V2 full audit')
         with ZipFile(prior)as a:r=wide(a,*C,R)
@@ -18,13 +20,13 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
         need(oldart<=extra.keys(),'V1 architecture outside exact extra corpus')
         for q in oldart:del extra[q]
         extra.update({q:v['Name']for q,v in art.items()})
-    if scope in(V3,V4,V5):
+    if scope in(V3,V4,V5,V6,V7):
         from kilnfall_gate_shoulders import POSTS
         for x,z,k in POSTS:
             Y=int(O[z-Z,x-X]);need(ramp[z-Z,x-X]==Y,'unexpected shoulder ramp base')
             for y in range(Y+1,Y+k+1):extra[x,y,z]='minecraft:polished_blackstone_bricks'if y<Y+k else'minecraft:cracked_polished_blackstone_bricks'
     ground_overrides={}
-    if scope in(V4,V5):
+    if scope in(V4,V5,V6,V7):
         from kilnfall_fracture_ribs import sculpt,C,R
         need(prior_ribs is not None and h(prior_ribs.read_bytes())==V3,'exact V3 ribs parent required')
         with ZipFile(prior_ribs)as a:r=wide(a,*C,R)
@@ -34,7 +36,7 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
             if q in r:ground_overrides[q]=v['Name']
             else:extra[q]=v['Name']
     T0=T.copy();rr_local={}
-    if scope==V5:
+    if scope in(V5,V6,V7):
         from kilnfall_ash_erosion import sculpt,C,R
         need(prior_erosion is not None and h(prior_erosion.read_bytes())==V4,'exact V4 erosion parent required')
         with ZipFile(prior_erosion)as a:r=wide(a,*C,R)
@@ -43,6 +45,21 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
         for q,v in new.items():
             if r.get(q)!=v:ground_overrides[q]=v['Name']
         with ZipFile(after)as a:rr_local=solids(wide(a,*C,R))
+    if scope in(V6,V7):
+        from kilnfall_broad_lobe import sculpt,C,R,ECO
+        need(prior_lobe is not None and ecology is not None and h(prior_lobe.read_bytes())==V5 and h(ecology.read_bytes())==ECO,'exact V5 native lobe parent/ecology required')
+        with ZipFile(prior_lobe)as a:r=wide(a,*C,R)
+        new,delta,paint,changed,protected=sculpt(r,H,T,X,Z,json.loads(ecology.read_bytes()))
+        for(x,z),v in delta.items():T[z-Z,x-X]+=v
+        for q,v in new.items():
+            if r.get(q)!=v:ground_overrides[q]=v['Name']
+        with ZipFile(after)as a:rr_local=solids(wide(a,*C,R))
+    if scope==V7:
+        from kilnfall_west_escarpment import sculpt,C,R
+        need(prior_escarpment is not None and h(prior_escarpment.read_bytes())==V6,'exact V6 escarpment parent required')
+        with ZipFile(prior_escarpment)as a:r=wide(a,*C,R)
+        new,shape,shelves=sculpt(r,H,T,X,Z,protected)
+        extra.update({q:v['Name']for q,v in new.items()if q not in r})
     jobs=defaultdict(set);boundary=set()
     for j,i in np.argwhere(H):
         x,z=int(i+X),int(j+Z);jobs[region(x//16,z//16)].add(x//16%32+32*(z//16%32))
@@ -70,7 +87,7 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
                         cols[x,z]=ys
                         for q in ys:
                             if(x,q,z)in extra:actualExtra.add((x,q,z));need(extra[x,q,z]==ys[q],'actual old rim state incorrect')
-    need(ground==100843*20+(231 if scope==V5 else 0) and actualExtra==set(extra),'actual native new ground/extra census differs')
+    need(ground==100843*20+(231 if scope==V5 else 1336 if scope in(V6,V7)else 0) and actualExtra==set(extra),'actual native new ground/extra census differs')
     def stands(ys):
         s={q:v for q,v in ys.items()if v not in AIR};return {q+1 for q,v in s.items()if v!='minecraft:water'and q+1 not in s and q+2 not in s}
     edges=set();diag=set()
@@ -97,7 +114,7 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
         for a,b in D8:
             ii,jj=i+a,j+b;probes+=1
             if H[jj,ii]:
-                if int(T[jj,ii])<Y-3:need(scope==V5 and any(rr_local.get((ii+X,q,jj+Z),'minecraft:air')not in AIR|{'minecraft:water'}for q in range(Y-3,Y+3)),'actual new terrain D8 interval unsafe')
+                if int(T[jj,ii])<Y-3:need(scope in(V5,V6,V7)and any(rr_local.get((ii+X,q,jj+Z),'minecraft:air')not in AIR|{'minecraft:water'}for q in range(Y-3,Y+3)),'actual new terrain D8 interval unsafe')
             elif not any(v not in AIR|{'minecraft:water'}and Y-3<=q<=Y+2 for q,v in cols[ii+X,jj+Z].items()):unsafe.append((i+X,Y,j+Z,a,b))
     need(not unsafe,'strict actual physical old rim support failure '+str(unsafe[:20]))
     roots=set()
@@ -118,5 +135,5 @@ def audit(old,parent,after,surface,guards,topo,prior=None,prior_ribs=None,prior_
 if __name__=='__main__':
     p=ArgumentParser()
     for k in ('old','parent','after','surface','guards','topo'):p.add_argument(k,type=Path)
-    p.add_argument('--prior',type=Path);p.add_argument('--prior-ribs',type=Path);p.add_argument('--prior-erosion',type=Path)
+    p.add_argument('--prior',type=Path);p.add_argument('--prior-ribs',type=Path);p.add_argument('--prior-erosion',type=Path);p.add_argument('--prior-lobe',type=Path);p.add_argument('--ecology',type=Path);p.add_argument('--prior-escarpment',type=Path)
     print(json.dumps(audit(**vars(p.parse_args())),sort_keys=True,indent=2))

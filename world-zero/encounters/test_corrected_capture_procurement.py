@@ -65,7 +65,11 @@ class Test(unittest.TestCase):
    self.assertEqual(j.db.execute("SELECT count(*) FROM corrected_nursery_install WHERE state='INSTALLED'").fetchone()[0],15)
    fixture=os.environ.get('ORIGINS_NURSERY_CONTROL_FIXTURE')
    if fixture:Path(fixture).write_bytes((dirs['nurserycontrol']/'current.nursery').read_bytes())
+   # Exact preceding seven-column request schema upgrades without replacing
+   # existing source identity or inventing a terminal tick.
+   ledger.db.execute("CREATE TABLE corrected_procurement_request(nonce TEXT PRIMARY KEY,source TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,state TEXT NOT NULL,plan BLOB,due INTEGER)")
    pa,pt=wrap(PAPP,dict(scope=ledger.scope,boot=X(999),source=book.identity,nurseryApproval=digest(na),benchKey=digest(K(204)),frameKey=digest(K(205)),issued=100,expires=9999,review='explicit-corrected-stock-procurement-no-native-dispatch'),K(203));proc=Procurement(actual,nursery,dirs['procevents'],dirs['proccontrol'],pa,pt,K(203),K(204),K(205),100,explicit=True)
+   self.assertIn('terminal',tuple(v[1] for v in ledger.db.execute('PRAGMA table_info(corrected_procurement_request)')))
    bootstrap=os.environ.get('ORIGINS_PROCUREMENT_BOOTSTRAP_FIXTURE')
    proc.step(100,bootstrap=True)
    self.assertEqual(json.loads(bytes.fromhex(json.loads((dirs['proccontrol']/'current.procurement').read_bytes())['raw']))[1]['rows'],[])
@@ -116,6 +120,18 @@ class Test(unittest.TestCase):
    for index,action in enumerate(('blacksmith_refine','artisan_assemble')):
     observation(t);nonce=U(700+index);event(BENCH,dict(scope=ledger.scope,source=book.identity,actor=U(1),session=U(3),nonce=nonce,action=action,realm='Articuno',selected=0,observed=t,profileSha=H(800),courtSha=court_sha('Articuno',action)),K(204));frame(t);t=settle(t,nonce)+20
    self.assertEqual(state.credits,(0,0,0,4));self.assertEqual(sum(x.count for x in state.cells if x is not None and x.item==stock.BALL),4);self.assertEqual(j.db.execute("SELECT count(*) FROM corrected_nursery_install WHERE state='INSTALLED'").fetchone()[0],15)
+   # Large historic native tail is archived only after durable raw+tag;
+   # stale signed inputs open neither stock nor shared owner operation.
+   old_orders=ledger.db.execute('SELECT count(*) FROM orders').fetchone()[0]
+   sources=[]
+   for i in range(180):
+    nonce=U(2000+i);sources.append(event(BENCH,dict(scope=ledger.scope,source=book.identity,actor=U(1),session=U(3),nonce=nonce,action='blacksmith_refine',realm='Articuno',selected=0,observed=100,profileSha=H(800),courtSha=court_sha('Articuno','blacksmith_refine')),K(204)))
+   observation(t)
+   for i in range(5):frame(t)
+   self.assertEqual(ledger.db.execute("SELECT count(*) FROM corrected_procurement_request WHERE state='IGNORED'").fetchone()[0],180)
+   self.assertFalse(any(dirs['procevents'].glob('*.receipt')));self.assertEqual(ledger.db.execute('SELECT count(*) FROM orders').fetchone()[0],old_orders);self.assertEqual(state.credits,(0,0,0,4))
+   original=dirs['procevents']/'archive'/sources[0][:2]/(sources[0]+'.receipt');body=original.read_bytes();active=dirs['procevents']/(sources[0]+'.receipt');active.write_bytes(body);active.chmod(0o600);frame(t)
+   self.assertFalse(active.exists());self.assertEqual(original.read_bytes(),body);self.assertEqual(ledger.db.execute('SELECT count(*) FROM orders').fetchone()[0],old_orders)
    # Old exact index form migrates transactionally without re-enrolling the
    # player or laundering cancellation into a prize after process reopen.
    with ledger.tx():

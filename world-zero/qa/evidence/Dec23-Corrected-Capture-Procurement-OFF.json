@@ -9,7 +9,8 @@
     "No actual authenticated client stock mutation or production activation inferred.",
     "Stock prepare validates exact event primary key, signed raw source SHA and authenticated native hit rather than full historic hit scan.",
     "Native prepared bootstrap pulse only queues actual off-thread reader; checks current complete non-HELD nursery frame and empty procurement frame, rejects active/stale/foreign-thread readiness.",
-    "Only exact boot-bound native expired RESERVED owner fence with no attempt/token/ticket can sign procurement expiry under native source key; independently durable common EXPIRED permit first, then stock EXPIRED plus retained native proof and node reset, no credit; never STARTED/quarantined expiry. Stock journal additionally revalidates actual host proof twice, not a caller-supplied opaque tag."
+    "Only exact boot-bound native expired RESERVED owner fence with no attempt/token/ticket can sign procurement expiry under native source key; independently durable common EXPIRED permit first, then stock EXPIRED plus retained native proof and node reset, no credit; never STARTED/quarantined expiry. Stock journal additionally revalidates actual host proof twice, not a caller-supplied opaque tag.",
+    "Active source cap40, frame 40 active*max2+20 terminal, persisted actual common terminal tick; fair bounded stale archive retains exact raw/tag and immutable content-addressed private source, no prepared/started cancellation by age. Linux atomic no-clobber rename; fails closed if unavailable."
   ],
   "explicitSourceOnly": true,
   "fixtures": {
@@ -27,7 +28,8 @@
     },
     "actualSQLiteExpiryDetached": "Missing/foreign boot proof refuses release; exact signed native never-dispatched RESERVED proof expires common journal first; no direct stock cancellation before common; immutable expiry proof/terminal row, node lease reset, same owner can retry; exact historical partial indexes migrate transactionally after reopen; credit revision remains unchanged until actual paid settlements.",
     "actualSQLiteStockFlowDetached": "18 signed hits: independently canceled one exact third-hit native RESERVED before dispatch, no credit, reset node, retry valid 15 hits across five nodes; five paid harvests, refine and assemble, exactly four paid balls and zero ingredients. Detached test-signed proof readbacks, not actual native player saves.",
-    "combinedSelectedSQLiteTests": 25,
+    "boundedScaleCensus": "40 active all included, rotating 20 terminal over65 recent releases, detached historic over-cap60 urgent+fair coverage, >180 exact signed stale inputs archive after durable raw/HMAC, exact duplicate archive idempotent, prior 7-column request table migration.",
+    "combinedSelectedSQLiteTests": 27,
     "javaActualSQLiteProcurementDecoderDetachedChecks": 18,
     "javaCaptureActionBundleDecoderDetachedChecks": 22,
     "javaOrdinaryControlDecoderDetachedChecks": 14,
@@ -51,11 +53,12 @@
     "world-zero/economy/native/workshop/CorrectedCaptureStockRegistrySpool.java": "e44436d8b8efe0b2a0955e6b153a1f83bd92ba54ec4c8f59a8fb4b97e0abd5ae",
     "world-zero/economy/native/workshop/bridge/CorrectedCaptureStockCommonHost.java": "77be3d5f5b4ce8679811a1a3060bf219f53762ce2afc69bcf24ab8a1d45fe19b",
     "world-zero/encounters/corrected_capture_nursery_authority.py": "4cb1f25ea1d1e10492d587869f60e3df7de73490551624398731dbbedc90ea94",
-    "world-zero/encounters/corrected_capture_procurement.py": "6336129b9eff9dda28a3ecf00996d1871603d8821df0d33b97004ab98213c4af",
+    "world-zero/encounters/corrected_capture_procurement.py": "028ada65b6135b106b2a988c16e25967cd808d260114630916bb6893d2ae7dc2",
     "world-zero/encounters/corrected_capture_registry_bootstrap.py": "d205d768f01464e4591fd0e64f54626d18d3f2faa6bfe4abe3b51f81a812ef70",
     "world-zero/encounters/corrected_capture_runtime_loop.py": "e80e398806eb00af85059f454399acb7418d6a76793fc9e864c27c558edeb945",
     "world-zero/encounters/corrected_capture_runtime_worker_host.py": "7391baa124d507b4a09c70a78c6cad919a9a756cd5829805a49c63607af6f4df",
-    "world-zero/encounters/test_corrected_capture_procurement.py": "398e88ed244813b65ce4e60e8f80a075b75d4098d64a53d2b3a78860a84b1f36",
+    "world-zero/encounters/test_corrected_capture_procurement.py": "3af7f25b366db28b2f981ed28095bde9636903a5022fa2c7514123032ba5a40e",
+    "world-zero/encounters/test_corrected_capture_procurement_scale.py": "cabf6d822fe519cb70ca524afb908c46023a3893974fac26447f1a96e7baca51",
     "world-zero/wildlife/native/renewable_population/CorrectedCaptureFactory.java": "8a2c9590eea95219860719b91a2fc11d8c0f076d134c3ac2422b3cd8129eeaae",
     "world-zero/wildlife/native/renewable_population/CorrectedCaptureRuntimeHost.java": "c23f0ac7960127f04f7e056fe786bb2b8898ba7fb0427f466c23d197f6ca002b"
   }

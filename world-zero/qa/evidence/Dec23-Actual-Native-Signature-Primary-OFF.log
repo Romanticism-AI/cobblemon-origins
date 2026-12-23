@@ -1,0 +1,33 @@
+[0.001s][warning][perf,memops] Cannot use file /tmp/hsperfdata_agent/6 because it is locked by another process (errno = 11)
+PASS 12 exact independent signature visual review: historical hashes, bounded scope, recipe identities, distinct keys, URI, no client/auth activation (ephemeral test only)
+[15:56:51] [main/INFO]: [STDOUT]: PASS 119 corrected signature native four pilot exact debit/output, paid source HMAC, title marker/readback, reserves/legacy/other77 eligible previews refused; detached only
+test_four_actual_compressed_native_primary_receipts (test_corrected_signature_native_primary.ActualSignaturePrimary.test_four_actual_compressed_native_primary_receipts) ... ok
+test_craft_move_common_settlement_and_interleaving (test_corrected_gear_journal.Journal.test_craft_move_common_settlement_and_interleaving) ... ok
+test_current_title_admission_from_durable_journal (test_corrected_gear_journal.Journal.test_current_title_admission_from_durable_journal) ... ok
+test_exact_basic_profession_released_only_and_first_paid (test_corrected_gear_journal.Journal.test_exact_basic_profession_released_only_and_first_paid) ... ok
+test_global_serial_reservation_and_missing_title (test_corrected_gear_journal.Journal.test_global_serial_reservation_and_missing_title) ... ok
+test_native_golden_wire (test_corrected_gear_journal.Journal.test_native_golden_wire) ... ok
+test_physical_status_unbound_bound_and_missing_binding (test_corrected_gear_journal.Journal.test_physical_status_unbound_bound_and_missing_binding) ... ok
+test_reconnect_complete_current_binding_and_native_marker (test_corrected_gear_journal.Journal.test_reconnect_complete_current_binding_and_native_marker) ... ok
+test_unstarted_expiry_releases_same_revision_and_serial (test_corrected_gear_journal.Journal.test_unstarted_expiry_releases_same_revision_and_serial) ... ok
+test_visual_title_needs_exact_genesis_profile (test_corrected_gear_journal.Journal.test_visual_title_needs_exact_genesis_profile) ... ok
+test_atomic_signature_genesis_move_reconnect_and_no_legacy_bypass (test_corrected_signature_journal.SignaturePilot.test_atomic_signature_genesis_move_reconnect_and_no_legacy_bypass) ... ok
+test_craft_move_common_settlement_and_interleaving (test_corrected_signature_journal.SignaturePilot.test_craft_move_common_settlement_and_interleaving) ... ok
+test_current_title_admission_from_durable_journal (test_corrected_signature_journal.SignaturePilot.test_current_title_admission_from_durable_journal) ... ok
+test_exact_basic_profession_released_only_and_first_paid (test_corrected_signature_journal.SignaturePilot.test_exact_basic_profession_released_only_and_first_paid) ... ok
+test_global_serial_reservation_and_missing_title (test_corrected_signature_journal.SignaturePilot.test_global_serial_reservation_and_missing_title) ... ok
+test_native_golden_wire (test_corrected_signature_journal.SignaturePilot.test_native_golden_wire) ... ok
+test_physical_status_unbound_bound_and_missing_binding (test_corrected_signature_journal.SignaturePilot.test_physical_status_unbound_bound_and_missing_binding) ... ok
+test_reconnect_complete_current_binding_and_native_marker (test_corrected_signature_journal.SignaturePilot.test_reconnect_complete_current_binding_and_native_marker) ... ok
+test_unstarted_expiry_releases_same_revision_and_serial (test_corrected_signature_journal.SignaturePilot.test_unstarted_expiry_releases_same_revision_and_serial) ... ok
+test_visual_title_needs_exact_genesis_profile (test_corrected_signature_journal.SignaturePilot.test_visual_title_needs_exact_genesis_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.255s
+
+OK
+257cbcc73a0f982c8c34486882637e75617927af2d70b92243d9beb99b57471d  /tmp/sig23-real-wire/signature-0.dat
+17fa173af57e9014b452d6b91824651b6cb01cbc967af43423ff10cbde5958dd  /tmp/sig23-real-wire/signature-1.dat
+336d56f40c299e685844250d458ea70e412f3c6d98d687ad8420ac8bd260536c  /tmp/sig23-real-wire/signature-2.dat
+832229e54888f39f0e395c42e13b0c96c4ece24bebd2db96d11fac0cf662af92  /tmp/sig23-real-wire/signature-3.dat
+Post-proof extension: PASS 131 corrected signature native four pilot exact debit/output, paid source HMAC, title marker/readback, reserves/legacy/other77 eligible previews refused; detached only. Additional 12 checks verify exact physical FEET / virtual RELIC title retention after projected stock death and replacement, mundane stock drops, duplicate title refusal. Native authenticated death not observed.

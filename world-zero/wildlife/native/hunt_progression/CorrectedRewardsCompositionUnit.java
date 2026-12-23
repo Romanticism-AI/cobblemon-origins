@@ -65,7 +65,7 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
  private long activeWork(){return pending.values().stream().filter(v->!v.failed).count();}
  private void start(Request q,long now){
   if(activeWork()>=8||consumed.size()>=100000||!request(q,now)||consumed.contains(q.nonce())||pending.containsKey(q.after().owner()))return;
-  try{String intent=DungeonRewardCommitWire.sha(q.marker());var owner=fence.claim(q.actor(),q.after().dungeonReward()?"DUNGEON_REWARD":"XP",q.nonce(),intent);if(owner==null)return;var w=new Work(q,owner,now);consumed.add(q.nonce());pending.put(q.after().owner(),w);if(!host.claimed(q,owner,now)){hold(w);return;}
+  Work claimed=null;try{String intent=DungeonRewardCommitWire.sha(q.marker());var owner=fence.claim(q.actor(),q.after().dungeonReward()?"DUNGEON_REWARD":"XP",q.nonce(),intent);if(owner==null)return;var w=new Work(q,owner,now);claimed=w;consumed.add(q.nonce());pending.put(q.after().owner(),w);if(!host.claimed(q,owner,now)){hold(w);return;}
    FiftyHuntXpNativeSave.Ticket ticket;
    try{ticket=q.first()!=null?save.beginDungeonRewardFirstServiceSave(world,q.actor(),q.first(),q.after()):q.after().dungeonReward()?save.beginDungeonRewardSave(world,q.actor(),q.after()):save.beginNativeSave(world,q.actor(),q.after());}catch(Exception|LinkageError denied){hold(w);return;}
    if(ticket==null||!fence.stillFrozen(owner)){hold(w);return;}
@@ -74,7 +74,7 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
     var proof=save.verifyOffThread(ticket);if(proof==null){hold(w);return;}
     if(!fence.stillFrozen(owner)||retired||!token.active()){hold(w);return;}w.proof=proof; // main thread independently reconciles absolute score values before either receipt
    }catch(Exception|LinkageError denied){hold(w);}finally{w.busy.set(false);}});}catch(RejectedExecutionException denied){w.busy.set(false);hold(w);}
-  }catch(Exception|LinkageError denied){/* no exact claim or native operation possible */}
+  }catch(Exception|LinkageError denied){if(claimed!=null)hold(claimed);/* pre-claim refusal may safely retry; a claimed native token never retries */}
  }
  private void mirrorAndSeal(Work w,long tick){if(w.failed||w.proof==null||w.wire!=null||w.busy.get())return;try{
    var q=w.request;var m=mirror.nativeProof(world,q.actor(),w.proof);if(m==null||!fence.stillFrozen(w.owner)){hold(w);return;}

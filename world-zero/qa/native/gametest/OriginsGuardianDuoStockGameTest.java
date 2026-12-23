@@ -17,6 +17,18 @@ import net.minecraft.*;
  * players and canonical Moraine pair. No selected admission/reward authority. */
 @SuppressWarnings("removal")
 public final class OriginsGuardianDuoStockGameTest implements FabricGameTest{
+ private static void fixedLead(PokemonProperties p,String first,String second){
+  p.setNature("serious");p.setMoves(List.of(first,second));
+  var ivs=new com.cobblemon.mod.common.pokemon.IVs();var evs=new com.cobblemon.mod.common.pokemon.EVs();
+  for(var stat:GuardianSelectedSpecimenFactory.PERMANENT){ivs.set(stat,15);evs.set(stat,0);}p.setIvs(ivs);p.setEvs(evs);
+ }
+ private static boolean legalLead(com.cobblemon.mod.common.pokemon.Pokemon p,List<String> names){
+  var learned=p.getForm().getMoves().getLevelUpMovesUpTo(p.getLevel());
+  if(p.getLevel()!=10||!names.stream().allMatch(m->learned.contains(com.cobblemon.mod.common.api.moves.Moves.getByName(m))))return false;
+  // Fixture initializes only exact released, legitimately learned moves.
+  p.getMoveSet().clear();for(int i=0;i<names.size();i++)p.getMoveSet().setMove(i,com.cobblemon.mod.common.api.moves.Moves.getByName(names.get(i)).create());
+  return p.getMoveSet().getMoves().stream().map(com.cobblemon.mod.common.api.moves.Move::getName).toList().equals(names);
+ }
  @class_6302(method_35936=FabricGameTest.EMPTY_STRUCTURE,method_35932=8000)
  public void morainePairStock(class_4516 ctx){
   var w=ctx.method_35943();var base=ctx.method_36052(new class_2338(2,3,2));
@@ -32,8 +44,9 @@ public final class OriginsGuardianDuoStockGameTest implements FabricGameTest{
    ctx.method_46226(GuardianSelectedSpecimenFactory.confirmGroundContact(w,gt,g)&&GuardianSelectedSpecimenFactory.confirmGroundContact(w,st,h),"exact grounded selected pair absent");
    var p=ctx.method_51891();p.method_5814(x+.5,y,z+4.5);var q=ctx.method_51891();q.method_5814(x+5.5,y,z+4.5);
    var pm=w.method_8503().method_3760();ctx.method_46226(!p.method_5667().equals(q.method_5667())&&pm.method_14602(p.method_5667())==p&&pm.method_14602(q.method_5667())==q,"two independent fixture players not retained");
-   var pp=new PokemonProperties();pp.setSpecies("cobblemon:squirtle");pp.setLevel(10);pp.setMoves(List.of("watergun"));var a=pp.create(p);
-   var qp=new PokemonProperties();qp.setSpecies("cobblemon:geodude");qp.setLevel(10);qp.setMoves(List.of("rockthrow"));var d=qp.create(q);
+   var pp=new PokemonProperties();pp.setSpecies("cobblemon:squirtle");pp.setLevel(10);fixedLead(pp,"watergun","withdraw");var a=pp.create(p);
+   var qp=new PokemonProperties();qp.setSpecies("cobblemon:geodude");qp.setLevel(10);fixedLead(qp,"tackle","defensecurl");var d=qp.create(q);
+   ctx.method_46226(legalLead(a,List.of("watergun","withdraw"))&&legalLead(d,List.of("tackle","defensecurl")),"exact fixture native level-up move legality");
    var ap=Cobblemon.INSTANCE.getStorage().getParty(p);var dp=Cobblemon.INSTANCE.getStorage().getParty(q);
    ctx.method_46226(ap.add(a)&&dp.add(d)&&p.method_5667().equals(a.getOwnerUUID())&&q.method_5667().equals(d.getOwnerUUID()),"two exact original lead parties absent");
    var first=new PlayerBattleActor(p.method_5667(),List.of(BattlePokemon.Companion.playerOwned(a)));var second=new PlayerBattleActor(q.method_5667(),List.of(BattlePokemon.Companion.playerOwned(d)));
@@ -61,17 +74,19 @@ public final class OriginsGuardianDuoStockGameTest implements FabricGameTest{
        poll[0]=null;cleanup();ctx.method_36036();return;
       }
       if(battle.getEnded())throw new IllegalStateException("stock fixture duo ended without victory "+phase+" "+battle.getBattleLog());
-      choose(first,0,"watergun",guard,helper);choose(second,1,"rockthrow",helper,guard);
+      choose(first,0,"watergun","withdraw",guard);choose(second,1,"tackle","defensecurl",helper);
       if(++loops[0]%400==0)System.out.println("ORIGINS_GUARDIAN_DUO POLL nativeTime="+battle.getTime()+" turn="+battle.getTurn()+" queued="+battle.getDispatches().size());
      }catch(RuntimeException|AssertionError failure){cleanup();throw failure;}
     }
-    void choose(PlayerBattleActor who,int seat,String move,PokemonBattleActor target,PokemonBattleActor alternative){
+    void choose(PlayerBattleActor who,int seat,String attack,String self,PokemonBattleActor target){
      var req=who.getRequest();if(!who.getMustChoose()||req==null||req.getWait()||req.getActive()==null||req.getActive().size()!=1||who.getActivePokemon().isEmpty())return;
      var active=who.getActivePokemon().getFirst();var moves=req.getActive().getFirst();
-     var possible=List.of(target,alternative);for(var opponent:possible){
-      if(opponent.getActivePokemon().isEmpty())continue;var foe=opponent.getActivePokemon().getFirst();if(!foe.isAlive()||!foe.hasPokemon()||foe.getPNX()==null)continue;
-      var response=new MoveActionResponse(move,foe.getPNX(),null);if(response.isValid(active,moves,false)){who.setActionResponses(List.of(response));choices[seat]++;System.out.println("ORIGINS_GUARDIAN_DUO CHOICE seat="+seat+" turn="+battle.getTurn()+" target="+foe.getPNX());return;}
-     }
+     var foe=target.getActivePokemon().isEmpty()?null:target.getActivePokemon().getFirst();
+     boolean assignedAlive=target.getPokemon().getHealth()>0;
+     if(assignedAlive&&(foe==null||!foe.isAlive()||!foe.hasPokemon()||foe.getPNX()==null))return;
+     String name=assignedAlive?attack:self;String pnx=assignedAlive?foe.getPNX():null;
+     var response=new MoveActionResponse(name,pnx,null);
+     if(response.isValid(active,moves,false)){who.setActionResponses(List.of(response));if(assignedAlive)choices[seat]++;System.out.println("ORIGINS_GUARDIAN_DUO CHOICE seat="+seat+" turn="+battle.getTurn()+" target="+(assignedAlive?pnx:"self")+" move="+name);}
     }
     void cleanup(){for(var s:subs)s.unsubscribe();if(!battle.getEnded())battle.stop();ap.remove(a);dp.remove(d);g.method_31472();h.method_31472();pm.method_14611(p);pm.method_14611(q);}
    }

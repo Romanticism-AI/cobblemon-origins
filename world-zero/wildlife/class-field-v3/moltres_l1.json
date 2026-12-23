@@ -1,0 +1,99 @@
+{
+  "authProof": "actual unified profile/selected original standard root and independently signed regional authority; no authenticated client proof yet",
+  "baseCurve": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+  "basePolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "canonicalTemperament": "passive",
+  "captureModeAllowed": false,
+  "classStrikes": {
+    "AIM": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 110,
+      "role": 3
+    },
+    "BURST": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 95,
+      "role": 4
+    },
+    "FRONT_GUARD": {
+      "bonuses": [
+        0,
+        10,
+        16,
+        18
+      ],
+      "percent": 90,
+      "role": 1
+    },
+    "INCISION": {
+      "bonuses": [
+        0,
+        10,
+        14,
+        16,
+        18
+      ],
+      "percent": 100,
+      "role": 2
+    }
+  },
+  "gearPowerBpsMax": 1200,
+  "maxActionTickets": 64,
+  "mode": "class-field-combat-review-v3",
+  "nativeActivation": false,
+  "rewardsApproved": false,
+  "schema": "origins/class-field-multi-site-review/3",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "singleTargetOnly": true,
+  "site": {
+    "bed": [
+      -805,
+      90,
+      698
+    ],
+    "cellWitness": "cd611d41a170847c35bb3e3105a4eea3550dd998fca58cf26ddc72ceed2d0338",
+    "cooldownMaxTicks": 1000,
+    "cooldownMinTicks": 650,
+    "dayWindow": "any",
+    "declaredFlying": false,
+    "declaredGroundLocomotion": true,
+    "family": "F002",
+    "level": 1,
+    "nativeGuardProof": "08fc483cfecf12aedb0920a4622daee2ba4f426dc69942fccc781b955969c8ad",
+    "nativeRegion": "region/r.-2.1.mca",
+    "nativeSpeciesSha256": "689759b71c8a26ba4fa41448d8c9db65949c7d9474a110fc94c9cdfdeb8da2b6",
+    "observer": [
+      -812,
+      90,
+      698
+    ],
+    "realm": "Moltres",
+    "regionSha": "df5a93f1ef38eea661efd4d997b959a51284fe5b6c2051117b93482f5986a7c6",
+    "regionalMilestoneFloor": 0,
+    "slot": "emberthorn-wash-igglybuff/bed-01",
+    "species": "cobblemon:igglybuff"
+  },
+  "siteCode": "moltres_l1",
+  "slotSharing": "same original global generation and signed actor/identity fence; no added physical bed; independent per-site worker and approval",
+  "stockAggressionProof": false,
+  "stockBattleModeAllowed": false,
+  "ticketLifetimeTicks": 40
+}

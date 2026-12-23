@@ -1,0 +1,62 @@
+{
+  "classFieldV2Policy": "67beddcc1f30f66e7a87abbed3ed432d4dd8d0f709cdde503f4c1f43245c19de",
+  "nativeActivation": false,
+  "newPhysicalBeds": 0,
+  "rewardsApproved": false,
+  "schema": "origins/class-field-multi-site-index/3",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "sites": {
+    "cinderline-west-ash-fan-ekans/bed-01": {
+      "cellWitness": "a5d1f41b72e955ae16d797a2a1d27f26529eeb604407949c716483d5bc74934f",
+      "code": "moltres_l3",
+      "level": 3,
+      "policySha": "269ede0d171c4638c284f014c3348aee4b5519d5e75dee03b6bb40b1f219e413",
+      "realm": "Moltres",
+      "species": "cobblemon:ekans"
+    },
+    "emberthorn-wash-igglybuff/bed-01": {
+      "cellWitness": "cd611d41a170847c35bb3e3105a4eea3550dd998fca58cf26ddc72ceed2d0338",
+      "code": "moltres_l1",
+      "level": 1,
+      "policySha": "df0cc6facb7734f2b977e263d75421c507ee744936f8b45a3515469cb69434f9",
+      "realm": "Moltres",
+      "species": "cobblemon:igglybuff"
+    },
+    "frostpine-hollow/bed-01": {
+      "cellWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6",
+      "code": "articuno_l3",
+      "level": 3,
+      "policySha": "234ce1bf0f31cf858422609ee90f9eede8d4c582bf30073d64ef37884e5491bc",
+      "realm": "Articuno",
+      "species": "cobblemon:swinub"
+    },
+    "frostwillow-run-igglybuff/bed-01": {
+      "cellWitness": "bfa4b5db9101411f184dd682efa1001d8c980510f4c8913d5febd4cc6a35115f",
+      "code": "articuno_l1",
+      "level": 1,
+      "policySha": "7ce8b32a0108e021aa194189eff28e825b0ee85ec46c3a178dd682d6b6683fcf",
+      "realm": "Articuno",
+      "species": "cobblemon:igglybuff"
+    },
+    "reedlock-fen-floodgate/bed-01": {
+      "cellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+      "code": "zapdos_l3",
+      "level": 3,
+      "policySha": "4672648fce91b4532b96cb266c722e1c7d06a866a0624b765c650fa56e092a13",
+      "realm": "Zapdos",
+      "species": "cobblemon:weedle"
+    },
+    "reedwind-meadows-igglybuff/bed-01": {
+      "cellWitness": "e0884b16aa2852589926758ae31b8c7b07b23c4fa8085cbc3e5283d4e4b5ac45",
+      "code": "zapdos_l1",
+      "level": 1,
+      "policySha": "f29c35667f0e83e0b69f0fe686fa567e65c2d97da20ffa864dcf8310beb7a7b8",
+      "realm": "Zapdos",
+      "species": "cobblemon:igglybuff"
+    }
+  }
+}

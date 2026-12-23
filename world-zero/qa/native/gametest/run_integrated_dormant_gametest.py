@@ -67,6 +67,7 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None,allow_mixe
         'wildlife/native/renewable_population/staging/corrected_guardian_class/origins.corrected-guardian-class.private.mixins.json',
         'wildlife/native/renewable_population/staging/corrected_selected_guardian/origins.corrected-selected-guardian.private.mixins.json',
         'wildlife/native/renewable_population/staging/field/origins.corrected-field.offline-test.mixins.json',
+        'wildlife/native/renewable_population/staging/retaliation/origins.corrected-field-retaliation.offline-test.mixins.json',
         'wildlife/bond/root_policy/staging/guard/origins.corrected-class-guard.offline-test.mixins.json',
         'wildlife/bond/root_policy/staging/sturdy/origins.corrected-sturdy.offline-test.mixins.json',
         'economy/native/workshop/offline/origins.capture-stock-production.offline-test.mixins.json',
@@ -77,6 +78,7 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None,allow_mixe
         'equipment/native/offline/origins.corrected-gear-death.offline-test.mixins.json',
         'equipment/native/offline/origins.corrected-presentation-status.offline-test.mixins.json',
         'equipment/native/offline/origins.corrected-hud-outbound.offline-test.mixins.json',
+        'qa/native/gametest/origins.signature-visual-transform-fixture.mixins.json',
     )
     configs={Path(k).name:(sealed_source/k).read_bytes() for k in config_paths}
     configs['origins.guardian-selected-markers.test.mixins.json']=json.dumps({'required':True,'minVersion':'0.8.7','package':'origins.nativeproof.mixin','compatibilityLevel':'JAVA_21','mixins':['GuardianSelectedChallengeGuardMixin','GuardianSelectedDamageGuardMixin'],'injectors':{'defaultRequire':1}}).encode()
@@ -116,7 +118,7 @@ def run(inputs,out,java,compile_reference,sealed_source,gametest=None,allow_mixe
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==len(EXPECTED) and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'one or more real GameTests did not pass; inspect XML/log')
 
-    receipt={'schema':'origins/native-integrated-dormant-gametest/1','actualGameTestServerExecuted':True,'allRequiredMarkers':35,'ordinaryMarkerRoutesNoAuth':5,'jointMixins':sorted(mixins),'configs':{k:h(v) for k,v in configs.items()},'additionalSealedSourceFiles':{str(p.relative_to(sealed_source)):h(p.read_bytes()) for p in extra_sources},'classReferenceSourceExact':not mismatch and not additional_mismatch,'mixedSourcePreview':bool(mismatch or additional_mismatch),'compileReferenceSourceMismatches':sorted(set(mismatch+additional_mismatch)),'nativePrivateRuntimeActivated':False,'nativeAuthenticatedClientObserved':False,'alphaReady':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gameTestJarSha256':GAME_TEST,'compileReferenceManifestSha256':h(manifest_raw),'fixtureJarSha256':h((mods/'origins-integrated-dormant-test-only.jar').read_bytes()),'runnerSourceSha256':h(Path(__file__).read_bytes()),'fixtureSourceSha256':h(source.read_bytes()),'officialSourcePins':PINS}
+    receipt={'schema':'origins/native-integrated-dormant-gametest/1','actualGameTestServerExecuted':True,'allRequiredMarkers':37,'ordinaryMarkerRoutesNoAuth':5,'jointMixins':sorted(mixins),'configs':{k:h(v) for k,v in configs.items()},'additionalSealedSourceFiles':{str(p.relative_to(sealed_source)):h(p.read_bytes()) for p in extra_sources},'classReferenceSourceExact':not mismatch and not additional_mismatch,'mixedSourcePreview':bool(mismatch or additional_mismatch),'compileReferenceSourceMismatches':sorted(set(mismatch+additional_mismatch)),'nativePrivateRuntimeActivated':False,'nativeAuthenticatedClientObserved':False,'alphaReady':False,'tests':sorted(names),'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gameTestJarSha256':GAME_TEST,'compileReferenceManifestSha256':h(manifest_raw),'fixtureJarSha256':h((mods/'origins-integrated-dormant-test-only.jar').read_bytes()),'runnerSourceSha256':h(Path(__file__).read_bytes()),'fixtureSourceSha256':h(source.read_bytes()),'officialSourcePins':PINS}
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     return receipt
 if __name__=='__main__':

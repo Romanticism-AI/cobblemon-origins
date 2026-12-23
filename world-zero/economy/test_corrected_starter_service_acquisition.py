@@ -203,6 +203,10 @@ class Test(unittest.TestCase):
     removed=list(ch.cells.cells);removed[material_slot]=None;ch.cells=replace(ch.cells,cells=tuple(removed));hs=bp
     for k in range(3):hs=com(hs,'harvest',44000+k*6,U(9440+k))
     self.assertEqual(cj.effective_current(s.owner).credits,(1,0,0,0,0,0));self.assertEqual(progress.commercial_xp(s.owner,cj),(127,52));self.assertEqual(bj.prior(s.owner).xp,20)
+
+    if os.getenv('ORIGINS_SIGNATURE_ACTUAL_ECONOMY_FIXTURE'):
+     from signature_private_economy_fixture import exercise
+     exercise(self,tmp,f,wj,budget,cj,s.owner,s.session,Path(os.environ['ORIGINS_SIGNATURE_ACTUAL_ECONOMY_FIXTURE']).read_bytes(),45000)
     cj.close();qj.close();sj.close();lj.close();lm.close()
     j.close();hj.close();mj.close();wj.close()
    finally:ij.close();f.close()

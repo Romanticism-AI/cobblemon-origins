@@ -20,9 +20,12 @@ def wire(key,domain,obj):
  raw=canonical(obj);return dict(raw=raw.hex(),tag=tag(key,domain,raw).hex())
 def key(v):return type(v)is bytes and len(v)==32 and any(v)
 class CorrectedGearReadControl:
- def __init__(self,journal,boot,profile_key,frame_key,physical_key,role_key,policy_raw,*,explicit=False,workshop=None,budget=None):
+ def __init__(self,journal,boot,profile_key,frame_key,physical_key,role_key,policy_raw,*,explicit=False,workshop=None,budget=None,signature_visual_profile=None):
   need(explicit is True and type(journal)is CorrectedGearJournal and uid(boot)and boot not in (journal.common.world,journal.common.deployment),'explicit exact independent gear control epoch')
-  keys=(profile_key,frame_key,physical_key,role_key);need(all(key(k)for k in keys)and len(set(keys))==4 and not set(keys)&{journal.key,journal.common._coordinator,*journal.common.keys.values()},'distinct profile/frame/custody/role keys');need(type(policy_raw)is bytes and h(policy_raw)==POLICY,'exact corrected gear role policy');policy=json.loads(policy_raw);self.roles={r['identity']:r for r in policy['rows']};need(len(self.roles)==126,'exact ordinary role policy');self.j=journal;self.boot=boot;self.workshop=workshop;self.budget=budget
+  keys=(profile_key,frame_key,physical_key,role_key);need(all(key(k)for k in keys)and len(set(keys))==4 and not set(keys)&{journal.key,journal.common._coordinator,*journal.common.keys.values()},'distinct profile/frame/custody/role keys');need(type(policy_raw)is bytes and h(policy_raw)==POLICY,'exact corrected gear role policy');policy=json.loads(policy_raw);self.roles={r['identity']:r for r in policy['rows']};need(len(self.roles)==126,'exact ordinary role policy');self.j=journal;self.boot=boot;self.workshop=workshop;self.budget=budget;self.signature_visual_profile=signature_visual_profile
+  if signature_visual_profile is not None:
+   from corrected_signature_journal import CorrectedSignatureJournal
+   need(type(journal.signature)is CorrectedSignatureJournal and sh(signature_visual_profile),'exact independently reviewed signature title source')
   if workshop is not None or budget is not None:
    from corrected_workshop_paid import Journal
    from corrected_starter_material_budget import MaterialBudget
@@ -43,24 +46,32 @@ class CorrectedGearReadControl:
    head=c.db.execute('SELECT revision,tick FROM owner_head WHERE owner=?',(owner,)).fetchone()or(0,0);need(head[1]<=now and c.outstanding(owner)is None and not c.death_held(owner),'no settled owner gear read while an operation is unresolved')
    # Complete receipt chain: local gear roster exactly equals common settled
    # owner operations. Unsupported visual or signature custody fails closed.
-   local=j.db.execute("SELECT nonce,revision,serial,lane FROM corrected_gear_operation_v1 WHERE owner=? AND phase='committed' ORDER BY revision",(owner,)).fetchall();common=c.db.execute("SELECT nonce,revision,lane FROM owner_operation WHERE owner=? AND lane IN ('GEAR','GEAR_CRAFT','SIGNATURE_CRAFT') AND state='settled' ORDER BY revision",(owner,)).fetchall();need([(n,r,l)for n,r,_,l in local]==common,'missing or unsupported settled title source')
+   local=j.db.execute("SELECT nonce,revision,serial,lane FROM corrected_gear_operation_v1 WHERE owner=? AND phase='committed' ORDER BY revision",(owner,)).fetchall()
+   if self.signature_visual_profile is not None:
+    local=sorted([*local,*[(n,r,s,'SIGNATURE_CRAFT')for n,r,s in j.signature.db.execute("SELECT nonce,revision,serial FROM corrected_signature_operation_v1 WHERE owner=? AND phase='committed'",(owner,))]],key=lambda x:x[1])
+   common=c.db.execute("SELECT nonce,revision,lane FROM owner_operation WHERE owner=? AND lane IN ('GEAR','GEAR_CRAFT','SIGNATURE_CRAFT') AND state='settled' ORDER BY revision",(owner,)).fetchall();need([(n,r,l)for n,r,_,l in local]==common,'missing or unsupported settled title source')
    latest={};issued={};receipts={}
    for nonce,revision,serial,lane in local:
     receipt=j.settled_receipt(nonce);need(receipt is not None and receipt.plan.owner_plan.revision==revision and receipt.plan.serial==serial and receipt.plan.owner_plan.lane==lane,'changed gear receipt chain');receipts[nonce]=receipt
-    if lane=='GEAR_CRAFT':need(serial not in issued,'duplicate issued serial');issued[serial]=receipt
+    if lane in ('GEAR_CRAFT','SIGNATURE_CRAFT'):need(serial not in issued,'duplicate issued serial');issued[serial]=receipt
     else:need(serial in issued,'move has no title genesis');latest[serial]=receipt
    roster=j.db.execute('SELECT serial FROM corrected_gear_title_v1 WHERE owner=? ORDER BY serial',(owner,)).fetchall();need(roster==[(k,)for k in sorted(issued)]and len(roster)<=45,'complete settled ordinary title roster')
    actual_bind=j.db.execute('SELECT slot,serial FROM corrected_gear_binding_v1 WHERE owner=? ORDER BY slot',(owner,)).fetchall();expected_bind=sorted((r.plan.body['move']['slot'],s)for s,r in latest.items()if r.plan.body['move']['equip']);need(actual_bind==expected_bind and len(actual_bind)<=10,'complete settled equip binding roster')
    titles=[]
    for (serial,) in roster:
-    row=j.settled_title(serial);need(row is not None and row[0]==owner and row[4]=='plain' and row[-1]==issued[serial].plan.owner_plan.nonce,'ordinary plain title exact genesis');_,item,epoch,fp,appearance,grade,kind,mask,tier,_=row;genesis=issued[serial];last=latest.get(serial);binding='NONE';equip='none';physical=-1
+    row=j.settled_title(serial);need(row is not None and row[0]==owner and row[-1]==issued[serial].plan.owner_plan.nonce,'exact title genesis');_,item,epoch,fp,appearance,grade,kind,mask,tier,_=row;genesis=issued[serial];last=latest.get(serial);binding='NONE';equip='none';physical=-1
     if last is not None and last.plan.body['move']['equip']:
      m=last.plan.body['move'];binding=m['slot'];equip=last.receipt_sha;physical=m['selected']if binding=='WEAPON'else PHYSICAL.get(binding,-1);need(j.settled_binding(owner,binding)==(serial,epoch,fp,last.plan.owner_plan.nonce,last.plan.owner_plan.revision)and SLOTS[binding]==kind,'exact current native binding')
-    policy=self.roles.get(item);need(policy is not None and policy['historicalMask']==mask and policy['slot']==kind,'exact role definition')
+    policy=self.roles.get(item)
+    if appearance=='plain':need(policy is not None and policy['historicalMask']==mask and policy['slot']==kind,'exact ordinary role definition')
+    else:
+     from corrected_signature_journal import APPEARANCE,RULES
+     rule=RULES.get(genesis.plan.body['craft']['recipe']);need(self.signature_visual_profile is not None and appearance==APPEARANCE and rule is not None and (rule.item,rule.grade,rule.slot)==(item,grade,kind)and mask==4 and genesis.plan.body['loadedVisualProfile']==self.signature_visual_profile and (last is None or last.plan.body['loadedVisualProfile']==self.signature_visual_profile),'exact reviewed pilot signature title')
+
     physical_proofs=[];role_proofs=[]
     for t in range(now,end+1):
      physical_proofs.append(wire(self.phk,PHYSICAL_DOMAIN,dict(owner=owner,session=session,serial=serial,epoch=epoch,fingerprint=fp,stage=self.scope['stage'],geometry=self.scope['geometry'],packset=self.scope['packset'],world=self.scope['world'],deployment=self.scope['deployment'],tick=t,binding=binding,titleReceipt=genesis.receipt_sha,equipReceipt=equip)))
-     if binding!='NONE' and p['level']>=policy['requiredLevel'] and policy['correctedEligibilityMask']&(1<<(p['role']-1)):
+     if appearance=='plain' and binding!='NONE' and p['level']>=policy['requiredLevel'] and policy['correctedEligibilityMask']&(1<<(p['role']-1)):
       role_proofs.append(wire(self.rk,ROLE,dict(owner=owner,session=session,instance=serial,item=item,slot=binding,epoch=epoch,grade=grade,role=p['role'],level=p['level'],profileRevision=p['profileRevision'],nativeProfileSha=p['nativeProfileSha'],observed=t,scopeSha=p['scopeSha'],fingerprint=fp,durableTitleReceipt=genesis.receipt_sha,durableEquipReceipt=equip,policySha=POLICY)))
     titles.append(dict(serial=serial,item=item,epoch=epoch,fingerprint=fp,appearance=appearance,grade=grade,kind=kind,binding=binding,physical=physical,titleReceipt=genesis.receipt_sha,equipReceipt=equip,physicalProofs=physical_proofs,roleProofs=role_proofs))
    old=j.db.execute('SELECT sequence,observed FROM corrected_gear_read_control_head_v1 WHERE boot=? AND owner=?',(self.boot,owner)).fetchone();sequence=1 if old is None else old[0]+1;need(old is None or old[1]<=p['observed'] and sequence<=2**63-1,'old native profile clock')

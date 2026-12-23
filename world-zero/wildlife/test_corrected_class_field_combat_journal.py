@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
    other=next(s for s in p.sites if s!=SLOT);delay=p.sites[SLOT]['cooldownMinTicks']
    with j.txn():p.reserve_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(11),now+1);p.activate_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(11),sha(12),now+2)
    def prepared(g,actor,session,lead,e,mon,t):
-    return dict(scope=scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,actor=uid(actor),session=uid(session),lead=uid(lead),entity=uid(e),pokemon=uid(mon),species='cobblemon:swinub',family='F028',level=3,geometryWitness=f.policy['site']['cellWitness'],characterLevel=3,classRole=2,regionalMilestoneLevel=0,profileSha=sha(41),authSha=sha(42),regionalSha=sha(43),observed=t,actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
+    return dict(scope=scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,encounterBoot=uid(805),actor=uid(actor),session=uid(session),lead=uid(lead),entity=uid(e),pokemon=uid(mon),species='cobblemon:swinub',family='F028',level=3,geometryWitness=f.policy['site']['cellWitness'],characterLevel=3,classRole=2,regionalMilestoneLevel=0,profileSha=sha(41),authSha=sha(42),regionalSha=sha(43),observed=t,actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
    def submit_prepare(a,t):raw,mac=wire(PREPARED,a,native['prepared']);return f.prepare(raw,mac,t)
    with self.assertRaises(ValueError):submit_prepare(prepared(2,20,21,22,10,11,now+3),now+3)
    with j.txn():p.retire_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(13),now+3+delay,now+3)
@@ -38,16 +38,17 @@ class Tests(unittest.TestCase):
    old=legacy.Journal(p,ar,am0,key(160),key(161),old_native,t,explicit=True)
    old_prepared=prepared(3,25,26,27,28,29,t+1)
    old_prepared.update(mode=legacy.MODE,policy=legacy.FIELD_POLICY)
-   old_prepared.pop('classRole')
+   old_prepared.pop('classRole');old_prepared.pop('encounterBoot')
    raw,mac=legacy.wire(legacy.PREPARED,old_prepared,old_native['prepared'])
    with self.assertRaises(ValueError):old.prepare(raw,mac,t+1)
    # Exact admitted coefficient vectors with role mismatch, range and rounding refusal.
    for skill,role,pct,bonus in [('FRONT_GUARD',1,90,10),('INCISION',2,100,14),('AIM',3,110,12),('BURST',4,95,16)]:
     b=1750;gear=1200;amount=(b*(pct+bonus)//100)*(10000+gear)//10000
     signed_bits=dict(skill=skill,bonusPct=bonus,gearPowerBps=gear,baseMilliB=b,nominalMilliDamage=amount)
-    self.assertTrue(f._operand(dict(classRole=role),signed_bits))
-    self.assertFalse(f._operand(dict(classRole=role%4+1),signed_bits))
-    self.assertFalse(f._operand(dict(classRole=role),dict(signed_bits,nominalMilliDamage=amount+1)))
+    self.assertTrue(f._operand(dict(classRole=role,characterLevel=10),signed_bits))
+    self.assertFalse(f._operand(dict(classRole=role%4+1,characterLevel=10),signed_bits))
+    self.assertFalse(f._operand(dict(classRole=role,characterLevel=1),signed_bits))
+    self.assertFalse(f._operand(dict(classRole=role,characterLevel=10),dict(signed_bits,nominalMilliDamage=amount+1)))
    self.assertEqual(v['phase'],'PREPARED')
    with j.txn():
     self.assertEqual(p.active_refs_locked(),{uid(20),uid(21),uid(22)})
@@ -77,7 +78,7 @@ class Tests(unittest.TestCase):
    # Lease persists through reopen, no actor released before explicit saved native absence.
    j.close();j=open_base(t+3);p=CorrectedPhysicalModeFence(j,appr,tag,key(70),key(71),t+3,explicit=True);f=Journal(p,aa,am,key(80),key(81),native,t+3,explicit=True)
    with j.txn():self.assertEqual(p.active_refs_locked(),{uid(20),uid(21),uid(22)})
-   fdoc=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,boot=uid(800),actualRemoval=True,explicitFlush=True,loadedAbsence=True);fr,fm=wire(FLUSH,fdoc,native['flush'])
+   fdoc=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,boot=uid(805),actualRemoval=True,explicitFlush=True,loadedAbsence=True);fr,fm=wire(FLUSH,fdoc,native['flush'])
    a=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,flushSha=digest(fr),entityFileSha=sha(77),actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
    raw,mac=wire(ABSENCE,dict(a,rewardDelivered=True),native['absence'])
    with self.assertRaises(ValueError):f.retire(fr,fm,raw,mac,t+5)
@@ -108,8 +109,9 @@ class Tests(unittest.TestCase):
    with j.txn():p.retire_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(79),t+delay,t,expected='held')
    t+=delay
    box=Path(directory)/'mailbox';box.mkdir(mode=0o700);runtime=sha(92);statuskey=key(133);wk=key(134)
-   wa,wm=wire(WORKER_APPROVAL,dict(scope=scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(f.approval[0]),runtimeSha=runtime,statusKey=digest(statuskey),issued=t,expires=t+5000,review='explicit-class-field-native-file-worker-no-reward'),wk)
-   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,explicit=True)
+   wa,wm=wire(WORKER_APPROVAL,dict(scope=scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(f.approval[0]),runtimeSha=runtime,boot=uid(805),statusKey=digest(statuskey),issued=t,expires=t+5000,review='explicit-class-field-native-file-worker-no-reward'),wk)
+   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,boot=uid(805),explicit=True)
+   with self.assertRaises(ValueError):FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,boot=uid(806),explicit=True)
    def inbound(domain,doc,k):
     r,m=wire(domain,doc,native[k]);fn=box/(name('field-in/'+domain+'/',digest(r))+'.receipt')
     fn.write_bytes(canonical([FILE,dict(domain=domain,raw=r.hex(),tag=m,runtimeSha=runtime)]));os.chmod(fn,0o600);return fn
@@ -117,6 +119,8 @@ class Tests(unittest.TestCase):
     v=json.loads((box/(serial+'.permit')).read_bytes());self.assertEqual(v[0],OUT);self.assertEqual(v[1]['runtimeSha'],runtime);r=bytes.fromhex(v[1]['raw']);return r,signed(r,v[1]['tag'],k,domain)
    worker.pump(t);_,st=outbound(STATUS,name('field-status/','latest'),statuskey);self.assertEqual(st['nextGeneration'],4)
    prep=prepared(4,20,23,24,90,91,t)
+   self.assertEqual(st['boot'],uid(805))
+   foreign=inbound(PREPARED,dict(prep,encounterBoot=uid(806)),'prepared');worker.pump(t);self.assertTrue(foreign.exists());foreign.unlink();worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,boot=uid(805),explicit=True)
    bad=box/'000-invalid.receipt';bad.write_bytes(b'bad');os.chmod(bad,0o600)
    fn=inbound(PREPARED,prep,'prepared');worker.pump(t,limit=1);self.assertTrue(fn.exists());worker.pump(t,limit=1);self.assertFalse(fn.exists())
    ir,ins=outbound(INSERT,name('field-insert/','4'),f.key);due=ins['due'];self.assertEqual(due,t+8)
@@ -150,16 +154,16 @@ class Tests(unittest.TestCase):
    _,proof=outbound(STATUS,name('field-status/','latest'),statuskey);self.assertEqual(proof['phase'],'ACTIVE')
    # Distinct native unstarted path cannot claim an already active specimen.
    active_t=expired['observed']+2
-   bad_unstarted=dict(**f._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=active_t,flushTick=active_t,boot=uid(803),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
+   bad_unstarted=dict(**f._doc(v),preparedSha=v['preparedSha'],reason='UNSTARTED',observed=active_t,flushTick=active_t,boot=uid(805),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
    ur,um=wire(UNSTARTED_FLUSH,bad_unstarted,native['flush'])
    with self.assertRaises(ValueError):scanner._flush(ur,um,active_t)
-   discard=dict(**f._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='DISCARDED',observed=active_t,flushTick=active_t,boot=uid(803),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
+   discard=dict(**f._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='DISCARDED',observed=active_t,flushTick=active_t,boot=uid(805),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
    fr,fm=wire(FLUSH,discard,native['flush']);st=live.stat();stage=dict(scope=scope,boot=discard['boot'],fieldPolicy=FIELD_POLICY,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=active_t,expiresTick=active_t+80,nativeInstallationProofSha=sha(91));sr,sm=wire(FIELD_STAGE,stage,sk)
    (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',active_t)))))
    cert=scanner.export(live,Path(directory)/'discard-g4-export',fr,fm,sr,sm,active_t);ar,am0=scanner.issue(cert,active_t);self.assertEqual(f.retire(fr,fm,ar,am0,active_t)['phase'],'RETIRED')
    # g5 prepared only, no future insert and no actual native removal claimed.
    t5=active_t+delay;v5=submit_prepare(prepared(5,20,23,24,160,161,t5),t5);self.assertEqual(v5['phase'],'PREPARED')
-   u=dict(**f._doc(v5),preparedSha=v5['preparedSha'],reason='UNSTARTED',observed=t5+1,flushTick=t5+1,boot=uid(804),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
+   u=dict(**f._doc(v5),preparedSha=v5['preparedSha'],reason='UNSTARTED',observed=t5+1,flushTick=t5+1,boot=uid(805),actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,loadedAbsence=True)
    ur,um=wire(UNSTARTED_FLUSH,u,native['flush']);stage.update(boot=u['boot'],issuedTick=t5+1,expiresTick=t5+81);sr,sm=wire(FIELD_STAGE,stage,sk)
    (live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',t5+1)))))
    # Even true no-attempt flag cannot hide a retained saved Pokémon alias.
@@ -168,7 +172,7 @@ class Tests(unittest.TestCase):
    region_path.write_bytes(region([ordinary(UUID(hex=uid(170)))]));good5=scanner.export(live,Path(directory)/'unstarted-g5-good',ur,um,sr,sm,t5+1);ar,am0=scanner.issue(good5,t5+1)
    with self.assertRaises(ValueError):f.retire(ur,um,ar,am0,t5+1) # never convert no-attempt to removal.
    exports=Path(directory)/'worker-exports';exports.mkdir(mode=0o700)
-   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t5+1,absence=scanner,stage_provider=lambda event,now:(sr,sm),live_root=live,export_root=exports,explicit=True)
+   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t5+1,boot=uid(805),absence=scanner,stage_provider=lambda event,now:(sr,sm),live_root=live,export_root=exports,explicit=True)
    fn=inbound(UNSTARTED_FLUSH,u,'flush');worker.pump(t5+1);self.assertFalse(fn.exists())
    with j.txn():self.assertEqual(f._row(5)['terminal'],'FIELD_UNSTARTED_NO_REWARD')
    with j.txn():self.assertEqual(p.latest_locked(SLOT)['generation'],5);self.assertEqual(p.active_refs_locked(),set())

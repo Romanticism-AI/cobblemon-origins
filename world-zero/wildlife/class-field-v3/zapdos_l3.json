@@ -1,0 +1,99 @@
+{
+  "authProof": "actual unified profile/selected original standard root and independently signed regional authority; no authenticated client proof yet",
+  "baseCurve": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+  "basePolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "canonicalTemperament": "defensive",
+  "captureModeAllowed": false,
+  "classStrikes": {
+    "AIM": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 110,
+      "role": 3
+    },
+    "BURST": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 95,
+      "role": 4
+    },
+    "FRONT_GUARD": {
+      "bonuses": [
+        0,
+        10,
+        16,
+        18
+      ],
+      "percent": 90,
+      "role": 1
+    },
+    "INCISION": {
+      "bonuses": [
+        0,
+        10,
+        14,
+        16,
+        18
+      ],
+      "percent": 100,
+      "role": 2
+    }
+  },
+  "gearPowerBpsMax": 1200,
+  "maxActionTickets": 64,
+  "mode": "class-field-combat-review-v3",
+  "nativeActivation": false,
+  "rewardsApproved": false,
+  "schema": "origins/class-field-multi-site-review/3",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "singleTargetOnly": true,
+  "site": {
+    "bed": [
+      1247,
+      63,
+      478
+    ],
+    "cellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+    "cooldownMaxTicks": 850,
+    "cooldownMinTicks": 550,
+    "dayWindow": "any",
+    "declaredFlying": false,
+    "declaredGroundLocomotion": true,
+    "family": "F062",
+    "level": 3,
+    "nativeGuardProof": "08fc483cfecf12aedb0920a4622daee2ba4f426dc69942fccc781b955969c8ad",
+    "nativeRegion": "region/r.2.0.mca",
+    "nativeSpeciesSha256": "8ba3ae0287c549cf47b592707bdf840dec7b99c55e9c47a175d9832d02b73a95",
+    "observer": [
+      1241,
+      64,
+      474
+    ],
+    "realm": "Zapdos",
+    "regionSha": "95b71fdca3a8935265ad35c67cbfd4b1f671a1a55c6fa73d7aa96564e08b7f6c",
+    "regionalMilestoneFloor": 0,
+    "slot": "reedlock-fen-floodgate/bed-01",
+    "species": "cobblemon:weedle"
+  },
+  "siteCode": "zapdos_l3",
+  "slotSharing": "same original global generation and signed actor/identity fence; no added physical bed; independent per-site worker and approval",
+  "stockAggressionProof": false,
+  "stockBattleModeAllowed": false,
+  "ticketLifetimeTicks": 40
+}

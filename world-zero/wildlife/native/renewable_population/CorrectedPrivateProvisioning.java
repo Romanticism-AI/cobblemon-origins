@@ -38,7 +38,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
   }catch(RuntimeException|LinkageError refused){return null;}
  }
  public record Party(Path events,CorrectedPartyDungeonFactory.Geometry geometry,CorrectedPartyDungeonFactory.Keys keys){}
- public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense,CorrectedClassFieldFactory.Config classField){}
+ public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense,CorrectedClassFieldFactory.Config classField,CorrectedClassFieldFactory.DefenseConfig fieldRetaliation){}
  public record Drop(Path control,Path proof,byte[] book,SecretKey quote,SecretKey projection,SecretKey receipt,Map<String,String> pins,SecretKey ingress,SecretKey controlKey,String ingressPin,String controlPin){
   public Drop{book=book.clone();pins=Map.copyOf(pins);}
   @Override public byte[] book(){return book.clone();}
@@ -77,6 +77,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
    var pc=c.profession().procurement();if(pc==null||!pc.keys().keySet().equals(Set.of("nursery-frame","nursery-native","procurement-frame","procurement-bench"))||!pc.keys().keySet().equals(pc.pins().keySet()))return null;
    var digests=existingPins(c);
    for(var e:pc.keys().entrySet()){var b=e.getValue().getEncoded();if(b==null||b.length!=32||Arrays.equals(b,new byte[32])||!"HmacSHA256".equals(e.getValue().getAlgorithm()))return null;String hash=CorrectedWoodlandRuntimeComposition.sha(b);if(!hash.equals(pc.pins().get(e.getKey()))||!digests.add(hash))return null;}
+   if(c.combat().fieldRetaliation()!=null&&c.combat().classField()==null)return null;
    if(c.combat().classField()!=null&&(c.combat().fieldWrites()!=null||c.combat().defense()!=null||!CorrectedClassFieldFactory.keyPins(c.combat().classField(),digests)))return null;
    return new CorrectedPrivateProvisioning(c);
   }catch(Exception|LinkageError denied){return null;}
@@ -105,7 +106,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
     var ps=existingPins(c);for(var k:c.profession().procurement().keys().values())ps.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
     var cap=c.capture();var pop=c.population();var eco=c.profession();var pc=eco.procurement();
     var paths=new HashSet<>(List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),cap.paths().control(),cap.paths().events(),cap.paths().snapshots(),cap.paths().profiles(),cap.paths().stockProofs(),cap.paths().clock(),cap.paths().returnExpiry(),pop.paths().frame(),pop.paths().lifecycle(),pop.paths().terminal(),pop.paths().profiles(),pop.paths().stage(),pop.paths().flush(),pop.paths().clock(),c.core().originReceipts(),c.core().originControl(),c.core().talentRoot(),c.party().events(),c.drop().control(),c.drop().proof(),c.progression().mailbox(),c.gear().profiles(),c.gear().controls(),c.gear().requests(),c.gear().responses(),c.faction().effectRoot(),c.faction().issuerRoot()));
-    field=CorrectedClassFieldFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField());if(field==null)throw new IllegalArgumentException("missing independent class field source");
+    field=x.fieldRetaliation()==null?CorrectedClassFieldFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField()):CorrectedClassFieldFactory.prepareDefensiveOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField(),x.fieldRetaliation());if(field==null)throw new IllegalArgumentException("missing independent class field source");
    }
    return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards(),field);
   }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();if(field!=null)field.close();return null;}

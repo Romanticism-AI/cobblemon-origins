@@ -4,7 +4,7 @@ No field activation, no automatic stock mode conversion or reward.
 """
 from pathlib import Path
 import hmac,json,os,stat,tempfile,uuid
-from native_stage33_scheduler import canonical,digest,signed,need,hashid,ticks
+from native_stage33_scheduler import canonical,digest,signed,need,hashid,hexid,ticks
 from corrected_class_field_combat_journal import Journal,PREPARED,BOUND,HIT,EXPIRED,FLUSH,UNSTARTED_FLUSH,INSERT,TICKET,MODE,SLOT,FIELD_POLICY,BASE_CURVE,wire
 from corrected_class_field_saved_absence import FieldSavedAbsence
 FILE='ORIGINS-CORRECTED-CLASS-FIELD-NATIVE-FILE-V2'
@@ -13,14 +13,14 @@ STATUS='ORIGINS-CORRECTED-CLASS-FIELD-WORKER-STATUS-V2'
 APPROVAL='ORIGINS-CORRECTED-CLASS-FIELD-FILE-WORKER-APPROVAL-V2'
 def name(prefix,serial):return digest((prefix+serial).encode('ascii'))
 class FileWorker:
-    def __init__(self,journal,root,runtime,approval,mac,approval_key,status_key,now,*,absence=None,stage_provider=None,live_root=None,export_root=None,explicit=False):
+    def __init__(self,journal,root,runtime,approval,mac,approval_key,status_key,now,*,boot,absence=None,stage_provider=None,live_root=None,export_root=None,explicit=False):
         need(explicit is True and type(journal)is Journal and isinstance(root,Path) and root.is_absolute() and root.resolve(strict=True)==root and hashid(runtime),'exact separate private field worker')
         independent=[approval_key,status_key,journal.key,*journal.keys.values(),journal.p._key,journal.j.deploy_key,*journal.j.keys.values()]
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent))==len(independent) and digest(approval_key) not in (journal.approval[2],journal.p.approval[2]) and digest(status_key) not in (journal.approval[2],journal.p.approval[2]),'independent mailbox status approval keys')
         a=signed(approval,mac,approval_key,APPROVAL)
-        need(a==dict(scope=journal.j.scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(journal.approval[0]),runtimeSha=runtime,statusKey=digest(status_key),issued=a['issued'],expires=a['expires'],review='explicit-class-field-native-file-worker-no-reward') and ticks(a['issued'])<=now<ticks(a['expires']),'foreign field runtime worker approval')
+        need(a==dict(scope=journal.j.scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(journal.approval[0]),runtimeSha=runtime,boot=boot,statusKey=digest(status_key),issued=a['issued'],expires=a['expires'],review='explicit-class-field-native-file-worker-no-reward') and hexid(boot) not in (journal.j.scope['world'],journal.j.scope['deployment']) and ticks(a['issued'])<=now<ticks(a['expires']),'foreign field runtime worker approval')
         st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private field worker directory')
-        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None
+        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None;self.boot=boot
         self.absence,self.stage_provider,self.live_root,self.export_root=absence,stage_provider,live_root,export_root
         if absence is not None:need(type(absence)is FieldSavedAbsence and absence.field is journal and callable(stage_provider) and isinstance(live_root,Path) and isinstance(export_root,Path) and export_root.resolve(strict=True)==export_root,'explicit separate actual field saved-absence worker')
     def _current(self):
@@ -70,7 +70,7 @@ class FileWorker:
                 self.field._gate(now);v=self.field._latest();a=self.field.j.db.execute('SELECT ticket,ticketMac FROM corrected_class_field_action WHERE id=?',(v['activeAction'],)).fetchone();need(a is not None,'exact current field ticket');raw,mac=a;ordinal=v['ticketCount']
         self._out(TICKET,raw,mac,name('field-ticket/',f'{v["generation"]}/{ordinal}'))
     def process(self,path,now):
-        self._gate(now);domain,raw,mac,a=self._input(path);g=a['generation']
+        self._gate(now);domain,raw,mac,a=self._input(path);g=a['generation'];need(a.get('encounterBoot')==self.boot,'foreign native field encounter boot')
         with self.field.j.txn():
             self.field._gate(now);row=self.field._row(g);latest=self.field._latest()
         if domain==PREPARED:
@@ -110,7 +110,7 @@ class FileWorker:
             self.field._gate(now);v=self.field._latest();physical=self.field.p.latest_locked(SLOT)
             available=v is None or v['phase']=='RETIRED'
             available=available and (physical is None or physical['state']=='retired' and physical['readyAt']<=now)
-            data=dict(scope=self.field.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,runtimeSha=self.runtime,observed=now,available=available,nextGeneration=(1 if physical is None else physical['generation']+1) if available else None,generation=v['generation'] if v else None,phase=v['phase'] if v else None,boundSha=v['boundSha'] if v else None,lastHitSha=v['lastHitSha'] if v else None,terminal=v['terminal'] if v else None)
+            data=dict(scope=self.field.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,runtimeSha=self.runtime,boot=self.boot,observed=now,available=available,nextGeneration=(1 if physical is None else physical['generation']+1) if available else None,generation=v['generation'] if v else None,phase=v['phase'] if v else None,boundSha=v['boundSha'] if v else None,lastHitSha=v['lastHitSha'] if v else None,terminal=v['terminal'] if v else None)
         raw,mac=wire(STATUS,data,self.status_key);self._out(STATUS,raw,mac,name('field-status/','latest'),replace=True)
     def pump(self,now,limit=32):
         self._gate(now);need(type(limit)is int and 1<=limit<=64,'bounded field mailbox pump')

@@ -38,6 +38,7 @@ final class CorrectedGearNativeWriter{
   boolean priorSettled(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark prior,CorrectedGearReceipt.Mark next);
   default boolean priorAllSettled(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark prior,CorrectedSignatureCraftReceipt.Mark signature,CorrectedGearReceipt.Mark next){return signature==null&&priorSettled(w,p,prior,next);}
   default CorrectedSignatureAffinityWitness signatureAffinity(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return null;}
+  default CorrectedSignatureAffinityWitness retainedSignatureMoveAffinity(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedNativeOwnerFence.WriteToken claim){return null;}
   default Stage33CompleteSignatureVisualFactory.Seat completeSignatureSeat(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return null;}
   boolean freshVirtualInventory(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   Stage33GearSlotProjection.Authority correctedTitles(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
@@ -87,7 +88,7 @@ final class CorrectedGearNativeWriter{
   if(required==null)return null;CorrectedGearAdmissionProof v=null;
   if(!CorrectedGearReceipt.NONE.equals(m.loadedVisualProfile())&&!(m.move().isPresent()&&!m.move().get().equip())){String reviewed=CorrectedSignatureTitle.valid(projection.title())?host.reviewedSignatureVisualProfile(fence.scope()):host.reviewedLoadedVisualProfile(fence.scope());v=CorrectedGearAdmissionProof.verify(host.loadedVisualProof(w,p,m),m,CorrectedGearAdmissionProof.VISUAL,now,visualKey,false,reviewed);if(v==null)return null;}
   CorrectedGearEquipAdmission.Context e=null;CorrectedSignatureAffinityWitness affinity=null;
-  if(CorrectedGearEquipAdmission.required(m)){e=host.retainedEquipProfile(w,p,m,claimed);boolean sig=CorrectedSignatureTitle.valid(projection.title());if(sig)affinity=host.signatureAffinity(w,p,m);if(!CorrectedGearEquipAdmission.current(e,w,p,m,projection.title(),equipRoles,affinity,sig?host.completeSignatureSeat(w,p,m):null))return null;}
+  if(CorrectedGearEquipAdmission.required(m)){e=host.retainedEquipProfile(w,p,m,claimed);boolean sig=CorrectedSignatureTitle.valid(projection.title());if(sig)affinity=host.retainedSignatureMoveAffinity(w,p,m,claimed);if(!CorrectedGearEquipAdmission.current(e,w,p,m,projection.title(),equipRoles,affinity,sig?host.completeSignatureSeat(w,p,m):null))return null;}
   return new Admission(required,v,e,affinity);
  }
  private static boolean same(Admission a,Admission b){return a!=null&&b!=null&&a.required.same(b.required)&&(a.visual==null?b.visual==null:a.visual.same(b.visual))&&(a.equip==null?b.equip==null:CorrectedGearEquipAdmission.same(a.equip,b.equip))&&(a.signatureAffinity==null?b.signatureAffinity==null:a.signatureAffinity.same(b.signatureAffinity));}

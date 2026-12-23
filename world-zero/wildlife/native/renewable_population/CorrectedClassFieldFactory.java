@@ -20,6 +20,10 @@ public final class CorrectedClassFieldFactory {
   public Config{modeReview=modeReview.clone();populationPolicy=populationPolicy.clone();nativeBody=nativeBody.clone();keys=Map.copyOf(keys);pins=Map.copyOf(pins);}
   @Override public byte[] modeReview(){return modeReview.clone();}@Override public byte[] populationPolicy(){return populationPolicy.clone();}@Override public byte[] nativeBody(){return nativeBody.clone();}
  }
+ public record DefenseConfig(byte[] review,SecretKey approvalKey,String approvalPin,byte[] signedApproval,byte[] tag,long observedSavedTick){
+  public DefenseConfig{review=review.clone();signedApproval=signedApproval.clone();tag=tag.clone();}
+  @Override public byte[] review(){return review.clone();}@Override public byte[] signedApproval(){return signedApproval.clone();}@Override public byte[] tag(){return tag.clone();}
+ }
  private static final Set<String> NAMES=Set.of("prepared","bound","insert","ticket","hit","flush","status");
  private CorrectedClassFieldFactory(){}
  private static boolean path(Path root,Path world,Set<Path> other)throws Exception{
@@ -41,7 +45,7 @@ public final class CorrectedClassFieldFactory {
  public static final class Prepared implements AutoCloseable{
   private final Thread game;private final CorrectedOriginScope scope;private final UUID boot;private final String runtime;private final CorrectedOrdinarySiteCatalog catalog;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final DeferredSource source;private final CorrectedFieldCombatMailbox mailbox;private final CorrectedFieldCombatHost.Keys keys;
   private final ScheduledExecutorService refresh=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"origins-class-field-species-refresh");t.setDaemon(true);return t;});
-  private volatile boolean closed,invalid;private boolean scheduled,bound;private CorrectedFieldCombatHost mounted;
+  private volatile boolean closed,invalid;private CorrectedFieldRetaliation.Permit retaliation;private boolean scheduled,bound;private CorrectedFieldCombatHost mounted;
   private Prepared(Thread game,CorrectedOriginScope scope,UUID boot,String runtime,CorrectedOrdinarySiteCatalog catalog,CorrectedNativeSpeciesJarWitness.Witness jar,DeferredSource source,CorrectedFieldCombatMailbox mailbox,CorrectedFieldCombatHost.Keys keys){this.game=game;this.scope=scope;this.boot=boot;this.runtime=runtime;this.catalog=catalog;this.jar=jar;this.source=source;this.mailbox=mailbox;this.keys=keys;refresh.scheduleWithFixedDelay(()->{if(!closed&&!jar.refreshOffThread())invalid=true;},5,5,TimeUnit.SECONDS);}
   public CorrectedCombatRuntimeAssembly.FieldWrites writes(){return closed||invalid?null:CorrectedCombatRuntimeAssembly.nativeClassFieldWrites(true);}
   public CorrectedCombatRuntimeAssembly.Defense defense(){return closed||invalid?null:CorrectedCombatRuntimeAssembly.nativeFieldDefense(true);}
@@ -50,17 +54,24 @@ public final class CorrectedClassFieldFactory {
    * The actual class authority can only be obtained from the active combat
    * unit after all ten composition units have armed. */
   public boolean scheduleNative(boolean explicit,MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence fence,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code,CorrectedCombatBondCompositionUnit combat,CorrectedCaptureWorkerBundle.Reader regional){
-   if(!explicit||closed||invalid||scheduled||Thread.currentThread()!=game||s==null||w==null||w.method_8503()!=s||!s.method_18854()||fence==null||!fence.accepts(s,fence.scope())||!scope.world().equals(fence.scope().world())||!scope.deployment().equals(fence.scope().deployment())||!scope.stage().equals(fence.scope().stage())||!scope.archive().equals(fence.scope().geometry())||!scope.packset().equals(fence.scope().packset())||!runtime.equals(fence.scope().runtime())||permit==null||!boot.equals(permit.boot())||!scope.equals(CorrectedOriginScope.from(permit.scope()))||!runtime.equals(permit.candidateRuntimeSha())||code==null||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedClassFieldFactory.class)||!code.matchesActualClassOrigin(CorrectedFieldCombatMailbox.class)||!CorrectedFieldCombatHost.transformed()||combat==null||regional==null)return false;
+   if(!explicit||closed||invalid||scheduled||Thread.currentThread()!=game||s==null||w==null||w.method_8503()!=s||!s.method_18854()||fence==null||!fence.accepts(s,fence.scope())||!scope.world().equals(fence.scope().world())||!scope.deployment().equals(fence.scope().deployment())||!scope.stage().equals(fence.scope().stage())||!scope.archive().equals(fence.scope().geometry())||!scope.packset().equals(fence.scope().packset())||!runtime.equals(fence.scope().runtime())||permit==null||!boot.equals(permit.boot())||!scope.equals(CorrectedOriginScope.from(permit.scope()))||!runtime.equals(permit.candidateRuntimeSha())||code==null||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedClassFieldFactory.class)||!code.matchesActualClassOrigin(CorrectedFieldCombatMailbox.class)||!CorrectedFieldCombatHost.transformed()||retaliation!=null&&!CorrectedFieldRetaliation.transformed()||combat==null||regional==null)return false;
    scheduled=true;ServerTickEvents.END_WORLD_TICK.register(q->{if(q!=w||closed||invalid||Thread.currentThread()!=game||!s.method_18854())return;
     try{if(!fence.accepts(s,fence.scope())||!code.matches(permit)){invalid=true;return;}
      if(!bound){var p=combat.classFieldProfileSource(regional);if(p==null)return;bound=source.bind(p);if(!bound){invalid=true;return;}}
      long now=w.method_8510();if(mounted==null&&source.current(scope,now)&&mailbox.current(scope,CorrectedFieldCombatHost.CLASS_POLICY,CorrectedFieldCombatHost.CURVE,now)&&jar.matchesLoaded(catalog)){
-      mounted=CorrectedFieldCombatHost.classCandidateOnly(true,s,w,catalog,permit,code,jar,mailbox,keys);if(mounted==null)invalid=true;
+      mounted=retaliation==null?CorrectedFieldCombatHost.classCandidateOnly(true,s,w,catalog,permit,code,jar,mailbox,keys):CorrectedFieldCombatHost.defensiveClassCandidateOnly(true,s,w,catalog,permit,code,jar,mailbox,keys,retaliation);if(mounted==null)invalid=true;
      }
     }catch(RuntimeException|LinkageError denied){invalid=true;}
    });return true;
   }
   @Override public void close(){closed=true;if(Thread.currentThread()==game&&mounted!=null)mounted.close();mailbox.close();refresh.shutdownNow();}
+ }
+ public static Prepared prepareDefensiveOffThread(boolean explicit,Thread game,CorrectedOriginScope scope,UUID boot,String runtime,Path actualWorld,Set<Path> otherPrivateRoots,Set<String> forbiddenKeyPins,Config config,DefenseConfig defensive){
+  if(defensive==null||config==null||forbiddenKeyPins==null)return null;
+  var forbidden=new HashSet<String>(forbiddenKeyPins);forbidden.addAll(config.pins.values());
+  var proof=CorrectedFieldRetaliation.prepareOffThread(explicit,game,scope,boot,runtime,defensive.review,defensive.approvalKey,defensive.approvalPin,forbidden,defensive.signedApproval,defensive.tag,defensive.observedSavedTick);
+  if(proof==null)return null;var p=prepareOffThread(explicit,game,scope,boot,runtime,actualWorld,otherPrivateRoots,forbiddenKeyPins,config);
+  if(p!=null)p.retaliation=proof;return p;
  }
  public static Prepared prepareOffThread(boolean explicit,Thread game,CorrectedOriginScope scope,UUID boot,String runtime,Path actualWorld,Set<Path> otherPrivateRoots,Set<String> forbiddenKeyPins,Config config){
   if(!explicit||game==null||Thread.currentThread()==game||scope==null||!scope.exact()||boot==null||boot.equals(new UUID(0,0))||boot.equals(scope.world())||boot.equals(scope.deployment())||!FiftyRegionalAdmission.digest(runtime)||config==null)return null;
@@ -69,7 +80,7 @@ public final class CorrectedClassFieldFactory {
    var catalog=CorrectedOrdinarySiteCatalog.verify(config.populationPolicy,config.nativeBody);if(catalog==null||catalog.site(CorrectedFieldCombatHost.SLOT)==null)return null;
    var jar=CorrectedNativeSpeciesJarWitness.reviewOffThread(game,catalog);if(jar==null)return null;var k=config.keys;
    var keys=new CorrectedFieldCombatHost.Keys(k.get("prepared"),k.get("bound"),k.get("insert"),k.get("ticket"),k.get("hit"),k.get("flush"));
-   var source=new DeferredSource(game);var mailbox=new CorrectedFieldCombatMailbox(true,config.mailbox,game,scope,runtime,source,keys,k.get("status"),true);
+   var source=new DeferredSource(game);var mailbox=new CorrectedFieldCombatMailbox(true,config.mailbox,game,scope,runtime,source,keys,k.get("status"),true,boot);
    return new Prepared(game,scope,boot,runtime,catalog,jar,source,mailbox,keys);
   }catch(Exception|LinkageError denied){return null;}
  }

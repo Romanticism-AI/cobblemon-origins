@@ -31,13 +31,28 @@ class Step:
     result:str
 
 class CorrectedIntegratedWorkerSupervisor:
- def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop,publisher=None,explicit=False):
+ def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop,publisher=None,signature=None,explicit=False):
   need(explicit is True and type(shared)is CorrectedOwnerFenceJournal and type(mux)is CorrectedOwnerRuntimeMux and shared.host is mux and mux.shared is shared and mux.sealed and uid(boot) and mux.boot==boot and sh(runtime),'exact actual single native worker boot')
   expected=(OriginWorkerLoop,CorrectedTalentWorker,OrdinaryWorker,CaptureLoop,GuardianFileWorker,FactionFileWorker,MembershipFileWorker,RuntimeViews,ProgressionMailbox,CorrectedGearReadSpoolWorker,CorrectedOrdinaryGearTransport,CorrectedGearDeathTransport,CorrectedDropNativeWorkerClock)
   actual=(origin,talent,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop)
   need(all(type(v)is t for v,t in zip(actual,expected)),'complete typed actual worker roster')
   j=progression.worker.xp.j
   need(origin.w.s is shared and talent.shared is shared and ordinary.terminal.ingress.xp is progression.worker.xp and capture.host.pop.stock.shared is shared and guardian.worker.j is j and guardian.faction is faction.w and faction.w.j is j and membership.i.w is faction.w and economy.spool.worker.shared is shared and progression.worker.shared is shared and gear_commands.b.c is shared and gear_death.worker.ordinary is gear_commands.b and gear_read.control.j is gear_commands.b.j and drop.worker.common is shared and capture.nursery is not None and capture.procurement is not None and capture.procurement.host is capture.host,'cross-lane actual journal identity mismatch')
+  # A caller cannot seal a minimal subset then advertise a full integrated
+  # roster. Verify each advertised lane resolves to the exact native evidence
+  # source (not merely the same journal or a compatible method signature).
+  prof=economy.spool.worker.live
+  expected_sources={'ORIGIN':origin.w,'FIELD_USE':origin.w,'TALENT':talent,'XP':progression.worker,'DUNGEON_REWARD':progression.worker,'CAPTURE_STOCK':capture.host,'GEAR':gear_commands.b,'GEAR_CRAFT':gear_commands.b,'DROP':drop.worker}
+  from corrected_integrated_worker_bootstrap import CORE_LANES
+  paid_profession=CORE_LANES-set(expected_sources)
+  expected_sources.update({k:prof for k in paid_profession})
+  need(prof is not None and all(mux.sources.get(k)is source for k,source in expected_sources.items()),'missing actual integrated paid lane authority')
+  if signature is None:need('SIGNATURE_CRAFT' not in mux.sources,'cannot seal an unserved signature lane')
+  else:
+   from corrected_signature_private_transport import CorrectedSignaturePrivateTransport
+   need(type(signature)is CorrectedSignaturePrivateTransport and signature.b.c is shared and signature.b.ordinary is gear_commands.b and mux.sources.get('SIGNATURE_CRAFT') is signature.b,'exact actual signature source/transport and shared journal')
+  self.signature=signature
+
   core={*shared.keys.values(),shared._coordinator}
   need(type(owner_cache_key)is bytes and len(owner_cache_key)==32 and any(owner_cache_key) and owner_cache_key not in core and isinstance(owner_cache_path,Path) and owner_cache_path.is_absolute() and owner_cache_path.parent.resolve()==owner_cache_path.parent,'independent owner cache source')
   self.shared,self.boot,self.runtime,self.cache,self.key=shared,boot,runtime,owner_cache_path,owner_cache_key
@@ -77,6 +92,7 @@ class CorrectedIntegratedWorkerSupervisor:
    self._run(rows,'gear-death',lambda:self.gear_death.poll(now))
    self._run(rows,'gear-read',lambda:self.gear_read.poll(now))
    self._run(rows,'gear-commands',lambda:self.gear_commands.poll(now))
+   if self.signature is not None:self._run(rows,'signature',lambda:self.signature.poll(now))
    self._run(rows,'progression',self.progression.step)
    self._run(rows,'drop',self.drop.step)
   self._run(rows,'owner-cache',lambda:self.owner_cache(force=True));return tuple(rows)
@@ -99,7 +115,7 @@ class CorrectedIntegratedClassFieldSupervisor:
  def __init__(self,worker,clock,boot,runtime,*,explicit=False):
   from corrected_class_field_file_worker import FileWorker
   from corrected_capture_runtime_loop import ClockSource
-  need(explicit is True and type(worker)is FileWorker and type(clock)is ClockSource and uid(boot) and sh(runtime) and clock.host.boot==UUID(boot).hex and worker.runtime==runtime and worker.field.j is clock.host.pop.j and worker.field.p is clock.host.pop.physical,'exact shared class field/native clock and physical-mode authority')
+  need(explicit is True and type(worker)is FileWorker and type(clock)is ClockSource and uid(boot) and sh(runtime) and clock.host.boot==UUID(boot).hex and worker.boot==UUID(boot).hex and worker.runtime==runtime and worker.field.j is clock.host.pop.j and worker.field.p is clock.host.pop.physical,'exact shared class field/native clock and physical-mode authority')
   self.worker,self.clock=worker,clock;self.frontier=-1;self.callback=-1;self.active=False
  def step(self):
   v=self.clock.read();now,cb,bootstrap=v['tick'],v['callbackTick'],v['bootstrap']

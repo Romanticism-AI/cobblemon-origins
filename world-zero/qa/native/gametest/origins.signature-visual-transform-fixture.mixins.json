@@ -1,0 +1,1 @@
+{"required":true,"minVersion":"0.8","package":"origins.equipment.mixin","compatibilityLevel":"JAVA_21","mixins":["CorrectedSignatureVisualNetworkMixin"],"injectors":{"defaultRequire":1}}

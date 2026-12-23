@@ -1,0 +1,30 @@
+{
+  "actualAddedSixFaceRootedBlocks": 2698,
+  "actualAffectedNativeD8Probes": 744,
+  "actualAllPriorLocalBoundaryReachable": 236,
+  "actualCoherentBasaltCliffColumns": 265,
+  "actualHighSideRootedOverhangVoxels": 14,
+  "actualHistoricalAndProspectStatesUntouched": true,
+  "actualNewLocalReachableStances": 6877,
+  "actualNewlyReachableHighStances": 0,
+  "actualPriorLocalReachableStances": 7142,
+  "actualUnsafeFalls": 0,
+  "archive": "171ded9458a7d158fc3e749c95d86c459b7057a22a46f9ee2567a5444affe109",
+  "base": "fb1915b3988cb5299528cadbf901aaf0f63f650ae11e851bc526bcd981eefcd5",
+  "nativeActivation": false,
+  "regions": {
+    "region/r.-3.3.mca": {
+      "actualAdded": 2698,
+      "changedPackets": [
+        549,
+        550,
+        581,
+        582
+      ],
+      "sourceRegion": "cb30abf7f1177c8d4c0d671ae32665c0b8b6212e9ddbd62ab6239bae1961add0",
+      "targetRegion": "b9f06c79ccb41899b600660389c1690f375a7ad817b7cdcb78f2f015d7826751"
+    }
+  },
+  "schema": "origins/kilnfall-native-west-escarpment/1",
+  "visualApproval": false
+}

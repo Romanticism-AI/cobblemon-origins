@@ -49,5 +49,12 @@ public final class CorrectedSignatureAffinityWitness{
  }
  public String family(){return verified.family();}public String species(){return verified.species();}public String role(){return verified.role().name();}public UUID specimen(){return verified.specimen();}public int level(){return verified.level();}public String nativeProfileSha(){return verified.profileSha();}public long profileRevision(){return verified.profileRevision();}
  public boolean current(class_3218 w,class_3222 p,int t){if(w!=world||p!=actor||t!=tick||w==null||w.method_8503().method_3780()!=t)return false;if(retained!=null)return retained.getAsBoolean();var again=source.exact(t);return again!=null&&again.actor()==p&&again.world()==w&&again.tick()==t&&verified.sameLoadout(again);}
+ /** Compare an earlier actual pre-freeze preview with a fresh current one.
+  * Original selected lease/activation and native objects cannot be replaced
+  * by a different root, even if the player switches away and back. This is
+  * recognition only, not a retained or frozen proof. */
+ public boolean sameOriginalForReservation(CorrectedSignatureAffinityWitness fresh){
+  return fresh!=null&&seat==null&&write==null&&fresh.seat==null&&fresh.write==null&&source==fresh.source&&world==fresh.world&&actor==fresh.actor&&fresh.tick>=tick&&verified.sameLoadout(fresh.verified)&&fresh.current(fresh.world,fresh.actor,fresh.tick);
+ }
  public boolean same(CorrectedSignatureAffinityWitness x){return x!=null&&source==x.source&&world==x.world&&actor==x.actor&&tick==x.tick&&seat==x.seat&&write==x.write&&verified.sameLoadout(x.verified);}
 }

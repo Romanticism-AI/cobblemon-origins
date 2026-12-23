@@ -1,0 +1,32 @@
+{
+  "name": "Stormkeeper Shears",
+  "carrier": "minecraft:shears",
+  "customModelData": 423230,
+  "textureAlias": "origins_regional:item/stormkeeper_shears",
+  "source": "explicit original 32 rows per pixel",
+  "authoringPalette": {
+    "o": "#1b2029",
+    "a": "#394455",
+    "b": "#596a7a",
+    "c": "#8395a4",
+    "d": "#b9cbd0",
+    "e": "#e2eeea",
+    "q": "#51402c",
+    "r": "#896334",
+    "y": "#c59547",
+    "h": "#f0cf87",
+    "i": "#fff0bf",
+    "j": "#233d35",
+    "k": "#355748",
+    "g": "#527c60",
+    "l": "#85a47c"
+  },
+  "nativeSize": 32,
+  "transparentPixels": 649,
+  "opaquePixels": 375,
+  "pngSha256": "38459b21ae17c2a733ac5fb7f1020b403dd5db7471336bfe6a8a93db49641098",
+  "installed": false,
+  "held3DModelChanged": false,
+  "nativeClientScreenshot": false,
+  "visualApproval": false
+}

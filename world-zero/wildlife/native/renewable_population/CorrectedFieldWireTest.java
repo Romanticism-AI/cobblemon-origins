@@ -16,6 +16,11 @@ public final class CorrectedFieldWireTest{
    String alternate=CorrectedFieldCombatHost.domain(true,base);
    if(!base.equals(CorrectedFieldCombatHost.domain(false,base))||!alternate.startsWith("ORIGINS-CORRECTED-CLASS-FIELD-")||!alternate.endsWith("-V2")||Arrays.equals(CorrectedFieldCombatHost.canonicalField(base,d),CorrectedFieldCombatHost.canonicalField(alternate,d)))throw new AssertionError("ambiguous class-field domain "+base);
   }
-  System.out.println("CorrectedFieldWireTest: PASS (exact canonical booleans, null, 64-bit tick, nested scope; 14 checks; 11 distinct V2 class domains)");
+  var boot=new UUID(0,42);var b=new com.google.gson.JsonObject();b.addProperty("boot",FiftyRegionalAdmission.hex(boot));b.addProperty("encounterBoot",FiftyRegionalAdmission.hex(boot));
+  var status=CorrectedFieldCombatHost.domain(true,CorrectedFieldCombatMailbox.STATUS);var hit=CorrectedFieldCombatHost.domain(true,CorrectedFieldCombatHost.HIT);
+  if(!CorrectedFieldCombatMailbox.exactBoot(true,boot,status,b)||!CorrectedFieldCombatMailbox.exactBoot(true,boot,hit,b))throw new AssertionError("same boot refused");
+  if(CorrectedFieldCombatMailbox.exactBoot(true,new UUID(0,43),status,b)||CorrectedFieldCombatMailbox.exactBoot(true,new UUID(0,43),hit,b))throw new AssertionError("foreign boot admitted");
+  b.remove("boot");if(CorrectedFieldCombatMailbox.exactBoot(true,boot,status,b)||!CorrectedFieldCombatMailbox.exactBoot(false,null,status,b))throw new AssertionError("required class boot or legacy refusal");
+  System.out.println("CorrectedFieldWireTest: PASS (exact canonical booleans, null, 64-bit tick, nested scope; 20 checks; 11 distinct V2 class domains and exact boot)");
  }
 }

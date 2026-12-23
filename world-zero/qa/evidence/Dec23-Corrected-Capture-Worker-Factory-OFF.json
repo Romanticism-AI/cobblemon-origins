@@ -1,0 +1,29 @@
+{
+  "authenticatedNativePlayerObserved": false,
+  "exactRealArchiveInputs": {
+    "Cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "providers": "6cb94514ded7acd284bf35c964f2e6681ee868a655a79f2cb7be47af7b7e8dee"
+  },
+  "files": {
+    "world-zero/encounters/corrected_capture_procurement.py": "028ada65b6135b106b2a988c16e25967cd808d260114630916bb6893d2ae7dc2",
+    "world-zero/encounters/corrected_capture_registry_bootstrap.py": "d205d768f01464e4591fd0e64f54626d18d3f2faa6bfe4abe3b51f81a812ef70",
+    "world-zero/encounters/corrected_capture_runtime_loop.py": "e80e398806eb00af85059f454399acb7418d6a76793fc9e864c27c558edeb945",
+    "world-zero/encounters/corrected_capture_worker_factory.py": "2382a23bbc17c9be695b1c893d3c3de9fdee742f2e16253bfc2547597b056e32",
+    "world-zero/encounters/test_corrected_capture_worker_factory.py": "c04f95d7dd8d5133f9d01a7067858a8488ef4fddbca54f6bddaebf2e6145df1a"
+  },
+  "fixtureLimit": "Native boot envelopes and independent approval keys test-signed; empty typed profession journal fixture on private actual SQLite, no production owner/profile/reward. Actual native registry unit and guard GameTest separately previously passed.",
+  "kind": "Concrete independently provisioned private Python capture worker factory",
+  "nativeActivation": false,
+  "remaining": [
+    "External operator must provision independent exact approved factory key/pin and all path/key/approval/source inputs; no auto-generated production secrets or user permission bypass.",
+    "Actual authenticated player end-to-end private boot/paid stock and artifact retirement not observed."
+  ],
+  "tests": [
+    "actual real selected archive, 43 providers and released Cobblemon Book source",
+    "foreign registry boot and mismatched key pin refuse before stock file creation",
+    "actual shared/selected private SQLite scope and explicit mux capture source",
+    "control bootstrap exact signed stage/clock/registry, empty read-only bundle, 15 independent nursery rows, empty procurement, zero owners/operations",
+    "separate artifact process-local connection reopens same stock DB, no native owner authority or pre-active artifact drain"
+  ]
+}

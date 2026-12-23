@@ -172,3 +172,71 @@ replaced by coherent contiguous ash-channel strata and an actual lower
 path, but larger distant red sheets and broad repeated contour slopes
 remain unapproved visual quality. HOLD, no native client/play or
 production geometry/authority changes.
+
+## V6 far contiguous iron strata and broad volcanic flow lobe
+
+Exact fb1915b3988cb5299528cadbf901aaf0f63f650ae11e851bc526bcd981eefcd5.
+Three large actual visible red surface formations are treated as
+continuous gray/brown weathered strata and narrower iron-rich veins,
+rather than per-block color alternation. Hand-row broad east volcanic
+lobe and adjoining actual deeper channel (+5/-4 block shaping) with
+a west connected relief apron change 817 native floor heights.
+First unsmoothed prototype contained 99 unsafe D8 and was rejected.
+Second relaxation still contained 17 because actual low clast tops
+were higher than nominal floor. Final native cap-aware relaxation
+changes only proposed new-basin heights toward the prior geometry.
+Actual +1,610 rooted native blocks, -505 previous Kilnfall-only
+terrain states, 2,138 material changes. All 2,340 reserved candidate
+physical body/path/withdrawal columns (two-block margin) and every
+original guard untouched. No historical raw state edits.
+
+Actual local 28,657 reachable stances both before and after, all 676
+prior local boundary stances retained, 30,040 native D8 checks and
+zero unsafe. Independent whole native basin: 2,018,196 contiguous
+ground blocks,1,641 rooted extras,100,583 eligible floor stances all
+connected with 804,664 strict D8 probes and zero unsafe; 228,981
+historical states exact,15/20 planned gate contacts only. Actual
+Blackglass F063/F080 body and withdrawal routes and all nine dungeon
+witnesses unchanged; 55,703 bounded stances. Official native codec:
+53,658 chunks,110,015 sections,160,799,963 dry blocks and unchanged
+2,283 water cells.
+
+Stock-eye paired evidence shows far previously bright red material
+sheets muted and a discernible broad rock lobe and erosion cut.
+The old wider western skyline still reads repetitive: visual HOLD.
+No native client/play or production geometry/authority changes.
+
+## V7 grounded western basalt escarpment
+
+Exact 171ded9458a7d158fc3e749c95d86c459b7057a22a46f9ee2567a5444affe109.
+The new upper western slope receives one coherent 265-column hand-row
+basalt slump, 7–13 blocks high and 14 high side overhang blocks rooted
+through their adjoining native cliff face. Actual 2,698 new six-face
+rooted native blocks, no historical or physical prospect states changed.
+No newly reachable high ledge or overhang, all 236 prior local route
+boundary stances retained, 744 native affected D8 probes with zero
+unsafe.
+
+Independent whole native audit: 2,018,196 contiguous base ground blocks,
+4,339 extra blocks all rooted, 100,318 eligible native floor stances
+all connected and zero disconnected, 802,544 strict D8 checks zero
+unsafe; 228,981 historical raw states and 15 cardinal/20 diagonal gate
+contacts unchanged. Exact F063/F080 prospect geometry and dry routes
+pass (55,438 bounded stances), nine old dungeon retention checks pass.
+Official Mojang actual codec: 53,658 chunks,110,017 sections,
+160,802,661 dry blocks, unchanged 2,283 source-water cells.
+
+Native whole footprint remains 13,411,021 occupied columns and ~8.87%
+realm spread. Remaining largest enclosed unmaterialized voids verified
+by realm owner and native top-block occupancy: Moltres 20,356 at
+[-1352,550,-1045,695], Articuno 11,713 at [-1737,-789,-1614,-630],
+Moltres 7,304 at [-664,2126,-255,2355], Moltres 7,078 at
+[-1186,2306,-973,2473], Articuno 6,160 at
+[-1373,-2483,-1014,-2367]. They are not silently labeled lakes.
+
+Visual HOLD after matched stock eye review: the coherent wide native
+cliff interrupts the inherited contour terraces and has actual
+side-rooted overhang geometry, but remains too dark and regimented on
+its broad face. More coherent broken strata/talus in its forefoot and
+wider landscape composition remain necessary. This is not a native
+Minecraft client, production repin, rate or gameplay approval.

@@ -1,0 +1,5 @@
+# Stormkeeper Shears hand-authored 32×32 review
+
+Original manual glyph grid and palette; transparent background, 375 opaque pixels, connected silhouette. A separately generated concept (built-in image generation, SHA256 a270d8591364f627a8bc5ba51a9053c7cc0766ecadf94a725d635a02c617e2da) was used as shape guidance, not sampled, resized, or imported. Prompt: compact open bypass garden secateurs, dark spruce-green leather handles, brass pivot/endcaps, one hooked cold steel blade and smaller counter blade, selective dark outlines and limited material ramps, clear at inventory size; no labels, no texture copying. The 32×32 PNG is fully reproducible from explicit per-row authored glyphs. Review compares previous 16×16 and new raster at exact 16-pixel slot on dark and light backgrounds. Not a native screenshot, no approval, no automatic pack replacement. The existing CMD 423230 and held 3D model remain unchanged.
+
+Run: python -B world-zero/art/stormkeeper-shears-hand32-v2/build_review.py /path/to/review

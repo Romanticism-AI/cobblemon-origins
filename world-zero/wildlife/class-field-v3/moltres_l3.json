@@ -1,0 +1,99 @@
+{
+  "authProof": "actual unified profile/selected original standard root and independently signed regional authority; no authenticated client proof yet",
+  "baseCurve": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+  "basePolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "canonicalTemperament": "aggressive",
+  "captureModeAllowed": false,
+  "classStrikes": {
+    "AIM": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 110,
+      "role": 3
+    },
+    "BURST": {
+      "bonuses": [
+        0,
+        10,
+        12,
+        14,
+        16,
+        18
+      ],
+      "percent": 95,
+      "role": 4
+    },
+    "FRONT_GUARD": {
+      "bonuses": [
+        0,
+        10,
+        16,
+        18
+      ],
+      "percent": 90,
+      "role": 1
+    },
+    "INCISION": {
+      "bonuses": [
+        0,
+        10,
+        14,
+        16,
+        18
+      ],
+      "percent": 100,
+      "role": 2
+    }
+  },
+  "gearPowerBpsMax": 1200,
+  "maxActionTickets": 64,
+  "mode": "class-field-combat-review-v3",
+  "nativeActivation": false,
+  "rewardsApproved": false,
+  "schema": "origins/class-field-multi-site-review/3",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "singleTargetOnly": true,
+  "site": {
+    "bed": [
+      -1852,
+      86,
+      1238
+    ],
+    "cellWitness": "a5d1f41b72e955ae16d797a2a1d27f26529eeb604407949c716483d5bc74934f",
+    "cooldownMaxTicks": 1100,
+    "cooldownMinTicks": 700,
+    "dayWindow": "any",
+    "declaredFlying": false,
+    "declaredGroundLocomotion": true,
+    "family": "F070",
+    "level": 3,
+    "nativeGuardProof": "08fc483cfecf12aedb0920a4622daee2ba4f426dc69942fccc781b955969c8ad",
+    "nativeRegion": "region/r.-4.2.mca",
+    "nativeSpeciesSha256": "a2d923c929b01557f96fe0b6debb6fc2b924d3305269d1fc6406778b2fd88589",
+    "observer": [
+      -1844,
+      86,
+      1238
+    ],
+    "realm": "Moltres",
+    "regionSha": "44687b370ef416439e569c248f65845522b3cb78a3009c609990d8ded46a5f02",
+    "regionalMilestoneFloor": 0,
+    "slot": "cinderline-west-ash-fan-ekans/bed-01",
+    "species": "cobblemon:ekans"
+  },
+  "siteCode": "moltres_l3",
+  "slotSharing": "same original global generation and signed actor/identity fence; no added physical bed; independent per-site worker and approval",
+  "stockAggressionProof": false,
+  "stockBattleModeAllowed": false,
+  "ticketLifetimeTicks": 40
+}

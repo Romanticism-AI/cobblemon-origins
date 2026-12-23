@@ -22,15 +22,16 @@ public final class CorrectedFieldCombatMailbox implements CorrectedFieldCombatHo
  }
  private record Status(long observed,boolean available,Long next,Long generation,String phase,String boundSha,String lastHitSha,String terminal){}
  private final Path root;private final Object rootKey;private final Thread game;private final CorrectedOriginScope scope;private final String runtime;private final ProfileSource profiles;
- private final CorrectedFieldCombatHost.Keys keys;private final SecretKey statusKey;private final boolean classMode;private String domain(String old){return CorrectedFieldCombatHost.domain(classMode,old);}private String policy(){return classMode?CorrectedFieldCombatHost.CLASS_POLICY:CorrectedFieldCombatHost.POLICY;}private String mode(){return classMode?CorrectedFieldCombatHost.CLASS_MODE:CorrectedFieldCombatHost.MODE;}
+ private final CorrectedFieldCombatHost.Keys keys;private final SecretKey statusKey;private final boolean classMode;private final UUID boot;private String domain(String old){return CorrectedFieldCombatHost.domain(classMode,old);}private String policy(){return classMode?CorrectedFieldCombatHost.CLASS_POLICY:CorrectedFieldCombatHost.POLICY;}private String mode(){return classMode?CorrectedFieldCombatHost.CLASS_MODE:CorrectedFieldCombatHost.MODE;}
  private final ThreadPoolExecutor io=new ThreadPoolExecutor(1,1,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(64),r->{var t=new Thread(r,"origins-field-combat-files");t.setDaemon(true);return t;},new ThreadPoolExecutor.AbortPolicy());
  private final Map<String,CorrectedFieldCombatHost.Signed> permits=new ConcurrentHashMap<>();private final Set<String> requests=ConcurrentHashMap.newKeySet();private final AtomicBoolean statusQueued=new AtomicBoolean();private volatile Status status;private volatile boolean closed;
  public CorrectedFieldCombatMailbox(boolean explicit,Path root,Thread game,CorrectedOriginScope scope,String runtime,ProfileSource profiles,CorrectedFieldCombatHost.Keys keys,SecretKey statusKey)throws Exception{
-  this(explicit,root,game,scope,runtime,profiles,keys,statusKey,false);
+  this(explicit,root,game,scope,runtime,profiles,keys,statusKey,false,null);
  }
- public CorrectedFieldCombatMailbox(boolean explicit,Path root,Thread game,CorrectedOriginScope scope,String runtime,ProfileSource profiles,CorrectedFieldCombatHost.Keys keys,SecretKey statusKey,boolean classMode)throws Exception{
-  this.classMode=classMode;
-  if(!explicit||root==null||game==null||Thread.currentThread()==game||scope==null||!scope.exact()||!FiftyRegionalAdmission.digest(runtime)||profiles==null||keys==null||!keys.valid()||!ModeCaptureSpawnProof.distinct(keys.prepared(),keys.bound(),keys.insert(),keys.ticket(),keys.hit(),keys.flush(),statusKey)||!root.isAbsolute()||!root.equals(root.normalize())||!root.equals(root.toRealPath()))throw new IllegalArgumentException("exact private independent field mailbox");
+ public CorrectedFieldCombatMailbox(boolean explicit,Path root,Thread game,CorrectedOriginScope scope,String runtime,ProfileSource profiles,CorrectedFieldCombatHost.Keys keys,SecretKey statusKey,boolean classMode)throws Exception{this(explicit,root,game,scope,runtime,profiles,keys,statusKey,classMode,null);}
+ public CorrectedFieldCombatMailbox(boolean explicit,Path root,Thread game,CorrectedOriginScope scope,String runtime,ProfileSource profiles,CorrectedFieldCombatHost.Keys keys,SecretKey statusKey,boolean classMode,UUID boot)throws Exception{
+  this.classMode=classMode;this.boot=boot;
+  if(!explicit||root==null||game==null||Thread.currentThread()==game||scope==null||!scope.exact()||classMode&&(!FiftyRegionalAdmission.real(boot)||boot.equals(scope.world())||boot.equals(scope.deployment()))||!classMode&&boot!=null||!FiftyRegionalAdmission.digest(runtime)||profiles==null||keys==null||!keys.valid()||!ModeCaptureSpawnProof.distinct(keys.prepared(),keys.bound(),keys.insert(),keys.ticket(),keys.hit(),keys.flush(),statusKey)||!root.isAbsolute()||!root.equals(root.normalize())||!root.equals(root.toRealPath()))throw new IllegalArgumentException("exact private independent field mailbox");
   this.root=root;this.game=game;this.scope=scope;this.runtime=runtime;this.profiles=profiles;this.keys=keys;this.statusKey=statusKey;rootKey=attrs(root).fileKey();if(!diskCurrent())throw new IllegalArgumentException("actual private field directory");
  }
  private static PosixFileAttributes attrs(Path p)throws Exception{return Files.readAttributes(p,PosixFileAttributes.class,LinkOption.NOFOLLOW_LINKS);}
@@ -43,8 +44,11 @@ public final class CorrectedFieldCombatMailbox implements CorrectedFieldCombatHo
  private static String string(JsonObject b,String k){return b.has(k)&&!b.get(k).isJsonNull()?b.get(k).getAsString():null;}
  private boolean game(){return !closed&&Thread.currentThread()==game;}
  private boolean scope(JsonObject x){return x.has("scope")&&x.getAsJsonObject("scope").equals(new Gson().toJsonTree(scope.fields()))&&mode().equals(string(x,"mode"))&&policy().equals(string(x,"policy"))&&CorrectedFieldCombatHost.SLOT.equals(string(x,"slot"));}
+ static boolean exactBoot(boolean classMode,UUID boot,String domain,JsonObject b){
+  return !classMode||FiftyRegionalAdmission.real(boot)&&b!=null&&FiftyRegionalAdmission.hex(boot).equals(string(b,CorrectedFieldCombatHost.domain(true,STATUS).equals(domain)?"boot":"encounterBoot"));
+ }
  private JsonObject verify(String domain,CorrectedFieldCombatHost.Signed signed,SecretKey key)throws Exception{
-  if(signed==null||key==null||signed.raw().length<1||signed.raw().length>3500||!ModeCaptureSpawnProof.authentic(key,signed.raw(),signed.tag()))return null;var j=JsonParser.parseString(new String(signed.raw(),StandardCharsets.US_ASCII)).getAsJsonArray();if(j.size()!=2||!domain.equals(j.get(0).getAsString())||!Arrays.equals(signed.raw(),wire(j)))return null;var b=j.get(1).getAsJsonObject();return scope(b)?b:null;
+  if(signed==null||key==null||signed.raw().length<1||signed.raw().length>3500||!ModeCaptureSpawnProof.authentic(key,signed.raw(),signed.tag()))return null;var j=JsonParser.parseString(new String(signed.raw(),StandardCharsets.US_ASCII)).getAsJsonArray();if(j.size()!=2||!domain.equals(j.get(0).getAsString())||!Arrays.equals(signed.raw(),wire(j)))return null;var b=j.get(1).getAsJsonObject();return scope(b)&&exactBoot(classMode,boot,domain,b)?b:null;
  }
  public boolean publish(String domain,CorrectedFieldCombatHost.Signed signed){
   if(!game())return false;try{if(verify(domain,signed,nativeKey(domain))==null)return false;var b=new JsonObject();b.addProperty("domain",domain);b.addProperty("raw",HexFormat.of().formatHex(signed.raw()));b.addProperty("tag",HexFormat.of().formatHex(signed.tag()));b.addProperty("runtimeSha",runtime);var f=new JsonArray();f.add(domain(FILE));f.add(b);byte[] bytes=wire(f);String id=serial("field-in/"+domain+"/"+sha(signed.raw()));

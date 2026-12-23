@@ -1,0 +1,57 @@
+{
+  "actualAuth": false,
+  "actualDirectHPChanges": [
+    [
+      "attack",
+      "second",
+      "support",
+      "rockthrow",
+      1,
+      14,
+      0
+    ],
+    [
+      "attack",
+      "first",
+      "guardian",
+      "watergun",
+      1,
+      20,
+      0
+    ]
+  ],
+  "actualNativeStockMockDuoEvidence": true,
+  "actualOwnerAuthenticationDenied": true,
+  "actualProductionPairAuthorityMounted": false,
+  "actualReturnObserved": false,
+  "actualRewardObserved": false,
+  "afterBothDetachedReturnsQuotes": 2,
+  "alphaReady": false,
+  "bothOriginalReturnsRequiredForQuote": true,
+  "detachedMockContributionObserver": true,
+  "fakeSavedReceiptDenied": true,
+  "firstReturnKeepsBothSeats": true,
+  "foreignWrongSignatureGeometryStaleReturnDenied": true,
+  "nativeMockActorLeadSpecimenBattleIdentitiesExact": true,
+  "nativeOwnerReservationStartedSettled": 0,
+  "schema": "origins-native-guardian-duo-detached-return-reward-relay-OFF-v1",
+  "sourceSha256": {
+    "world-zero/encounters/native_stage33_rewards.py": "09bc6d0b10fb90bf7b663ebcee857c02400e08702b284d3833cef30c7ca116fc",
+    "world-zero/encounters/selected_guardian_journal.py": "a04b1da8114d50b61aa9939474913f34d473c18d640e6ef10ab66c26ccb4249d",
+    "world-zero/encounters/selected_guardian_rewards.py": "957c7448b2e4d43119d981393a0f8892ccf36fb9cf57379566c069144ac8b5cc",
+    "world-zero/encounters/selected_guardian_worker.py": "a6fc3df9761816e582a3a08e0c34799b479bd83c7e8effbc12499fe900ebab21",
+    "world-zero/encounters/test_native_guardian_duo_return_reward_relay.py": "384fde2483b7c7f9ae652a254b277193a213de56f603507bcb65a90cd0644a96",
+    "world-zero/qa/evidence/Dec23-Native-Guardian-Moraine-Duo-Contribution-GameTest-OFF.json": "668bd2451c95fb6272b0746f6eb660a7d3ba9bc8d87e266e7e9de8d0b38fe22a",
+    "world-zero/runtime/corrected_owner_fence.py": "02147c63ec5f0653e31453229ecb57e720563f7cd5d3b3d68cc367c448e164f6"
+  },
+  "strictWorkerRelay": true,
+  "syntheticDetachedFields": [
+    "runtime scope",
+    "sessions",
+    "ordered puzzle survey",
+    "saved-world timeline",
+    "return traces and profiles",
+    "private fixture HMAC keys"
+  ],
+  "testsPassed": 2
+}

@@ -1,6 +1,6 @@
 """Actual native separate canonical Blackglass L6 habitat prospects, OFF."""
 from kilnfall_ash_basin import *
-from verify_kilnfall_native_boundary import CAND,V2,V3,V4,V5
+from verify_kilnfall_native_boundary import CAND,V2,V3,V4,V5,V6,V7
 from verify_fulgar_turtwig_independent_bank import path,eye
 from late_cold_shore_habitats import JAR,ROT
 from math import hypot
@@ -12,7 +12,7 @@ SITES={
 'F063':{'species':'Axew','niche':'Broken volcanic ledge','bed':(-1434,101,1832),'obs':(-1430,100,1840),'radius':1,'a':(-1430,99,1855),'b':(-1415,96,1840),'steps':(150,138),'onward':123},
 'F080':{'species':'Ponyta','niche':'Wide connected ash meadow','bed':(-1446,101,1745),'obs':(-1442,101,1753),'radius':2,'a':(-1442,101,1768),'b':(-1427,101,1753),'steps':(249,237),'onward':222}}
 def verify(candidate,jar,rotation,policy):
-    scope=h(candidate.read_bytes());need(scope in(CAND,V2,V3,V4,V5)and tuple(h(p.read_bytes())for p in(jar,rotation,policy))==(JAR,ROT,POLICY),'wrong exact current habitat sources')
+    scope=h(candidate.read_bytes());need(scope in(CAND,V2,V3,V4,V5,V6,V7)and tuple(h(p.read_bytes())for p in(jar,rotation,policy))==(JAR,ROT,POLICY),'wrong exact current habitat sources')
     rows={r['family']:r for r in json.loads(rotation.read_bytes())['rows']};old=json.loads(policy.read_bytes())['rows'];previous=[p['bed']for p in old if p['realm']=='Moltres'];need(len(old)==72 and len(previous)==24,'old72 realm scope differs')
     with ZipFile(candidate)as a:raw=wide(a,-1390,1860,120);district=wide(a,-1370,1900,255)
     s=solids(raw);ng=native_dry_graph(s);d=distances(ng,START);g0=native_dry_graph(solids(district))

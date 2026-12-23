@@ -30,6 +30,7 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
   default boolean signatureCommandReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope){return false;}
   default boolean exactReviewedSignatureWriter(CorrectedNativeOwnerFence.Scope scope,Full43RuntimeCodeWitness.Witness code){return false;}
   default CorrectedSignatureAffinityWitness currentSignatureAffinity(class_3218 w,class_3222 p){return null;}
+  default CorrectedSignatureAffinityWitness retainedSignatureAffinity(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m,CorrectedNativeOwnerFence.WriteToken claim){return null;}
   default Stage33CompleteSignatureVisualFactory.Seat currentSignatureVisual(class_3218 w,class_3222 p){return null;}
   default CorrectedSignatureCraftIngress.Offer signatureOffer(class_3218 w,class_3222 p,CorrectedSignaturePilotPolicy.Rule r){return null;}
   default boolean previewSignaturePaid(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Proposal proposal){return false;}
@@ -222,6 +223,7 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
     public boolean priorSettled(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark a,CorrectedGearReceipt.Mark b){return ready(p)&&adm.priorSettled(w,p,a,b);}
     public boolean priorAllSettled(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark prior,CorrectedSignatureCraftReceipt.Mark signature,CorrectedGearReceipt.Mark next){return ready(p)&&adm.priorAllSettled(w,p,prior,signature,next);}
     public CorrectedSignatureAffinityWitness signatureAffinity(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.signatureAffinity(w,p,m):null;}
+    public CorrectedSignatureAffinityWitness retainedSignatureMoveAffinity(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m,CorrectedNativeOwnerFence.WriteToken claim){return ready(p)?adm.retainedSignatureMoveAffinity(w,p,m,claim):null;}
     public Stage33CompleteSignatureVisualFactory.Seat completeSignatureSeat(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)?adm.completeSignatureSeat(w,p,m):null;}
     public String reviewedSignatureVisualProfile(CorrectedNativeOwnerFence.Scope x){return current()?adm.reviewedSignatureVisualProfile(x):null;}
     public boolean freshVirtualInventory(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return ready(p)&&adm.freshVirtualInventory(w,p,m);}
@@ -257,6 +259,7 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
     public boolean priorSettled(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark ordinary,CorrectedSignatureCraftReceipt.Mark signature,CorrectedSignatureCraftReceipt.Mark next){return ready(p)&&adm.priorSignatureSettled(w,p,ordinary,signature,next);}
     public boolean freshVirtualInventory(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m){return ready(p)&&adm.freshSignatureVirtual(w,p,m);}
     public CorrectedSignatureAffinityWitness affinity(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m){return ready(p)?adm.currentSignatureAffinity(w,p):null;}
+    public CorrectedSignatureAffinityWitness retainedAffinity(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m,CorrectedNativeOwnerFence.WriteToken claim){return ready(p)?adm.retainedSignatureAffinity(w,p,m,claim):null;}
     public CorrectedSignaturePaymentProof.Signed exactPaidSource(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m){return ready(p)?adm.exactSignaturePaidSource(w,p,m):null;}
     public String reviewedSignatureVisualProfile(CorrectedNativeOwnerFence.Scope x){return current()?adm.reviewedSignatureVisualProfile(x):null;}
     public Stage33CompleteSignatureVisualFactory.Seat visualSeat(class_3218 w,class_3222 p,CorrectedSignatureCraftReceipt.Mark m){return ready(p)?adm.currentSignatureVisual(w,p):null;}

@@ -18,7 +18,7 @@ class MaterialBudget:
   if lockbank is not None:
    from corrected_lockbank_paid import Journal
    need(type(lockbank)is Journal and lockbank.shared is harvest.shared,'exact distinct Lockbank source')
-  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None;self.signature=None
+  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None;self.signature=None;self.lockbank_issuer=None
  def attach_signature(self,signature):
   from corrected_signature_material_edges import attach
   self.signature=attach(signature,self.shared)
@@ -28,6 +28,10 @@ class MaterialBudget:
  def attach_brace(self,brace):
   from corrected_frostiron_brace import Journal
   need(type(brace)is Journal and brace.material is self and brace.shared is self.shared,'exact corrected Frostiron Brace material source');self.brace=brace
+ def attach_lockbank_issuer(self,issuer):
+  from corrected_lockbank_issuer import Journal
+  need(type(issuer)is Journal and issuer.material is self and issuer.shared is self.shared and (self.lockbank_issuer is None or self.lockbank_issuer is issuer),'separate exact paid Lockbank issuer budget')
+  self.lockbank_issuer=issuer
  def ledger(self,owner,*,before_revision=None):
   need(before_revision is None or type(before_revision)is int and before_revision>0,'exact optional historical material revision')
   def outer():return self.shared.db.execute("SELECT nonce,lane,revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,)).fetchall()
@@ -86,9 +90,14 @@ class MaterialBudget:
     need(rec is not None and d is not None and rec.plan.owner_plan.revision==rev,'exact actual mixed-grade gear frame source required')
     delta=tuple((d['frame'],g,-d['q'+str(g)]) for g in (1,2,3) if d['frame'] in PROTECTED and d['q'+str(g)])
     source[nonce]=(rev,'GEAR_CRAFT',rec.receipt_sha,delta)
-  watched={'HARVEST','STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY','SIGNATURE_CRAFT'}
+  issuer_nonces=set()
+  if self.lockbank_issuer is not None:
+   for p,t,v in self.lockbank_issuer.released(owner):
+    need(p.lane=='TOOL_ISSUE' and p.nonce not in source,'exact separate paid Lockbank issuer, not free starter tool')
+    put(p,v,[(k,g,-n) for _,k,g,n in t.debits]);issuer_nonces.add(p.nonce)
+  watched={'HARVEST' ,'STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY','SIGNATURE_CRAFT'}
   for nonce,lane,rev in before:
-   if lane not in watched:continue
+   if lane not in watched and nonce not in issuer_nonces:continue
    need(nonce in source and source[nonce][:2]==(rev,lane),'missing exact graded paid source')
    _,_,receipt,deltas=source[nonce]
    for key,g,n in deltas:
@@ -97,7 +106,7 @@ class MaterialBudget:
     if before_revision is None or rev<before_revision:prefix_stock[key,g]+=n
    trace.append((nonce,rev,receipt,deltas))
    if before_revision is None or rev<before_revision:prefix_trace.append((nonce,rev,receipt,deltas))
-  need(before==outer() and set(source)=={n for n,lane,_ in before if lane in watched},'graded source changed during replay')
+  need(before==outer() and set(source)=={n for n,lane,_ in before if lane in watched or n in issuer_nonces},'graded source changed during replay')
   return dict(prefix_stock),h(canonical(dict(scope=self.shared.packset,owner=owner,world=self.shared.world,deployment=self.shared.deployment,trace=prefix_trace)))
  def available(self,owner,key,grade):
   need(key in PROTECTED and type(grade)is int and grade in (1,2,3),'unsupported protected commodity')

@@ -15,7 +15,7 @@ import origins.qa.lifecycle.CorrectedOwnerPermit;
 final class CorrectedProgressionAdmission implements CorrectedRewardsCompositionUnit.Host{
  private static final class State{
   final CorrectedProgressionProfileSource.Snapshot before;final CorrectedRewardsCompositionUnit.Request request;final CorrectedProgressionMailbox.Control reservation;
-  volatile CorrectedNativeOwnerFence.WriteToken token;boolean installed,started,offered;volatile boolean held;long lastAck=-1;
+  volatile CorrectedNativeOwnerFence.WriteToken token;boolean installed,started;volatile boolean held;long lastAck=-1;
   State(CorrectedProgressionProfileSource.Snapshot b,CorrectedRewardsCompositionUnit.Request q,CorrectedProgressionMailbox.Control r){before=b;request=q;reservation=r;}
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedOriginScope scope;private final CorrectedProgressionProfileSource profiles;private final CorrectedProgressionMailbox mailbox;private final Path playerdata;private final UUID boot;
@@ -68,9 +68,13 @@ final class CorrectedProgressionAdmission implements CorrectedRewardsComposition
    }
   }
  }
+ /** Read-only eligibility. Offering a request is not the one-use native
+  * write claim: a transient pre-claim refusal may be offered again. Once the
+  * exact native token is retained or uncertainty is held, never re-offer. */
+ static boolean offerable(boolean started,boolean held,Object claimed){return started&&!held&&claimed==null;}
  @Override public CorrectedRewardsCompositionUnit.Request next(CorrectedOriginScope sc,class_3218 w,long now,Set<UUID> excluded){
   if(!current(sc,w,now))return null;pump(now);
-  for(var e:byOwner.entrySet()){var x=e.getValue();if(x.started&&!x.offered&&!x.held&&!excluded.contains(e.getKey())&&profiles.retainedBefore(x.before,x.reservation.permit().plan(),null)){x.offered=true;return x.request;}}
+  for(var e:byOwner.entrySet()){var x=e.getValue();if(offerable(x.started,x.held,x.token)&&!excluded.contains(e.getKey())&&profiles.retainedBefore(x.before,x.reservation.permit().plan(),null))return x.request;}
   return null;
  }
  private State state(CorrectedRewardsCompositionUnit.Request q){if(q==null)return null;var x=byOwner.get(q.after().owner());return x!=null&&x.request==q&&!x.held&&x.started?x:null;}

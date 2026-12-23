@@ -26,7 +26,7 @@ class FieldSavedAbsence:
                 self.field._gate(now);self.field._verify_unstarted_locked(self.field._latest(),f,now);return f
             self.field._gate(now);v=self.field._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no retained field removal')
             want=dict(**self.field._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f['reason'],observed=f['observed'],flushTick=f['flushTick'],boot=f['boot'],actualRemoval=True,explicitFlush=True,loadedAbsence=True)
-            need(f==want and hexid(f['boot']) not in (self.field.j.scope['world'],self.field.j.scope['deployment'],v['actor'],v['session'],v['lead'],v['entity'],v['pokemon']) and f['reason'] in ('KILLED','DISCARDED') and (f['reason']=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong true-flush field generation boundary')
+            need(f==want and f['boot']==v['encounterBoot'] and hexid(f['boot']) not in (self.field.j.scope['world'],self.field.j.scope['deployment'],v['actor'],v['session'],v['lead'],v['entity'],v['pokemon']) and f['reason'] in ('KILLED','DISCARDED') and (f['reason']=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong true-flush field generation boundary')
         return f
     def _stage(self,raw,tag,f,now):
         s=signed(raw,tag,self.stage_key,STAGE)
@@ -67,9 +67,9 @@ class FieldSavedAbsence:
         # Bind full original flush, export manifest, exact level file and complete entity region scan.
         entity_scan=digest(canonical([EXPORT,digest(x.manifest+x.manifestTag.encode()),m['levelSha256'],m['entityDirectories'],scan,sorted(hexid(f[k]) for k in ('entity','pokemon'))]))
         if f['reason']=='UNSTARTED':
-            v={k:f[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon','preparedSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+            v={k:f[k] for k in ('scope','mode','policy','slot','generation','encounterBoot','actor','session','lead','entity','pokemon','preparedSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=False,nativeInsertionNeverAttempted=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
             raw=canonical([UNSTARTED_ABSENCE,v])
         else:
-            v={k:f[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon','boundSha','lastHitSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+            v={k:f[k] for k in ('scope','mode','policy','slot','generation','encounterBoot','actor','session','lead','entity','pokemon','boundSha','lastHitSha','reason','observed','flushTick')};v.update(flushSha=digest(x.flush),entityFileSha=entity_scan,actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
             raw=canonical([ABSENCE,v])
         return raw,hmac.digest(self.field.keys['absence'],raw,'sha256').hex()
