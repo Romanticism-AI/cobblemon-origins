@@ -55,6 +55,13 @@ public final class CorrectedPartyDungeonFactory {
   private Assembly(CorrectedPartyDungeonCompositionUnit u,Source s){unit=u;source=s;}
   public CorrectedPartyDungeonCompositionUnit unit(){return unit;}
   public CorrectedWorldRoomSource.DungeonRooms dungeonRooms(){return unit.dungeonRooms();}
+  /** Internal exact retained native failure read only. The independently
+   * reviewed retirement host must still authorize safe seats and flush. */
+  Failure retainedFailure(String run){return source.retainedFailure(run);}
+  UUID failureBoot(){return source.p.boot;}
+  CorrectedOriginScope failureScope(){return source.p.scope;}
+  String failureRuntime(){return source.p.runtime;}
+  boolean failureCurrent(Failure f,class_3218 w,long n){return f!=null&&source.retainedFailure(f.bound().prepared().permit().run())==f&&source.deploymentCurrent(source.p.scope,w,n);}
   /** Character factory consumes the room interface first. Bind exact concrete
    * identity-only profile unit once before the aggregate prepare pass. */
   public boolean bindCharacter(CorrectedCharacterTalentUnit c){return source.bind(c);}
@@ -66,9 +73,10 @@ public final class CorrectedPartyDungeonFactory {
    var unit=new CorrectedPartyDungeonCompositionUnit(permit,files,code,source,adapter,k.key("permit"),k.pin("permit"),k.key("terminal"),k.pin("terminal"),k.key("completion"),k.pin("completion"),g.pair,g.solo,g.pairs,g.solos,g.lower,g.returns,g.egg,k.key("survey"),k.pin("survey"),g.anchors,p.physical,k.key("spawn"),k.pin("spawn"),k.key("due"),k.pin("due"),p.port);p.consumed=true;p.startMonitor();return new Assembly(unit,source);
   }catch(Exception|LinkageError denied){return null;}
  }
+ record Failure(GuardianSelectedSpawnHost.Bound bound,String reason){}
  private static final class Source implements CorrectedPartyDungeonCompositionUnit.Admission{
   private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedOriginPrivateAdmission origin;private final Prepared p;private final String adapter;
-  private CorrectedCharacterTalentUnit character;private final Map<UUID,RunState> runs=new HashMap<>();private final Set<Integer> nativeNonces=new HashSet<>();
+  private CorrectedCharacterTalentUnit character;private final Map<UUID,RunState> runs=new HashMap<>();private final Set<Integer> nativeNonces=new HashSet<>();private final Map<String,Failure> failures=new HashMap<>();
   private record RunState(CorrectedGuardianSurveyHost.Run run,List<CorrectedGuardianSurveyHost.Profile> profiles){}
   Source(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedOriginPrivateAdmission origin,Prepared p,String adapter){server=s;world=w;fence=f;this.permit=permit;this.files=files;this.code=code;this.origin=origin;this.p=p;this.adapter=adapter;}
   boolean bind(CorrectedCharacterTalentUnit c){if(c==null||character!=null||server.method_3788()!=0||!server.method_18854()||!code.matchesActualClassOrigin(CorrectedCharacterTalentUnit.class)||!c.boundTo(server,world,fence))return false;character=c;return true;}
@@ -118,9 +126,11 @@ public final class CorrectedPartyDungeonFactory {
   public CorrectedPartyDungeonCompositionUnit.Survey nextSurvey(CorrectedOriginScope sc,class_3218 w,long n){return deploymentCurrent(sc,w,n)?p.port.next(w,n):null;}
   public boolean insertionDue(GuardianSelectedSpawnHost.Prepared p,long n){return false;/* composition owns independently signed future dispatch */}
   public void abandoned(UUID run){runs.remove(run);}
-  public void retired(String run){try{var id=UUID.fromString(run.replaceFirst("(.{8})(.{4})(.{4})(.{4})(.{12})","$1-$2-$3-$4-$5"));runs.remove(id);}catch(RuntimeException denied){}}
+  public void heldFailure(GuardianSelectedSpawnHost.Bound b,String reason){if(b==null||!server.method_18854()||!Set.of("disconnect","uncertain-cleanup","loss","fled","cancelled").contains(reason)||retained(b.prepared().permit())==null)return;String run=b.prepared().permit().run();failures.putIfAbsent(run,new Failure(b,reason));}
+  Failure retainedFailure(String run){if(run==null||!server.method_18854())return null;var value=failures.get(run);return value!=null&&retained(value.bound().prepared().permit())!=null?value:null;}
+  public void retired(String run){failures.remove(run);try{var id=UUID.fromString(run.replaceFirst("(.{8})(.{4})(.{4})(.{4})(.{12})","$1-$2-$3-$4-$5"));runs.remove(id);}catch(RuntimeException denied){}}
   public void completed(String run){retired(run);}
-  public void closeAdmission(){p.stopMonitor();runs.clear();}
+  public void closeAdmission(){p.stopMonitor();runs.clear();failures.clear();}
   public void joined(MinecraftServer s,class_3222 a){}
   public void left(MinecraftServer s,class_3222 a){/* original native session no longer current; durable seat stays fail-closed */}
  }

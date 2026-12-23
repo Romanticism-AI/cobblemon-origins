@@ -204,7 +204,23 @@ class Test(unittest.TestCase):
     for k in range(3):hs=com(hs,'harvest',44000+k*6,U(9440+k))
     self.assertEqual(cj.effective_current(s.owner).credits,(1,0,0,0,0,0));self.assertEqual(progress.commercial_xp(s.owner,cj),(127,52));self.assertEqual(bj.prior(s.owner).xp,20)
 
-    if os.getenv('ORIGINS_SIGNATURE_ACTUAL_ECONOMY_FIXTURE'):
+    if os.getenv('ORIGINS_SIGNATURE_FUNDED_FIXTURE'):
+     # Detached exact paid source extension: replace prior normalized inventory
+     # after Brace, earn two new Q1 Timber and a second independently paid Ingot.
+     host.cells=bh.cells
+     for k in range(3):hs=com(hs,'harvest',45200+k*6,U(9455+k))
+     hs=com(hs,'smelt',45800,U(9460))
+     self.assertEqual(len(cj.paid_ingot(s.owner,1)),64)
+     hs=gather(47000,hs,RoutineContinuation,ROUTINE,spacing=6)
+     hs=gather(49000,hs,RoutineContinuation,ROUTINE,spacing=6)
+     self.assertEqual(budget.available(s.owner,'frostpine_timber',1),2)
+     if wj.current(s.owner) is None:
+      import workshop_native_cas as wn
+      from test_corrected_workshop_paid import Host as WHost
+      wj.enroll(WHost(wb,wn.Snapshot(s.owner,s.world,s.session,0,None,0,(None,)*41,wn.Progress((0,)*3,(0,)*9,(0,)*3,()))),s.owner)
+     from signature_private_economy_fixture import exercise
+     exercise(self,tmp,f,wj,budget,cj,s.owner,s.session,Path(os.environ['ORIGINS_SIGNATURE_FUNDED_FIXTURE']).read_bytes(),50000,funded=True)
+    elif os.getenv('ORIGINS_SIGNATURE_ACTUAL_ECONOMY_FIXTURE'):
      from signature_private_economy_fixture import exercise
      exercise(self,tmp,f,wj,budget,cj,s.owner,s.session,Path(os.environ['ORIGINS_SIGNATURE_ACTUAL_ECONOMY_FIXTURE']).read_bytes(),45000)
     cj.close();qj.close();sj.close();lj.close();lm.close()

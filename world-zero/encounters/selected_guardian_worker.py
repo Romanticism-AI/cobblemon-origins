@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS corrected_guardian_future_due(run TEXT NOT NULL,phase
         with self.j.txn():
             self._gate(now);hexid(boot);need(boot not in (self.j.scope['world'],self.j.scope['deployment']),'exact current boot')
             db=self.j.db;runs=db.execute('SELECT run FROM selected_run ORDER BY run LIMIT 4097').fetchall();need(len(runs)<=4096,'room control history bound')
-            held=[];expected=set()
+            held=[];expected=set();sites=set()
             for (run,) in runs:
                 p,row=self.j._row(run,now);state=row[4]
                 if state=='complete':self.j._completion(run,now);continue
@@ -41,7 +41,7 @@ CREATE TABLE IF NOT EXISTS corrected_guardian_future_due(run TEXT NOT NULL,phase
                     need(all(v[k]==p[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and ticks(v['observed'])<=now,'changed signed room closure')
                     if state=='abandoned-unreturned':need(v['terminalSha']==row[13]==digest(row[11]),'changed abandoned terminal');self.j._terminal(p,row,row[11],row[12],now)
                     continue
-                need(state in ('admitted','prepared','inserting','bound','started','terminal'),'unknown selected room phase')
+                need(state in ('admitted','prepared','inserting','bound','started','terminal') and p['site'] not in sites,'unknown or overlapping selected room phase');sites.add(p['site'])
                 for actor,session,lead in p['seats']:
                     expected.add((actor,session,lead,run));held.append([actor,session,run,state])
             need(expected==set(db.execute('SELECT actor,session,lead,run FROM selected_active_seat')) and len(expected)==len(held),'missing or extra selected room seat')

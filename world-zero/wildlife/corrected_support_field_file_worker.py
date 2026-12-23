@@ -3,7 +3,7 @@ Actual saved world time is supplied by the independently admitted runtime clock.
 No field activation, no automatic stock mode conversion or reward.
 """
 from pathlib import Path
-import hmac,json,os,stat,tempfile,uuid
+import fcntl,hmac,json,os,shutil,stat,tempfile,uuid
 from native_stage33_scheduler import canonical,digest,signed,need,hashid,hexid,ticks
 from corrected_support_field_journal import Journal,PREPARED,BOUND,HIT,EXPIRED,FLUSH,UNSTARTED_FLUSH,INSERT,TICKET,MODE,BASE_CURVE,wire
 from corrected_support_field_saved_absence import FieldSavedAbsence
@@ -20,7 +20,7 @@ class FileWorker:
         a=signed(approval,mac,approval_key,APPROVAL)
         need(a==dict(scope=journal.j.scope,fieldPolicy=journal.policySha,approvalSha=digest(journal.approval[0]),runtimeSha=runtime,boot=boot,statusKey=digest(status_key),issued=a['issued'],expires=a['expires'],review='explicit-support-bond-field-native-file-worker-no-reward') and hexid(boot) not in (journal.j.scope['world'],journal.j.scope['deployment']) and ticks(a['issued'])<=now<ticks(a['expires']),'foreign field runtime worker approval')
         st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private field worker directory')
-        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None;self.boot=boot;self.workerPins=dict(workerApproval=digest(approval_key),workerStatus=digest(status_key))
+        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None;self.laneCursor={False:None,True:None};self.boot=boot;self.workerPins=dict(workerApproval=digest(approval_key),workerStatus=digest(status_key))
         with journal.j.txn():journal._gate(now);journal.reserve_site_keys_locked(dict(workerApproval=approval_key,workerStatus=status_key))
         self.absence,self.stage_provider,self.live_root,self.export_root=absence,stage_provider,live_root,export_root
         if absence is not None:need(type(absence)is FieldSavedAbsence and absence.field is journal and callable(stage_provider) and isinstance(live_root,Path) and isinstance(export_root,Path) and export_root.resolve(strict=True)==export_root,'explicit separate actual field saved-absence worker')
@@ -99,11 +99,19 @@ class FileWorker:
             stage,stage_tag=self.stage_provider(a,now)
             # Native explicit flush may be superseded before file export; never
             # invent absence. A later actual flush produces a new receipt.
-            output=self.export_root/('field-'+str(g)+'-'+digest(raw)[:20])
+            output=self.export_root/('field-'+str(g)+'-'+digest(raw)[:20]+'-'+uuid.uuid4().hex)
+            need(not output.exists(),'fresh field snapshot path')
             try:
                 snap=self.absence.export(self.live_root,output,raw,mac,stage,stage_tag,now)
                 ar,at=self.absence.issue(snap,now)
-            except (OSError,ValueError):return False
+            except (OSError,ValueError):
+                # Only remove this worker's newly allocated failed private
+                # snapshot; preserve the original native receipt for retry.
+                try:
+                    st=output.lstat()
+                    if stat.S_ISDIR(st.st_mode) and st.st_uid==os.geteuid() and stat.S_IMODE(st.st_mode)==0o700:shutil.rmtree(output)
+                except OSError:pass
+                return False
             (self.field.retire if domain==FLUSH else self.field.retire_unstarted)(raw,mac,ar,at,now)
         return True
     def status(self,now):
@@ -115,18 +123,42 @@ class FileWorker:
             data=dict(scope=self.field.j.scope,mode=self.field.mode,policy=self.field.policySha,slot=self.field.slot,runtimeSha=self.runtime,boot=self.boot,observed=now,available=available,nextGeneration=(1 if physical is None else physical['generation']+1) if available else None,generation=v['generation'] if v else None,phase=v['phase'] if v else None,boundSha=v['boundSha'] if v else None,lastHitSha=v['lastHitSha'] if v else None,terminal=v['terminal'] if v else None)
         raw,mac=wire(STATUS,data,self.status_key);self._out(STATUS,raw,mac,name('field-status/','latest'),replace=True)
     def pump(self,now,limit=32):
-        self._gate(now);need(type(limit)is int and 1<=limit<=64,'bounded field mailbox pump')
-        # Preserve immutable sources until exact successful processing. Stale
-        # or invalid receipts stay quarantined for review, never retried as a hit.
-        paths=sorted(self.root.glob('*.receipt'))
-        if self.cursor is not None:
-            paths=[p for p in paths if p.name>self.cursor]+[p for p in paths if p.name<=self.cursor]
-        for path in paths[:limit]:
-            self.cursor=path.name
+        # Standalone fixture/maintenance compatibility; integrated supervisors
+        # invoke only their dedicated lanes in independent processes.
+        self.pump_control(now,limit)
+        if self.absence is not None:self.pump_artifact(now)
+    def _lane(self,now,limit,artifact):
+        self._gate(now);need(type(limit)is int and 1<=limit<=64,'bounded independent field mailbox lane')
+        # Original signed receipts are immutable. A control process must never
+        # follow a terminal FLUSH into a full live save export.
+        paths=sorted(self.root.glob('*.receipt'));cursor=self.laneCursor[artifact]
+        if cursor is not None:paths=[p for p in paths if p.name>cursor]+[p for p in paths if p.name<=cursor]
+        count=0
+        for path in paths[:max(16,4*limit)]:
+            self.laneCursor[artifact]=path.name
             try:
+                domain,_,_,_=self._input(path)
+                if (domain in (FLUSH,UNSTARTED_FLUSH))!=artifact:continue
+                count+=1
                 if self.process(path,now):
                     os.unlink(path);fd=os.open(self.root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
                     try:os.fsync(fd)
                     finally:os.close(fd)
-            except (ValueError,OSError,KeyError,TypeError):continue
-        self.status(now)
+            except (ValueError,OSError,KeyError,TypeError):pass
+            if count>=limit:break
+        return count
+    def pump_control(self,now,limit=8):
+        self._lane(now,limit,False);self.status(now)
+    def pump_artifact(self,now,limit=1):
+        # A separately constructed process-local journal and a single exact
+        # artifact worker. Nonblocking per-site lock across cooperative processes.
+        self._gate(now);need(self.absence is not None and limit==1,'explicit independent saved absence lane')
+        lock=self.root/'.field-artifact-lock';fd=os.open(lock,os.O_CREAT|os.O_RDWR|os.O_NOFOLLOW,0o600)
+        try:
+            st=os.fstat(fd);other=lock.lstat()
+            need(stat.S_ISREG(st.st_mode) and stat.S_IMODE(st.st_mode)==0o600 and st.st_uid==self.identity[2] and st.st_nlink==1 and (st.st_dev,st.st_ino)==(other.st_dev,other.st_ino),'invalid field artifact lock')
+            try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
+            except BlockingIOError:return 0
+            self._current();other=lock.lstat();need((st.st_dev,st.st_ino)==(other.st_dev,other.st_ino),'changed field artifact lock')
+            return self._lane(now,1,True)
+        finally:os.close(fd)

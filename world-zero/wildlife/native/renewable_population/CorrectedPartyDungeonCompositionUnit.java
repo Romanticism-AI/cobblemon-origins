@@ -25,6 +25,7 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
   default DueWire insertionWire(GuardianSelectedSpawnHost.Prepared p,long tick){return null;}
   default DueWire battleWire(GuardianSelectedSpawnHost.Bound b,long tick){return null;}
   void retired(String run);
+  default void heldFailure(GuardianSelectedSpawnHost.Bound b,String reason){}
   default void completed(String run){}
   default void closeAdmission(){}
   default void unreturned(GuardianSelectedBattleSession.Terminal terminal,long now){}
@@ -136,7 +137,13 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
    public boolean insertionDue(GuardianSelectedSpawnHost.Prepared p,long t){return exact(p.permit(),t)&&insertion(p,t,false);}
    public GuardianSelectedBattleSession battle(GuardianSelectedSpawnHost.Bound b,long t){return battleSession(b,t);}
    public GuardianSelectedCompletion completion(GuardianSelectedBattleSession.Terminal t,long now){return completionSession(t,now);}
-   public void retired(String run){source.retired(run);}
+   public void heldFailure(GuardianSelectedSpawnHost.Bound b,String reason){source.heldFailure(b,reason);}
+   public boolean retirementConfirmed(GuardianSelectedSpawnHost.Bound b,long n){
+    if(!current(n)||b==null)return false;var p=b.prepared().permit();
+    for(var seat:p.seats()){var v=lifecyclePort.roomSeat(permit.boot(),seat.actor(),seat.session(),n);if(!v.known()||(!v.absent()&&(v.run()==null||v.run().equals(p.run()))))return false;}
+    return true;
+   }
+   public void retired(String run){source.retired(run);lifecyclePort.forget(run);}
    public void unreturned(GuardianSelectedBattleSession.Terminal terminal,long now){source.unreturned(terminal,now);}
    public void completed(String run){source.completed(run);lifecyclePort.forget(run);}
   });if(bridge==null)throw new IllegalStateException("actual guardian native bridge refused");
@@ -171,6 +178,6 @@ public final class CorrectedPartyDungeonCompositionUnit implements CorrectedWood
   if(bridge.prepare(scope.fields(),q.raw(),q.tag(),pairSelection,soloSelection,lowerProfiles.get(p.site()),g,q.actors())!=null)lifecyclePort.consumePermit(p.run());
  }
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s!=server||!activated(a))throw new IllegalStateException("party dungeon not armed before client");source.joined(s,p);}
- public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s==server&&activated(a))source.left(s,p);}
+ public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s==server&&activated(a)){bridge.interruptOriginal(p);source.left(s,p);}}
  public void retire(){if(retired)return;retired=true;var b=bridge;var sp=spawn;Runnable stop=()->{if(survey!=null)survey.close();if(due!=null)due.close();if(lifecyclePort!=null)lifecyclePort.close();Arrays.fill(spawnKey,(byte)0);Arrays.fill(dueKey,(byte)0);if(b!=null)b.close();else if(sp!=null)sp.close();source.closeAdmission();Arrays.fill(permitKey,(byte)0);Arrays.fill(terminalKey,(byte)0);Arrays.fill(completionKey,(byte)0);};if(server==null||server.method_18854())stop.run();else server.execute(stop);}
 }

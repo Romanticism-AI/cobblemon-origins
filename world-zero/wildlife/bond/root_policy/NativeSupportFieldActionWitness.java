@@ -29,6 +29,12 @@ public final class NativeSupportFieldActionWitness{
   var fresh=gate.selectedScopeRead(t);var selected=gate.selectedBond(t);var b=gate.bondBase(cue,ability.skill,Phase.FINISH,t);
   return fresh!=null&&original.same(fresh)&&ability.selected(selected)&&selected.matches(fresh,t)&&b!=null&&b.evaluator()==evaluator&&b.milliB()==base&&b.level()==level&&b.role()==ability.roleId;
  }
+ public static final class Readback{
+  private final NativeSupportFieldActionWitness original;private final NativeWildDamageEvidence.Evidence evidence;
+  private Readback(NativeSupportFieldActionWitness original,NativeWildDamageEvidence.Evidence evidence){this.original=original;this.evidence=evidence;}
+  public boolean same(NativeSupportFieldActionWitness a,PokemonEntity e,class_3218 w,int t,float before,float after,float absBefore,float absAfter,int pokemonBefore,int pokemonAfter){return a==original&&e==original.target&&w==original.world&&t==original.tick&&evidence.fieldKey().entity()==e&&evidence.fieldKey().tick()==t&&evidence.worldHealthBefore()==before&&evidence.worldHealthAfter()==after&&evidence.fieldKey().abs()==absBefore&&evidence.worldAbsorptionAfter()==absAfter&&evidence.pokemonHealthBefore()==pokemonBefore&&evidence.pokemonHealthAfter()==pokemonAfter&&!evidence.battleHpProven()&&!evidence.captureWeakeningProven()&&!evidence.persistentPokemonHpProven();}
+ }
+ static Readback readback(NativeSupportFieldActionWitness a,NativeWildDamageEvidence.Evidence e){return a!=null&&e!=null&&!e.battleHpProven()&&!e.captureWeakeningProven()&&!e.persistentPokemonHpProven()?new Readback(a,e):null;}
  public class_3222 actor(){return actor;}public PokemonEntity target(){return target;}public class_1282 source(){return source;}public int tick(){return tick;}
  public String family(){return ability.family;}public String species(){return ability.species;}public String affinity(){return ability.affinity;}public int role(){return ability.roleId;}public String skill(){return ability.skill.name();}public UUID specimen(){return original.specimen();}public int level(){return level;}public int baseMilliB(){return base;}public int nominalMilliDamage(){return ability.nominal(base);}public float amount(){return ability.amount(base);}
 }

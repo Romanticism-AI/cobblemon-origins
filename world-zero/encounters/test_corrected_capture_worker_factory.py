@@ -106,6 +106,14 @@ class Test(unittest.TestCase):
     actual_world=Path(saved_fixture).resolve(strict=True);files,dirs=entity_roster(actual_world)
     for d in dirs:(paths.live/d).mkdir(parents=True,exist_ok=True)
     for n in files:shutil.copyfile(actual_world/n,paths.live/n)
+    # Exact actual selected raw FULL terrain chunks (not generated or
+    # substituted) independently bound optional temporary ticket rings.
+    (paths.live/'region').mkdir(mode=0o700)
+    from io import BytesIO
+    with ZipFile(BytesIO(terrain)) as z:
+     for n in z.namelist():
+      if re.fullmatch(r'region/r\.-?[0-9]+\.-?[0-9]+\.mca',n):(paths.live/n).write_bytes(z.read(n))
+
     # The actual previous native marker result is separately test-signed;
     # all fifteen expected InteractionEntity saved bytes originate in the
     # real stock native GameTest, not a synthetic NBT writer.
@@ -144,6 +152,15 @@ class Test(unittest.TestCase):
     # Select a real marker-bearing region via independently verified scan.
     from corrected_capture_nursery_saved import scan
     saved=scan(paths.live,book,assembly.loop.nursery.survey,roster,{k:'INSTALLED' for k in roster})
+    safe={k for k,v in saved.items() if 'ticket' in json.loads(v)}
+    self.assertEqual(safe,{k for k in roster if k.startswith(('articuno_','moltres_'))})
+    # Missing actual FULL terrain region denies temporary ticket but never
+    # changes the independent marker roster or installs anything.
+    from corrected_capture_nursery_saved import ticket_rings
+    check_site=next(iter(sorted(safe)));cx,cz=json.loads(saved[check_site])['ticket']['chunk'];block_region=paths.live/f'region/r.{cx//32}.{cz//32}.mca';moved=root/'fixture-missing-block-ring.mca';block_region.rename(moved)
+    try:self.assertNotIn(check_site,ticket_rings(paths.live,book,assembly.loop.nursery.survey,{check_site}))
+    finally:moved.rename(block_region)
+
     marker_region=paths.live/json.loads(next(iter(saved.values())))['region'];missing=root/'fixture-removed-region.mca';marker_region.rename(missing)
     try:
      with self.assertRaises(ValueError):coordinator.prepare_capture(selected,physical,ranks,paths,keys,new_ap,terrain,providers,cobblemon,policy,create=False)

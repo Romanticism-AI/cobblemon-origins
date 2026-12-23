@@ -1,0 +1,276 @@
+{
+  "actualAddedRootedNativeVoxels": 3644,
+  "actualAllEligibleInteriorFloorConnected": 10331,
+  "actualAllOldNewVoidFacingProbesSafe": 707,
+  "actualAllPriorOldBoundaryReachable": 588,
+  "actualClosedInaccessibleFloorPockets": 34,
+  "actualHistoricalStatesUnchanged": true,
+  "actualIndividualRootedSpruceProofs": [
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 159,
+      "rawSha256": "5059afdd7fbdb13df3c957afe5e2de85c747cb81db89f5d6c7864213f929b090",
+      "root": [
+        -1691,
+        85,
+        -675,
+        11,
+        159
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "57b99d44a50f5ede20dbe58e06260a3c736490e0160ee07dc67db9c9c015544f",
+      "root": [
+        -1684,
+        86,
+        -681,
+        12,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 158,
+      "rawSha256": "045a021185445461fc8344362eff21282a0fc75f1cb7ad669801bddb14c64a16",
+      "root": [
+        -1699,
+        86,
+        -684,
+        10,
+        158
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 159,
+      "rawSha256": "b7a9050491340db2323b3eb45400c2a02626c9b0028f382a4276359dae0005ee",
+      "root": [
+        -1688,
+        88,
+        -692,
+        11,
+        159
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "7fa044a5a6797b80feec9f9a6c129a268b0ea069114f8fec8f6e962e3511fa2b",
+      "root": [
+        -1702,
+        89,
+        -694,
+        12,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 157,
+      "rawSha256": "ed84ee1cc19dcaee74327add72f53d92b3a1804a68f00db18e9abdd11a13ca62",
+      "root": [
+        -1674,
+        86,
+        -698,
+        9,
+        157
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "e0481ed6992292de96b537c2fb324bb919823bb22f6c2bafc9bde77c90b745c8",
+      "root": [
+        -1667,
+        82,
+        -709,
+        12,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 158,
+      "rawSha256": "71be49e7f50a74b37b0fa985e7d43e196fe8c9f02a87032ec77770872040d520",
+      "root": [
+        -1672,
+        84,
+        -662,
+        10,
+        158
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 157,
+      "rawSha256": "71ba083c214f4724625cc06df38e771d167cb54c750ca5af76425d3a952e3876",
+      "root": [
+        -1664,
+        83,
+        -683,
+        9,
+        157
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "c3a840dd5027f719a6aa266f814fa88ce652dc5f2568e6b4b6d9fcd1f5a72762",
+      "root": [
+        -1688,
+        94,
+        -729,
+        12,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 158,
+      "rawSha256": "56685f917de4a6c28ba9617689cbf1c479ae9d136737fb0898e81470cf24ca45",
+      "root": [
+        -1704,
+        84,
+        -667,
+        10,
+        158
+      ]
+    }
+  ],
+  "actualInheritedOldToOldUnsafeUnchanged": [
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      -1,
+      1
+    ],
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      0,
+      1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      -1,
+      -1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      0,
+      -1
+    ],
+    [
+      [
+        -1703,
+        97,
+        -636
+      ],
+      1,
+      0
+    ],
+    [
+      [
+        -1687,
+        96,
+        -634
+      ],
+      -1,
+      0
+    ],
+    [
+      [
+        -1665,
+        99,
+        -631
+      ],
+      1,
+      0
+    ]
+  ],
+  "actualInteriorFloorDisconnected": 0,
+  "actualMaterialOnlyChanges": 2868,
+  "actualNativeBroadSlumpColumns": 308,
+  "actualNewLocalReachableStances": 36778,
+  "actualNewOrOldNewUnsafeFalls": 0,
+  "actualNewlyReachableHighStances": 0,
+  "actualOldGateOrderedDistancesExact": 169,
+  "actualPriorHistoricalLocalReachableDistancesExact": 26447,
+  "actualPriorLocalReachableStances": 37110,
+  "actualProtectedColumnsUntouched": true,
+  "actualRemovedOnlyFormerNewSpruceVoxels": 484,
+  "actualStrictD8Probes": 85000,
+  "archive": "5832be2ec53f3526b9c772e4a966ad491626137d0f4ff7d3f8d6980e8317d917",
+  "base": "f00337ede9d3fc3a88fc22a3a556fbfec15f86f414b5267a7493f237fe2c5dd1",
+  "regions": {
+    "region/r.-4.-2.mca": {
+      "added": 3644,
+      "changedPackets": [
+        470,
+        471,
+        501,
+        502,
+        503,
+        532,
+        533,
+        535,
+        564,
+        565,
+        566,
+        567,
+        596,
+        597,
+        598,
+        599,
+        600,
+        628,
+        630,
+        631,
+        632,
+        633,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        692,
+        693,
+        694,
+        695,
+        696,
+        698,
+        723,
+        724,
+        725,
+        727,
+        730,
+        731,
+        755,
+        756,
+        757,
+        762,
+        763,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794
+      ],
+      "materialChanges": 2868,
+      "removed": 484,
+      "sourceRegion": "9e0788250490165273f0bbb316ce11dadd9dfc3b820b26b6312a5a750128b466",
+      "targetRegion": "187d36f4ae25cba2e205743e14dea56ddae86c7bec6401bede69c0561d5e7ea7"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/frostpine-kettle-actual-wall-slumps/1",
+  "visualApproval": false
+}

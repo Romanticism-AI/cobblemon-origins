@@ -51,6 +51,9 @@ class Test(unittest.TestCase):
     def test_solo_pair_and_replay_revocation(self):
         for site,mode,offset in [('reedglass','solo',0),('thunderhead','pair',1000)]:
             if site=='thunderhead':
+                # Independent scenario: previous terminal was deliberately corrupted
+                # and must keep its physical room held, not silently be reused.
+                self.j.close();self.path=self.path.with_name('selected-second.sqlite');self.j=self.open()
                 self.lower_complete('reedglass',offset,offset+100,offset-100);self.lower_complete('fulgar',offset,offset+200,offset-50)
             v=self.prepare(site,mode,offset);raw,tag=sign(TERMINAL,v,self.keys['terminal'])
             with self.assertRaises(ValueError):self.j.terminal(*sign(TERMINAL,dict(v,modes=['heal']*len(v['seats'])),self.keys['terminal']),v['observed'])
@@ -89,11 +92,49 @@ class Test(unittest.TestCase):
         self.assertEqual(self.j.retire(*sign(RETIRE,retirement,self.keys['completion']),now+10),'retired')
         self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat').fetchone(),(0,))
         self.prepare('reedglass','solo',0,100,30)
+    def test_disconnected_original_pair_stays_held_across_restart(self):
+        v=self.prepare('reedglass','pair');now=v['started']+1
+        p,r=self.j._row(v['run'],now)
+        self.assertEqual(r[4],'started')
+        self.j.close();self.j=self.open()
+        self.assertEqual(set(self.j.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(v['run'],))),{tuple(s) for s in v['seats']})
+        for query in (self.j.retained_terminal,self.j.retained_completion):
+            with self.assertRaises(ValueError):query(v['run'],now)
+        with self.assertRaises(ValueError):self.prepare('reedglass','pair',0,100,30)
+        bad=dict(scope=self.scope,run=v['run'],nonce=v['nonce'],seats=v['seats'],permitSha=v['permitSha'],reason='disconnect',observed=now,nativeAbsenceSha='a'*64,safeOriginalSeatsSha='b'*64)
+        # Native stop observation by itself does not carry independent saved
+        # absence and safe original seats. A different key, replacement
+        # session, or stale completion signature cannot release either seat.
+        with self.assertRaises(ValueError):self.j.retire(*sign(RETIRE,bad,self.keys['terminal']),now)
+        replacement=[[*v['seats'][0]],[v['seats'][1][0],uid(999999),v['seats'][1][2]]]
+        with self.assertRaises(ValueError):self.j.retire(*sign(RETIRE,dict(bad,seats=replacement),self.keys['completion']),now)
+        with self.assertRaises(ValueError):self.j.retire(*sign(RETIRE,bad,self.keys['completion']),now+41)
+        self.assertEqual(self.j.db.execute('SELECT state,terminal FROM selected_run WHERE run=?',(v['run'],)).fetchone(),('started',None))
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat WHERE run=?',(v['run'],)).fetchone(),(2,))
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_retire WHERE run=?',(v['run'],)).fetchone(),(0,))
     def test_even_signed_same_tick_terminal_denied(self):
         v=self.prepare('reedglass','solo');v['started']=v['spawned']
         self.j.db.execute('UPDATE selected_run SET dispatch_tick=? WHERE run=?',(v['started'],v['run']))
         with self.assertRaises(ValueError):self.j.terminal(*sign(TERMINAL,v,self.keys['terminal']),v['observed'])
         self.assertEqual(self.j.db.execute('SELECT state,terminal FROM selected_run WHERE run=?',(v['run'],)).fetchone(),('started',None))
+    def test_independent_groups_cannot_share_uninstanced_site(self):
+        v=self.prepare('reedglass','pair');now=v['started']+1
+        with self.assertRaisesRegex(ValueError,'physical guardian site already occupied'):
+            self.prepare('reedglass','solo',1000,1000,30)
+        with self.assertRaisesRegex(ValueError,'physical guardian site already occupied'):
+            self.prepare('reedglass','pair',2000,2000,180)
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_run').fetchone(),(1,))
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat').fetchone(),(2,))
+        bad=dict(scope=self.scope,run=v['run'],nonce=v['nonce'],seats=v['seats'],permitSha=v['permitSha'],reason='disconnect',observed=now,nativeAbsenceSha='a'*64,safeOriginalSeatsSha='b'*64)
+        self.j.retire(*sign(RETIRE,bad,self.keys['completion']),now)
+        self.prepare('reedglass','solo',1000,1000,30)
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat').fetchone(),(1,))
+    def test_no_three_or_four_member_guardian_admission(self):
+        for size in (3,4):
+            v=dict(scope=self.scope,run=uid(1000+size),site='reedglass',mode='pair',nonce=uid(1100+size),seats=[[uid(10000+3*i+j) for j in range(3)] for i in range(size)],issued=self.now+1,expires=self.now+120)
+            with self.assertRaisesRegex(ValueError,'exact original seats'):
+                self.j._permit(*sign(PERMIT,v,self.keys['permit']),self.now+1)
+        self.assertEqual(self.j.db.execute('SELECT count(*) FROM selected_active_seat').fetchone(),(0,))
     def test_old_scope_and_capstone_solo(self):
         with self.assertRaises(ValueError):scope(dict(self.scope,packset='0'*64))
         with self.assertRaises(ValueError):self.prepare('thunderhead','solo')

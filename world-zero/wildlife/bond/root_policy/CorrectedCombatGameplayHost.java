@@ -79,6 +79,11 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   var fresh=x.selection.admission(t);return a.same(fresh)?fresh:null;
  }
  boolean exactEquipment(origins.equipment.CorrectedEquipmentCompositionUnit expected){return expected!=null&&source.exactEquipment(expected);}
+ CorrectedRootBondEligibility.Admission supportFieldAdmission(class_3218 w,class_3222 p,int t,origins.nativeproof.CorrectedSupportFieldCatalog.Root expected){
+  var x=exact(w,p,t);if(x==null||expected==null)return null;var a=x.selection.admission(t);var b=x.selection.scope(t);
+  if(a==null||b==null||a.profile().role()!=expected.role()||b.role()!=CorrectedRootBondEligibility.role(a.profile().role())||!expected.family().equals(b.family())&&!("F074".equals(expected.family())&&"F74".equals(b.family()))||!a.specimen().equals(b.specimen())||!(a.affinity() instanceof CorrectedBondDeck.Affinity affinity)||!affinity.valid()||!expected.affinity().equals(affinity.name()))return null;
+  var fresh=x.selection.admission(t);return a.same(fresh)?fresh:null;
+ }
  origins.nativeproof.CorrectedCaptureActorGate.Profile retainedAffinityProfile(class_3218 w,class_3222 p,int t,origins.qa.lifecycle.CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){return source.retainedAffinityProfile(w,p,t,plan,write);}
  public CorrectedRootBondEligibility.Authority bondAuthority(class_3218 w,class_3222 p){return (s,q,a,t)->{var x=exact(w,p,t);return q==w&&a==p&&x!=null?x.selection.admission(t):null;};}
  public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&gate.bindBase(base,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
@@ -94,7 +99,9 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
  }
  public Handler bondHandler(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,Skill skill,int t){
   if(exact(w,p,t)==null)return null;var s=w.method_8503();Handler h;
-  if(skill==Skill.CORRECTED_DUSKULL_GAZE&&origins.nativeproof.CorrectedFieldCombatHost.room(s,p,t)!=null){
+  if(NativeSupportFieldActionWitness.Ability.of(skill)!=null&&origins.nativeproof.CorrectedFieldCombatHost.supportRoot(s,p,t)!=null){
+   if(!bonds.supports(skill))return null;var c=source.get(NativeSupportBondFieldStrike.class,skill,s,w,p,gate,original,t);if(c==null)return null;h=PrivateNativeCombatInputGate.supportFieldStrike(s,w,p,c,skill);
+  }else if(skill==Skill.CORRECTED_DUSKULL_GAZE&&origins.nativeproof.CorrectedFieldCombatHost.room(s,p,t)!=null){
    if(fieldPrepared==null||!fieldPrepared.currentThread()||fieldAdmission(w,p,t)==null||!bonds.supports(skill)||!gate.fieldV2(t))return null;
    var f=fieldControllers.get(p.method_5667());if(f!=null&&(f.gate!=gate||!f.controller.boundTo(s,w,p))){retireField(p.method_5667());f=null;}
    if(f==null){var c=CorrectedDuskullFieldSource.candidatePrepared(s,w,p,gate,fieldPrepared,t);if(c==null)return null;f=new FieldController(gate,c);fieldControllers.put(p.method_5667(),f);}

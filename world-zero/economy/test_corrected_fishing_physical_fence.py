@@ -4,7 +4,7 @@ gameplay, packet authorization, or fabricated active deployment.
 """
 from pathlib import Path
 from tempfile import TemporaryDirectory
-import unittest,os,hmac
+import unittest,os,hmac,json
 import corrected_fishing_physical_fence as x
 import corrected_fishing_paid as fishing
 from corrected_owner_fence import CorrectedOwnerFenceJournal,LANES,DOMAIN as OWNER_DOMAIN,Plan,canonical as owner_canonical
@@ -42,9 +42,9 @@ class Test(unittest.TestCase):
  def actor(self,o,bank=x.BANKS[0],left=40):return x.sign_native(x.ACTOR,x.actor_fields(o,bank,left),key(115))
  def prepared(self,p,o,v,e,b,tick):
   return x.sign_native(x.PREPARED,x.prepared_fields(o,p,v['actorSha'],U(e),U(b),tick,o.ready.callback_tick+tick-o.ready.world_tick),key(116))
- def guardian(self,actor,session,lead,tick,offset):
-  roster=[dict(actor=actor,session=session,lead=lead,realm='zapdos',level=10,root='F003',species='cobblemon:magikarp',className='Warrior',profileProofSha=sha(12))]
-  p=dict(scope=self.scope,run=uid(offset),site='reedglass',mode='solo',nonce=uid(offset+1),seats=[[actor,session,lead]],issued=tick,expires=tick+100)
+ def guardian(self,actor,session,lead,tick,offset,site='reedglass',realm='zapdos'):
+  roster=[dict(actor=actor,session=session,lead=lead,realm=realm,level=10,root='F003',species='cobblemon:magikarp',className='Warrior',profileProofSha=sha(12))]
+  p=dict(scope=self.scope,run=uid(offset),site=site,mode='solo',nonce=uid(offset+1),seats=[[actor,session,lead]],issued=tick,expires=tick+100)
   pr,pt=sign(PERMIT,p,self.gkeys['permit']);a=dict(scope=self.scope,run=p['run'],site=p['site'],mode=p['mode'],nonce=p['nonce'],roster=roster,observed=tick,surveyProofSha=sha(13),nativeAuthProofSha=sha(14),currentPuzzleProofSha=sha(15));ar,at=sign(ADMISSION,a,self.gkeys['admission']);self.j.admit(pr,pt,ar,at,tick,physical=self.physical);return p,pr
  def test_cross_mode_actor_specimen_collision_and_unstarted_expiry(self):
   t=self.now+10;p,o,tag=self.plan(t,10,1);a,b,c=sorted(self.physical.sites)[:3]
@@ -57,7 +57,7 @@ class Test(unittest.TestCase):
   with self.assertRaises(ValueError):self.ext.reserve(p,x.sign_native(x.ACTOR,bad,key(115)),t)
   bad=x.actor_fields(o,x.BANKS[0],40);bad['bank']=[-1288,105,-441]
   with self.assertRaises(ValueError):self.ext.reserve(p,x.sign_native(x.ACTOR,bad,key(115)),t)
-  guard,_=self.guardian(uid(42),uid(43),uid(44),t,500)
+  guard,_=self.guardian(uid(42),uid(43),uid(44),t,500,site='moraine',realm='articuno')
   v=self.ext.reserve(p,self.actor(o),t);g=v['generation'];self.assertEqual(g,1)
   with self.j.txn():
    self.assertEqual(self.physical.active_refs_locked(),{uid(1),uid(2)})
@@ -84,6 +84,12 @@ class Test(unittest.TestCase):
   q=dict(scope=self.scope,run=good['run'],site=good['site'],mode=good['mode'],nonce=good['nonce'],permitSha=digest(raw),selection=SOLO,geometry=GEOS['reed-solo'],specimens=[[uid(61),uid(71)]],prepared=t+63,observed=t+63)
   with self.assertRaises(ValueError):self.j.prepared(*sign(PARTS['prepared'],q,self.gkeys['spawn']),t+63,physical=self.physical)
  def test_native_due_bound_paid_then_actual_terminal_cooldown(self):
+  from corrected_fishing_spot_cue import frame,DOMAIN
+  cue_frames=[]
+  def cue(now,phase,available):
+   raw,tag=frame(self.ext,sha(99),U(777),now,key(118));q=json.loads(raw);self.assertEqual((q['phase'],q['available']),(phase,available));self.assertEqual(hmac.digest(key(118),(DOMAIN+'\0').encode()+raw,'sha256'),tag);cue_frames.append(dict(raw=raw.hex(),tag=tag.hex()));return q
+  cue(self.now,'FRESH',True)
+  with self.assertRaises(ValueError):frame(self.ext,sha(99),U(777),self.now,key(114))
   t=self.now+20;p,o,tag=self.plan(t,10,1);v=self.ext.reserve(p,self.actor(o,left=20),t);g=v['generation'];v=self.ext.prepared(g,p,self.prepared(p,o,v,60,61,t+1),t+1)
   self.common.start(p,tag,t+2);self.paid.start(self.hs,p)
   with self.assertRaises(ValueError):self.ext.schedule(g,p,t+2,t+21)
@@ -96,13 +102,16 @@ class Test(unittest.TestCase):
   with self.assertRaises(ValueError):self.ext.release_paid(g,p,due+1)
   t0=self.paid.attach(self.hs,p,sp,es,sw,ew);self.hs.b=t0.after;self.hs.tick=due+2;m=fishing.fields(t0,p,self.hs.tick);m['nativeFileSha']=sha(25);self.hs.wire=x.sign_native(fishing.WIRE,m,self.native[4]);value=self.paid.recover(self.hs,p)
   settle=hmac.digest(self.common_keys['FISHING'],OWNER_DOMAIN+b'SETTLE\0'+owner_canonical(value.body()),'sha256');self.common.settle(value,settle);v=self.ext.release_paid(g,p,due+2);self.assertEqual(v['phase'],'ACTIVE')
-  self.assertEqual(self.paid.level(self.owner),(8,1,1))
+  self.assertEqual(self.paid.level(self.owner),(8,1,1));cue(due+2,'ACTIVE',False)
   with self.j.txn():self.assertEqual(self.physical.active_refs_locked(),set())
   term=dict(schema=x.TERMINAL,**x.native_identity(r),generation=g,entity=sp.entity,pokemon=sp.pokemon,spawn_sha=v['spawnSha'],entity_proof_sha=v['entityProofSha'],observed=due+10,flush_tick=due+11,entity_file_sha=sha(50),removal_reason='KILLED',actual_terminal=True,explicit_flush=True,durable_absence=True)
   bad=dict(term,durable_absence=False)
   with self.assertRaises(ValueError):self.ext.terminal(g,p,x.sign_native(x.TERMINAL,bad,key(117)),due+11)
   v=self.ext.terminal(g,p,x.sign_native(x.TERMINAL,term,key(117)),due+11);self.assertEqual(v['readyAt'],due+11+600)
   with self.j.txn():self.assertEqual(self.physical.identity_locked(uid(61))['mode'],x.MODE)
+  self.assertEqual(cue(v['readyAt']-1,'RETIRED',False)['nextDue'],v['readyAt']);cue(v['readyAt'],'RETIRED',True)
+  out=os.getenv('ORIGINS_CORRECTED_FISHING_CUE_CASE');
+  if out:Path(out).write_text(json.dumps(cue_frames,separators=(',',':')))
   t=v['readyAt'];p2,o2,tag2=self.plan(t,80,2);self.assertEqual(self.ext.reserve(p2,self.actor(o2),t)['generation'],2)
   # Database loss is an explicit hold rather than a new free Fishing site.
   row=self.j.db.execute('SELECT * FROM corrected_fishing_generation WHERE generation=2').fetchone();self.j.db.execute('DELETE FROM corrected_fishing_generation WHERE generation=2')
@@ -111,6 +120,32 @@ class Test(unittest.TestCase):
   burn=self.j.db.execute('SELECT * FROM corrected_physical_identity WHERE id=?',(uid(60),)).fetchone();self.j.db.execute('DELETE FROM corrected_physical_identity WHERE id=?',(uid(60),))
   with self.assertRaises(ValueError):self.ext.retained(2,p2,t)
   self.j.db.execute('INSERT INTO corrected_physical_identity VALUES(?,?,?,?,?,?,?)',burn);self.assertEqual(self.ext.retained(2,p2,t)['phase'],'RESERVED')
+ def test_live_worker_original_cast_native_ready_and_paid_terminal(self):
+  from corrected_fishing_runtime_worker import CorrectedFishingRuntimeWorker,REQUEST,ACK,LEASE,sign as live_sign,parse as live_parse
+  from corrected_profession_worker import plan_doc
+  worker=CorrectedFishingRuntimeWorker(self.path/'live.sqlite',self.ext,sha(99),U(777),key(118),key(119),key(120),explicit=True,create=True);self.common.host=worker
+  try:
+   t=self.now+1;nonce,bobber=U(10),U(11);cue,tag=worker.cue_frame(t)
+   def send(phase,now,payload,nonce=nonce,bobber=bobber):
+    ra,rt=live_sign(REQUEST,dict(scope=worker.scope,boot=worker.boot,phase=phase,owner=self.owner,session=self.session,nonce=nonce,bobber=bobber,observed=now,payload=payload),worker.req);a,b=worker.ingest(ra,rt,now);self.assertEqual(worker.ingest(ra,rt,now),(a,b));return live_parse(ACK,a,b,worker.ack)
+   def wrap(w):return dict(raw=w.raw.hex(),tag=w.tag.hex())
+   req=dict(rod='a'*64,selected=7,bank=list(x.BANKS[0]),callback=1000,profileSha=sha(1),originSha=sha(2),cueRaw=cue.hex(),cueTag=tag.hex())
+   l=send('LEASE',t,req);self.assertEqual(l['phase'],'LEASED');lr=bytes.fromhex(l['payload']['lease']);lease=live_parse(LEASE,lr,bytes.fromhex(l['payload']['leaseTag']),worker.ack)
+   with self.assertRaises(ValueError):send('LEASE',t+1,req,nonce=U(20),bobber=U(21))
+   tick=t+5;r=fishing.Ready(self.owner,self.world,self.deployment,self.session,nonce,bobber,tick,1005,'a'*64,fishing.h(lr),lease['cueSha']);rw=x.sign_native(fishing.READY,r.fields(),self.native[0]);o=fishing.order(self.book,r,self.hs.b,rw,self.native[0]);aw=self.actor(o,left=39)
+   a=send('READY',tick,dict(ready=wrap(rw),actor=wrap(aw),snapshot=asdict(self.hs.b)));self.assertEqual(a['phase'],'RESERVED');p=plan_doc(owner_canonical(a['payload']['plan']));g=a['payload']['generation'];base=dict(plan=p.body(),generation=g)
+   self.assertEqual(send('RESERVED_FROZEN',tick+1,base)['phase'],'STARTED')
+   v=self.ext.retained(g,p,tick+1);pw=self.prepared(p,o,v,60,61,tick+2);self.assertEqual(send('PREPARED',tick+2,dict(base,proof=wrap(pw)))['phase'],'PREPARED')
+   dispatch=send('STARTED_FROZEN',tick+3,base);due=dispatch['payload']['due'];self.assertEqual(dispatch['phase'],'DISPATCH')
+   sp=fishing.Spawn(r.owner,r.world,r.deployment,r.session,r.nonce,r.bobber,o.ready_sha,r.lease_sha,U(60),U(61),due,r.callback_tick+due-r.world_tick,True,True);sw=x.sign_native(fishing.SPAWN,sp.fields(),self.native[1]);es=fishing.EntitySave(r.owner,r.world,r.deployment,r.session,r.nonce,r.bobber,sp.entity,sp.pokemon,fishing.h(sw.raw),due+1,sha(20),sha(21),True);ew=x.sign_native(fishing.ENTITY,es.fields(),self.native[2])
+   a=send('OUTCOME',due+1,dict(base,spawn=wrap(sw),entity=wrap(ew)));self.assertEqual(a['phase'],'XP_DISPATCH');save_due=a['payload']['due'];mark=dict(a['payload']['marker'],nativeFileSha=sha(25));ww=x.sign_native(fishing.WIRE,mark,self.native[4])
+   with self.assertRaises(ValueError):send('SAVED',save_due,dict(base,proof=wrap(x.sign_native(fishing.WIRE,dict(mark,tick=save_due-1),self.native[4]))))
+   self.assertEqual(send('SAVED',save_due,dict(base,proof=wrap(ww)))['phase'],'SETTLED');self.assertEqual(self.paid.level(self.owner),(8,1,1));v=self.ext.retained(g,p,save_due)
+   term=dict(schema=x.TERMINAL,**x.native_identity(r),generation=g,entity=sp.entity,pokemon=sp.pokemon,spawn_sha=v['spawnSha'],entity_proof_sha=v['entityProofSha'],observed=save_due+5,flush_tick=save_due+6,entity_file_sha=sha(50),removal_reason='KILLED',actual_terminal=True,explicit_flush=True,durable_absence=True)
+   retired=send('TERMINAL',save_due+6,dict(base,proof=wrap(x.sign_native(x.TERMINAL,term,key(117)))));self.assertEqual(retired['phase'],'RETIRED')
+   self.assertEqual(json.loads(worker.cue_frame(retired['payload']['readyAt']-1)[0])['available'],False)
+   self.assertEqual(json.loads(worker.cue_frame(retired['payload']['readyAt'])[0])['available'],True)
+  finally:worker.close()
  def test_known_empty_after_actual_attempt_retires_only_after_zero_xp_payment(self):
   tick=self.now+20;p,o,tag=self.plan(tick,10,1);v=self.ext.reserve(p,self.actor(o),tick);g=v['generation'];self.ext.prepared(g,p,self.prepared(p,o,v,60,61,tick+1),tick+1);self.common.start(p,tag,tick+2);self.paid.start(self.hs,p);due=tick+5;self.ext.schedule(g,p,tick+2,due)
   r=o.ready;e=fishing.Empty(r.owner,r.world,r.deployment,r.session,r.nonce,r.bobber,o.ready_sha,r.lease_sha,due,r.callback_tick+5,True,True,True,sha(31));bad=replace(e,durable_empty_site=False)

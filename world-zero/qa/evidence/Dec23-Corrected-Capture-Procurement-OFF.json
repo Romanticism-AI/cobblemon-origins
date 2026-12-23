@@ -12,7 +12,7 @@
     "Only exact boot-bound native expired RESERVED owner fence with no attempt/token/ticket can sign procurement expiry under native source key; independently durable common EXPIRED permit first, then stock EXPIRED plus retained native proof and node reset, no credit; never STARTED/quarantined expiry. Stock journal additionally revalidates actual host proof twice, not a caller-supplied opaque tag.",
     "Active source cap40, frame 40 active*max2+20 terminal, persisted actual common terminal tick; fair bounded stale archive retains exact raw/tag and immutable content-addressed private source, no prepared/started cancellation by age. Linux atomic no-clobber rename; fails closed if unavailable."
   ],
-  "crossBootRebindEvidence": "b484ee2e7b2e12f688afe2c0e5c86f8a7b21decc281db32ae17a3bc6ecbca9f9",
+  "crossBootRebindEvidence": "fd4da2e1ba9a88072b9b5409019a9130c82ea17c9f5146f93ac69f467f5fae41",
   "explicitSourceOnly": true,
   "fixtures": {
     "actualExactBookFlow": {
@@ -46,14 +46,14 @@
   "source": {
     "world-zero/economy/corrected_capture_miss_return.py": "e90d495116e2bfe4cbfc436c56661b558e5f526dc4c903375ec9c98e68e8128f",
     "world-zero/economy/corrected_capture_stock.py": "d34dcd12d92fb66e817917cbe6895bc87facd411c3633e90fb4b691f5b512c12",
-    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "be06e5293226dfbc72a313e2f1d454afd55075d2c0fc6c07ab7db66206764a83",
+    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "a47708031a3418501f3a3bcd7d7e51e753af980af4d932cc4424d84cf1366f7d",
     "world-zero/economy/native/workshop/CorrectedCaptureProcurementCommand.java": "c40187574c91f92b45e32dc8e0a6dcb80a1fad3585906d62929c426297cfb040",
-    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "7e5d8aeeb61b75a497db94234585ca2e5a39fafcc9a275561a745acf8e3f91ab",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "0851e43c64180ed2119874f60324ab5fb10f62acf54216aaea47aaa9898b5670",
     "world-zero/economy/native/workshop/CorrectedCaptureProcurementRuntime.java": "4a5fc6db38c0dbb1e98eaf07fdf274291edfac1029de9a48649df7929c534845",
     "world-zero/economy/native/workshop/CorrectedCaptureStockRegistryProof.java": "2d3580a2e9c148f2aaa089018987af7132513ec47ad6b92ddf38d036c20d13a3",
     "world-zero/economy/native/workshop/CorrectedCaptureStockRegistrySpool.java": "e44436d8b8efe0b2a0955e6b153a1f83bd92ba54ec4c8f59a8fb4b97e0abd5ae",
     "world-zero/economy/native/workshop/bridge/CorrectedCaptureStockCommonHost.java": "77be3d5f5b4ce8679811a1a3060bf219f53762ce2afc69bcf24ab8a1d45fe19b",
-    "world-zero/encounters/corrected_capture_nursery_authority.py": "58a7267c2a8de5e5f3ea54711dc78f6cf0cccdd02b34603cbb3624240412bc85",
+    "world-zero/encounters/corrected_capture_nursery_authority.py": "119df5290dec4a87794b144b6bfcb846e9d4de4e3829f77265ae22ed912ee6f5",
     "world-zero/encounters/corrected_capture_procurement.py": "ebdd9c6a6371491c8167bfd693fd98a301be3a5836b9e9f587520d544ef789fc",
     "world-zero/encounters/corrected_capture_registry_bootstrap.py": "d205d768f01464e4591fd0e64f54626d18d3f2faa6bfe4abe3b51f81a812ef70",
     "world-zero/encounters/corrected_capture_runtime_loop.py": "e80e398806eb00af85059f454399acb7418d6a76793fc9e864c27c558edeb945",

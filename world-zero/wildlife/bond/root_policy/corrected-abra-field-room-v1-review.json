@@ -1,0 +1,19 @@
+{
+  "schema": "origins/abra-original-class-field-movement-review/1",
+  "abilityReview": "cebd377c66937f0fc4c86dc9322b6a4efa660f45278e43ae6b0005a1ea871503",
+  "canonicalDesign": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "classFieldV2": "67beddcc1f30f66e7a87abbed3ed432d4dd8d0f709cdde503f4c1f43245c19de",
+  "classFieldV3Index": "87d78ac9d819b74379083c36d24c684063bacd7eef004fee2381f38438139d01",
+  "originalRole": "Mage",
+  "selectedRoot": "F007",
+  "affinity": "psychic",
+  "minimumHorizontalBlocks": 2,
+  "maximumHorizontalBlocks": 6,
+  "actualContinuousDrySweep": true,
+  "actualNativeHandlerReadbackRequired": true,
+  "originalClassFieldOnly": true,
+  "allowExplorationTeleport": false,
+  "allowDungeonTeleport": false,
+  "gearBlinkAlias": false,
+  "nativeActivation": false
+}

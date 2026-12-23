@@ -1,0 +1,60 @@
+name: ORIGINS native selected guardian stock saved absence GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianDisconnectAbsenceGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_disconnect_absence_gametest.py'
+      - 'world-zero/wildlife/native/Guardian*.java'
+      - 'world-zero/wildlife/native/Stage33*.java'
+      - 'world-zero/wildlife/native/ReceiptAuthority.java'
+      - 'world-zero/wildlife/native/renewable_population/mixin/GuardianSelected*GuardMixin.java'
+      - 'world-zero/wildlife/native/renewable_population/staging/corrected_selected_guardian/**'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedAlphaRules.java'
+      - 'world-zero/wildlife/native/renewable_population/NativeCurated*Rules.java'
+      - 'world-zero/encounters/test_selected_guardian_journal.py'
+      - 'world-zero/encounters/selected_guardian_journal.py'
+      - 'world-zero/encounters/selected_guardian_worker.py'
+      - 'world-zero/encounters/selected_guardian_retirement_lane.py'
+      - 'world-zero/encounters/selected_guardian_online_retirement.py'
+      - 'world-zero/encounters/test_native_guardian_disconnect_retirement_relay.py'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedPartyDungeonCompositionUnit.java'
+      - '.github/workflows/origins-native-guardian-disconnect-absence-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-disconnect-absence-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-disconnect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual Fabric and Cobblemon actual Guardian stock saved absence GameTest
+        run: |
+          set -euo pipefail
+          PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair python3 -B -m unittest discover -s world-zero/encounters -p test_selected_guardian_journal.py -v
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_disconnect_absence_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-disconnect-absence"
+          ORIGINS_GUARDIAN_DISCONNECT_ABSENCE_FIXTURE="$RUNNER_TEMP/native-guardian-disconnect-absence" PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair python3 -B -m unittest test_native_guardian_disconnect_retirement_relay.Relay.test_actual_native_saved_absence_detached_release -v
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-selected-guardian-disconnect-absence
+          path: |
+            ${{ runner.temp }}/native-guardian-disconnect-absence/native-gametest.log
+            ${{ runner.temp }}/native-guardian-disconnect-absence/gametest.xml
+            ${{ runner.temp }}/native-guardian-disconnect-absence/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

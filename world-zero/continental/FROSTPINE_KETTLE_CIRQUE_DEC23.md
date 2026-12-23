@@ -86,3 +86,65 @@ six-face tree proofs. Next candidate must replace continuous blue
 strip with irregular glacial lenses in darker strata, integrate
 larger mid-height slumps and review the distant silhouette from a
 real reachable eye. No native client play or production authority.
+
+## V3 integrated larger slumps, sparse ice lenses and visible spruce lee
+
+Exact 5832be2ec53f3526b9c772e4a966ad491626137d0f4ff7d3f8d6980e8317d917.
+Two broader wall-connected native glacial mid-height slumps (308
+actual columns) extend into the V2 forefeet. Replace the continuous
+bright blue/calcite wall strips with broad gray rock strata and sparse
+irregular isolated ice lenses. Three rear spruce groups moved into
+visibly grounded lee positions; all eleven trees remain independently
+six-face connected to their own roots, single tip leaf removed to
+avoid an isolated-looking canopy. First whole floor prototype had 34
+inaccessible pockets behind the new slumps and was rejected; final
+170 rooted stones close precisely those pockets. Actual +3,644 rooted
+native voxels, −484 only prior newly authored spruce voxels,2,868
+material-only changes. No historical or protected raw cells edited.
+
+Whole actual native verification retains all 26,447 historical dry
+distances and588 old boundary stances,169 gate pairs and21 diagonal/
+15 cardinal old/new gate-only contacts. All10,331 eligible native
+interior floor stances connected, none disconnected. All85,000 strict
+D8 checks,707 old→new void-facing checks safe; zero reachable new high
+ridge or leaf stance, seven inherited old→old falls unchanged.
+Official Mojang native codec 53,687 chunks,110,142 sections,
+161,072,212 dry blocks,2,283 source waters unchanged; all nine dungeon
+raw/ray retention exact. Individual spruce raw state proofs retained.
+
+Visual HOLD: matched entry stock eyes show actual broad slumps and
+less artificial blue stripe, fuller foreground tree composition.
+The high wall and repeated snow floor contour remain visually
+insufficient; one distant crown still partly obscured by terrain.
+No actual native client or production geometry/authority activation.
+
+## V4 scoped historical old-only ledge safety correction
+
+Exact b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90,
+separate V3 successor. The original kettle-side old→old fall hazards
+are repaired by physically rooted high stone eaves over low legacy
+walkways and undercut supports beneath historical shells, preserving
+their lower two-block headroom instead of raising old path surfaces.
+13 nonprotected historical columns receive 200 native voxels in
+previously air positions; no historical raw block value replaced.
+Rejected earlier 59-block support variant opened extra historical
+stances. Rejected 167-block eave variant produced inaccessible
+shield-top physical contacts; final caps exceed neighboring native
+shield top enough to preserve even inaccessible physical contact
+sets (exactly15 cardinal/21 diagonal old/new gate contacts).
+All200 added voxels six-face rooted directly or transitively to old
+historical native rock. All36,778 prior candidate and26,447 old
+historical reachable dry distances remain identical; zero newly
+reachable stances. Independent same enlarged native strict D8 scope:
+85,208 probes before/after; historical unsafe39→9,30 resolved
+including all seven formerly kettle-adjoining historical old-only
+hazards, zero new unsafe and zero remaining H-facing old hazard.
+Nine pre-existing farther old-only hazards in expanded witness
+scope remain explicitly held, not assumed fixed.
+
+Official Mojang native codec:53,687 chunks,110,143 sections,
+161,072,412 dry blocks,2,283 exact source-water cells unchanged.
+All nine historical dungeon raw/ray witnesses retained.
+Matched stock eye evidence shows actual native rooted rock supports,
+not an invisible movement barrier; no visual approval or production
+activation.

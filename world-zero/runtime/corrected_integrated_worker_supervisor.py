@@ -47,10 +47,12 @@ class CorrectedIntegratedWorkerSupervisor:
   paid_profession=CORE_LANES-set(expected_sources)
   expected_sources.update({k:prof for k in paid_profession})
   need(prof is not None and all(mux.sources.get(k)is source for k,source in expected_sources.items()),'missing actual integrated paid lane authority')
-  if signature is None:need('SIGNATURE_CRAFT' not in mux.sources,'cannot seal an unserved signature lane')
+  if signature is None:need('SIGNATURE_CRAFT' not in mux.sources and getattr(gear_commands.b,'signature_move',None) is None and getattr(gear_read.control,'signature_visual_profile',None) is None,'cannot seal an unserved signature lane')
   else:
    from corrected_signature_private_transport import CorrectedSignaturePrivateTransport
-   need(type(signature)is CorrectedSignaturePrivateTransport and signature.b.c is shared and signature.b.ordinary is gear_commands.b and mux.sources.get('SIGNATURE_CRAFT') is signature.b,'exact actual signature source/transport and shared journal')
+   from corrected_signature_move_worker import CorrectedSignatureMoveWorker
+   move=gear_commands.b.signature_move
+   need(type(signature)is CorrectedSignaturePrivateTransport and signature.b.c is shared and signature.b.ordinary is gear_commands.b and mux.sources.get('SIGNATURE_CRAFT') is signature.b and type(move)is CorrectedSignatureMoveWorker and move.s is signature.b and move.b is gear_commands.b and move.c is shared and gear_read.control.signature_visual_profile==signature.b.visual_profile,'exact actual signature source, move worker, signed native profile and shared journal')
   self.signature=signature
 
   core={*shared.keys.values(),shared._coordinator}

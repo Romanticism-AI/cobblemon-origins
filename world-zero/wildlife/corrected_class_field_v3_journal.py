@@ -92,6 +92,10 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
             parsed=json.loads(row[0]);need(type(parsed)is list and len(parsed)==2 and canonical(parsed)==row[0] and type(parsed[1])is dict,'damaged historical field approval')
             a=parsed[1];need(type(a.get('nativeKeys'))is dict and hashid(a.get('extensionKey')) and hashid(row[1]),'damaged historical field key pins')
             out.update(hashid(x) for x in a['nativeKeys'].values());out.add(a['extensionKey']);out.add(row[1])
+        if self.j.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",('corrected_support_field_key_pin',)).fetchone():
+            for pin,slot,lane,raw,mac in self.j.db.execute('SELECT pin,slot,lane,raw,mac FROM corrected_support_field_key_pin'):
+                need(signed(raw,mac,self.p._key,'ORIGINS-CORRECTED-SUPPORT-BOND-PER-SITE-KEY-V1')==dict(scope=self.j.scope,mode='support-bond-field-review-v1',slot=slot,lane=lane,pin=pin),'damaged other reviewed field key pin')
+                out.add(hashid(pin))
         return out
     def reserve_site_keys_locked(self,keys):
         self.p._gate();need(type(keys)is dict and keys and len(set(keys.values()))==len(keys),'distinct V3 site key pins');prior=self.historical_key_pins_locked()

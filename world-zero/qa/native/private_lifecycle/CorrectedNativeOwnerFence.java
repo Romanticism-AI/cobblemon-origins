@@ -107,6 +107,12 @@ public final class CorrectedNativeOwnerFence {
   * A crash now cannot be mistaken for an expirable unstarted reservation. */
  /** No native dispatch proof from actual retained RESERVED actor after expiry. */
  public synchronized boolean expiredUnstartedExact(class_3222 p,CorrectedOwnerPermit.Plan plan){if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<=plan.expires())return false;var e=locks.get(p.method_5667());return e!=null&&e.phase==Phase.RESERVED&&!e.used&&!e.inputClaimed&&e.plan.equals(plan)&&e.player==p&&actor(p,plan,e.session,e.connection);}
+ /** Read-only acknowledgement for a never-installed native reservation.
+  * No lock is removed, no actor or STARTED effect accepted, no new permit. */
+ public synchronized boolean unboundExpiredReleaseExact(CorrectedOwnerPermit.Plan plan,byte[] raw,byte[] seal){
+  if(!current()||plan==null||!plan.valid()||locks.containsKey(plan.owner())||world.method_8510()<=plan.expires())return false;
+  var q=exact(raw,seal);return q!=null&&"EXPIRED".equals(q.phase())&&q.plan().equals(plan)&&world.method_8510()>=q.tick()&&host.durableReleased(q)&&host.durableReleased(q)&&!locks.containsKey(plan.owner());
+ }
  public synchronized boolean releasePlanExact(CorrectedOwnerPermit.Plan plan,String phase,byte[] raw,byte[] seal){var q=exact(raw,seal);return plan!=null&&Set.of("EXPIRED","SETTLED").contains(phase)&&q!=null&&phase.equals(q.phase())&&q.plan().equals(plan)&&release(raw,seal);}
  public synchronized boolean startedExactUnclaimed(class_3222 p,CorrectedOwnerPermit.Plan plan){
   if(!current()||p==null||plan==null||!plan.valid()||world.method_8510()<plan.observed()||world.method_8510()>plan.expires())return false;

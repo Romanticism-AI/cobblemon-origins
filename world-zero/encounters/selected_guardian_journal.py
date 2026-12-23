@@ -115,6 +115,19 @@ class SelectedJournal:
             for actor,_,_ in p['seats']:
                 milestones=self._milestones(actor,realm,now)
                 need(len(milestones)>=({3:0,6:1,10:2}[floor]),'missing exact earlier selected regional completion')
+            # Physical rooms are uninstanced. Every active original seat must
+            # be retained exactly; an unrelated group cannot overlap the
+            # same signed site (solo and pair share its physical dungeon).
+            # Expiry or native interruption alone does not free the room.
+            active=self.db.execute("SELECT run FROM selected_run WHERE state NOT IN ('complete','retired','abandoned-unreturned') ORDER BY run LIMIT 4097").fetchall()
+            need(len(active)<=4096,'active guardian room history bound')
+            expected=set()
+            for (run,) in active:
+                previous,prior=self._row(run,now)
+                need(prior[4] in ('admitted','prepared','inserting','bound','started','terminal'),'unknown active guardian room state')
+                expected.update((*seat,run) for seat in previous['seats'])
+                need(previous['site']!=p['site'],'physical guardian site already occupied')
+            need(expected==set(self.db.execute('SELECT actor,session,lead,run FROM selected_active_seat')),'damaged active guardian room seats')
             ids={x for a in p['seats'] for x in a}|{p['run'],p['nonce']}
             if self._shared_physical(physical) is not None:
                 refs=tuple(x for a in p['seats'] for x in a);need(not physical._reference(p['run']) and not physical._reference(p['nonce']),'guardian operation aliases prior native participant or operation');physical.reference_locked((*refs,p['run'],p['nonce']));need(ids.isdisjoint(physical.active_refs_locked()),'physical-mode original seat or operation already active')
@@ -297,7 +310,7 @@ class SelectedJournal:
             self._gate(now);need('completion' in self.keys,'selected retirement authority OFF')
             v=signed(raw,tag,self.keys['completion'],RETIRE);p,row=self._row(v['run'],now)
             need(set(v)=={'scope','run','nonce','seats','permitSha','reason','observed','nativeAbsenceSha','safeOriginalSeatsSha'} and all(v[k]==p[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and v['reason'] in ('cancelled','loss','fled','disconnect','uncertain-cleanup') and p['issued']<=ticks(v['observed'])<=now<=v['observed']+40 and hashid(v['nativeAbsenceSha'])!=hashid(v['safeOriginalSeatsSha']),'exact native retirement proof')
-            need(row[4] not in ('terminal','complete','retired','abandoned-unreturned'),'successful selected clear must return, not retire')
+            need(row[4] not in ('terminal','complete','retired','abandoned-unreturned') and set(self.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(p['run'],)))=={tuple(a) for a in p['seats']},'successful selected clear or damaged original seats must not retire')
             self.db.execute('INSERT INTO selected_retire VALUES(?,?,?,?)',(p['run'],raw,tag,digest(raw)))
             self.db.execute('UPDATE selected_run SET state=\'retired\' WHERE run=?',(p['run'],));self.db.execute('DELETE FROM selected_active_seat WHERE run=?',(p['run'],));return 'retired'
     def abandon_unreturned(self,raw,tag,now):

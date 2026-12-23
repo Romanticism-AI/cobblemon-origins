@@ -8,9 +8,9 @@
   ],
   "checks": {
     "actualIntegratedFactoryTwoBoot": "PASS; explicit read-only owner cache before registry on both boots; signed predecessor+new boot config, same actual selected archive/provider/Cobblemon; unresolved order and missing native saved region deny without changing old nursery, successful 15 REBIND rows no stock/owner, old install domain or wrong saved proof refused; one test-signed new native loaded readback joins exact prior saved proof; historical 15 old rows and previous procurement/nursery policies retained; old boot frame denied native reader.",
-    "pythonCombinedSelectedSQLiteTests": 27,
+    "pythonCombinedSelectedSQLiteTests": 31,
     "strictNativeJavaCompile": "PASS",
-    "strictNativeJavaDecoderDetachedChecks": 22
+    "strictNativeJavaDecoderDetachedChecks": 24
   },
   "exactNativeSavedFixture": {
     "actualGameTestReceiptSha": "a16ab5f1181d07c92c5989c968af9a89d3c5fd599d5f3f9ad5c1f93ff34af564",
@@ -23,15 +23,122 @@
   "kind": "Explicit prior-boot nursery saved marker and procurement authority rebind",
   "nativeActivation": false,
   "source": {
-    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "be06e5293226dfbc72a313e2f1d454afd55075d2c0fc6c07ab7db66206764a83",
-    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "7e5d8aeeb61b75a497db94234585ca2e5a39fafcc9a275561a745acf8e3f91ab",
-    "world-zero/encounters/corrected_capture_nursery_authority.py": "58a7267c2a8de5e5f3ea54711dc78f6cf0cccdd02b34603cbb3624240412bc85",
-    "world-zero/encounters/corrected_capture_nursery_saved.py": "437aabc550f5b75a8973886b42eca7d4ad6731e84f9a3b281b56acffa149a53a",
+    "world-zero/economy/native/workshop/CorrectedCaptureNurseryRebindTickets.java": "8175ca70a43bb088ac00512c2adcf5b54a8699df8d6516388fa0f1fcdc25e515",
+    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "a47708031a3418501f3a3bcd7d7e51e753af980af4d932cc4424d84cf1366f7d",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "0851e43c64180ed2119874f60324ab5fb10f62acf54216aaea47aaa9898b5670",
+    "world-zero/encounters/corrected_capture_nursery_authority.py": "119df5290dec4a87794b144b6bfcb846e9d4de4e3829f77265ae22ed912ee6f5",
+    "world-zero/encounters/corrected_capture_nursery_saved.py": "600603e26f00d292e357d0621cc5fe35609b8ac856bbd40bcb68bda35429bf26",
     "world-zero/encounters/corrected_capture_procurement.py": "ebdd9c6a6371491c8167bfd693fd98a301be3a5836b9e9f587520d544ef789fc",
     "world-zero/encounters/corrected_capture_worker_factory.py": "472d368d6bce10fea168d31968e1d6446c09717f38e99b6b09ff6e0830997d5d",
-    "world-zero/encounters/test_corrected_capture_worker_factory.py": "7c4d07ba06a838da12db43d1c48083692a8a30e54d53786e3759e1a2ac8662ed",
+    "world-zero/encounters/test_corrected_capture_worker_factory.py": "17e65e233f33ef8ea8ee4e15ca9676a082aad58ee8087e8ca9a58f34e868410c",
     "world-zero/qa/native/gametest/OriginsNurseryRebindGameTest.java": "f3bbdbe2947fa50e0e97e91c5bcaabfa360db8923ddec5cef4e5d77bdd34399f",
+    "world-zero/qa/native/gametest/OriginsNurseryRebindTicketGameTest.java": "b18cf135813e3bf7a9d4160225daa761e9c9064d15e9f4ee3da0315367bf3c0f",
     "world-zero/qa/native/gametest/run_nursery_rebind_gametest.py": "d07b63b87d495572b9574f1491c90fd27bb8a1127c1955d98c9b5214b8edbc6a",
+    "world-zero/qa/native/gametest/run_nursery_ticket_gametest.py": "f25648ea20069ad4b8a6b282d2c8f7154565fac8239c85ebd713a57c9bd4bf4f",
     "world-zero/runtime/corrected_integrated_worker_bootstrap.py": "70ffd9e7761b58c2e17a25e1044cb4c5ae557442766f3059c289e083316341b6"
+  },
+  "temporaryRebindTickets": {
+    "actualColdReloadObserved": false,
+    "actualNativeLogSha": "015346a2b6f98042c54aa1b03771a69ce580791f6f754febc79fa1aef126fcf2",
+    "actualNativeTicketGameTestSha": "3a80c28418ef813a89422d01a10d9d4a2600c5192a44521b0e08381fe655ae61",
+    "actualNativeXmlSha": "8ce436519d16440d73e55e4cd83b6bf8602a021606ff516fdf008d4cd6c7addb",
+    "actualSavedRingTest": "Exact actual Woodland 84 raw region files status FULL, 23x23 radius11; 10 eligible sites all Articuno/Moltres, five Zapdos lack complete dependency ring and remain readback-only when loaded; missing actual terrain region denies ticket; wrong signed radius refused by native decoder. Saved live ring proof required in each REBIND signed row, no direct chunk get/generate/spawn/terrain write. One attempt per marker per boot, actual readback removes ticket, timeout/retirement removes; source only.",
+    "coldFixtureLimit": "Additional disposable stock cold reload fixture did not finish, so cold saved-entity load is not claimed. Actual released native level33 FULL maps to TRACKED, not ticking, and actual manager lifecycle/add/remove/TTL all passed. The runtime still requires fresh loaded exact marker and palette; any unresolved ticket expires without mutation.",
+    "distance": 0,
+    "exactSelectedFullSavedRingCensus": {
+      "heldSites": [
+        "zapdos_apricorn_1",
+        "zapdos_apricorn_2",
+        "zapdos_apricorn_3",
+        "zapdos_apricorn_4",
+        "zapdos_copper_wash"
+      ],
+      "safeSites": {
+        "articuno_apricorn_1": {
+          "chunk": [
+            -78,
+            -32
+          ],
+          "proofSha": "5d31257491a5e958845eda11d17b01c21360556219a22f6c22502f9117c0828f",
+          "radius": 11
+        },
+        "articuno_apricorn_2": {
+          "chunk": [
+            -79,
+            -32
+          ],
+          "proofSha": "4a6f51e4ba21beb40dc48d36ae0dc68c2994417a17993a1c409c360c16731f49",
+          "radius": 11
+        },
+        "articuno_apricorn_3": {
+          "chunk": [
+            -79,
+            -31
+          ],
+          "proofSha": "b95ef2848976ec22b9223c25708264384a34dcaf725ac0eb7b33f3db91dd6a23",
+          "radius": 11
+        },
+        "articuno_apricorn_4": {
+          "chunk": [
+            -80,
+            -31
+          ],
+          "proofSha": "8664e656591ca96043ee7aa42e0e7671453ebe737d10438ed2cff4ad44fb4227",
+          "radius": 11
+        },
+        "articuno_copper_wash": {
+          "chunk": [
+            -79,
+            -30
+          ],
+          "proofSha": "2478205da920ac83d0de8b8cab742323569438566a14741d4b2e1badb1003dcc",
+          "radius": 11
+        },
+        "moltres_apricorn_1": {
+          "chunk": [
+            -56,
+            38
+          ],
+          "proofSha": "eb3b17c915c0c31b43b53e95940a14e8ef357808ca2ab7ca19c4bfe536bf81df",
+          "radius": 11
+        },
+        "moltres_apricorn_2": {
+          "chunk": [
+            -55,
+            38
+          ],
+          "proofSha": "8656366e5b9a23302c2434d63039791a77b20176282189cc018138c79ecb96c5",
+          "radius": 11
+        },
+        "moltres_apricorn_3": {
+          "chunk": [
+            -55,
+            37
+          ],
+          "proofSha": "a98173edf2edd40a1d11a51f538ce6246b73aeec4d786294ae14a87c264753c8",
+          "radius": 11
+        },
+        "moltres_apricorn_4": {
+          "chunk": [
+            -54,
+            37
+          ],
+          "proofSha": "8c2dce1bc37ac621f80c40a6c665a495428e8248f32348a618063434462e55f5",
+          "radius": 11
+        },
+        "moltres_copper_wash": {
+          "chunk": [
+            -54,
+            37
+          ],
+          "proofSha": "8c2dce1bc37ac621f80c40a6c665a495428e8248f32348a618063434462e55f5",
+          "radius": 11
+        }
+      }
+    },
+    "lifetimeTicks": 80,
+    "maximumConcurrent": 1,
+    "nativeGameTest": "real actual ticket manager census 1 on add, duplicate refused, exact remove 0, native unmount 0, stock TTL auto-removes actual ticket; no persistent forced flags.",
+    "radiusNative": 11
   }
 }

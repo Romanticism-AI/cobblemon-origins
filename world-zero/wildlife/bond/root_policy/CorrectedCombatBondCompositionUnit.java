@@ -71,6 +71,10 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
   var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime(),true,true);
  }
+ public CorrectedFieldCombatMailbox.ProfileSource supportFieldProfileSource(CorrectedCaptureWorkerBundle.Reader regional){
+  if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
+  var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime(),true,false,true);
+ }
  /** Constructor identity proof only; no live read or gear mutation. */
  public boolean preparedForEquipment(origins.equipment.CorrectedEquipmentCompositionUnit expected){return !retired&&admission!=null&&expected!=null&&admission.exactEquipment(expected);}
  public static boolean transformed(){return Mounted.class.isAssignableFrom(class_3244.class);}
@@ -129,7 +133,7 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  private static Skill bondSkill(String action){try{return Skill.valueOf(action.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return null;}}
  private int command(CommandContext<class_2168> ctx,String dir){var original=frame;if(original==null||original.taken||ctx==null||!current())return 0;var src=ctx.getSource();var p=src.method_44023();int t=server.method_3780();String action=StringArgumentType.getString(ctx,"action");if(src.method_9211()!=server||src.method_9225()!=world||p!=original.actor||p.field_13987!=original.handler||original.tick!=t||original.saved!=world.method_8510()||!original.action.equals(action)||!original.direction.equals(dir)||!actor(p))return 0;original.taken=true;
   var seat=inspect(p,t);if(seat==null||seat.jobs.size()>=4||pendingCosts.size()>=128||pendingOwner(p.method_5667()))return 0;
-  if(action.equals("field_enter")||action.equals("class_field_enter")){
+  if(action.equals("field_enter")||action.equals("class_field_enter")||action.equals("support_field_enter")){
    if(!dir.equals("none")||!seat.jobs.isEmpty())return 0;
    try{var entry=NativeFieldEntryWitness.accept(world,p,seat.gate,original,t);boolean accepted=entry!=null&&origins.nativeproof.CorrectedFieldCombatHost.enter(server,world,p,entry,t);p.method_7353(class_2561.method_43470(accepted?"Field encounter requested; awaiting the reserved specimen.":"Field encounter unavailable here or for your active Bond."),true);return accepted?1:0;}catch(RuntimeException|LinkageError denied){remove(p.method_5667());return 0;}
   }

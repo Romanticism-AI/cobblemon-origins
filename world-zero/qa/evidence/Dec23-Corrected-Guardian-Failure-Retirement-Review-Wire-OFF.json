@@ -1,0 +1,17 @@
+{
+  "actualNativeSavedAbsenceRelayObserved": true,
+  "exactPythonToJavaChecks": 11,
+  "nativeAuthenticationObserved": false,
+  "nativeRewardObserved": false,
+  "nativeSafeSeatAuthorityMounted": false,
+  "productionFlushSignerMounted": false,
+  "schema": "origins/corrected-guardian-failure-retirement-review-wire/1",
+  "sourceSha256": {
+    "world-zero/encounters/selected_guardian_failure_review.py": "ed183764f993fc7e73c82184fd3440520cea2d2264720a30296ef95f2529404a",
+    "world-zero/encounters/test_native_guardian_disconnect_retirement_relay.py": "a7af8dca97c9664fa3280816ce20e68d90498850907a9877fe465e04c9d8642c",
+    "world-zero/wildlife/native/GuardianFailedRetirementAuthority.java": "75b9433759cb27a002e6832f36855b83ff87495253954e319b93ba7bf373b3db",
+    "world-zero/wildlife/native/GuardianFailedRetirementReviewWireTest.java": "ab4dedd9d60a47dff0b5c5c1bcf1ff000fcfff1310b29d390f3bc50722d0ac7d",
+    "world-zero/wildlife/native/renewable_population/CorrectedPartyDungeonFactory.java": "be08b22411988fcb8fbd959ea7b5cbd007a9afee355e573cdee41bf7bf826ed5"
+  },
+  "strictJava21CompileObserved": true
+}

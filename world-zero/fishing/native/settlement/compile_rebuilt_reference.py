@@ -1934,6 +1934,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',(frostpine_cp if klass=='CorrectedFieldWireTest' else test_cp),'origins.nativeproof.'+klass],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedClassFieldV3CatalogOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedClassFieldV3CatalogTest',str(ordinary_policy),str(ordinary_floor),str(HERE.parents[2]/'wildlife'/'class-field-v3')],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedSupportFieldCatalogOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedSupportFieldCatalogTest',str(ordinary_policy),str(ordinary_floor),str(HERE.parents[2]/'wildlife'/'support-field-v1')],cwd=root,text=True,timeout=20).strip()
+
 
             ecology_book=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedBalancedEcologyReviewBookTest',str(HERE.parents[2]/'qa/evidence/Dec23-Ecology-Balanced-72-and-Conditional-Habitats-OFF.json')],cwd=root,text=True,timeout=30).strip()
             if 'PASS typed exact 51-seat dry + 51-seat conditional review' not in ecology_book:raise ValueError('corrected separate ecology review book regression')
@@ -1960,6 +1962,9 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedProgressionPreclaimOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionPreclaimTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedProgressionNativeWire']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionWireTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedClassFieldFactoryOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedClassFieldFactoryTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedSupportFieldCooldownOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedSupportFieldCooldownLedgerTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedManifestPreflightOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPrivateRuntimeManifestTest'],cwd=root,text=True,timeout=25).strip()
+
             warrior_transform['correctedFieldRetaliationReviewOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldRetaliationTest',str(HERE.parents[2]/'wildlife'/'corrected-class-field-defensive-swinub-review.json')],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedProfessionDirectCommandOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.workshop.CorrectedProfessionCommandIngressTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedSignatureVisualReviewOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.equipment.CorrectedSignatureVisualReviewTest'],cwd=root,text=True,timeout=20).strip()

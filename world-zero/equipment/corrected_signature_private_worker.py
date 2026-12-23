@@ -59,6 +59,10 @@ class CorrectedSignaturePrivateWorker:
     if k=='frostiron_ingot':need(units==1 and sh(self.commercial.paid_ingot(owner,grade)),'exact independently paid commercial ingot')
     else:need(stock.get((k,grade),0)>=units,'insufficient actual signature grade credit')
    else:need(grade==0 and drops.get(key,0)>=units,'insufficient actual settled DROP credit')
+  # Native pilot reserve remains physically present, and must also remain
+  # independently paid in the protected material ledger after exact debit.
+  if r.family=='F028':need(sum(stock.get(('frostpine_timber',g),0)for g in (1,2,3))-2>=2,'independent paid post-craft Timber reserve')
+  elif r.family=='F075':need(stock.get(('cistern_fitting',1),0)>=1,'independent paid Q1 repair Fitting reserve')
   levels=self.workshop.levels(owner)[1];level=levels[0];rank=1 if level<4 else 2 if level<7 else 3
   from corrected_workshop_paid import json_plan
   practice=0

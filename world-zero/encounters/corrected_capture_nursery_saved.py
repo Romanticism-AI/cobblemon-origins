@@ -21,6 +21,51 @@ def _tags(d):
  code,rows=field(d,'Tags',9);need(code in (0,8) and (code==8 or not rows),'exact saved marker tags')
  return tuple(exact(t,8) for t in rows)
 
+# Exact released 1.21.1 native FULL ticket dependency radius, independently
+# checked against class_8563.field_51859 in the actual native GameTest.
+TICKET_RADIUS=11
+def ticket_rings(root,book,survey,sites,radius=TICKET_RADIUS):
+ need(radius==TICKET_RADIUS,'exact reviewed native FULL dependency radius')
+ regions={};chunks={};used_bytes=0
+ def chunk(cx,cz):
+  nonlocal used_bytes
+  coord=(cx,cz)
+  if coord in chunks:return chunks[coord]
+  name=f'region/r.{cx//32}.{cz//32}.mca'
+  try:
+   if name not in regions:
+    f=root/name;before=_finger(f.stat());raw=read(root,name,MAX_REGION);need(_finger(f.stat())==before and len(raw)>=8192 and len(raw)%4096==0,'stable complete terrain region')
+    used_bytes+=len(raw);need(used_bytes<=256*1024*1024,'bounded saved ticket region evidence')
+    sectors={0,1};allocation={}
+    for i in range(1024):
+     v=int.from_bytes(raw[4*i:4*i+4],'big')
+     if not v:continue
+     off,n=v>>8,v&255;need(off>=2 and n>0 and off+n<=len(raw)//4096,'saved block region allocation');span=set(range(off,off+n));need(not sectors&span,'overlapping saved block records');sectors|=span;allocation[i]=(off,n)
+    regions[name]=(raw,before,allocation)
+   r=regions[name]
+   if r is None:return None
+   raw,before,allocation=r;loc=(cx%32)+(cz%32)*32
+   if loc not in allocation:chunks[coord]=None;return None
+   off,n=allocation[loc];p=off*4096;length=int.from_bytes(raw[p:p+4],'big');need(1<length<=n*4096-4,'native saved block record length')
+   data=raw_nbt(raw[p+5:p+4+length],raw[p+4]);v=_NBT(data).root()
+   need(field(v,'DataVersion',3)==3955 and field(v,'xPos',3)==cx and field(v,'zPos',3)==cz and field(v,'Status',8)=='minecraft:full','existing exact FULL saved chunk')
+   chunks[coord]=digest(data);return chunks[coord]
+  except (ValueError,OSError,KeyError,TypeError,OverflowError,struct.error):
+   if name not in regions:regions[name]=None
+   chunks[coord]=None;return None
+ proofs={}
+ for site in sorted(sites):
+  pos,_,_=geometry(site,book.nodes[site],survey[site]);cx,cz=math.floor(pos[0])//16,math.floor(pos[2])//16;entries=[]
+  for x in range(cx-radius,cx+radius+1):
+   for z in range(cz-radius,cz+radius+1):
+    q=chunk(x,z)
+    if q is not None:entries.append([x,z,q])
+  if len(entries)==(2*radius+1)**2:proofs[site]=dict(radius=radius,chunk=[cx,cz],proofSha=digest(canonical(entries)))
+ # An existing file changing during scan invalidates all ticket admission.
+ try:
+  if any(v is not None and _finger((root/n).stat())!=v[1] for n,v in regions.items()):return {}
+ except OSError:return {}
+ return proofs
 def scan(root,book,survey,roster,states):
  need(type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root and root.is_dir() and root.stat().st_uid==os.geteuid(),'actual saved nursery world')
  need(set(roster)==set(book.nodes)==set(states) and all(s in ('INSTALLED','READY') for s in states.values()),'exact predecessor nursery states')
@@ -61,4 +106,5 @@ def scan(root,book,survey,roster,states):
    for row in rows:observe(row,name,chunk,region_sha,digest(nbt))
  need(set(seen)=={s for s,v in states.items() if v=='INSTALLED'} and entity_roster(root)==(files,dirs) and all(_finger((root/n).stat())==v[0] for n,v in pins.items()) and _finger(root.stat())==start,'incomplete or changed whole saved nursery marker roster')
  roster_sha=digest(canonical([sorted(dirs),{n:v[1] for n,v in sorted(pins.items())},sorted((s,r['marker'],states[s]) for s,r in roster.items())]))
- return {s:canonical(dict(v,rosterSha=roster_sha)) for s,v in seen.items()}
+ rings=ticket_rings(root,book,survey,seen)
+ return {s:canonical(dict(v,rosterSha=roster_sha,**({'ticket':rings[s]} if s in rings else {}))) for s,v in seen.items()}

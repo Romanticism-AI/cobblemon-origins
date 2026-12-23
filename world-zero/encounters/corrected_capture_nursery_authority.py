@@ -102,13 +102,20 @@ CREATE TABLE IF NOT EXISTS corrected_nursery_rebind(site TEXT PRIMARY KEY,saved 
   with self.j.txn():
    self._gate(now);rows=[]
    for site,marker,intent,state,raw,tag in self.j.db.execute('SELECT site,marker,intent,state,raw,mac FROM corrected_nursery_install ORDER BY site'):
-    proof=None
+    proof=None;ticket=None
     if state=='READY':need(raw is None and tag is None,'unstarted nursery has native proof')
     elif state=='REBIND':
-     r=self.j.db.execute('SELECT saved,saved_sha FROM corrected_nursery_rebind WHERE site=?',(site,)).fetchone();need(raw is None and tag is None and r is not None and digest(r[0])==r[1],'exact saved-rebind marker proof');proof=r[1]
+     r=self.j.db.execute('SELECT saved,saved_sha FROM corrected_nursery_rebind WHERE site=?',(site,)).fetchone();need(raw is None and tag is None and r is not None and digest(r[0])==r[1],'exact saved-rebind marker proof');proof=r[1];ticket=json.loads(r[0]).get('ticket')
     else:
      d,v=self._source(raw,tag,now);need(v['site']==site and state==('INSTALLED' if d in (OBSERVED,REBOUND) else 'HELD'),'changed retained native nursery installation');proof=digest(raw)
-    rows.append(dict(site=site,marker=marker,intent=intent,state=state,nativeReadbackSha=proof))
+    extra={}
+    if ticket is not None:
+     from corrected_capture_nursery_saved import TICKET_RADIUS,geometry
+     import math
+     pos,_,_=geometry(site,self.pop.stock.book.nodes[site],self.survey[site]);expected=[math.floor(pos[0])//16,math.floor(pos[2])//16]
+     need(set(ticket)=={'radius','chunk','proofSha'} and ticket['radius']==TICKET_RADIUS and ticket['chunk']==expected and hashid(ticket['proofSha']),'exact independent saved FULL ticket dependency proof')
+     extra=dict(ticketRadius=ticket['radius'],ticketChunk=ticket['chunk'],ticketProofSha=ticket['proofSha'])
+    rows.append(dict(site=site,marker=marker,intent=intent,state=state,nativeReadbackSha=proof,**extra))
    body=dict(scope=self.a['scope'],boot=self.a['boot'],runtime=self.a['runtime'],source=self.a['source'],layout=LAYOUT,observed=now,expires=min(now+20,self.a['expires']),rows=rows)
    raw=canonical([FRAME,body]);return raw,hmac.digest(self.key,raw,'sha256').hex()
  def publish(self,root,now):

@@ -23,6 +23,19 @@ class CorrectedIntegratedClassFieldV3Supervisor:
   sites=list(self.workers.values());rot=sites[self.cursor:]+sites[:self.cursor]
   for w in rot:w.status(now)
   if not bootstrap:
-   for w in rot:w.pump(now,limit=4)
+   for w in rot:w.pump_control(now,limit=4)
    self.active=True
   self.cursor=(self.cursor+1)%len(sites);self.frontier,self.callback=now,cb;return now
+
+class CorrectedIntegratedClassFieldV3ArtifactSupervisor:
+ """Separate process per exact site; never called from status/control step."""
+ def __init__(self,worker,clock,boot,runtime,*,explicit=False):
+  need(explicit is True and type(worker)is FileWorker and worker.field.slot in CLASS_FIELD_V3_SITES and worker.absence is not None and type(clock)is ClockSource and isinstance(boot,str) and str(UUID(boot))==boot and hashid(runtime),'exact independent field artifact scope')
+  need(clock.host.boot==UUID(boot).hex and worker.boot==UUID(boot).hex and worker.runtime==runtime and worker.field.j is clock.host.pop.j and worker.field.p is clock.host.pop.physical and digest(clock.key) not in set(worker.field.sitePins.values())|set(worker.workerPins.values()),'foreign artifact site/native clock/shared physical fence')
+  self.worker,self.clock=worker,clock;self.frontier=-1;self.callback=-1;self.active=False
+ def step(self):
+  v=self.clock.read();now,cb,bootstrap=v['tick'],v['callbackTick'],v['bootstrap']
+  need(now>=self.frontier and cb>=self.callback and (not self.active or not bootstrap),'field artifact clock regression')
+  if now==self.frontier:return None
+  if not bootstrap:self.worker.pump_artifact(now);self.active=True
+  self.frontier,self.callback=now,cb;return now

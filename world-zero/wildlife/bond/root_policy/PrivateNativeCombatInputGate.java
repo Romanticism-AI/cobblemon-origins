@@ -458,6 +458,16 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler supportFieldStrike(MinecraftServer s,class_3218 w,class_3222 a,NativeSupportBondFieldStrike c,Skill skill){
+        if(c==null||NativeSupportFieldActionWitness.Ability.of(skill)==null)throw new IllegalArgumentException("missing exact support root field strike");
+        return bind(skill,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;var r=c.cast(cue,p,t);
+            if(p==Phase.START&&r==NativeSupportBondFieldStrike.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeSupportBondFieldStrike.State.HIT)return Effect.APPLIED;
+            if(p==Phase.FINISH&&r==NativeSupportBondFieldStrike.State.CONSUMED)return Effect.CONSUMED;
+            return r==NativeSupportBondFieldStrike.State.OFF||r==NativeSupportBondFieldStrike.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler correctedAbraTeleport(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedAbraTeleport c){
         if(c==null)throw new IllegalArgumentException("missing F007 V2 Teleport");
         return bind(Skill.CORRECTED_ABRA_TELEPORT,s,w,a,c::boundTo,(cue,p,t)->{

@@ -108,7 +108,7 @@ class SourceHost:
  def exact_salve_same_file(self,t,p,file):return self.frozen and self.order==t and file==self.file
 class StarterAdapters:
  """Concrete starter native tool issue and all three distinct harvest receipts."""
- def __init__(self,issue,harvest,*,kit=None,recurring=None,brace_craft=None,food=None,cook_journal=None,alchemy_journal=None,salve_journal=None,workshop_lane=None,commercial_lane=None):
+ def __init__(self,issue,harvest,*,kit=None,recurring=None,brace_craft=None,food=None,cook_journal=None,alchemy_journal=None,salve_journal=None,workshop_lane=None,commercial_lane=None,lockbank_lane=None):
   need(type(issue)is IssueJournal and type(harvest)is HarvestJournal and harvest.issue is issue and harvest.shared is issue.shared,'exact concrete starter source journals')
   self.issue=issue;self.harvest=harvest;self.shared=issue.shared;self.kit=kit;self.recurring=recurring;self.brace=brace_craft;self.food=food;self.cook=cook_journal;self.alchemy=alchemy_journal;self.salve=salve_journal;need(workshop_lane is None or type(workshop_lane)is WorkshopLane and workshop_lane.shared is issue.shared,"exact corrected Workshop transport lane");self.workshop=workshop_lane;need(commercial_lane is None or type(commercial_lane)is CommercialLane and commercial_lane.shared is issue.shared,"exact commercial Frostiron transport lane");self.commercial=commercial_lane
   need(food is None or type(food)is edible.Journal and food.shared is self.shared,'exact independently paid regional edible source')
@@ -118,10 +118,15 @@ class StarterAdapters:
   need(kit is None or type(kit)is parts.Journal and kit.harvest is harvest,'exact initial paid repair source')
   need(recurring is None or type(recurring)is routine.Journal and recurring.parts is kit,'exact recurring paid repair source')
   need(brace_craft is None or type(brace_craft)is brace.Journal and recurring is not None and brace_craft.material is recurring.material_budget,'exact paid commercial Brace source')
+  from corrected_lockbank_runtime_adapter import Adapter as LockbankAdapter
+  need(lockbank_lane is None or type(lockbank_lane)is LockbankAdapter and lockbank_lane.shared is self.shared and recurring is not None and lockbank_lane.issuer.material is recurring.material_budget,'exact distinct corrected native Lockbank source')
+  self.lockbank=lockbank_lane
  def _plan(self,q,lane,rev,sha):
   return Plan(self.shared.stage,self.shared.geometry,self.shared.packset,q.world,getattr(q,'deployment',self.shared.deployment),q.owner,q.session,q.event if lane in ('HARVEST','FOOD_HARVEST') else q.nonce,lane,rev,q.tick,q.tick+60,sha)
  def prepare(self,r,revision):
   host=SourceHost(r)
+  if r['kind'] in ('LOCKBANK_GRADE_ISSUE','LOCKBANK_HIT'):
+   need(self.lockbank is not None,'exact distinct native Lockbank source not wired');return self.lockbank.prepare(r,revision)
   if r['kind']=='TOOL_ISSUE':
    need(set(r)=={'kind','source','request','cells','gate','noHistoricalTool'},'exact native tool issue observation');q=Issue(**r['request']);t=issue_project(q,cells(r['cells']));p=self._plan(q,'TOOL_ISSUE',revision,issue_intent(self.issue.book,t));old=self.issue.db.execute('SELECT scope FROM issue WHERE nonce=?',(q.nonce,)).fetchone()
    if old is not None:
@@ -190,6 +195,7 @@ class StarterAdapters:
    return Dispatch(p,j.prepare(host,q,p),kind)
   raise ValueError('unsupported native profession request')
  def cancel_expired(self,p):
+  if self.lockbank is not None and self.lockbank.owns(p,include_expired=True):return self.lockbank.cancel_expired(p)
   j=self.journal(p);permit=self.shared.release_permit(p)
   need(permit is not None and permit.payload==canonical(dict(plan=p.body(),phase='EXPIRED',tick=p.expires)),'exact independently verified unstarted expiry')
   # Archive immutable local intent and release only the unstarted reservation.
@@ -223,15 +229,21 @@ class StarterAdapters:
     need(j.node(t.site.key)==t.before,'changed actual edible bed while expiring pending order');j.db.execute('UPDATE nodes SET head=? WHERE site=?',(canonical(asdict(edible.Node(t.before.due))),t.site.key))
    j.db.execute(f"DELETE FROM {table} WHERE nonce=? AND phase='PREPARED'",(p.nonce,))
  def journal(self,p):
+  if self.lockbank is not None and self.lockbank.owns(p):
+   old=self.issue.db.execute('SELECT 1 FROM issue WHERE nonce=?',(p.nonce,)).fetchone() if p.lane=='TOOL_ISSUE' else self.harvest.db.execute('SELECT 1 FROM orders WHERE nonce=?',(p.nonce,)).fetchone()
+   need(old is None,'separate native Lockbank source cannot alias starter paid plan')
+   return self.lockbank.journal(p)
   j={'TOOL_ISSUE':self.issue,'HARVEST':self.harvest,'STARTER_REPAIR_CRAFT':self.kit,'TOOL_REPAIR_CRAFT':self.recurring,'TOOL_REPAIR_USE':self.recurring,'FROSTIRON_BRACE':self.brace,'FOOD_HARVEST':self.food,'COOK':self.cook,'ALCHEMY':self.alchemy,'ALCHEMY_USE':self.salve,'WORKSHOP':self.workshop,**{k:self.commercial for k in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE')}}.get(p.lane);need(j is not None,'foreign or unavailable native starter lane');return j
  def row(self,p):return self.journal(p).row(p)
  def start(self,p,r):
+  if self.lockbank is not None and self.lockbank.owns(p):return self.lockbank.start(p,r)
   if p.lane=='WORKSHOP':return self.workshop.start(p,r)
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return self.commercial.start(p,r)
   j=self.journal(p);row,t=j.row(p)
   if row[0] in ('STARTED','COMMITTED','RELEASED'):return t
   return j.start(SourceHost(r,frozen=True,order=t),p)
  def marker(self,p,t,tick):
+  if self.lockbank is not None and self.lockbank.owns(p):return self.lockbank.marker(p,t,tick)
   if p.lane=='TOOL_ISSUE':return issue_fields(self.issue.book,t,p,tick)
   if p.lane=='HARVEST':return harvest_fields(self.harvest.book,t,p,tick)
   if p.lane=='STARTER_REPAIR_CRAFT':return parts.fields(self.harvest,t,p,tick)
@@ -245,9 +257,11 @@ class StarterAdapters:
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return self.commercial.marker(p,t,tick)
   raise ValueError('foreign native receipt')
  def receipt_key(self,p):
+  if self.lockbank is not None and self.lockbank.owns(p):return self.lockbank.receipt_key(p)
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return None if self.commercial is None else self.commercial.key
   return {'TOOL_ISSUE':self.issue.key,'HARVEST':self.harvest.native_key,'STARTER_REPAIR_CRAFT':None if self.kit is None else self.kit.key,'TOOL_REPAIR_CRAFT':None if self.recurring is None else self.recurring.craft_key,'TOOL_REPAIR_USE':None if self.recurring is None else self.recurring.repair_key,'FROSTIRON_BRACE':None if self.brace is None else self.brace.key,'FOOD_HARVEST':None if self.food is None else self.food.key,'COOK':None if self.cook is None else self.cook.key,'ALCHEMY':None if self.alchemy is None else self.alchemy.key,'ALCHEMY_USE':None if self.salve is None else self.salve.key,'WORKSHOP':None if self.workshop is None else self.workshop.key}[p.lane]
  def recover(self,p,r,raw,tag):
+  if self.lockbank is not None and self.lockbank.owns(p):return self.lockbank.recover(p,r,raw,tag)
   if p.lane=='WORKSHOP':return self.workshop.recover(p,r,raw,tag)
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return self.commercial.recover(p,r,raw,tag)
   j=self.journal(p);row,t=j.row(p)
@@ -272,6 +286,7 @@ class StarterAdapters:
   need(returned==v,'changed exact durable native receipt');return returned
  def durable(self,p):return self.journal(p).durable(p)
  def release(self,p):
+  if self.lockbank is not None and self.lockbank.owns(p):return self.lockbank.release(p)
   if p.lane in ('FROSTIRON_TOOL','FROSTIRON_HARVEST','FROSTIRON_FORGE'):return self.commercial.release(p)
   if p.lane=='HARVEST':return self.harvest.release(p)
   if p.lane=='FOOD_HARVEST':return self.food.release(p)
@@ -301,7 +316,7 @@ class LiveOwnerEvidence:
   v,clock=self._context
   if phase!=v['phase'] or now!=clock or (p.owner,p.nonce)!=(v['owner'],v['nonce']) or any(getattr(p,k)!=x for k,x in self.scope.items()):return False
   if phase=='REQUEST':
-   r=v['request'];q=r['request'];lane={'STARTER_HIT':'HARVEST','FOOD_HIT':'FOOD_HARVEST'}.get(r['kind'],r['kind'])
+   r=v['request'];q=r['request'];lane={'STARTER_HIT':'HARVEST','FOOD_HIT':'FOOD_HARVEST','LOCKBANK_HIT':'HARVEST','LOCKBANK_GRADE_ISSUE':'TOOL_ISSUE'}.get(r['kind'],r['kind'])
    if lane=='FROSTIRON_COMMERCIAL':
     from corrected_frostiron_paid import LANES
     lane=LANES[q['action']]
@@ -316,7 +331,7 @@ class LiveOwnerEvidence:
 class Worker:
  def __init__(self,path,adapters,shared,request_key,ack_key,*,explicit=False,create=False,live_evidence=None):
   need(explicit is True and type(adapters)is StarterAdapters and adapters.shared is shared and all(type(k)is bytes and len(k)==32 and any(k) for k in (request_key,ack_key)) and len({request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact explicit native worker and separate keys')
-  extra=tuple(k for k in (None if adapters.kit is None else adapters.kit.key,None if adapters.recurring is None else adapters.recurring.craft_key,None if adapters.recurring is None else adapters.recurring.repair_key,None if adapters.brace is None else adapters.brace.key,None if adapters.food is None else adapters.food.key,None if adapters.food is None else adapters.food.hit_key,None if adapters.cook is None else adapters.cook.key,None if adapters.alchemy is None else adapters.alchemy.key,None if adapters.salve is None else adapters.salve.key,None if adapters.workshop is None else adapters.workshop.key,None if adapters.commercial is None else adapters.commercial.key,None if adapters.commercial is None else adapters.commercial.obs,None if adapters.commercial is None else adapters.commercial.qual) if k is not None);need(len(set(extra)|{request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6+len(extra),'actual native transport keys cannot alias attached paid source');self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
+  extra=tuple(k for k in (None if adapters.kit is None else adapters.kit.key,None if adapters.recurring is None else adapters.recurring.craft_key,None if adapters.recurring is None else adapters.recurring.repair_key,None if adapters.brace is None else adapters.brace.key,None if adapters.food is None else adapters.food.key,None if adapters.food is None else adapters.food.hit_key,None if adapters.cook is None else adapters.cook.key,None if adapters.alchemy is None else adapters.alchemy.key,None if adapters.salve is None else adapters.salve.key,None if adapters.workshop is None else adapters.workshop.key,None if adapters.commercial is None else adapters.commercial.key,None if adapters.commercial is None else adapters.commercial.obs,None if adapters.commercial is None else adapters.commercial.qual) if k is not None);extra+=() if adapters.lockbank is None else adapters.lockbank.keys();need(len(set(extra)|{request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6+len(extra),'actual native transport keys cannot alias attached paid source');self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private worker journal');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA synchronous=EXTRA')
   self.scope=dict(stage=shared.stage,geometry=shared.geometry,packset=shared.packset,world=shared.world,deployment=shared.deployment)
@@ -379,7 +394,7 @@ class Worker:
     self.adapters.cancel_expired(p);self.db.execute("UPDATE pending SET phase='EXPIRED' WHERE nonce=?",(p.nonce,));response=permit_doc(self.shared.release_permit(p));state='EXPIRED'
    elif phase=='SAVED':
     need(retained[2] in ('DISPATCH','SETTLED') and type(v['proof'])is str and type(v['proofTag'])is str,'exact actual worker-received native save');proof=bytes.fromhex(v['proof']);sig=bytes.fromhex(v['proofTag']);need(json.loads(proof)['tick']==retained[3],'actual native save tick differs from exact worker dispatch due');settlement=self.adapters.recover(p,r,proof,sig);seal=digest(self.shared.keys[p.lane],FENCE+b'SETTLE\0'+canonical(settlement.body()),'sha256');self.shared.settle(settlement,seal);self.adapters.release(p)
-    if self.live is not None and p.lane=='TOOL_ISSUE':
+    if self.live is not None and p.lane=='TOOL_ISSUE' and (self.adapters.lockbank is None or not self.adapters.lockbank.owns(p)):
      # Exact released issue becomes initial paid harvest head. Replay
      # observes existing custody, never enrolls a second tool.
      if self.adapters.harvest.head(p.owner) is None:self.adapters.harvest.enroll(p.owner)

@@ -1,0 +1,26 @@
+{
+  "actualNativeSavedAbsenceObserved": true,
+  "actualSavedRegionCount": 5,
+  "detachedFailureReviewIssued": true,
+  "detachedOriginalSessionsHeldAcrossRestart": true,
+  "detachedReentryWithNewSessionObserved": true,
+  "detachedStrictWorkerReleaseObserved": true,
+  "exactRetainedArchiveRelayObserved": true,
+  "nativeAuthenticationObserved": false,
+  "nativeEntityRosterArchiveSha256": "00fe7ae58c90fc5a30be1baa66e4b645c40f5e98e4978c88f3c39eb4af42f3f8",
+  "nativeFlushTick": 126,
+  "nativeReceiptSha256": "cb8aff825f42ee2acef34d6634b2116f4edfd69f7e11659982f6cce0cd769261",
+  "nativeRewardObserved": false,
+  "nativeSavedClock": 126,
+  "productionRetirementAuthorityMounted": false,
+  "schema": "origins/native-guardian-disconnect-detached-saved-retirement-relay/1",
+  "sourceHashes": {
+    "selected_guardian_failure_review.py": "ed183764f993fc7e73c82184fd3440520cea2d2264720a30296ef95f2529404a",
+    "selected_guardian_journal.py": "344c9ba2153660b7aeac3e4369ce3249f44880a4da1aafc1a06d892a5ef84233",
+    "selected_guardian_online_retirement.py": "54c716caf7bc12013be19a1ab4a15638c9e0e7172ec934aa6e69c1e8bca72372",
+    "selected_guardian_retirement_lane.py": "a8bdc094cbc70fb93257194f6cb4c37c22ce9350e765ac44072bdc3af87823e1",
+    "selected_guardian_worker.py": "6e0d9efd025cf9dcbae9b58a96b6618f1d27bf446efccf26ffe3c4974be13aee",
+    "test_native_guardian_disconnect_retirement_relay.py": "a7af8dca97c9664fa3280816ce20e68d90498850907a9877fe465e04c9d8642c"
+  },
+  "wrongSignatureRejected": true
+}

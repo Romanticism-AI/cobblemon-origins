@@ -1,6 +1,6 @@
 {
   "authenticatedNativePlayerObserved": false,
-  "crossBootRebindEvidence": "b484ee2e7b2e12f688afe2c0e5c86f8a7b21decc281db32ae17a3bc6ecbca9f9",
+  "crossBootRebindEvidence": "fd4da2e1ba9a88072b9b5409019a9130c82ea17c9f5146f93ac69f467f5fae41",
   "exactRealArchiveInputs": {
     "Cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
     "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
@@ -11,7 +11,7 @@
     "world-zero/encounters/corrected_capture_registry_bootstrap.py": "d205d768f01464e4591fd0e64f54626d18d3f2faa6bfe4abe3b51f81a812ef70",
     "world-zero/encounters/corrected_capture_runtime_loop.py": "e80e398806eb00af85059f454399acb7418d6a76793fc9e864c27c558edeb945",
     "world-zero/encounters/corrected_capture_worker_factory.py": "472d368d6bce10fea168d31968e1d6446c09717f38e99b6b09ff6e0830997d5d",
-    "world-zero/encounters/test_corrected_capture_worker_factory.py": "7c4d07ba06a838da12db43d1c48083692a8a30e54d53786e3759e1a2ac8662ed"
+    "world-zero/encounters/test_corrected_capture_worker_factory.py": "17e65e233f33ef8ea8ee4e15ca9676a082aad58ee8087e8ca9a58f34e868410c"
   },
   "fixtureLimit": "Native boot envelopes and independent approval keys test-signed; empty typed profession journal fixture on private actual SQLite, no production owner/profile/reward. Actual native registry unit and guard GameTest separately previously passed.",
   "kind": "Concrete independently provisioned private Python capture worker factory",

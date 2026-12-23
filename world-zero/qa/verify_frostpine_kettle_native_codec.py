@@ -8,14 +8,16 @@ from verify_late_industrial_geology_native_codec import h,need,REGION
 from verify_with_minecraft import SERVER_SHA256,JAR_PATH
 CAND='77760d5b5e7d943138bd4c8fbf4ce0c09d345f0e2f881beabc297555ccc5189e'
 V2='f00337ede9d3fc3a88fc22a3a556fbfec15f86f414b5267a7493f237fe2c5dd1'
+V3='5832be2ec53f3526b9c772e4a966ad491626137d0f4ff7d3f8d6980e8317d917'
+V4='b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90'
 def audit(archive,server_jar,java):
-    scope=h(archive.read_bytes());need(scope in(CAND,V2)and h(server_jar.read_bytes())==SERVER_SHA256,'wrong exact combined native archive/server')
+    scope=h(archive.read_bytes());need(scope in(CAND,V2,V3,V4)and h(server_jar.read_bytes())==SERVER_SHA256,'wrong exact combined native archive/server')
     with TemporaryDirectory(prefix='origins-frostpine-kettle-native-')as td:
         root=Path(td)
         with ZipFile(server_jar)as z:cp=[z.extract(n,root)for n in z.namelist()if JAR_PATH.fullmatch(n)and '..'not in Path(n).parts]
         with ZipFile(archive)as z:
             r=json.loads(z.read('geometry-receipt.json'));need(len(z.namelist())==len(set(z.namelist()))and set(z.namelist())=={'README.txt','geometry-receipt.json',*r['regions']}and r['schema']=='origins.world-zero.offline-anvil-receipt.v1','wrong exact native archive inventory')
-            need((r['terrain_chunks'],r['dry_blocks'],r['source_water'])==(53687,161059531 if scope==CAND else 161069052,2283),'wrong exact three-region terrain census')
+            need((r['terrain_chunks'],r['dry_blocks'],r['source_water'])==(53687,161059531 if scope==CAND else 161069052 if scope==V2 else 161072212 if scope==V3 else 161072412,2283),'wrong exact three-region terrain census')
             s=r['composition']['frostpineKettleCirque'];need((s['actualNativeNewChunks'],s['actualNativeAddedBlocks'],s['actualNativeNewTerrainColumns'])==(29,256870,11713),'wrong exact Articuno native addition')
             for n,v in r['regions'].items():
                 need(REGION.fullmatch(n)and z.getinfo(n).file_size<270000000,'wrong native region path/size');raw=z.read(n);need(h(raw)==v['sha256'],'native region integrity mismatch')

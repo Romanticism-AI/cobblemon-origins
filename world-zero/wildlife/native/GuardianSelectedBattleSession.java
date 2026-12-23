@@ -28,12 +28,12 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         default void uncertain(GuardianSelectedSpawnHost.Bound b){}
     }
     record Lead(class_3222 player,PlayerPartyStore store,Pokemon pokemon){}
-    private final GuardianSelectedSpawnHost spawn;private final GuardianSelectedSpawnHost.Bound bound;private final Host host;private final class_3218 world;private final byte[] key;private final List<Lead> leads;private final Thread nativeThread;
+    private final GuardianSelectedSpawnHost spawn;private final GuardianSelectedSpawnHost.Bound bound;private final Host host;private final class_3218 world;private final byte[] key;private final List<Lead> leads;private final Thread nativeThread;private final GuardianSelectedInterruption interruption;
     private final List<ObservableSubscription<?>> subs=new ArrayList<>();private final List<GuardianSelectedChoiceAI> choices=new ArrayList<>();
     private Phase phase=Phase.PREPARED;private PokemonBattle battle;
     private BattleFormat format;private BattleSide human,wild;private GuardianMultiEvidence pair;private GuardianSoloDamageEvidence solo;private GuardianMultiEvidence.Reservation reservation;private GuardianMultiRoster.Prepared pairRoster;
-    private long started=-1,ended=-1,terminalTick=-1;private int soloFaint=-1;private byte[] frozen;private boolean published,attempted;
-    private GuardianSelectedBattleSession(GuardianSelectedSpawnHost spawn,GuardianSelectedSpawnHost.Bound b,Host h,class_3218 w,List<Lead> l,byte[] k){this.spawn=spawn;bound=b;host=h;world=w;leads=List.copyOf(l);key=k.clone();nativeThread=Thread.currentThread();}
+    private long started=-1,ended=-1,terminalTick=-1;private String interruptionReason;private int soloFaint=-1;private byte[] frozen;private boolean published,attempted;
+    private GuardianSelectedBattleSession(GuardianSelectedSpawnHost spawn,GuardianSelectedSpawnHost.Bound b,Host h,class_3218 w,List<Lead> l,byte[] k){this.spawn=spawn;bound=b;host=h;world=w;leads=List.copyOf(l);key=k.clone();nativeThread=Thread.currentThread();interruption=GuardianSelectedInterruption.create(w,leads.stream().map(Lead::player).toList());}
     static GuardianSelectedBattleSession candidate(boolean explicit,GuardianSelectedSpawnHost spawn,GuardianSelectedSpawnHost.Bound b,Host h,class_3218 w,List<Lead> l,byte[] key,String terminalPin,String permitPin){
         if(!explicit||!GuardianMultiHpBoundary.transformed()||spawn==null||b==null||h==null||w==null||l==null||key==null||key.length!=32||Arrays.equals(key,new byte[32])||terminalPin==null||terminalPin.equals(permitPin)||!terminalPin.equals(Stage33SoloGuardianEventExporter.sha(key))||!w.method_8503().method_18854()||!spawn.ready(b))return null;
         try{
@@ -42,7 +42,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         }catch(RuntimeException|LinkageError denied){return null;}
     }
     private boolean current(){
-        if(Thread.currentThread()!=nativeThread||!world.method_8503().method_18854()||!Stage33ReturnEventExporter.context(world))return false;
+        if(Thread.currentThread()!=nativeThread||!world.method_8503().method_18854()||!Stage33ReturnEventExporter.context(world)||interruption==null||!interruption.originalsCurrent())return false;
         long now=world.method_8510();var p=bound.prepared().permit();if(now<p.issued()||now>=p.expires()||leads.size()!=p.seats().size()||!bound.entities().stream().allMatch(GuardianSelectedNativeGuard::marked)||!host.current(bound,now))return false;
         try{var field=class_8609.class.getDeclaredField("field_45013");if(!field.trySetAccessible())return false;
             for(int i=0;i<leads.size();i++){
@@ -119,7 +119,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         if(phase!=Phase.STARTING||event==null||!sides(event.getBattle()))return;
         try{
             var b=event.getBattle();if(!current()||BattleRegistry.getBattle(b.getBattleId())!=b||b.getEnded()){close();return;}
-            battle=b;started=world.method_8510();phase=Phase.ACTIVE;
+            battle=b;if(!interruption.bind(b,human,wild)){close();return;}started=world.method_8510();phase=Phase.ACTIVE;
             if(pairRoster!=null){
                 var auth=new GuardianMultiRoster.Authority(){
                     public boolean current(GuardianMultiEvidence.Reservation r){return r==reservation&&GuardianSelectedBattleSession.this.current();}
@@ -178,7 +178,17 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         try{return actor!=null&&phase==Phase.ACTIVE&&world.method_8503().method_3780()==tick&&battle!=null&&!battle.getEnded()&&BattleRegistry.getBattle(battle.getBattleId())==battle&&current()&&sides(battle)&&spawn.roomGeometryCurrent(bound,world.method_8510())&&leads.stream().anyMatch(x->x.player()==actor)&&actor.method_37908()==world;}catch(RuntimeException|LinkageError denied){return false;}
     }
     boolean belongs(GuardianSelectedSpawnHost.Bound b){return bound==b;}
-    boolean failedOrExpired(){return phase==Phase.CLOSED&&frozen==null||phase!=Phase.CLOSED&&world.method_8510()>=bound.prepared().permit().expires();}
+    boolean failedOrExpired(){
+        if(frozen!=null)return false;
+        if(interruption!=null&&interruption.observe()){if(interruptionReason==null)interruptionReason="uncertain-cleanup";abortUnsuccessful();return true;}
+        return phase==Phase.CLOSED||world.method_8510()>=bound.prepared().permit().expires();
+    }
+    /** Departure/death is irreversible for this original seat. Detach terminal
+     * observers before using stock stop; no synthetic victory, return or release. */
+    String interruptionReason(){return interruptionReason==null?"uncertain-cleanup":interruptionReason;}
+    void interruptOriginal(class_3222 actor,String reason){if(frozen==null&&Set.of("disconnect","loss").contains(reason)&&interruption!=null&&interruption.signal(actor)){interruptionReason=reason;abortUnsuccessful();}}
+    void abortUnsuccessful(){if(frozen!=null){close();return;}if(interruption!=null)interruption.interrupt();close();if(interruption!=null)interruption.stop();}
+
     synchronized boolean hasPendingTerminal(){return frozen!=null&&!published;}
     synchronized Terminal publishedTerminal(){return published&&frozen!=null&&terminalTick>=0?new Terminal(bound,terminalTick,Stage33SoloGuardianEventExporter.sha(frozen)):null;}
     @Override public void close(){if(phase==Phase.CLOSED)return;phase=Phase.CLOSED;for(var s:subs)try{s.unsubscribe();}catch(RuntimeException|LinkageError ignored){}subs.clear();for(var c:choices)c.close();if(pair!=null)pair.retire();if(battle!=null)GuardianMultiHpBoundary.detach(battle);if(solo!=null)solo.close();}

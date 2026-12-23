@@ -23,13 +23,13 @@ class Tests(unittest.TestCase):
    first,native=make(slots[0],0)
    with self.assertRaises(ValueError):make(slots[1],1,alias=True)
    journals=[(first,native)]+[make(slot,i) for i,slot in enumerate(slots[1:],1)]
-   from corrected_class_field_v3_file_worker import FileWorker,APPROVAL as WA,STATUS,name
+   from corrected_class_field_v3_file_worker import FileWorker,APPROVAL as WA,STATUS,FILE,name
    from native_stage33_scheduler import signed
    runtime=sha(123);workers=[]
-   def worker(f,i,alias=False):
+   def worker(f,i,alias=False,**kwargs):
     box=Path(directory)/('site-'+str(i));box.mkdir(mode=0o700,exist_ok=True);wk=key(200+i*2);sk=key(201 if alias else 201+i*2)
     raw,mac=wire(WA,dict(scope=scope,fieldPolicy=f.policySha,approvalSha=digest(f.approval[0]),runtimeSha=runtime,boot=uid(900),statusKey=digest(sk),issued=now,expires=now+99990,review='explicit-class-field-native-file-worker-no-reward'),wk)
-    return FileWorker(f,box,runtime,raw,mac,wk,sk,now,boot=uid(900),explicit=True)
+    return FileWorker(f,box,runtime,raw,mac,wk,sk,now,boot=uid(900),explicit=True,**kwargs)
    workers.append(worker(first,0))
    with self.assertRaises(ValueError):worker(journals[1][0],1,True)
    workers.extend(worker(f,i) for i,(f,n) in enumerate(journals[1:],1))
@@ -76,8 +76,23 @@ class Tests(unittest.TestCase):
    path.write_bytes(region([pokemon(UUID(hex=uid(300)),UUID(hex=v['pokemon']))]))
    bad=scanner.export(live,Path(directory)/'bad',fr,fm,sr,sm,now+8)
    with self.assertRaises(ValueError):scanner.issue(bad,now+8)
-   path.write_bytes(region([ordinary(UUID(hex=uid(300)))]));good=scanner.export(live,Path(directory)/'good',fr,fm,sr,sm,now+8);ar,am=scanner.issue(good,now+8)
-   self.assertEqual(first.retire(fr,fm,ar,am,now+8)['phase'],'RETIRED')
+   import os,fcntl
+   exports=Path(directory)/'exports';exports.mkdir(mode=0o700);calls=[]
+   def stage_provider(a,t):calls.append(t);return sr,sm
+   artifact=worker(first,0,absence=scanner,stage_provider=stage_provider,live_root=live,export_root=exports)
+   receipt=artifact.root/(name('field-in/'+FLUSH+'/',digest(fr))+'.receipt')
+   artifact._write(receipt,canonical([FILE,dict(domain=FLUSH,raw=fr.hex(),tag=fm,runtimeSha=runtime)]))
+   artifact.pump_control(now+8);self.assertTrue(receipt.exists());self.assertEqual(calls,[])
+   lock=artifact.root/'.field-artifact-lock';fd=os.open(lock,os.O_CREAT|os.O_RDWR,0o600)
+   try:
+    fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB);self.assertEqual(artifact.pump_artifact(now+8),0);self.assertTrue(receipt.exists())
+   finally:os.close(fd)
+   self.assertEqual(artifact.pump_artifact(now+8),1);self.assertTrue(receipt.exists());self.assertEqual(list(exports.iterdir()),[])
+   for other in workers[1:]:other.pump_control(now+8)
+   path.write_bytes(region([ordinary(UUID(hex=uid(300)))]))
+   self.assertEqual(artifact.pump_artifact(now+8),1);self.assertFalse(receipt.exists())
+   self.assertEqual(artifact.pump_artifact(now+8),0);self.assertEqual(calls,[now+8,now+8])
+   with j.txn():self.assertEqual(first._row(1)['phase'],'RETIRED')
    delay=p.sites[first.slot]['cooldownMinTicks']
    with j.txn():
     self.assertEqual(len(p.active_refs_locked()),15)

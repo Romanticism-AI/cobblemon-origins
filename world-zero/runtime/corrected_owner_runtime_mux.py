@@ -37,6 +37,9 @@ class CorrectedOwnerRuntimeMux:
  def bind_drop(self,source):
   from corrected_drop_native_worker import CorrectedDropNativeWorker
   need(type(source)is CorrectedDropNativeWorker and source.drop is not None,'actual drop worker and durable journal');return self._bind(source,('DROP',),source.common)
+ def bind_fishing(self,source):
+  from corrected_fishing_runtime_worker import CorrectedFishingRuntimeWorker
+  need(type(source)is CorrectedFishingRuntimeWorker and source.physical.paid is source.paid,'actual distinct corrected Fishing worker');return self._bind(source,('FISHING',),source.shared)
  def bind_profession(self,source,adapters):
   from corrected_profession_worker import LiveOwnerEvidence,StarterAdapters
   need(type(source)is LiveOwnerEvidence and type(adapters)is StarterAdapters and source.adapters is None,'exact actual profession sources')
