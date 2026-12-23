@@ -41,7 +41,7 @@ public final class CorrectedCombatEventWindowTest {
   ok(gate.stage(s,req,f,tick).state()==State.REPLAY);
  }
  public static void main(String[] args)throws Exception{
-  joint(Skill.SUCKER_PUNCH,1);joint(Skill.DIVING_RESCUE,2);joint(Skill.SPIKE_VOLLEY,5);joint(Skill.WISH,3);joint(Skill.CORRECTED_TURTWIG_RAZOR_LEAF,2);joint(Skill.CORRECTED_DWEBBLE_RUBBLE_FAN,2);joint(Skill.CORRECTED_DUSKULL_GAZE,2);joint(Skill.CORRECTED_DUSKULL_GRAVE,2);joint(Skill.CORRECTED_THREAD_GUARD,2);
+  joint(Skill.SUCKER_PUNCH,1);joint(Skill.DIVING_RESCUE,2);joint(Skill.SPIKE_VOLLEY,5);joint(Skill.WISH,3);joint(Skill.CORRECTED_TURTWIG_RAZOR_LEAF,2);joint(Skill.CORRECTED_DWEBBLE_RUBBLE_FAN,2);joint(Skill.CORRECTED_DUSKULL_GAZE,2);joint(Skill.CORRECTED_DUSKULL_GRAVE,2);joint(Skill.CORRECTED_THREAD_GUARD,2);joint(Skill.CORRECTED_ARON_IRON_BRACE,2);
   var w=new CorrectedCombatEventWindow<Object,Object>((a,b)->a==b);var s=new Object();var r=new Object();var o=new Object();var cue=new Object();var id=UUID.randomUUID();
   ok(w.accept(id,o,r,s,10,100));ok(!w.accept(id,new Object(),r,s,10,100));ok(!w.accept(UUID.randomUUID(),o,r,s,10,100));
   ok(w.read(o,new Object(),10,100)==null);ok(w.read(new Object(),s,10,100)==null);

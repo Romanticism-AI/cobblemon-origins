@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "origins.nativeproof.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CorrectedFlightMovementMixin",
+    "CorrectedFlightPositionMixin",
+    "CorrectedFlightBattleMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

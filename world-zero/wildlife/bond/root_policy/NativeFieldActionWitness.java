@@ -11,18 +11,18 @@ import static origins.partybond.root.PrivateCombatInputScheduler.*;
  */
 public final class NativeFieldActionWitness {
  private final PrivateNativeCombatInputGate gate;private final Object cue;private final PokemonEntity target;
- private final CorrectedNativeCombatValueAuthority.Witness base;private final float amount;private final int tick;
- private NativeFieldActionWitness(PrivateNativeCombatInputGate gate,Object cue,PokemonEntity target,CorrectedNativeCombatValueAuthority.Witness base,float amount,int tick){this.gate=gate;this.cue=cue;this.target=target;this.base=base;this.amount=amount;this.tick=tick;}
+ private final java.util.UUID specimen;private final CorrectedNativeCombatValueAuthority.Witness base;private final float amount;private final int tick;
+ private NativeFieldActionWitness(PrivateNativeCombatInputGate gate,Object cue,PokemonEntity target,java.util.UUID specimen,CorrectedNativeCombatValueAuthority.Witness base,float amount,int tick){this.gate=gate;this.cue=cue;this.target=target;this.specimen=specimen;this.base=base;this.amount=amount;this.tick=tick;}
  static NativeFieldActionWitness gaze(PrivateNativeCombatInputGate gate,Object cue,PokemonEntity target,float amount,int tick){
   if(gate==null||cue==null||target==null)return null;var b=gate.bondBase(cue,Skill.CORRECTED_DUSKULL_GAZE,Phase.FINISH,tick);
-  if(b==null||!CorrectedCombatBaseCurve.STOCK_REVIEW_V2_PIN.equals(b.policySha()))return null;
+  var selected=gate.selectedBond(tick);if(b==null||selected==null||!"F041".equals(selected.family())||!CorrectedCombatBaseCurve.STOCK_REVIEW_V2_PIN.equals(b.policySha()))return null;
   double exact=NativeCorrectedDuskullGaze.nominal(b.milliB())/1000d;float expected=(float)exact;if(expected>exact)expected=Math.nextDown(expected);
-  return expected>0&&expected==amount?new NativeFieldActionWitness(gate,cue,target,b,amount,tick):null;
+  return expected>0&&expected==amount?new NativeFieldActionWitness(gate,cue,target,selected.specimen(),b,amount,tick):null;
  }
  public boolean current(MinecraftServer s,class_3218 w,class_3222 actor,PokemonEntity target,float amount,int t){
   return this.target==target&&this.amount==amount&&tick==t&&gate.boundTo(s,w,actor)&&gate.dispatchWitness(cue,Skill.CORRECTED_DUSKULL_GAZE,Phase.FINISH,t)&&gate.bondBase(cue,Skill.CORRECTED_DUSKULL_GAZE,Phase.FINISH,t)==base;
  }
- public String skill(){return "CORRECTED_DUSKULL_GAZE";}public String curve(){return base.policySha();}public int baseMilliB(){return base.milliB();}public int nominalMilliDamage(){return NativeCorrectedDuskullGaze.nominal(base.milliB());}public int level(){return base.level();}
+ public java.util.UUID specimen(){return specimen;}public String skill(){return "CORRECTED_DUSKULL_GAZE";}public String curve(){return base.policySha();}public int baseMilliB(){return base.milliB();}public int nominalMilliDamage(){return NativeCorrectedDuskullGaze.nominal(base.milliB());}public int level(){return base.level();}
  public static final class FieldProof{
   private final NativeFieldActionWitness owner;private final NativeWildDamageEvidence.Evidence nativeEvidence;
   private FieldProof(NativeFieldActionWitness w,NativeWildDamageEvidence.Evidence e){owner=w;nativeEvidence=e;}

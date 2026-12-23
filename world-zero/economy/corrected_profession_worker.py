@@ -17,7 +17,7 @@ import corrected_food_nodes as edible
 import corrected_cook_paid as cook
 import corrected_alchemy_paid as alchemy
 import corrected_salve_use as salve
-TRANSPORT='origins/corrected-profession-native-transport/1';ACK='origins/corrected-profession-worker-ack/1'
+TRANSPORT='origins/corrected-profession-native-transport/1';LIVE='origins/corrected-profession-native-transport/2';ACK='origins/corrected-profession-worker-ack/1'
 def h(raw):return sha256(raw).hexdigest()
 def sign(domain,body,key):
  raw=canonical([domain,body]);return raw,digest(key,raw,'sha256')
@@ -246,19 +246,55 @@ class StarterAdapters:
   if p.lane=='HARVEST':return self.harvest.release(p)
   if p.lane=='FOOD_HARVEST':return self.food.release(p)
   return self.journal(p).durable(p)
+class LiveOwnerEvidence:
+ """Concrete worker owner-journal host. A live frame must be authenticated
+ directly from the actual native transport; no detached V1 or caller boolean
+ can authorize a V2 reserve/start/expiry. Durable lane verification reopens
+ the exact typed same-file receipt, not a worker-generated return value."""
+ def __init__(self,scope,boot,request_key):
+  need(type(scope)is dict and set(scope)=={'stage','geometry','packset','world','deployment'} and uid(boot) and boot not in (scope['world'],scope['deployment']) and type(request_key)is bytes and len(request_key)==32 and any(request_key),'exact boot scoped profession owner source')
+  self.scope=dict(scope);self.boot=boot;self.key=request_key;self._context=None;self.adapters=None
+ def bind(self,adapters):
+  need(type(adapters)is StarterAdapters and self.adapters is None and adapters.shared.host is self and self.scope==dict(stage=adapters.shared.stage,geometry=adapters.shared.geometry,packset=adapters.shared.packset,world=adapters.shared.world,deployment=adapters.shared.deployment),'exact profession owner source bind')
+  self.adapters=adapters
+ def begin(self,raw,tag,now):
+  v=auth(raw,tag,self.key,LIVE)
+  need(self._context is None and set(v)=={'scope','phase','owner','nonce','request','plan','proof','proofTag','boot','observed'} and v['scope']==self.scope and v['boot']==self.boot and type(v['observed']) is int and type(now)is int and 0<=v['observed']<=now,'exact current native boot frame')
+  if v['phase']!='SAVED':need(now-v['observed']<=12,'native phase observation stale')
+  self._context=(v,now);return v
+ def end(self):self._context=None
+ def _exact(self,p,phase,now):
+  if self._context is None:return False
+  v,clock=self._context
+  if phase!=v['phase'] or now!=clock or (p.owner,p.nonce)!=(v['owner'],v['nonce']) or any(getattr(p,k)!=x for k,x in self.scope.items()):return False
+  if phase=='REQUEST':
+   r=v['request'];q=r['request'];lane={'STARTER_HIT':'HARVEST','FOOD_HIT':'FOOD_HARVEST'}.get(r['kind'],r['kind'])
+   return p.session==q['session'] and p.observed==q['tick']==v['observed'] and p.lane==lane and p.observed<=now<=p.expires
+  return v['plan']==p.body() and (phase=='EXPIRE' and p.expires<v['observed']<=now or phase!='EXPIRE' and p.observed<=v['observed']<=p.expires)
+ def current_authenticated(self,p,now):return self._exact(p,'REQUEST',now) or self._exact(p,'RESERVED_FROZEN',now)
+ def exclusive_native_freeze(self,p,now):return self._exact(p,'RESERVED_FROZEN',now)
+ def no_native_dispatch(self,p):return self._context is not None and self._exact(p,'EXPIRE',self._context[1])
+ def independently_durable_lane_commit(self,s):
+  try:return self.adapters is not None and self._context is not None and self._exact(s.plan,'SAVED',self._context[1]) and self.adapters.durable(s.plan)==s
+  except (ValueError,TypeError,KeyError,AttributeError):return False
 class Worker:
- def __init__(self,path,adapters,shared,request_key,ack_key,*,explicit=False,create=False):
+ def __init__(self,path,adapters,shared,request_key,ack_key,*,explicit=False,create=False,live_evidence=None):
   need(explicit is True and type(adapters)is StarterAdapters and adapters.shared is shared and all(type(k)is bytes and len(k)==32 and any(k) for k in (request_key,ack_key)) and len({request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact explicit native worker and separate keys')
   extra=tuple(k for k in (None if adapters.kit is None else adapters.kit.key,None if adapters.recurring is None else adapters.recurring.craft_key,None if adapters.recurring is None else adapters.recurring.repair_key,None if adapters.brace is None else adapters.brace.key,None if adapters.food is None else adapters.food.key,None if adapters.food is None else adapters.food.hit_key,None if adapters.cook is None else adapters.cook.key,None if adapters.alchemy is None else adapters.alchemy.key,None if adapters.salve is None else adapters.salve.key) if k is not None);need(len(set(extra)|{request_key,ack_key,adapters.issue.key,adapters.harvest.hit_key,adapters.harvest.native_key,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6+len(extra),'actual native transport keys cannot alias attached paid source');self.adapters=adapters;self.shared=shared;self.request_key=request_key;self.ack_key=ack_key;p=Path(path).absolute();need(not p.is_symlink(),'private worker journal path')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private worker journal');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA synchronous=EXTRA')
   self.scope=dict(stage=shared.stage,geometry=shared.geometry,packset=shared.packset,world=shared.world,deployment=shared.deployment)
+  need(live_evidence is None or type(live_evidence)is LiveOwnerEvidence and shared.host is live_evidence and live_evidence.key==request_key and live_evidence.adapters is adapters,'exact actual worker owner evidence')
+  self.live=live_evidence
   if create:
    self.db.execute('CREATE TABLE meta(scope,keyPin,ackPin)');self.db.execute('INSERT INTO meta VALUES(?,?,?)',(canonical(self.scope),h(request_key),h(ack_key)))
    self.db.execute('CREATE TABLE transport(serial PRIMARY KEY,kind,owner,nonce,raw,tag,response,responseTag)')
    self.db.execute('CREATE TABLE pending(nonce PRIMARY KEY,owner,plan,request,phase,due)')
+   if self.live is not None:self.db.execute('CREATE TABLE live_boot(schema TEXT NOT NULL,boot TEXT NOT NULL)');self.db.execute('INSERT INTO live_boot VALUES(?,?)',(LIVE,self.live.boot))
    fd=os.open(p.parent,os.O_DIRECTORY);os.fsync(fd);os.close(fd)
   need(self.db.execute('SELECT * FROM meta').fetchall()==[(canonical(self.scope),h(request_key),h(ack_key))],'foreign worker journal')
+  live_table=self.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='live_boot'").fetchone()
+  need((self.live is None and live_table is None) or (self.live is not None and live_table is not None and self.db.execute('SELECT * FROM live_boot').fetchall()==[(LIVE,self.live.boot)]),'no detached/foreign boot worker journal reuse')
  def close(self):self.db.close()
  def _tag(self,p):return digest(self.shared.keys[p.lane],FENCE+b'PLAN\0'+canonical(p.body()),'sha256')
  def _head(self,owner):
@@ -266,7 +302,12 @@ class Worker:
  def _pending(self,p):
   r=self.db.execute('SELECT plan,request,phase,due FROM pending WHERE nonce=? AND owner=?',(p.nonce,p.owner)).fetchone();need(r is not None and r[0]==canonical(p.body()),'exact native retained worker plan');return r
  def ingest(self,raw,tag,now):
-  v=auth(raw,tag,self.request_key,TRANSPORT);need(set(v)=={'scope','phase','owner','nonce','request','plan','proof','proofTag'} and v['scope']==self.scope and uid(v['owner']) and uid(v['nonce']) and type(now)is int,'exact corrected native worker frame')
+  if self.live is None:return self._ingest(raw,tag,now,auth(raw,tag,self.request_key,TRANSPORT))
+  v=self.live.begin(raw,tag,now)
+  try:return self._ingest(raw,tag,now,{k:x for k,x in v.items() if k not in ('boot','observed')})
+  finally:self.live.end()
+ def _ingest(self,raw,tag,now,v):
+  need(set(v)=={'scope','phase','owner','nonce','request','plan','proof','proofTag'} and v['scope']==self.scope and uid(v['owner']) and uid(v['nonce']) and type(now)is int,'exact corrected native worker frame')
   serial=h(raw);old=self.db.execute('SELECT raw,tag,response,responseTag FROM transport WHERE serial=?',(serial,)).fetchone()
   if old is not None:need(old[:2]==(raw,tag),'changed exact native transport replay');return old[2:]
   phase=v['phase'];p=None;response=None;state=None
@@ -294,13 +335,19 @@ class Worker:
     else:permit=self.shared.recovery_permit(p)
     self.db.execute("UPDATE pending SET phase='STARTING' WHERE nonce=?",(p.nonce,));response=permit_doc(permit);state='STARTED'
    elif phase=='STARTED_FROZEN':
-    need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('STARTING','DISPATCH'),'exact actual native STARTED ACK');held=self.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'started') and now<=p.expires,'actual native STARTED missing');t=self.adapters.start(p,r);due=retained[3] if retained[3] is not None else t.request.due if p.lane=='ALCHEMY_USE' else now+6;need(now<due<=min(p.expires,p.observed+40),'exact future native dispatch window expired');marker=self.adapters.marker(p,t,due);self.db.execute("UPDATE pending SET phase='DISPATCH',due=? WHERE nonce=?",(due,p.nonce));response=dict(kind=p.lane,order=asdict(t),marker=marker,due=due);state='DISPATCH'
+    need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('STARTING','DISPATCH'),'exact actual native STARTED ACK');held=self.shared.outstanding(p.owner);need(held is not None and held[:2]==(p,'started') and now<=p.expires,'actual native STARTED missing');t=self.adapters.start(p,r);due=retained[3] if retained[3] is not None else t.request.due if p.lane=='ALCHEMY_USE' else now+(10 if self.live is not None else 6);need(now<due<=min(p.expires,p.observed+40),'exact future native dispatch window expired');marker=self.adapters.marker(p,t,due);self.db.execute("UPDATE pending SET phase='DISPATCH',due=? WHERE nonce=?",(due,p.nonce));response=dict(kind=p.lane,order=asdict(t),marker=marker,due=due);state='DISPATCH'
    elif phase=='EXPIRE':
     need(v['proof'] is None and v['proofTag'] is None and retained[2] in ('RESERVED','EXPIRED') and now>p.expires,'actual unstarted exact native lease expiry only')
     if self.shared._row(p)[1]!='expired':need(self.shared.expire(p,now),'actual no native dispatch not proved')
     self.adapters.cancel_expired(p);self.db.execute("UPDATE pending SET phase='EXPIRED' WHERE nonce=?",(p.nonce,));response=permit_doc(self.shared.release_permit(p));state='EXPIRED'
    elif phase=='SAVED':
-    need(retained[2] in ('DISPATCH','SETTLED') and type(v['proof'])is str and type(v['proofTag'])is str,'exact actual worker-received native save');proof=bytes.fromhex(v['proof']);sig=bytes.fromhex(v['proofTag']);need(json.loads(proof)['tick']==retained[3],'actual native save tick differs from exact worker dispatch due');settlement=self.adapters.recover(p,r,proof,sig);seal=digest(self.shared.keys[p.lane],FENCE+b'SETTLE\0'+canonical(settlement.body()),'sha256');self.shared.settle(settlement,seal);self.adapters.release(p);response=permit_doc(self.shared.release_permit(p));self.db.execute("UPDATE pending SET phase='SETTLED' WHERE nonce=?",(p.nonce,));state='SETTLED'
+    need(retained[2] in ('DISPATCH','SETTLED') and type(v['proof'])is str and type(v['proofTag'])is str,'exact actual worker-received native save');proof=bytes.fromhex(v['proof']);sig=bytes.fromhex(v['proofTag']);need(json.loads(proof)['tick']==retained[3],'actual native save tick differs from exact worker dispatch due');settlement=self.adapters.recover(p,r,proof,sig);seal=digest(self.shared.keys[p.lane],FENCE+b'SETTLE\0'+canonical(settlement.body()),'sha256');self.shared.settle(settlement,seal);self.adapters.release(p)
+    if self.live is not None and p.lane=='TOOL_ISSUE':
+     # Exact released issue becomes initial paid harvest head. Replay
+     # observes existing custody, never enrolls a second tool.
+     if self.adapters.harvest.head(p.owner) is None:self.adapters.harvest.enroll(p.owner)
+     else:self.adapters.harvest.custody(p.owner)
+    response=permit_doc(self.shared.release_permit(p));self.db.execute("UPDATE pending SET phase='SETTLED' WHERE nonce=?",(p.nonce,));state='SETTLED'
    else:raise ValueError('unknown native profession worker phase')
   ack,ack_tag=sign(ACK,dict(scope=self.scope,serial=serial,owner=v['owner'],nonce=v['nonce'],phase=state,plan=None if p is None else p.body(),payload=response,observed=now),self.ack_key)
   self.db.execute('INSERT INTO transport VALUES(?,?,?,?,?,?,?,?)',(serial,phase,v['owner'],v['nonce'],raw,tag,ack,ack_tag));return ack,ack_tag

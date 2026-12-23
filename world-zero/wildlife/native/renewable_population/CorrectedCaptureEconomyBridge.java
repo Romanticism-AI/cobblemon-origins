@@ -33,17 +33,32 @@ public final class CorrectedCaptureEconomyBridge {
   if(!current(actor,seat,tick)||!token.plan().equals(plan)||!joins(seat,plan,returned,tick)||!fence.stillFrozen(token)||claims.putIfAbsent(plan.nonce(),new Claim(seat,actor,returned,token))!=null){fence.quarantine(token);return null;}
   return token;
  }
- public CorrectedNativeOwnerFence.WriteToken claimThrow(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,int selected,class_1799 stack,long tick){
-  if(!current(actor,seat,tick)||selected<0||selected>8||actor.method_31548().field_7545!=selected||actor.method_31548().method_5438(selected)!=stack||!seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(stack,world.method_30349())))return null;
+ private CorrectedOwnerPermit.Plan throwReady(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,int selected,class_1799 stack,long tick){
+  if(!current(actor,seat,tick)||selected<0||selected>8||stack==null||stack.method_7960()||actor.method_31548().field_7545!=selected||actor.method_31548().method_5438(selected)!=stack||actor.method_5998(class_1268.field_5808)!=stack||!seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(stack,world.method_30349())))return null;
   var ready=source.currentThrowReady(seat,actor,tick);var plan=ready==null?null:ready.current(seat,tick);var next=source.currentThrowReady(seat,actor,tick);var repeated=next==null?null:next.current(seat,tick);
-  if(!joins(seat,plan,false,tick)||!plan.equals(repeated)||claims.containsKey(plan.nonce())||!fence.startedExactUnclaimed(actor,plan))return null;
-  return retainClaim(seat,actor,plan,false,economy.claimPaidThrow(active,actor,plan,selected,stack,seat.witness(),tick),tick);
+  return joins(seat,plan,false,tick)&&plan.equals(repeated)&&!claims.containsKey(plan.nonce())&&fence.startedExactUnclaimed(actor,plan)&&actor.method_31548().field_7545==selected&&actor.method_31548().method_5438(selected)==stack?plan:null;
  }
- public CorrectedNativeOwnerFence.WriteToken claimReturn(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick){
+ /** Read-only owner packet exception: exact independent source/actual actor and
+  * selected unit under same common STARTED plan. No claim or inventory write. */
+ public boolean paidThrowPlanExact(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String unit,long tick){
+  return expected!=null&&seat!=null&&seat.unitFingerprint().equals(unit)&&expected.equals(throwReady(seat,actor,selected,stack,tick));
+ }
+ public CorrectedNativeOwnerFence.WriteToken claimThrow(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,int selected,class_1799 stack,long tick){
+  var plan=throwReady(seat,actor,selected,stack,tick);return plan==null?null:retainClaim(seat,actor,plan,false,economy.claimPaidThrow(active,actor,plan,selected,stack,seat.witness(),tick),tick);
+ }
+ private CorrectedCaptureReturnAuthorization returnReady(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick){
   if(!current(actor,seat,tick)||actual==null||actual.method_37908()!=world||actual.method_31481()||world.method_14190(actual.method_5667())!=actual||!CorrectedCaptureNativeObserver.knownMissReturn(actual)||actual.method_6983().method_7947()!=1||!seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(actual.method_6983(),world.method_30349())))return null;
   var drop=CorrectedCaptureNativeObserver.currentDropOffer(actor,actual);var p=source.currentReturnReady(seat,actor,actual,tick);var repeated=source.currentReturnReady(seat,actor,actual,tick);
-  if(p==null||!p.ready()||!p.current(seat,drop,tick)||repeated==null||!repeated.ready()||!repeated.current(seat,drop,tick)||!p.plan().equals(repeated.plan())||!p.priorReceipt().equals(repeated.priorReceipt())||claims.containsKey(p.plan().nonce())||!fence.startedExactUnclaimed(actor,p.plan()))return null;
-  return retainClaim(seat,actor,p.plan(),true,economy.claimPaidReturn(active,actor,p.plan(),actual,p.priorReceipt(),tick),tick);
+  if(drop==null||p==null||!p.ready()||!p.item().equals(actual.method_5667())||!p.current(seat,drop,tick)||repeated==null||!repeated.ready()||!repeated.item().equals(actual.method_5667())||!repeated.current(seat,drop,tick)||!joins(seat,p.plan(),true,tick)||!p.plan().equals(repeated.plan())||!p.priorReceipt().equals(repeated.priorReceipt())||claims.containsKey(p.plan().nonce())||!fence.startedExactUnclaimed(actor,p.plan()))return null;
+  return p;
+ }
+ /** Exact actual returned-item exception, prior receipt and independent STARTED
+  * intent. Native pickup callback still separately claims the common token. */
+ public boolean paidReturnPlanExact(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,CorrectedOwnerPermit.Plan expected,String unit,long tick){
+  if(expected==null||seat==null||!seat.unitFingerprint().equals(unit))return false;var p=returnReady(seat,actor,actual,tick);return p!=null&&expected.equals(p.plan());
+ }
+ public CorrectedNativeOwnerFence.WriteToken claimReturn(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,class_1542 actual,long tick){
+  var p=returnReady(seat,actor,actual,tick);return p==null?null:retainClaim(seat,actor,p.plan(),true,economy.claimPaidReturn(active,actor,p.plan(),actual,p.priorReceipt(),tick),tick);
  }
  public boolean retains(CorrectedCaptureNativeObserver.Seat seat,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,boolean returned,long tick){
   if(!current(actor,seat,tick)||token==null||!fence.stillFrozen(token))return false;

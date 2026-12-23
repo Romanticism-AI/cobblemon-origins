@@ -45,11 +45,18 @@ class Test(unittest.TestCase):
    p,m,raw,tag=make(3,2,2,m['after'],(1<<33)+10);local.prepare(p,m,raw,tag,p.observed);local.dispatch(p,m,p.observed+1);receipt=canonical(dict(m,nativeFileSha=H(21),committedTick=p.observed+2));seal=digest(native,NATIVE_DOMAIN+receipt,'sha256');local.accept(p,receipt,seal)
    local.close();local=CorrectedTalentBridge(root/'talent.db',shared,native,profilekey,host,tree);host.local=local
    self.assertEqual(local.current_settled(owner)[0]['after'][:2],[1,2])
-   host.marker=local.intent(m);proof_key=b'V'*32;claim,proof=local.current_proof(raw,tag,p.observed,proof_key)
+   host.marker=local.intent(m);proof_key=b'V'*32
+   with self.assertRaises(Refused):local.current_proof(raw,tag,p.observed+7,proof_key) # observed before actual commit
+   import json
+   current=json.loads(raw);current['observed']=p.observed+3;raw=canonical(current);tag=digest(profilekey,canonical(['ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1',current]),'sha256')
+   claim,proof=local.current_proof(raw,tag,p.observed+7,proof_key)
+   self.assertEqual(claim['observed'],p.observed+3)
+   with self.assertRaises(Refused):local.current_proof(raw,tag,p.observed+24,proof_key)
+   with self.assertRaises(Refused):local.current_proof(raw,tag,p.observed-1,proof_key)
    self.assertEqual(claim['talentRevision'],2);self.assertEqual(claim['markerSha'],host.marker)
-   self.assertEqual(proof,digest(proof_key,b'origins/corrected-woodland-current-nine-talent/1\0'+canonical(claim),'sha256'))
+   self.assertEqual(proof,digest(proof_key,b'origins/corrected-woodland-current-nine-talent/2\0'+canonical(claim),'sha256'))
    host.marker='none'
-   with self.assertRaises(Refused):local.current_proof(raw,tag,p.observed,proof_key)
+   with self.assertRaises(Refused):local.current_proof(raw,tag,p.observed+7,proof_key)
    p,m,raw,tag=make(2,2,3,m['after'],(1<<33)+20);self.assertFalse(valid(m))
    local.close();shared.close()
 if __name__=='__main__':unittest.main()

@@ -59,6 +59,32 @@ public final class CorrectedCaptureEconomyDispatch {
    return new Projection(seat,plan,realm,prior,revision,selected,cells,before,after,bc,ac,units,ret,observed,expires);
   }catch(Exception|LinkageError denied){return null;}
  }
+ /** Read-only pre-packet proof of exact independently signed projection
+  * before native stock use or returned item insertion. Refuses all stale
+  * selected cells, 41-slot inventory, registry or native credit frontiers. */
+ public boolean exactBefore(CorrectedWoodlandRuntimeComposition.Token active,class_3222 actor,Projection p,boolean returned,long tick){
+  try{
+   if(active==null||actor==null||p==null||p.returned()!=returned||!(actor.method_37908() instanceof class_3218 w)||!w.method_8503().method_18854()||w.method_8510()!=tick||!p.current(p.seat,tick)||!actor.method_5667().equals(p.plan.owner())||!economy.actorReady(actor,active)||!fence.startedExactUnclaimed(actor,p.plan)||!(actor instanceof AttachmentTarget target))return false;
+   var a=economy.captureAttachments(active);var reg=w.method_30349();var stock=NativeCaptureBallStock.fingerprints(reg);if(a==null||stock==null||!p.units.equals(NativeCaptureSupplyProjection.ITEMS.stream().map(stock::get).toList()))return false;
+   var old=target.getAttached(a.stock());var ret=target.getAttached(a.returned());
+   // Capture stock has already been earned. No fresh zero marker may be
+   // interpreted as a paid throw or a prior physical returned ball.
+   if(old==null||!CorrectedCaptureStockReceipt.valid(old)||!CorrectedCaptureStockReceipt.stock(old).equals(stock))return false;
+   if(ret!=null&&(!CorrectedCaptureReturnReceipt.valid(ret)||!CorrectedCaptureReturnReceipt.stock(ret).equals(stock)))return false;
+   CorrectedCaptureStockReceipt.Identity head=old.identity();List<Integer> credits=old.creditsAfter();
+   if(ret!=null){if(ret.identity().revision()>old.identity().revision()){if(!CorrectedCaptureReturnReceipt.previous(old,ret))return false;head=ret.identity();credits=ret.afterCredits();}
+    else if(ret.identity().revision()==old.identity().revision()||ret.identity().revision()==old.identity().revision()-1&&!CorrectedCaptureReturnReceipt.continues(ret,old))return false;}
+   if(!head.owner().equals(p.plan.owner().toString())||!head.world().equals(p.plan.world().toString())||!head.deployment().equals(p.plan.deployment().toString())||!head.realm().equals(p.realm)||head.tick()>tick||head.sharedRevision()>=p.plan.revision()||head.revision()!=p.revision-1||!head.nonce().equals(p.priorNonce)||!p.creditsBefore.equals(credits))return false;
+   // A returned physical stock operation must follow the exact original
+   // paid throw marker, never a later unrelated credit frontier.
+   if(returned&&(!head.nonce().equals(p.seat.ballReservation().toString())||!old.identity().equals(head)||!"ball_throw".equals(old.action())||!old.debitProof().equals(p.returned.paidDebit())||!old.projectile().equals(p.returned.projectile())))return false;
+   var inv=actor.method_31548();if(inv.field_7545!=p.selected)return false;var cells=new class_1799[41];for(int i=0;i<41;i++)cells[i]=inv.method_5438(i);
+   var read=NativeCaptureSupplyProjection.read(cells,reg,stock);
+   if(read==null||!p.cells.equals(read)||!p.before.equals(CorrectedCaptureStockReceipt.inventoryDigest(read)))return false;
+   if(!returned){var unit=read.get(p.selected);if(unit==null||!unit.plainStock()||!NativeCaptureBallStock.BALL.equals(unit.item())||unit.count()<1||p.creditsBefore.get(3)<1)return false;}
+   return inv.field_7545==p.selected&&fence.startedExactUnclaimed(actor,p.plan);
+  }catch(RuntimeException|LinkageError denied){return false;}
+ }
  private boolean common(Projection p,CorrectedWoodlandRuntimeComposition.Token active,class_3222 actor,CorrectedNativeOwnerFence.WriteToken claim,long tick){
   return p!=null&&active!=null&&actor!=null&&claim!=null&&p.plan.equals(claim.plan())&&p.current(p.seat,tick)&&actor.method_5667().equals(p.plan.owner())&&actor.method_45163()!=null&&p.plan.session().equals(actor.method_45163().comp_1085())&&fence.stillFrozen(claim)&&economy.actorReady(actor,active);
  }

@@ -1,0 +1,178 @@
+{
+  "authenticatedClientTest": false,
+  "canonicalRootSha": "26e2753f32a31ae05ff8518213011003e3421b20d816711996bc3ed4769af6b8",
+  "factorySha": "55e6934d5f497f8e1e8a4bd957ad91464d4298b6085f1577de1ecabfc4ae6174",
+  "held": {
+    "F001": {
+      "blocker": "Cooldown review and native final-loss writer required.",
+      "existingSource": "GeodudeSturdy.java",
+      "neededAuthority": "Lethal replacement; final post-absorption predicted HP + actual save/readback + no native death-protection conflict; retain 2 HP.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "9d661012c4d8e5b6658bdbdd951a826781674cd7e0011106be46b90e074d7060",
+      "species": "cobblemon:geodude"
+    },
+    "F002": {
+      "blocker": "Radius/duration/cooldown not ratified; actual sleep source required.",
+      "existingSource": "IgglybuffSing.java",
+      "neededAuthority": "Server radial visible hostile cohort + native sleep instance authorization/expiry, independent from ordinary Cobblemon pose.",
+      "role": "Priest",
+      "selectable": [],
+      "sourceSha": "f969f9aa897ff3b2ca45ea1fb4faea9f95f20fee123112060080ab6ba3786bcb",
+      "species": "cobblemon:igglybuff"
+    },
+    "F003": {
+      "blocker": "Threshold/cooldown/extra damage unratified.",
+      "existingSource": "MagikarpDesperateFighter.java",
+      "neededAuthority": "Actual scoped direct Warrior attack with native low-health crossing and one positive readback.",
+      "role": "Warrior",
+      "selectable": [],
+      "sourceSha": "84de92df0c708704c9fe6e9c8d0b76d6053fa01d27428e4c8ee0a141a05ff0d1",
+      "species": "cobblemon:magikarp"
+    },
+    "F004": {
+      "blocker": "Pure and read-only native mark evidence exists; no current corrected attack/mark writer.",
+      "existingSource": "NativePidgeyKeenEye.java",
+      "neededAuthority": "Exact accepted direct hit, current owned Hunter, native visible mark, Quick Attack movement and follow-up custody.",
+      "role": "Hunter",
+      "selectable": [],
+      "sourceSha": "1e43813edcdfe697b223b3e8835823883b05cd97c5da44c0c3d4a37ebd08a313",
+      "species": "cobblemon:pidgey"
+    },
+    "F005": {
+      "blocker": "Design proposal only; effect and coefficients await review.",
+      "existingSource": "PsyduckHeadacheProposal.java",
+      "neededAuthority": "Separate exact incoming confusion/mitigation direction; new Reedlock field geometry is not a grant.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "db438d11e22b4db45eaf9d7ec49188dbe7bc9de61d84f7242804f4eefe93f848",
+      "species": "cobblemon:psyduck"
+    },
+    "F007": {
+      "blocker": "No root-specific reviewed native writer; derive exact design without generic Mage alias.",
+      "existingSource": "RootBondPolicy.java",
+      "neededAuthority": "Exact Abra/Mage reviewed design route and independent native target/movement authority.",
+      "role": "Mage",
+      "selectable": [],
+      "sourceSha": "8926cd2f2de3ddc789e023fcfdc5ffc167a9c92f615afa5ce625142d084f561d",
+      "species": "cobblemon:abra"
+    },
+    "F008": {
+      "blocker": "Heal amount/window/cooldown not ratified.",
+      "existingSource": "BergmiteGlacialRecovery.java",
+      "neededAuthority": "Actual positive hostile loss, independently witnessed glacial climate and exact owner capped recovery.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "a1a90da5feda06082475dd5147c1939649c238f58cbe6096289006656a3e7179",
+      "species": "cobblemon:bergmite"
+    },
+    "F009": {
+      "blocker": "Private numeric knobs and no native movement writer.",
+      "existingSource": "BuizelTidePursuit.java",
+      "neededAuthority": "Actual native wading start, independently traced loaded swept water corridor, first visible hostile, exact server reposition+readback.",
+      "role": "Warrior",
+      "selectable": [],
+      "sourceSha": "48100268e5d8b97f5dd0c3916caa45354aed494daccb09a244570f08cf25e999",
+      "species": "cobblemon:buizel"
+    },
+    "F010": {
+      "blocker": "Duration/radius/multiplier unratified; independent party consent and outgoing write source missing.",
+      "existingSource": "ChinglingHelpingHand.java",
+      "neededAuthority": "Actual consenting party roster and recipient one-use original offensive hit/effect.",
+      "role": "Priest",
+      "selectable": [],
+      "sourceSha": "4f8a12d89df934ce7dafc06e591a3d2c7452dbcc854ffccdc4dd2581a5471df6",
+      "species": "cobblemon:chingling"
+    },
+    "F011": {
+      "blocker": "Numeric mitigation/radius/lifetime/CD unratified.",
+      "existingSource": "CleffaCuteCharm.java",
+      "neededAuthority": "Exact radial visible hostile cohort, own direct incoming hostile source, one strongest-only mitigation lane.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "f70a9d643d27bb6b2ac4168126e4d5adeec3cfed67f977b303e4600d0c90fe88",
+      "species": "cobblemon:cleffa"
+    },
+    "F012": {
+      "blocker": "Actual poison predecessor and coefficient unavailable.",
+      "existingSource": "FrillishHex.java",
+      "neededAuthority": "Verified own Abyssal Sting poison instance and exact positive independent Hex hit.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "85af5532cd275b64fcc7b0269aee0160d83e4ccac2b61662fceae2677d9379b8",
+      "species": "cobblemon:frillish"
+    },
+    "F013": {
+      "blocker": "Native readback adapter exists; sleep/attack issuer and numeric lifesteal review absent.",
+      "existingSource": "NativeHoothootDreamEater.java",
+      "neededAuthority": "Exact actual sleep instance and original Dream Eater hit, positive direct HP loss, exact caster missing-HP heal.",
+      "role": "Hunter",
+      "selectable": [],
+      "sourceSha": "bae5e6d1d17c7c0e6365b3aa492c54272bad4f97ebabff6b062feeed8ee97473",
+      "species": "cobblemon:hoothoot"
+    },
+    "F025": {
+      "blocker": "Reviewed 7t cast/280t cooldown/80t radius3 available; corrected party+incoming writer needed.",
+      "existingSource": "SphealPackShelter.java",
+      "neededAuthority": "Actual consenting party + own/verified Roll endpoint and exclusive native 6% noncaster guard.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "53578c9ee1eaa0fe8397b63b95c77dfdaf946eb8d7b83de4b1ef9e8f8ad7935a",
+      "species": "cobblemon:spheal"
+    },
+    "F026": {
+      "blocker": "Exact native predecessor and consumed charge authority missing.",
+      "existingSource": "SquirtleTorrent.java",
+      "neededAuthority": "Actual positive settled hostile loss or Shell Brace prevention, then true Water Jet hit.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "fba2f165b70063acfd7505b2f20ef6b3649d333c0fb8b85cab3091de25621a00",
+      "species": "cobblemon:squirtle"
+    },
+    "F081": {
+      "blocker": "No native reviewed Take Down predecessor.",
+      "existingSource": "RhyhornRockHead.java",
+      "neededAuthority": "Actual first positive Take Down swept grounded charge and incoming frontal mitigation, exclusive and visible.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "bfb68ddb16ace66c5087fef118612e0ac056339c4cefb03990346ad7b974f6bd",
+      "species": "cobblemon:rhyhorn"
+    },
+    "F083": {
+      "blocker": "No verified native prerequisite or independent writer.",
+      "existingSource": "SandshrewSandVeil.java",
+      "neededAuthority": "Actual independently settled Sand Curl/block predecessor and native exact eligible direct hit.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "46b1d5975d0fdf3b62df0eb5b31e89b4d1cfddd761882af57b28fc3d6ed84a77",
+      "species": "cobblemon:sandshrew"
+    },
+    "F089": {
+      "blocker": "No independently authenticated crossing source/threat settlement.",
+      "existingSource": "OnixFaultline.java",
+      "neededAuthority": "Actual swept grounded first line crossing, exact damage/slow/threat receipt and Rock Head incoming guard.",
+      "role": "Guardian",
+      "selectable": [],
+      "sourceSha": "b906c32e24be7c146d948c1a2782bff9c997d6a1534bd3485fec715663154bbd",
+      "species": "cobblemon:onix"
+    }
+  },
+  "heldByRole": {
+    "Guardian": 10,
+    "Hunter": 2,
+    "Mage": 1,
+    "Priest": 2,
+    "Warrior": 2
+  },
+  "nextReviewedNativeCandidate": [
+    "F025",
+    "F004",
+    "F013"
+  ],
+  "rootsWithSelectables": 73,
+  "runtimeMounted": false,
+  "schedulerSha": "0b1ddfdaf0bd126e70b799928f889fb461b815eefb3711e08259f3daa0532a5a",
+  "schema": "ORIGINS-CORRECTED-ROOT-HELD-EFFECTS-AUDIT-V1",
+  "selectableCandidates": 221,
+  "typedEnum": 224
+}

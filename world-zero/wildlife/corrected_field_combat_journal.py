@@ -14,7 +14,7 @@ PREPARED='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-PREPARED-V1'
 INSERT='ORIGINS-CORRECTED-FIELD-COMBAT-INSERT-PERMIT-V1'
 BOUND='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-BOUND-V1'
 TICKET='ORIGINS-CORRECTED-FIELD-COMBAT-ONE-ACTION-PERMIT-V1'
-HIT='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-HIT-V1'
+HIT='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-HIT-V1';EXPIRED='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-UNUSED-EXPIRED-V1'
 FLUSH='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-FLUSH-V1'
 ABSENCE='ORIGINS-CORRECTED-FIELD-COMBAT-NATIVE-SAVED-ABSENCE-V1'
 MODE=FIELD_MODE; SLOT=FIELD_SLOT
@@ -115,6 +115,7 @@ CREATE TABLE IF NOT EXISTS corrected_field_action(id TEXT PRIMARY KEY,generation
         for ordinal,a in enumerate(actions,1):
             doc=signed(a[3],a[4],self.keys['ticket'],TICKET);need(a[1]==ordinal and doc==dict(**self._doc(v),action=a[0],ordinal=ordinal,boundSha=v['boundSha'],issued=doc['issued'],expires=doc['expires']) and self.p.identity_locked(a[0])==dict(scope=self.j.scope,id=a[0],slot=SLOT,generation=g,mode=MODE,kind='field-action'),'damaged action permit or global burn')
             if a[2]=='HIT':need(a[5] is not None and signed(a[5],a[6],self.keys['hit'],HIT)['action']==a[0],'damaged exact native hit receipt')
+            elif a[2]=='EXPIRED_UNUSED':need(a[5] is not None and signed(a[5],a[6],self.keys['hit'],EXPIRED)['action']==a[0],'damaged native unused expiry')
             else:need(a[2] in ('ISSUED','UNCERTAIN_RETIRED') and a[5] is None and a[6] is None,'foreign field action state')
         if v['phase']=='ACTION_ISSUED':need(actions and actions[-1][0]==v['activeAction'] and actions[-1][2]=='ISSUED' and digest(actions[-1][3])==v['ticketSha'],'lost exact active ticket')
         else:need(v['activeAction'] is None and v['ticketSha'] is None and all(a[2]!='ISSUED' for a in actions),'orphan field action')
@@ -131,11 +132,11 @@ CREATE TABLE IF NOT EXISTS corrected_field_action(id TEXT PRIMARY KEY,generation
             want=dict(scope=self.j.scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,**dict(zip(('actor','session','lead','entity','pokemon'),ids)),species=self.policy['site']['species'],family=self.policy['site']['family'],level=self.policy['site']['level'],geometryWitness=self.policy['site']['cellWitness'],characterLevel=a.get('characterLevel'),regionalMilestoneLevel=a.get('regionalMilestoneLevel'),profileSha=a.get('profileSha'),authSha=a.get('authSha'),regionalSha=a.get('regionalSha'),observed=a.get('observed'),actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
             need(a==want and all(hexid(x) for x in ids) and len(set(ids))==5 and set(ids).isdisjoint((self.j.scope['world'],self.j.scope['deployment'])) and type(g)is int and g>0 and type(a['characterLevel'])is int and 3<=a['characterLevel']<=10 and a['regionalMilestoneLevel'] in (0,3,6,10) and len({hashid(a[k]) for k in ('profileSha','authSha','regionalSha')})==3 and ticks(a['observed'])<=now<=a['observed']+40,'wrong exact native field prepared identity')
             need((latest is None and g==1) or latest and latest['state']=='retired' and latest['readyAt']<=now and g==latest['generation']+1,'physical original bed occupied/cooling or wrong global generation')
-            v=dict(**{k:a[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon')},phase='PREPARED',preparedSha=digest(raw),boundSha=None,absenceSha=None,due=None,observed=now,lastHitSha=None,characterLevel=a['characterLevel'],profileSha=a['profileSha'],fieldBits=None,fieldMaxBits=None,absBits=None,pokemonHp=None,pokemonMax=None,ticketCount=0,activeAction=None,ticketSha=None,terminal=None)
+            v=dict(**{k:a[k] for k in ('scope','mode','policy','slot','generation','actor','session','lead','entity','pokemon')},phase='PREPARED',preparedSha=digest(raw),boundSha=None,absenceSha=None,due=None,observed=now,preparedNativeTick=a['observed'],lastHitSha=None,characterLevel=a['characterLevel'],profileSha=a['profileSha'],fieldBits=None,fieldMaxBits=None,absBits=None,pokemonHp=None,pokemonMax=None,ticketCount=0,activeAction=None,ticketSha=None,terminal=None)
             self._seat(v,claim=True);self._burn(g,v['entity'],'entity');self._burn(g,v['pokemon'],'pokemon');self._registry(g);self._physical(v,new=True);self._write(v,new=True);return v
     def schedule(self,g,now,due):
         with self.j.txn():
-            self._gate(now);v=self._latest();need(v and v['generation']==g and v['phase']=='PREPARED' and v['observed']<=now and now+2<=ticks(due)<=now+20,'exact future single native field insertion')
+            self._gate(now);v=self._latest();need(v and v['generation']==g and v['phase']=='PREPARED' and v['observed']<=now and now+2<=ticks(due)<=min(now+20,v['preparedNativeTick']+40),'exact future single native field insertion')
             v.update(phase='INSERTING',due=due,observed=now);self._physical(v);self._write(v)
             return wire(INSERT,dict(**self._doc(v),preparedSha=v['preparedSha'],due=due),self.key)
     def bound(self,raw,mac,now):
@@ -166,11 +167,19 @@ CREATE TABLE IF NOT EXISTS corrected_field_action(id TEXT PRIMARY KEY,generation
             need((post==0 and a['accepted'] and p1==0) or (post>0 and p1==p0),'field/Pokémon HP boundary mismatch')
             self.j.db.execute("UPDATE corrected_field_action SET status='HIT',hit=?,hitMac=? WHERE id=?",(raw,mac,v['activeAction']))
             v.update(phase='TERMINAL_PENDING' if post==0 else 'ACTIVE',lastHitSha=digest(raw),fieldBits=a['fieldAfterBits'],absBits=a['absAfterBits'],pokemonHp=p1,activeAction=None,ticketSha=None,terminal='FIELD_LETHAL_NO_REWARD' if post==0 else None,observed=now);self._physical(v);self._write(v);return v
+    def expire_unused(self,raw,mac,now):
+        with self.j.txn():
+            self._gate(now);v=self._latest();need(v and v['phase']=='ACTION_ISSUED','no actual pending native field ticket')
+            a=self._native(EXPIRED,raw,mac,'hit');r=self.j.db.execute('SELECT ticket,ticketMac FROM corrected_field_action WHERE id=?',(v['activeAction'],)).fetchone();t=signed(r[0],r[1],self.keys['ticket'],TICKET)
+            want=dict(**self._doc(v),action=v['activeAction'],ticketSha=v['ticketSha'],boundSha=v['boundSha'],observed=a.get('observed'),fieldHpBits=v['fieldBits'],fieldMaxHpBits=v['fieldMaxBits'],absorptionBits=v['absBits'],pokemonHp=v['pokemonHp'],pokemonMax=v['pokemonMax'],actualNativeReadback=True,noWriteFrame=True,noDamageEntered=True,fieldOnly=True)
+            need(a==want and t['expires']<ticks(a['observed'])<=now<=a['observed']+40,'no exact unconsumed expired native field evidence')
+            self.j.db.execute("UPDATE corrected_field_action SET status='EXPIRED_UNUSED',hit=?,hitMac=? WHERE id=?",(raw,mac,v['activeAction']))
+            v.update(phase='ACTIVE',activeAction=None,ticketSha=None,observed=now);self._physical(v);self._write(v);return v
     def retire(self,flush_raw,flush_mac,raw,mac,now):
         with self.j.txn():
             self._gate(now);v=self._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no known native field attempt to retire')
-            f=self._native(FLUSH,flush_raw,flush_mac,'flush');expected_flush=dict(**self._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f.get('reason'),observed=f.get('observed'),flushTick=f.get('flushTick'),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
-            need(f==expected_flush and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong independent native true-flush boundary')
+            f=self._native(FLUSH,flush_raw,flush_mac,'flush');expected_flush=dict(**self._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f.get('reason'),observed=f.get('observed'),flushTick=f.get('flushTick'),boot=f.get('boot'),actualRemoval=True,explicitFlush=True,loadedAbsence=True)
+            need(f==expected_flush and hexid(f['boot']) not in (self.j.scope['world'],self.j.scope['deployment'],v['entity'],v['pokemon'],v['actor'],v['session'],v['lead']) and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong independent native true-flush boundary')
             a=self._native(ABSENCE,raw,mac,'absence');reason=a.get('reason')
             want=dict(**self._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=reason,observed=f['observed'],flushTick=f['flushTick'],flushSha=digest(flush_raw),entityFileSha=a.get('entityFileSha'),actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
             need(a==want and reason==f['reason'] and reason in ('KILLED','DISCARDED') and (reason=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(a['observed'])<=ticks(a['flushTick'])<=now and hashid(a['entityFileSha']),'unproven native field retirement')

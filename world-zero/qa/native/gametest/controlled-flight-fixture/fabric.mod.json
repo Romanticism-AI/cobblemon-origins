@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "origins_flight_fixture_only",
+  "version": "1.0.0",
+  "name": "ORIGINS controlled flight fixture only",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "origins.nativeproof.OriginsControlledFlightGameTest"
+    ]
+  },
+  "mixins": [
+    "origins-flight-fixture.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "1.21.1",
+    "fabricloader": "0.20.1",
+    "fabric-gametest-api-v1": "2.0.6+6fc22b9919",
+    "cobblemon": "1.8.4"
+  }
+}

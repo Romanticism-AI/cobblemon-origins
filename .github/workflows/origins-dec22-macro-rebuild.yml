@@ -123,14 +123,19 @@ jobs:
           echo "2a95a0d11ff73050363764950ae8e59983b89a59aee0b5ff27175d1d448fd905  $D/reedlock-sedge-backswale.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/reedlock-sedge-backswale.zip" --server-jar "$D/server.jar" > "$D/reedlock-sedge-backswale-native-codec.json"
           sha256sum "$D/reedlock-sedge-backswale.zip" >> "$D/checksums.txt"
+          python3 -B world-zero/continental/outwash_basalt_shoulder.py "$D/reedlock-sedge-backswale.zip" "$D/cobblemon.jar" "$D/catalog.json" world-zero/wildlife/Hunt-Cohort-Placement-Proposals.tsv "$G" "$T" "$D/outwash-basalt-shoulder.zip" > "$D/outwash-basalt-shoulder.json"
+          echo "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c  $D/outwash-basalt-shoulder.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/outwash-basalt-shoulder.zip" --server-jar "$D/server.jar" > "$D/outwash-basalt-shoulder-native-codec.json"
+          sha256sum "$D/outwash-basalt-shoulder.zip" >> "$D/checksums.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORIGINS-latest-reedlock-and-three-realm-terrain-OFF
+          name: ORIGINS-latest-outwash-and-three-realm-terrain-OFF
           path: |
-            ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale.zip
+            ${{ runner.temp }}/origins-replay/outwash-basalt-shoulder.zip
+            ${{ runner.temp }}/origins-replay/outwash-basalt-shoulder.json
+            ${{ runner.temp }}/origins-replay/outwash-basalt-shoulder-native-codec.json
             ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale.json
             ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale-native-codec.json
-            ${{ runner.temp }}/origins-replay/rushwater-silt-hollow.json
             ${{ runner.temp }}/origins-replay/rushwater-silt-hollow.json
             ${{ runner.temp }}/origins-replay/rushwater-silt-hollow-native-codec.json
             ${{ runner.temp }}/origins-replay/ashen-crown-triple-fault.json

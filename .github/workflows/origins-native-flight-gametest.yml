@@ -1,0 +1,50 @@
+name: ORIGINS native controlled flight GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsControlledFlightGameTest.java'
+      - 'world-zero/qa/native/gametest/run_controlled_flight_gametest.py'
+      - 'world-zero/qa/native/gametest/controlled-flight-fixture/**'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedNativeFlightMotion.java'
+      - 'world-zero/wildlife/native/renewable_population/mixin/CorrectedFlight*Mixin.java'
+      - 'world-zero/qa/evidence/Dec22-Corrected-Woodland-Flight-Corridors-OFF.json'
+      - 'world-zero/qa/evidence/Dec23-Beldum-Hover-Geometry-OFF.json'
+      - 'world-zero/qa/evidence/Dec23-Dreepy-Weatherhouse-Hover-Geometry-V2-OFF.json'
+      - '.github/workflows/origins-native-flight-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-flight-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-test-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual native Fabric/Cobblemon GameTest
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_controlled_flight_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-flight-gametest"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-actual-native-controlled-flight
+          path: |
+            ${{ runner.temp }}/native-flight-gametest/native-gametest.log
+            ${{ runner.temp }}/native-flight-gametest/gametest.xml
+            ${{ runner.temp }}/native-flight-gametest/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

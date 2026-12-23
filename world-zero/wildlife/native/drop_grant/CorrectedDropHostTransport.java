@@ -126,7 +126,11 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
    else if(e.phase==Phase.STARTED&&tick>e.plan.expires())reject(e);
    else if(e.phase==Phase.PROJECTED&&tick>e.plan.expires()&&!fence.frozen(e.plan.owner()))entries.remove(e.plan.nonce(),e);
   }
-  if(entries.size()<32&&seen.size()<100000)for(int i=0;i<2;i++){var q=quoteQueue.poll();if(q!=null)project(q,tick);}
+  drainProjectionQuotes(entries::size,seen::size,()->{var q=quoteQueue.poll();if(q!=null)project(q,tick);});
+ }
+ /** Recheck hard caps before each dequeue; one successful quote may fill either. */
+ static void drainProjectionQuotes(java.util.function.IntSupplier active,java.util.function.IntSupplier observed,Runnable poll){
+  for(int i=0;i<2&&active.getAsInt()<32&&observed.getAsInt()<100000;i++)poll.run();
  }
  @Override public CorrectedDropLane.Request next(class_3218 w,long tick,Set<UUID> excluded){
   if(w!=world||!nativeNow(tick))return null;

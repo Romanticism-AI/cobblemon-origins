@@ -14,6 +14,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 /** Corrected only exact forty physical capture-only candidate spawn producer. No mount
  * by default, no historical generation adoption, one real ENTITY_LOAD attempt,
  * wait for real stock active association before independently durable bound. */
@@ -39,6 +40,8 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   default CorrectedCaptureNativeObserver.Seat currentPaidSeat(Bound bound,class_3222 actor,long now){return null;}
   default byte[] witnessTag(CorrectedCaptureNativeObserver.Seat seat){return null;}
   default boolean exactModeScope(CorrectedOriginScope scope,CorrectedCaptureNativeObserver.Seat seat,long now){return false;}
+  default boolean paidThrowPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String unit,long tick){return false;}
+  default boolean paidReturnPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 actual,CorrectedOwnerPermit.Plan expected,String unit,long tick){return false;}
   default CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return null;}
   default boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken token){}
@@ -189,6 +192,8 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
    public boolean exactCorrectedRuntime(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,long t){return s==server&&w==world&&scope.equals(sc)&&current(t);}
    public boolean exactRetainedBoundObject(CorrectedCaptureNativeObserver.Seat q,PokemonEntity target){return target==r.pending().entity()&&exactBound(server,target,q);}
    public boolean selectedPaidBall(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,int selected,class_1799 stack,long t){return actor==r.pending().actor()&&host.selectedPaidBall(r.pending().p().paid,actor,selected,stack,t);}
+   public boolean paidThrowPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String unit,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.paidThrowPlanExact(q,a,expected,selected,stack,unit,t);}
+   public boolean paidReturnPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,CorrectedOwnerPermit.Plan expected,String unit,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.paidReturnPlanExact(q,a,actual,expected,unit,t);}
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){return a==r.pending().actor()&&seatExact(r,q,t)?host.claimNativeThrow(q,a,selected,stack,t):null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken token,long t){return a==r.pending().actor()&&seatExact(r,q,t)&&host.retainsNativeThrow(q,a,token,t);}
    public void outcome(CorrectedCaptureNativeObserver.Token t){host.outcome(t);}public void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken claim){host.quarantineNativeClaim(claim);}

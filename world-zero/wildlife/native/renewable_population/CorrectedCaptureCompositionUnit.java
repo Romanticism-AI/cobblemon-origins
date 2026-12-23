@@ -4,6 +4,7 @@ import javax.crypto.SecretKey;
 import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 import origins.workshop.CorrectedProfessionEconomyUnit;
 /** Corrected Woodland CAPTURE-only actual unit. Separate population mode and
  * stock/terminal transport; inactive attach cannot spawn, debit or subscribe. */
@@ -62,6 +63,8 @@ public final class CorrectedCaptureCompositionUnit implements CorrectedWoodlandR
    public byte[] witnessTag(CorrectedCaptureNativeObserver.Seat q){long t=world.method_8510();var f=frame(t);return f==null?null:f.witness(q,t);}
    public CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope sc,long t){return CorrectedCaptureCompositionUnit.this.current()?admission.pendingOwnedRoster(sc,t):null;}
    public boolean exactModeScope(CorrectedOriginScope sc,CorrectedCaptureNativeObserver.Seat q,long t){var f=frame(t);return f!=null&&f.witness(q,t)!=null&&admission.exactModeScope(sc,q,t);}
+   public boolean paidThrowPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String unit,long t){return CorrectedCaptureCompositionUnit.this.current()&&bridge!=null&&bridge.paidThrowPlanExact(q,a,expected,selected,stack,unit,t);}
+   public boolean paidReturnPlanExact(CorrectedCaptureNativeObserver.Seat q,class_3222 a,class_1542 actual,CorrectedOwnerPermit.Plan expected,String unit,long t){return CorrectedCaptureCompositionUnit.this.current()&&bridge!=null&&bridge.paidReturnPlanExact(q,a,actual,expected,unit,t);}
    public CorrectedNativeOwnerFence.WriteToken claimNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,int selected,class_1799 stack,long t){if(!CorrectedCaptureCompositionUnit.this.current())return null;var claim=bridge.claimThrow(q,a,selected,stack,t);return fence.stillFrozen(claim)?claim:null;}
    public boolean retainsNativeThrow(CorrectedCaptureNativeObserver.Seat q,class_3222 a,CorrectedNativeOwnerFence.WriteToken claim,long t){return CorrectedCaptureCompositionUnit.this.current()&&fence.stillFrozen(claim)&&bridge.retains(q,a,claim,false,t);}
    public void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken claim){fence.quarantine(claim);admission.quarantineNativeClaim(claim);}

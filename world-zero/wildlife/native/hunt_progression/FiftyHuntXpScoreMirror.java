@@ -67,6 +67,19 @@ final class FiftyHuntXpScoreMirror {
         private MirrorProof(FiftyHuntXpNativeSave.DurableProof d,Object p,int t){durable=d;player=p;tick=t;}
         boolean exact(FiftyHuntXpNativeSave.DurableProof d){return durable==d&&player!=null&&tick>=0;}
     }
+    /** Read-only exact mirror checks after a durable release or fresh native
+     * playerdata readback; never recreates missing score or mutates it. */
+    static boolean currentExact(class_3218 w,class_3222 a,FiftyHuntXpNativeSave.DurableProof proof,AttachmentType<FiftyHuntXpPersistentProfile> type){
+        if(w==null||a==null||proof==null||!FiftyHuntXpNativeSave.descriptor(type))return false;
+        var p=proof.mark();var s=w.method_8503();var b=w.method_8428();var survey=class_9015.method_55422("#survey");var armed=class_9015.method_55422("#armed");
+        try{return p!=null&&p.valid()&&p.owner().equals(a.method_5667())&&s.method_18854()&&a.method_37908()==w&&s.method_3760().method_14602(a.method_5667())==a&&a.method_5805()&&p.equals(((AttachmentTarget)a).getAttached(type))
+             &&get(b,a,"owz_realm")==p.realm()&&get(b,a,"owpa_home")==p.realm()&&get(b,a,"owzp_class")==p.role()&&get(b,a,"owxw_xp_step")==3&&get(b,a,"owxw_r"+p.realm())==4
+             &&get(b,a,"owz_entry_safe")==0&&get(b,survey,"owsuv_gate")==0&&(get(b,a,"owsuv_step")==Integer.MIN_VALUE||get(b,a,"owsuv_step")==0)
+             &&get(b,armed,"owca_gate")==1&&get(b,armed,"owpa_gate")==1&&get(b,a,"owzp_xp")==p.xp()&&get(b,a,"owzp_lv")==p.level()&&get(b,a,"owzp_pt")==p.points()
+             &&p.talents().equals(List.of(get(b,a,"owzp_t2"),get(b,a,"owzp_t4"),get(b,a,"owzp_t7"),get(b,a,"owzp_t10")));
+        }catch(RuntimeException|LinkageError refused){return false;}
+    }
+    static MirrorProof observeExact(class_3218 w,class_3222 a,FiftyHuntXpNativeSave.DurableProof p,AttachmentType<FiftyHuntXpPersistentProfile> type){return currentExact(w,a,p,type)?new MirrorProof(p,a,w.method_8503().method_3780()):null;}
     MirrorProof nativeProof(class_3218 w,class_3222 player,FiftyHuntXpNativeSave.DurableProof proof){
         if(mirror(w,player,proof)!=Result.COMPLETE)return null;
         if(!host.exactDurableFrozen(w,player,proof))return null;

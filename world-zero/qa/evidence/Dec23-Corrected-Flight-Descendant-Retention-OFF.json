@@ -1,0 +1,161 @@
+{
+  "actualGeometryRetentionOnly": true,
+  "actualRetainedAirCellsTotal": 2083,
+  "actualRetainedCorridors": 13,
+  "actualRetainedEdgeCount": 65,
+  "actualRetainedSupportCells": 13,
+  "actualUniqueAirCells": 2083,
+  "descendantGeometry": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "nativeActiveBeds": 0,
+  "nativePopulationActivated": false,
+  "originalFlightCorpus": "5dd1a5520ba17fb51498bfdbd978ddc6f0b987c04f27343dae261a0f5ee0c5ad",
+  "originalGeometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "rows": [
+    {
+      "actualExactAirCellsRetained": 246,
+      "actualExactLandingSupportRetained": true,
+      "family": "F059",
+      "level": 2,
+      "nativeActivation": false,
+      "rawWitnessSha256": "81e79204ca5dd83124f9569996caa8f8dd0a9cca20fbd35a3ffde10e78ed22f9",
+      "site": "rushwater-flats",
+      "slot": "rushwater-flats/bed-01",
+      "species": "cobblemon:spearow"
+    },
+    {
+      "actualExactAirCellsRetained": 125,
+      "actualExactLandingSupportRetained": true,
+      "family": "F010",
+      "level": 2,
+      "nativeActivation": false,
+      "rawWitnessSha256": "6b4917d279c48af229822d60c34b0357d6a008d902a79ddc27b0820ce42162a9",
+      "site": "frostpine-echo-ledge",
+      "slot": "frostpine-echo-ledge/bed-01",
+      "species": "cobblemon:chingling"
+    },
+    {
+      "actualExactAirCellsRetained": 73,
+      "actualExactLandingSupportRetained": true,
+      "family": "F013",
+      "level": 4,
+      "nativeActivation": false,
+      "rawWitnessSha256": "cd42e271862c74921abd84f1af778fbd97a93ac152fff786d2e6eea1527b9d9d",
+      "site": "hangingwater-dry-receiver",
+      "slot": "hangingwater-dry-receiver/bed-01",
+      "species": "cobblemon:hoothoot"
+    },
+    {
+      "actualExactAirCellsRetained": 125,
+      "actualExactLandingSupportRetained": true,
+      "family": "F004",
+      "level": 2,
+      "nativeActivation": false,
+      "rawWitnessSha256": "b4987b9cbca185aea2a53f6a6daffae59fd6e0787d64b16878178833b7b5755d",
+      "site": "leegrass-moss-seam",
+      "slot": "leegrass-moss-seam/bed-01",
+      "species": "cobblemon:pidgey"
+    },
+    {
+      "actualExactAirCellsRetained": 76,
+      "actualExactLandingSupportRetained": true,
+      "family": "F030",
+      "level": 8,
+      "nativeActivation": false,
+      "rawWitnessSha256": "20b7bb3d3071c53f0942754c0ed3ae61b572580e65248096674d56f56990921c",
+      "site": "whiteout-frozen-seep",
+      "slot": "whiteout-frozen-seep/bed-01",
+      "species": "cobblemon:vanillite"
+    },
+    {
+      "actualExactAirCellsRetained": 70,
+      "actualExactLandingSupportRetained": true,
+      "family": "F004",
+      "level": 1,
+      "nativeActivation": false,
+      "rawWitnessSha256": "7ca58e0a48fff657a8547db4ed5b6c621a0bd8cae034df2494f32544e195bc37",
+      "site": "frostwillow-run-pidgey",
+      "slot": "frostwillow-run-pidgey/bed-01",
+      "species": "cobblemon:pidgey"
+    },
+    {
+      "actualExactAirCellsRetained": 125,
+      "actualExactLandingSupportRetained": true,
+      "family": "F004",
+      "level": 2,
+      "nativeActivation": false,
+      "rawWitnessSha256": "8d65461f3d22a42da59260fbbb63c31d84706bebf191ddac819875de0e9c3dc0",
+      "site": "emberthorn-wash-pidgey",
+      "slot": "emberthorn-wash-pidgey/bed-01",
+      "species": "cobblemon:pidgey"
+    },
+    {
+      "actualExactAirCellsRetained": 125,
+      "actualExactLandingSupportRetained": true,
+      "family": "F004",
+      "level": 2,
+      "nativeActivation": false,
+      "rawWitnessSha256": "b779296317a2a5c17c15cc69e4c2f8bdc798f747cc298781a03a82c2b4a802ba",
+      "site": "reedwind-meadows-pidgey",
+      "slot": "reedwind-meadows-pidgey/bed-01",
+      "species": "cobblemon:pidgey"
+    },
+    {
+      "actualExactAirCellsRetained": 136,
+      "actualExactLandingSupportRetained": true,
+      "family": "F013",
+      "level": 4,
+      "nativeActivation": false,
+      "rawWitnessSha256": "eae5b3be8dd648250252f3504571e245045a29295de6ee202e2c29e857fe5c60",
+      "site": "hangingwater-rimewood-togepi",
+      "slot": "hangingwater-rimewood-togepi/bed-01",
+      "species": "cobblemon:hoothoot"
+    },
+    {
+      "actualExactAirCellsRetained": 244,
+      "actualExactLandingSupportRetained": true,
+      "family": "F019",
+      "level": 7,
+      "nativeActivation": false,
+      "rawWitnessSha256": "92df9cf2f9e64ac4079502aa9b8ec8384f88a7ce82dfe5e7046ef985a995484d",
+      "site": "hangingwater-rimewood-rufflet",
+      "slot": "hangingwater-rimewood-rufflet/bed-01",
+      "species": "cobblemon:rufflet"
+    },
+    {
+      "actualExactAirCellsRetained": 543,
+      "actualExactLandingSupportRetained": true,
+      "family": "F054",
+      "level": 8,
+      "nativeActivation": false,
+      "rawWitnessSha256": "84c5b1a92fb9b1bc373dfcc3edceb531db53ce13189fc14675d4ef98e7174bdf",
+      "site": "galespine-high-pasture-scyther",
+      "slot": "galespine-high-pasture-scyther/bed-01",
+      "species": "cobblemon:scyther"
+    },
+    {
+      "actualExactAirCellsRetained": 70,
+      "actualExactLandingSupportRetained": true,
+      "family": "F052",
+      "level": 9,
+      "nativeActivation": false,
+      "rawWitnessSha256": "d85bd90c94c0feeb69a0e7414a2724ff593eac4dd91a75c916e6d9d9fe5a3623",
+      "site": "thunderhead-scree-rookidee",
+      "slot": "thunderhead-scree-rookidee/bed-01",
+      "species": "cobblemon:rookidee"
+    },
+    {
+      "actualExactAirCellsRetained": 125,
+      "actualExactLandingSupportRetained": true,
+      "family": "F027",
+      "level": 3,
+      "nativeActivation": false,
+      "rawWitnessSha256": "6e5f825f0715a37a13614b84d92648c9097483cf7ce7c3a027df09fadfd6e4d4",
+      "site": "moraine-snowmelt-fan-starly",
+      "slot": "moraine-snowmelt-fan-starly/bed-01",
+      "species": "cobblemon:starly"
+    }
+  ],
+  "sameOldPhysicalRoster": true,
+  "schema": "origins/corrected-flight-descendant-retention/1",
+  "sourcePolicyRepinned": false
+}

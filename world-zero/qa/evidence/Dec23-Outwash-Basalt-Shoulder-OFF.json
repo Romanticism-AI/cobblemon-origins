@@ -1,0 +1,900 @@
+{
+  "actualPostWriteNativeHabitatAndDistrictProof": true,
+  "archive": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "base": "2a95a0d11ff73050363764950ae8e59983b89a59aee0b5ff27175d1d448fd905",
+  "original72BedsRepinned": false,
+  "priorTopology": "ad401384acb817d2a4928a5544eaf3a3ccec9deb1576630bf3e264f02878605f",
+  "protectedColumns": "d48c70b2ae1f1e77ba83bdb2457aa14fbd7552fee0ce7b37119da23d117fc460",
+  "regions": {
+    "region/r.-2.1.mca": {
+      "nativeMaterialChanges": 249,
+      "packets": [
+        460,
+        461,
+        492,
+        493
+      ],
+      "sourceRegion": "70785e3c8a7c020dfab2ae84f18130d1df2a2f04f5be3d2dde84cbd619940aa8",
+      "targetRegion": "321b567740cdf13cb617ac49f96aebeba9758a7ce500566cf06b61b5bc9caa6e"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/outwash-basalt-shoulder-static-habitat/1",
+  "site": {
+    "actualAuthoredTerrainFootprintColumns": 455,
+    "actualDistrict": {
+      "actualAllOldHomeReachableDistancesExact": 92586,
+      "actualBoundedProofRadiusBlocks": 160,
+      "actualEasternOnwardHomeReciprocalSteps": 278,
+      "actualEasternReciprocalDrySteps": 30,
+      "actualEasternWithdrawal": [
+        [
+          -820,
+          96,
+          745
+        ],
+        [
+          -819,
+          96,
+          745
+        ],
+        [
+          -818,
+          95,
+          745
+        ],
+        [
+          -817,
+          95,
+          745
+        ],
+        [
+          -816,
+          95,
+          745
+        ],
+        [
+          -815,
+          94,
+          745
+        ],
+        [
+          -814,
+          94,
+          745
+        ],
+        [
+          -813,
+          94,
+          745
+        ],
+        [
+          -812,
+          93,
+          745
+        ],
+        [
+          -811,
+          93,
+          745
+        ],
+        [
+          -810,
+          93,
+          745
+        ],
+        [
+          -809,
+          92,
+          745
+        ],
+        [
+          -808,
+          92,
+          745
+        ],
+        [
+          -807,
+          92,
+          745
+        ],
+        [
+          -806,
+          92,
+          745
+        ],
+        [
+          -805,
+          91,
+          745
+        ],
+        [
+          -804,
+          91,
+          745
+        ],
+        [
+          -803,
+          91,
+          745
+        ],
+        [
+          -802,
+          91,
+          745
+        ],
+        [
+          -801,
+          91,
+          745
+        ],
+        [
+          -800,
+          91,
+          745
+        ],
+        [
+          -799,
+          91,
+          745
+        ],
+        [
+          -799,
+          91,
+          746
+        ],
+        [
+          -799,
+          91,
+          747
+        ],
+        [
+          -799,
+          91,
+          748
+        ],
+        [
+          -799,
+          91,
+          749
+        ],
+        [
+          -799,
+          91,
+          750
+        ],
+        [
+          -799,
+          91,
+          751
+        ],
+        [
+          -799,
+          91,
+          752
+        ],
+        [
+          -799,
+          90,
+          753
+        ],
+        [
+          -799,
+          90,
+          754
+        ]
+      ],
+      "actualHome": [
+        -896,
+        104,
+        673
+      ],
+      "actualHomeToDryBedSteps": 298,
+      "actualHomeToObservationSteps": 290,
+      "actualLocalReachableDryColumns": 841,
+      "actualOriginalOutwashContactSteps": [
+        [
+          [
+            -879,
+            104,
+            673
+          ],
+          17
+        ],
+        [
+          [
+            -905,
+            104,
+            682
+          ],
+          18
+        ]
+      ],
+      "actualWesternOnwardHomeReciprocalSteps": 320,
+      "actualWesternReciprocalDrySteps": 30,
+      "actualWesternWithdrawal": [
+        [
+          -820,
+          96,
+          745
+        ],
+        [
+          -821,
+          96,
+          745
+        ],
+        [
+          -822,
+          97,
+          745
+        ],
+        [
+          -823,
+          97,
+          745
+        ],
+        [
+          -824,
+          97,
+          745
+        ],
+        [
+          -825,
+          98,
+          745
+        ],
+        [
+          -826,
+          98,
+          745
+        ],
+        [
+          -827,
+          98,
+          745
+        ],
+        [
+          -828,
+          99,
+          745
+        ],
+        [
+          -829,
+          99,
+          745
+        ],
+        [
+          -830,
+          99,
+          745
+        ],
+        [
+          -831,
+          99,
+          745
+        ],
+        [
+          -832,
+          100,
+          745
+        ],
+        [
+          -833,
+          100,
+          745
+        ],
+        [
+          -834,
+          100,
+          745
+        ],
+        [
+          -835,
+          100,
+          745
+        ],
+        [
+          -836,
+          101,
+          745
+        ],
+        [
+          -837,
+          101,
+          745
+        ],
+        [
+          -838,
+          101,
+          745
+        ],
+        [
+          -839,
+          101,
+          745
+        ],
+        [
+          -840,
+          102,
+          745
+        ],
+        [
+          -841,
+          103,
+          745
+        ],
+        [
+          -841,
+          103,
+          746
+        ],
+        [
+          -841,
+          102,
+          747
+        ],
+        [
+          -841,
+          102,
+          748
+        ],
+        [
+          -841,
+          102,
+          749
+        ],
+        [
+          -841,
+          102,
+          750
+        ],
+        [
+          -841,
+          102,
+          751
+        ],
+        [
+          -841,
+          102,
+          752
+        ],
+        [
+          -841,
+          103,
+          753
+        ],
+        [
+          -841,
+          103,
+          754
+        ]
+      ],
+      "actualWideDryColumnsExtent": [
+        29,
+        29
+      ],
+      "actualWithdrawalBodyAvoidanceRadius": 3
+    },
+    "actualNativeMaterialChanges": 249,
+    "actualStaticHabitat": {
+      "actualCurrentHistoricalColumnTopHeights": [
+        [
+          -810,
+          774,
+          90
+        ],
+        [
+          -810,
+          775,
+          90
+        ],
+        [
+          -810,
+          776,
+          89
+        ],
+        [
+          -809,
+          774,
+          89
+        ],
+        [
+          -809,
+          775,
+          89
+        ],
+        [
+          -809,
+          776,
+          89
+        ],
+        [
+          -808,
+          774,
+          89
+        ],
+        [
+          -808,
+          775,
+          89
+        ],
+        [
+          -808,
+          776,
+          89
+        ]
+      ],
+      "actualDryAirEnvelope": [
+        [
+          -821,
+          96,
+          752
+        ],
+        [
+          -821,
+          96,
+          753
+        ],
+        [
+          -821,
+          96,
+          754
+        ],
+        [
+          -821,
+          97,
+          752
+        ],
+        [
+          -821,
+          97,
+          753
+        ],
+        [
+          -821,
+          97,
+          754
+        ],
+        [
+          -821,
+          98,
+          752
+        ],
+        [
+          -821,
+          98,
+          753
+        ],
+        [
+          -821,
+          98,
+          754
+        ],
+        [
+          -820,
+          96,
+          752
+        ],
+        [
+          -820,
+          96,
+          753
+        ],
+        [
+          -820,
+          96,
+          754
+        ],
+        [
+          -820,
+          97,
+          752
+        ],
+        [
+          -820,
+          97,
+          753
+        ],
+        [
+          -820,
+          97,
+          754
+        ],
+        [
+          -820,
+          98,
+          752
+        ],
+        [
+          -820,
+          98,
+          753
+        ],
+        [
+          -820,
+          98,
+          754
+        ],
+        [
+          -819,
+          96,
+          752
+        ],
+        [
+          -819,
+          96,
+          753
+        ],
+        [
+          -819,
+          96,
+          754
+        ],
+        [
+          -819,
+          97,
+          752
+        ],
+        [
+          -819,
+          97,
+          753
+        ],
+        [
+          -819,
+          97,
+          754
+        ],
+        [
+          -819,
+          98,
+          752
+        ],
+        [
+          -819,
+          98,
+          753
+        ],
+        [
+          -819,
+          98,
+          754
+        ]
+      ],
+      "actualDryBodyFeet": [
+        -820,
+        96,
+        753
+      ],
+      "actualDryObserverFeet": [
+        -820,
+        96,
+        745
+      ],
+      "actualDrySupportRaw": [
+        [
+          [
+            -821,
+            95,
+            752
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -821,
+            95,
+            753
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -821,
+            95,
+            754
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -820,
+            95,
+            752
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -820,
+            95,
+            753
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -820,
+            95,
+            754
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -819,
+            95,
+            752
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -819,
+            95,
+            753
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ],
+        [
+          [
+            -819,
+            95,
+            754
+          ],
+          {
+            "Name": "minecraft:basalt"
+          }
+        ]
+      ],
+      "actualMineralProspects": [
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:calcite"
+          },
+          "actualObserverToWorkDrySteps": 5,
+          "actualWorkAir": [
+            [
+              -824,
+              97,
+              744
+            ],
+            [
+              -824,
+              98,
+              744
+            ]
+          ],
+          "actualWorkFeet": [
+            -824,
+            97,
+            744
+          ],
+          "host": [
+            -825,
+            97,
+            744
+          ],
+          "hostSupport": [
+            [
+              -825,
+              96,
+              744
+            ],
+            {
+              "Name": "minecraft:basalt"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Outwash calcite prospect, Miner",
+          "workSupport": [
+            [
+              -824,
+              96,
+              744
+            ],
+            {
+              "Name": "minecraft:basalt"
+            }
+          ]
+        },
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:calcite"
+          },
+          "actualObserverToWorkDrySteps": 5,
+          "actualWorkAir": [
+            [
+              -816,
+              95,
+              744
+            ],
+            [
+              -816,
+              96,
+              744
+            ]
+          ],
+          "actualWorkFeet": [
+            -816,
+            95,
+            744
+          ],
+          "host": [
+            -815,
+            93,
+            744
+          ],
+          "hostSupport": [
+            [
+              -815,
+              92,
+              744
+            ],
+            {
+              "Name": "minecraft:basalt"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Outwash calcite prospect, Miner",
+          "workSupport": [
+            [
+              -816,
+              94,
+              744
+            ],
+            {
+              "Name": "minecraft:smooth_basalt"
+            }
+          ]
+        },
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:calcite"
+          },
+          "actualObserverToWorkDrySteps": 10,
+          "actualWorkAir": [
+            [
+              -824,
+              97,
+              751
+            ],
+            [
+              -824,
+              98,
+              751
+            ]
+          ],
+          "actualWorkFeet": [
+            -824,
+            97,
+            751
+          ],
+          "host": [
+            -825,
+            97,
+            751
+          ],
+          "hostSupport": [
+            [
+              -825,
+              96,
+              751
+            ],
+            {
+              "Name": "minecraft:basalt"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Outwash calcite prospect, Miner",
+          "workSupport": [
+            [
+              -824,
+              96,
+              751
+            ],
+            {
+              "Name": "minecraft:blackstone"
+            }
+          ]
+        }
+      ],
+      "actualNewIndependentEcologyBed": true,
+      "actualRationalClearBodyEyeRay": true,
+      "actualRuntimeBboxRecheckRequired": true,
+      "canonicalApproval": "agent_reviewed",
+      "canonicalPlacement": {
+        "district": "Scoria Foothills",
+        "family": "F081",
+        "level": "3",
+        "niche": "Outwash Basalt Shoulder",
+        "realm": "Moltres",
+        "source": "survey",
+        "temperament": "defensive"
+      },
+      "declaredBody": {
+        "baseScale": 1,
+        "fixed": false,
+        "height": 1.4,
+        "width": 1.2
+      },
+      "declaredMoving": {
+        "swim": {
+          "avoidsWater": true,
+          "canSwimInLava": true
+        },
+        "walk": {
+          "walkSpeed": 0.2
+        }
+      },
+      "family": "F081",
+      "historicalDifferentGeometryBed": [
+        -809,
+        108,
+        775
+      ],
+      "historicalDifferentGeometryObserver": [
+        -807,
+        105,
+        782
+      ],
+      "nativeBehaviorApproved": false,
+      "nativeSpawnApproved": false,
+      "oldPlacementRepinned": false,
+      "paidMaterialAuthority": false,
+      "releasedSpeciesSha256": "ef4ee6000b63510edd261a5a8f61cfcc7728fa8654e45e34b94ee3282deebd6c",
+      "role": "Guardian",
+      "species": "Rhyhorn"
+    },
+    "district": "Scoria Foothills",
+    "level": 3,
+    "localTopology": {
+      "actualBoundaryStances": 216,
+      "actualProtectedAndBoundaryTerminals": 216,
+      "changedPriorDistances": 0,
+      "lostOutsideRockFootprint": 0,
+      "newReachableD8SupportProbes": 0,
+      "newReachableStances": 3025,
+      "newlyReachableStances": 0,
+      "oldReachableStances": 3025,
+      "orderedPriorPairsExact": 46656
+    },
+    "lore": "A broad basalt shoulder cut by blackstone bedding and a smooth cooled outwash tongue, with an independent Rhyhorn ecology area away from the starter Numel bed.",
+    "materials": {
+      "minecraft:basalt": 62,
+      "minecraft:blackstone": 67,
+      "minecraft:calcite": 3,
+      "minecraft:smooth_basalt": 67,
+      "minecraft:tuff": 50
+    },
+    "name": "Outwash Basalt Shoulder",
+    "original72BedsRepinned": false,
+    "realm": "moltres",
+    "runtimeActivated": false,
+    "visualApproval": false
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

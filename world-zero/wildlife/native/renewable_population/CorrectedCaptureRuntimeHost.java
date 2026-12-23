@@ -64,11 +64,11 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  }
  public CorrectedCaptureThrowReady currentThrowReady(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,long t){
   var b=bundle(t);if(b==null||q==null||actor==null||!q.actor().equals(actor.method_5667()))return null;
-  for(var a:b.actions())if(a.proof() instanceof CorrectedCaptureThrowReady ready&&a.actor().equals(q.actor())&&q.slot().equals(a.slot())&&q.generation()==a.generation()){var p=ready.current(q,t);if(p!=null&&projection(p,q,t)!=null)return ready;}return null;
+  for(var a:b.actions())if(a.proof() instanceof CorrectedCaptureThrowReady ready&&a.actor().equals(q.actor())&&q.slot().equals(a.slot())&&q.generation()==a.generation()){var p=ready.current(q,t);if(p!=null&&dispatch.exactBefore(active,actor,projection(p,q,t),false,t))return ready;}return null;
  }
  public CorrectedCaptureReturnAuthorization currentReturnReady(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 item,long t){
   var b=bundle(t);if(b==null||q==null||actor==null||item==null||!q.actor().equals(actor.method_5667()))return null;var drop=CorrectedCaptureNativeObserver.currentDropOffer(actor,item);
-  for(var a:b.actions())if(a.proof() instanceof CorrectedCaptureReturnAuthorization ready&&ready.ready()&&a.actor().equals(q.actor())&&ready.item().equals(item.method_5667())&&ready.current(q,drop,t)&&projection(ready.plan(),q,t)!=null)return ready;return null;
+  for(var a:b.actions())if(a.proof() instanceof CorrectedCaptureReturnAuthorization ready&&ready.ready()&&a.actor().equals(q.actor())&&ready.item().equals(item.method_5667())&&ready.current(q,drop,t)&&dispatch.exactBefore(active,actor,projection(ready.plan(),q,t),true,t))return ready;return null;
  }
  private boolean submit(AtomicBoolean gate,Runnable task){
   if(closed)return false;if(!gate.compareAndSet(false,true))return true;

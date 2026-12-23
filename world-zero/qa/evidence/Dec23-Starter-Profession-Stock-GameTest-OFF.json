@@ -1,0 +1,46 @@
+{
+  "actualFabricGameTestServerExecuted": true,
+  "actualNativeRegistryProjection": true,
+  "alphaReady": false,
+  "correctedNativeObservers": [
+    "CorrectedStarterHarvestObserver",
+    "CorrectedFoodNativeObserver",
+    "CorrectedFrostironNativeObserver",
+    "CorrectedLockbankNativeObserver"
+  ],
+  "duplicateIssueAndHarvestRefused": true,
+  "firstRunFoundNonpublicAttackRecordAccessibility": true,
+  "fixtureJarSha256": "5dcfe73c14003c6ec9eb0019501711f4c47ed48a0d62573af6c63995ea3ea06d",
+  "gameTestApiSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "gradeCases": [
+    1,
+    2,
+    3
+  ],
+  "inputSha256": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "logSha256": "48fac91dd2794b6da41feba484124d2e6d946f1ece4b2c4bdbe494a28f0a04a5",
+  "nativeAuthenticationObserved": false,
+  "nativeOwnerFreezeOrPaidPayoutObserved": false,
+  "productionRuntimeMounted": false,
+  "reportSha256": "1fed782a1ff85a59cf9bdd2d85a0d2aa27a117425030d936f21a3f2bcca21aa4",
+  "samples": [
+    "realm=1 grade=1 tool=a99f8751112291e39e410dd1af9eef6824627e0cb0bb895cd906f75f2c45d1fe output=08b1a3bc6a455d40bab0c33e0ec61a588fea1299d55aaac0c7fcc26bb35ca3fa stock=1; detached projection only",
+    "realm=3 grade=3 tool=902e672ff7047b71dcc70fe5b612569025569fcd9145651c5de75a9b9fe5771c output=f016e12b60579c4abad9603e4acccfa3fc8e743ec903402447d36731dbba8a7d stock=1; detached projection only",
+    "realm=2 grade=2 tool=76a772bfe2d566189124a54980e489f577cebf40ee50ae492b5c549742485899 output=04dc94f206c23954f721662b8556e99ed36cc145f352f0e2735de1a4fc885de0 stock=1; detached projection only"
+  ],
+  "schema": "origins/starter-profession-stock-gametest/1",
+  "sourceSha256": "de3d565ed1344fbeea9884beda0df92a7a873060967de5ef5335b55587c602bb",
+  "stockInteractionEntityActualRecord": true,
+  "tests": [
+    "originsstarterprofessiongametest.articunostarterstock",
+    "originsstarterprofessiongametest.zapdosstarterstock",
+    "originsstarterprofessiongametest.moltresstarterstock"
+  ],
+  "threeRealms": true
+}

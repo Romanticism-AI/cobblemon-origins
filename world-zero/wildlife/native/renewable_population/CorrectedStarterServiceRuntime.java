@@ -16,6 +16,7 @@ import origins.qa.lifecycle.CorrectedOwnerPermit;
 public final class CorrectedStarterServiceRuntime implements AutoCloseable{
  public interface Host extends CorrectedStarterServiceWriter.Host{
   boolean submitStarterPreflight(byte[] raw,byte[] tag);
+  default CorrectedOriginNativeAck nativeAck(){return null;}
   boolean submitStarterNative(byte[] custodyRaw,byte[] custodyTag,byte[] summaryRaw,byte[] summaryTag);
  }
  private enum Phase{PREFLIGHT,RESERVED,STARTED,WORKER,READBACK,FAILED}
@@ -36,14 +37,14 @@ public final class CorrectedStarterServiceRuntime implements AutoCloseable{
  }
  public CorrectedStarterServiceWriter.Preview preparePlanned(class_3222 actor,CorrectedOriginNativeSave.DurableProof prior,UUID nonce,long due)throws GeneralSecurityException{
   if(!main()||actor==null||pending.size()>=50||pending.containsKey(actor.method_5667())||settled.containsKey(actor.method_5667()))return null;var proof=writer.previewPlanned(actor,prior,nonce,due,previewKey);if(proof==null)return null;
-  var p=new Pending(actor,prior,proof);pending.put(actor.method_5667(),p);if(!host.submitStarterPreflight(proof.payload(),proof.seal())){p.phase=Phase.FAILED;return null;}return proof;
+  var p=new Pending(actor,prior,proof);pending.put(actor.method_5667(),p);if(host.nativeAck()!=null&&!host.nativeAck().plannedStarter(actor,proof)||!host.submitStarterPreflight(proof.payload(),proof.seal())){p.phase=Phase.FAILED;return null;}return proof;
  }
  private boolean matches(Pending p,CorrectedOwnerPermit.Permit q,String phase){
   if(p==null||q==null||!phase.equals(q.phase()))return false;var m=p.pre.marker();var s=m.scope();var plan=q.plan();return p.actor.method_5667().equals(plan.owner())&&m.owner().equals(plan.owner())&&m.session().equals(plan.session())&&m.nonce().equals(plan.nonce())&&s.world().equals(plan.world())&&s.deployment().equals(plan.deployment())&&s.stage().equals(plan.stage())&&s.archive().equals(plan.geometry())&&s.packset().equals(plan.packset())&&"FIELD_USE".equals(plan.lane())&&m.digest().equals(plan.intent())&&p.pre.observed()==plan.observed()&&plan.observed()<=m.tick()&&m.tick()<=plan.expires()&&(p.plan==null||p.plan.equals(plan));
  }
  public boolean reserve(byte[] raw,byte[] tag){
   if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null)return false;var p=pending.get(q.plan().owner());if(!matches(p,q,"RESERVED")||p.phase!=Phase.PREFLIGHT||world.method_8510()<p.pre.observed()||world.method_8510()>p.pre.marker().tick()||!fence.installReserved(raw,tag,p.actor))return false;
-  p.plan=q.plan();p.phase=Phase.RESERVED;return true;
+  p.plan=q.plan();p.phase=Phase.RESERVED;return host.nativeAck()==null||host.nativeAck().reserved(p.actor,q.plan());
  }
  public CorrectedStarterServiceWriter.Ticket start(byte[] raw,byte[] tag)throws Exception{
   if(!main())return null;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null)return null;var p=pending.get(q.plan().owner());if(!matches(p,q,"STARTED")||p.phase!=Phase.RESERVED||world.method_8510()!=p.pre.marker().tick()||!fence.advance(raw,tag)||!fence.startedExactUnclaimed(p.actor,p.plan))return null;
@@ -53,7 +54,7 @@ public final class CorrectedStarterServiceRuntime implements AutoCloseable{
   if(closed||ticket==null||server.method_18854()||!workerTickets.remove(ticket))return null;try{var proof=writer.verifyOffThread(ticket);if(proof==null||!proof.from(ticket)||!host.submitStarterNative(proof.custodyPayload(),proof.custodySeal(custodyKey),proof.payload(),proof.seal(paidKey))){fence.quarantine(ticket.token());return null;}return proof;}catch(Exception|LinkageError e){fence.quarantine(ticket.token());throw e;}
  }
  public boolean readback(CorrectedStarterServiceWriter.Ticket ticket,CorrectedStarterServiceWriter.Proof proof){
-  if(!main()||ticket==null||proof==null||!proof.from(ticket)||!fence.stillFrozen(ticket.token()))return false;var p=pending.get(ticket.mark().owner());if(p==null||p.phase!=Phase.WORKER||p.ticket!=ticket||!p.pre.marker().equals(proof.marker()))return false;p.proof=proof;p.phase=Phase.READBACK;return true;
+  if(!main()||ticket==null||proof==null||!proof.from(ticket)||!fence.stillFrozen(ticket.token()))return false;var p=pending.get(ticket.mark().owner());if(p==null||p.phase!=Phase.WORKER||p.ticket!=ticket||!p.pre.marker().equals(proof.marker()))return false;if(host.nativeAck()!=null&&!host.nativeAck().starterReadback(p.actor,ticket,proof))return false;p.proof=proof;p.phase=Phase.READBACK;return true;
  }
  public boolean settle(byte[] raw,byte[] tag){
   if(!main())return false;var q=CorrectedOwnerPermit.verify(raw,tag,common);if(q==null)return false;var p=pending.get(q.plan().owner());if(!matches(p,q,"SETTLED")||p.phase!=Phase.READBACK||p.proof==null||!p.proof.marker().digest().equals(q.receipt())||!host.independentlySettledService(world,p.actor,p.proof,world.method_8510())||!fence.release(raw,tag))return false;settled.put(q.plan().owner(),p.proof);pending.remove(q.plan().owner());return true;

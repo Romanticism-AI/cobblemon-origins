@@ -25,7 +25,7 @@ final class CorrectedFrostironNativeObserver{
  private final CorrectedProfessionEconomyUnit.Seat active;private final Host host;private final Field connection,attack;private final Method hitTick,hitOwner;
  private CorrectedFrostironNativeObserver(CorrectedProfessionEconomyUnit.Seat a,Host h,Field c,Field f,Method t,Method o){active=a;host=h;connection=c;attack=f;hitTick=t;hitOwner=o;}
  static CorrectedFrostironNativeObserver composed(CorrectedProfessionEconomyUnit.Seat seat,Host h)throws Exception{
-  if(seat==null||!seat.current()||h==null)return null;var c=class_8609.class.getDeclaredField("field_45013");var a=class_8150.class.getDeclaredField("field_42633");var t=a.getType().getDeclaredMethod("comp_1285");var o=a.getType().getDeclaredMethod("comp_1284");if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||o.getReturnType()!=UUID.class||!c.trySetAccessible()||!a.trySetAccessible())return null;return new CorrectedFrostironNativeObserver(seat,h,c,a,t,o);
+  if(seat==null||!seat.current()||h==null)return null;var c=class_8609.class.getDeclaredField("field_45013");var a=class_8150.class.getDeclaredField("field_42633");var t=a.getType().getDeclaredMethod("comp_1285");var o=a.getType().getDeclaredMethod("comp_1284");if(c.getType()!=class_2535.class||t.getReturnType()!=long.class||o.getReturnType()!=UUID.class||!c.trySetAccessible()||!a.trySetAccessible()||!t.trySetAccessible()||!o.trySetAccessible())return null;return new CorrectedFrostironNativeObserver(seat,h,c,a,t,o);
  }
  static final class Observation{
   private final String domain;private final byte[] raw;

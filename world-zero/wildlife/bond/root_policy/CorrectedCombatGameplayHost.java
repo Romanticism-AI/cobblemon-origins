@@ -46,6 +46,13 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
    public ClassScope clazz(MinecraftServer s,class_3218 q,class_3222 a,int tick){if(q!=w||a!=p||exact(w,p,tick)==null)return null;var b=current(q,a,tick);return b==null?null:new ClassScope(b.session(),b.life(),b.combatProfile(),b.room(),b.profile());}};
   var authority=new CorrectedCombatCommandAuthority(w.method_8503(),w,p,context,bonds);seats.put(p.method_5667(),new Seat(p,p.field_13987,authority,selection));return authority;
  }
+ /** Exact selected native Guardian Duskull from the already retained gameplay lease.
+  * Read only; never derives a second Bond or admits a player on its own. */
+ CorrectedRootBondEligibility.Admission fieldAdmission(class_3218 w,class_3222 p,int t){
+  var x=exact(w,p,t);if(x==null)return null;var a=x.selection.admission(t);var b=x.selection.scope(t);
+  if(a==null||b==null||a.profile().role()!=6||!"F041".equals(b.family())||b.role()!=Role.GUARDIAN||!a.specimen().equals(b.specimen())||!(a.affinity() instanceof CorrectedBondDeck.Affinity affinity)||!affinity.valid()||!"ghost".equals(affinity.name()))return null;
+  var fresh=x.selection.admission(t);return a.same(fresh)?fresh:null;
+ }
  public CorrectedRootBondEligibility.Authority bondAuthority(class_3218 w,class_3222 p){return (s,q,a,t)->{var x=exact(w,p,t);return q==w&&a==p&&x!=null?x.selection.admission(t):null;};}
  public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&gate.bindBase(base,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
  public Handler bondHandler(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,Skill skill,int t){if(exact(w,p,t)==null)return null;var h=bonds.resolve(w.method_8503(),w,p,gate,original,skill,t);return h!=null&&gate.prepareController(h,t)?h:null;}

@@ -57,13 +57,67 @@ class Tests(unittest.TestCase):
    # Lease persists through reopen, no actor released before explicit saved native absence.
    j.close();j=open_base(t+3);p=CorrectedPhysicalModeFence(j,appr,tag,key(70),key(71),t+3,explicit=True);f=Journal(p,aa,am,key(80),key(81),native,t+3,explicit=True)
    with j.txn():self.assertEqual(p.active_refs_locked(),{uid(20),uid(21),uid(22)})
-   fdoc=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,actualRemoval=True,explicitFlush=True,loadedAbsence=True);fr,fm=wire(FLUSH,fdoc,native['flush'])
+   fdoc=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,boot=uid(800),actualRemoval=True,explicitFlush=True,loadedAbsence=True);fr,fm=wire(FLUSH,fdoc,native['flush'])
    a=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,flushSha=digest(fr),entityFileSha=sha(77),actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
    raw,mac=wire(ABSENCE,dict(a,rewardDelivered=True),native['absence'])
    with self.assertRaises(ValueError):f.retire(fr,fm,raw,mac,t+5)
-   raw,mac=wire(ABSENCE,a,native['absence']);v=f.retire(fr,fm,raw,mac,t+5);self.assertEqual(v['phase'],'RETIRED')
+   # Detached native-shaped actual file export: saved Pokémon identity alias refuses even with exact native flush.
+   from corrected_field_saved_absence import FieldSavedAbsence,STAGE as FIELD_STAGE
+   from test_saved_absence import root,compound,integer,long,region,ordinary,pokemon
+   from uuid import UUID
+   import gzip
+   live=Path(directory)/'live';live.mkdir(mode=0o700);(live/'entities').mkdir()
+   region_path=live/'entities/r.0.0.mca';(live/'level.dat').write_bytes(gzip.compress(root(compound('Data',integer('DataVersion',3955)+long('Time',t+5)))))
+   sk,ek=key(131),key(132);st=live.stat();stage=dict(scope=scope,boot=fdoc['boot'],fieldPolicy=FIELD_POLICY,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=t+4,expiresTick=t+80,nativeInstallationProofSha=sha(91));sr,sm=wire(FIELD_STAGE,stage,sk)
+   scanner=FieldSavedAbsence(f,sk,ek,explicit=True)
+   region_path.write_bytes(region([pokemon(UUID(hex=uid(81)),UUID(hex=uid(11)))]))
+   bad=scanner.export(live,Path(directory)/'alias-export',fr,fm,sr,sm,t+5)
+   with self.assertRaises(ValueError):scanner.issue(bad,t+5)
+   region_path.write_bytes(region([ordinary(UUID(hex=uid(81)))]))
+   good=scanner.export(live,Path(directory)/'good-export',fr,fm,sr,sm,t+5);raw,mac=scanner.issue(good,t+5)
+   v=f.retire(fr,fm,raw,mac,t+5);self.assertEqual(v['phase'],'RETIRED')
    with j.txn():self.assertEqual(p.active_refs_locked(),set());self.assertEqual(p.latest_locked(SLOT)['generation'],2)
    with self.assertRaises(ValueError),j.txn():p.reserve_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(78),t+5+delay-1)
    with j.txn():p.reserve_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(78),t+5+delay)
+   # Off-thread immutable files across a new generation: status refresh,
+   # exact duplicate native prepare/bound/HIT replay, and bad-file fairness.
+   from corrected_field_file_worker import FileWorker,APPROVAL as WORKER_APPROVAL,FILE,OUT,STATUS,name
+   from native_stage33_scheduler import signed,canonical
+   import json,os
+   t+=6+delay
+   with j.txn():p.retire_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(79),t+delay,t,expected='held')
+   t+=delay
+   box=Path(directory)/'mailbox';box.mkdir(mode=0o700);runtime=sha(92);statuskey=key(133);wk=key(134)
+   wa,wm=wire(WORKER_APPROVAL,dict(scope=scope,fieldPolicy=FIELD_POLICY,approvalSha=digest(f.approval[0]),runtimeSha=runtime,statusKey=digest(statuskey),issued=t,expires=t+500,review='explicit-field-native-file-worker-no-reward'),wk)
+   worker=FileWorker(f,box,runtime,wa,wm,wk,statuskey,t,explicit=True)
+   def inbound(domain,doc,k):
+    r,m=wire(domain,doc,native[k]);fn=box/(name('field-in/'+domain+'/',digest(r))+'.receipt')
+    fn.write_bytes(canonical([FILE,dict(domain=domain,raw=r.hex(),tag=m,runtimeSha=runtime)]));os.chmod(fn,0o600);return fn
+   def outbound(domain,serial,k):
+    v=json.loads((box/(serial+'.permit')).read_bytes());self.assertEqual(v[0],OUT);self.assertEqual(v[1]['runtimeSha'],runtime);r=bytes.fromhex(v[1]['raw']);return r,signed(r,v[1]['tag'],k,domain)
+   worker.pump(t);_,st=outbound(STATUS,name('field-status/','latest'),statuskey);self.assertEqual(st['nextGeneration'],4)
+   prep=prepared(4,20,23,24,90,91,t)
+   bad=box/'000-invalid.receipt';bad.write_bytes(b'bad');os.chmod(bad,0o600)
+   fn=inbound(PREPARED,prep,'prepared');worker.pump(t,limit=1);self.assertTrue(fn.exists());worker.pump(t,limit=1);self.assertFalse(fn.exists())
+   ir,ins=outbound(INSERT,name('field-insert/','4'),f.key);due=ins['due'];self.assertEqual(due,t+8)
+   fn=inbound(PREPARED,prep,'prepared');worker.pump(t+1);self.assertFalse(fn.exists());self.assertEqual(outbound(INSERT,name('field-insert/','4'),f.key)[0],ir)
+   with j.txn():v=f._row(4)
+   doc=f._doc(v);bound=dict(**doc,preparedSha=v['preparedSha'],inserted=due,observed=due+1,fieldHpBits=bits(7),fieldMaxHpBits=bits(7),absorptionBits=bits(0),pokemonHp=16,pokemonMax=16,actualNativeBound=True,actualEntityAssociation=True,uncatchable=True,stockBattleBlocked=True)
+   fn=inbound(BOUND,bound,'bound');worker.pump(due+1);self.assertFalse(fn.exists());tk,a=outbound(TICKET,name('field-ticket/','4/1'),native['ticket'])
+   fn=inbound(BOUND,bound,'bound');worker.pump(due+2);self.assertFalse(fn.exists());self.assertEqual(outbound(TICKET,name('field-ticket/','4/1'),native['ticket'])[0],tk)
+   with j.txn():v=f._row(4)
+   hit=dict(**doc,action=a['action'],ticketSha=digest(tk),boundSha=v['boundSha'],fieldBeforeBits=bits(7),fieldAfterBits=bits(7-damage),fieldMaxHpBits=bits(7),absBeforeBits=bits(0),absAfterBits=bits(0),operandBits=damage_bits,pokemonBefore=16,pokemonAfter=16,pokemonMax=16,accepted=True,observed=due+3,skill='CORRECTED_DUSKULL_GAZE',baseCurve=BASE_CURVE,baseMilliB=1250,nominalMilliDamage=1062,source='player_attack',actualNativeReadback=True,fieldOnly=True,battleHpProven=False,captureWeakeningProven=False,persistentPokemonHpProven=False)
+   fn=inbound(HIT,hit,'hit');worker.pump(due+3);self.assertFalse(fn.exists());tk2,a2=outbound(TICKET,name('field-ticket/','4/2'),native['ticket']);self.assertNotEqual(tk,tk2)
+   fn=inbound(HIT,hit,'hit');worker.pump(due+4);self.assertFalse(fn.exists());self.assertEqual(outbound(TICKET,name('field-ticket/','4/2'),native['ticket'])[0],tk2)
+   # An idle ticket must not destroy the field specimen while Gaze cools down:
+   # before expiry and forged health reject; exact signed native no-write advances.
+   expire=dict(**doc,action=a2['action'],ticketSha=digest(tk2),boundSha=v['boundSha'],observed=a2['expires']+1,fieldHpBits=hit['fieldAfterBits'],fieldMaxHpBits=bits(7),absorptionBits=bits(0),pokemonHp=16,pokemonMax=16,actualNativeReadback=True,noWriteFrame=True,noDamageEntered=True,fieldOnly=True)
+   r,m=wire(EXPIRED,dict(expire,observed=a2['expires']),native['hit'])
+   with self.assertRaises(ValueError):f.expire_unused(r,m,a2['expires'])
+   r,m=wire(EXPIRED,dict(expire,fieldHpBits=bits(7)),native['hit'])
+   with self.assertRaises(ValueError):f.expire_unused(r,m,a2['expires']+1)
+   fn=inbound(EXPIRED,expire,'hit');worker.pump(a2['expires']+1);self.assertFalse(fn.exists());tk3,a3=outbound(TICKET,name('field-ticket/','4/3'),native['ticket']);self.assertNotEqual(tk2,tk3)
+   fn=inbound(EXPIRED,expire,'hit');worker.pump(a2['expires']+2);self.assertFalse(fn.exists());self.assertEqual(outbound(TICKET,name('field-ticket/','4/3'),native['ticket'])[0],tk3)
+   self.assertTrue(bad.exists())
    j.close()
 if __name__=='__main__':unittest.main()

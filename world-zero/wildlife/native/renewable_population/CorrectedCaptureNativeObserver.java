@@ -16,6 +16,7 @@ import javax.crypto.*;
 import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.qa.lifecycle.CorrectedOwnerPermit;
 /** Dormant mode-capable V2 native capture custody. No key/default host, spawn, catchability mutation, persistence or item grant. */
 public final class CorrectedCaptureNativeObserver implements AutoCloseable {
  public static final String RETURN_MARKER="origins_corrected_capture_return_v1";
@@ -36,6 +37,8 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
   default boolean exactRetainedBoundObject(Seat q,PokemonEntity p){return false;}
   default boolean selectedPaidBall(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return false;}
   default void outcome(Token token){}
+  default boolean paidThrowPlanExact(Seat q,class_3222 actor,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String unit,long tick){return false;}
+  default boolean paidReturnPlanExact(Seat q,class_3222 actor,class_1542 actual,CorrectedOwnerPermit.Plan expected,String unit,long tick){return false;}
   default CorrectedNativeOwnerFence.WriteToken claimNativeThrow(Seat q,class_3222 actor,int selected,class_1799 stack,long tick){return null;}
   default boolean retainsNativeThrow(Seat q,class_3222 actor,CorrectedNativeOwnerFence.WriteToken token,long tick){return false;}
   default void quarantineNativeClaim(CorrectedNativeOwnerFence.WriteToken token){}
@@ -249,6 +252,15 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
       &&x.selected(hand,actor.method_5998(hand),x.world.method_8510());}
   catch(Exception|LinkageError denied){return false;}
  }
+ /** Narrow common owner Host check, before one actual packet use.
+  * No claim, no mutable readiness and no native callback substitution. */
+ public static boolean paidUsePlanExact(class_3222 actor,CorrectedOwnerPermit.Plan expected,int selected,String unit){
+  try{if(expected==null||selected<0||selected>8||!FiftyRegionalAdmission.digest(unit)||!paidUseExact(actor,class_1268.field_5808))return false;
+   var x=active(actor.method_37908(),actor.method_5667());if(x==null||x.actor!=actor||x.stockClaim!=null||x.launch!=null||x.paid!=null||x.closed||x.spent)return false;
+   long tick=x.world.method_8510();var inv=actor.method_31548();var stack=inv.method_5438(selected);
+   return inv.field_7545==selected&&stack==actor.method_5998(class_1268.field_5808)&&x.seat.unitFingerprint().equals(unit)&&unit.equals(CorrectedCaptureBallFingerprint.fingerprint(stack,x.world.method_30349()))&&CorrectedCaptureEconomyBridge.joins(x.seat,expected,false,tick)&&x.host.paidThrowPlanExact(x.seat,actor,expected,selected,stack,unit,tick)&&x.current()&&x.wild()&&x.selected(class_1268.field_5808,stack,tick);
+  }catch(Exception|LinkageError denied){return false;}
+ }
  /** Actual server-side stock use boundary. An active capture seat cannot
   * spend an offhand, foreign stock or second unreserved ball. */
  public static boolean withholdUse(class_1937 w,class_1657 a,class_1268 hand){
@@ -399,6 +411,14 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
       &&ModeCaptureMissInventory.same(r.unit(),item.method_6983())&&CorrectedCaptureSpawnHost.exactBound(s,x.target,x.seat)
       &&x.current()&&x.wild()&&x.seat.unitFingerprint().equals(CorrectedCaptureBallFingerprint.fingerprint(item.method_6983(),x.world.method_30349()));}
   catch(Exception|LinkageError denied){return false;}
+ }
+ /** Read-only owner Host return exception, tied to the exact live dropped
+  * unit, current native offer, independent return plan and unclaimed seat. */
+ public static boolean paidReturnPlanExact(class_1542 item,class_3222 actor,CorrectedOwnerPermit.Plan expected,String unit){
+  try{if(expected==null||!FiftyRegionalAdmission.digest(unit)||!paidMissReturnExact(item,actor))return false;
+   var x=active(item.method_37908(),actor.method_5667());if(x==null||x.actor!=actor||x.returnClaim!=null||x.pickup!=null||x.closed||x.spent)return false;long tick=x.world.method_8510();
+   return item.method_6983().method_7947()==1&&x.seat.unitFingerprint().equals(unit)&&unit.equals(CorrectedCaptureBallFingerprint.fingerprint(item.method_6983(),x.world.method_30349()))&&CorrectedCaptureEconomyBridge.joins(x.seat,expected,true,tick)&&x.host.paidReturnPlanExact(x.seat,actor,item,expected,unit,tick)&&paidMissReturnExact(item,actor);
+  }catch(Exception|LinkageError denied){return false;}
  }
  /** Actual root native owner-freeze HEAD guard, before stock ItemEntity insert.
   * Read-only admission alone never authorizes a pickup; claim exact return

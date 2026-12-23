@@ -21,7 +21,7 @@ public final class CorrectedWoodlandRuntimeComposition {
   * actual profile precedes gear/Bond, and all gameplay precedes presentation. */
  static final List<Kind> ORDER=List.of(Kind.ORIGIN,Kind.CHARACTER_PROFILE,Kind.PROFESSION_ECONOMY,Kind.EQUIPMENT,Kind.COMBAT_BOND,Kind.POPULATION,Kind.CAPTURE,Kind.PARTY_DUNGEON,Kind.REWARDS,Kind.PRESENTATION);
  private static final AtomicBoolean USED=new AtomicBoolean();
- private static final String DOMAIN="ORIGINS-CORRECTED-WOODLAND-COMPOSITION-ACTIVATION-V1";
+ private static final String DOMAIN="ORIGINS-CORRECTED-WOODLAND-COMPOSITION-ACTIVATION-V2";
  public record Prepared(Kind kind,CorrectedNativeOwnerFence.Scope scope,String adapterHash,Object receipt,CorrectedNativeOwnerFence ownerFence){}
  public interface Unit{
   /** Read-only exact current source and dependency validation. */
@@ -55,9 +55,17 @@ public final class CorrectedWoodlandRuntimeComposition {
  static boolean hash(String x){return x!=null&&x.matches("[a-f0-9]{64}")&&!x.equals("0".repeat(64));}
  static Map<String,String> names(Map<Kind,String> a){var out=new TreeMap<String,String>();a.forEach((k,v)->out.put(k.name(),v));return out;}
  static boolean exactAdapters(Map<Kind,String> a,Map<?,?> codePins){return a!=null&&a.keySet().equals(EnumSet.allOf(Kind.class))&&a.values().stream().allMatch(CorrectedWoodlandRuntimeComposition::hash)&&new HashSet<>(a.values()).size()==Kind.values().length&&codePins!=null&&names(a).equals(codePins);}
+ /** Fresh loaded observations contain world ticks, but independent signatures
+  * bind stable registry/root/boot identity. Re-observation at install still
+  * requires current zero-player native state; an old tick is never authority. */
+ static String stableLoadedIdentity(Map<String,Object> fields){
+  if(fields==null||!fields.keySet().equals(Set.of("scope","boot","tick","orderedEnabled","candidateRuntimeSha","adapterReviewSha","permitSha","root","sourcePins","observation"))||!(fields.get("tick") instanceof Long t)||t<0||!"ZERO_CLIENT_NATIVE_PROVIDER_REGISTRY_ONLY".equals(fields.get("observation")))throw new IllegalArgumentException("actual exact loaded identity fields required");
+  var stable=new TreeMap<String,Object>(fields);stable.remove("tick");
+  return sha(FiftyRegionalAdmission.canonical(List.of("ORIGINS-CORRECTED-WOODLAND-STABLE-NATIVE-LOADED-IDENTITY-V1",stable)));
+ }
  static byte[] activation(CorrectedNativeOwnerFence.Scope scope,Map<Kind,String> adapters,String permitSha,String codeMarker,String loaded,String boot,long issued,long expires){
   if(scope==null||!scope.valid()||!Woodland43NativeRoster.REVIEW_STAGE.equals(scope.stage())||!exactAdapters(adapters,adapters==null?null:names(adapters))||!hash(permitSha)||!hash(codeMarker)||!hash(loaded)||boot==null||issued<0||expires<issued||expires-issued>14400)throw new IllegalArgumentException("exact bounded composition activation");
-  var d=new TreeMap<String,Object>();d.put("world",scope.world().toString());d.put("deployment",scope.deployment().toString());d.put("stage",scope.stage());d.put("geometry",scope.geometry());d.put("packset",scope.packset());d.put("runtime",scope.runtime());d.put("adapters",names(adapters));d.put("permitSha",permitSha);d.put("codeMarkerSha",codeMarker);d.put("loadedWitnessSha",loaded);d.put("boot",boot);d.put("issued",issued);d.put("expires",expires);
+  var d=new TreeMap<String,Object>();d.put("world",scope.world().toString());d.put("deployment",scope.deployment().toString());d.put("stage",scope.stage());d.put("geometry",scope.geometry());d.put("packset",scope.packset());d.put("runtime",scope.runtime());d.put("adapters",names(adapters));d.put("permitSha",permitSha);d.put("codeMarkerSha",codeMarker);d.put("stableLoadedIdentitySha",loaded);d.put("boot",boot);d.put("issued",issued);d.put("expires",expires);
   return new Gson().toJson(List.of(DOMAIN,d)).getBytes(java.nio.charset.StandardCharsets.US_ASCII);
  }
  static boolean signature(byte[] raw,byte[] sig,byte[] der,String independentPin){try{if(raw==null||sig==null||sig.length!=64||der==null||der.length<1||der.length>256||!hash(independentPin)||!independentPin.equals(sha(der)))return false;var k=KeyFactory.getInstance("Ed25519").generatePublic(new X509EncodedKeySpec(der));var v=Signature.getInstance("Ed25519");v.initVerify(k);v.update(raw);return v.verify(sig);}catch(GeneralSecurityException|RuntimeException e){return false;}}
@@ -79,13 +87,14 @@ public final class CorrectedWoodlandRuntimeComposition {
   if(!live.get()||!exactCurrent()||now<issued||now>nextExpiry||nextExpiry<=expires||nextExpiry-issued>14400||!(code.fields().get("markerSha") instanceof String marker))return false;
   try{if(!signature(activation(scope,adapters,permit.payloadSha(),marker,loadedWitness,permit.boot().toString(),issued,nextExpiry),sig,independentDer,op.compositionPublicKeySha(scope))||!op.exactActive(server,world,scope,adapters,loadedWitness))return false;expires=nextExpiry;return true;}catch(RuntimeException|LinkageError e){return false;}
  }
+ public boolean liveOnNativeThread(){return server.method_18854()&&live.get()&&!retired.get();}
  public void retire(){live.set(false);if(!retired.compareAndSet(false,true))return;Stage33OwnerFreezeHooks.retireCorrected(server,fence);for(var u:units.values())try{u.retire();}catch(RuntimeException|LinkageError refused){/* each unit still retired independently */}}
  public static CorrectedWoodlandRuntimeComposition install(boolean requested,MinecraftServer s,class_3218 w,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,Operator op,Map<Kind,Unit> units,byte[] sig,byte[] independentDer,long issued,long expires){
   if(!requested)return null;
   long now=Instant.now().getEpochSecond();if(s==null||w==null||fence==null||op==null||permit==null||code==null||files==null||units==null||!units.keySet().equals(EnumSet.allOf(Kind.class))||!s.method_18854()||s.method_3788()!=0||now<issued||now>expires||expires-issued>14400||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedWoodlandRuntimeComposition.class)||!fence.accepts(s,fence.scope()))return null;
   var scope=fence.scope();var p=permit.scope();if(!p.exact()||!scope.world().equals(p.world())||!scope.deployment().equals(p.deployment())||!scope.stage().equals(p.reviewStage())||!scope.geometry().equals(p.geometry())||!scope.packset().equals(p.providerPackset())||!scope.runtime().equals(permit.candidateRuntimeSha()))return null;
   var nativeLoaded=Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit);if(nativeLoaded==null)return null;
-  String loaded=sha(FiftyRegionalAdmission.canonical(nativeLoaded.fields()));var exact=code.fields();if(!(exact.get("adapterPins") instanceof Map<?,?> cp)||!(exact.get("markerSha") instanceof String marker))return null;
+  String loaded=stableLoadedIdentity(nativeLoaded.fields());var exact=code.fields();if(!(exact.get("adapterPins") instanceof Map<?,?> cp)||!(exact.get("markerSha") instanceof String marker))return null;
   var intended=new EnumMap<Kind,String>(Kind.class);for(var k:Kind.values()){if(!(cp.get(k.name()) instanceof String h))return null;intended.put(k,h);}
   if(!exactAdapters(intended,cp)||!signature(activation(scope,intended,permit.payloadSha(),marker,loaded,permit.boot().toString(),issued,expires),sig,independentDer,op.compositionPublicKeySha(scope))||!op.exactActive(s,w,scope,intended,loaded))return null;
   var prepared=new EnumMap<Kind,Prepared>(Kind.class);try{for(var k:Kind.values()){var u=units.get(k);if(u==null||!code.matchesActualClassOrigin(u.getClass()))return null;prepared.put(k,u.prepare(s,w,scope,fence));}}catch(RuntimeException|LinkageError e){return null;}

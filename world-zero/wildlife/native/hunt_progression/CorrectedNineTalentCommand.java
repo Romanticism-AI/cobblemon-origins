@@ -21,6 +21,7 @@ final class CorrectedNineTalentCommand{
  }
  interface NativeHost{
   boolean directAuthenticatedCommand(class_2168 src,class_3222 p);
+  default boolean takeChoice(class_2168 src,class_3222 p,int node,int branch,long revision){return false;}
  }
  static <S> void install(CommandDispatcher<S> d,Access<S> a,CorrectedNineTalentBudget.Book book){
   if(d==null||a==null||book==null||d.getRoot().getChild(NAME)!=null)throw new IllegalArgumentException("exclusive corrected talent command");
@@ -59,7 +60,7 @@ final class CorrectedNineTalentCommand{
    private class_3222 exact(class_2168 src){if(src==null||src.method_9211()!=server||!token.current(server,fence.scope()))return null;var p=src.method_44023();return p!=null&&p.method_5805()&&p.method_37908()==src.method_9225()&&server.method_3760().method_14602(p.method_5667())==p&&host.directAuthenticatedCommand(src,p)?p:null;}
    public boolean available(class_2168 s){return exact(s)!=null;}
    public CorrectedNineTalentMenu.View current(class_2168 s){var p=exact(s);return p==null?null:runtime.view(p);}
-   public boolean enqueue(class_2168 s,int node,int branch,long rev){var p=exact(s);if(p==null)return false;var v=runtime.view(p);if(v==null)return false;try{return runtime.request(p,v.role()*100+node*2+branch-1,rev);}catch(Exception|LinkageError refused){return false;}}
+   public boolean enqueue(class_2168 s,int node,int branch,long rev){var p=exact(s);if(p==null)return false;var v=runtime.view(p);if(v==null||!host.takeChoice(s,p,node,branch,rev))return false;try{return runtime.request(p,v.role()*100+node*2+branch-1,rev);}catch(Exception|LinkageError refused){return false;}}
    public void message(class_2168 s,String value){if(exact(s)!=null)s.method_9226(()->class_2561.method_43470(value),false);}
    public void option(class_2168 s,String value,int node,int branch,long revision,boolean selectable){if(exact(s)!=null)s.method_9226(()->choiceText(value,node,branch,revision,selectable),false);}
   },book);return true;

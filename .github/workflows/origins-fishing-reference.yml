@@ -10,6 +10,8 @@ on:
     branches: [work/origins-world-zero]
     paths:
       - 'world-zero/fishing/native/**'
+      - 'world-zero/runtime/corrected_*.py'
+      - 'world-zero/runtime/test_corrected_*.py'
       - 'world-zero/economy/native/iceglass/**'
       - 'world-zero/economy/native/workshop/**'
       - 'world-zero/equipment/native/Stage33Gear*.java'
@@ -102,6 +104,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
+      - name: Install independent signer verification dependency
+        run: python3 -m pip install cryptography==50.0.0
       - name: Compile closed V2 fishing and typed Root Bond reference without a server
         run: |
           set -euo pipefail

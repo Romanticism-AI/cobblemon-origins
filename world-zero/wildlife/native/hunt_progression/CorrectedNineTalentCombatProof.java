@@ -10,7 +10,9 @@ import net.minecraft.*;
 /** Opaque current corrected talent view. Independent durable marker receipt
  * and actual native selected profile; no historical or score-only fallback. */
 public final class CorrectedNineTalentCombatProof{
- static final String DOMAIN="origins/corrected-woodland-current-nine-talent/1";
+ static final String DOMAIN="origins/corrected-woodland-current-nine-talent/2";
+ static final long FRESH_TICKS=20;
+ static boolean fresh(long observed,long now){return observed>=0&&now>=observed&&now-observed<=FRESH_TICKS;}
  private static final Gson GSON=new Gson();
  record Claim(UUID owner,UUID session,UUID world,UUID deployment,String stage,String geometry,String packset,String profileSha,long profileRevision,int role,int level,long observed,String markerSha,long talentRevision,String nativeFileSha,String commonReceiptSha){
   Map<String,Object> fields(){var m=new TreeMap<String,Object>();m.put("owner",owner.toString());m.put("session",session.toString());m.put("world",world.toString());m.put("deployment",deployment.toString());m.put("stage",stage);m.put("geometry",geometry);m.put("packset",packset);m.put("profileSha",profileSha);m.put("profileRevision",profileRevision);m.put("role",role);m.put("level",level);m.put("observed",observed);m.put("markerSha",markerSha);m.put("talentRevision",talentRevision);m.put("nativeFileSha",nativeFileSha);m.put("commonReceiptSha",commonReceiptSha);return m;}
@@ -39,11 +41,11 @@ public final class CorrectedNineTalentCombatProof{
   return b!=null&&b.valid()&&b.selected()&&CorrectedNineTalentBudget.STAGE.equals(b.stage())&&CorrectedNineTalentBudget.GEOMETRY.equals(b.geometry())&&CorrectedNineTalentBudget.PACKSET.equals(b.packset())&&b.owner().equals(p.method_5667())&&b.role()>=1&&b.role()<=6&&b.level()>=3&&b.level()<=10&&b.points()==b.level()-1&&b.talents().equals(List.of(0,0,0,0));
  }
  private Claim expected(FiftyHuntXpPersistentProfile b,CorrectedNineTalentBudget.Mark m,class_3222 p,long now,Claim supplied){
-  if(!base(b,p)||supplied==null)return null;
+  if(!base(b,p)||supplied==null||!fresh(supplied.observed(),now))return null;
   String prof=CorrectedNineTalentBudget.profileSha(b);long rev=0;String mark="none",file="none",receipt="none";
   if(m!=null){if(!CorrectedNineTalentBudget.valid(m)||!m.scope().owner().equals(b.owner())||!m.scope().world().equals(b.world())||!m.scope().deployment().equals(b.deployment())||m.choice().role()!=b.role()||m.choice().profileRevision()>b.revision()||m.choice().xp()>b.xp()||m.choice().tick()>now||!CorrectedNineTalentBudget.vector(m.choice().after(),b.level())||!CorrectedNineTalentBudget.hash(supplied.nativeFileSha())||!CorrectedNineTalentBudget.hash(supplied.commonReceiptSha()))return null;
    rev=m.choice().revision();mark=CorrectedNineTalentBudget.sha(CorrectedNineTalentBudget.wire(m,null));file=supplied.nativeFileSha();receipt=supplied.commonReceiptSha();}
-  return new Claim(b.owner(),p.method_45163().comp_1085(),b.world(),b.deployment(),b.stage(),b.geometry(),b.packset(),prof,b.revision(),b.role(),b.level(),now,mark,rev,file,receipt);
+  return new Claim(b.owner(),p.method_45163().comp_1085(),b.world(),b.deployment(),b.stage(),b.geometry(),b.packset(),prof,b.revision(),b.role(),b.level(),supplied.observed(),mark,rev,file,receipt);
  }
  public static final class Verified{
   private final CorrectedNineTalentCombatProof owner;private final class_3218 w;private final class_3222 p;private final long tick;private final Object session;private final Claim proof;private final List<Integer> choices;

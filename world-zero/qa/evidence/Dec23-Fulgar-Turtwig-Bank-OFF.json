@@ -1,0 +1,855 @@
+{
+  "actualBroadDryColumns": 540,
+  "actualBroadExtentBlocks": [
+    29,
+    29
+  ],
+  "actualClearDryBodyRationalEyeRay": true,
+  "actualDistinctOldRosterNearestHorizontalDistance": 20.591260281974,
+  "actualDistrictAnchor": [
+    2381,
+    113,
+    227
+  ],
+  "actualDistrictToDryBedSteps": 147,
+  "actualDistrictToObserverSteps": 137,
+  "actualDryBodyAirEnvelope": [
+    [
+      2281,
+      103,
+      226
+    ],
+    [
+      2281,
+      103,
+      227
+    ],
+    [
+      2281,
+      103,
+      228
+    ],
+    [
+      2281,
+      104,
+      226
+    ],
+    [
+      2281,
+      104,
+      227
+    ],
+    [
+      2281,
+      104,
+      228
+    ],
+    [
+      2281,
+      105,
+      226
+    ],
+    [
+      2281,
+      105,
+      227
+    ],
+    [
+      2281,
+      105,
+      228
+    ],
+    [
+      2282,
+      103,
+      226
+    ],
+    [
+      2282,
+      103,
+      227
+    ],
+    [
+      2282,
+      103,
+      228
+    ],
+    [
+      2282,
+      104,
+      226
+    ],
+    [
+      2282,
+      104,
+      227
+    ],
+    [
+      2282,
+      104,
+      228
+    ],
+    [
+      2282,
+      105,
+      226
+    ],
+    [
+      2282,
+      105,
+      227
+    ],
+    [
+      2282,
+      105,
+      228
+    ],
+    [
+      2283,
+      103,
+      226
+    ],
+    [
+      2283,
+      103,
+      227
+    ],
+    [
+      2283,
+      103,
+      228
+    ],
+    [
+      2283,
+      104,
+      226
+    ],
+    [
+      2283,
+      104,
+      227
+    ],
+    [
+      2283,
+      104,
+      228
+    ],
+    [
+      2283,
+      105,
+      226
+    ],
+    [
+      2283,
+      105,
+      227
+    ],
+    [
+      2283,
+      105,
+      228
+    ]
+  ],
+  "actualDryBodySupportRaw": [
+    [
+      [
+        2281,
+        102,
+        226
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ],
+    [
+      [
+        2281,
+        102,
+        227
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ],
+    [
+      [
+        2281,
+        102,
+        228
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ],
+    [
+      [
+        2282,
+        102,
+        226
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        2282,
+        102,
+        227
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ],
+    [
+      [
+        2282,
+        102,
+        228
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ],
+    [
+      [
+        2283,
+        102,
+        226
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        2283,
+        102,
+        227
+      ],
+      {
+        "Name": "minecraft:andesite"
+      }
+    ],
+    [
+      [
+        2283,
+        102,
+        228
+      ],
+      {
+        "Name": "minecraft:moss_block"
+      }
+    ]
+  ],
+  "actualDryObserverFeet": [
+    2284,
+    103,
+    235
+  ],
+  "actualEastOnwardDistrictReciprocalSteps": 120,
+  "actualEastReciprocalSteps": 19,
+  "actualEasternWithdrawal": [
+    [
+      2284,
+      103,
+      235
+    ],
+    [
+      2285,
+      102,
+      235
+    ],
+    [
+      2286,
+      102,
+      235
+    ],
+    [
+      2287,
+      102,
+      235
+    ],
+    [
+      2288,
+      102,
+      235
+    ],
+    [
+      2289,
+      101,
+      235
+    ],
+    [
+      2290,
+      101,
+      235
+    ],
+    [
+      2291,
+      101,
+      235
+    ],
+    [
+      2292,
+      101,
+      235
+    ],
+    [
+      2293,
+      100,
+      235
+    ],
+    [
+      2294,
+      100,
+      235
+    ],
+    [
+      2294,
+      100,
+      234
+    ],
+    [
+      2295,
+      100,
+      234
+    ],
+    [
+      2296,
+      100,
+      234
+    ],
+    [
+      2297,
+      100,
+      234
+    ],
+    [
+      2298,
+      99,
+      234
+    ],
+    [
+      2298,
+      99,
+      235
+    ],
+    [
+      2298,
+      99,
+      236
+    ],
+    [
+      2298,
+      99,
+      237
+    ],
+    [
+      2298,
+      99,
+      238
+    ]
+  ],
+  "actualExistingLocalFernHosts": [
+    {
+      "host": [
+        [
+          2269,
+          104,
+          233
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2269,
+          103,
+          233
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2270,
+          101,
+          241
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2270,
+          100,
+          241
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2270,
+          104,
+          231
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2270,
+          103,
+          231
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2270,
+          104,
+          233
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2270,
+          103,
+          233
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2271,
+          101,
+          241
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2271,
+          100,
+          241
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2271,
+          104,
+          231
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2271,
+          103,
+          231
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2273,
+          103,
+          235
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2273,
+          102,
+          235
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2273,
+          103,
+          237
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2273,
+          102,
+          237
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2274,
+          104,
+          233
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2274,
+          103,
+          233
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2274,
+          104,
+          235
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2274,
+          103,
+          235
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "host": [
+        [
+          2275,
+          104,
+          233
+        ],
+        {
+          "Name": "minecraft:fern"
+        }
+      ],
+      "paidMaterialAuthority": false,
+      "support": [
+        [
+          2275,
+          103,
+          233
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    }
+  ],
+  "actualIndependentDryBedFeet": [
+    2282,
+    103,
+    227
+  ],
+  "actualOldF048PrimarySlotRawEnvelopeExact": 36,
+  "actualOldWoodlandNewBedRawEnvelopeExact": 36,
+  "actualPriorF048ObserverToNewDryBedSteps": 52,
+  "actualPriorF048ObserverToNewObservationSteps": 46,
+  "actualRealRootedSpruce": [
+    {
+      "horizontalDistance": 6.082762530298219,
+      "log": [
+        [
+          2276,
+          104,
+          228
+        ],
+        {
+          "Name": "minecraft:spruce_log"
+        }
+      ],
+      "support": [
+        [
+          2276,
+          103,
+          228
+        ],
+        {
+          "Name": "minecraft:moss_block"
+        }
+      ]
+    },
+    {
+      "horizontalDistance": 8.06225774829855,
+      "log": [
+        [
+          2290,
+          101,
+          228
+        ],
+        {
+          "Name": "minecraft:spruce_log"
+        }
+      ],
+      "support": [
+        [
+          2290,
+          100,
+          228
+        ],
+        {
+          "Name": "minecraft:andesite"
+        }
+      ]
+    }
+  ],
+  "actualRuntimeBboxRecheckRequired": true,
+  "actualWestOnwardDistrictReciprocalSteps": 144,
+  "actualWestReciprocalSteps": 29,
+  "actualWesternWithdrawal": [
+    [
+      2284,
+      103,
+      235
+    ],
+    [
+      2283,
+      103,
+      235
+    ],
+    [
+      2282,
+      103,
+      235
+    ],
+    [
+      2281,
+      103,
+      235
+    ],
+    [
+      2280,
+      103,
+      235
+    ],
+    [
+      2279,
+      104,
+      235
+    ],
+    [
+      2278,
+      104,
+      235
+    ],
+    [
+      2277,
+      104,
+      235
+    ],
+    [
+      2276,
+      104,
+      235
+    ],
+    [
+      2275,
+      104,
+      235
+    ],
+    [
+      2274,
+      104,
+      235
+    ],
+    [
+      2273,
+      103,
+      235
+    ],
+    [
+      2272,
+      102,
+      235
+    ],
+    [
+      2271,
+      102,
+      235
+    ],
+    [
+      2270,
+      102,
+      235
+    ],
+    [
+      2269,
+      102,
+      235
+    ],
+    [
+      2268,
+      102,
+      235
+    ],
+    [
+      2267,
+      102,
+      235
+    ],
+    [
+      2266,
+      102,
+      235
+    ],
+    [
+      2266,
+      102,
+      236
+    ],
+    [
+      2266,
+      102,
+      237
+    ],
+    [
+      2266,
+      102,
+      238
+    ],
+    [
+      2266,
+      102,
+      239
+    ],
+    [
+      2266,
+      101,
+      240
+    ],
+    [
+      2266,
+      101,
+      241
+    ],
+    [
+      2266,
+      101,
+      242
+    ],
+    [
+      2266,
+      100,
+      243
+    ],
+    [
+      2266,
+      100,
+      244
+    ],
+    [
+      2266,
+      99,
+      245
+    ],
+    [
+      2266,
+      99,
+      246
+    ]
+  ],
+  "archive": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "canonicalApproval": "agent_reviewed",
+  "canonicalPlacement": {
+    "district": "Fulgar Runworks",
+    "family": "F061",
+    "level": "6",
+    "niche": "Shallow-rooted firm green bank",
+    "realm": "Zapdos",
+    "source": "proposal",
+    "temperament": "defensive"
+  },
+  "declaredBody": {
+    "baseScale": 0.7,
+    "conservativeHeight": 1.0,
+    "conservativeWidth": 0.75,
+    "fixed": false,
+    "modelHeight": 0.7,
+    "modelWidth": 0.5249999999999999,
+    "rawHeight": 1.0,
+    "rawWidth": 0.75
+  },
+  "family": "F061",
+  "nativeActivation": false,
+  "nativeBehaviorApproved": false,
+  "nativeSpawnApproved": false,
+  "newTerrainAdded": false,
+  "oldPolicy": "764a16c2ad866b0fe880a8f403738267084f13d9e86bc04048de7de16c57a533",
+  "oldWoodland": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "original72BedsRepinned": false,
+  "reason": "A separate existing rooted firm moss bank already supports a broad canonical ground habitat; no duplicate geometry or paid resource authority.",
+  "releasedSpeciesSha256": "4c772f06fb3f6c85bfa0fb5b582220e551b14e8298db8867fd20b25a85a30240",
+  "role": "Guardian",
+  "schema": "origins/fulgar-independent-turtwig-bank-static-review/1",
+  "species": "Turtwig"
+}

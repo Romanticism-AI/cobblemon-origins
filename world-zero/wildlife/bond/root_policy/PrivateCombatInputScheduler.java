@@ -99,7 +99,7 @@ final class PrivateCombatInputScheduler {
         SOUTH_BURROW_SLIP("F90",Role.ROGUE,6),
         CORRECTED_TURTWIG_RAZOR_LEAF("F061",Role.GUARDIAN,4),CORRECTED_DWEBBLE_RUBBLE_FAN("F069",Role.GUARDIAN,8),
         CORRECTED_DUSKULL_GAZE("F041",Role.GUARDIAN,5),CORRECTED_DUSKULL_GRAVE("F041",Role.GUARDIAN,9),
-        CORRECTED_THREAD_GUARD("F055",Role.GUARDIAN,4);
+        CORRECTED_THREAD_GUARD("F055",Role.GUARDIAN,4),CORRECTED_ARON_IRON_BRACE("F033",Role.GUARDIAN,3);
         boolean southern(){return name().startsWith("SOUTH_");}
         boolean northernNative(){return name().startsWith("STARLY_")||name().startsWith("SWINUB_")||name().startsWith("ZORUA_")||name().startsWith("LITWICK_")||name().startsWith("PIPLUP_");}
         boolean background(){return this==SOUTH_FISSURE_LINE||this==SOUTH_POCKET_RECOVERY||this==SOUTH_GRAIN_CIRCLE||this==SOUTH_DUSK_PEN||this==SOUTH_MAGMA_PIN||this==SOUTH_STEAM_LEAK||this==SOUTH_TRAIL_GATE||this==SOUTH_PIT_MARKER||this==SOUTH_BRUSHFIRE||this==SOUTH_FOXFIRE||this==SOUTH_SPORE_PATCH;}

@@ -1,0 +1,33 @@
+{
+  "authority": "actual private native original actor, exact registered attachments, signed boot-bound native receipt/clock and independent SQLite common permit/receipt; no production mount",
+  "checks": [
+    "strict Java21 real native compile of exact changed source and shared coordinator/fence",
+    "6 detached Python actual SQLite suites incl planned native ACK, HOME\u2192CLASS\u2192MOUTH\u2192FIELD, exact paired durable starter service and resumed PAID under distinct native session unchanged debit, actual source spool and signed control",
+    "8 Python SQLite-generated Java control readback checks: native thread denied, worker install, actor/session, tick expiry, immutable bytes, replay reject and detached synthetic starter input denied",
+    "actual pinned Minecraft1.21.1/Fabric UseItemCallback native packet method_12065 BCI141 invokes method_14256; MAIN_HAND field_5808 and PASS/FAIL methods verified bytecode"
+  ],
+  "files": {
+    "world-zero/runtime/corrected_origin_worker.py": "71e2f426fa9d1eb2fdfa6759938c63a6d7ce0b2bb71598d2aa8e115fb3e73f40",
+    "world-zero/runtime/corrected_origin_worker_loop.py": "2aa82fabd36e175e40a4134aedaa6775e1a33f6aa8789a643c6460ce4fd10a7b",
+    "world-zero/runtime/test_corrected_origin_worker.py": "c403434a528cdf0ab7cb0570159fa7e90f0f316c885c387dc822d5139445b58b",
+    "world-zero/runtime/test_corrected_origin_worker_loop.py": "530b19ed5cc84c51f0c42b0ac22dfa6e739cf3b6170e9ff3a0fcf0559cb18408",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginCompositionUnit.java": "6f0e45165b2cda71682a7a431835b15c9fe8cfddfb21896a22c208e0172d65b7",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginNativeAck.java": "8805c8cede63d3dde230a12b4b199ea4810e0cff76ce3d87cdbe58f850c89fbb",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginPrivateAdmission.java": "d45fe3c356647848fbc6045f8c582c86f488fe22b7e178331459d0cce5f76ca7",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginRuntime.java": "969c3ae4938c7653c8fa4f252432ebae8292f814658dad707121aa92dde2432d",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginWorkerControl.java": "6e40d2eebb57057fde1a2553c572ca9dc623f11168242b127bb253051fe4a09b",
+    "world-zero/wildlife/native/renewable_population/CorrectedOriginWorkerControlFixtureTest.java": "24e5c83e55df4a3f765517d5f89fe92a0de3fd82f0d0f639a47421d41e57979c",
+    "world-zero/wildlife/native/renewable_population/CorrectedStarterServiceInput.java": "8b9ee2076095080ca9a0d45224a448818ef636155f396474a35e0f03a2de2a14",
+    "world-zero/wildlife/native/renewable_population/CorrectedStarterServiceRuntime.java": "3e164d1098773b3b0977656cf986c2428312d10a93a477b91f083d339d399973"
+  },
+  "limitations": [
+    "No actual authenticated client/server integration; no claim native player delivery or successful starter service on actual server",
+    "Private boot must provision separate keys, actual dormant legacy attachment registry descriptors, shared coordinator cache and worker process; no production installation",
+    "Guardian class selection requires its separate reviewed native lane; no same-tick authorization fallback",
+    "Explicit first-service native input source binds only under reviewed active private composition; runtime real packet path not tested on actual player",
+    "Missed STARTED starter service remains held/quarantined; no false retries",
+    "Source spool is bounded per receipt and queue but private review retention/cleanup and production scale not yet validated"
+  ],
+  "schema": "origins/corrected-origin-private-host-evidence/1",
+  "status": "OFF_CANDIDATE_NO_AUTHENTICATED_PLAYER"
+}

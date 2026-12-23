@@ -22,6 +22,7 @@ final class CorrectedNativeBondFactories{
  case CLIFF_RAM_STRIKE->PrivateNativeCombatInputGate.bagonCliff(s,w,p,ports.get(NativeBagonCliffStrike.class,k,s,w,p,gate,original,t));
  case CLING_THREAD->PrivateNativeCombatInputGate.joltikThread(s,w,p,ports.get(NativeJoltikClingThread.class,k,s,w,p,gate,original,t),NativeJoltikClingThread.Skill.THREAD);
  case CLOSING_PASS->PrivateNativeCombatInputGate.fletchlingDirect(s,w,p,ports.get(NativeFletchlingDirect.class,k,s,w,p,gate,original,t),NativeFletchlingDirect.Skill.PASS);
+ case CORRECTED_ARON_IRON_BRACE->PrivateNativeCombatInputGate.correctedAronBrace(s,w,p,ports.get(NativeCorrectedAronIronBrace.class,k,s,w,p,gate,original,t));
  case CORRECTED_DUSKULL_GAZE->PrivateNativeCombatInputGate.correctedDuskull(s,w,p,ports.get(NativeCorrectedDuskullGaze.class,k,s,w,p,gate,original,t),NativeCorrectedDuskullGaze.Ability.GAZE);
  case CORRECTED_DUSKULL_GRAVE->PrivateNativeCombatInputGate.correctedDuskull(s,w,p,ports.get(NativeCorrectedDuskullGaze.class,k,s,w,p,gate,original,t),NativeCorrectedDuskullGaze.Ability.GRAVE);
  case CORRECTED_DWEBBLE_RUBBLE_FAN->PrivateNativeCombatInputGate.correctedDwebbleRubble(s,w,p,ports.get(NativeCorrectedDwebbleRubbleFan.class,k,s,w,p,gate,original,t));

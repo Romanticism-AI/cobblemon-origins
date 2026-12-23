@@ -1,0 +1,49 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStockSample": {
+    "actualStockOperandHp": 1.487,
+    "candidateGazeMilliDamage": 1487,
+    "candidateMilliB": 1750,
+    "duskullFly": true,
+    "duskullHeight": 0.6240000128746033,
+    "duskullWalk": false,
+    "duskullWidth": 0.6240000128746033,
+    "fieldAfter": 7.513,
+    "fieldBefore": 9.0,
+    "fieldMaxHp": 9.0,
+    "level": 7,
+    "mockStockOnly": true,
+    "pokemonAfter": 24,
+    "pokemonBefore": 24,
+    "pokemonMaxHp": 24,
+    "species": "cobblemon:croagunk"
+  },
+  "alphaReady": false,
+  "curveSha256": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "d67001818f9034a8752b67404b3acbf8256601d34d3ef9d0722a354b7a8be16f",
+  "nativeAuthenticationObserved": false,
+  "nativeCaptureProven": false,
+  "nativeDuskullFlightMovementProven": false,
+  "nativeFieldAbilityObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "fe5698366661090ea1eb37d594115db67eaa7951c98448fe475f4d243aa2540c",
+  "schema": "origins/native-zapdos-field-successor-stock-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsZapdosFieldSuccessorGameTest.java": "dfb9c5f2ffb5bf99939512147776e8f8e55921d4b1d80a99b96455365f54eb98",
+    "qa/native/gametest/run_zapdos_field_successor_gametest.py": "0703c38ec87cb7eae6cb11f0777afe2e9d6040782b4347835d5b49e30e33a0cf",
+    "wildlife/bond/root_policy/CorrectedCombatBaseCurve.java": "20b839f19437f015f05c5aa29fa46e62222ceabeb0c523b4d5410c3e817a5784",
+    "wildlife/bond/root_policy/NativeWildDamageEvidence.java": "d3c4431a1ac163752ffcf89d77734ce6905a021e285e748fc8c066a3472be5f0"
+  },
+  "stockBalanceRatified": false,
+  "tests": [
+    "originszapdosfieldsuccessorgametest.zapdoslevel7fieldstockcalibration"
+  ]
+}

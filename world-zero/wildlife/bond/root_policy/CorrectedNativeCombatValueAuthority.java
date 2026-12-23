@@ -22,6 +22,7 @@ final class CorrectedNativeCombatValueAuthority {
   if(old!=null)return old.same(cue,profile,specimen,family,v,tick)?old:null;
   if(witnesses.size()>=8)return null;var next=new Witness(cue,profile,specimen,family,v,curve.policySha(),tick);witnesses.put(cue,next);return next;
  }
+ boolean fieldV2(){return CorrectedCombatBaseCurve.STOCK_REVIEW_V2_PIN.equals(curve.policySha());}
  void retire(Object cue){if(cue!=null)witnesses.remove(cue);}
  void prune(int tick){witnesses.values().removeIf(w->tick<w.firstTick||(long)tick-w.firstTick>600);}
  void close(){witnesses.clear();}

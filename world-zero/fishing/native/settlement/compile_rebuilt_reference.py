@@ -483,9 +483,17 @@ public final class CorrectedCombatBondCompositionUnit {
  public static void head(class_3244 h,class_7472 p){}
  public static void tail(class_3244 h,class_7472 p){}
 }""")
+    talent_stub=stage/'CorrectedTalentCommandInput.java'
+    talent_stub.write_text("""package origins.huntxp;
+import net.minecraft.*;
+public final class CorrectedTalentCommandInput {
+ public interface Mounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
     cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
-        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(talent_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
     receipts={}
     for mode in ('exact','missing','extra-return','unmounted'):
         response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
@@ -1878,6 +1886,10 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             corrected_composition=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedWoodlandRuntimeCompositionTest'],cwd=root,text=True,timeout=20)
             if 'PASS 11 corrected Woodland whole-runtime composition' not in corrected_composition:raise ValueError('corrected full-runtime actual adapter admission drift')
             warrior_transform['correctedWoodlandCompositionOffline']=corrected_composition.strip()
+            for name,klass in (('correctedWoodlandOperatorOffline','CorrectedWoodlandRuntimeOperatorTest'),
+                               ('correctedWoodlandBootSpoolOffline','CorrectedWoodlandBootSpoolTest'),
+                               ('correctedFieldWireOffline','CorrectedFieldWireTest')):
+                warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',(frostpine_cp if klass=='CorrectedFieldWireTest' else test_cp),'origins.nativeproof.'+klass],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
             ecology_book=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedBalancedEcologyReviewBookTest',str(HERE.parents[2]/'qa/evidence/Dec23-Ecology-Balanced-72-and-Conditional-Habitats-OFF.json')],cwd=root,text=True,timeout=30).strip()
             if 'PASS typed exact 51-seat dry + 51-seat conditional review' not in ecology_book:raise ValueError('corrected separate ecology review book regression')
@@ -1891,8 +1903,24 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             exact_roots=root/'corrected-exact-roots.tsv'
             subprocess.run([sys.executable,'-B',str(bonds/'root_policy'/'generate_corrected_exact_roots.py'),'--out',str(exact_roots)],cwd=root,check=True,timeout=20,capture_output=True,text=True)
             corrected_combat_roster=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatRosterTest',str(exact_roots)],cwd=root,text=True,timeout=25).strip()
-            if '220 candidate typed routes, 72/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
+            if '221 candidate typed routes, 73/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
             warrior_transform['correctedCombatRosterOffline']=corrected_combat_roster
+            for name,klass in (('correctedFieldProfileOffline','CorrectedFieldProfileSourceTest'),('correctedAronOffline','CorrectedAronNativeTest')):
+                warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.'+klass],cwd=root,text=True,timeout=30).strip()
+            runtime_dir=HERE.parents[2]/'runtime'
+            owner_fixture=root/'owner-cache-fixture';owner_mailbox=root/'owner-cache-private'/'frame';world_fixture=root/'owner-cache-world';world_fixture.mkdir()
+            subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_owner_cache.py')],cwd=root,env={**os.environ,'ORIGINS_CORRECTED_OWNER_CACHE_FIXTURE':str(owner_fixture),'ORIGINS_CORRECTED_OWNER_CACHE_MAILBOX':str(owner_mailbox)},check=True,timeout=30)
+            warrior_transform['correctedOwnerCacheOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedOwnerCoordinatorCacheTest',str(owner_fixture),str(owner_mailbox),str(world_fixture)],cwd=root,text=True,timeout=25).strip()
+            signer_request=root/'boot-signing-request';signer_response=root/'boot-signing-response'
+            signer_java=[java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedWoodlandBootSignerTest']
+            subprocess.run([*signer_java,'request',str(signer_request)],cwd=root,check=True,timeout=20)
+            subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_woodland_boot_signer.py')],cwd=root,env={**os.environ,'ORIGINS_WOODLAND_BOOT_SIGNER_JAVA_REQUEST':str(signer_request),'ORIGINS_WOODLAND_BOOT_SIGNER_JAVA_RESPONSE':str(signer_response)},check=True,timeout=40)
+            warrior_transform['correctedIndependentBootSignerOffline']=subprocess.check_output([*signer_java,'response',str(signer_response)],cwd=root,text=True,timeout=20).strip()
+            talent_fixture=root/'talent-mailbox-fixture'
+            subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_talent_worker.py')],cwd=root,env={**os.environ,'ORIGINS_TALENT_JAVA_FIXTURE':str(talent_fixture)},check=True,timeout=30)
+            warrior_transform['correctedTalentWorkerOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.huntxp.CorrectedTalentTransportTest',str(talent_fixture)],cwd=root,text=True,timeout=20).strip()
+            subprocess.run([sys.executable,'-B', '-c', 'from pathlib import Path;from corrected_talent_worker import unpack,IN;import sys;x=unpack(b"I"*32,IN,Path(sys.argv[1]).read_bytes());assert x["kind"]=="PROFILE" and x["body"]["profile"]["raw"]=="7b7d" and x["body"]["marker"]=="none"',str(talent_fixture/'java-event')],cwd=root,env={**os.environ,'PYTHONPATH':str(runtime_dir)},check=True,timeout=20)
+
             menu=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatMenuTest',str(exact_roots)],cwd=root,text=True,timeout=25).strip()
             if 'PASS actual signed combat menu command projection=' not in menu:raise ValueError('corrected native skill menu regression')
             warrior_transform['correctedCombatMenuOffline']=menu

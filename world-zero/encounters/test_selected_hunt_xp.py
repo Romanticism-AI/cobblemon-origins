@@ -104,6 +104,15 @@ class Test(Fixture):
         xp.prepare(plan,terminal,profile,pt,end+9);xp.dispatch(plan,end+10)
         r=dict(scope=self.scope,claim=m['claim'],terminal=terminal,nonce=plan.nonce,actor=uid(1),session=uid(2),markerSha=plan.intent,nativeFileSha='f'*64,afterProfileSha='a'*64,after={k:m[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','outcome')},observed=end+11)
         rr,rt=sign(SAVED,r,keys['receipt']);self.assertEqual(xp.accept(plan,rr,rt,end+11),'settled');self.assertEqual(xp.accept(plan,rr,rt,end+12),'replay')
+        if corrected:
+            from corrected_earned_profile_authority import CorrectedEarnedProfileAuthority
+            authority=CorrectedEarnedProfileAuthority(self.j,shared,xp,None,None,lambda marker:True)
+            current=dict(scope=self.scope,actor=uid(1),session=uid(2),realm='Zapdos',role=m['role'],characterLevel=m['level'],xp=m['xp'],profileRevision=m['afterRevision'],phase='HUNT_XP',observed=end+12,nativeProfileSha=r['afterProfileSha'],playerFileSha='e'*64)
+            self.assertTrue(authority.current_selected_profile_matches(current))
+            self.assertFalse(authority.current_selected_profile_matches(dict(current,profileRevision=m['beforeRevision'])))
+            self.assertFalse(authority.current_selected_profile_matches(dict(current,realm='Moltres')))
+            self.assertFalse(authority.current_selected_profile_matches(dict(current,nativeProfileSha='b'*64)))
+            self.assertFalse(authority.current_selected_profile_matches(dict(current,observed=end+10)))
         with self.assertRaises(ValueError):xp.quote(terminal,profile,pt,end+12)
         # Actual detached native-shaped online export scanner: an old Pokemon UUID
         # in saved entity NBT refuses despite signed flush and export.

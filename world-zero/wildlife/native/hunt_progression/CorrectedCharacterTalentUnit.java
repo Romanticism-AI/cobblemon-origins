@@ -55,5 +55,10 @@ public final class CorrectedCharacterTalentUnit implements CorrectedWoodlandRunt
  @Override public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return current(active)&&armed&&runtime!=null&&server.method_3734().method_9235().getRoot().getChild(CorrectedNineTalentCommand.NAME)!=null&&host.characterProfileReady(server,world,active);}
  @Override public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("unavailable corrected character profile");host.joinNativeCharacterProfile(p,active);}
  @Override public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("unavailable corrected character profile");if(p!=null)fence.lost(p.method_5667());host.leaveNativeCharacterProfile(p,active);}
+ /** Current actual earned profile and exact retained native life/room identities. */
+ public record EarnedBinding(Stage33ClassProfileView profile,Object session,Object life,Object combatProfile,Object room){}
+ public EarnedBinding earnedBinding(class_3218 w,class_3222 p,int tick){
+  return w==world&&token!=null&&activated(token)&&host instanceof CorrectedTalentHost nativeHost?nativeHost.earnedBinding(w,p,tick):null;
+ }
  @Override public void retire(){if(retired)return;retired=true;armed=false;if(runtime!=null)runtime.retire();host.retireNativeCharacterProfile();}
 }

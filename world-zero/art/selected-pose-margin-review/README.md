@@ -1,0 +1,7 @@
+# Four exact selected signature display margin alternatives (OFF)
+
+The complete 42-model stock-pose audit uses exact selected source SHA and actual 1.21.1 client model parser/ItemTransform. All 42 existing GUIs are within a normalized ±0.5 model frame; one fixed pose (F001 Boulder Mace) extends beyond it. F026 Riverhull Shield GUI, F002 Topknot Pendant fixed and F005 Mindcrest Staff fixed are close to that margin. This is a geometric stock-pose criterion, not assumed item-frame/client clipping.
+
+Five narrow candidates recenter/rescale these specific display contexts only. Actual original and new native matrices are checked; the untouched contexts are exact, all non-display JSON fields including model geometry, BBmodel UVs/texture source, atlas and original selected inventory icon are kept exact. All changed GUI/fixed margins exceed 0.06499; before/after studio comparison has no candidate crop and prior Boulder Mace fixed studio viewport cuts the top. No model selector or production resource pack added.
+
+Use `../audit_selected_signature_stock_pose.py` to generate exact prior poses with official client helper classpath. Then `python build.py CHOICES HISTORICAL_SOURCES PRIOR_AUDIT OUT`, run `NightwatchPoseAudit` on each OUT subfolder into `Native-Pose.json` (arbitrary center 8,8,8 for these display-only proofs), and render prior/new GUI/fixed with `render_pose.py`. Run `verify.py CHOICES HISTORICAL_SOURCES PRIOR_AUDIT OUT`, then `make_board.py OUT`. Optional ZIP does not include `pack.mcmeta` or item selectors.

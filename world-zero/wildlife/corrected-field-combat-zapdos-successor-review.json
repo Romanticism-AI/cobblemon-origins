@@ -1,0 +1,124 @@
+{
+  "approval": false,
+  "basePhysicalPolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "captureModeAllowed": false,
+  "fieldCandidate": {
+    "curveSha": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+    "gearNeutralNominalGazeMilliHp": 1487,
+    "level7GazePercent": 85,
+    "level7MilliB": 1750,
+    "nativeActionAndTerminalOnly": true,
+    "nativeStockHealthSampleRequired": true,
+    "nativeStockHealthSampleVerified": false
+  },
+  "fieldModeRegistryInstalled": false,
+  "fieldTargetExactOriginalRegionBytesUnchanged": true,
+  "modeProposal": "field-combat-zapdos-review-v2",
+  "nativeActivation": false,
+  "originalDeploymentGeometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "originalRealmBedCounts": {
+    "Articuno": 24,
+    "Moltres": 24,
+    "Zapdos": 24
+  },
+  "originalStaticPhysicalSeats": 40,
+  "originalWorldPopulationBeds": 72,
+  "priorFieldScopeUnchanged": true,
+  "priorIndependentFieldPolicySha": "8f4afc50b32aa92a023cdea767f68288d2fd517941d2ccb58f1aeaf43dd6139e",
+  "requiredBeforeActivation": [
+    "Separately reviewed Duskull aerial containment native movement and capture host, exact native body/light/saved absence, no Dreepy west handoff or old ground-role alias.",
+    "Explicit realm-matched ecological rotation/capacity successor; F041 was absent 72 and may not silently create a 73rd bed.",
+    "Authenticated actual owned standard F041 with selected Guardian Ghost Bond and earned L7+ / regional milestone6 on Zapdos, no synthetic auth or free specimen.",
+    "Independent new field mode/policy signature and native implementation; same global physical generation and identity seat for existing F039 target; no parallel ordinary/capture on that bed.",
+    "Exact descendant deployment/route/physical receipt review before scope repin; old frozen Articuno field pilot remains unchanged.",
+    "Actual stock Croagunk Lv7 and Duskull native body GameTest; then actual authenticated field gameplay/terminal/saved absence proof; no drop/XP/capture weakening without separate authority."
+  ],
+  "reviewedDescendantGeometry": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "rewardsApproved": false,
+  "schema": "origins/corrected-zapdos-field-combat-successor-review/1",
+  "signedPopulationPolicyChanged": false,
+  "sourceDuskull": {
+    "actualDryWithdrawalEdges": [
+      13,
+      9,
+      13,
+      9
+    ],
+    "actualHoverGeometryReceiptSha": "914de1d331a4f4ae58e69263c2265e5ad23c59c3d46bd66dd9e5a699134a5c44",
+    "actualRawWitnessSha": "588ad8ee3affeef08392edd94ad9aa18273846e145257f5e61440fa53569e862",
+    "affinity": "ghost",
+    "completeRoofColumns": 20,
+    "continuousLowerClearanceCells": 20,
+    "continuousRayTriangleCells": 32,
+    "continuousSweptAirCells": 49,
+    "currentlyAvailableInOriginal72": false,
+    "family": "F041",
+    "level": 7,
+    "nativeCaptureApproved": false,
+    "nativeHoverStart": [
+      1773.5,
+      134.5,
+      -682.5
+    ],
+    "observer": [
+      1773,
+      133,
+      -674
+    ],
+    "realm": "Zapdos",
+    "requiredBondRole": "Guardian",
+    "separateLawfulCaptureRequired": true,
+    "species": "cobblemon:duskull"
+  },
+  "stockBattleModeAllowed": false,
+  "straightLineBedDistanceBlocks": 356.808,
+  "targetExactOldStaticRow": {
+    "actualBodySupportExact": true,
+    "bed": [
+      2109,
+      73,
+      -576
+    ],
+    "canonicalApproval": "agent_reviewed",
+    "canonicalPlacement": {
+      "district": "Thunderhead Divide",
+      "family": "F039",
+      "level": "7",
+      "niche": "Mud margin under cover",
+      "realm": "Zapdos",
+      "source": "proposal",
+      "temperament": "aggressive"
+    },
+    "cellWitness": "64024d6ee1f8a453823c476a0c91dddad9b05c91d087dc5db38d92546dc31f76",
+    "characterLevelFloor": 7,
+    "conservativeHeight": 1.5,
+    "conservativeWidth": 1.1,
+    "cooldownMaxTicks": 1600,
+    "cooldownMinTicks": 1000,
+    "dayWindow": "any",
+    "declaredFlying": false,
+    "declaredGroundLocomotion": true,
+    "disposition": "STATIC_GROUND_NATIVE_ADMISSION_CANDIDATE",
+    "family": "F039",
+    "holds": [],
+    "level": 7,
+    "nativeActivation": false,
+    "nativeGuardProof": "08fc483cfecf12aedb0920a4622daee2ba4f426dc69942fccc781b955969c8ad",
+    "nativeRegion": "region/r.4.-2.mca",
+    "nativeSpeciesSha256": "b5ce2e18e19738ad9f7f09ec77abf905c87f0d919656980c1403877ef14f4760",
+    "observer": [
+      2117,
+      74,
+      -576
+    ],
+    "realm": "Zapdos",
+    "regionSha": "a246d2f4a53944455b5e82ed44a0fe6481d7367b422929f0ba89899a1b644824",
+    "regionalMilestoneFloor": 6,
+    "role": "Warrior",
+    "sampledEyeRayClear": true,
+    "site": "galespine-croagunk-2",
+    "slot": "galespine-croagunk-2/bed-01",
+    "species": "cobblemon:croagunk"
+  },
+  "walkDistanceProven": false
+}

@@ -458,6 +458,16 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler correctedAronBrace(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedAronIronBrace c){
+        if(c==null)throw new IllegalArgumentException("missing corrected F033 Iron Brace");
+        return bind(Skill.CORRECTED_ARON_IRON_BRACE,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,p==Phase.START?NativeCorrectedAronIronBrace.Step.START:NativeCorrectedAronIronBrace.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedAronIronBrace.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeCorrectedAronIronBrace.State.ARMED)return Effect.APPLIED;
+            return r==NativeCorrectedAronIronBrace.State.OFF||r==NativeCorrectedAronIronBrace.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler correctedThreadGuard(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedSewaddleThreadGuard c){
         if(c==null)throw new IllegalArgumentException("missing selected F055 Thread Guard");
         return bind(Skill.CORRECTED_THREAD_GUARD,s,w,a,c::boundTo,(cue,p,t)->{
@@ -1007,6 +1017,7 @@ final class PrivateNativeCombatInputGate {
       var owned=NativeRootBondEligibility.candidateOnly(true,s,roots,admission);var gate=new PrivateNativeCombatInputGate(s,w,a,owned,authority,NativeEarnedTalentLedger.candidateProfileOnly(false,null,null,null,null),admission);gate.corrected=new CorrectedRootBondEligibility(s,w,a,owned,RootBondPolicy.readExact(roots),bond);return gate;
     }
     private CorrectedNativeCombatValueAuthority values;
+    boolean fieldV2(int t){return corrected!=null&&live(t)&&values!=null&&values.fieldV2();}
     boolean bindBase(CorrectedCombatBaseCurve base,int t){if(corrected==null||!live(t)||values!=null||base==null)return false;values=new CorrectedNativeCombatValueAuthority(this,base);return true;}
     boolean retainedBase(CorrectedNativeCombatValueAuthority candidate){return candidate!=null&&values==candidate&&!retired;}
     /** Actual typed source callers may use these exact gear-neutral B/H witnesses during a dispatched phase only. */
@@ -1018,6 +1029,7 @@ final class PrivateNativeCombatInputGate {
         if(values==null||!classDispatchWitness(cue,skill,phase,t))return null;var c=classScope(t);return c==null?null:values.current(cue,c.talents,null,null,t);
     }
     void retireBase(Object cue){if(values!=null)values.retire(cue);}
+    Scope selectedScopeRead(int t){if(corrected==null||!live(t))return null;var a=authority.current(server,world,actor,t);var v=selectedBond(t);return a!=null&&v!=null&&v.matches(a,t)&&authority.exclusiveGate(a,gateIdentity,t)?a:null;}
     RootBondPolicy.Read selectionOwned(UUID specimen,int t){return corrected==null||!live(t)?null:ownership.correctedOwned(world,actor,t,specimen);}
     CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
     int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}

@@ -117,7 +117,7 @@ public final class CorrectedNativeOwnerFence {
   var q=exact(raw,seal);return q!=null&&"STARTED".equals(q.phase())&&q.plan().equals(plan)&&reservedExact(p,plan)&&advance(raw,seal);
  }
  public synchronized boolean advance(byte[] raw,byte[] seal){
-  var q=exact(raw,seal);if(q==null||!"STARTED".equals(q.phase()))return false;var e=locks.get(q.plan().owner());
+  var q=exact(raw,seal);if(q==null||!"STARTED".equals(q.phase())||!host.durableRecovered(q))return false;var e=locks.get(q.plan().owner());
   if(e==null||e.phase!=Phase.RESERVED||!e.plan.equals(q.plan())||world.method_8510()<q.tick()||world.method_8510()>q.plan().expires()||!actor(e.player,e.plan,e.session,e.connection))return false;
   e.phase=Phase.STARTED;return true;
  }
@@ -148,7 +148,7 @@ public final class CorrectedNativeOwnerFence {
  }
  public synchronized WriteToken claim(class_3222 p,String lane,UUID nonce,String intentSha){
   if(!current()||p==null||lane==null||nonce==null||!CorrectedOwnerPermit.hash(intentSha))return null;var e=locks.get(p.method_5667());
-  if(e==null||e.phase!=Phase.STARTED||e.used||!e.plan.lane().equals(lane)||!e.plan.nonce().equals(nonce)||!e.plan.intent().equals(intentSha)||e.player!=p||!actor(p,e.plan,e.session,e.connection))return null;
+  if(e==null||e.phase!=Phase.STARTED||e.used||world.method_8510()<e.plan.observed()||world.method_8510()>e.plan.expires()||!e.plan.lane().equals(lane)||!e.plan.nonce().equals(nonce)||!e.plan.intent().equals(intentSha)||e.player!=p||!actor(p,e.plan,e.session,e.connection))return null;
   e.used=true;return new WriteToken(this,e);
  }
  /** Worker-safe; never touches a native object from background thread. */

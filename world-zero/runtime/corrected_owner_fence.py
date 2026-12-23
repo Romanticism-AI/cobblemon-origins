@@ -68,6 +68,17 @@ class CorrectedOwnerFenceJournal:
                     started INTEGER,receipt BLOB,tag BLOB,receipt_sha TEXT UNIQUE)""")
                 self.db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS owner_single_open ON owner_operation(owner)
                     WHERE state IN ('reserved','started','quarantined')""")
+                # New independently checked read-only runtime cache authority.
+                # Existing unsigned historical rows cannot be silently blessed.
+                self.db.execute("""CREATE TABLE IF NOT EXISTS owner_cache_state(
+                    nonce TEXT PRIMARY KEY,state TEXT NOT NULL,row_sha TEXT NOT NULL,tag BLOB NOT NULL)""")
+                self.db.execute("""CREATE TABLE IF NOT EXISTS owner_cache_open_head(
+                    singleton INTEGER PRIMARY KEY CHECK(singleton=1),roster BLOB NOT NULL,tag BLOB NOT NULL)""")
+                # Fresh empty/open-free journal only. Do not bless unsigned
+                # active history or recreate a missing head with known rows.
+                head=self.db.execute("SELECT 1 FROM owner_cache_open_head").fetchone()
+                if head is None and not self.db.execute("SELECT 1 FROM owner_operation WHERE state IN ('reserved','started','quarantined')").fetchone() and not self.db.execute("SELECT 1 FROM owner_cache_state").fetchone():
+                    self._cache_head_write()
                 self.db.execute("""CREATE TABLE IF NOT EXISTS owner_death_hold(
                     nonce TEXT PRIMARY KEY,owner TEXT NOT NULL,session TEXT NOT NULL,revision INTEGER NOT NULL,observed INTEGER NOT NULL,
                     phase TEXT NOT NULL CHECK(phase IN ('held','quarantined','settled')),
@@ -97,6 +108,34 @@ class CorrectedOwnerFenceJournal:
         row=self.db.execute("SELECT plan,state,started,receipt,tag FROM owner_operation WHERE nonce=?",(p.nonce,)).fetchone()
         need(row is not None and row[0]==canonical(p.body()),"unrecognized or changed owner operation")
         return row
+    def _cache_row(self,p):
+        row=self.db.execute("SELECT nonce,owner,lane,revision,plan,state,started,receipt,tag,receipt_sha FROM owner_operation WHERE nonce=?",(p.nonce,)).fetchone()
+        need(row is not None and row[:5]==(p.nonce,p.owner,p.lane,p.revision,canonical(p.body())),"changed cache source row")
+        data=canonical([v.hex() if type(v) is bytes else v for v in row])
+        return row[5],sha256(data).hexdigest()
+    def _cache_roster(self):
+        rows=self.db.execute("SELECT nonce,state,row_sha FROM owner_cache_state WHERE state IN ('reserved','started','quarantined') ORDER BY nonce").fetchall()
+        return canonical(rows)
+    def _cache_head_write(self):
+        roster=self._cache_roster()
+        tag=digest(self._coordinator,DOMAIN+b"CACHE-OPEN-HEAD\0"+roster,"sha256")
+        self.db.execute("INSERT INTO owner_cache_open_head VALUES(1,?,?) ON CONFLICT(singleton) DO UPDATE SET roster=excluded.roster,tag=excluded.tag",(roster,tag))
+    def _cache_head_verify(self):
+        old=self.db.execute("SELECT roster,tag FROM owner_cache_open_head WHERE singleton=1").fetchone()
+        roster=self._cache_roster()
+        tag=digest(self._coordinator,DOMAIN+b"CACHE-OPEN-HEAD\0"+roster,"sha256")
+        need(old is not None and old[0]==roster and type(old[1]) is bytes and compare_digest(old[1],tag),"missing/changed open owner roster head")
+    def _cache_write(self,p):
+        state,identity=self._cache_row(p)
+        tag=digest(self._coordinator,DOMAIN+b"CACHE-STATE\0"+canonical([p.nonce,state,identity]),"sha256")
+        self.db.execute("INSERT INTO owner_cache_state VALUES(?,?,?,?) ON CONFLICT(nonce) DO UPDATE SET state=excluded.state,row_sha=excluded.row_sha,tag=excluded.tag",(p.nonce,state,identity,tag))
+        self._cache_head_write()
+    def _cache_verify(self,p):
+        self._cache_head_verify()
+        state,identity=self._cache_row(p)
+        row=self.db.execute("SELECT state,row_sha,tag FROM owner_cache_state WHERE nonce=?",(p.nonce,)).fetchone()
+        tag=digest(self._coordinator,DOMAIN+b"CACHE-STATE\0"+canonical([p.nonce,state,identity]),"sha256")
+        need(row is not None and row[:2]==(state,identity) and type(row[2]) is bytes and compare_digest(row[2],tag),"missing/changed independently recorded owner cache state")
     def _fresh(self,p,now):
         need(tick(now) and p.observed<=now<=p.expires,"unstarted intent expired")
         a=self.host.current_authenticated(p,now);need(a is True and self.host.current_authenticated(p,now) is True,"native owner/session not current")
@@ -109,6 +148,7 @@ class CorrectedOwnerFenceJournal:
         need(uid(owner),"invalid death hold owner")
         return self.db.execute("SELECT 1 FROM owner_death_hold WHERE owner=? AND phase IN ('held','quarantined')",(owner,)).fetchone() is not None
     def _reserve(self,p,now):
+        self._cache_head_verify()
         self._fresh(p,now)
         need(not self.death_held(p.owner),"unresolved native death custody")
         need(self.db.execute("SELECT 1 FROM owner_operation WHERE nonce=?",(p.nonce,)).fetchone() is None and self.db.execute("SELECT 1 FROM owner_death_hold WHERE nonce=?",(p.nonce,)).fetchone() is None,"nonce already consumed")
@@ -118,6 +158,7 @@ class CorrectedOwnerFenceJournal:
             need(p.revision==1,"first shared owner revision must be one");self.db.execute("INSERT INTO owner_head VALUES(?,0,0)",(p.owner,))
         else:need(old[0]<MAX and p.revision==old[0]+1 and p.observed>=old[1],"old owner revision or saved tick")
         self.db.execute("INSERT INTO owner_operation VALUES(?,?,?,?,?,'reserved',NULL,NULL,NULL,NULL)",(p.nonce,p.owner,p.lane,p.revision,canonical(p.body())))
+        self._cache_write(p)
         return self._permit(p,"RESERVED",now)
     def reserve(self,p,tag,now):
         self._auth(p,tag);need(p.lane not in PAIR_LANES,"two-owner operation requires paired lock")
@@ -131,9 +172,11 @@ class CorrectedOwnerFenceJournal:
         with self.txn():return self._reserve(a,now),self._reserve(b,now)
     def _start(self,p,now):
         need(self._row(p)[1]=="reserved","owner operation already dispatched")
+        self._cache_verify(p)
         self._fresh(p,now)
         need(self.host.exclusive_native_freeze(p,now) is True and self.host.exclusive_native_freeze(p,now) is True,"native freeze is not installed")
         self.db.execute("UPDATE owner_operation SET state='started',started=? WHERE nonce=?",(now,p.nonce))
+        self._cache_write(p)
         return self._permit(p,"STARTED",now)
     def start(self,p,tag,now):
         self._auth(p,tag);need(p.lane not in PAIR_LANES,"two-owner operation requires paired start")
@@ -144,12 +187,16 @@ class CorrectedOwnerFenceJournal:
     def quarantine(self,p):
         with self.txn():
             st=self._row(p)[1];need(st in ("started","quarantined"),"no dispatched owner operation")
+            self._cache_verify(p)
             self.db.execute("UPDATE owner_operation SET state='quarantined' WHERE nonce=?",(p.nonce,))
+            self._cache_write(p)
     def _expire(self,p,now):
         row=self._row(p)
         if row[1]!="reserved" or not tick(now) or now<=p.expires:return False
         need(self.host.no_native_dispatch(p) is True and self.host.no_native_dispatch(p) is True,"unstarted state not independently proved")
+        self._cache_verify(p)
         self.db.execute("UPDATE owner_operation SET state='expired' WHERE nonce=?",(p.nonce,))
+        self._cache_write(p)
         return True
     def expire(self,p,now):
         self._scope(p);need(p.lane not in PAIR_LANES,"paired expiry required")
@@ -167,6 +214,7 @@ class CorrectedOwnerFenceJournal:
         return raw
     def _settle(self,s,tag,raw):
         p=s.plan;row=self._row(p)
+        self._cache_verify(p)
         if row[1]=="settled":
             need(row[3:]==(raw,tag),"different repeated settlement");return "replay"
         need(row[1] in ("started","quarantined") and tick(row[2]) and s.settled_tick>=row[2],"not exact dispatched native generation")
@@ -175,6 +223,7 @@ class CorrectedOwnerFenceJournal:
         need(old is not None and old[0]+1==p.revision and old[1]<=s.settled_tick,"wrong owner revision")
         need(self.db.execute("SELECT 1 FROM owner_operation WHERE receipt_sha=?",(s.receipt,)).fetchone() is None,"native receipt already used")
         self.db.execute("UPDATE owner_operation SET state='settled',receipt=?,tag=?,receipt_sha=? WHERE nonce=?",(raw,tag,s.receipt,p.nonce))
+        self._cache_write(p)
         self.db.execute("UPDATE owner_head SET revision=?,tick=? WHERE owner=?",(p.revision,s.settled_tick,p.owner))
         return "settled"
     def settle(self,s,tag):

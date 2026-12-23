@@ -92,6 +92,18 @@ class CorrectedTalentBridge:
                 need(self.db.execute("UPDATE corrected_talent_order_v1 SET state='STARTED' WHERE nonce=? AND state='RESERVED'",(p.nonce,)).rowcount==1,'talent STARTED race')
         except BaseException:self.shared.quarantine(p);raise
         return permit
+    def expire(self,p,m,now):
+        self._scope(p,m)
+        row=self.db.execute("SELECT state,plan FROM corrected_talent_order_v1 WHERE nonce=?",(p.nonce,)).fetchone()
+        old=self.shared.release_permit(p)
+        if old is None:
+            need(row==('RESERVED',canonical(m)) and self.shared.expire(p,now),'native unstarted expiry unproven')
+            old=self.shared.release_permit(p)
+        need(old is not None and strict(old.payload)['phase']=='EXPIRED','not a durably expired talent')
+        with self.txn():
+            if row is not None:need(row==('RESERVED',canonical(m)) and self.db.execute("DELETE FROM corrected_talent_order_v1 WHERE nonce=? AND state='RESERVED'",(p.nonce,)).rowcount==1,'changed expired talent row')
+        return old
+
     def _native(self,p,raw,tag):
         b=strict(raw);m=dict(b);file=m.pop('nativeFileSha',None);committed=m.pop('committedTick',None);self._scope(p,m)
         need(tick(committed) and m['tick']<=committed<=min(m['tick']+40,p.expires) and sh(file) and type(tag) is bytes and len(tag)==32 and compare_digest(tag,digest(self.native_key,NATIVE_DOMAIN+raw,'sha256')),'unverified exact same-file talent receipt')
@@ -137,13 +149,13 @@ class CorrectedTalentBridge:
         v=strict(profile);scope=v.get('scope')
         need(type(profile_tag) is bytes and len(profile_tag)==32 and compare_digest(profile_tag,digest(self.profile_key,canonical(['ORIGINS-STAGE33-CURRENT-CHARACTER-PROFILE-V1',v]),'sha256')) and type(scope) is dict and
              set(v)=={'scope','actor','session','realm','role','characterLevel','xp','profileRevision','phase','observed','nativeProfileSha','playerFileSha'} and set(scope)=={'deployment','world','archive','policy','stage','packset','geometryBasis','pairSelection','soloSelection'} and scope.get('policy')==POLICY and (scope['geometryBasis'],scope['pairSelection'],scope['soloSelection'])==(GEOMETRY_BASIS,PAIR,SOLO) and scope.get('stage')==STAGE and scope.get('archive')==GEOMETRY and scope.get('packset')==PACKSET and scope.get('world')==UUID(self.shared.world).hex and scope.get('deployment')==UUID(self.shared.deployment).hex and v.get('phase') in ('HUNT_XP','DUNGEON_REWARD','SCOPE_MIGRATION') and
-             type(v.get('role')) is int and 1<=v['role']<=6 and type(v.get('characterLevel')) is int and 3<=v['characterLevel']<=10 and type(v.get('xp')) is int and 3<=v['xp']<=45 and v['characterLevel']==sum(v['xp']>=t for t in XP) and sh(v.get('nativeProfileSha')) and sh(v.get('playerFileSha')) and v.get('realm') in ('Articuno','Zapdos','Moltres') and tick(v.get('profileRevision')) and v['profileRevision']>0 and v.get('observed')==now and self.host.current_selected_profile_matches(v) is True,'exact current corrected selected profile')
+             type(v.get('role')) is int and 1<=v['role']<=6 and type(v.get('characterLevel')) is int and 3<=v['characterLevel']<=10 and type(v.get('xp')) is int and 3<=v['xp']<=45 and v['characterLevel']==sum(v['xp']>=t for t in XP) and sh(v.get('nativeProfileSha')) and sh(v.get('playerFileSha')) and v.get('realm') in ('Articuno','Zapdos','Moltres') and tick(v.get('profileRevision')) and v['profileRevision']>0 and tick(v.get('observed')) and tick(now) and v['observed']<=now<=v['observed']+20 and self.host.current_selected_profile_matches(v) is True,'exact current corrected selected profile')
         owner=str(UUID(hex=v['actor']));session=str(UUID(hex=v['session']));current=self.current_settled(owner)
         rev=0;mark='none';file='none';receipt='none'
         if current is not None:
             m,s=current
-            need(m['role']==v['role'] and m['profileRevision']<=v['profileRevision'] and m['xp']<=v['xp'] and m['tick']<=now and vec(m['after'],v['characterLevel']),'changed corrected current earned identity')
+            need(m['role']==v['role'] and m['profileRevision']<=v['profileRevision'] and m['xp']<=v['xp'] and m['tick']<=s.settled_tick<=v['observed'] and vec(m['after'],v['characterLevel']),'changed corrected current earned identity')
             rev=m['revision'];mark=self.intent(m);file=s.native_file;receipt=s.receipt
         need(self.host.actual_corrected_talent_marker_observed(v,mark) is True and self.shared.outstanding(owner) is None and self.current_settled(owner)==current and self.host.current_selected_profile_matches(v) is True and self.host.actual_corrected_talent_marker_observed(v,mark) is True,'actual current marker or profile changed')
-        claim=dict(owner=owner,session=session,world=self.shared.world,deployment=self.shared.deployment,stage=STAGE,geometry=GEOMETRY,packset=PACKSET,profileSha=v['nativeProfileSha'],profileRevision=v['profileRevision'],role=v['role'],level=v['characterLevel'],observed=now,markerSha=mark,talentRevision=rev,nativeFileSha=file,commonReceiptSha=receipt)
-        raw=canonical(claim);return claim,digest(proof_key,b'origins/corrected-woodland-current-nine-talent/1\0'+raw,'sha256')
+        claim=dict(owner=owner,session=session,world=self.shared.world,deployment=self.shared.deployment,stage=STAGE,geometry=GEOMETRY,packset=PACKSET,profileSha=v['nativeProfileSha'],profileRevision=v['profileRevision'],role=v['role'],level=v['characterLevel'],observed=v['observed'],markerSha=mark,talentRevision=rev,nativeFileSha=file,commonReceiptSha=receipt)
+        raw=canonical(claim);return claim,digest(proof_key,b'origins/corrected-woodland-current-nine-talent/2\0'+raw,'sha256')
