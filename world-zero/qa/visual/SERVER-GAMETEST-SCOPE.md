@@ -29,3 +29,32 @@ legitimately authorized client and ordinary connection.
 
 The new CI check is compile/ABI inspection only; no GameTest execution,
 server start, new EULA or native authentication is claimed.
+
+## Actual native smoke test (2026-12-23)
+
+The pinned production API aggregate excludes its test module; the matching
+official Maven compile dependency is `fabric-gametest-api-v1:2.0.6+6fc22b9919`.
+The separate test-only module was verified against its published SHA-256.
+The test runner creates a fresh isolated world, launches the official Fabric
+GameTest mode with Cobblemon, requires both JUnit XML cases and a successful
+process exit, and never mounts the production ORIGINS composition. The test
+module uses no native account or mock authenticated player.
+
+Actual V2 execution verified the native sanctuary floor/headroom fixture,
+real stock item registration, the loaded red-Apricorn+copper recipe producing
+four Poké Balls and refusing a missing copper input, and actual stock
+Swinub/Spearow/Numel insertion, four-tick existence/association, and native
+entity NBT reload into a detached same-identity object without inserting a
+duplicate. Two required GameTests ran and passed; they do not prove the MMO's
+authenticated profession, capture, battle, or reward paths.
+
+Run using the pinned official input set:
+
+```sh
+python3 -B world-zero/qa/native/gametest/run_native_gametest.py EXACT_INPUTS NEW_TEST_OUTPUT
+```
+
+GitHub Actions workflow `origins-native-gametest.yml` runs this isolated
+lane and uploads its XML/log/receipt, without publishing any production save
+or activating the candidate. Official module:
+https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-gametest-api-v1/2.0.6%2B6fc22b9919/
