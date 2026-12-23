@@ -22,7 +22,7 @@ import net.minecraft.class_9015;
 final class CorrectedCookPaidWriter{
  private static final String ACTIVE_RUNTIME=null;
  private CorrectedProfessionEconomyUnit.Seat composition;
- record Ticket(CorrectedCookPaidReceipt.Mark mark,List<WorkshopNativeProjection.Cell> before,CorrectedCookPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread){Ticket{before=Collections.unmodifiableList(new ArrayList<>(before));}}
+ record Ticket(CorrectedCookPaidReceipt.Mark mark,List<WorkshopNativeProjection.Cell> before,CorrectedCookPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread,CorrectedProfessionNativeTransport.CookWitness witness){Ticket{before=Collections.unmodifiableList(new ArrayList<>(before));}Ticket(CorrectedCookPaidReceipt.Mark mark,List<WorkshopNativeProjection.Cell> before,CorrectedCookPaidReceipt.Mark prior,Path directory,class_7225.class_7874 registry,Thread nativeThread){this(mark,before,prior,directory,registry,nativeThread,null);}}
  interface Host{
   String independentlyActivatedRuntime(class_3218 w,class_3222 p);
   /** Native independently authenticated current earned ingredient custody, source and fresh trigger/court/leave-count; one shared COOK STARTED exact plan. */

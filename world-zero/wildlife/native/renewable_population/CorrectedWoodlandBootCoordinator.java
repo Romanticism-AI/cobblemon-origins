@@ -15,7 +15,7 @@ import origins.qa.lifecycle.CorrectedNativeOwnerFence;
  * off-thread authorization -> whole-composition activation coordinator.
  * No entrypoint, no default signer, no fabricated unit or account. */
 public final class CorrectedWoodlandBootCoordinator implements AutoCloseable{
- public enum State{OFF,PREPARED,WAITING_INDEPENDENT_BINDING,WAITING_NATIVE_UNITS,ACTIVE,RETIRED}
+ public enum State{OFF,PREPARED,WAITING_INDEPENDENT_BINDING,WAITING_NATIVE_UNITS,WAITING_NATIVE_BOOTSTRAP,ACTIVE,RETIRED}
  public record Request(CorrectedNativeOwnerFence.Scope scope,UUID boot,String permitSha,String markerSha,String stableLoadedIdentity,Map<CorrectedWoodlandRuntimeComposition.Kind,String> adapters){
   public Request{adapters=Map.copyOf(adapters);}
  }
@@ -41,6 +41,11 @@ public final class CorrectedWoodlandBootCoordinator implements AutoCloseable{
   default boolean failed(Request request){return false;}
   default boolean prepareFenceUnits(Request request,CorrectedNativeOwnerFence fence){return false;}
   default boolean fenceUnitsReady(Request request){return false;}
+  /** Native read-only actual stage/clock witnesses may have to be emitted
+   * before private workers can publish their first independently signed frame. */
+  default boolean beginNativeBootstrap(MinecraftServer s,class_3218 w,Request request,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence){return false;}
+  default boolean nativeBootstrapReady(MinecraftServer s,class_3218 w,Request request){return false;}
+
   default void retired(Request request){}
   String trustedOperatorReviewerPin(Request request);
   String trustedFenceActivationPin(Request request);
@@ -98,14 +103,16 @@ public final class CorrectedWoodlandBootCoordinator implements AutoCloseable{
  private void tick(MinecraftServer s){
   if(s!=server)return;
   if(state==State.ACTIVE){if(active==null||!active.liveOnNativeThread())close();return;}
-  if(state!=State.WAITING_INDEPENDENT_BINDING&&state!=State.WAITING_NATIVE_UNITS)return;
+  if(state!=State.WAITING_INDEPENDENT_BINDING&&state!=State.WAITING_NATIVE_UNITS&&state!=State.WAITING_NATIVE_BOOTSTRAP)return;
   try{
    if(!s.method_18854()||s.method_3788()!=0||!permit.current()||!FiftyRegionalAdmission.runtime(s,world)||!Full43NativeInventory.currentWoodlandRuntimeReadOnly(s,world,files,permit)){close();return;}
    if(hosts.failed(request)){close();return;}
-   if(state==State.WAITING_NATIVE_UNITS){
+   if(state==State.WAITING_NATIVE_UNITS||state==State.WAITING_NATIVE_BOOTSTRAP){
     var fence=preparedFence;var op=preparedOperator;var ac=preparedActivation;
     if(fence==null||op==null||ac==null||!fence.accepts(s,request.scope())||Instant.now().getEpochSecond()>ac.expires()||!op.exactActive(s,world,request.scope(),adapters,request.stableLoadedIdentity())){close();return;}
     if(!hosts.fenceUnitsReady(request))return;
+    if(state==State.WAITING_NATIVE_UNITS){if(!hosts.beginNativeBootstrap(s,world,request,permit,files,code,fence)){close();return;}state=State.WAITING_NATIVE_BOOTSTRAP;return;}
+    if(!hosts.nativeBootstrapReady(s,world,request))return;
     var units=hosts.units(s,world,request,permit,files,code,fence);
     var runtime=CorrectedWoodlandRuntimeComposition.install(true,s,world,permit,files,code,fence,op,units,ac.signature(),ac.publicDer(),ac.issued(),ac.expires());
     if(runtime==null){close();return;}active=runtime;state=State.ACTIVE;return;

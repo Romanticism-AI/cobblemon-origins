@@ -1,0 +1,25 @@
+{
+  "status": "OFF",
+  "source": "actual native server saved world tick + current authenticated native actor/session roster captured on native server thread, immutable private signed publication on explicitly bound executor",
+  "scope": "exact stage/geometry/packset/world/deployment/runtime/boot; separate HMAC; no owner operation grant",
+  "worker": "explicit RuntimeViews.step_clock reads private signed frame, verifies canonical exact HMAC/roster/monotonic SQLite cursor, then drains and publishes independently scoped custody caches; duplicate unchanged clock does not drain twice",
+  "validation": [
+    "native strict compilation",
+    "detached native builder\u2192actual Python V2 worker exact crosswire",
+    "clock-configured direct supplied tick/roster refused",
+    "same-sequence changed signed actor roster refused",
+    "backward clock refused",
+    "owner/session alias refused",
+    "persistent cursor re-open no-op",
+    "private file mode and previous HMAC verified on native publisher"
+  ],
+  "proofs": {
+    "profession-clock.native": "d38edff316c6086b0d87ae137cafbc1ebe968db13ae57b3c7e1361b2b4c38251",
+    "profession-clock-crosswire.log": "b8f0804467d86c281fb31be9f2379afa1984583e8862866fa0c23d07a559f48d",
+    "profession-clock-test.log": "121d75ba18f4644731b57f43feb275d0066789460e9953d93a1c03b2d1b70d0c"
+  },
+  "limitations": [
+    "no authenticated real client or production native clock run",
+    "root deployment must explicitly provision distinct approved clock key and actual unit binding"
+  ]
+}

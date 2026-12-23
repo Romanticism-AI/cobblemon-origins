@@ -1,0 +1,46 @@
+{
+  "actualNativeSeparateFixture": {
+    "alpha": 15,
+    "exactNativeNonwalkingMagnemiteSupportedHover": 2,
+    "groundedByActualCollision": 22,
+    "nativeDamageDenied": 24,
+    "persistentGuardMarkers": 24,
+    "receiptSha256": "99bd480d375bcbea60f41c16f1a86e9cc3e8812ee1fd9657eacb946a1eb36643",
+    "siteCases": 9,
+    "specimens": 24,
+    "stockOrphanNBTReMaterialized": 24,
+    "support": 9,
+    "unmarkedStockControlUnaffected": true
+  },
+  "detachedInputs": "PASS exact 90 roots, 6 independent key pins/defensive copy, actual full 44-file core+43 provider directory accepted, provider-only denied",
+  "fixes": [
+    "actual dormant canonical core plus 43 exact provider files required; prior count=43 rejected real installed directory",
+    "MoveTemplate.getPp() base not fully raised getMaxPp()=8/5; actual stock Move.currentPp/maxPp still exact",
+    "NoAI stationary specimens initially do not establish onGround; exact one-shot stock downward collision only at independently scheduled future battle due, body remains unchanged",
+    "Only exact native Fulgar alpha L7 and Thunderhead support L6 Magnemite species are flying/nonwalking; native supported hover remains ungrounded, no generalized airborne exception",
+    "deferred concrete same server/world/fence character identity-only read; actual current earned/PAID proof and actual native slot-one owned canonical root required",
+    "persistent guardian marker, actual native direct field damage and unsolicited challenge target guards; programmatic selected stock battle path separate and unchanged"
+  ],
+  "limitations": [
+    "actual current world clock/boot worker poll still must be externally mounted",
+    "no independent online guardian failure-retirement native flush/absence path assembled; unresolved seats intentionally stay held",
+    "no authenticated player/battle victory or actual world spawn claimed"
+  ],
+  "sources": {
+    "encounters/stage33-linked-root-identity.json": "16e482d7599d200d833eb8bb106f7c49d66bfffe6b1ac1546b30923b9f0ef91c",
+    "wildlife/native/GuardianSelectedBattleSession.java": "ae6e222dabfe8eeae1040ac03f9f645a6e3aa7663a16d23d14b999039cfbf437",
+    "wildlife/native/GuardianSelectedNativeGuard.java": "8d7823fe31dbd97fe582580c2cbec22011ee9e54edeb0076a88f059ece53c93d",
+    "wildlife/native/GuardianSelectedRuntimeBridge.java": "fd95b753503ac9d19b956ddb9e3e071ab62f69836f6e8a5f9b634ee233e0aeec",
+    "wildlife/native/GuardianSelectedSpawnHost.java": "9c4e7af53a3e2e87dcb0a807af3e60e7acd9b778f2154cec09f01c6d6ee458d9",
+    "wildlife/native/GuardianSelectedSpecimenFactory.java": "43b7ee853f744778996d8c169e06fb166fff7102b4b081a2723aca1498327afe",
+    "wildlife/native/Stage33SurveyProgressWitness.java": "b1cd456781fdd10e560becd54afbb8c88d1e089cfcc16598985ca9b15024cc1c",
+    "wildlife/native/renewable_population/CorrectedGuardianSurveyHost.java": "a0e10db28175542c832ae2769ac83ac847f5429e1b0a3d96b51788885e4ce0e6",
+    "wildlife/native/renewable_population/CorrectedPartyDungeonCompositionUnit.java": "b677de43235756f6a226a807ce66b3b5087508b298db2ab717c06d4369eb1348",
+    "wildlife/native/renewable_population/CorrectedPartyDungeonFactory.java": "b9ed42db33fb6202b660f2bd54144bc72551029ca23cc6bc9f5aa1ed5ddec220",
+    "wildlife/native/renewable_population/CorrectedPartyDungeonFactoryTest.java": "9631a7925cf0474132b251c29060fe547e5d51db44b19f8e6d5e86eaa831633e",
+    "wildlife/native/renewable_population/mixin/GuardianSelectedChallengeGuardMixin.java": "4faf59552767050f9e5dafdb0f53485c922e1d64d73e67569d1ab3025d706fd7",
+    "wildlife/native/renewable_population/mixin/GuardianSelectedDamageGuardMixin.java": "4a7a85a2367bdd1fe3734d6118ea950e42cbdeb27f7791ce60a5aa2498e2ac3f"
+  },
+  "status": "OFF candidate; no actual authenticated dungeon/stock battle/clear/reward",
+  "strictNativeJdk21Compile": "PASS actual pinned Minecraft/Cobblemon classes"
+}

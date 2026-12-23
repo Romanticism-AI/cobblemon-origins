@@ -95,12 +95,15 @@ SURVEY='ORIGINS-STAGE33-CORRECTED-GUARDIAN-SURVEY-V1'
 DOMAINS={SURVEY:'survey',PARTS['prepared']:'spawn',PARTS['bound']:'spawn',TERMINAL:'terminal',EGG:'completion',RETURN:'completion'}
 from selected_ordinary_terminal_ingress import TerminalFileWorker
 class GuardianFileWorker(TerminalFileWorker):
-    def __init__(self,worker,root,*,explicit=False):
+    def __init__(self,worker,root,*,faction=None,explicit=False):
         import os,stat
         from pathlib import Path
         need(explicit is True and type(worker) is SelectedGuardianWorker and isinstance(root,Path) and root==root.resolve(strict=True),'explicit guardian lifecycle private source')
         st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.getuid(),'private guardian transport')
-        self.worker,self.root=worker,root;self.identity=(st.st_dev,st.st_ino,st.st_uid)
+        if faction is not None:
+            from selected_faction_worker import SelectedFactionWorker
+            need(type(faction) is SelectedFactionWorker and faction.j is worker.j,'exact same selected faction admission journal')
+        self.worker,self.root,self.faction=worker,root,faction;self.identity=(st.st_dev,st.st_ino,st.st_uid)
     def _read(self,path):
         import os,stat
         self._current();need(path.parent==self.root,'exact guardian source path')
@@ -120,7 +123,9 @@ class GuardianFileWorker(TerminalFileWorker):
         v=_signed_large(raw,tag,self.worker.j.keys[DOMAINS[domain]],domain) if domain==TERMINAL else signed(raw,tag,self.worker.j.keys[DOMAINS[domain]],domain)
         payload=None;kind='accepted';w=self.worker
         if domain==SURVEY:
-            p,pt=w.accept_survey(raw,tag,now);payload=dict(raw=p.hex(),tag=pt);kind='permit'
+            p,pt=w.accept_survey(raw,tag,now)
+            if self.faction is not None:self.faction.bind_admitted(v['run'],now)
+            payload=dict(raw=p.hex(),tag=pt);kind='permit'
         elif domain in (PARTS['prepared'],PARTS['bound']):
             insertion=domain==PARTS['prepared'];phase='insertion' if insertion else 'battle';run=(w.accept_prepared if insertion else w.accept_bound)(raw,tag,now)
             with w.j.txn():

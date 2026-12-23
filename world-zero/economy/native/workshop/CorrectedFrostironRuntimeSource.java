@@ -48,7 +48,7 @@ final class CorrectedFrostironRuntimeSource implements CorrectedFrostironNativeO
  }
  @Override public CorrectedFrostironNativeObserver.CommercialSeat exactCommercialSeat(class_3218 w,class_3222 p,class_8150 m,String action,int grade){
   if(w!=world||p==null||fence.frozen(p.method_5667()))return null;
-  try{var prof=fresh(p);var rank=cache.owner(p.method_5667(),w.method_8510());if(prof==null||rank==null||rank.qualification().size()!=3||rank.miner()<96||(!action.equals("issue")&&!action.equals("harvest")&&rank.smith()<40))return null;
+  try{retained.entrySet().removeIf(e->!fence.frozen(e.getKey())&&w.method_8510()>=e.getValue().tick()&&w.method_8510()-e.getValue().tick()>60);issueSerial.keySet().removeIf(id->!fence.frozen(id)&&!retained.containsKey(id));var prof=fresh(p);var rank=cache.owner(p.method_5667(),w.method_8510());if(prof==null||rank==null||rank.qualification().size()!=3||rank.miner()<96||(!action.equals("issue")&&!action.equals("harvest")&&rank.smith()<40))return null;
    if("harvest".equals(action)){var mark=marker(m,w.method_8510());if(mark==null||!"FROSTIRON_COMMERCIAL".equals(mark.seat().kind()))return null;}else if(m!=null)return null;
    UUID serial=rank.serial();if("issue".equals(action)){if(serial!=null||issueSerial.size()>=64&&!issueSerial.containsKey(p.method_5667()))return null;serial=issueSerial.computeIfAbsent(p.method_5667(),ignored->UUID.randomUUID());}else if(serial==null)return null;else issueSerial.remove(p.method_5667());
    var c=common(p,m,prof);if(c==null)return null;var seat=new CorrectedFrostironNativeObserver.CommercialSeat(c,serial,action,grade,rank.miner(),rank.smith(),rank.qualification(),authority(c,prof,rank,action,grade,serial));

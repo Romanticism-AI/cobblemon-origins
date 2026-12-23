@@ -26,6 +26,7 @@ public final class CorrectedOriginFactory {
   public CorrectedOriginCompositionUnit unit(){return unit;}public CorrectedOriginPrivateAdmission admission(){return admission;}
   /** Explicit main-thread pre-composition native saved clock seed. No actor or gate. */
   public boolean bootstrapClock(){return ack.clock();}
+  public boolean bootstrapReady(long now){return control.ready(now);}
   public boolean guardianRoom(CorrectedOriginPrivateAdmission.GuardianRoomSource rooms){return admission.configureGuardianRoom(rooms);}
   /** Explicit off-thread transport pass. No native world mutation here. */
   public int workerPass(Path receipts,Path frame,Path actualWorld)throws Exception{int n=admission.drain(receipts);control.refresh(frame,actualWorld);return n;}

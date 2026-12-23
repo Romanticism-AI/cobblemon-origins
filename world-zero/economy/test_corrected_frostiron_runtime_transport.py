@@ -87,6 +87,10 @@ class Test(unittest.TestCase):
    with tempfile.TemporaryDirectory() as private:
     path=Path(private)/'frostiron-runtime.cache'
     self.assertEqual(commercial_publish(path,cj,boot,'a'*64,1,35000,[owner],b'Z'*32),len(raw));self.assertEqual(path.read_bytes(),tag+raw);self.assertEqual(path.stat().st_mode&0o777,0o600)
+   from corrected_profession_runtime_views import RuntimeViews
+   private=Path(d)/'actual-spool-views';private.mkdir(mode=0o700);views=RuntimeViews(Spool(private,worker),'a'*64,b'X'*32,commercial_key=b'Z'*32)
+   self.assertEqual([(a,b,c) for a,b,c,_ in views.step(35000,[owner])[1]],[('starter-custody.cache','published',1),('frostiron-runtime.cache','published',1)])
+   self.assertEqual([(a,b,c) for a,b,c,_ in views.publish(35001,[owner])],[('starter-custody.cache','published',2),('frostiron-runtime.cache','published',2)])
    out=os.getenv('ORIGINS_COMMERCIAL_TRANSPORT_FIXTURE')
    if out:Path(out).write_bytes(canonical(native_cases))
    cache=os.getenv('ORIGINS_COMMERCIAL_RUNTIME_CACHE_FIXTURE')

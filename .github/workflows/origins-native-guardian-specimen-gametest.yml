@@ -1,0 +1,51 @@
+name: ORIGINS native selected guardian specimen GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianSpecimenGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_specimen_gametest.py'
+      - 'world-zero/wildlife/native/GuardianSelectedSpecimenFactory.java'
+      - 'world-zero/wildlife/native/GuardianSelectedNativeGuard.java'
+      - 'world-zero/wildlife/native/renewable_population/mixin/GuardianSelected*GuardMixin.java'
+      - 'world-zero/wildlife/native/GuardianLoadoutObservation.java'
+      - 'world-zero/wildlife/native/guardian_generated/GuardianLoadoutSpec.java'
+      - 'world-zero/encounters/native_pair/stage33-nine-guardian-development-selection.json'
+      - 'world-zero/encounters/native_pair/stage33-six-accessible-solo-development-selection.json'
+      - '.github/workflows/origins-native-guardian-specimen-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-specimen-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-test-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual native Fabric/Cobblemon guardian specimen GameTest
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_specimen_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-specimen"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-actual-native-selected-guardian-specimens
+          path: |
+            ${{ runner.temp }}/native-guardian-specimen/native-gametest.log
+            ${{ runner.temp }}/native-guardian-specimen/gametest.xml
+            ${{ runner.temp }}/native-guardian-specimen/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -61,9 +61,9 @@ public final class CorrectedOrdinaryCompositionUnit implements CorrectedWoodland
    public CorrectedOrdinarySpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 p,long t){return current(sc,server,world,t)?source.gate(sc,site,p,t):null;}
    public boolean sameCurrentGate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 p,CorrectedOrdinarySpawnHost.Gate old,CorrectedOrdinarySpawnHost.Gate next,long t){return current(sc,server,world,t)&&source.sameCurrentGate(sc,site,p,old,next,t);}
    public void observedReservation(CorrectedOrdinaryFirstEngagementHost.Claim v){if(active()&&lifecyclePort.observe(v))source.observedReservation(v);}
-   public boolean durableReservation(CorrectedOrdinaryFirstEngagementHost.Claim v,long t){return active()&&lifecyclePort.reservation(v);}
+   public boolean durableReservation(CorrectedOrdinaryFirstEngagementHost.Claim v,long t){return active()&&lifecyclePort.reservation(v)&&source.durableReservation(v,t);}
    public void observedEngagement(CorrectedOrdinaryFirstEngagementHost.Engagement v){if(active()&&lifecyclePort.observe(v))source.observedEngagement(v);}
-   public boolean durableEngagement(CorrectedOrdinaryFirstEngagementHost.Engagement v,long t){return active()&&lifecyclePort.engagement(v);}
+   public boolean durableEngagement(CorrectedOrdinaryFirstEngagementHost.Engagement v,long t){return active()&&lifecyclePort.engagement(v)&&source.durableEngagement(v,t);}
    public void observedRelease(CorrectedOrdinaryFirstEngagementHost.Release v){if(active()&&lifecyclePort.observe(v))source.observedRelease(v);}
    public boolean durableRelease(CorrectedOrdinaryFirstEngagementHost.Release v,long t){return active()&&lifecyclePort.release(v);}
    public void uncertain(CorrectedOrdinaryFirstEngagementHost.Claim v){source.uncertain(v);}

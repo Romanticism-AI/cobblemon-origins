@@ -1,0 +1,12 @@
+{
+  "actualAllNativePackets": 53335,
+  "actualNewNativePackets": 513,
+  "actualWaterAuthorityUnchanged": 2283,
+  "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+  "nativePlayed": false,
+  "nativeReadback": "Mojang 1.21.1 RegionFile NBT and block-state codec decoded 53,335 chunks, 108,963 sections, 158,767,231 dry blocks, 2283 exact source-level water cells 19 exact horizontal logs and 127 exact partial roof states.",
+  "officialJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "runtimeActivated": false,
+  "schema": "origins/stormcatch-full-native-codec/1",
+  "visualApproval": false
+}

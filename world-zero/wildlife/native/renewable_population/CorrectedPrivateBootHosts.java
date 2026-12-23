@@ -21,6 +21,11 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
   /** Some worker readers join the actual independently activated shared fence.
    * This second read-only preparation is also off native thread, before units mount. */
   default Map<CorrectedWoodlandRuntimeComposition.Kind,Object> prepareFenceOffThread(Preparation exact,CorrectedNativeOwnerFence fence,Map<CorrectedWoodlandRuntimeComposition.Kind,Object> initial)throws Exception{return initial;}
+  /** Actual native read-only stage/clock capture, then worker prepares its
+   * independent signed initial frames. The returned object is retained
+   * privately; no blocking or fake roster is permitted on the game thread. */
+  default Object beginNativeBootstrap(MinecraftServer s,class_3218 w,Preparation exact,Map<CorrectedWoodlandRuntimeComposition.Kind,Object> prepared,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,CorrectedOwnerCoordinatorCache owner){return null;}
+  default boolean nativeBootstrapReady(MinecraftServer s,class_3218 w,Preparation exact,Object bootstrap){return false;}
   /** Actual typed unit construction at the admitted zero-client native thread. */
   CorrectedWoodlandRuntimeComposition.Unit bindNative(CorrectedWoodlandRuntimeComposition.Kind kind,MinecraftServer s,class_3218 w,Preparation preparation,Object own,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,Map<CorrectedWoodlandRuntimeComposition.Kind,CorrectedWoodlandRuntimeComposition.Unit> dependencies);
   /** Construction order may resolve dependencies differently from fixed native activation order. */
@@ -31,7 +36,7 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
  private final ScheduledThreadPoolExecutor workers=new ScheduledThreadPoolExecutor(2,r->{var t=new Thread(r,"origins-private-boot-host-preparation");t.setDaemon(true);return t;});
  private final AtomicReference<Map<CorrectedWoodlandRuntimeComposition.Kind,Object>> prepared=new AtomicReference<>(),preparedFence=new AtomicReference<>();private final AtomicBoolean fencePreparing=new AtomicBoolean();
  private final AtomicBoolean closed=new AtomicBoolean(),failure=new AtomicBoolean();
- private volatile Preparation exact;private volatile CorrectedOwnerCoordinatorCache cache;private MinecraftServer server;private class_3218 world;private CorrectedLiveOwnerFenceHost nativeOwner;private boolean bound;
+ private volatile Preparation exact;private volatile CorrectedOwnerCoordinatorCache cache;private MinecraftServer server;private class_3218 world;private CorrectedLiveOwnerFenceHost nativeOwner;private boolean bound;private Object bootstrap;
  private CorrectedPrivateBootHosts(Path mailbox,String reviewer,String fence,SecretKey frame,SecretKey common,UnitFactory factory){ownerMailbox=mailbox;reviewerPin=reviewer;fencePin=fence;frameKey=frame;coordinatorKey=common;this.factory=factory;}
  private static boolean key(SecretKey k){return k!=null&&"HmacSHA256".equals(k.getAlgorithm())&&k.getEncoded()!=null&&k.getEncoded().length==32&&!Arrays.equals(k.getEncoded(),new byte[32]);}
  public static CorrectedPrivateBootHosts candidate(boolean requested,Path privateOwnerMailbox,String trustedReviewerPin,String trustedFencePin,SecretKey frameKey,SecretKey coordinatorKey,UnitFactory factory){
@@ -64,8 +69,16 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
   catch(RuntimeException refused){failure.set(true);return false;}
  }
  public boolean fenceUnitsReady(CorrectedWoodlandBootCoordinator.Request q){return readyToInstall(q)&&complete(preparedFence.get());}
+ public boolean beginNativeBootstrap(MinecraftServer s,class_3218 w,CorrectedWoodlandBootCoordinator.Request q,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence){
+  if(s!=server||w!=world||bootstrap!=null||!fenceUnitsReady(q)||!fence.accepts(s,q.scope())||nativeOwner==null||!nativeOwner.recovered()||!s.method_18854()||s.method_3788()!=0)return false;
+  try{bootstrap=factory.beginNativeBootstrap(s,w,exact,preparedFence.get(),permit,files,code,fence,cache);return bootstrap!=null;}catch(RuntimeException|LinkageError refused){failure.set(true);return false;}
+ }
+ public boolean nativeBootstrapReady(MinecraftServer s,class_3218 w,CorrectedWoodlandBootCoordinator.Request q){
+  if(s!=server||w!=world||bootstrap==null||!fenceUnitsReady(q)||!s.method_18854()||s.method_3788()!=0)return false;
+  try{return factory.nativeBootstrapReady(s,w,exact,bootstrap);}catch(RuntimeException|LinkageError refused){failure.set(true);return false;}
+ }
  public Map<CorrectedWoodlandRuntimeComposition.Kind,CorrectedWoodlandRuntimeComposition.Unit> units(MinecraftServer s,class_3218 w,CorrectedWoodlandBootCoordinator.Request q,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence){
-  if(s!=server||w!=world||bound||!fenceUnitsReady(q)||nativeOwner==null||!nativeOwner.recovered()||!fence.accepts(s,q.scope()))return null;bound=true;var out=new EnumMap<CorrectedWoodlandRuntimeComposition.Kind,CorrectedWoodlandRuntimeComposition.Unit>(CorrectedWoodlandRuntimeComposition.Kind.class);
+  if(s!=server||w!=world||bound||!nativeBootstrapReady(s,w,q)||nativeOwner==null||!nativeOwner.recovered()||!fence.accepts(s,q.scope()))return null;bound=true;var out=new EnumMap<CorrectedWoodlandRuntimeComposition.Kind,CorrectedWoodlandRuntimeComposition.Unit>(CorrectedWoodlandRuntimeComposition.Kind.class);
   try{var order=List.copyOf(factory.constructionOrder());if(order.size()!=10||!new HashSet<>(order).equals(EnumSet.allOf(CorrectedWoodlandRuntimeComposition.Kind.class)))throw new IllegalStateException("invalid independent construction roster");for(var kind:order){var u=factory.bindNative(kind,s,w,exact,preparedFence.get().get(kind),permit,files,code,fence,Map.copyOf(out));if(u==null||!code.matchesActualClassOrigin(u.getClass())||out.containsValue(u))throw new IllegalStateException("independent corrected unit binding absent "+kind);out.put(kind,u);}if(out.size()!=10)throw new IllegalStateException("incomplete concrete composition");return Map.copyOf(out);}
   catch(RuntimeException|LinkageError refused){for(var u:out.values())try{u.retire();}catch(RuntimeException|LinkageError ignored){}failure.set(true);return null;}
  }

@@ -1,0 +1,291 @@
+{
+  "archive": "75f6a1069066f1ade63de2c9ecd35e618306e99e26bd2466728b580d355a828c",
+  "before": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+  "images": {
+    "Old Low Approach": {
+      "after": {
+        "actualFeet": [
+          1728,
+          70,
+          300
+        ],
+        "actualNativeFaces": 74217,
+        "aim": [
+          1744,
+          74,
+          301
+        ],
+        "archive": "75f6a1069066f1ade63de2c9ecd35e618306e99e26bd2466728b580d355a828c",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "6203dee7e06ac2c52b770d8b8b3a76d4ea385c45af28892d7a90fd9407a943dd",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          1728,
+          70,
+          300
+        ],
+        "actualNativeFaces": 74217,
+        "aim": [
+          1744,
+          74,
+          301
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "c5eb53c771529b7506d106f35a3c9b9420365474f6f94ba2b25f30e9fd1f0bad",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    },
+    "Silt Floor Walk": {
+      "after": {
+        "actualFeet": [
+          1775,
+          65,
+          289
+        ],
+        "actualNativeFaces": 113139,
+        "aim": [
+          1825,
+          82,
+          270
+        ],
+        "archive": "75f6a1069066f1ade63de2c9ecd35e618306e99e26bd2466728b580d355a828c",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "d85010e3062e421c53c20c4f9eb50a6dd128a34674c0ff7db626c0d2d5cbd814",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "cobbled_deepslate": "d7a5a523f5bed62f709ee4ee58b5e40d8e1856bc2553a6ec8403d4e3b00daee9",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          1775,
+          65,
+          289
+        ],
+        "actualNativeFaces": 113139,
+        "aim": [
+          1825,
+          82,
+          270
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "bce85fd5460213a98e9944dd6f29305d788a885091d87f2bc0c7b173a96afa66",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    },
+    "Stormcatch Gate Crest": {
+      "after": {
+        "actualFeet": [
+          1740,
+          73,
+          300
+        ],
+        "actualNativeFaces": 159145,
+        "aim": [
+          1802,
+          65,
+          280
+        ],
+        "archive": "75f6a1069066f1ade63de2c9ecd35e618306e99e26bd2466728b580d355a828c",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "dfcdd2efd810cdb99a4ca18ffe3260f1c5f34074d45516589801229248ecadd9",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "cobbled_deepslate": "d7a5a523f5bed62f709ee4ee58b5e40d8e1856bc2553a6ec8403d4e3b00daee9",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          1740,
+          73,
+          300
+        ],
+        "actualNativeFaces": 159145,
+        "aim": [
+          1802,
+          65,
+          280
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "d6266c3a606a8adecff6f2e66ded7045514d43560916beef93934eccb5255c36",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/stormcatch-focused-weathering-stock-eyes/1",
+  "visualApproval": false
+}

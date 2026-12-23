@@ -61,7 +61,7 @@ final class CorrectedWorkshopNativeSource implements CorrectedWorkshopCommonHost
  CorrectedProfessionNativeTransport.WorkshopWitness request(class_3218 w,class_3222 p,String recipe,int grade){
   if(p==null||fence.frozen(p.method_5667()))return null;
   var original=originProfile(origin.currentProfile(p));if(original!=null){pendingEarned.remove(p.method_5667());return observe(w,p,recipe,grade,original);}
-  if(character==null)return null;var prof=earnedProfile(p,character.currentEarnedProof(w,p),null);if(prof==null)return null;var out=observe(w,p,recipe,grade,prof);
+  if(character==null)return null;pendingEarned.entrySet().removeIf(e->!fence.frozen(e.getKey())&&w.method_8510()>=e.getValue().observed()&&w.method_8510()-e.getValue().observed()>60);var prof=earnedProfile(p,character.currentEarnedProof(w,p),null);if(prof==null)return null;var out=observe(w,p,recipe,grade,prof);
   if(out==null||pendingEarned.size()>=64&&!pendingEarned.containsKey(p.method_5667()))return null;pendingEarned.put(p.method_5667(),prof);return out;
  }
  @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedWorkshopPaidWriter.Ticket t,String runtime){

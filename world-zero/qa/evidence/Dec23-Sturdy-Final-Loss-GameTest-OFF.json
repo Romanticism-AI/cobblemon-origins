@@ -1,0 +1,38 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "ad70a021ed0d2bc0aa7eda9dea1a8b93934c782302baf75dd1bf10e1ac4746e1",
+  "nativeAuthenticationObserved": false,
+  "nativeSelectedSturdyObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "0286ee1e060c76d48805146c15ee4650389faf4f14d1374b1220823c4ad21782",
+  "schema": "origins/native-sturdy-final-loss-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsSturdyFinalLossFixtureMixin.java": "86f84876e98496e22019e1a7dc132dc6c992bf28e1e9f84fbaf8753e2c1c640f",
+    "qa/native/gametest/OriginsSturdyFinalLossGameTest.java": "c26ea070c80c3e8e53ad4d4bcb60d9cd1aebc86fa60b3f867d7df9f2ff298b19",
+    "qa/native/gametest/origins.sturdy-final-loss-fixture.mixins.json": "a39cb125ff56846dc34879af5e2cec8b5befdfd8e2e926efb7aa49214deb89e4",
+    "qa/native/gametest/run_sturdy_final_loss_gametest.py": "07cb611901b14f88df50f558a48649a873fd81ca193ff83dabe969105aab664c",
+    "wildlife/bond/root_policy/NativeSturdyFinalLossPolicy.java": "b8761db08fc1d6c2f8e8029a765703d24c9815e0486ec58f8cbd0629baf4a660",
+    "wildlife/bond/root_policy/RootBondPolicy.java": "8926cd2f2de3ddc789e023fcfdc5ffc167a9c92f615afa5ce625142d084f561d"
+  },
+  "stockTransformProof": {
+    "fixtureOnly": true,
+    "fixtureSturdyHp": 2,
+    "nativeAbsorptionAfter": 0,
+    "nativeNonlethalHp": 3,
+    "nativeStockHp": 0,
+    "nativeTotemHp": 1,
+    "selectedBondAuthenticated": false
+  },
+  "tests": [
+    "originssturdyfinallossgametest.actualsturdyfinalloss"
+  ]
+}

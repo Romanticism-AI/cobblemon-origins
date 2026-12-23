@@ -1,0 +1,44 @@
+{
+  "actualAuthenticatedClientTest": false,
+  "actualNewBattleTest": false,
+  "actualSavedAbsenceTest": false,
+  "boundaries": [
+    "Independent ordinary approved slot roster and shared cross-mode physical generation/seat identity.",
+    "Exact current sealed native origin/earned profile source reconciled with selected signed milestone.",
+    "Native reservation durable ACK + exact current signed worker row required before actual repeated stock challenge.",
+    "Native accepted battle token linked to same original seat; later durable start ACK and actual terminal ingress.",
+    "Native save only stock flush-return token; later stable independent filesystem export with same world clock and full actual entity UUID absence; no native save invoked by worker.",
+    "Native current saved clock and stage source private files; no wall-clock estimate, no default mount.",
+    "Detached signed proof fixture only; no independently deployed code witness, current private operator authority, authenticated player or live ordinary rate activation.",
+    "Historical native profile fingerprints cache only independently verified exact bytes; fresh data is reverified. Recent source receipts prioritized, bounded fair remainder; stale/invalid input never grants or releases."
+  ],
+  "explicitSourceOnly": true,
+  "kind": "Corrected ordinary concrete native factory and private worker review",
+  "nativeActivation": false,
+  "remaining": [
+    "Integrate into actual corrected private boot assembly with separately reviewed distinct keys, signed slot allocation and runtime/code witness.",
+    "Actual authenticated stock challenge/terminal production and saved absence still require authorized native runtime.",
+    "Actual capture/ordinary shared slot arbitration is enforced by selected SQLite, but approved mode allocation is an external operator decision."
+  ],
+  "scope": "Woodland60f6 / selected corrected physical slot authority",
+  "source": {
+    "world-zero/encounters/corrected_ordinary_control.py": "d403f644bbf0199d5f626de1197398a048a2a9e9e8c7f6b38089c285d4e94e9d",
+    "world-zero/encounters/corrected_ordinary_worker.py": "356fa54b2f83afa014e611be5b668df79ecd1514cdbf76572934d7741535efb6",
+    "world-zero/encounters/test_corrected_ordinary_control.py": "9ea3925bb4a9e49710541610ff6e4ac21983b3d9af94e156a6893fc50495eb96",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryCompositionUnit.java": "35700ec0fe9c669b2206e8e06fe1382c086fe182069129381bebf820df6b9ed3",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryControlFixtureTest.java": "e37f6f29dd6c6cf1cf05efed4bf1694f88439dd9db22c6e3cbc386fab6340a92",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryControlFrame.java": "584b6fdece60a448d73d82e7afddb7849da3f7997070835fb678303b805d3bdb",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryFactory.java": "435d193b407b0ca0257c16c9f446dcaba53b80c961b32a30e12d35b4985b5116",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryFlushSpool.java": "78697776a14c6c3042b7d94b3c5473332d313314be4c7c3982919ba002143aed",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryStageSpool.java": "19723082ed7142c7e01e57b36bf2de015ac9b3955a72a40ceb58312e808dc044",
+    "world-zero/wildlife/native/renewable_population/CorrectedOrdinaryWorkerClock.java": "19370231d1ce72007bb04f08021f7c3d9ab0ed55993e64d8a8142b3791755780"
+  },
+  "tests": {
+    "javaActualSQLiteWireDetachedChecks": 14,
+    "javaCompositionKeyPinChecks": 57,
+    "javaTerminalBooleanCrossWire": "PASS",
+    "pythonSelectedSQLiteAndPhysicalAndXpSuites": 15,
+    "strictJava21ActualNativeCompile": "PASS",
+    "workerBootstrapAndActualRetainedSqliteTerminalProjection": "PASS detached signed source fixture; no actual authenticated player"
+  }
+}

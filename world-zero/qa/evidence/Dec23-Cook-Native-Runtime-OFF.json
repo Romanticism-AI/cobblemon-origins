@@ -1,0 +1,36 @@
+{
+  "status": "OFF",
+  "source": "concrete actual native Cook court, original PAID or separately earned profile with historical PAID, exact current released Food credit and Cook head from independently keyed cache, actual same-grade split ingredient stack and native request witness revalidated before/after exact shared claim; gateSha canonical Python/Java equal",
+  "actualFlow": {
+    "realm": "Zapdos",
+    "rawFood": "Rushwater Siltbud Q2",
+    "earnedNativeHarvestReceipts": 2,
+    "paidRawBefore": 2,
+    "paidRawAfter": 0,
+    "CookOutput": 1,
+    "CookXpBefore": 0,
+    "CookXpAfter": 14,
+    "revision": 1,
+    "nativeFoodSavedProofs": 2,
+    "nativeCookSavedProofs": 1
+  },
+  "nativeCache": "signed actual Food units 2\u21920, Cook XP0\u219214, actual released receipt/frontier, HMAC/boot/replay/stale/native-thread refusal",
+  "workerMailbox": "separate signed cook-runtime.cache, actual V2 RuntimeViews joins independently released Food receipts and actual Cook saved proof",
+  "validation": {
+    "strictNativeCompilation": true,
+    "actualDetachedNativeCompressedSameFile": true,
+    "PythonNativeGateHashCrosswire": true,
+    "workerTestsPassed": 2,
+    "nativeTamperRefused": true
+  },
+  "proofs": {
+    "cook-runtime-native.log": "946ce8030a196c9d3d2b10efc527dd7347492610ef33794a6093ec3e479a9359",
+    "cook-runtime-crosswire.log": "3459c207d2da9bb7e491f3aebf0b4f623ec2973adff407e05c2d68edef3119f6",
+    "cook-runtime-cache-java.log": "fa42ecdc0ab3be31779518407244e277509463c1a8ccdc69fa38bc959788feff",
+    "cook-runtime-cache.txt": "506d058c7cb12673de0121ced21b91c489f2e52e188b473a0ddd504eec907b07"
+  },
+  "limitations": [
+    "no live authenticated player, station placement or runtime activation",
+    "real client feedback and full production Admission factory still pending"
+  ]
+}

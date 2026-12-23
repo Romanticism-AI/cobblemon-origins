@@ -51,7 +51,7 @@ final class CorrectedRecurringRuntimeSource implements CorrectedRecurringToolCom
  CorrectedProfessionNativeTransport.RepairWitness request(class_3218 w,class_3222 p,String lane,int grade,boolean residual){
   try{if(p==null||fence.frozen(p.method_5667())||!Set.of("TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE").contains(lane))return null;boolean craft=lane.equals("TOOL_REPAIR_CRAFT");var a=fresh(p);var row=cache.owner(p.method_5667(),w.method_8510());if(!exact(w,p,a,row,craft,grade,residual))return null;
    var part=craft?new CorrectedRecurringRuntimeCache.Part(0,WorkshopNativeProjection.digest(CorrectedRecurringToolReceipt.part(1,0)),row.craft()):row.parts().get(grade);var witness=new CorrectedProfessionNativeTransport.RepairWitness(p.method_45163().comp_1085(),row.realm(),null,part.partSha(),part.partIssue(),grade,residual);
-   if(retained.size()>=64&&!retained.containsKey(p.method_5667()))return null;retained.put(p.method_5667(),new Retained(a,row,witness,lane,w.method_8510()));return witness;
+   retained.entrySet().removeIf(e->!fence.frozen(e.getKey())&&w.method_8510()>=e.getValue().observed()&&w.method_8510()-e.getValue().observed()>60);if(retained.size()>=64&&!retained.containsKey(p.method_5667()))return null;retained.put(p.method_5667(),new Retained(a,row,witness,lane,w.method_8510()));return witness;
   }catch(RuntimeException|LinkageError denied){return null;}
  }
  private boolean paid(class_3218 w,class_3222 p,CorrectedRecurringToolWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken token){

@@ -1,0 +1,196 @@
+{
+  "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+  "before": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "images": {
+    "Old Low Approach": {
+      "after": {
+        "actualFeet": [
+          1728,
+          70,
+          300
+        ],
+        "actualNativeFaces": 74217,
+        "aim": [
+          1744,
+          74,
+          301
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "2a80fca3ef72aa50b6a2fbaad74c18490fa20de0969137576e0fcb5d538c1916",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          1728,
+          70,
+          300
+        ],
+        "actualNativeFaces": 39114,
+        "aim": [
+          1744,
+          74,
+          301
+        ],
+        "archive": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "6e0438aae3998ca2777f566d597adf492d8108be23a823d90b029c5593c97da7",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "Siltwatch Gauge House": {
+      "after": {
+        "actualFeet": [
+          1820,
+          68,
+          143
+        ],
+        "actualNativeFaces": 78071,
+        "aim": [
+          1826,
+          74,
+          132
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "e20a8e3c7d02e419132ba4a5f5d47e08acf23fb246ba62637d8b03e5be1d463e",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    },
+    "Stormcatch Gate Crest": {
+      "after": {
+        "actualFeet": [
+          1740,
+          73,
+          300
+        ],
+        "actualNativeFaces": 159145,
+        "aim": [
+          1802,
+          65,
+          280
+        ],
+        "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "42478bb06ddc8d0815adf97875ed03482ae0fb559f3731a59bf480cdcfa1566a",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+          "fern": "c8e5d55a1b10a92cd398540412ebf2f035d14c66aa21ec126bb2da6596f94746",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "oak_leaves": "69c9c7048695e014aee6b8a2c4cb080607bd7a2a5291c06218b8134cbfcdc04f",
+          "oak_log": "060c93128fb65aa350a84e4b6576e616c47d40211bbe537cfe923a81d072e30c",
+          "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+          "short_grass": "ca8502acca569a1e1ac5e69ac296d4ad2e4faa4d179beeb4ece67125cc998ace",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+          "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/stormcatch-basin-stock-eyes/1",
+  "visualApproval": false
+}

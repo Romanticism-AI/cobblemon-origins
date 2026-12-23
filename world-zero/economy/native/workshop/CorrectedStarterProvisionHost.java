@@ -9,8 +9,10 @@ import origins.qa.lifecycle.*;
 /** Concrete starter issuing source from independently released ORIGIN
  * native profile and actual canonical court. No scoreboard-only class,
  * no legacy issued tag conversion, no unrelated profession authority. */
-final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent {
+final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedCookCommonHost.Independent {
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;
+ private final java.util.concurrent.atomic.AtomicBoolean cookRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedCookRuntimeCache cookCache;private CorrectedCookRuntimeSource cook;private Path cookMailbox;private java.util.concurrent.Executor cookExecutor;private long cookPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean foodRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedFoodRuntimeCache foodCache;private CorrectedFoodRuntimeSource food;private Path foodMailbox;private java.util.concurrent.Executor foodExecutor;private long foodPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean recurringRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedRecurringRuntimeCache recurringCache;private CorrectedRecurringRuntimeSource recurring;private Path recurringMailbox;private java.util.concurrent.Executor recurringExecutor;private long recurringPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean starterRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedStarterCustodyCache starterCache;private CorrectedStarterHarvestSource starterHarvest;private Path starterMailbox;private java.util.concurrent.Executor starterExecutor;private long starterPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean frostironRead=new java.util.concurrent.atomic.AtomicBoolean();
@@ -78,6 +80,29 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
   if(!recurringRead.compareAndSet(false,true))return;recurringPoll=tick;
   try{recurringExecutor.execute(()->{try{recurringCache.refresh(recurringMailbox,dir.getParent());}finally{recurringRead.set(false);}});}catch(RuntimeException rejected){recurringRead.set(false);}
  }
+ @Override public CorrectedProfessionNativeTransport.CookWitness independentlyVerifiedCook(class_3218 w,class_3222 p,int realm,int quality){return cook==null?null:cook.request(w,p,realm,quality);}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedCookPaidWriter.Ticket t,String runtime){return cook!=null&&cook.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedCookPaidWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return cook!=null&&cook.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+ boolean bindCookMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor){
+  if(cook!=null||food==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedCookRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedCookRuntimeSource(server,world,fence,cache,origin,earnedCharacter,c);cook=source;cookCache=c;cookExecutor=executor;cookMailbox=privateRoot.resolve("cook-runtime.cache");return true;}catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshCookMailbox(){
+  if(cookCache==null||!server.method_18854())return;long tick=world.method_8510();if(cookPoll>=0&&tick>=cookPoll&&tick-cookPoll<3)return;if(!cookRead.compareAndSet(false,true))return;cookPoll=tick;
+  try{cookExecutor.execute(()->{try{cookCache.refresh(cookMailbox,dir.getParent());}finally{cookRead.set(false);}});}catch(RuntimeException rejected){cookRead.set(false);}
+ }
+ CorrectedFoodRuntimeSource foodHitSource(){return food;}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedFoodHarvestWriter.Ticket t,String runtime){return food!=null&&food.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedFoodHarvestWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return food!=null&&food.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+ boolean bindFoodMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor,net.fabricmc.fabric.api.attachment.v1.AttachmentType<CorrectedStarterToolReceipt.Mark> type){
+  if(food!=null||starterCache==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedFoodRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedFoodRuntimeSource(server,world,fence,cache,origin,earnedCharacter,starterCache,c,type);food=source;foodCache=c;foodExecutor=executor;foodMailbox=privateRoot.resolve("food-runtime.cache");return true;}catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshFoodMailbox(){
+  if(foodCache==null||!server.method_18854())return;long tick=world.method_8510();if(foodPoll>=0&&tick>=foodPoll&&tick-foodPoll<3)return;if(!foodRead.compareAndSet(false,true))return;foodPoll=tick;
+  try{foodExecutor.execute(()->{try{foodCache.refresh(foodMailbox,dir.getParent());}finally{foodRead.set(false);}});}catch(RuntimeException rejected){foodRead.set(false);}
+ }
+ CorrectedProfessionRuntimeClock runtimeClock(UUID boot,javax.crypto.SecretKey key,Path root,Object rootKey,java.util.concurrent.Executor executor){try{return new CorrectedProfessionRuntimeClock(server,world,fence,boot,key,root,rootKey,executor);}catch(RuntimeException|LinkageError denied){return null;}}
  CorrectedStarterHarvestSource starterHitSource(){return starterHarvest;}
  boolean bindStarterWorkshopMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor,net.fabricmc.fabric.api.attachment.v1.AttachmentType<CorrectedStarterToolReceipt.Mark> type){
   if(workshop!=null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;

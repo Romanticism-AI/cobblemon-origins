@@ -7,9 +7,20 @@
     "nativeThreadDenial": true,
     "wrongBootTagReplayExpiredDenied": true,
     "private0600Mailbox": true,
-    "consumedReceiptsDisappear": true
+    "consumedReceiptsDisappear": true,
+    "threeRealmParity": true
   },
   "paidRepairs": [
+    {
+      "realm": "Articuno",
+      "part": "Stillwing Repair Kit",
+      "grade": 0,
+      "repeatKitQ3TimberCost": 2,
+      "wearBefore": 3,
+      "wearAfter": 12,
+      "offhandDebit": 1,
+      "remainingPartCredit": 0
+    },
     {
       "realm": "Zapdos",
       "part": "Stormfern Wrap",
@@ -30,7 +41,7 @@
     }
   ],
   "native": {
-    "actualSameFileProofs": 2,
+    "actualSameFileProofs": 4,
     "alteredInventoryDenied": true,
     "nativeThreadReadbackDenied": true
   },
@@ -40,6 +51,19 @@
     "recurring-crosswire.log": "ce4e6f6a1875c2e89505d5d29456371c544490124c98a7b8db3241d1a2cdaf7e",
     "recurring-cache-native.log": "32cb57fd4d6b5bac328947f7331d88a91ece1bb13da362943842cd1fcd3e73dc",
     "recurring-cache-2.txt": "367ff29565a874fcf8c7bff47f9b9a72384f8a8cf9e926ed82a7dcccdb1fb91a",
-    "recurring-cache-3.txt": "59b907e931a6e4f2cbf19afeae24be04d9c55b15a6fc95f4741d5ada1f9d6d2b"
+    "recurring-cache-3.txt": "59b907e931a6e4f2cbf19afeae24be04d9c55b15a6fc95f4741d5ada1f9d6d2b",
+    "recurring-articuno-native.log": "7aee5bb8e5eb7c0a1c9fe3163a190d30118f061beefee376b1bc6cca2009d0cc",
+    "recurring-articuno-native-realprior.log": "d5b5489bf950aba90bbb814fa3e7e8adfcef12b376d9c9d824c94416f6de491a",
+    "recurring-articuno-crosswire.log": "54ae39b8abea7fa95b5866b3389f1d999d1e5c005989982361c1b7b10cd1a006",
+    "recurring-cache-native-all.log": "e34808df9f1f04d0930bd0c576a2ba871d32351f2306998a2620da2cc230a186",
+    "recurring-cache-1-realprior.txt": "1a77cfef03d75abffac2237ac37d12784dd1399e60f9031f5a655c1ccaf159d7"
+  },
+  "articunoActualPredecessor": "repeat craft actual compressed-file receipt independently retained before repair source proof and exact worker intent verified",
+  "workerRuntimeViews": {
+    "source": "actual explicit V2 worker/Spool, separate starter/commercial/recurring keys",
+    "tests": 3,
+    "pass": true,
+    "sequence": "signed prior proof seq1\u21922, changed private HMAC held without replacing",
+    "sha256": "15b68dda0ba22d6807ab78391000c3ab864506b3afed51f91346f9afc5abc295"
   }
 }

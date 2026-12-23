@@ -1,0 +1,7 @@
+{
+ "required": true,
+ "package": "origins.partybond.root.mixin",
+ "compatibilityLevel": "JAVA_21",
+ "mixins": ["CorrectedSturdyFinalLossMixin"],
+ "injectors":{"defaultRequire":1}
+}

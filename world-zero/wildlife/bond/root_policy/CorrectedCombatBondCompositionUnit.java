@@ -72,6 +72,14 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence)||!admission.attachToken(inactive))return false;token=inactive;return true;}
  private boolean current(){return !retired&&token!=null&&token.current(server,scope)&&Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence);}
  private boolean actor(class_3222 p){return current()&&p!=null&&p.method_37908()==world&&p.method_5805()&&!p.method_31481()&&p.field_13987!=null&&p.field_13987.method_32311()==p&&p.method_45163()!=null&&!p.method_45163().method_51466()&&p.field_13974.method_14257()==class_1934.field_9216&&server.method_3760().method_14602(p.method_5667())==p&&!fence.frozen(p.method_5667());}
+ /** Narrow optional F001 passive source; no generic gate or caller-selected profile. */
+ boolean sturdyScope(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope expected){return active==this&&s==server&&w==world&&scope.equals(expected)&&current()&&s.method_18854();}
+ PrivateNativeCombatInputGate sturdyGate(MinecraftServer s,class_3218 w,class_3222 p,int t,CorrectedNativeOwnerFence.Scope expected){
+  if(!sturdyScope(s,w,expected)||s.method_3780()!=t||p==null)return null;var seat=seats.get(p.method_5667());var now=binding(p,t);
+  if(seat==null||seat.player!=p||seat.handler!=p.field_13987||now==null||!seat.binding.same(now)||!seat.gate.boundTo(s,w,p))return null;
+  var selected=seat.gate.selectedBond(t);var affinity=selected==null?null:selected.nativeAffinity();
+  return selected!=null&&selected.role()==Role.GUARDIAN&&"F001".equals(selected.family())&&"cobblemon:geodude".equals(selected.species())&&affinity!=null&&("rock".equals(affinity.name())||"ground".equals(affinity.name()))?seat.gate:null;
+ }
  private Binding binding(class_3222 p,int t){if(!actor(p))return null;var b=admission.current(world,p,t);return b!=null&&b.same(b)&&b.profile.correctedSelected()&&!b.profile.retainedOnly()&&b.profile.account().equals(p.method_5667())&&b.profile.current(server,world,p,b.session,b.life,b.combatProfile,b.room,t)&&b.same(admission.current(world,p,t))?b:null;}
  private void remove(UUID owner){var last=seats.remove(owner);if(last!=null){try{last.gate.close();}finally{last.jobs.clear();admission.left(world,last.player);}}}
  private Seat inspect(class_3222 p,int t){if(p==null)return null;var b=binding(p,t);var old=seats.get(p.method_5667());if(b==null){remove(p.method_5667());return null;}if(old!=null&&old.player==p&&old.handler==p.field_13987&&old.binding.same(b)&&old.gate.boundTo(server,world,p)&&old.gate.hasClassAt(t))return old;

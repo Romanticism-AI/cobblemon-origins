@@ -59,6 +59,10 @@ public final class CorrectedCharacterTalentUnit implements CorrectedWoodlandRunt
  /** Actual current native identity for other independently authorized
   * routines. A frozen profile may be read, never changed, only with the exact
   * same shared native reservation or write token. */
+ public boolean boundTo(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f){return !retired&&s==server&&w==world&&f==fence;}
+ CorrectedTalentHost.Progression progression(class_3218 w,class_3222 p,byte[] rewardKey,byte[] xpKey){
+  return w==world&&p!=null&&token!=null&&activated(token)&&host instanceof CorrectedTalentHost nativeHost?nativeHost.progression(w,p,rewardKey,xpKey):null;
+ }
  public FiftyCurrentHuntProfileProof currentEarnedProof(class_3218 w,class_3222 p){
   return w==world&&p!=null&&token!=null&&activated(token)&&!fence.frozen(p.method_5667())?host.exactProfile(w,p):null;
  }

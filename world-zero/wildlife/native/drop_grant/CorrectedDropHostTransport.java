@@ -20,6 +20,10 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
   boolean current(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,long tick);
   boolean currentQuote(MinecraftServer s,class_3218 w,class_3222 actor,UUID owner,UUID session,UUID nonce,long tick);
   boolean priorSettled(UUID owner,String previousPlan,String nextPlan);
+  default boolean exactQuoteWire(UUID nonce,byte[] raw,byte[] tag){return false;}
+  default void pumpNative(long tick){}
+  default boolean unstartedObserved(CorrectedOwnerPermit.Plan plan,long nativeTick){return false;}
+  default void retireNative(){}
   /** Worker-published immutable durable common STARTED/receipt hold. Called from both threads: no disk IO and no native reads here. */
   boolean durableFrozen(UUID owner,UUID nonce,String intent);
   /** Worker-only actual RESERVED observation issued only after native install + retained check.
@@ -36,7 +40,7 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
  private enum Phase{PROJECTED,RESERVED,STARTED,DISPATCHED,UNCERTAIN}
  private static final class Entry{
   final CorrectedDropQuoteTransport.Projected projected;final class_3222 actor;final CorrectedOwnerPermit.Plan plan;final String intent;
-  volatile Phase phase=Phase.PROJECTED;volatile boolean projectionPublished,reservedAck,receiptPublished,ackPending;
+  volatile Phase phase=Phase.PROJECTED;volatile boolean projectionPublished,reservedAck,receiptPublished,ackPending,expiryAckPending;
   volatile CorrectedDropLane.Release release;
   Entry(CorrectedDropQuoteTransport.Projected p,class_3222 actor,CorrectedOwnerPermit.Plan plan){projected=p;this.actor=actor;this.plan=plan;intent=plan.intent();}
  }
@@ -85,7 +89,7 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
   try{schedule(()->authority.uncertain(e.plan.owner(),e.plan.nonce()));}catch(RejectedExecutionException ignored){}
  }
  private void project(CorrectedDropQuoteTransport.Signed wire,long tick){
-  var scope=quotes.scope(wire,tick);if(scope==null||!scope.deployment(fence.scope())||fence.frozen(scope.owner())||seen.contains(scope.nonce())||entries.values().stream().anyMatch(e->e.plan.owner().equals(scope.owner())))return;
+  var scope=quotes.scope(wire,tick);if(scope==null||!authority.exactQuoteWire(scope.nonce(),wire.raw(),wire.tag())||!scope.deployment(fence.scope())||fence.frozen(scope.owner())||seen.contains(scope.nonce())||entries.values().stream().anyMatch(e->e.plan.owner().equals(scope.owner())))return;
   var actor=server.method_3760().method_14602(scope.owner());if(actor==null)return;var p=quotes.online(wire,server,world,actor,fence,this);if(p==null)return;
   seen.add(scope.nonce());var e=new Entry(p,actor,plan(p.mark()));entries.put(scope.nonce(),e);
   try{schedule(()->{try{e.projectionPublished=!retired&&spool.publishProjection(p);}catch(Exception|LinkageError denied){e.projectionPublished=false;}if(!e.projectionPublished)reject(e);});}catch(RejectedExecutionException denied){reject(e);}
@@ -119,11 +123,12 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
   }
  }
  @Override public void pump(class_3218 w,long tick){
-  if(w!=world||!nativeNow(tick))throw new IllegalStateException("exact corrected DROP transport unavailable");
+  if(w!=world||!nativeNow(tick))throw new IllegalStateException("exact corrected DROP transport unavailable");authority.pumpNative(tick);
   int count=Math.min(16,permitQueue.size());for(int i=0;i<count;i++){var p=permitQueue.poll();if(p!=null)apply(p,tick);}
   for(var e:List.copyOf(entries.values())){
    if(e.phase==Phase.DISPATCHED&&e.release!=null&&!fence.frozen(e.plan.owner()))entries.remove(e.plan.nonce(),e);
    else if(e.phase==Phase.STARTED&&tick>e.plan.expires())reject(e);
+   else if(e.phase==Phase.RESERVED&&tick>e.plan.expires()&&!e.expiryAckPending&&fence.expiredUnstartedExact(e.actor,e.plan)){e.expiryAckPending=true;try{schedule(()->{try{authority.unstartedObserved(e.plan,tick);}finally{e.expiryAckPending=false;}});}catch(RejectedExecutionException denied){e.expiryAckPending=false;reject(e);}}
    else if(e.phase==Phase.PROJECTED&&tick>e.plan.expires()&&!fence.frozen(e.plan.owner()))entries.remove(e.plan.nonce(),e);
   }
   drainProjectionQuotes(entries::size,seen::size,()->{var q=quoteQueue.poll();if(q!=null)project(q,tick);});
@@ -154,5 +159,5 @@ public final class CorrectedDropHostTransport implements CorrectedDropLane.Host,
  @Override public CorrectedDropLane.Release release(CorrectedDropReceipt.Mark mark,long tick){var e=exact(mark,CorrectedDropReceipt.planSha(mark));return e!=null&&e.receiptPublished&&nativeNow(tick)?e.release:null;}
  @Override public void quarantine(CorrectedDropReceipt.Mark mark){if(mark!=null){var e=entries.get(mark.scope().nonce());if(e!=null)reject(e);}}
  @Override public void uncertain(UUID owner,UUID nonce){var e=entries.get(nonce);if(e!=null&&e.plan.owner().equals(owner))reject(e);}
- @Override public void retireTransport(){if(retired)return;retired=true;quoteQueue.clear();permitQueue.clear();for(var e:entries.values())reject(e);io.shutdown();}
+ @Override public void retireTransport(){if(retired)return;retired=true;quoteQueue.clear();permitQueue.clear();for(var e:entries.values())reject(e);authority.retireNative();io.shutdown();}
 }

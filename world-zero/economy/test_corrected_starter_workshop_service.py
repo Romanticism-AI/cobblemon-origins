@@ -104,6 +104,10 @@ class Test(unittest.TestCase):
      scope=dict(stage=s.stage,geometry=s.geometry,packset=s.packset,world=s.world,deployment=s.deployment);live=LiveOwnerEvidence(scope,boot,b'R'*32)
      adapters=StarterAdapters(ij,hj,kit=j,recurring=routine);f.host=live;live.bind(adapters)
      worker=Worker(Path(tmp)/'repair-worker',adapters,f,b'R'*32,b'A'*32,explicit=True,create=True,live_evidence=live)
+     from corrected_profession_runtime_views import RuntimeViews
+     from corrected_profession_worker import Spool
+     mailbox=Path(tmp)/'worker-views';mailbox.mkdir(mode=0o700);views=RuntimeViews(Spool(mailbox,worker),mj.scope[2],b'J'*32,recurring_key=cachekey)
+     self.assertEqual([x[:3] for x in views.step(9799,[s.owner])[1]],[('starter-custody.cache','published',1),('recurring-runtime.cache','published',1)])
      def send(phase,now,request=None,plan=None,proof=None,proofTag=None):
       observed=json.loads(bytes.fromhex(proof))['tick'] if phase=='SAVED' else now
       x,mac=sign(LIVE,dict(scope=scope,phase=phase,owner=q.owner,nonce=q.nonce,request=request,plan=plan,proof=proof,proofTag=proofTag,boot=boot,observed=observed),b'R'*32)
@@ -120,7 +124,7 @@ class Test(unittest.TestCase):
      else:
       doc['nativeFileSha']=h(f'{realm}:9801'.encode());payload=canonical(doc);seal=digest(b'd'*32,(ROUTINE_REPAIR+'\0').encode()+payload,'sha256')
      with self.assertRaises(ValueError):send('SAVED',due+1,plan=rs.body(),proof=payload.hex(),proofTag='0'*64)
-     self.assertEqual(send('SAVED',due+1,plan=rs.body(),proof=payload.hex(),proofTag=seal.hex())['phase'],'SETTLED');worker.close();f.host=fh;fh.ledger=routine
+     self.assertEqual(send('SAVED',due+1,plan=rs.body(),proof=payload.hex(),proofTag=seal.hex())['phase'],'SETTLED');hj.apply_first_service(s.owner);self.assertEqual([x[:3] for x in views.publish(due+1,[s.owner])],[('starter-custody.cache','published',2),('recurring-runtime.cache','published',2)]);worker.close();f.host=fh;fh.ledger=routine
      host.cells=rr.inventoryAfter;host.tick=due;hj.apply_first_service(s.owner);self.assertEqual(j.current_wear(s.owner),10 if realm==2 else 11)
      raw2,tag2=repair_frame(routine,boot,mj.scope[2],2,due+1,[s.owner],cachekey);self.assertEqual(json.loads(raw2)[1]['owners'][0]['parts'],[])
      out=os.getenv('ORIGINS_RECURRING_RUNTIME_CACHE_FIXTURE_'+str(realm))

@@ -1,0 +1,48 @@
+{
+  "actualD8FallSafetyProbes": 432,
+  "actualFourRootedSupports": [
+    [
+      1736,
+      70,
+      294
+    ],
+    [
+      1738,
+      70,
+      294
+    ],
+    [
+      1740,
+      70,
+      309
+    ],
+    [
+      1742,
+      70,
+      309
+    ]
+  ],
+  "actualNewGateStances": 54,
+  "actualPreviouslyUnreachableOldGateRimStances": 18,
+  "actualUnsafeGateSideProbes": 0,
+  "archive": "774e98c31532b3ce0c2aaf3e5126b3a758844183069ba0e78e38d2383d514c1e",
+  "base": "e1d04ca50b9304aba5e82cff28a41e01e821a30969e49f7f3ddb3bb31bfe3501",
+  "oldOrderedBoundaryDistancesExact": 33489,
+  "oldPriorBoundaryTerminals": 183,
+  "oldRampNonprotectedRemappedStances": 36,
+  "original": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "regions": {
+    "region/r.3.0.mca": {
+      "changedPackets": [
+        588,
+        620
+      ],
+      "newBlocks": 4,
+      "newRegionSha": "f299ea03980fe31837499b9505910c0035de34a93620d0b05f30f27a3c5adad0",
+      "oldRegionSha": "501a929d6d5f3e6277502a6e93d6674bf51dadf38bb4369d29072d6f8c15532c"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/stormcatch-native-gate-safety/1",
+  "visualApproval": false
+}

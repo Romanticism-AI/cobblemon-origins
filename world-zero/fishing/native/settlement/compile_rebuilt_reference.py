@@ -1930,6 +1930,16 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedDropHardCapacityOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.wilddrops.CorrectedDropHostCapacityTest'],cwd=root,text=True,timeout=30).strip()
             runtime_dir=HERE.parents[2]/'runtime'
             warrior_transform['correctedPrivateBootHostsOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPrivateBootHostsTest'],cwd=root,text=True,timeout=30).strip()
+            warrior_transform['correctedProgressionNativeWire']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionWireTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedFieldLethalWindow']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldLethalWindowTest'],cwd=root,text=True,timeout=20).strip()
+            root_env={**os.environ,'PYTHONPATH':os.pathsep.join(str(HERE.parents[2]/x) for x in ('encounters','runtime','wildlife'))}
+            subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_progression_worker.Test.test_progression_worker_exact_dual_lane'],cwd=root,env=root_env,check=True,timeout=45)
+            warrior_transform['correctedProgressionRewardAndXpOffline']='Actual signed native-shaped file ingress, exact selected SQLite guardian/ordinary journals and common owner reserve/freeze/start/receipt/release; no authenticated native grant'
+            wire=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.huntxp.CorrectedProgressionWireTest','frame'],cwd=root,text=True,timeout=20).strip().splitlines()
+            fixture=root/'progression-java-frame.txt';fixture.write_text('\n'.join(wire)+'\n')
+            subprocess.run([sys.executable,'-B','-c',"from pathlib import Path; from native_stage33_scheduler import signed; import sys; r,t=Path(sys.argv[1]).read_text().splitlines(); v=signed(bytes.fromhex(r),t,bytes([1])*32,'ORIGINS-CORRECTED-PROGRESSION-NATIVE-FRAME-V1'); assert v['observed']==1<<34 and v['freshOrigin'] is None; w=v['ordinaryXp']; assert signed(bytes.fromhex(w['raw']),w['tag'],bytes([3])*32,'ORIGINS-STAGE33-CORRECTED-ORDINARY-HUNT-PROFILE-V1')['xp']==4",str(fixture)],cwd=root,env=root_env,check=True,timeout=20)
+            warrior_transform['correctedProgressionCrossWire']='Actual Java encoder → Python canonical signature verification; 64-bit saved tick and explicit null'
+
             warrior_transform['correctedDungeonRoomGeometryOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPartyDungeonRoomGeometryTest',str(HERE.parents[2]/'encounters/native_pair')],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedHudPacketsOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.equipment.CorrectedHudPacketArbiterTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedHudTransformsOffline']=corrected_hud_transform_review(root,wildlife,out,test_cp,java)

@@ -10,7 +10,7 @@ from generate_corrected_exact_roots import exact_manifest
 HERE=Path(__file__).resolve().parent
 # Each review is tied to a real design/native source, never a generic role spell.
 HELD={
-'F001':('GeodudeSturdy.java','Lethal replacement; final post-absorption predicted HP + actual save/readback + no native death-protection conflict; retain 2 HP.','Cooldown review and native final-loss writer required.'),
+'F001':('NativeCorrectedSturdy.java','Exact selected native F001 final post-absorption one-heart replacement, required production seam and actual stock mock readback proven; independently saved 1800t/once-per-encounter V2 candidate and bounded worker.','No separately approved authenticated F001 physical encounter source; numerical V2 remains candidate. Passive not a selectable command.'),
 'F002':('IgglybuffSing.java','Server radial visible hostile cohort + native sleep instance authorization/expiry, independent from ordinary Cobblemon pose.','Radius/duration/cooldown not ratified; actual sleep source required.'),
 'F003':('MagikarpDesperateFighter.java','Actual scoped direct Warrior attack with native low-health crossing and one positive readback.','Threshold/cooldown/extra damage unratified.'),
 'F005':('PsyduckHeadacheProposal.java','Separate exact incoming confusion/mitigation direction; new Reedlock field geometry is not a grant.','Design proposal only; effect and coefficients await review.'),

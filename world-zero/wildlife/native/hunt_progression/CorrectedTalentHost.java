@@ -84,6 +84,16 @@ final class CorrectedTalentHost implements CorrectedCharacterTalentUnit.Host,Cor
  public boolean legacyTalentWriterOff(class_3218 w,class_3222 p){return legacyWritersOff(w,p);}
  public CorrectedNineTalentMenu.View earlyView(class_3218 w,class_3222 p){return actor(w,p)&&!fence.frozen(p.method_5667())?profiles.earlyView(w,p):null;}
  public FiftyCurrentHuntProfileProof exactProfile(class_3218 w,class_3222 p){if(!legacyWritersOff(w,p))return null;var v=profiles.exact(w,p);return v==null?null:FiftyCurrentHuntProfileProof.observe(w,p,v.durable(),v.mirror(),profile,profiles);}
+ record Progression(Profile original,DungeonRewardCommitWire.Wire reward,DungeonRewardCommitWire.Wire xp){}
+ /** Exact current sole earned native marker, separately signed for each
+  * progression journal. Never constructed from caller-provided profile fields. */
+ Progression progression(class_3218 w,class_3222 p,byte[] rewardKey,byte[] xpKey){
+  if(!legacyWritersOff(w,p)||rewardKey==null||xpKey==null||Arrays.equals(rewardKey,xpKey))return null;
+  try{var original=profiles.exact(w,p);if(original==null)return null;var a=FiftyCurrentHuntProfileProof.rewardProfile(w,p,original.durable(),original.mirror(),profile,profiles,rewardKey);var b=SelectedHuntXpCommitWire.profile(w,p,original.durable(),original.mirror(),profile,profiles,xpKey);var again=profiles.exact(w,p);
+   return a!=null&&b!=null&&again!=null&&again.durable()==original.durable()?new Progression(original,a,b):null;
+  }catch(Exception|LinkageError refused){return null;}
+ }
+
  public CorrectedNineTalentCombatProof.Signed current(class_3218 w,class_3222 p,FiftyHuntXpPersistentProfile exact,CorrectedNineTalentBudget.Mark m,long now){
   if(!legacyWritersOff(w,p)||exact==null||!exact.equals(((AttachmentTarget)p).getAttached(profile))||!Objects.equals(m,marker(p)))return null;
   var s=fence.frozen(p.method_5667())?retained.get(p.method_5667()):transport.current(p.method_5667());if(s==null)s=retained.get(p.method_5667());return s!=null&&CorrectedNineTalentCombatProof.fresh(s.claim().observed(),now)?s:null;

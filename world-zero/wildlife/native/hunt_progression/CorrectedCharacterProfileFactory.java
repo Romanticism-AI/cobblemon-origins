@@ -18,6 +18,7 @@ public final class CorrectedCharacterProfileFactory {
   private final AttachmentType<FiftyHuntXpPersistentProfile> earned;private final AttachmentType<CorrectedNineTalentBudget.Mark> talent;private final AttachmentType<Stage33NineTalentBudget.Mark> legacy;
   private Descriptors(AttachmentType<FiftyHuntXpPersistentProfile> e,AttachmentType<CorrectedNineTalentBudget.Mark> t,AttachmentType<Stage33NineTalentBudget.Mark> l){earned=e;talent=t;legacy=l;}
   public AttachmentType<?> earned(){return earned;}public AttachmentType<?> talent(){return talent;}public AttachmentType<?> legacyNine(){return legacy;}
+  AttachmentType<FiftyHuntXpPersistentProfile> earnedType(){return exact()?earned:null;}
   boolean exact(){return FiftyHuntXpNativeSave.descriptor(earned)&&CorrectedNineTalentSave.descriptor(talent)&&Stage33NineTalentSave.descriptor(legacy)&&AttachmentRegistryImpl.get(earned.identifier())==earned&&AttachmentRegistryImpl.get(talent.identifier())==talent&&AttachmentRegistryImpl.get(legacy.identifier())==legacy;}
  }
  public record Keys(SecretKey coordinator,SecretKey currentProfile,SecretKey nativeReceipt,SecretKey ingress,SecretKey workerFrame,SecretKey currentTalent){

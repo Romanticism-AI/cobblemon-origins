@@ -1,0 +1,47 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualProductionMixinTransformed": true,
+  "alphaReady": false,
+  "detachedRuntimeClassTreeSha256": "e77d4ca1907dcfac9a81282c0cab172a62a7be672e6df650885d4d71ddab1384",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "369c536a03945270d54042ae1e8b544301a28544702b17176b84ed7b64741156",
+  "nativeAuthenticationObserved": false,
+  "nativeSelectedSturdyObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "fbfc6dcaa459e7f58c65a359d21f4c88e328a851ef4ec2096f6cfa2cf6f4b6a7",
+  "schema": "origins/native-sturdy-production-seam-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsSturdyFinalLossFixtureMixin.java": "86f84876e98496e22019e1a7dc132dc6c992bf28e1e9f84fbaf8753e2c1c640f",
+    "qa/native/gametest/OriginsSturdyFinalLossGameTest.java": "c26ea070c80c3e8e53ad4d4bcb60d9cd1aebc86fa60b3f867d7df9f2ff298b19",
+    "qa/native/gametest/OriginsSturdyProductionSeamGameTest.java": "dcf6e5d4b2fe4ccac7a65e56fdcc2efeead8c311272ef2e0c123e7b069b6bd97",
+    "qa/native/gametest/origins.sturdy-final-loss-fixture.mixins.json": "a39cb125ff56846dc34879af5e2cec8b5befdfd8e2e926efb7aa49214deb89e4",
+    "qa/native/gametest/run_sturdy_production_seam_gametest.py": "8d5add4247d19f05e4a8920cb6f8fe15e34d5a0f7598cce0e9eb7383fe1102d5",
+    "wildlife/bond/root_policy/CorrectedSturdyChargeBridge.java": "ad1c62ad6fb91f82ce89226ef12d5562d37bcae790319af4119a5f5c674fd93f",
+    "wildlife/bond/root_policy/CorrectedSturdyChargeLedger.java": "c8c79ebf67135c99e9fc784f209deacba873761151f9645964e796914118799e",
+    "wildlife/bond/root_policy/CorrectedSturdyDamageHook.java": "299a72f612b9f29236293ee01bd285e3b351801952f2b3875836fc469afaa699",
+    "wildlife/bond/root_policy/NativeCorrectedSturdy.java": "8908e9e2623478ea4ef40371d602470235ed512955e6cfd70f109e8982994c55",
+    "wildlife/bond/root_policy/NativeSturdyFinalLossPolicy.java": "b8761db08fc1d6c2f8e8029a765703d24c9815e0486ec58f8cbd0629baf4a660",
+    "wildlife/bond/root_policy/RootBondPolicy.java": "8926cd2f2de3ddc789e023fcfdc5ffc167a9c92f615afa5ce625142d084f561d",
+    "wildlife/bond/root_policy/mixin/CorrectedSturdyFinalLossMixin.java": "3fe8a85d79f5b931dbbb6e39ac8be4249d9b1b20a43503d9312a3a156dbf5ee9",
+    "wildlife/bond/root_policy/staging/sturdy/origins.corrected-sturdy.offline-test.mixins.json": "1440564117f5e2de30b040a556d2a253e9851b9dab3888b382dcd553ccfeb45f"
+  },
+  "stockTransformProof": {
+    "fixtureOnly": true,
+    "fixtureSturdyHp": 2,
+    "nativeAbsorptionAfter": 0,
+    "nativeNonlethalHp": 3,
+    "nativeStockHp": 0,
+    "nativeTotemHp": 1,
+    "selectedBondAuthenticated": false
+  },
+  "tests": [
+    "originssturdyproductionseamgametest.actualrequiredunarmedproductionseam"
+  ]
+}

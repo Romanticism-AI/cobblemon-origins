@@ -32,7 +32,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
         List<Identity> identities(){return ids;}
     }
     static final class Bound{
-        private final Prepared prepared;private final long tick;
+        private final Prepared prepared;private final long tick;private final Set<UUID> groundAttempts=new HashSet<>(),groundWitnesses=new HashSet<>();
         private Bound(Prepared p,long t){prepared=p;tick=t;}
         Prepared prepared(){return prepared;}long tick(){return tick;}
         List<PokemonEntity> entities(){return prepared.entities;}
@@ -54,7 +54,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
     private PokemonEntity loading;private boolean sawLoad,duplicate,closed;
     private GuardianSelectedSpawnHost(class_3218 w,Host h,byte[] k){world=w;host=h;key=k.clone();}
     static synchronized GuardianSelectedSpawnHost candidate(boolean explicit,class_3218 w,Host h,byte[] key,String independentPin){
-        if(!explicit||w==null||h==null||key==null||key.length!=32||Arrays.equals(key,new byte[32])||!Stage33SoloGuardianEventExporter.sha(key).equals(independentPin)||!Stage33ReturnEventExporter.context(w)||ACTIVE.containsKey(w.method_8503())||registrationPoisoned)return null;
+        if(!explicit||w==null||h==null||key==null||key.length!=32||Arrays.equals(key,new byte[32])||!Stage33SoloGuardianEventExporter.sha(key).equals(independentPin)||!Stage33ReturnEventExporter.context(w)||!GuardianSelectedNativeGuard.transformed()||ACTIVE.containsKey(w.method_8503())||registrationPoisoned)return null;
         try{
             if(!registered){registrationPoisoned=true;ServerEntityEvents.ENTITY_LOAD.register((e,actual)->{var x=ACTIVE.get(actual.method_8503());if(x!=null)x.loaded(e,actual);});registered=true;registrationPoisoned=false;}
             var x=new GuardianSelectedSpawnHost(w,h,key);ACTIVE.put(w.method_8503(),x);return x;
@@ -65,7 +65,7 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
     static PokemonEntity build(class_3218 world,GuardianSelectedNativeScope.Profile spec){try{var entity=GuardianSelectedSpecimenFactory.build(world,target(spec));return specimen(world,spec,entity,false)?entity:null;}catch(RuntimeException|LinkageError denied){return null;}}
     static boolean shape(GuardianSelectedNativeScope.Profile spec,Pokemon p){return GuardianSelectedSpecimenFactory.shape(target(spec),p);}
     static boolean specimen(class_3218 w,GuardianSelectedNativeScope.Profile spec,PokemonEntity e,boolean inserted){
-        if(e==null||e.method_37908()!=w||!e.method_5805()||e.method_31481()||e.isBattleClone()||e.isBattling()||e.getBattleId()!=null||!e.isUncatchable()||!e.method_5987())return false;
+        if(e==null||e.method_37908()!=w||!e.method_5805()||e.method_31481()||e.isBattleClone()||e.isBattling()||e.getBattleId()!=null||!e.isUncatchable()||!GuardianSelectedNativeGuard.marked(e)||!e.method_5987())return false;
         var p=e.getPokemon();if(p==null||!GuardianSelectedNativeScope.stockAssociation(p.getEntity()==e,p.getEntity()==null,false,false,0,0)||p.getOwnerUUID()!=null||p.isBattleClone()||p.getOriginalTrainer()!=null||p.getOriginalTrainerType()!=OriginalTrainerType.NONE||p.getStoreCoordinates().get()!=null||!p.isUncatchable()||!shape(spec,p))return false;
         if(!FiftyRegionalAdmission.real(e.method_5667())||!FiftyRegionalAdmission.real(p.getUuid())||e.method_5667().equals(p.getUuid())||(inserted?w.method_14190(e.method_5667())!=e:w.method_14190(e.method_5667())!=null))return false;
         var c=spec.seat();var b=e.method_5829();
@@ -135,21 +135,32 @@ final class GuardianSelectedSpawnHost implements AutoCloseable {
     void abandon(Prepared p){
         if(p!=null&&world.method_8503().method_18854()&&pending.remove(p.permit.run(),p)){attempted.add(p.permit.run());host.uncertain(p);}
     }
-    boolean ready(Bound b){try{
+    boolean structurallyReady(Bound b){return ready(b,false);}
+    boolean ready(Bound b){return ready(b,true);}
+    private boolean ready(Bound b,boolean requireGround){try{
         if(closed||b==null||bounds.get(b.prepared.permit.run())!=b||!host.durableBound(b,world.method_8510())||!exactActors(b.prepared.permit,b.prepared.actors,world.method_8510())||!sameSessions(b.prepared)||!raw(b.prepared.selected)||!aliases(b.prepared,true))return false;
         long now=world.method_8510();
         for(int i=0;i<b.entities().size();i++){
             var e=b.entities().get(i);if(!specimen(world,b.prepared.selected.profiles().get(i),e,true))return false;
             var bBox=e.method_5829();if(!GuardianSelectedNativeScope.bodyEnvelope(b.prepared.selected.profiles().get(i),bBox.field_1323,bBox.field_1322,bBox.field_1321,bBox.field_1320,bBox.field_1325,bBox.field_1324,true))return false;
             var association=e.getPokemon().getEntity();
-            if(!GuardianSelectedNativeScope.stockAssociation(association==e,association==null,true,e.method_24828(),b.tick(),now))return false;
+            if(!GuardianSelectedNativeScope.stockAssociation(association==e,association==null,true,!requireGround||e.method_24828()||b.groundWitnesses.contains(e.method_5667())&&GuardianSelectedSpecimenFactory.hoverSupported(world,target(b.prepared.selected.profiles().get(i)),e),b.tick(),now))return false;
         }
         return true;
     }catch(RuntimeException|LinkageError denied){return false;}}
+    /** Called only after independent signed future battle due is current.
+     * One actual ground-collision witness per original; never pre-ground on
+     * an earlier tick or retry a failed native contact. */
+    boolean groundedForDispatch(Bound b){if(!structurallyReady(b))return false;
+        for(int i=0;i<b.entities().size();i++){var e=b.entities().get(i);if(!e.method_24828()){
+            if(!b.groundAttempts.add(e.method_5667())||!GuardianSelectedSpecimenFactory.confirmGroundContact(world,target(b.prepared.selected.profiles().get(i)),e))return false;b.groundWitnesses.add(e.method_5667());
+        }}
+        return ready(b);
+    }
     /** Active battle may contain an already fainted opponent; room authority
      * is still the retained exact bound and original player seats, not a
      * claim that every original specimen is physically loaded after faint. */
-    boolean roomGeometryCurrent(Bound b,long now){try{return !closed&&b!=null&&world.method_8503().method_18854()&&world.method_8510()==now&&bounds.get(b.prepared.permit.run())==b&&exactActors(b.prepared.permit,b.prepared.actors,now)&&sameSessions(b.prepared)&&raw(b.prepared.selected);}catch(RuntimeException|LinkageError denied){return false;}}
+    boolean roomGeometryCurrent(Bound b,long now){try{return !closed&&b!=null&&world.method_8503().method_18854()&&world.method_8510()==now&&bounds.get(b.prepared.permit.run())==b&&b.entities().stream().allMatch(GuardianSelectedNativeGuard::marked)&&exactActors(b.prepared.permit,b.prepared.actors,now)&&sameSessions(b.prepared)&&raw(b.prepared.selected);}catch(RuntimeException|LinkageError denied){return false;}}
     @Override public void close(){if(!world.method_8503().method_18854())throw new IllegalStateException("native thread");closed=true;ACTIVE.remove(world.method_8503());for(var p:pending.values())host.uncertain(p);pending.clear();}
 
  boolean attached(){return !closed&&world.method_8503().method_18854()&&ACTIVE.get(world.method_8503())==this;}

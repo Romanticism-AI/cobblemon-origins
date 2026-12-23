@@ -76,13 +76,19 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   targets refuse; no group protection, mind control or invented coefficient.
   Exact scope, target identity, cooldown, expiry and ambiguous sink tests passed.
 
-- **F001 Geodude / Sturdy:** pending exact ordinary hostile PvE lethal
-  loss, final post-mitigation native HP prediction and no already present
-  death protection. Save leaves precisely two native HP (one Minecraft
-  heart), not a revive, heal, broad cancellation, or invulnerability.
-  Exact encounter fence, provisional Guardian scope, independent
-  same-action observations and uncertain sink refusal tested. Cooldown
-  is an injected private candidate; no native final-loss writer.
+- **F001 Geodude / Sturdy:** canonical ordinary hostile PvE final-loss
+  replacement leaves precisely two native HP (one Minecraft heart), not a
+  revive, heal, broad cancellation, or invulnerability. The new required
+  original post-absorption native seam is transformed in an isolated actual
+  server GameTest; a separate explicitly tagged mock proves stock HP0 vs
+  fixture HP2, same consumed absorption, nonlethal loss unchanged and native
+  Totem precedence. The corrected selected F001 Guardian Rock/Ground source
+  and bounded off-thread one-shot charge ledger/bridge are separate OFF
+  candidates. A proposed 1800 saved-world-tick account cooldown, once per
+  encounter, is marked new V2 balance, not previously ratified. Current
+  F041-only field mode does not authorize an F001 encounter, and no selected
+  authenticated Sturdy execution is claimed. Passive not counted as a new
+  selectable command.
 - **F003 Magikarp / Desperate Fighter:** exactly one scoped pending direct
   Warrior PvE offense under active owned Water Magikarp, with true
   current HP/max HP from two equal independent observations of the same

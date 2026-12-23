@@ -18,6 +18,10 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
   boolean current(CorrectedOriginScope scope,class_3218 world,long tick);
   Request next(CorrectedOriginScope scope,class_3218 world,long tick,Set<UUID> excludedOwners);
   boolean exactRequest(Request request,long tick);
+  /** Original common token must be handed to concrete host before any native effect. */
+  default boolean claimed(Request request,CorrectedNativeOwnerFence.WriteToken owner,long tick){return false;}
+  default void released(Request request){}
+  default void retireHost(){}
   /** Independent original receipt/freeze still current; scoreboard is only an absolute mirror. */
   default boolean exactMirror(Request request,FiftyHuntXpNativeSave.DurableProof proof,long tick){return false;}
   boolean publishReceipt(byte[] raw,String tag);
@@ -61,7 +65,7 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
  private long activeWork(){return pending.values().stream().filter(v->!v.failed).count();}
  private void start(Request q,long now){
   if(activeWork()>=8||consumed.size()>=100000||!request(q,now)||consumed.contains(q.nonce())||pending.containsKey(q.after().owner()))return;
-  try{String intent=DungeonRewardCommitWire.sha(q.marker());var owner=fence.claim(q.actor(),q.after().dungeonReward()?"DUNGEON_REWARD":"XP",q.nonce(),intent);if(owner==null)return;var w=new Work(q,owner,now);consumed.add(q.nonce());pending.put(q.after().owner(),w);
+  try{String intent=DungeonRewardCommitWire.sha(q.marker());var owner=fence.claim(q.actor(),q.after().dungeonReward()?"DUNGEON_REWARD":"XP",q.nonce(),intent);if(owner==null)return;var w=new Work(q,owner,now);consumed.add(q.nonce());pending.put(q.after().owner(),w);if(!host.claimed(q,owner,now)){hold(w);return;}
    FiftyHuntXpNativeSave.Ticket ticket;
    try{ticket=q.first()!=null?save.beginDungeonRewardFirstServiceSave(world,q.actor(),q.first(),q.after()):q.after().dungeonReward()?save.beginDungeonRewardSave(world,q.actor(),q.after()):save.beginNativeSave(world,q.actor(),q.after());}catch(Exception|LinkageError denied){hold(w);return;}
    if(ticket==null||!fence.stillFrozen(owner)){hold(w);return;}
@@ -82,11 +86,11 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
  @Override public boolean activated(CorrectedWoodlandRuntimeComposition.Token a){return a==token&&active()&&armed&&save!=null&&mirror!=null&&faction!=null&&faction.ready()&&dropActive!=null&&dropActive.ready()&&!worker.isShutdown();}
  @Override public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token a){
   if(s!=server||a!=token||!active())throw new IllegalStateException("wrong corrected REWARDS composition");activate();if(!activated(a))throw new IllegalStateException("corrected reward authority lost");long t=world.method_8510();dropActive.tick(s);
-  if(lastFaction==Long.MIN_VALUE||t-lastFaction>=20){faction.tick();lastFaction=t;}
-  for(var w:List.copyOf(pending.values())){if(w.failed)continue;if(!fence.stillFrozen(w.owner)){hold(w);continue;}if(w.proof!=null&&w.wire==null){mirrorAndSeal(w,t);continue;}if(w.published&&w.wire!=null){var release=host.settled(w.request,w.wire.raw(),w.wire.mac(),t);if(release!=null&&fence.releaseExact(w.owner,release.raw(),release.seal()))pending.remove(w.request.after().owner(),w);}else if(t%20==0)retry(w);}
+  if(lastFaction==Long.MIN_VALUE||t-lastFaction>=4){faction.tick();lastFaction=t;}
+  for(var w:List.copyOf(pending.values())){if(w.failed)continue;if(!fence.stillFrozen(w.owner)){hold(w);continue;}if(w.proof!=null&&w.wire==null){mirrorAndSeal(w,t);continue;}if(w.published&&w.wire!=null){var release=host.settled(w.request,w.wire.raw(),w.wire.mac(),t);if(release!=null&&fence.releaseExact(w.owner,release.raw(),release.seal())){pending.remove(w.request.after().owner(),w);host.released(w.request);}}else if(t%20==0)retry(w);}
   if(activeWork()<8){var q=host.next(scope,world,t,Set.copyOf(pending.keySet()));if(q!=null)start(q,t);}
  }
  @Override public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s!=server||!activated(a))throw new IllegalStateException("corrected reward lane unavailable");if(p!=null){faction.reconcile(p);dropActive.join(p);}}
  @Override public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s==server&&p!=null){if(dropActive!=null)dropActive.leave(p);var w=pending.get(p.method_5667());if(w!=null)hold(w);}}
- @Override public void retire(){if(retired)return;retired=true;armed=false;for(var w:pending.values())hold(w);worker.shutdown();if(faction!=null)faction.retire();if(dropActive!=null)dropActive.retire();else dropHost.retireTransport();}
+ @Override public void retire(){if(retired)return;retired=true;armed=false;for(var w:pending.values())hold(w);worker.shutdown();if(faction!=null)faction.retire();if(dropActive!=null)dropActive.retire();else dropHost.retireTransport();host.retireHost();}
 }

@@ -176,6 +176,13 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   }catch(ReflectiveOperationException|RuntimeException|LinkageError refused){return new ProfileRoom(true,null);}
  }
  public record RoomGeometry(Object collider,double minX,double minY,double minZ,double maxX,double maxY,double maxZ){}
+ /** Geometry paired only with exact original profileRoom; no worker.actor
+  * call or target permission, avoiding circular unified profile/room assembly. */
+ public static RoomGeometry profileGeometry(MinecraftServer s,class_3222 actor,int tick){
+  var identity=profileRoom(s,actor,tick);if(identity==null||!identity.retained()||identity.identity()==null)return null;
+  var h=ACTIVE.get(s);if(h==null||h.encounter!=identity.identity())return null;
+  return new RoomGeometry(identity.identity(),h.site.bx()-16,h.site.by()-8,h.site.bz()-16,h.site.bx()+17,h.site.by()+9,h.site.bz()+17);
+ }
  public static RoomGeometry room(MinecraftServer s,class_3222 actor,int t){if(s==null||actor==null||!s.method_18854()||s.method_3780()!=t)return null;var h=ACTIVE.get(s);if(h==null||h.encounter==null)return null;var x=h.encounter;
   try{if(!h.current(h.world.method_8510())||x.pending.actor()!=actor||x.boundSha==null||x.phase==Phase.QUARANTINED||!(h.shape(x.pending,true,true)&&x.phase!=Phase.TERMINAL||h.lethalRoom(x,t))||!h.actor(x.pending,h.world.method_8510(),false))return null;return new RoomGeometry(x,h.site.bx()-16,h.site.by()-8,h.site.bz()-16,h.site.bx()+17,h.site.by()+9,h.site.bz()+17);}catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}}
  public static PokemonEntity controlled(MinecraftServer s,class_3222 actor,PokemonEntity e,int t){

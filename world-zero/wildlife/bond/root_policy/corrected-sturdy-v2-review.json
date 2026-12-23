@@ -1,0 +1,16 @@
+{
+  "schema": "origins/corrected-sturdy-v2-candidate/1",
+  "status": "separate-creative-review-OFF",
+  "family": "F001",
+  "root": "cobblemon:geodude",
+  "role": "GUARDIAN",
+  "affinities": ["ground", "rock"],
+  "canonicalDesignSha": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "resultingNativeHp": 2,
+  "minimumPreNativeHp": 2,
+  "candidateCooldownWorldTicks": 1800,
+  "oncePerEncounter": true,
+  "scope": "original controlled hostile direct PvE; actual final post-armor/post-absorption HP-loss operand",
+  "excludes": ["already-present native Totem of Undying", "unavoidable or bypass damage", "player damage", "environment", "scripted damage", "revival", "heal", "invulnerability"],
+  "balanceRationale": "One lethal prevention can save a Guardian from a fatal mistake but must not reset each room transition, specimen swap or reconnect. An independently saved account cooldown of 1800 ticks (90 seconds at 20 TPS) plus one use per exact encounter is a conservative alpha candidate, not a prior numerical agreement. Existing nominal field base damage and class guard reduction remain unchanged."
+}

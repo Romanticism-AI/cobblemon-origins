@@ -101,13 +101,17 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
  }
  /** Exact native common RESERVED/STARTED (unclaimed) or claimed token read-only
   * profile joins a specific retained released origin receipt, not an arbitrary frozen actor. */
+ private static boolean ordinaryRetainedLane(String lane){return Set.of("TOOL_ISSUE","WORKSHOP","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FOOD_HARVEST","COOK","ALCHEMY").contains(lane);}
+ private static boolean ordinaryRetainedPhase(String lane,Object phase){
+  return switch(lane){case "WORKSHOP","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","COOK","ALCHEMY"->"PAID".equals(phase);case "STARTER_REPAIR_CRAFT"->"FIELD".equals(phase);case "FOOD_HARVEST"->Set.of("CLASS","FIELD","PAID").contains(phase);case "TOOL_ISSUE"->true;default->false;};
+ }
  public ReleasedProfile retainedProfile(class_3222 actor,String receiptSha,CorrectedOwnerPermit.Plan plan){
-  if(!server.method_18854()||!ack.noLegacy(actor)||plan==null||!Set.of("TOOL_ISSUE","WORKSHOP","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE").contains(plan.lane())||!actor.method_5667().equals(plan.owner())||!Objects.equals(actor.method_45163().comp_1085(),plan.session())||!fence.reservedExact(actor,plan)&&!fence.startedExactUnclaimed(actor,plan))return null;
-  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&(!Set.of("WORKSHOP","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE").contains(plan.lane())||"PAID".equals(p.proof().fields().get("phase")))&&(!"STARTER_REPAIR_CRAFT".equals(plan.lane())||"FIELD".equals(p.proof().fields().get("phase")))?p:null;
+  if(!server.method_18854()||!ack.noLegacy(actor)||plan==null||!ordinaryRetainedLane(plan.lane())||!actor.method_5667().equals(plan.owner())||!Objects.equals(actor.method_45163().comp_1085(),plan.session())||!fence.reservedExact(actor,plan)&&!fence.startedExactUnclaimed(actor,plan))return null;
+  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&ordinaryRetainedPhase(plan.lane(),p.proof().fields().get("phase"))?p:null;
  }
  public ReleasedProfile retainedProfile(class_3222 actor,String receiptSha,CorrectedNativeOwnerFence.WriteToken token){
-  if(!server.method_18854()||!ack.noLegacy(actor)||token==null||!Set.of("TOOL_ISSUE","WORKSHOP","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE").contains(token.plan().lane())||!actor.method_5667().equals(token.plan().owner())||!Objects.equals(actor.method_45163().comp_1085(),token.plan().session())||!fence.stillFrozen(token))return null;
-  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&(!Set.of("WORKSHOP","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE").contains(token.plan().lane())||"PAID".equals(p.proof().fields().get("phase")))&&(!"STARTER_REPAIR_CRAFT".equals(token.plan().lane())||"FIELD".equals(p.proof().fields().get("phase")))?p:null;
+  if(!server.method_18854()||!ack.noLegacy(actor)||token==null||!ordinaryRetainedLane(token.plan().lane())||!actor.method_5667().equals(token.plan().owner())||!Objects.equals(actor.method_45163().comp_1085(),token.plan().session())||!fence.stillFrozen(token))return null;
+  var p=exactProfile(actor);return p!=null&&p.receiptSha().equals(receiptSha)&&ordinaryRetainedPhase(token.plan().lane(),p.proof().fields().get("phase"))?p:null;
  }
  /** Exact capture-only retained readback under actual common CAPTURE_STOCK
   * freeze. Not a combat/loadout authority, no earned fallback, PAID origin only. */
@@ -130,6 +134,17 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
   private final CorrectedOriginNativeSave reader;private final CorrectedOriginNativeSave.DurableProof durable,guardian;private final boolean empty;
   private CombatBinding(CorrectedOriginNativeSave reader,CorrectedOriginNativeSave.DurableProof p,CorrectedOriginNativeSave.DurableProof g,boolean e){this.reader=reader;durable=p;guardian=g;empty=e;}
   public CorrectedOriginNativeSave reader(){return reader;}public CorrectedOriginNativeSave.DurableProof durable(){return durable;}public CorrectedOriginNativeSave.DurableProof guardianClass(){return guardian;}public boolean emptyTalent(){return empty;}
+ }
+ /** Exact frozen DUNGEON_REWARD original PAID migration source only.
+  * Does not expose an ordinary current combat view or a fresh starter writer. */
+ public CombatBinding retainedRewardSource(class_3222 actor,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken claimed){
+  if(actor==null||plan==null||!"DUNGEON_REWARD".equals(plan.lane()))return null;
+  var b=retainedLaneProfile(actor,plan,claimed,"DUNGEON_REWARD",true);if(b==null)return null;
+  var r=row(actor,world.method_8510());var reader=activeOrigin.combatReader();
+  if(r==null||r.origin()==null||!r.emptyTalent()||reader==null||!Arrays.equals(b.durable().payload(),r.origin().raw()))return null;
+  CorrectedOriginNativeSave.DurableProof guardian=null;
+  if(b.durable().marker().role()==6){var g=r.guardianClass();if(g==null)return null;guardian=activeOrigin.guardianClass(actor,b.durable(),g.raw(),g.tag());if(guardian==null)return null;}
+  return new CombatBinding(reader,b.durable(),guardian,true);
  }
  public CombatBinding currentCombat(class_3222 actor){
   var profile=currentProfile(actor);if(profile==null)return null;var r=row(actor,world.method_8510());if(r==null||r.origin()==null||!r.emptyTalent())return null;var p=activeOrigin.currentCombatProof(actor);var reader=activeOrigin.combatReader();if(p==null||reader==null||!Arrays.equals(p.payload(),r.origin().raw()))return null;

@@ -42,6 +42,31 @@ class Test(unittest.TestCase):
    ww.close();ww=Worker(Path(d)/'w',aa,f,b'r'*32,b'a'*32,explicit=True,live_evidence=fh);self.assertEqual(frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex())['phase'],'SETTLED')
    # Exact immutable spool roundtrip of already settled native frame; no new grant.
    root=Path(d)/'spool';root.mkdir(mode=0o700);body=dict(scope=ww.scope,phase='SAVED',owner=owner,nonce=p.nonce,request=None,plan=p.body(),proof=raw.hex(),proofTag=tag.hex(),boot=boot,observed=due);envelope,et=sign(LIVE,body,b'r'*32);file=root/(h(envelope)+'.receipt');fd=os.open(file,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.write(fd,canonical(dict(raw=envelope.hex(),tag=et.hex())));os.close(fd);sp=Spool(root,ww);self.assertEqual(sp.drain(due+1),((h(envelope),'accepted'),));self.assertEqual(sp.drain(due+1),());ack=json.loads((root/(h(envelope)+'.ack')).read_bytes());self.assertEqual(auth(bytes.fromhex(ack['raw']),bytes.fromhex(ack['tag']),b'a'*32,ACK)['phase'],'SETTLED')
+   from corrected_profession_runtime_views import RuntimeViews
+   with self.assertRaises(ValueError):RuntimeViews(sp,mj.scope[2],ww.request_key)
+   views=RuntimeViews(sp,mj.scope[2],b'z'*32)
+   self.assertEqual(views.step(due+1,[owner])[1][0][:3],('starter-custody.cache','published',1));self.assertEqual(views.publish(due+2,[owner])[0][:3],('starter-custody.cache','published',2))
+   cp=root/'starter-custody.cache';old=cp.read_bytes();cp.write_bytes(b'X'+old[1:]);self.assertEqual(views.publish(due+3,[owner])[0][1],'held');self.assertEqual(cp.read_bytes(),b'X'+old[1:]);cp.write_bytes(old)
+   from corrected_profession_runtime_views import CLOCK
+   clockkey=b'K'*32;clockpath=root/'profession-runtime.clock';clockdoc=dict(scope=dict(ww.scope,runtime=mj.scope[2]),boot=boot,sequence=1,observed=due+4,actors=[dict(owner=owner,session=session)])
+   clockrequest=os.getenv('ORIGINS_PROFESSION_CLOCK_FIXTURE')
+   if clockrequest:Path(clockrequest).write_bytes(canonical(clockdoc))
+   def clock_wire(doc):
+    raw=canonical([CLOCK,doc]);return digest(clockkey,raw,'sha256')+raw
+   nativeclock=os.getenv('ORIGINS_PROFESSION_CLOCK_GOLDEN')
+   clockbytes=Path(nativeclock).read_bytes() if nativeclock else clock_wire(clockdoc);self.assertEqual(clockbytes,clock_wire(clockdoc));clockpath.write_bytes(clockbytes);clockpath.chmod(0o600)
+   clockviews=RuntimeViews(sp,mj.scope[2],b'z'*32,clock_key=clockkey)
+   with self.assertRaises(ValueError):clockviews.step(due+4,[owner])
+   self.assertEqual(clockviews.step_clock()[1][0][:3],('starter-custody.cache','published',3));self.assertEqual(clockviews.step_clock(),((),()))
+   clockpath.write_bytes(clock_wire(dict(clockdoc,actors=[dict(owner=owner,session=U(888))])))
+   with self.assertRaises(ValueError):clockviews.step_clock()
+   clockpath.write_bytes(clock_wire(dict(clockdoc,sequence=2,observed=due+3)))
+   with self.assertRaises(ValueError):clockviews.step_clock()
+   clockpath.write_bytes(clock_wire(dict(clockdoc,sequence=2,observed=due+5,actors=[dict(owner=owner,session=owner)])))
+   with self.assertRaises(ValueError):clockviews.step_clock()
+   clockpath.write_bytes(clock_wire(dict(clockdoc,sequence=2,observed=due+5)));self.assertEqual(clockviews.step_clock()[1][0][:3],('starter-custody.cache','published',4))
+   self.assertEqual(RuntimeViews(sp,mj.scope[2],b'z'*32,clock_key=clockkey).step_clock(),((),()))
+   with self.assertRaises(ValueError):RuntimeViews(sp,mj.scope[2],b'z'*32)
    # Exact unstarted expiry before any native dispatch permits fresh hit nonce.
    _,past=hj.row(p);inv=past.inventoryAfter;head=hj.custody(owner)
    for tick in (2000,2009,2018):

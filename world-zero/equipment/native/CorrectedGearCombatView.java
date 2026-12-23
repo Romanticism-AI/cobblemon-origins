@@ -19,6 +19,8 @@ public final class CorrectedGearCombatView {
   /** Independently signed current corrected title + actual settled binding. */
   Signed roleProof(Admission a,Stage33GearSlotProjection.Slot slot,Stage33GearSlotProjection.Identity id,String actualFingerprint);
   default Stage33BasicVisualStackFactory.Seat visualSeat(Admission a){return null;}
+  /** Independently signed fresh empty title/virtual roster only. */
+  default boolean freshEmpty(Admission a){return false;}
  }
  record Admission(Stage33ClassProfileView profile,Object nativeSession,Object admittedSession,Object life,Object combatProfile,Object room,Object currentAuthority,Stage33GearSlotProjection.Authority titles){}
  record Binding(UUID owner,UUID session,UUID instance,String item,String slot,long epoch,int grade,int role,int level,long profileRevision,String nativeProfileSha,long observed,String scopeSha,String fingerprint,String durableTitleReceipt,String durableEquipReceipt,String policySha){
@@ -49,8 +51,8 @@ public final class CorrectedGearCombatView {
   int role=a.profile().role(),level=a.profile().level();var phase=f.get("phase");return role>=1&&role<=6&&level>=1&&level<=10&&a.profile().account().equals(p.method_5667())&&p.method_5667().toString().replace("-","").equals(f.get("actor"))&&p.method_45163().comp_1085().toString().replace("-","").equals(f.get("session"))&&f.get("observed") instanceof Long o&&o==tick&&hash(a.profile().nativeProfileSha())&&a.profile().nativeProfileSha().equals(f.get("nativeProfileSha"))&&
     (a.profile().originOnly()?Set.of("CLASS","MOUTH","FIELD","PAID").contains(phase):Set.of("HUNT_XP","DUNGEON_REWARD","SCOPE_MIGRATION").contains(phase))&&a.profile().current(w.method_8503(),w,p,a.admittedSession(),a.life(),a.combatProfile(),a.room(),w.method_8503().method_3780());
  }
- private Stage33GearSlotProjection.Snapshot snapshot(class_3222 p){
-  try{var map=((AttachmentTarget)p).getAttached(correctedType);if(map==null)return null;var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);map.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var raw=new class_1799[41];for(int i=0;i<41;i++)raw[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,raw,v);}catch(RuntimeException|LinkageError e){return null;}
+ private Stage33GearSlotProjection.Snapshot snapshot(class_3222 p,boolean fresh){
+  try{var map=((AttachmentTarget)p).getAttached(correctedType);if(map==null&&!fresh)return null;var v=new EnumMap<Stage33GearSlotProjection.Slot,class_1799>(Stage33GearSlotProjection.Slot.class);if(map!=null)map.forEach((k,s)->v.put(Stage33GearSlotProjection.Slot.valueOf(k),s));var inv=p.method_31548();var raw=new class_1799[41];for(int i=0;i<41;i++)raw[i]=inv.method_5438(i);return new Stage33GearSlotProjection.Snapshot(p.method_5667(),inv.field_7545,raw,v);}catch(RuntimeException|LinkageError e){return null;}
  }
  record Projection(Map<String,Integer> stats,Map<UUID,String> signedBindings){}
  private Projection projection(class_3218 w,class_3222 p,Admission a,Stage33GearSlotProjection.Snapshot snap,long tick){
@@ -81,8 +83,8 @@ public final class CorrectedGearCombatView {
  }
  public Verified exact(class_3218 w,class_3222 p,long tick){
   if(host==null||!live(w,p,tick))return null;
-  try{var a=host.current(w,p,tick);if(!profile(a,w,p,tick))return null;var before=snapshot(p);if(before==null)return null;var first=projection(w,p,a,before,tick);if(first==null)return null;
-   var b=host.current(w,p,tick);var after=snapshot(p);if(!profile(b,w,p,tick)||!a.profile().sameLoadout(b.profile())||!a.profile().fields().equals(b.profile().fields())||a.nativeSession()!=b.nativeSession()||a.admittedSession()!=b.admittedSession()||a.life()!=b.life()||a.combatProfile()!=b.combatProfile()||a.room()!=b.room()||a.currentAuthority()!=b.currentAuthority()||a.titles()!=b.titles()||!Stage33GearSavedProjection.same(before,after))return null;
+  try{var a=host.current(w,p,tick);if(!profile(a,w,p,tick))return null;var before=snapshot(p,host.freshEmpty(a));if(before==null)return null;var first=projection(w,p,a,before,tick);if(first==null)return null;
+   var b=host.current(w,p,tick);var after=snapshot(p,b!=null&&host.freshEmpty(b));if(!profile(b,w,p,tick)||!a.profile().sameLoadout(b.profile())||!a.profile().fields().equals(b.profile().fields())||a.nativeSession()!=b.nativeSession()||a.admittedSession()!=b.admittedSession()||a.life()!=b.life()||a.combatProfile()!=b.combatProfile()||a.room()!=b.room()||a.currentAuthority()!=b.currentAuthority()||a.titles()!=b.titles()||!Stage33GearSavedProjection.same(before,after))return null;
    var second=projection(w,p,b,after,tick);return first.equals(second)&&live(w,p,tick)?new Verified(this,w,p,tick,b.profile(),after,second):null;
   }catch(RuntimeException|LinkageError e){return null;}
  }

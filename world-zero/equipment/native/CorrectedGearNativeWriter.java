@@ -41,6 +41,7 @@ final class CorrectedGearNativeWriter{
   default Stage33CompleteSignatureVisualFactory.Seat completeSignatureSeat(class_3218 w,class_3222 p,CorrectedGearReceipt.Mark m){return null;}
   boolean freshVirtualInventory(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   Stage33GearSlotProjection.Authority correctedTitles(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
+  default Stage33GearSlotProjection.Authority retainedTitles(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark,CorrectedNativeOwnerFence.WriteToken claimed){return null;}
   CorrectedGearAdmissionProof.Signed earnedRank(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   CorrectedGearAdmissionProof.Signed exactCurrentTitle(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark);
   default CorrectedGearEquipAdmission.Context exactCurrentEquipProfile(class_3218 world,class_3222 p,CorrectedGearReceipt.Mark mark){return null;}
@@ -112,11 +113,11 @@ final class CorrectedGearNativeWriter{
   try{
    if(!m.scope().matches(token.plan(),m.lane(),intent)){quarantine(token,m);return null;}var actor=(AttachmentTarget)p;var previous=actor.getAttached(receipt);var oldSig=signature==null?null:actor.getAttached(signature);
    if(!CorrectedGearReceipt.previous(previous,m)||oldSig!=null&&(!CorrectedSignatureCraftReceipt.valid(oldSig)||!m.scope().sameOwnerDeployment(oldSig.scope())||oldSig.scope().revision()>=m.scope().revision())||!host.priorAllSettled(w,p,previous,oldSig,m)){quarantine(token,m);return null;}
-   boolean fresh=actor.getAttached(virtual)==null&&previous==null&&oldSig==null&&host.freshVirtualInventory(w,p,m);var before=capture(p,fresh);var titles=CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null;
+   boolean fresh=actor.getAttached(virtual)==null&&previous==null&&oldSig==null&&host.freshVirtualInventory(w,p,m);var before=capture(p,fresh);var titles=CorrectedGearReceipt.MOVE.equals(m.lane())?host.retainedTitles(w,p,m,token):null;
    var visuals=CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null;
    var projected=CorrectedGearReceipt.project(m,before,recipes,gear,titles,w.method_30349(),quality,visuals);Path dir=host.playerdata(w);
    if(projected==null||dir==null){quarantine(token,m);return null;}var a=admission(w,p,m,projected,token);
-   var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.correctedTitles(w,p,m):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
+   var repeat=CorrectedGearReceipt.project(m,before,recipes,gear,CorrectedGearReceipt.MOVE.equals(m.lane())?host.retainedTitles(w,p,m,token):null,w.method_30349(),quality,CorrectedGearTitle.VISUAL.equals(m.appearance())?host.completeVisualSeat(w,p,m):null);
    if(a==null||repeat==null||!CorrectedGearSavedProjection.same(projected.expected(),repeat.expected())||!same(a,admission(w,p,m,repeat,token))||!CorrectedGearSavedProjection.same(before,capture(p,fresh))||!held(token,m,intent)||!host.legacyMetadataAbsent(w,p)||!host.exactCorrectedRequest(w,p,m,intent)){quarantine(token,m);return null;}
    var inv=p.method_31548();var after=projected.expected();
    var materials=CorrectedGearReceipt.CRAFT.equals(m.lane())?CorrectedGearFrameDebit.project(m,recipes,before,after,w.method_30349()):null;

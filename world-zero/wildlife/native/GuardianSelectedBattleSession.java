@@ -43,7 +43,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
     }
     private boolean current(){
         if(Thread.currentThread()!=nativeThread||!world.method_8503().method_18854()||!Stage33ReturnEventExporter.context(world))return false;
-        long now=world.method_8510();var p=bound.prepared().permit();if(now<p.issued()||now>=p.expires()||leads.size()!=p.seats().size()||!host.current(bound,now))return false;
+        long now=world.method_8510();var p=bound.prepared().permit();if(now<p.issued()||now>=p.expires()||leads.size()!=p.seats().size()||!bound.entities().stream().allMatch(GuardianSelectedNativeGuard::marked)||!host.current(bound,now))return false;
         try{var field=class_8609.class.getDeclaredField("field_45013");if(!field.trySetAccessible())return false;
             for(int i=0;i<leads.size();i++){
                 var lead=leads.get(i);var seat=p.seats().get(i);var a=lead.player();var m=lead.pokemon();if(a==null||a!=bound.actors().get(i)||m==null||lead.store()==null||a.field_13987==null||a.method_45163()==null||!a.method_5667().equals(seat.actor())||!a.method_45163().comp_1085().equals(seat.session())||!m.getUuid().equals(seat.lead())||!a.method_5667().equals(m.getOwnerUUID())||m.isBattleClone()||m.getSpecies()==null||m.getForm()!=m.getSpecies().getStandardForm()||!GuardianMultiRoster.alphaLeadLevel(m.getLevel())||Cobblemon.INSTANCE.getStorage().getParty(a)!=lead.store()||!lead.store().getPlayerUUID().equals(a.method_5667())||!bound.sessions().get(i).same(Stage33ReturnEventExporter.session(world,a,field))||!FiftyRegionalAdmission.actor(world.method_8503(),world,a,a.method_45163(),(class_2535)field.get(a.field_13987))||!host.exactLead(bound,i,a,m,now))return false;
