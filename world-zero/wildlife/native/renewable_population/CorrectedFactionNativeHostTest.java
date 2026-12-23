@@ -17,11 +17,13 @@ public final class CorrectedFactionNativeHostTest{
   var winner=p.cached(new UUID(0,1),now);var third=p.cached(new UUID(0,7),now);
   need(winner!=null&&third!=null&&winner.basis()==200&&winner.proof().equals(third.proof())&&winner.session().equals(new UUID(0,2))&&third.session().equals(new UUID(0,8))&&p.cached(new UUID(0,99),now)==null&&p.cached(new UUID(0,1),now+12)==null,"wrong actual frame eligibility");
   need(off(()->CorrectedFactionNativeHost.prepareOffThread(true,game,root,scope,new UUID(0,901),"f".repeat(64),frameKey,fpin,effectKey,epin))==null,"wrong boot accepted");
+  need(!p.bootstrapReady(now+12)&&p.cached(new UUID(0,1),now+12)==null,"expired frame authority");
   write(file,second);need(off(p::refreshOffThread),"new signed frame refused");
-  var renewed=p.cached(new UUID(0,1),now+1);
-  need(renewed!=null&&renewed.proof().equals(winner.proof())&&renewed.observed()>winner.observed()&&p.cached(new UUID(0,7),now+1)==null,"renewal/revocation not reflected");
-  byte[] bad=second.clone();bad[bad.length/2]^=1;write(file,bad);need(!off(p::refreshOffThread)&&p.cached(new UUID(0,1),now+1)==null,"tampered newest frame retained authority");
-  write(file,first);need(!off(p::refreshOffThread)&&p.cached(new UUID(0,1),now+1)==null,"rolled frame accepted");
-  p.close();System.out.println("PASS actual Python selected faction frame, monotonic current winner lease/current nonparticipant, revocation, wrong boot, stale/forged/rollback refusal; no native grant");
+  var renewed=p.cached(new UUID(0,1),now+13);
+  need(renewed!=null&&renewed.proof().equals(winner.proof())&&renewed.observed()>winner.observed()&&p.cached(new UUID(0,7),now+13)==null,"renewal/revocation not reflected");
+  byte[] bad=second.clone();bad[bad.length/2]^=1;write(file,bad);need(!off(p::refreshOffThread)&&p.cached(new UUID(0,1),now+13)==null,"tampered newest frame retained authority");
+  write(file,first);need(!off(p::refreshOffThread)&&p.cached(new UUID(0,1),now+13)==null,"rolled frame accepted");
+  write(file,second);need(off(p::refreshOffThread)&&p.cached(new UUID(0,1),now+13)!=null&&p.cached(new UUID(0,7),now+13)==null,"restored exact fresh frame failed");
+  p.close();need(p.cached(new UUID(0,1),now+13)==null,"structural close retained authority");System.out.println("PASS actual Python selected faction frame, monotonic current winner lease/current nonparticipant, revocation, wrong boot, stale/forged/rollback refusal; no native grant");
  }
 }

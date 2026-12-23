@@ -26,6 +26,16 @@ public final class CorrectedCombatRuntimeAssemblyTest{
    ok(new CorrectedCombatRuntimeAssembly.RoomGeometry(new Object(),new Object(),0,0,0,1,2,3).valid());
    ok(!new CorrectedCombatRuntimeAssembly.RoomGeometry(new Object(),new Object(),0,0,0,0,2,3).valid());
    ok(!new CorrectedCombatRuntimeAssembly.RoomGeometry(null,new Object(),0,0,0,1,2,3).valid());
+   Object worldIdentity=new Object(),roomIdentity=new Object();
+   var exactRoom=new CorrectedCombatRuntimeAssembly.RoomGeometry(roomIdentity,new Object(),0,0,0,1,2,3);
+   ok(CorrectedCombatRuntimeAssembly.profileRoomCompatible(worldIdentity,worldIdentity,null));
+   ok(!CorrectedCombatRuntimeAssembly.profileRoomCompatible(worldIdentity,roomIdentity,null));
+   ok(!CorrectedCombatRuntimeAssembly.profileRoomCompatible(worldIdentity,worldIdentity,exactRoom));
+   ok(CorrectedCombatRuntimeAssembly.profileRoomCompatible(worldIdentity,roomIdentity,exactRoom));
+   ok(!CorrectedCombatRuntimeAssembly.profileRoomCompatible(worldIdentity,new Object(),exactRoom));
+   var blankUnit=new CorrectedCombatBondCompositionUnit(null,null,null,null,null,null,null);
+   ok(blankUnit.currentSignatureAffinity(null,null,0,null)==null);
+   ok(CorrectedSignatureAffinityWitness.observe(null,null,null,0)==null);
   }finally{try(var walk=Files.walk(temp)){for(Path p:walk.sorted(Comparator.reverseOrder()).toList())Files.delete(p);}}
   System.out.println("Corrected combat runtime assembly checks="+checks+"; exact dual trees/keys/durable preparation and no fake native actor");
  }

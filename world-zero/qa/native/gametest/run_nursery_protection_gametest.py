@@ -45,7 +45,7 @@ def run(inputs,out,java,gametest,dependency_classes):
     classes=out/'classes';classes.mkdir()
     source=Path(__file__).resolve().parent/'OriginsNurseryProtectionGameTest.java'
     guard=W/'economy/native/workshop'
-    sources=[source,Path(__file__).resolve().parent/'OriginsNurseryProtectionFixtureMixin.java',guard/'NativeCaptureNurseryProtection.java',guard/'CorrectedCaptureNurseryProtection.java',guard/'NativeCaptureNurseryTerrainGuard.java',*sorted((guard/'mixin').glob('CaptureNursery*Mixin.java'))]
+    sources=[source,Path(__file__).resolve().parent/'OriginsNurseryProtectionFixtureMixin.java',guard/'NativeCaptureNurseryProtection.java',guard/'CorrectedCaptureNurseryProtection.java',guard/'NativeCaptureNurseryTerrainGuard.java',guard/'NativeCaptureStockProductionGuard.java',guard/'CorrectedCaptureStockRegistryProof.java',*sorted((guard/'mixin').glob('CaptureNursery*Mixin.java')),*sorted((guard/'mixin').glob('CaptureStock*Mixin.java'))]
     config=Path(__file__).resolve().parent/'origins.nursery-protection-fixture.mixins.json'
     source_hashes={p.relative_to(W).as_posix():h(p.read_bytes()) for p in [*sources,config,Path(__file__).resolve()]}
     cp=os.pathsep.join(map(str,(remap,paths['cobblemon'],paths['loader'],out/'kotlin.jar',gametest,dependency_classes,*sorted(libs.glob('*.jar')))))
@@ -65,7 +65,7 @@ def run(inputs,out,java,gametest,dependency_classes):
     need(report.is_file(),'native GameTest did not produce XML')
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==1 and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'actual class guard transform GameTest refused')
-    expected="ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 piston=1 stockControl=2 fixtureWorldOnly=true"
+    expected="ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 piston=1 production=2 stockControl=4 fixtureWorldOnly=true"
     samples=[x for x in log.read_text().splitlines() if expected in x]
     need(len(samples)==1,'missing actual guarded stock native mutation proof')
     need(source_hashes=={p.relative_to(W).as_posix():h(p.read_bytes()) for p in [*sources,config,Path(__file__).resolve()]},'source changed during GameTest')

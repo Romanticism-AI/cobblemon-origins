@@ -635,6 +635,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             physical_workshops=HERE.parents[2]/'economy'/'native'/'workshop'
             sources += sorted(physical_workshops.glob('*.java'))
             sources += sorted((physical_workshops/'bridge').glob('*.java'))
+            sources += sorted((physical_workshops/'mixin').glob('Capture*.java'))
             sources += sorted((physical_workshops.parent/'iceglass').glob('*.java'))
             sources += sorted((wildlife/'native'/'hunt_progression').glob('*.java'))
             sources += sorted((wildlife/'native'/'drop_grant').glob('Corrected*.java'))
@@ -1936,7 +1937,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             exact_roots=root/'corrected-exact-roots.tsv'
             subprocess.run([sys.executable,'-B',str(bonds/'root_policy'/'generate_corrected_exact_roots.py'),'--out',str(exact_roots)],cwd=root,check=True,timeout=20,capture_output=True,text=True)
             corrected_combat_roster=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.partybond.root.CorrectedCombatRosterTest',str(exact_roots)],cwd=root,text=True,timeout=25).strip()
-            if '223 candidate typed routes, 75/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
+            if '224 candidate typed routes, 76/90 families' not in corrected_combat_roster:raise ValueError('corrected combat native typed candidate roster drift')
             warrior_transform['correctedCombatRosterOffline']=corrected_combat_roster
             for name,klass in (('correctedFieldProfileOffline','CorrectedFieldProfileSourceTest'),('correctedAronOffline','CorrectedAronNativeTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.'+klass],cwd=root,text=True,timeout=30).strip()

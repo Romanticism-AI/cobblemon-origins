@@ -458,6 +458,16 @@ final class PrivateNativeCombatInputGate {
             return r.state()==NativeTurtwigRazorLeaf.State.OFF||r.state()==NativeTurtwigRazorLeaf.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
         },c::revoke);
     }
+    static Handler correctedAbraTeleport(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedAbraTeleport c){
+        if(c==null)throw new IllegalArgumentException("missing F007 V2 Teleport");
+        return bind(Skill.CORRECTED_ABRA_TELEPORT,s,w,a,c::boundTo,(cue,p,t)->{
+            if(p!=Phase.START&&p!=Phase.FINISH)return Effect.REFUSED;
+            var r=c.cast(cue,p==Phase.START?NativeCorrectedAbraTeleport.Step.AIM:NativeCorrectedAbraTeleport.Step.FINISH,t);
+            if(p==Phase.START&&r==NativeCorrectedAbraTeleport.State.WINDUP&&c.due(cue)==cue.due())return Effect.STARTED;
+            if(p==Phase.FINISH&&r==NativeCorrectedAbraTeleport.State.MOVED)return Effect.APPLIED;
+            return r==NativeCorrectedAbraTeleport.State.OFF||r==NativeCorrectedAbraTeleport.State.UNKNOWN?Effect.UNKNOWN:Effect.REFUSED;
+        },c::revoke);
+    }
     static Handler correctedPidgeyQuick(MinecraftServer s,class_3218 w,class_3222 a,NativeCorrectedPidgeyQuickAttack c){
         if(c==null)throw new IllegalArgumentException("missing F004 V2 Quick Attack");
         return bind(Skill.CORRECTED_PIDGEY_QUICK_ATTACK,s,w,a,c::boundTo,(cue,p,t)->{
@@ -1052,6 +1062,7 @@ final class PrivateNativeCombatInputGate {
     void retireBase(Object cue){if(values!=null)values.retire(cue);}
     Scope selectedScopeRead(int t){if(corrected==null||!live(t))return null;var a=authority.current(server,world,actor,t);var v=selectedBond(t);return a!=null&&v!=null&&v.matches(a,t)&&authority.exclusiveGate(a,gateIdentity,t)?a:null;}
     RootBondPolicy.Read selectionOwned(UUID specimen,int t){return corrected==null||!live(t)?null:ownership.correctedOwned(world,actor,t,specimen);}
+    CorrectedSignatureAffinityWitness currentSignatureAffinity(int t){return corrected!=null&&live(t)&&!busy?CorrectedSignatureAffinityWitness.observe(corrected,world,actor,t):null;}
     CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
     int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}
     boolean hasClassAt(int t){return live(t)&&retainedClassSkill!=null&&classScope(t)!=null;}

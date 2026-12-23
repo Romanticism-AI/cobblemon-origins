@@ -45,12 +45,15 @@ class Issuer(Faction):
         files.publish(n,self.boot);self.assertEqual(self.j.db.execute('SELECT COUNT(*) FROM selected_faction_issuer_request').fetchone(),(0,));self.assertEqual(files.poll(n,self.boot),(sha,));reply=root/('faction-reply-'+sha+'.receipt');v=json.loads(reply.read_bytes());result=signed(bytes.fromhex(v['raw']),v['tag'],key(92),REPLY);self.assertEqual(result['result'],'created')
         if cp:
             j=subprocess.run(['java','-ea','-cp',cp,'origins.nativeproof.CorrectedFactionMembershipNativeTest',str(root),str(n),'read'],check=True,capture_output=True,text=True);self.assertIn('PASS actual Java native canonical public name request',j.stdout);print(j.stdout.strip())
-        self.assertEqual(files.poll(n+1,self.boot),());self.assertEqual(self.issuer.process(raw,tag,n+1,self.boot),(bytes.fromhex(v['raw']),v['tag']))
-        with self.assertRaises(ValueError):self.issuer.process(*self.request(7,8,'zapdos','status','none',10021,n,boot=uid(901)),n,self.boot)
+            start=root/'issuer-first.bin';start.write_bytes((root/'faction-issuer-control.receipt').read_bytes());files.publish(n+13,self.boot);end=root/'issuer-fresh.bin';end.write_bytes((root/'faction-issuer-control.receipt').read_bytes())
+            j=subprocess.run(['java','-ea','-cp',cp,'origins.nativeproof.CorrectedFactionMembershipNativeTest',str(root),str(n),'recovery',str(start),str(end)],check=True,capture_output=True,text=True);self.assertIn('PASS issuer stale fresh recovery',j.stdout);print(j.stdout.strip())
+        clock=n+14 if cp else n+1
+        self.assertEqual(files.poll(clock,self.boot),());self.assertEqual(self.issuer.process(raw,tag,clock,self.boot),(bytes.fromhex(v['raw']),v['tag']))
+        with self.assertRaises(ValueError):self.issuer.process(*self.request(7,8,'zapdos','status','none',10021,n,boot=uid(901)),clock,self.boot)
         # Same durable DB reopen, exact keys/approval. Worker cannot accept
         # external provider events while explicit issuer has not been reopened.
         self.j.close();self.j=self.open();self.r=SelectedRewards(self.j,self.shared,*self.reward_policy,key(58),self.reward_keys,self.now,effect_key=key(85),explicit=True);self.w=self.worker()
-        with self.assertRaises(ValueError):self.w.frame(n+1,self.boot)
-        self.issuer=MembershipIssuer(self.w,*self.issuer_approval,key(93),key(89),key(92),n+1,explicit=True)
-        self.assertEqual(self.cmd(1,2,'zapdos','status','none',10022,n+1)['group'],result['group']);self.assertEqual(self.j.db.execute('SELECT COUNT(*) FROM selected_faction_public_group').fetchone(),(1,))
+        with self.assertRaises(ValueError):self.w.frame(clock,self.boot)
+        self.issuer=MembershipIssuer(self.w,*self.issuer_approval,key(93),key(89),key(92),clock,explicit=True)
+        self.assertEqual(self.cmd(1,2,'zapdos','status','none',10022,clock)['group'],result['group']);self.assertEqual(self.j.db.execute('SELECT COUNT(*) FROM selected_faction_public_group').fetchone(),(1,))
 if __name__=='__main__':unittest.main()

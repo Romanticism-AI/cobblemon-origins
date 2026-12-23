@@ -57,7 +57,7 @@ class Host:
         self.profiles,self.events,self.proofs,self.stage=map(PrivateRoot,(profiles,events,stock_proofs,stage))
         paths=[x.path for x in (self.profiles,self.events,self.proofs,self.stage)]+[self.snapshots.root,live]
         need(len(set(paths))==len(paths) and all(not (a in b.parents or b in a.parents) for i,a in enumerate(paths) for b in paths[i+1:]),'independent native/profile/stage/save roots')
-        self.live_pin=(live.stat().st_dev,live.stat().st_ino);self._now=None;self.expiry=None;self.expiry_key=None;self.clock_key=None;self.clock_root=None
+        self.live_pin=(live.stat().st_dev,live.stat().st_ino);self._now=None;self.expiry=None;self.expiry_key=None;self.clock_key=None;self.clock_root=None;self.procurement=None
     def stage_wire(self):
         _,raw,tag=self.stage.wire('current.stage',STAGE_FILE,{'raw','tag'},66000)
         return raw,tag
@@ -131,8 +131,12 @@ class Host:
         a=json.loads(raw);need(type(a)is list and len(a)==2 and a[0]==REQUEST and digest(raw)==o.source,'wrong signed capture source')
         v=a[1];r,t=self._event('REQUEST',REQUEST,v,self.pop.requests.key)
         need(r==raw and v['actor']==UUID(p.owner).hex and v['session']==UUID(p.session).hex and v['request']==UUID(p.nonce).hex and v['observed']==o.observed and v['selected']==o.selected and (o.target.slot,o.target.generation,o.target.unitFingerprint)==(v['slot'],v['generation'],v['unitFingerprint']) and self.current_capture_request(v,self._tick()) and self.snapshot(p.owner)==o.before and stock.order(self.pop.stock.book,o.before,p.nonce,'ball_throw',o.source,o.selected,o.observed,o.target,self.pop.stock.units)==o,'exact actual requested stock source changed')
+    def exact_corrected_nursery_hit(self,hit,node,s):
+        return self.procurement is not None and self.procurement.exact_hit(hit,node,s)
     def exact_corrected_stock_preflight(self,p,o,source):
-        need(source==self.pop.stock.book.identity,'wrong exact stock book');self._request(p,o);return True
+        need(source==self.pop.stock.book.identity,'wrong exact stock book')
+        if o.action!='ball_throw':return self.procurement is not None and self.procurement.preflight(p,o)
+        self._request(p,o);return True
     def authorize_capture_stock_plan(self,p,o,raw):
         self.pop.stock.shared._scope(p);self._request(p,o,raw)
         return hmac.digest(self.pop.stock.shared.keys['CAPTURE_STOCK'],COMMON+b'PLAN\0'+canonical(p.body()),'sha256')

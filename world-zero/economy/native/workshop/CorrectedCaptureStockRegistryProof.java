@@ -26,6 +26,7 @@ public final class CorrectedCaptureStockRegistryProof{
   byte[] prefix="ORIGINS-STAGE33-CORRECTED-POKE-BALL-UNIT-V1\0".getBytes(StandardCharsets.US_ASCII),json=FinalGatherXpWire.canonical(encoded);
   var both=Arrays.copyOf(prefix,prefix.length+json.length);System.arraycopy(json,0,both,prefix.length,json.length);return FinalPhysicalStageScope.digest(both);
  }
+ static boolean exactLoadedRegistry(class_3218 w){try{if(w==null||!w.method_8503().method_18854())return false;var reg=w.method_30349();var ball=NativeCaptureBallStock.stock(NativeCaptureBallStock.BALL,1);return NativeCaptureBallStock.fingerprints(reg)!=null&&ball!=null&&NativeCaptureNurseryPalette.fullNative(reg)&&MODE_UNIT.equals(modeUnit(ball,w));}catch(RuntimeException|LinkageError refused){return false;}}
  public static Proof observe(class_3218 w,CorrectedNativeOwnerFence fence){
   if(w==null||fence==null||!w.method_8503().method_18854())return null;
   try{

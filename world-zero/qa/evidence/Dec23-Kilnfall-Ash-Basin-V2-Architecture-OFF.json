@@ -1,0 +1,36 @@
+{
+  "actualAboveFloorReachableStances": 14,
+  "actualAddedNativeBlocks": 316,
+  "actualAffectedD8Probes": 1112,
+  "actualAllArchitectureVoxelsRooted": 394,
+  "actualAllPriorLocalBoundaryReachable": 264,
+  "actualArchitectureFinalVoxels": 394,
+  "actualHistoricalAndGroundStatesUnchanged": true,
+  "actualMaterialChanges": 52,
+  "actualNewLocalReachableStances": 4421,
+  "actualOpenFiveWideSluicePassage": true,
+  "actualPriorLocalReachableStances": 4451,
+  "actualRemovedOnlyFormerV1ArchitectureBlocks": 92,
+  "actualUnsafeFalls": 0,
+  "archive": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+  "base": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+  "regions": {
+    "region/r.-3.3.mca": {
+      "added": 316,
+      "changedPackets": [
+        583,
+        584,
+        585,
+        616,
+        617
+      ],
+      "recolored": 52,
+      "removed": 92,
+      "sourceRegion": "02643633d4eda96ecef1c505bc675b715823c41a7c53bf8e196e1ed937d08fee",
+      "targetRegion": "b1e54fcb84df7cbeab3658b2a8a9f9e2227edf605877fa0c1c5a9d99250747a3"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/kilnfall-actual-settling-works-architecture/1",
+  "visualApproval": false
+}

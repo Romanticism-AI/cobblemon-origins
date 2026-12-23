@@ -19,6 +19,7 @@ final class CorrectedProfessionAdmission implements CorrectedProfessionEconomyUn
   server=s;world=w;fence=f;coordinator=coord;permit=p;this.files=files;this.code=code;this.adapter=adapter;this.origin=origin;this.character=character;this.source=source;this.types=types;this.admission=admission;this.markers=markers;
  }
  boolean capture(CorrectedCaptureFactory.Assembly c){if(capture!=null||c==null||!server.method_18854()||server.method_3788()!=0)return false;capture=c;return true;}
+ void closeProcurement(){if(procurement instanceof AutoCloseable c)try{c.close();}catch(Exception ignored){}}
  boolean procurement(CorrectedProfessionEconomyFactory.Procurement p){if(procurement!=null||p==null||!server.method_18854()||server.method_3788()!=0)return false;procurement=p;return true;}
  boolean nursery(CorrectedCaptureNurserySource c){if(nursery!=null||c==null||!server.method_18854()||server.method_3788()!=0||c.commonFence()!=fence||!c.exactCompleteNativeProtection(world,fence,CorrectedCaptureStockReceipt.SOURCE))return false;nursery=c;return true;}
  @Override public CorrectedNativeOwnerFence commonFence(){return fence;}
@@ -64,7 +65,9 @@ final class CorrectedProfessionAdmission implements CorrectedProfessionEconomyUn
    var ws=roster.workshop();var wm=at.getAttached(types.workshop());if(at.getAttached(types.legacyWorkshop())!=null||at.getAttached(types.historicalWorkshop())!=null||!(ws==null||ws.revision()==0?wm==null:CorrectedWorkshopPaidReceipt.valid(wm)&&wm.identity().owner().equals(id.toString())&&wm.identity().nonce().equals(ws.prior())&&wm.identity().revision()==ws.revision()&&wm.after().equals(ws.progress())))return false;
    // No stock approval is synthesized by general reconciliation; the capture
    // assembly independently checks exact current 41-cell before-state.
-   return at.getAttached(types.alchemy())==null&&at.getAttached(types.salve())==null&&at.getAttached(types.lockbank())==null&&at.getAttached(types.brace())==null;
+   var al=source.alchemyHead(id,tick);var am=at.getAttached(types.alchemy());if(al!=null?!(al.revision()==0?am==null:CorrectedAlchemyPaidReceipt.valid(am)&&am.identity().owner().equals(id.toString())&&am.identity().revision()==al.revision()&&am.identity().nonce().equals(al.prior())&&am.after().equals(al.progress())):am!=null)return false;
+   var sv=source.salveHead(id,tick);var sm=at.getAttached(types.salve());if(sv!=null?!(sv.revision()==0?sm==null:CorrectedSalveUseReceipt.valid(sm)&&sm.identity().owner().equals(id.toString())&&sm.identity().revision()==sv.revision()&&sm.identity().nonce().equals(sv.prior())&&sm.after().equals(sv.progress())):sm!=null)return false;
+   return at.getAttached(types.lockbank())==null&&at.getAttached(types.brace())==null;
   }catch(RuntimeException|LinkageError denied){return false;}
  }
  @Override public void quarantineReconnect(class_3218 w,class_3222 p){if(w==world&&p!=null)ready.remove(p.method_5667());}
@@ -111,9 +114,11 @@ final class CorrectedProfessionAdmission implements CorrectedProfessionEconomyUn
  @Override public boolean exactDurablyReleasedRoutineRepair(class_3218 w,class_3222 p,CorrectedRoutineHarvestWriter.Ticket t){var a=admission.actor(p.method_5667(),w.method_8510());var s=t.mark().service();return a!=null&&a.latest()!=null&&a.latest().routine()&&a.latest().equals(new CorrectedProfessionAdmissionCache.Service(s.proof(),s.file(),s.tick(),s.wearBefore(),s.wearAfter(),s.revision(),true));}
  // Explicitly unavailable native lanes; no legacy scoreboard or fabricated
  // source may provide these independently. The factory feature roster omits them.
- @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedAlchemyPaidWriter.Ticket t,String r){return false;}
- @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String r){return false;}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedAlchemyPaidWriter.Ticket t,String r){return source.exactStageGateAndSource(w,p,t,r);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedAlchemyPaidWriter.Ticket t,String r,CorrectedNativeOwnerFence.WriteToken token){return source.exactStageGateAndSourceAfterClaim(w,p,t,r,token);}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String r){return source.exactStageGateAndSource(w,p,t,r);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String r,CorrectedNativeOwnerFence.WriteToken token){return source.exactStageGateAndSourceAfterClaim(w,p,t,r,token);}
  @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedLockbankPaidWriter.Ticket t,String r){return false;}
  @Override public boolean exactPaidCommercialAndTimber(class_3218 w,class_3222 p,CorrectedFrostironBraceWriter.Ticket t){return false;}
- @Override public boolean verifiedCorrectedReview(class_3218 w,String stage,String geometry,String packset,String source,String region,String packet){return false;}
+ @Override public boolean verifiedCorrectedReview(class_3218 w,String stage,String geometry,String packset,String source,String region,String packet){return w==world&&server.method_18854()&&permit.current()&&code.matches(permit)&&fence.accepts(server,fence.scope())&&stage.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.STAGE)&&geometry.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.GEOMETRY)&&packset.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.PACKSET)&&source.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.SOURCE)&&region.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.REGION)&&packet.equals(origins.fishing.CorrectedMeltwaterPhysicalReview.WATER_PACKET)&&files.reviewStage().equals(stage)&&files.initialGeometry().equals(geometry)&&files.providerSet().equals(packset)&&region.equals(Woodland43NativeRoster.REGIONS.get("r.-3.-1.mca"));}
 }

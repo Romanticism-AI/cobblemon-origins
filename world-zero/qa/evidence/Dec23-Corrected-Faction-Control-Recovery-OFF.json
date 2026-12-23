@@ -1,0 +1,34 @@
+{
+  "behavior": [
+    "runtime membership tick distinguishes mounted structural registration from independently signed current frames",
+    "both signed caches required for native command execution and lease claim",
+    "stale frames pause membership sends/retries; next fresh tick resumes using exact new frame",
+    "stale removes existing owned exact modifier through ordinary expire/reconcile",
+    "safe failed current recheck after application is REFUSED only after exact successful rollback and unchanged native HP; uncertain remains HELD"
+  ],
+  "checks": {
+    "actualPythonJavaEffectExpiryThenFresh": "PASS",
+    "actualPythonJavaIssuerExpiryThenFresh": "PASS",
+    "invalidAndRollbackFramesDeny": "PASS",
+    "pythonSuitesPassed": 10,
+    "signedCurrentRevocationNonparticipant": "PASS",
+    "strictJava21ExactNativeClasspath": "PASS",
+    "structuralCloseDenies": "PASS"
+  },
+  "limitations": [
+    "actual authenticated native command and grant not observed",
+    "no current native world mounted",
+    "detached transport and compile evidence; no full composition outage simulation"
+  ],
+  "schema": "origins-corrected-faction-transient-control-recovery-OFF-v1",
+  "sourceSha256": {
+    "world-zero/encounters/test_selected_faction_membership_issuer.py": "9286333d457dabbc61627e1e6126cbe94bcf05cf8a4e7ee22dd02967698663d5",
+    "world-zero/encounters/test_selected_faction_worker.py": "7af15c144691e66c95f594db291aa6e4b6bd4e755c533480c4ad864377141aa3",
+    "world-zero/wildlife/native/dungeon_reward/SelectedFactionHealthLease.java": "ff656872dc965b2cce6308efbe65136d654eb2543fade326693bac3b159df9f4",
+    "world-zero/wildlife/native/renewable_population/CorrectedFactionMembershipNative.java": "a5d9837ff1f2f729363c4d95f9121c889a8c0a756c0a14659cdf05a0e9f01777",
+    "world-zero/wildlife/native/renewable_population/CorrectedFactionMembershipNativeTest.java": "63e13cece4d4420b9937bdad59b493185961b644c2b16512b9355234dfa557b1",
+    "world-zero/wildlife/native/renewable_population/CorrectedFactionNativeHost.java": "6ca13ab9de206c119b5d699f416daf4ddac2f0041d485de0ec6cab9f5536f7bf",
+    "world-zero/wildlife/native/renewable_population/CorrectedFactionNativeHostTest.java": "be0a518d9038fc2aab551fbf834e91303699610dcc720971219f4c65521e329f"
+  },
+  "state": "OFF-detached"
+}

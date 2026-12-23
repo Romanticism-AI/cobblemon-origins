@@ -27,13 +27,16 @@ class MarkerAdmission:
   journals={'STARTER':a.harvest.marker_journal,'FOOD':a.food.marker_journal,'FROSTIRON_SAMPLE':a.commercial.j.qualification.marker_journal,'FROSTIRON_COMMERCIAL':a.commercial.j.qualification.marker_journal}
   need(all(type(j)is Journal and j.scope[:3]==(w.shared.world,w.shared.deployment,runtime) for j in journals.values()) and len({j.key for j in journals.values()})==1 and len({j.native for j in journals.values()})==1,'exact unified marker seat/save key and world scope')
   key=next(iter(journals.values())).key;native=next(iter(journals.values())).native
+  offline={j.offline_review_key for j in journals.values()}
+  need(len(offline)==1,'one independently reviewed offline marker provenance policy')
+  review=next(iter(offline));need(review is None or review not in (frame_key,event_key,key,native,w.request_key,w.ack_key,w.shared._coordinator,*w.shared.keys.values()),'independent OFF review key distinct from native/worker lanes')
   need(all(type(k)is bytes and len(k)==32 and any(k) for k in (frame_key,event_key)) and len({frame_key,event_key,key,native,w.request_key,w.ack_key,*w.shared.keys.values(),w.shared._coordinator})==len(w.shared.keys)+7,'distinct explicit marker control and native event keys')
   exact={}
   for s,t in approved:
    need(type(s)is Seat and s.kind in journals and type(t)is bytes and len(t)==32,'exact signed explicitly authorized marker seat')
    j=journals[s.kind];j.exact(s,t);k=(s.kind,s.site);need(k not in exact,'duplicate marker seat');exact[k]=(s,t,j)
   expected={(kind,site) for kind,j in journals.items() for site in j.book.books[kind].sites}
-  need(set(exact)==expected and len(expected)==22 and len({v for s,t,j in exact.values() for v in (s.marker,s.nonce)})==44,'all exact 22 distinct approved marker seats required')
+  need(set(exact)==expected and len(expected)==22 and len({v for s,t,j in exact.values() for v in (s.marker,s.nonce)}|{w.shared.world,w.shared.deployment,w.live.boot})==47,'all exact 22 distinct approved marker seats required')
   self.spool=spool;self.runtime=runtime;self.approved=exact;self.frame_key=frame_key;self.event_key=event_key;self.boot=w.live.boot;self.scope=dict(w.scope,runtime=runtime)
   identity=canonical(dict(scope=self.scope,boot=self.boot,roster=[s.fields() for s,t,j in sorted(exact.values(),key=lambda x:(x[0].kind,x[0].site))],frame=h(frame_key),event=h(event_key)))
   path=Path(path).absolute();need(not path.is_symlink(),'private exact marker event journal')
@@ -93,7 +96,7 @@ class MarkerAdmission:
     started=current[3]
     if not self.db.execute("SELECT 1 FROM events WHERE kind=? AND site=? AND phase='ABSENT' AND accepted=1",(s.kind,s.site)).fetchone():phase='HELD';started=None
    if phase in ('OBSERVED','QUARANTINED'):phase='HELD'
-   if phase=='AUTHORIZED' and tick>s.expires:phase='HELD'
+   if phase in ('AUTHORIZED','STARTED') and tick>s.expires:phase='HELD';started=None
    rows.append(dict(seat=s.fields(),tag=t.hex(),phase=phase,started=started,proof=proof))
   actors=[];harvest=self.spool.worker.adapters.harvest
   for owner in sorted(owners):

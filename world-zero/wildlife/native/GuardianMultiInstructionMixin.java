@@ -1,4 +1,6 @@
-package origins.nativeproof;
+package origins.nativeproof.guardianmixins;
+
+import origins.nativeproof.GuardianMultiHpBoundary;
 
 import com.cobblemon.mod.common.api.battles.model.PokemonBattle;
 import com.cobblemon.mod.common.battles.dispatch.*;

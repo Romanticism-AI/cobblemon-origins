@@ -91,5 +91,24 @@ class NativeWire(unittest.TestCase):
   native('reconnect-observe');import json;obs=json.loads(r('reconnect.obs'));v=exchange('RECONNECT',dict(observation=obs),t+10,U(18));(d/'reconnect.raw').write_bytes(bytes.fromhex(v['permit']['raw']));(d/'reconnect.tag').write_bytes(bytes.fromhex(v['permit']['tag']));native('reconnect-verify')
   j.local.db.execute('DELETE FROM corrected_gear_binding_v1 WHERE owner=?',(j.owner,))
   frame('broken',t+10,True)
+  j.local.db.execute('INSERT INTO corrected_gear_binding_v1 VALUES(?,?,?,?,?,?,?)',(j.owner,'RING_1',g.serial,1,g.title_fingerprint,g.owner_plan.nonce,g.owner_plan.revision))
+  if workshop is not None:
+   from corrected_gear_death_worker import CorrectedGearDeathWorker
+   from corrected_gear_death_transport import CorrectedGearDeathTransport
+   def death_native(stage):subprocess.run(['java','-cp',os.environ['ORIGINS_GEAR_WIRE_CP'],'origins.equipment.CorrectedGearDeathNativeWireFixture',str(index),str(recipes),str(d),stage],check=True)
+   death_native('craft2');g2=parse_plan(r('craft2.plan'));p2=g2.owner_plan;pending=worker.reserve(g2.raw,r('craft2.reqtag'),p2.observed);(d/'reserve.raw').write_bytes(pending.permit.payload);(d/'reserve.tag').write_bytes(pending.permit.tag);native('ack-craft2');worker.ingest_ack(r('ack.raw'),r('ack.tag'),p2.observed+1)
+   primary_file.write_bytes(r('craft2.dat'));worker.commit(r('craft2.receipt'),r('craft2.tag'),r('craft2.frame'),r('craft2.frametag'));self.assertEqual(j.local.settled_title(g2.serial)[3],g2.title_fingerprint)
+   death_native('prior');primary_file.write_bytes(r('dead.dat'));dw=CorrectedGearDeathWorker(worker,b'C'*32,b'D'*32,b'I'*32,explicit=True);dt=CorrectedGearDeathTransport(dw,req,resp,mk,explicit=True);nonce=U(30)
+   def death_exchange(phase,body,now):
+    name=f'{nonce}.{phase}.wire';publish(req,name,enc(mk,dict(nonce=nonce,phase=phase,**body)));self.assertIn(name,dt.poll(now));self.assertEqual(dt.poll(now),[]);return dec(mk,(resp/name).read_bytes())
+   v=death_exchange('DEATH_PRIOR',dict(observation=json.loads(r('death-observation.json'))),t+16);(d/'death-prior.raw').write_bytes(bytes.fromhex(v['permit']['raw']));(d/'death-prior.tag').write_bytes(bytes.fromhex(v['permit']['tag']))
+   death_native('hold');v=death_exchange('DEATH_HOLD',dict(wire=wire(r('death-hold.raw'),r('death-hold.tag'))),t+17);self.assertTrue(j.common.death_held(j.owner));self.assertEqual(v['permit'],wire(r('death-hold.raw'),r('death-hold.tag')))
+   blocked=json.loads(r('equip.plan'));blocked['scope'].update(nonce=U(31),revision=4,observed=t+18,expires=t+58);blocked['move'].update(revision=4,tick=t+18);raw=canonical(blocked)
+   with self.assertRaises(Refused):worker.reserve(raw,mac(b'W'*32,REQUEST+raw,'sha256'),t+18)
+   death_native('replacement');primary_file.write_bytes(b'changed replacement')
+   with self.assertRaises(Refused):dw.commit(r('death-receipt.raw'),r('death-receipt.tag'))
+   self.assertTrue(j.common.death_held(j.owner));primary_file.write_bytes(r('replacement.dat'));v=death_exchange('DEATH_RECEIPT',dict(wire=wire(r('death-receipt.raw'),r('death-receipt.tag'))),t+21)
+   self.assertFalse(j.common.death_held(j.owner));self.assertEqual(dw.j.head(j.owner),(3,t+20));self.assertEqual(j.local.settled_binding(j.owner,'RING_1')[0],g.serial);self.assertEqual(j.local.db.execute('SELECT COUNT(*) FROM corrected_gear_title_v1 WHERE owner=?',(j.owner,)).fetchone(),(2,));self.assertEqual(dw.commit(r('death-receipt.raw'),r('death-receipt.tag')).sha,sha256(r('death-receipt.raw')).hexdigest())
+   with self.assertRaises(Refused):dw.begin(r('death-hold.raw'),r('death-hold.tag'))
 
 if __name__=='__main__':unittest.main()

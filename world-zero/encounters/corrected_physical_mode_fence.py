@@ -11,6 +11,10 @@ FIELD_MODE='field-combat-review-v1'
 FIELD_SLOT='frostpine-hollow/bed-01'
 FIELD_POLICY='8f4afc50b32aa92a023cdea767f68288d2fd517941d2ccb58f1aeaf43dd6139e'
 FIELD_REGISTRY='ORIGINS-CORRECTED-FIELD-ALTERNATE-SLOT-REGISTRY-V1'
+CLASS_FIELD_MODE='class-field-combat-review-v2'
+CLASS_FIELD_SLOT=FIELD_SLOT
+CLASS_FIELD_POLICY='67beddcc1f30f66e7a87abbed3ed432d4dd8d0f709cdde503f4c1f43245c19de'
+CLASS_FIELD_REGISTRY='ORIGINS-CORRECTED-CLASS-FIELD-ALTERNATE-SLOT-REGISTRY-V2'
 POLICY='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 APPROVAL='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-POLICY-V1'
 ROW='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-ROW-V1'
@@ -35,6 +39,7 @@ CREATE UNIQUE INDEX IF NOT EXISTS corrected_physical_exclusive_slot ON corrected
 CREATE TABLE IF NOT EXISTS corrected_physical_identity(id TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_actor_ref(id TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_field_registry(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_physical_class_field_registry(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,actor TEXT NOT NULL,session TEXT NOT NULL,lead TEXT,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));""")
         with self.j.txn():
             self.j.db.execute('INSERT OR IGNORE INTO corrected_physical_fence_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
@@ -97,6 +102,8 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         return v
     def _mode_row_locked(self,mode,slot,generation):
         if mode in MODES:return True
+        if mode==CLASS_FIELD_MODE and slot==CLASS_FIELD_SLOT:
+            field=self._class_field_registry_locked();return field is not None and 0<generation<=field['latestFieldGeneration']
         if mode!=FIELD_MODE or slot!=FIELD_SLOT:return False
         field=self._field_registry_locked()
         return field is not None and 0<generation<=field['latestFieldGeneration']
@@ -110,6 +117,22 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         if last==0:need(count==burns==0,'orphan unstarted field generation');return
         need(count>0 and burns>=2*count and self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation=?',(slot,FIELD_MODE,last)).fetchone() and not self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation>?',(slot,FIELD_MODE,last)).fetchone(),'lost or changed signed field generation head')
         need(not self.j.db.execute('SELECT 1 FROM corrected_physical_identity i LEFT JOIN corrected_physical_generation g ON g.slot=i.slot AND g.generation=i.generation AND g.mode=i.mode WHERE i.slot=? AND i.mode=? AND g.generation IS NULL',(slot,FIELD_MODE)).fetchone(),'orphan globally signed field identity')
+    def _class_field_registry_locked(self):
+        self._gate();row=self.j.db.execute('SELECT raw,mac FROM corrected_physical_class_field_registry WHERE id=1').fetchone()
+        if row is None:return None
+        v=signed(row[0],row[1],self._key,CLASS_FIELD_REGISTRY)
+        need(set(v)=={'scope','mode','slot','policySha','approvalSha','latestFieldGeneration'} and v['scope']==self.j.scope and v['mode']==CLASS_FIELD_MODE and v['slot']==CLASS_FIELD_SLOT and v['policySha']==CLASS_FIELD_POLICY and hashid(v['approvalSha']) and type(v['latestFieldGeneration']) is int and v['latestFieldGeneration']>=0,'damaged independently reviewed field alternate registry')
+        return v
+    def _class_field_head_locked(self,slot):
+        if slot!=CLASS_FIELD_SLOT:return
+        field=self._class_field_registry_locked()
+        count=self.j.db.execute('SELECT count(*) FROM corrected_physical_generation WHERE slot=? AND mode=?',(slot,CLASS_FIELD_MODE)).fetchone()[0]
+        burns=self.j.db.execute('SELECT count(*) FROM corrected_physical_identity WHERE slot=? AND mode=?',(slot,CLASS_FIELD_MODE)).fetchone()[0]
+        if field is None:need(count==burns==0,'orphan native field mode rows');return
+        last=field['latestFieldGeneration']
+        if last==0:need(count==burns==0,'orphan unstarted field generation');return
+        need(count>0 and burns>=2*count and self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation=?',(slot,CLASS_FIELD_MODE,last)).fetchone() and not self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation>?',(slot,CLASS_FIELD_MODE,last)).fetchone(),'lost or changed signed field generation head')
+        need(not self.j.db.execute('SELECT 1 FROM corrected_physical_identity i LEFT JOIN corrected_physical_generation g ON g.slot=i.slot AND g.generation=i.generation AND g.mode=i.mode WHERE i.slot=? AND i.mode=? AND g.generation IS NULL',(slot,CLASS_FIELD_MODE)).fetchone(),'orphan globally signed field identity')
     def _row(self,slot,generation):
         row=self.j.db.execute('SELECT mode,state,entity,pokemon,raw,mac FROM corrected_physical_generation WHERE slot=? AND generation=?',(slot,generation)).fetchone()
         if row is None:return None
@@ -122,7 +145,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         else:need(hashid(v['retirementSha']) and ticks(v['readyAt'])>=0 and (v['boundSha'] is None or hashid(v['boundSha'])),'damaged retired physical generation')
         return v
     def latest_locked(self,slot):
-        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');self._field_head_locked(slot);row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
+        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');self._field_head_locked(slot);self._class_field_head_locked(slot);row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
         return None if row is None else self._row(slot,row[0])
     def assert_locked(self,mode,slot,generation,entity,pokemon):
         self._gate();v=self._row(slot,generation);need(v and (v['mode'],v['entity'],v['pokemon'])==(mode,entity,pokemon),'wrong exact corrected physical mode/generation');return v

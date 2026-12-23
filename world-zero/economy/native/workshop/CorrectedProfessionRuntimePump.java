@@ -47,6 +47,8 @@ final class CorrectedProfessionRuntimePump implements AutoCloseable {
  }
  /** Call only from independently reviewed actual issue court interaction;
   * source transport re-observes origin profile, physical court and inventory. */
+ boolean salveUse(class_3222 p,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.salveRequest(world,p,quality));}
+ boolean alchemyCourt(class_3222 p,int realm,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.alchemyRequest(world,p,realm,quality));}
  boolean cookCourt(class_3222 p,int realm,int quality){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.cookRequest(world,p,realm,quality));}
  boolean recurringRepair(class_3222 p,boolean craft,int grade,boolean residual){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.repairRequest(world,p,craft?"TOOL_REPAIR_CRAFT":"TOOL_REPAIR_USE",grade,residual));}
  boolean firstRepairKit(class_3222 p){return actual(p)&&!pending.containsKey(p.method_5667())&&!fence.frozen(p.method_5667())&&start(p,transport.repairRequest(world,p,"STARTER_REPAIR_CRAFT",0,false));}

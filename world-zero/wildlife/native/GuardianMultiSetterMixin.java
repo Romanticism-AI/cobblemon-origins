@@ -1,4 +1,6 @@
-package origins.nativeproof;
+package origins.nativeproof.guardianmixins;
+
+import origins.nativeproof.GuardianMultiHpBoundary;
 
 import com.cobblemon.mod.common.pokemon.Pokemon;
 import org.spongepowered.asm.mixin.Mixin;

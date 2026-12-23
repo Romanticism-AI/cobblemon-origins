@@ -12,6 +12,10 @@ public final class CorrectedFieldWireTest{
   if(Arrays.equals(got,CorrectedFieldCombatHost.canonicalField(CorrectedFieldCombatHost.PREPARED,different)))throw new AssertionError("changed boolean");
   different=new TreeMap<>(d);different.remove("boundSha");
   if(Arrays.equals(got,CorrectedFieldCombatHost.canonicalField(CorrectedFieldCombatHost.PREPARED,different)))throw new AssertionError("omitted null");
-  System.out.println("CorrectedFieldWireTest: PASS (exact canonical booleans, null, 64-bit tick, nested scope; 3 checks)");
+  for(String base:List.of(CorrectedFieldCombatHost.PREPARED,CorrectedFieldCombatHost.INSERT,CorrectedFieldCombatHost.BOUND,CorrectedFieldCombatHost.TICKET,CorrectedFieldCombatHost.HIT,CorrectedFieldCombatHost.EXPIRED,CorrectedFieldCombatHost.FLUSH,CorrectedFieldCombatHost.UNSTARTED_FLUSH,CorrectedFieldCombatMailbox.FILE,CorrectedFieldCombatMailbox.OUT,CorrectedFieldCombatMailbox.STATUS)){
+   String alternate=CorrectedFieldCombatHost.domain(true,base);
+   if(!base.equals(CorrectedFieldCombatHost.domain(false,base))||!alternate.startsWith("ORIGINS-CORRECTED-CLASS-FIELD-")||!alternate.endsWith("-V2")||Arrays.equals(CorrectedFieldCombatHost.canonicalField(base,d),CorrectedFieldCombatHost.canonicalField(alternate,d)))throw new AssertionError("ambiguous class-field domain "+base);
+  }
+  System.out.println("CorrectedFieldWireTest: PASS (exact canonical booleans, null, 64-bit tick, nested scope; 14 checks; 11 distinct V2 class domains)");
  }
 }

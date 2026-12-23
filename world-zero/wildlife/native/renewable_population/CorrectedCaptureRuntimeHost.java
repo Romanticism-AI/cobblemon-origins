@@ -9,6 +9,7 @@ import origins.qa.lifecycle.CorrectedNativeOwnerFence;
 import origins.qa.lifecycle.CorrectedOwnerPermit;
 import origins.workshop.CorrectedProfessionEconomyUnit;
 import origins.workshop.CorrectedCaptureEconomyDispatch;
+import origins.workshop.CorrectedCaptureProcurementRuntime;
 import origins.workshop.CorrectedCaptureSnapshot;
 import origins.workshop.CorrectedCaptureSnapshotSpool;
 /** Concrete corrected CAPTURE native runtime host. Independent worker control
@@ -49,8 +50,9 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.roster():null;}
  public List<CorrectedCaptureNativeSaveBoundary.Pending> pending(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.pending():List.of();}
  private CorrectedCaptureActorGate.Profile currentProfile(class_3222 actor,long t){
-  if(actor==null)return null;var owner=actor.method_5667();if(!fence.frozen(owner))return profiles.currentNativeProfile(actor,t);var c=claims.get(owner);var plan=c==null?observedPlans.get(owner):c.token().plan();
-  return plan==null?null:profiles.retainedNativeProfile(actor,t,plan,c==null?null:c.token());
+  if(actor==null)return null;var owner=actor.method_5667();if(!fence.frozen(owner))return profiles.currentNativeProfile(actor,t);var c=claims.get(owner);var plan=c==null?observedPlans.get(owner):c.token().plan();var claim=c==null?null:c.token();
+  var procurement=CorrectedCaptureProcurementRuntime.retainedPlan(actor);if(procurement!=null){if(plan!=null&&!plan.equals(procurement))return null;plan=procurement;claim=CorrectedCaptureProcurementRuntime.retainedClaim(actor);}
+  return plan==null?null:profiles.retainedNativeProfile(actor,t,plan,claim);
  }
  public CorrectedCaptureSpawnHost.Gate gate(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,long t){
   if(!current(sc,server,world,t)||actor==null||active==null||!economy.actorReady(actor,active))return null;
@@ -100,9 +102,10 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  }
  private void observeSnapshot(class_3222 a,boolean force){
   if(active==null||a==null||snapshots==null||snapshotKey==null||closed)return;long tick=world.method_8510();UUID id=a.method_5667();if(!force&&tick-snapshotTicks.getOrDefault(id,tick-5)<5||snapshotJobs.size()>=100||!snapshotJobs.add(id))return;
-  var b=bundle(tick);var g=b==null?null:b.actorGate(id);var claim=claims.get(id);var plan=claim==null?observedPlans.get(id):claim.token().plan();
-  if(plan!=null&&!fence.frozen(id)){observedPlans.remove(id);plan=null;}
-  var proof=CorrectedCaptureSnapshot.observe(economy,active,fence,scope,server,world,a,g,currentProfile(a,tick),plan,claim==null?null:claim.token(),snapshotKey);
+  var b=bundle(tick);var g=b==null?null:b.actorGate(id);var claim=claims.get(id);var plan=claim==null?observedPlans.get(id):claim.token().plan();var claimed=claim==null?null:claim.token();
+  var procurement=CorrectedCaptureProcurementRuntime.retainedPlan(a);if(procurement!=null){if(plan!=null&&!plan.equals(procurement)){snapshotJobs.remove(id);return;}plan=procurement;claimed=CorrectedCaptureProcurementRuntime.retainedClaim(a);}
+  if(plan!=null&&!fence.frozen(id)){observedPlans.remove(id);plan=null;claimed=null;}
+  var proof=CorrectedCaptureSnapshot.observe(economy,active,fence,scope,server,world,a,g,currentProfile(a,tick),plan,claimed,snapshotKey);
   if(proof==null){snapshotJobs.remove(id);return;}snapshotTicks.put(id,tick);
   try{executor.execute(()->{try{if(Thread.currentThread()!=gameThread)snapshots.publish(id,tick,proof);}catch(Exception|LinkageError denied){}finally{snapshotJobs.remove(id);}});}catch(RuntimeException denied){snapshotJobs.remove(id);}
  }

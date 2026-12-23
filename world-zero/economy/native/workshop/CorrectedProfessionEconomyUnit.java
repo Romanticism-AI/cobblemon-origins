@@ -57,7 +57,7 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
   * The caller supplies a distinct operator-approved key; no automatic key
   * creation, grant, policy pin, or activation. Private mailbox is read only by
   * the retained profession worker executor. */
- private byte[] paidStarterKey,commercialRankKey,recurringKey,clockKey,foodKey,cookKey;private CorrectedProfessionRuntimeClock runtimeClock;
+ private byte[] paidStarterKey,commercialRankKey,recurringKey,clockKey,foodKey,cookKey,alchemyKey,salveKey;private CorrectedProfessionRuntimeClock runtimeClock;
  public boolean bindFrostironRuntime(origins.huntxp.CorrectedCharacterTalentUnit character,SecretKey key){
   if(retired||prepared!=null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||character==null||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
   var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
@@ -104,6 +104,18 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
   var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
   if(Arrays.equals(encoded,foodKey)||Arrays.equals(encoded,paidStarterKey)||Arrays.equals(encoded,commercialRankKey)||Arrays.equals(encoded,recurringKey)||Arrays.equals(encoded,clockKey)||Arrays.equals(encoded,transportBinding.request().getEncoded())||Arrays.equals(encoded,transportBinding.ack().getEncoded())||!source.bindCookMailbox(key,transportBinding.boot(),transportBinding.root(),transportBinding.executor()))return false;
   cookKey=encoded.clone();return true;
+ }
+ public boolean bindAlchemyRuntime(SecretKey key){
+  if(retired||prepared!=null||alchemyKey!=null||cookKey==null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
+  var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
+  if(Arrays.equals(encoded,cookKey)||Arrays.equals(encoded,foodKey)||Arrays.equals(encoded,paidStarterKey)||Arrays.equals(encoded,commercialRankKey)||Arrays.equals(encoded,recurringKey)||Arrays.equals(encoded,clockKey)||Arrays.equals(encoded,transportBinding.request().getEncoded())||Arrays.equals(encoded,transportBinding.ack().getEncoded())||!source.bindAlchemyMailbox(key,transportBinding.boot(),transportBinding.root(),transportBinding.executor()))return false;
+  alchemyKey=encoded.clone();return true;
+ }
+ public boolean bindSalveRuntime(SecretKey key){
+  if(retired||prepared!=null||salveKey!=null||alchemyKey==null||transportBinding==null||!(transportBinding.host() instanceof CorrectedStarterProvisionHost source)||key==null||!"HmacSHA256".equals(key.getAlgorithm())||key.getEncoded()==null||key.getEncoded().length!=32||Arrays.equals(key.getEncoded(),new byte[32]))return false;
+  var encoded=key.getEncoded();for(var k:keys.values())if(k!=null&&Arrays.equals(encoded,k.getEncoded()))return false;
+  if(Arrays.equals(encoded,alchemyKey)||Arrays.equals(encoded,cookKey)||Arrays.equals(encoded,foodKey)||Arrays.equals(encoded,paidStarterKey)||Arrays.equals(encoded,commercialRankKey)||Arrays.equals(encoded,recurringKey)||Arrays.equals(encoded,clockKey)||Arrays.equals(encoded,transportBinding.request().getEncoded())||Arrays.equals(encoded,transportBinding.ack().getEncoded())||!source.bindSalveMailbox(key,transportBinding.boot(),transportBinding.root(),transportBinding.executor(),admission))return false;
+  salveKey=encoded.clone();return true;
  }
  private boolean keySet(){if(!keys.keySet().equals(KEYS))return false;var seen=new HashSet<String>();for(var k:keys.values())if(k==null||!"HmacSHA256".equals(k.getAlgorithm())||k.getEncoded()==null||k.getEncoded().length!=32||Arrays.equals(k.getEncoded(),new byte[32])||!seen.add(HexFormat.of().formatHex(k.getEncoded())))return false;return true;}
  private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> pins&&adapter!=null&&adapter.equals(pins.get("PROFESSION_ECONOMY"));}
@@ -174,11 +186,13 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
  }
  boolean transportReady(CorrectedWoodlandRuntimeComposition.Token active){return active==token&&current()&&runtime!=null&&CorrectedCaptureNurseryProtection.protectedWorld(world);}
  public boolean activated(CorrectedWoodlandRuntimeComposition.Token active){return transportReady(active)&&pump!=null;}
- public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong actual profession token");activate();if(runtimeClock!=null)runtimeClock.tick(active);if(transportBinding.host() instanceof CorrectedStarterProvisionHost source){source.refreshStarterMailbox();source.refreshFrostironMailbox();source.refreshRecurringMailbox();source.refreshFoodMailbox();source.refreshCookMailbox();}for(var p:List.copyOf(s.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);admission.pump(s,this,token);pump.tick();}
+ public void tick(MinecraftServer s,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||active!=token||!current())throw new IllegalStateException("wrong actual profession token");activate();if(runtimeClock!=null)runtimeClock.tick(active);if(transportBinding.host() instanceof CorrectedStarterProvisionHost source){source.refreshStarterMailbox();source.refreshFrostironMailbox();source.refreshRecurringMailbox();source.refreshFoodMailbox();source.refreshCookMailbox();source.refreshAlchemyMailbox();source.refreshSalveMailbox();}for(var p:List.copyOf(s.method_3760().method_14571()))if(p.method_37908()==world)inspect(p);admission.pump(s,this,token);pump.tick();}
  public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||!activated(active))throw new IllegalStateException("profession source not armed");attempted.remove(p.method_5667());inspect(p);}
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||p==null)return;var a=ready.remove(p.method_5667());attempted.remove(p.method_5667());if(a!=null&&a.player()==p&&activated(active))admission.left(s,p,this,token);}
  public boolean requestFrostiron(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,String action,int grade){return activated(active)&&pump.commercialBench(p,action,grade);}
  public boolean requestWorkshop(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,String recipe,int grade){return activated(active)&&pump.workshopCourt(p,recipe,grade);}
+ public boolean requestSalve(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int quality){return activated(active)&&salveKey!=null&&pump.salveUse(p,quality);}
+ public boolean requestAlchemy(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int realm,int quality){return activated(active)&&alchemyKey!=null&&pump.alchemyCourt(p,realm,quality);}
  public boolean requestCook(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,int realm,int quality){return activated(active)&&cookKey!=null&&pump.cookCourt(p,realm,quality);}
  public boolean requestRecurringRepair(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p,boolean craft,int grade,boolean residual){return activated(active)&&recurringKey!=null&&pump.recurringRepair(p,craft,grade,residual);}
  public boolean requestStarterRepairKit(CorrectedWoodlandRuntimeComposition.Token active,class_3222 p){return activated(active)&&pump.firstRepairKit(p);}

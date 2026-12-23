@@ -28,8 +28,12 @@ final class CorrectedFieldProfileSource implements CorrectedFieldCombatMailbox.P
   };
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final UUID boot;private final CorrectedNativeOwnerFence fence;private final CorrectedCombatGameplayHost gameplay;private final RegionalSource regional;
- private final Thread game;private final String runtime;
+ private final Thread game;private final String runtime;private final boolean classMode;
  CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime){
+  this(explicit,s,w,scope,boot,fence,gameplay,regional,runtime,false);
+ }
+ CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime,boolean classMode){
+  this.classMode=classMode;
   if(!explicit||s==null||w==null||scope==null||!scope.exact()||boot==null||boot.equals(new UUID(0,0))||boot.equals(scope.world())||boot.equals(scope.deployment())||fence==null||gameplay==null||regional==null||runtime==null||!runtime.matches("[a-f0-9]{64}")||!s.method_18854()||w.method_8503()!=s||!scopeMatches(scope,fence.scope(),runtime))throw new IllegalArgumentException("exact active field profile source required");
   server=s;world=w;this.scope=scope;this.boot=boot;this.fence=fence;this.gameplay=gameplay;this.regional=regional;game=Thread.currentThread();this.runtime=runtime;
  }
@@ -41,13 +45,13 @@ final class CorrectedFieldProfileSource implements CorrectedFieldCombatMailbox.P
  @Override public CorrectedFieldCombatHost.ActorGate actor(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 p,long now){
   try{
    if(!current(sc,now)||site==null||!CorrectedFieldCombatHost.SLOT.equals(site.slot())||!site.realm().equals("Articuno")||p==null||fence.frozen(p.method_5667())||!CorrectedLiveOwnerFenceHost.authenticatedNative(server,world,p))return null;
-   int t=server.method_3780();var a=gameplay.fieldAdmission(world,p,t);if(a==null||!a.profile().correctedSelected()||a.profile().role()!=6||a.profile().level()<3||a.profile().level()>10||!a.profile().account().equals(p.method_5667())||!scope.fields().equals(a.profile().fields().get("scope"))||!p.method_45163().comp_1085().toString().replace("-","").equals(a.profile().fields().get("session"))||!(a.profile().fields().get("observed") instanceof Number observed)||observed.longValue()!=now||!a.profile().nativeProfileSha().equals(a.profile().fields().get("nativeProfileSha")))return null;
+   int t=server.method_3780();var a=classMode?gameplay.classFieldAdmission(world,p,t):gameplay.fieldAdmission(world,p,t);if(a==null||!a.profile().correctedSelected()||(classMode?a.profile().role()<1||a.profile().role()>4:a.profile().role()!=6)||a.profile().level()<3||a.profile().level()>10||!a.profile().account().equals(p.method_5667())||!scope.fields().equals(a.profile().fields().get("scope"))||!p.method_45163().comp_1085().toString().replace("-","").equals(a.profile().fields().get("session"))||!(a.profile().fields().get("observed") instanceof Number observed)||observed.longValue()!=now||!a.profile().nativeProfileSha().equals(a.profile().fields().get("nativeProfileSha")))return null;
    var grant=regional.projection(sc,boot,p.method_5667(),now);if(grant==null||!grant.actor().equals(p.method_5667())||!grant.session().equals(p.method_45163().comp_1085()))return null;
    var profile=new CorrectedCaptureActorGate.Profile(a.profile(),a.session(),a.life(),a.combatProfile(),a.room());
    var q=grant.gate(sc,server,world,p,profile,site,now);
-   if(q==null||q.characterLevel()!=a.profile().level()||!q.profileProofSha().equals(a.profile().nativeProfileSha())||!a.same(gameplay.fieldAdmission(world,p,t))||!CorrectedLiveOwnerFenceHost.authenticatedNative(server,world,p)||fence.frozen(p.method_5667())||!current(sc,now))return null;
+   if(q==null||q.characterLevel()!=a.profile().level()||!q.profileProofSha().equals(a.profile().nativeProfileSha())||!a.same(classMode?gameplay.classFieldAdmission(world,p,t):gameplay.fieldAdmission(world,p,t))||!CorrectedLiveOwnerFenceHost.authenticatedNative(server,world,p)||fence.frozen(p.method_5667())||!current(sc,now))return null;
    var fresh=regional.projection(sc,boot,p.method_5667(),now);if(fresh==null||!grant.wireSha().equals(fresh.wireSha()))return null;
-   return new CorrectedFieldCombatHost.ActorGate(a.specimen(),q.characterLevel(),q.regionalMilestoneLevel(),q.profileProofSha(),q.authProofSha(),q.regionalProofSha());
+   return new CorrectedFieldCombatHost.ActorGate(a.specimen(),q.characterLevel(),q.regionalMilestoneLevel(),q.profileProofSha(),q.authProofSha(),q.regionalProofSha(),classMode?a.profile().role():0);
   }catch(RuntimeException|LinkageError denied){return null;}
  }
  @Override public boolean stillActor(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 p,CorrectedFieldCombatHost.ActorGate original,CorrectedFieldCombatHost.ActorGate current,long now){

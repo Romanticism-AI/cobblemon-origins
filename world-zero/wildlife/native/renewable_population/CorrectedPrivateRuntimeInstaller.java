@@ -1,0 +1,28 @@
+package origins.nativeproof;
+import java.nio.file.*;
+import java.nio.file.attribute.PosixFilePermissions;
+import java.util.Objects;
+import java.security.MessageDigest;
+import javax.crypto.SecretKey;
+/** Explicit installer API for a separately reviewed private runtime.
+ * Registration occurs before server start; independent signed permit and
+ * actual reviewed jar/provisioned worker keys remain mandatory. No Fabric
+ * default entrypoint, no default account, no stock fall-through. */
+public final class CorrectedPrivateRuntimeInstaller implements AutoCloseable{
+ private final CorrectedWoodlandBootSpool signer;private final CorrectedPrivateBootHosts hosts;private final CorrectedWoodlandBootCoordinator boot;private boolean closed;
+ private CorrectedPrivateRuntimeInstaller(CorrectedWoodlandBootSpool s,CorrectedPrivateBootHosts h,CorrectedWoodlandBootCoordinator b){signer=s;hosts=h;boot=b;}
+ public static CorrectedPrivateRuntimeInstaller prepare(boolean explicit,CorrectedPrivateProvisioning.Config config,Path signerRoot,Path ownerCache,String operatorReviewerPin,String fenceActivationPin,SecretKey ownerFrameKey,SecretKey coordinatorKey){
+  if(!explicit||config==null||signerRoot==null||ownerCache==null||config.permit()==null||config.code()==null||config.core()==null||coordinatorKey==null||ownerFrameKey==null)return null;
+  CorrectedWoodlandBootSpool spool=null;CorrectedPrivateBootHosts hosts=null;try{
+   if(!config.code().matches(config.permit())||!config.code().matchesActualClassOrigin(CorrectedPrivateRuntimeInstaller.class)||!MessageDigest.isEqual(coordinatorKey.getEncoded(),config.core().originKeys().coordinator().getEncoded()))return null;
+   var world=config.permit().root().toRealPath();var ownerRoot=ownerCache.getParent();if(ownerRoot==null||!signerRoot.isAbsolute()||!signerRoot.equals(signerRoot.toRealPath())||!ownerCache.isAbsolute()||!ownerRoot.equals(ownerRoot.toRealPath())||signerRoot.startsWith(world)||ownerRoot.startsWith(world)||signerRoot.startsWith(ownerRoot)||ownerRoot.startsWith(signerRoot)||!Files.getPosixFilePermissions(ownerRoot,LinkOption.NOFOLLOW_LINKS).equals(PosixFilePermissions.fromString("rwx------")))return null;
+   var prov=CorrectedPrivateProvisioning.candidate(true,config);var factory=CorrectedIntegratedUnitFactory.candidate(true,prov);if(factory==null)return null;
+   spool=CorrectedWoodlandBootSpool.open(true,signerRoot);hosts=CorrectedPrivateBootHosts.candidate(true,ownerCache,operatorReviewerPin,fenceActivationPin,ownerFrameKey,coordinatorKey,factory);
+   var b=CorrectedWoodlandBootCoordinator.prepare(true,world,config.permit(),config.code(),spool,hosts);if(b==null){if(hosts!=null)hosts.close();spool.close();return null;}
+   return new CorrectedPrivateRuntimeInstaller(spool,hosts,b);
+  }catch(Exception|LinkageError denied){if(hosts!=null)hosts.close();if(spool!=null)spool.close();return null;}
+ }
+ public boolean registerBeforeServerStart(){return !closed&&boot.register();}
+ public CorrectedWoodlandBootCoordinator.State state(){return closed?CorrectedWoodlandBootCoordinator.State.RETIRED:boot.state();}
+ public void close(){if(closed)return;closed=true;try{boot.close();}finally{hosts.close();signer.close();}}
+}

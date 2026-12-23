@@ -21,8 +21,9 @@ from corrected_profession_runtime_views import RuntimeViews
 from corrected_progression_mailbox import ProgressionMailbox
 from corrected_gear_read_control import CorrectedGearReadSpoolWorker
 from corrected_ordinary_gear_transport import CorrectedOrdinaryGearTransport
+from corrected_gear_death_transport import CorrectedGearDeathTransport
 from corrected_drop_native_worker import CorrectedDropNativeWorkerClock
-from hmac import digest,compare_digest
+from corrected_owner_cache_publisher import CorrectedOwnerCachePublisher
 
 @dataclass(frozen=True)
 class Step:
@@ -30,34 +31,22 @@ class Step:
     result:str
 
 class CorrectedIntegratedWorkerSupervisor:
- def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,drop,explicit=False):
+ def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop,publisher=None,explicit=False):
   need(explicit is True and type(shared)is CorrectedOwnerFenceJournal and type(mux)is CorrectedOwnerRuntimeMux and shared.host is mux and mux.shared is shared and mux.sealed and uid(boot) and mux.boot==boot and sh(runtime),'exact actual single native worker boot')
-  expected=(OriginWorkerLoop,CorrectedTalentWorker,OrdinaryWorker,CaptureLoop,GuardianFileWorker,FactionFileWorker,MembershipFileWorker,RuntimeViews,ProgressionMailbox,CorrectedGearReadSpoolWorker,CorrectedOrdinaryGearTransport,CorrectedDropNativeWorkerClock)
-  actual=(origin,talent,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,drop)
+  expected=(OriginWorkerLoop,CorrectedTalentWorker,OrdinaryWorker,CaptureLoop,GuardianFileWorker,FactionFileWorker,MembershipFileWorker,RuntimeViews,ProgressionMailbox,CorrectedGearReadSpoolWorker,CorrectedOrdinaryGearTransport,CorrectedGearDeathTransport,CorrectedDropNativeWorkerClock)
+  actual=(origin,talent,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop)
   need(all(type(v)is t for v,t in zip(actual,expected)),'complete typed actual worker roster')
   j=progression.worker.xp.j
-  need(origin.w.s is shared and talent.shared is shared and ordinary.terminal.ingress.xp is progression.worker.xp and capture.host.pop.stock.shared is shared and guardian.worker.j is j and guardian.faction is faction.w and faction.w.j is j and membership.i.w is faction.w and economy.spool.worker.shared is shared and progression.worker.shared is shared and gear_commands.b.c is shared and gear_read.control.j is gear_commands.b.j and drop.worker.common is shared and capture.scheduler is not None,'cross-lane actual journal identity mismatch')
+  need(origin.w.s is shared and talent.shared is shared and ordinary.terminal.ingress.xp is progression.worker.xp and capture.host.pop.stock.shared is shared and guardian.worker.j is j and guardian.faction is faction.w and faction.w.j is j and membership.i.w is faction.w and economy.spool.worker.shared is shared and progression.worker.shared is shared and gear_commands.b.c is shared and gear_death.worker.ordinary is gear_commands.b and gear_read.control.j is gear_commands.b.j and drop.worker.common is shared and capture.nursery is not None and capture.procurement is not None and capture.procurement.host is capture.host,'cross-lane actual journal identity mismatch')
   core={*shared.keys.values(),shared._coordinator}
   need(type(owner_cache_key)is bytes and len(owner_cache_key)==32 and any(owner_cache_key) and owner_cache_key not in core and isinstance(owner_cache_path,Path) and owner_cache_path.is_absolute() and owner_cache_path.parent.resolve()==owner_cache_path.parent,'independent owner cache source')
   self.shared,self.boot,self.runtime,self.cache,self.key=shared,boot,runtime,owner_cache_path,owner_cache_key
-  self.origin,self.talent,self.talent_folder,self.ordinary,self.capture,self.guardian,self.faction,self.membership,self.economy,self.progression,self.gear_read,self.gear_commands,self.drop=origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,drop
-  self.seq=0;self.cache_at=-1.;self.cache_changes=-1;self.frontier=-1;self.callback=-1;self.active=False
- def _owner_plans(self):
-  out=[]
-  for raw, in self.shared.db.execute("SELECT plan FROM owner_operation WHERE state IN ('settled','expired') ORDER BY rowid DESC LIMIT 1024"):
-   body=json.loads(raw);p=Plan(**{k:v for k,v in body.items() if k!='schema'});self.shared._scope(p);need(canonical(p.body())==raw,'changed release roster plan');out.append(p)
-  return tuple(out)
+  self.origin,self.talent,self.talent_folder,self.ordinary,self.capture,self.guardian,self.faction,self.membership,self.economy,self.progression,self.gear_read,self.gear_commands,self.gear_death,self.drop=origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop
+  if publisher is None:publisher=CorrectedOwnerCachePublisher(shared,mux,boot,runtime,owner_cache_path,owner_cache_key,explicit=True)
+  need(type(publisher)is CorrectedOwnerCachePublisher and publisher.shared is shared and publisher.mux is mux and publisher.boot==boot and publisher.runtime==runtime and publisher.cache==owner_cache_path and publisher.key==owner_cache_key,'exact same first-phase owner publisher')
+  self.publisher=publisher;self.frontier=-1;self.callback=-1;self.active=False
  def owner_cache(self,force=False):
-  # Wall time only controls cache lease refresh, never gameplay tick.
-  t=monotonic()
-  changes=self.shared.db.total_changes
-  if self.cache_at>=0 and t-self.cache_at<.5 and (not force or changes==self.cache_changes):return None
-  if self.seq==0 and self.cache.exists():
-   from corrected_talent_worker import private_read
-   r=private_read(self.cache,8_000_032);raw=r[32:];need(compare_digest(r[:32],digest(self.key,(CACHE+'\0').encode()+raw,'sha256')),'changed previous owner coordinator frame')
-   v=json.loads(raw);need(v['boot']==self.boot and v['scope']==dict(world=self.shared.world,deployment=self.shared.deployment,stage=self.shared.stage,geometry=self.shared.geometry,packset=self.shared.packset,runtime=self.runtime) and canonical(v)==raw and type(v['sequence'])is int and v['sequence']>0,'foreign previous owner coordinator boot')
-   self.seq=v['sequence']
-  self.seq+=1;out=publish(self.cache,self.shared,self.runtime,self.boot,self.seq,self.key,self._owner_plans());self.cache_at=t;self.cache_changes=changes;return out
+  return self.publisher.step(force)
  @staticmethod
  def _run(rows,name,fn):
   try:fn();rows.append(Step(name,'checked'))
@@ -85,9 +74,20 @@ class CorrectedIntegratedWorkerSupervisor:
    self._run(rows,'faction',lambda:self.faction.poll(now,boot))
    self._run(rows,'guardian',lambda:self.guardian.poll(now,boot))
    self._run(rows,'profession',self.economy.step_clock)
+   self._run(rows,'gear-death',lambda:self.gear_death.poll(now))
    self._run(rows,'gear-read',lambda:self.gear_read.poll(now))
    self._run(rows,'gear-commands',lambda:self.gear_commands.poll(now))
    self._run(rows,'progression',self.progression.step)
    self._run(rows,'drop',self.drop.step)
-   self._run(rows,'capture-artifacts',self.capture.artifact_step)
   self._run(rows,'owner-cache',lambda:self.owner_cache(force=True));return tuple(rows)
+
+class CorrectedIntegratedArtifactSupervisor:
+ """Separate process-local capture artifact drain. Do not call this from the
+ main coordinator tick: native saved-artifact proof may scan the entire world.
+ A separate actual capture journal connection uses the same independently
+ pinned native clock/boot and performs only the artifact lane."""
+ def __init__(self,loop,boot,scope,*,explicit=False):
+  need(explicit is True and type(loop)is CaptureLoop and loop.scheduler is not None and loop.host.boot==UUID(boot).hex and loop.host.pop.scope==scope,'exact independent artifact worker scope')
+  self.loop=loop
+ def step(self):
+  return self.loop.artifact_step(limit=1)

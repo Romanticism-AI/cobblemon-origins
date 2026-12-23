@@ -17,8 +17,8 @@ import origins.qa.lifecycle.*;
 /** Public explicit boot factory for the concrete corrected profession runtime.
  * No key generation, auto source seat, datapack mount or native activation. */
 public final class CorrectedProfessionEconomyFactory{
- private static final Set<String> EXTRA=Set.of("request","ack","starter-custody","frostiron-runtime","recurring-runtime","food-runtime","cook-runtime","profession-clock","profession-admission","marker-event");
- private static final Set<String> LANES=Set.of("TOOL_ISSUE","HARVEST","STARTER_REPAIR_CRAFT","WORKSHOP","COOK","FOOD_HARVEST","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FROSTIRON_TOOL","FROSTIRON_HARVEST","FROSTIRON_FORGE");
+ private static final Set<String> EXTRA=Set.of("request","ack","starter-custody","frostiron-runtime","recurring-runtime","food-runtime","cook-runtime","alchemy-runtime","salve-runtime","profession-clock","profession-admission","marker-event");
+ private static final Set<String> LANES=Set.of("TOOL_ISSUE","HARVEST","STARTER_REPAIR_CRAFT","WORKSHOP","COOK","ALCHEMY","ALCHEMY_USE","FOOD_HARVEST","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FROSTIRON_TOOL","FROSTIRON_HARVEST","FROSTIRON_FORGE");
  public static Set<String> requiredKeyNames(){var n=new HashSet<>(CorrectedProfessionEconomyUnit.KEYS);n.addAll(EXTRA);return Set.copyOf(n);}
  public record Keys(Map<String,SecretKey> values,Map<String,String> pins){
   public Keys{values=Map.copyOf(values);pins=Map.copyOf(pins);}
@@ -104,13 +104,13 @@ public final class CorrectedProfessionEconomyFactory{
   public boolean bindCaptureProcurement(Procurement p){return !unit.preparedOnce()&&admission.procurement(p);}
   public boolean bindNursery(CorrectedCaptureNurserySource c){return !unit.preparedOnce()&&admission.nursery(c);}
   public Set<String> availableProfessionLanes(){return LANES;}
-  public void close(){prepared.close();}
+  public void close(){admission.closeProcurement();prepared.close();}
  }
  public static Assembly candidate(boolean explicit,MinecraftServer s,class_3218 w,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,Descriptors types,CorrectedOriginPrivateAdmission origin,CorrectedCharacterTalentUnit character,Prepared p){
   if(!explicit||s==null||w==null||permit==null||files==null||code==null||types==null||origin==null||character==null||p==null||p.consumed||Thread.currentThread()!=p.game||!s.method_18854()||s.method_3788()!=0||!permit.boot().equals(p.boot)||!types.exact()||!p.paths.world().equals(s.method_27050(class_5218.field_24182).toAbsolutePath().normalize().getParent())||!p.fence.accepts(s,p.fence.scope())||p.coordinator==null||!p.coordinator.ready()||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedProfessionEconomyFactory.class)||!code.matchesActualClassOrigin(CorrectedProfessionAdmission.class)||!code.matchesActualClassOrigin(CorrectedProfessionMarkerRuntime.class)||!code.matchesActualClassOrigin(CorrectedProfessionEconomyUnit.class)||Full43NativeInventory.observeWoodlandLoadedReadOnly(s,w,files,permit)==null||p.admission.current(w.method_8510())==null)return null;
   try{if(!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!(pins.get("PROFESSION_ECONOMY") instanceof String adapter))return null;
    var keys=p.keys;var source=new CorrectedStarterProvisionHost(s,w,p.fence,origin,p.coordinator);var marker=new CorrectedProfessionMarkerRuntime(s,w,p.fence,p.boot,p.admission,keys.k("marker-event"),keys.k("resource-save"),p.game,p.io,p.paths.spool(),p.rootKey);var admission=new CorrectedProfessionAdmission(s,w,p.fence,p.coordinator,permit,files,code,adapter,origin,character,source,types.types,p.admission,marker);var unit=new CorrectedProfessionEconomyUnit(permit,files,code,adapter,types.types,admission,keys.lanes());
-   if(!unit.bindNativeTransport(new CorrectedProfessionEconomyUnit.TransportBinding(source,keys.k("request"),keys.k("ack"),p.paths.spool(),p.rootKey,p.boot,p.io))||!unit.bindStarterWorkshopRuntime(keys.k("starter-custody"))||!unit.bindFrostironRuntime(character,keys.k("frostiron-runtime"))||!unit.bindRecurringRepairRuntime(keys.k("recurring-runtime"))||!unit.bindFoodRuntime(keys.k("food-runtime"))||!unit.bindCookRuntime(keys.k("cook-runtime"))||!unit.bindRuntimeClock(keys.k("profession-clock")))return null;
+   if(!unit.bindNativeTransport(new CorrectedProfessionEconomyUnit.TransportBinding(source,keys.k("request"),keys.k("ack"),p.paths.spool(),p.rootKey,p.boot,p.io))||!unit.bindStarterWorkshopRuntime(keys.k("starter-custody"))||!unit.bindFrostironRuntime(character,keys.k("frostiron-runtime"))||!unit.bindRecurringRepairRuntime(keys.k("recurring-runtime"))||!unit.bindFoodRuntime(keys.k("food-runtime"))||!unit.bindCookRuntime(keys.k("cook-runtime"))||!unit.bindAlchemyRuntime(keys.k("alchemy-runtime"))||!unit.bindSalveRuntime(keys.k("salve-runtime"))||!unit.bindRuntimeClock(keys.k("profession-clock")))return null;
    p.consumed=true;return new Assembly(unit,admission,p);
   }catch(RuntimeException|LinkageError denied){return null;}
  }

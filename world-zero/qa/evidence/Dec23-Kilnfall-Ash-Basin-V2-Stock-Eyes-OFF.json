@@ -1,0 +1,306 @@
+{
+  "archive": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+  "before": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+  "images": {
+    "Settling Sluice Throat": {
+      "after": {
+        "actualFeet": [
+          -1400,
+          94,
+          1848
+        ],
+        "actualNativeFaces": 92017,
+        "aim": [
+          -1400,
+          98,
+          1835
+        ],
+        "archive": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "4aa8e3aac66f6272b480cd3f6fe81dfa9adc9e81c5439032c578e19b8ef3231d",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "cut_copper": "a18f8e12937a0a9ab2ad9968af57586e314505c9e0fc3c2c9395e6e54e846f2b",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_cut_copper": "f2608f6e7c20a9bcbe97da01c4392134c6a9e4a39b1d76e72aa6bd224fa13492",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1400,
+          94,
+          1848
+        ],
+        "actualNativeFaces": 91791,
+        "aim": [
+          -1400,
+          98,
+          1835
+        ],
+        "archive": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "72bed01949b7a7f8b40dd8f51621883fcf8550685751d87fe3acdd75277aa0a3",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_copper": "565994e5f9e3c03cf8ba0f3821bd4f65ab9151ea732a4942d7da6341e7148920",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "Settling West Retaining Wall": {
+      "after": {
+        "actualFeet": [
+          -1407,
+          95,
+          1850
+        ],
+        "actualNativeFaces": 102194,
+        "aim": [
+          -1401,
+          99,
+          1835
+        ],
+        "archive": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "c0634720cbf32a3dba5a607062efe898c408edeacb330031fec3d11e4c3d8b91",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "cut_copper": "a18f8e12937a0a9ab2ad9968af57586e314505c9e0fc3c2c9395e6e54e846f2b",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_cut_copper": "f2608f6e7c20a9bcbe97da01c4392134c6a9e4a39b1d76e72aa6bd224fa13492",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1407,
+          95,
+          1850
+        ],
+        "actualNativeFaces": 101968,
+        "aim": [
+          -1401,
+          99,
+          1835
+        ],
+        "archive": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "4f7e90420aa84ff140f4fe9ae9ea7f953feda7f553b23e4dd3fb14f3f5d52b07",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_copper": "565994e5f9e3c03cf8ba0f3821bd4f65ab9151ea732a4942d7da6341e7148920",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "Settling Works South Mouth": {
+      "after": {
+        "actualFeet": [
+          -1400,
+          94,
+          1854
+        ],
+        "actualNativeFaces": 102292,
+        "aim": [
+          -1400,
+          99,
+          1835
+        ],
+        "archive": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "e8a9a2c9984fa706b62b8ec458d1971e0aac4d951baeb573b63c3110c0de2156",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "cut_copper": "a18f8e12937a0a9ab2ad9968af57586e314505c9e0fc3c2c9395e6e54e846f2b",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_cut_copper": "f2608f6e7c20a9bcbe97da01c4392134c6a9e4a39b1d76e72aa6bd224fa13492",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1400,
+          94,
+          1854
+        ],
+        "actualNativeFaces": 102066,
+        "aim": [
+          -1400,
+          99,
+          1835
+        ],
+        "archive": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "7a5a893a5e5e748c290b4f14ea9b0499a246b03ade094fb13aa3c67d754692a0",
+        "textures": {
+          "basalt_side": "4d775e556719fd74851584fa9c53ddb5abb4969cefba8eb5ef73e35373423085",
+          "basalt_top": "d31e1840ac2f25add0890516f3e2ae38bf1b686b2aca360adcf32c25b980cfe5",
+          "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+          "cracked_polished_blackstone_bricks": "bf7eb659ac74695c2e440e4def9becbd5eec2b35ba95c401ad79f8af2550b643",
+          "gray_terracotta": "e81447ecbe3ab9478ac8a8c9f472ddc2c770924ef55416a468000d3dc0530cdc",
+          "oxidized_copper": "565994e5f9e3c03cf8ba0f3821bd4f65ab9151ea732a4942d7da6341e7148920",
+          "polished_blackstone": "df7c7d7328616faf241616af37fbcbc391b09316e7a96667372116eed730313c",
+          "polished_blackstone_bricks": "b277a43ff38c99a2d4ded58f07650ad8a2c0cc3e116869f7c097f7ca96178480",
+          "red_terracotta": "e531a94e310f4f6b1ec9d07ed990f628b724a2f7f5040935162c9ca30c38fa93",
+          "smooth_basalt": "752c92c3db3b88b9989e407b2e5894afecb272b829c6c80df91ba8ab1b587941",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "terracotta": "0070431576a05bab0e0383afafdc4d2c6f46e04dac2c54a90afecc97f759b4fb",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/kilnfall-native-stock-eyes/1",
+  "visualApproval": false
+}

@@ -31,10 +31,24 @@ class Test(unittest.TestCase):
    def frame(phase,nonce,now,request=None,plan=None,proof=None,proofTag=None):
     raw,tag=sign(TRANSPORT,dict(scope=ww.scope,phase=phase,owner=owner,nonce=nonce,request=request,plan=plan,proof=proof,proofTag=proofTag),b'R'*32);ack,mac=ww.ingest(raw,tag,now)
     self.assertEqual(ww.ingest(raw,tag,now),(ack,mac));return auth(ack,mac,b'A'*32,ACK)
+   native_cases=[];salve_cases=[]
    def settle(a,tick,key,domain):
     self.assertEqual(a['phase'],'RESERVED');p=plan_doc(a['plan']);a=frame('RESERVED_FROZEN',p.nonce,tick+1,plan=p.body());self.assertEqual(a['phase'],'STARTED')
     a=frame('STARTED_FROZEN',p.nonce,tick+2,plan=p.body());self.assertEqual(a['phase'],'DISPATCH');doc=a['payload']['marker'];due=a['payload']['due']
-    doc['nativeFileSha']=h(canonical(doc)+b'synthetic fixture');raw=canonical(doc);tag=digest(key,domain+raw,'sha256');a=frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');return p
+    if p.lane=='ALCHEMY':
+     _,order=aj.row(p);native_cases.append(dict(fields=doc.copy(),before=asdict(order.before),after=asdict(order.after)))
+     golden=os.getenv('ORIGINS_ALCHEMY_ACTUAL_WORKER_GOLDEN')
+     if golden:
+      rows=[json.loads(l.split('CORRECTED_ALCHEMY_GOLDEN ',1)[1]) for l in Path(golden).read_text().splitlines() if 'CORRECTED_ALCHEMY_GOLDEN ' in l];self.assertEqual(len(rows),1);raw=rows[0]['raw'].encode();saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(canonical(saved),canonical(doc));tag=bytes.fromhex(rows[0]['tag'])
+     else:doc['nativeFileSha']=h(canonical(doc)+b'synthetic fixture');raw=canonical(doc);tag=digest(key,domain+raw,'sha256')
+    elif p.lane=='ALCHEMY_USE':
+     _,order=sj.row(p);salve_cases.append(dict(fields=doc.copy(),before=asdict(order.before),after=asdict(order.after)))
+     golden=os.getenv('ORIGINS_SALVE_ACTUAL_WORKER_GOLDEN')
+     if golden:
+      rows=[json.loads(l.split('CORRECTED_SALVE_USE_GOLDEN ',1)[1]) for l in Path(golden).read_text().splitlines() if 'CORRECTED_SALVE_USE_GOLDEN ' in l];self.assertEqual(len(rows),1);raw=rows[0]['raw'].encode();saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(canonical(saved),canonical(doc));tag=bytes.fromhex(rows[0]['tag'])
+     else:doc['nativeFileSha']=h(canonical(doc)+b'synthetic fixture');raw=canonical(doc);tag=digest(key,domain+raw,'sha256')
+    else:doc['nativeFileSha']=h(canonical(doc)+b'synthetic fixture');raw=canonical(doc);tag=digest(key,domain+raw,'sha256')
+    a=frame('SAVED',p.nonce,due+1,plan=p.body(),proof=raw.hex(),proofTag=tag.hex());self.assertEqual(a['phase'],'SETTLED');return p
    def food_harvest(tick):
     q=hit(fb,foodsite,owner,world,session,marker.marker,U(90),tick,deploy,proof)
     for q in (q,next_hit(q,tick+9)):
@@ -70,15 +84,30 @@ class Test(unittest.TestCase):
     for clock in (4100,5100,6100):food_harvest(clock)
     self.assertEqual(cj.available_food(owner).count(1,1),3)
     inv=list(inv);ix=next(i for i,c in enumerate(inv[:36]) if c is None);inv[ix]=Cell(rec.raw,3,None,None)
+    from corrected_alchemy_runtime_frame import frame as alframe
+    before_frame=alframe(aj,U(777),'a'*64,1,7000,[owner],b'Y'*32)
     brew=brew_request(U(103),7000,inv);p=settle(frame('REQUEST',U(103),7000,request=brew),7000,aj.key,alchemy.DOMAIN)
     self.assertEqual(aj.level(owner),(12,1,(1,0,0)));self.assertEqual(cj.available_food(owner).count(1,1),2);self.assertEqual(routine.material_budget.available(owner,'frostpine_timber',1),0);self.assertEqual(routine.material_budget.available(owner,'frostpine_timber',3),2)
+    after_frame=alframe(aj,U(777),'a'*64,2,7010,[owner],b'Y'*32)
+    out=os.getenv('ORIGINS_ALCHEMY_RUNTIME_CACHE_FIXTURE')
+    if out:Path(out).write_text('\n'.join(raw.hex()+':'+tag.hex() for raw,tag in (before_frame,after_frame)))
+    emit=os.getenv('ORIGINS_ALCHEMY_WORKER_NATIVE_CASE')
+    if emit:
+     Path(emit).write_bytes(canonical(native_cases));Path(emit+'.custody').write_text(brew['gate']['custody_sha'])
     row,order=aj.row(p);self.assertEqual(order.after.cells[order.slot],Cell(rec.output,1,None,None));self.assertEqual(order.after.cells[ix].count,2)
     # Genuine paid output only; native field use schedules a fixed future
     # due tick, consumes exactly the offhand Salve, adds Night Vision, no XP.
     use_inv=list(order.after.cells);use_inv[40]=use_inv[order.slot];use_inv[order.slot]=None
     self.assertEqual(sj.credit.calculate(owner).count(1,1),1)
+    from corrected_salve_runtime_frame import frame as svframe
+    sv_before=svframe(sj,U(777),'a'*64,1,7020,[owner],b'Z'*32)
     q=use_request(U(106),7020,800,salve.Progress(),use_inv);up=settle(frame('REQUEST',U(106),7020,request=q),7020,sj.key,salve.DOMAIN);rr,used=sj.row(up)
     self.assertEqual(used.duration,360);self.assertIsNone(used.after.cells[40]);self.assertEqual(used.after.effects,(salve.pure.night(360),));self.assertEqual(sj.released(owner).salve_due_active,2000);self.assertEqual(sj.credit.calculate(owner).count(1,1),0)
+    sv_after=svframe(sj,U(777),'a'*64,2,7041,[owner],b'Z'*32)
+    out=os.getenv('ORIGINS_SALVE_RUNTIME_CACHE_FIXTURE')
+    if out:Path(out).write_text('\n'.join(raw.hex()+':'+tag.hex() for raw,tag in (sv_before,sv_after)))
+    out=os.getenv('ORIGINS_SALVE_WORKER_NATIVE_CASE')
+    if out:Path(out).write_bytes(canonical(salve_cases));Path(out+'.request').write_bytes(canonical(q))
     self.assertEqual(aj.level(owner),(12,1,(1,0,0)))
     # A counterfeit replacement after cooldown still cannot reclaim spent
     # output credit. The previous local native receipt remains intact.

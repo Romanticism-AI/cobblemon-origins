@@ -19,6 +19,7 @@ public final class CorrectedCombatMenuTest{
    if(row.wired().isEmpty())ok(menu.isEmpty());
   }
   ok(commands==routes.size()+3); // two extra Tide Slide directions, one extra Shadow Out direction
+  var abra=CorrectedCombatMenu.bonds(roster,"F007",Role.MAGE,4);ok(abra.size()==1&&abra.getFirst().action().equals("corrected_abra_teleport")&&abra.getFirst().direction()==Direction.NONE);
   var piplup=CorrectedCombatMenu.bonds(roster,"F017",Role.HUNTER,3);
   ok(piplup.stream().filter(i->i.action().equals("tide_slide")).map(CorrectedCombatMenu.Item::direction).collect(java.util.stream.Collectors.toSet()).equals(EnumSet.of(Direction.LEFT,Direction.RIGHT,Direction.BACK)));
   var sneasel=CorrectedCombatMenu.bonds(roster,"F022",Role.ROGUE,2);

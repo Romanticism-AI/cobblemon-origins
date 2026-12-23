@@ -45,7 +45,7 @@ final class SelectedFactionHealthLease {
         if(!allowed)return FactionHealthNativeLease.Result.REFUSED;
         if(old!=null){if(!FactionHealthNativeLease.owns(old.modifier())||old.modifier().attribute()!=a.method_5996(class_5134.field_23716)||c.observed()<old.claim().observed())return FactionHealthNativeLease.Result.FOREIGN;active.put(id,new Active(a,c,old.modifier()));return FactionHealthNativeLease.Result.UNCHANGED;}
         float hp=a.method_6032();var applied=FactionHealthNativeLease.add(a.method_5996(class_5134.field_23716));if(applied.modifier()!=null)active.put(id,new Active(a,c,applied.modifier()));
-        if(applied.result()==FactionHealthNativeLease.Result.APPLIED&&(a.method_6032()!=hp||!current(w,a,c,now))){var r=FactionHealthNativeLease.remove(applied.modifier());if(r==FactionHealthNativeLease.Result.REMOVED)active.remove(id);return FactionHealthNativeLease.Result.HELD;}
+        if(applied.result()==FactionHealthNativeLease.Result.APPLIED){boolean hpUnchanged=a.method_6032()==hp;if(!hpUnchanged||!current(w,a,c,now)){var r=FactionHealthNativeLease.remove(applied.modifier());if(r==FactionHealthNativeLease.Result.REMOVED){active.remove(id);if(hpUnchanged&&a.method_6032()==hp)return FactionHealthNativeLease.Result.REFUSED;}return FactionHealthNativeLease.Result.HELD;}}
         return applied.result();
     }
     int expire(class_3218 w){if(w==null||!w.method_8503().method_18854())return 0;int removed=0;long now=w.method_8510();

@@ -76,6 +76,20 @@ python3 -B world-zero/wildlife/bond/root_policy/test_pidgey_keen_eye.py --catalo
   targets refuse; no group protection, mind control or invented coefficient.
   Exact scope, target identity, cooldown, expiry and ambiguous sink tests passed.
 
+- **F007 Abra / Teleport:** canonical note distinguishes root Teleport
+  from the Rift Ring equipment Blink (4 blocks/25s). New separate V2
+  candidate uses 2–6 dry forward blocks, 10t stationary windup, 600 saved
+  ticks cooldown, no damage/iframe/claimed client acknowledgment. Actual
+  native dry-ground path GameTest verifies six blocks, a far wall clipping
+  to four, near obstruction and support-gap refusal, clear diagonal sweep,
+  Snow Block/Packed Ice/Grass Block support and refusal of Powder Snow,
+  Magma Block and Gravel. Native selected Mage/Psychic controller requires
+  every consecutive native tick exact position/yaw/idle transport and a
+  separate off-thread durable one-use cooldown permit; original native
+  movement request and handler ID/position readback must settle once. The
+  typed command is candidate-only, optional real composition source and
+  independently reviewed movement collider required; no inferred Rift Ring
+  issuance or existing field-v1/dungeon permission.
 - **F001 Geodude / Sturdy:** canonical ordinary hostile PvE final-loss
   replacement leaves precisely two native HP (one Minecraft heart), not a
   revive, heal, broad cancellation, or invulnerability. The new required

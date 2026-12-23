@@ -62,6 +62,10 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
   var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime());
  }
+ public CorrectedFieldCombatMailbox.ProfileSource classFieldProfileSource(CorrectedCaptureWorkerBundle.Reader regional){
+  if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
+  var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime(),true);
+ }
  public static boolean transformed(){return Mounted.class.isAssignableFrom(class_3244.class);}
  private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> p&&adapter!=null&&adapter.equals(p.get("COMBAT_BOND"));}
  public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope x,CorrectedNativeOwnerFence f){
@@ -72,6 +76,14 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence)||!admission.attachToken(inactive))return false;token=inactive;return true;}
  private boolean current(){return !retired&&token!=null&&token.current(server,scope)&&Stage33OwnerFreezeHooks.installedCorrectedExact(server,fence);}
  private boolean actor(class_3222 p){return current()&&p!=null&&p.method_37908()==world&&p.method_5805()&&!p.method_31481()&&p.field_13987!=null&&p.field_13987.method_32311()==p&&p.method_45163()!=null&&!p.method_45163().method_51466()&&p.field_13974.method_14257()==class_1934.field_9216&&server.method_3760().method_14602(p.method_5667())==p&&!fence.frozen(p.method_5667());}
+ /** Read-only preview of exact selected native Bond. Frozen/foreign owner
+  * cannot obtain a current affinity or use this as retained craft evidence. */
+ public CorrectedSignatureAffinityWitness currentSignatureAffinity(class_3218 w,class_3222 p,int t,CorrectedWoodlandRuntimeComposition.Token exact){
+  if(w!=world||p==null||exact==null||exact!=token||active!=this||!current()||!server.method_18854()||server.method_3780()!=t||!actor(p))return null;
+  var seat=seats.get(p.method_5667());var now=binding(p,t);
+  if(seat==null||seat.player!=p||seat.handler!=p.field_13987||now==null||!seat.binding.same(now)||!seat.gate.boundTo(server,world,p))return null;
+  var selected=seat.gate.currentSignatureAffinity(t);return selected!=null&&selected.current(w,p,t)?selected:null;
+ }
  /** Narrow optional F001 passive source; no generic gate or caller-selected profile. */
  boolean sturdyScope(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope expected){return active==this&&s==server&&w==world&&scope.equals(expected)&&current()&&s.method_18854();}
  PrivateNativeCombatInputGate sturdyGate(MinecraftServer s,class_3218 w,class_3222 p,int t,CorrectedNativeOwnerFence.Scope expected){
@@ -102,7 +114,7 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
  private static Skill bondSkill(String action){try{return Skill.valueOf(action.toUpperCase(Locale.ROOT));}catch(IllegalArgumentException ex){return null;}}
  private int command(CommandContext<class_2168> ctx,String dir){var original=frame;if(original==null||original.taken||ctx==null||!current())return 0;var src=ctx.getSource();var p=src.method_44023();int t=server.method_3780();String action=StringArgumentType.getString(ctx,"action");if(src.method_9211()!=server||src.method_9225()!=world||p!=original.actor||p.field_13987!=original.handler||original.tick!=t||original.saved!=world.method_8510()||!original.action.equals(action)||!original.direction.equals(dir)||!actor(p))return 0;original.taken=true;
   var seat=inspect(p,t);if(seat==null||seat.jobs.size()>=4||pendingCosts.size()>=128||pendingOwner(p.method_5667()))return 0;
-  if(action.equals("field_enter")){
+  if(action.equals("field_enter")||action.equals("class_field_enter")){
    if(!dir.equals("none")||!seat.jobs.isEmpty())return 0;
    try{var entry=NativeFieldEntryWitness.accept(world,p,seat.gate,original,t);boolean accepted=entry!=null&&origins.nativeproof.CorrectedFieldCombatHost.enter(server,world,p,entry,t);p.method_7353(class_2561.method_43470(accepted?"Field encounter requested; awaiting the reserved specimen.":"Field encounter unavailable here or for your active Bond."),true);return accepted?1:0;}catch(RuntimeException|LinkageError denied){remove(p.method_5667());return 0;}
   }

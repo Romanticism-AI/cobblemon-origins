@@ -11,11 +11,13 @@ import corrected_frostiron_runtime_frame as frostiron
 import corrected_recurring_runtime_frame as recurring
 import corrected_food_runtime_frame as food
 import corrected_cook_runtime_frame as cook
+import corrected_alchemy_runtime_frame as alchemy
+import corrected_salve_runtime_frame as salve
 from hmac import digest,compare_digest
 import json
 CLOCK="origins/corrected-profession-runtime-clock/1"
 class RuntimeViews:
- def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,clock_key=None,marker_admission=None):
+ def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,alchemy_key=None,salve_key=None,clock_key=None,marker_admission=None):
   need(type(spool)is Spool and spool.worker.live is not None and sh(runtime),'actual boot-scoped live profession spool only')
   w=spool.worker;a=w.adapters
   need(a.harvest.marker_journal.scope[:3]==(w.shared.world,w.shared.deployment,runtime) and (commercial_key is None)==(a.commercial is None) and (recurring_key is None)==(a.recurring is None) and (food_key is None)==(a.food is None) and (cook_key is None)==(a.cook is None),'exact independently configured actual profession view roster')
@@ -31,17 +33,24 @@ class RuntimeViews:
    if capture is not None:
     for name in ('key','native_key','_native_key','_stock_native_key','_throw_native_key','_miss_key','_return_key','_debit_key'):
      if hasattr(capture,name):lanes.append(getattr(capture,name))
-  keys=[key for key in (starter_key,commercial_key,recurring_key,food_key,cook_key,clock_key) if key is not None]
+  need(alchemy_key is None or a.alchemy is not None and a.alchemy.material_budget is not None and a.alchemy.food_credit is not None,"exact attached earned Alchemy ledger for runtime source")
+  need(salve_key is None or a.salve is not None and a.salve.credit is not None and alchemy_key is not None,"exact attached actual paid Salve source and Alchemy runtime ledger required")
+  keys=[key for key in (starter_key,commercial_key,recurring_key,food_key,cook_key,alchemy_key,salve_key,clock_key) if key is not None]
   need(all(type(k)is bytes and len(k)==32 and any(k) and k not in lanes for k in keys) and len(set(keys))==len(keys),'distinct independent runtime view keys')
   if marker_admission is not None:
    from corrected_profession_admission import MarkerAdmission
-   need(type(marker_admission)is MarkerAdmission and marker_admission.spool is spool and marker_admission.runtime==runtime and marker_admission.frame_key not in keys and marker_admission.event_key not in keys,'exact independently keyed actual marker control')
+   need(type(marker_admission)is MarkerAdmission and marker_admission.spool is spool and marker_admission.runtime==runtime and marker_admission.frame_key not in keys and marker_admission.event_key not in keys and marker_admission.frame_key not in lanes and marker_admission.event_key not in lanes,'exact independently keyed actual marker control')
+  if marker_admission is not None:
+   review=a.harvest.marker_journal.offline_review_key
+   need(review is None or review not in lanes+keys+[marker_admission.frame_key,marker_admission.event_key],'distinct offline marker review authority from every runtime lane')
   self.marker_admission=marker_admission
   self.spool=spool;self.runtime=runtime;self.clock_key=clock_key;self.views=[('starter-custody.cache',starter,a.harvest,starter_key)]
   if a.commercial is not None:self.views.append(('frostiron-runtime.cache',frostiron,a.commercial.j,commercial_key))
   if a.recurring is not None:self.views.append(('recurring-runtime.cache',recurring,a.recurring,recurring_key))
   if a.food is not None:self.views.append(('food-runtime.cache',food,a.food,food_key))
   if a.cook is not None:self.views.append(('cook-runtime.cache',cook,a.cook,cook_key))
+  if alchemy_key is not None:self.views.append(('alchemy-runtime.cache',alchemy,a.alchemy,alchemy_key))
+  if salve_key is not None:self.views.append(('salve-runtime.cache',salve,a.salve,salve_key))
   if clock_key is None:
    need(w.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='runtime_clock_cursor'").fetchone() is None,'no implicit removal of native clock authority')
   if clock_key is not None:

@@ -54,5 +54,8 @@ public final class CorrectedCaptureStockCommonHost implements CorrectedCaptureSt
  @Override public Path directory(class_3218 w){return independent.directory(w);}
  @Override public synchronized boolean stillFrozen(CorrectedCaptureStockWriter.Ticket t){var token=held.get(t);return same(token,t)&&fence.stillFrozen(token);}
  @Override public synchronized void quarantine(class_3218 w,class_3222 p,CorrectedCaptureStockWriter.Ticket t){var token=held.get(t);if(same(token,t))fence.quarantine(token);}
+ /** Non-throw actual stock writer claim only, no second claim or
+  * caller-provided token. Used by exact same-file procurement readback. */
+ synchronized CorrectedNativeOwnerFence.WriteToken claimedProcurementTicket(CorrectedCaptureStockWriter.Ticket t){var q=held.get(t);return t!=null&&!"ball_throw".equals(t.mark().action())&&same(q,t)&&fence.stillFrozen(q)?q:null;}
  synchronized boolean retireReleased(CorrectedCaptureStockWriter.Ticket t){var token=held.get(t);if(!same(token,t)||fence.frozen(token.plan().owner()))return false;held.remove(t);throwClaims.remove(token.plan().nonce(),token);return true;}
 }

@@ -19,7 +19,7 @@ import static origins.partybond.root.PidgeyKeenEye.V;
  * Actual sealed unified profile and native ten-slot gear source, no arbitrary
  * caller profile or invented neutral gear. Exact room/party/field authority
  * remains independent. A missing write/membership capability refuses that
- * action; construction never claims 223 Bond roots are mounted. */
+ * action; construction never claims all candidate Bond routes are mounted. */
 public final class CorrectedCombatRuntimeAssembly {
  public record RoomGeometry(Object identity,Object collider,double minX,double minY,double minZ,double maxX,double maxY,double maxZ){
   boolean valid(){return identity!=null&&collider!=null&&new V(minX,minY,minZ).valid()&&new V(maxX,maxY,maxZ).valid()&&maxX>minX&&maxY>minY&&maxZ>minZ;}
@@ -36,19 +36,29 @@ public final class CorrectedCombatRuntimeAssembly {
  }
  /** Independent server-pinned class field permit only. Existing F041 Gaze
   * field mode explicitly does not authorize these four native class writes. */
+  // Exact exploration identity is profile-only; room() still requires a real collider.
+  static boolean profileRoomCompatible(Object w,Object identity,RoomGeometry r){return w!=null&&identity!=null&&(r==null?identity==w:identity!=w&&r.valid()&&r.identity()==identity);}
  public interface FieldWrites{
   Object reserve(class_3218 w,class_3222 actor,ClassFieldAction original);
   boolean retained(Object permit,ClassFieldAction original);
   boolean settled(Object permit,ClassFieldAction original,boolean accepted,float fieldHpBefore,float fieldHpAfter,float absorptionBefore,float absorptionAfter);
  }
+ public static FieldWrites nativeClassFieldWrites(boolean explicit){if(!explicit)return null;return new FieldWrites(){
+  public Object reserve(class_3218 w,class_3222 actor,ClassFieldAction action){return w!=null?CorrectedFieldCombatHost.reserveClass(w.method_8503(),actor,action):null;}
+  public boolean retained(Object permit,ClassFieldAction action){return permit instanceof CorrectedFieldCombatHost.Permit p&&CorrectedFieldCombatHost.retainedClass(p,action);}
+  public boolean settled(Object permit,ClassFieldAction action,boolean accepted,float before,float after,float absBefore,float absAfter){return permit instanceof CorrectedFieldCombatHost.Permit p&&CorrectedFieldCombatHost.settleClass(p,action,accepted,before,after,absBefore,absAfter);}
+ };}
  public static final class ClassFieldAction{
-  private final Source host;private final PrivateNativeCombatInputGate gate;private final class_3222 actor;private final PokemonEntity target;private final Object cue;private final UUID operation;private final int tick;private final class_1282 source;private final float amount;private final ClassSkill skill;private final Object evaluator;
-  private ClassFieldAction(Source host,PrivateNativeCombatInputGate gate,class_3222 a,PokemonEntity p,Object cue,UUID operation,int t,class_1282 source,float amount,ClassSkill skill,Object evaluator){this.host=host;this.gate=gate;actor=a;target=p;this.cue=cue;this.operation=operation;tick=t;this.source=source;this.amount=amount;this.skill=skill;this.evaluator=evaluator;}
-  public class_3222 actor(){return actor;}public PokemonEntity target(){return target;}public UUID operation(){return operation;}public int tick(){return tick;}public class_1282 source(){return source;}public float amount(){return amount;}public String skill(){return skill.name();}
+  private final Source host;private final PrivateNativeCombatInputGate gate;private final class_3222 actor;private final PokemonEntity target;private final Object cue;private final UUID operation;private final int tick;private final class_1282 source;private final float amount;private final ClassSkill skill;private final Object evaluator;private final int baseMilliB,bonusPct,gearPowerBps;
+  private ClassFieldAction(Source host,PrivateNativeCombatInputGate gate,class_3222 a,PokemonEntity p,Object cue,UUID operation,int t,class_1282 source,float amount,ClassSkill skill,Object evaluator,int baseMilliB,int bonusPct,int gearPowerBps){this.baseMilliB=baseMilliB;this.bonusPct=bonusPct;this.gearPowerBps=gearPowerBps;this.host=host;this.gate=gate;actor=a;target=p;this.cue=cue;this.operation=operation;tick=t;this.source=source;this.amount=amount;this.skill=skill;this.evaluator=evaluator;}
+  public class_3222 actor(){return actor;}public PokemonEntity target(){return target;}public UUID operation(){return operation;}public int tick(){return tick;}public class_1282 source(){return source;}public float amount(){return amount;}public String skill(){return skill.strike.name();}
   /** Exact native original FINISH still retained; independent worker/field mode
    * must accept this opaque original before any class damage write. */
-  public boolean current(MinecraftServer s,class_3218 w,int t){
-   if(s!=host.server||w!=host.world||t!=tick||!host.active(t)||!gate.classDispatchWitness(cue,skill,Phase.FINISH,t)||source.method_5526()!=actor||source.method_5529()!=actor||!host.managed(actor,target,t))return false;
+  public int baseMilliB(){return baseMilliB;}public int bonusPct(){return bonusPct;}public int gearPowerBps(){return gearPowerBps;}public int nominalMilliDamage(){return (int)((long)baseMilliB*(skill.strike.pct+bonusPct)/100*(10000L+gearPowerBps)/10000);}
+  public int role(){return skill.strike.role;}
+  public boolean current(MinecraftServer s,class_3218 w,int t){return retainedDispatch(s,w,t)&&host.managed(actor,target,t);}
+  public boolean retainedDispatch(MinecraftServer s,class_3218 w,int t){
+   if(s!=host.server||w!=host.world||t!=tick||!host.active(t)||!gate.classDispatchWitness(cue,skill,Phase.FINISH,t)||source.method_5526()!=actor||source.method_5529()!=actor)return false;
    var b=gate.classBase(cue,skill,Phase.FINISH,t);return b!=null&&b.evaluator()==evaluator;
   }
  }
@@ -84,16 +94,19 @@ public final class CorrectedCombatRuntimeAssembly {
 
  }
  public static final class Prepared{
-  private final Thread game;private final UUID world,deployment;private final Path roots,resourceFile;private final RootBondPolicy catalog;private final CorrectedBondDeck deck;private final CorrectedCombatBaseCurve curve;private final Stage33ClassCooldownLedger cooldown;private final byte[] classTree,guardianTree;private final SecretKey resourceKey;private final CorrectedDuskullFieldSource.Prepared field;
-  private Prepared(Thread game,UUID w,UUID d,Path roots,Path resource,RootBondPolicy r,CorrectedBondDeck deck,CorrectedCombatBaseCurve curve,Stage33ClassCooldownLedger l,byte[] classTree,byte[] guardianTree,SecretKey key,CorrectedDuskullFieldSource.Prepared field){this.game=game;world=w;deployment=d;this.roots=roots;resourceFile=resource;catalog=r;this.deck=deck;this.curve=curve;cooldown=l;this.classTree=classTree.clone();this.guardianTree=guardianTree.clone();resourceKey=key;this.field=field;}
+  private final Thread game;private final UUID world,deployment;private final Path roots,resourceFile;private final RootBondPolicy catalog;private final CorrectedBondDeck deck;private final CorrectedCombatBaseCurve curve;private final Stage33ClassCooldownLedger cooldown;private final byte[] classTree,guardianTree;private final SecretKey resourceKey;private final CorrectedDuskullFieldSource.Prepared field;private final CorrectedAbraTeleportRuntimeAdapter abra;
+  private Prepared(Thread game,UUID w,UUID d,Path roots,Path resource,RootBondPolicy r,CorrectedBondDeck deck,CorrectedCombatBaseCurve curve,Stage33ClassCooldownLedger l,byte[] classTree,byte[] guardianTree,SecretKey key,CorrectedDuskullFieldSource.Prepared field,CorrectedAbraTeleportRuntimeAdapter abra){this.game=game;world=w;deployment=d;this.roots=roots;resourceFile=resource;catalog=r;this.deck=deck;this.curve=curve;cooldown=l;this.classTree=classTree.clone();this.guardianTree=guardianTree.clone();resourceKey=key;this.field=field;this.abra=abra;}
  }
  private static String digest(SecretKey key)throws Exception{return key==null||key.getEncoded()==null?null:CorrectedOrdinarySiteCatalog.sha(key.getEncoded());}
  public static Prepared prepareOffThread(boolean explicit,Thread game,UUID world,UUID deployment,Path roots,Path curve,Path classTree,Path guardianTree,Path cooldown,Path resource,SecretKey capKey,String capPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path canonicalDesign)throws Exception{
+  return prepareOffThread(explicit,game,world,deployment,roots,curve,classTree,guardianTree,cooldown,resource,capKey,capPin,floor,resourceKey,resourcePin,initializeNew,fieldCooldown,canonicalDesign,null);
+ }
+ public static Prepared prepareOffThread(boolean explicit,Thread game,UUID world,UUID deployment,Path roots,Path curve,Path classTree,Path guardianTree,Path cooldown,Path resource,SecretKey capKey,String capPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path canonicalDesign,CorrectedAbraTeleportRuntimeAdapter abra)throws Exception{
   if(!explicit||game==null||Thread.currentThread()==game||world==null||deployment==null||world.equals(deployment)||!Objects.equals(capPin,digest(capKey))||!Objects.equals(resourcePin,digest(resourceKey))||Objects.equals(capPin,resourcePin)||capPin==null||resourcePin==null||!CombatResourceModel.validKey(resourceKey)||!Files.isRegularFile(classTree,LinkOption.NOFOLLOW_LINKS)||Files.size(classTree)>1_000_000||!Files.isRegularFile(guardianTree,LinkOption.NOFOLLOW_LINKS)||Files.size(guardianTree)>1_000_000)throw new IOException("exclusive reviewed combat inputs");
   var rp=RootBondPolicy.readExact(roots);var cp=CorrectedCombatBaseCurve.readExactV2(curve);var bytes=Files.readAllBytes(classTree);var guardianBytes=Files.readAllBytes(guardianTree);Stage33ClassTalentPlanner.exact(bytes);Stage33GuardianTalentPlan.requireTree(guardianBytes);var a=com.google.gson.JsonParser.parseString(new String(bytes,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray();var b=com.google.gson.JsonParser.parseString(new String(guardianBytes,java.nio.charset.StandardCharsets.UTF_8)).getAsJsonArray();if(a.size()!=5||b.size()!=6)throw new IOException("class/Guardian tree coverage");for(int i=0;i<5;i++)if(!a.get(i).equals(b.get(i)))throw new IOException("corrected first five class talent trees differ");
   var ledger=Stage33ClassCooldownLedger.open(cooldown,world,initializeNew);if(initializeNew)CorrectedCombatResourceLedger.initializeOffline(resource,world,deployment,resourceKey);try(var check=CorrectedCombatResourceLedger.open(resource,world,deployment,resourceKey)){if(check==null)throw new IOException("resource ledger unavailable");}
   var f=fieldCooldown==null?null:CorrectedDuskullFieldSource.prepare(true,game,world,roots,canonicalDesign,CorrectedDuskullCooldownLedger.open(fieldCooldown,world,initializeNew));
-  return new Prepared(game,world,deployment,roots,resource,rp,new CorrectedBondDeck(capKey,floor),cp,ledger,bytes,guardianBytes,resourceKey,f);
+  return new Prepared(game,world,deployment,roots,resource,rp,new CorrectedBondDeck(capKey,floor),cp,ledger,bytes,guardianBytes,resourceKey,f,abra);
  }
  public static final class Candidate implements AutoCloseable{
   private final CorrectedCombatBondCompositionUnit unit;private final CorrectedCombatResourceMailbox resources;
@@ -107,15 +120,17 @@ public final class CorrectedCombatRuntimeAssembly {
    if(!explicit||s==null||w==null||fence==null||permit==null||files==null||code==null||profiles==null||equipment==null||rooms==null||prepared==null||Thread.currentThread()!=prepared.game||!s.method_18854()||s.method_3788()!=0||!fence.accepts(s,fence.scope())||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedCombatRuntimeAssembly.class)||!code.matchesActualClassOrigin(rooms.getClass())||!rooms.exactReviewed(s,w,fence.scope())||!prepared.world.equals(fence.scope().world())||!prepared.deployment.equals(fence.scope().deployment())||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!Objects.equals(pins.get("COMBAT_BOND"),adapter))return null;
    if(party!=null&&!code.matchesActualClassOrigin(party.getClass())||writes!=null&&!code.matchesActualClassOrigin(writes.getClass())||defense!=null&&!code.matchesActualClassOrigin(defense.getClass()))return null;
    if(defense instanceof NativeFieldDefense nd&&(nd.source!=null||!CorrectedClassDamageHook.transformed()||!code.matchesActualClassOrigin(CorrectedClassDamageHook.class)))return null;
+   if(prepared.abra!=null&&!prepared.abra.bind(s,w,fence,code))return null;
    var source=new Source(s,w,fence,profiles,equipment,rooms,party,writes,defense,prepared);
    if(defense instanceof NativeFieldDefense nd)nd.source=source;
-   Set<Skill> bonds=prepared.field==null?Set.of():Set.of(Skill.CORRECTED_DUSKULL_GAZE);
+   Set<Skill> bonds=selectedFactories(prepared);
    var gameplay=new CorrectedCombatGameplayHost(source,prepared.catalog,prepared.deck,prepared.curve,bonds,EnumSet.allOf(ClassSkill.class));
    if(prepared.field!=null&&!gameplay.bindFieldEffects(prepared.field,prepared.world))return null;
    var resources=new CorrectedCombatResourceMailbox(prepared.resourceFile,prepared.world,prepared.deployment,prepared.resourceKey);
    return new Candidate(new CorrectedCombatBondCompositionUnit(permit,files,code,adapter,gameplay,prepared.roots,resources),resources);
   }catch(RuntimeException|LinkageError denied){return null;}
  }
+ private static Set<Skill> selectedFactories(Prepared p){var out=EnumSet.noneOf(Skill.class);if(p.field!=null)out.add(Skill.CORRECTED_DUSKULL_GAZE);if(p.abra!=null)out.add(Skill.CORRECTED_ABRA_TELEPORT);return Set.copyOf(out);}
  private static final class Source implements CorrectedCombatGameplayHost.Source,CorrectedClassDamageHook.Host{
   final MinecraftServer server;final class_3218 world;final CorrectedNativeOwnerFence fence;final CorrectedUnifiedProfileSource profiles;final CorrectedEquipmentCompositionUnit gearUnit;final Rooms rooms;final Parties parties;final FieldWrites writes;final Defense defense;final Prepared prepared;
   private record FocusWrite(ClassFocusAction action,Object permit){}final Map<Object,FocusWrite> focusWrites=new IdentityHashMap<>();
@@ -146,7 +161,7 @@ public final class CorrectedCombatRuntimeAssembly {
    guard=new Stage33ClassGuardBank(true,w,new Stage33ClassGuardBank.Authority(){public boolean current(Stage33ClassGuardBank.Seat q,int t){return validGuard(q,t);}public boolean exclusive(Stage33ClassGuardBank.Seat q,int t){return defense!=null&&validGuard(q,t)&&defense.guardWriterCurrent(w,(class_3222)q.donorActor(),(class_3222)q.recipientActor(),q.room(),false,t);}});
    guardianGuard=new Stage33GuardianGuardBank(true,w,new Stage33GuardianGuardBank.Authority(){public boolean exact(Stage33GuardianGuardBank.Seat q,int t){return q!=null&&q.shieldProof() instanceof NativeStage33GuardianAction.ShieldCustody shield&&validGuard(q.actual(),t)&&shield.current(w,(class_3222)q.actual().donorActor(),w.method_8510(),gear((class_3222)q.actual().donorActor(),t));}public boolean exclusive(Stage33GuardianGuardBank.Seat q,int t){return defense!=null&&exact(q,t)&&defense.guardWriterCurrent(w,(class_3222)q.actual().donorActor(),(class_3222)q.actual().recipientActor(),q.actual().room(),true,t);}});
    pace=new NativeStage33ClassPaceBank(true,w,new NativeStage33ClassPaceBank.Authority(){public boolean tick(class_3218 x,int t){return x==w&&active(t);}public boolean exact(NativeStage33ClassPaceBank.Seat q,int t){return q!=null&&validOwner(q.donor(),q.donorSession(),q.donorLife(),q.donorProfile(),q.room(),t)&&validRecipient(q.donor(),q.recipient(),q.recipientSession(),q.recipientLife(),q.party(),q.revision(),q.consent(),q.room(),t);}});
-   slow=new NativeF023SlowLeaseBank(true,w,new NativeF023SlowLeaseBank.Authority(){public boolean tick(Object x,int t){return x==w&&active(t);}public boolean current(NativeF023SlowLeaseBank.Target target,int t){if(target==null||target.world()!=w||!(target.entity() instanceof PokemonEntity p)||!p.method_5667().equals(target.uuid())||p.method_5996(class_5134.field_23719)!=target.attribute())return false;for(var actor:server.method_3760().method_14571()){var b=currentBinding(w,actor,t);if(b!=null&&b.room()==target.room()&&managed(actor,p,t))return true;}return false;}});
+   slow=new NativeF023SlowLeaseBank(true,w,new NativeF023SlowLeaseBank.Authority(){public boolean tick(Object x,int t){return x==w&&active(t);}public boolean current(NativeF023SlowLeaseBank.Target target,int t){if(target==null||target.world()!=w||!(target.entity() instanceof PokemonEntity p)||!p.method_5667().equals(target.uuid())||p.method_5996(class_5134.field_23719)!=target.attribute())return false;for(var actor:server.method_3760().method_14571()){var b=currentBinding(w,actor,t);if(b!=null&&b.room()==target.room()&&(managed(actor,p,t)||CorrectedFieldCombatHost.classEffectTarget(server,actor,p,t)))return true;}return false;}});
    focus=new NativeStage33GuardianFocus(true,s,w,new NativeStage33GuardianFocus.Authority(){
     public boolean vacant(MinecraftServer x,class_3218 y,NativeStage33GuardianFocus.Seat q,int t){return focusExact(q,t)&&defense.focusVacant(w,q.actor(),q.target(),q.room(),t);}
     public boolean current(MinecraftServer x,class_3218 y,NativeStage33GuardianFocus.Seat q,Object operation,int t){var f=focusWrites.get(operation);return matches(q,f)&&focusExact(q,t)&&defense.focusRetained(f.permit,f.action,t);}
@@ -158,10 +173,10 @@ public final class CorrectedCombatRuntimeAssembly {
   }
   boolean active(int t){return !retired&&token!=null&&token.current(server,fence.scope())&&server.method_18854()&&server.method_3780()==t;}
   public boolean attachToken(CorrectedWoodlandRuntimeComposition.Token exact){if(retired||token!=null||exact==null||exact.active())return false;token=exact;return true;}
-  public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,String adapter){return nativeRosterReady(s,w,scope,prepared.field==null?Set.of():Set.of(Skill.CORRECTED_DUSKULL_GAZE),EnumSet.allOf(ClassSkill.class));}
-  public boolean nativeRosterReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope sc,Set<Skill> bonds,Set<ClassSkill> classes){return !retired&&s==server&&w==world&&fence.accepts(s,sc)&&rooms.exactReviewed(s,w,sc)&&classes.equals(EnumSet.allOf(ClassSkill.class))&&bonds.equals(prepared.field==null?Set.of():Set.of(Skill.CORRECTED_DUSKULL_GAZE));}
+  public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope scope,String adapter){return nativeRosterReady(s,w,scope,selectedFactories(prepared),EnumSet.allOf(ClassSkill.class));}
+  public boolean nativeRosterReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope sc,Set<Skill> bonds,Set<ClassSkill> classes){return !retired&&s==server&&w==world&&fence.accepts(s,sc)&&rooms.exactReviewed(s,w,sc)&&classes.equals(EnumSet.allOf(ClassSkill.class))&&bonds.equals(selectedFactories(prepared));}
   CorrectedCombatBondCompositionUnit.Binding currentBinding(class_3218 w,class_3222 p,int t){
-   if(!active(t)||w!=world||p==null)return null;var b=profiles.current(w,p,t);var r=rooms.geometry(w,p,t);if(b==null||r==null||!r.valid()||r.identity()!=b.room()||!contains(r,p)||!b.nativeProfile().current(server,w,p,b.admittedSession(),b.life(),b.combatProfile(),b.room(),t))return null;
+   if(!active(t)||w!=world||p==null)return null;var b=profiles.current(w,p,t);var r=rooms.geometry(w,p,t);if(b==null||!profileRoomCompatible(w,b.room(),r)||r!=null&&!contains(r,p)||!b.nativeProfile().current(server,w,p,b.admittedSession(),b.life(),b.combatProfile(),b.room(),t))return null;
    return new CorrectedCombatBondCompositionUnit.Binding(b.nativeProfile(),b.admittedSession(),b.life(),b.combatProfile(),b.room());
   }
   static boolean contains(RoomGeometry r,class_3222 p){var box=p.method_5829();return box.field_1323>=r.minX&&box.field_1322>=r.minY&&box.field_1321>=r.minZ&&box.field_1320<=r.maxX&&box.field_1325<=r.maxY&&box.field_1324<=r.maxZ;}
@@ -174,15 +189,15 @@ public final class CorrectedCombatRuntimeAssembly {
   boolean validOwner(class_3222 p,Object session,Object life,Object profile,Object room,int t){var a=currentBinding(world,p,t);return a!=null&&a.session()==session&&a.life()==life&&a.combatProfile()==profile&&a.room()==room;}
   boolean validRecipient(class_3222 donor,class_3222 recipient,Object session,Object life,Object party,Object revision,Object consent,Object room,int t){var a=currentBinding(world,recipient,t);return a!=null&&a.session()==session&&a.life()==life&&a.room()==room&&(donor==recipient?party==null&&consent==null:consent(donor,new PartyMember(recipient,session,life,party,revision,consent,room),t));}
   boolean validGuard(Stage33ClassGuardBank.Seat q,int t){return q!=null&&q.world()==world&&q.donorActor() instanceof class_3222 d&&q.recipientActor() instanceof class_3222 r&&d.method_5667().equals(q.donor())&&r.method_5667().equals(q.recipient())&&validOwner(d,q.donorSession(),q.donorLife(),q.profile(),q.room(),t)&&validRecipient(d,r,q.recipientSession(),q.recipientLife(),q.party(),q.revision(),q.consent(),q.room(),t);}
-  public <T>T get(Class<T> exact,Skill k,MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate g,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){return null;}
+  public <T>T get(Class<T> exact,Skill k,MinecraftServer s,class_3218 w,class_3222 p,PrivateNativeCombatInputGate g,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){if(k==Skill.CORRECTED_ABRA_TELEPORT&&exact==NativeCorrectedAbraTeleport.class&&prepared.abra!=null&&active(t)&&s==server&&w==world&&p!=null&&original!=null&&original.actor()==p&&g.boundTo(s,w,p))return exact.cast(prepared.abra.controller(s,w,p,g,t));return null;}
   public NativeStage33PriestAid priest(MinecraftServer s,class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding b,PrivateNativeCombatInputGate g,int t){try{return NativeStage33PriestAid.candidateOnly(true,s,w,p,new Aid(this,p,g),prepared.cooldown,prepared.world,prepared.classTree,pace,guard);}catch(IOException|RuntimeException denied){return null;}}
   public NativeStage33ClassStrike strike(MinecraftServer s,class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding b,PrivateNativeCombatInputGate g,ClassSkill k,int t){try{var x=NativeStage33ClassStrike.candidateOnly(true,s,w,p,new Strike(this,p,g,k),prepared.cooldown,prepared.world,prepared.classTree,pace,guard,slow);if(x!=null)strikeGates.put(p,g);return x;}catch(IOException|RuntimeException denied){return null;}}
   public NativeStage33GuardianAction guardian(MinecraftServer s,class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding b,PrivateNativeCombatInputGate g,int t){try{return NativeStage33GuardianAction.candidateOnly(true,s,w,p,new Guardian(this,p,g),prepared.cooldown,prepared.world,guardianGuard,focus,prepared.guardianTree);}catch(IOException|RuntimeException denied){return null;}}
   public void bondChanged(class_3218 w,class_3222 p,int t){}
   public void scopeChanged(class_3218 w,class_3222 p,int t){left(w,p);}
-  public void left(class_3218 w,class_3222 p){if(w==world&&p!=null){strikeGates.remove(p);exactHits.remove(p);Object sess=p.method_45163();pace.retireDonor(p,sess);guard.retireDonor(p,sess);guardianGuard.retireDonor(p,sess);focus.retireOwner(p,sess,server.method_3780());}}
-  public boolean tick(class_3218 w,int t){if(!active(t))return false;if(defense instanceof NativeFieldDefense&&guardHook==null){guardHook=CorrectedClassDamageHook.mount(true,server,world,this);if(guardHook==null)return false;}if(guardHook!=null)guardHook.advance(t);if(!pace.advance(t)||!guard.advance(t)||!guardianGuard.advance(t)||!focus.advance(t)||!slow.advance(t))return false;focusWrites.values().removeIf(f->t-f.action.tick>40);return true;}
-  public void retireSource(){if(guardHook!=null)guardHook.close();retired=true;pace.close();slow.close();guard.close();guardianGuard.close();focusWrites.clear();strikeGates.clear();exactHits.clear();}
+  public void left(class_3218 w,class_3222 p){if(w==world&&p!=null){if(prepared.abra!=null)prepared.abra.left(p);strikeGates.remove(p);exactHits.remove(p);Object sess=p.method_45163();pace.retireDonor(p,sess);guard.retireDonor(p,sess);guardianGuard.retireDonor(p,sess);focus.retireOwner(p,sess,server.method_3780());}}
+  public boolean tick(class_3218 w,int t){if(!active(t)||prepared.abra!=null&&!prepared.abra.advance(w,t))return false;if(defense instanceof NativeFieldDefense&&guardHook==null){guardHook=CorrectedClassDamageHook.mount(true,server,world,this);if(guardHook==null)return false;}if(guardHook!=null)guardHook.advance(t);if(!pace.advance(t)||!guard.advance(t)||!guardianGuard.advance(t)||!focus.advance(t)||!slow.advance(t))return false;focusWrites.values().removeIf(f->t-f.action.tick>40);return true;}
+  public void retireSource(){if(prepared.abra!=null)prepared.abra.close();if(guardHook!=null)guardHook.close();retired=true;pace.close();slow.close();guard.close();guardianGuard.close();focusWrites.clear();strikeGates.clear();exactHits.clear();}
  }
  private abstract static class ActorAuthority {
   final Source host;final class_3222 actor;final PrivateNativeCombatInputGate gate;
@@ -222,7 +237,7 @@ public final class CorrectedCombatRuntimeAssembly {
    var x=new NativeStage33ClassStrike.Input(event(cue),cue,skill,target,value.milliB(),value.evaluator(),true,true);actions.put(cue,new Action(x,due(cue)));return x;
   }
   public boolean accepted(NativeStage33ClassStrike.Scope s,NativeStage33ClassStrike.Input a,NativeStage33ClassStrike.Step phase,int t){return a!=null&&a.same(input(s,a.cue(),a.skill(),phase,t))&&(a.primary()==null||host.managed(actor,a.primary(),t));}
-  public NativeStage33ClassStrike.Kind classify(NativeStage33ClassStrike.Scope s,PokemonEntity e,int t){return s!=null&&s.same(current(host.server,host.world,actor,t))&&host.managed(actor,e,t)?NativeStage33ClassStrike.Kind.NORMAL:NativeStage33ClassStrike.Kind.EXCLUDED;}
+  public NativeStage33ClassStrike.Kind classify(NativeStage33ClassStrike.Scope s,PokemonEntity e,int t){return s!=null&&s.same(current(host.server,host.world,actor,t))&&(host.managed(actor,e,t)||CorrectedFieldCombatHost.observedClassTarget(host.server,actor,e,t))?NativeStage33ClassStrike.Kind.NORMAL:NativeStage33ClassStrike.Kind.EXCLUDED;}
   public boolean complete(NativeStage33ClassStrike.Scope s,NativeStage33ClassStrike.Skill skill,int t){return skill==kind.strike&&s!=null&&s.same(current(host.server,host.world,actor,t));}
   public Stage33GearCombatView.Verified gear(NativeStage33ClassStrike.Scope s,int t){return null;}
   public CorrectedGearCombatView.Verified correctedGear(NativeStage33ClassStrike.Scope s,int t){return s!=null&&s.same(current(host.server,host.world,actor,t))?host.gear(actor,t):null;}
@@ -237,7 +252,7 @@ public final class CorrectedCombatRuntimeAssembly {
   public boolean completeEffects(NativeStage33ClassStrike.Scope s,List<Stage33ClassTalentPlanner.Node> plan,int t){return complete(s,kind.strike,t)&&plan!=null&&plan.stream().allMatch(n->switch(n.kind()){case DIRECT_B,RECOVERY,WINDUP,SPEED_OWNER,SLOW_TARGET->true;case GUARD_OWNER,MITIGATION->host.defense!=null;default->false;});}
   public NativeStage33ClassStrike.Permit reserve(NativeStage33ClassStrike.Scope s,NativeStage33ClassStrike.Input input,NativeStage33ClassStrike.Contact c,int bonus,int gearBps,class_1282 src,float amount,int t){
    if(host.writes==null||!accepted(s,input,NativeStage33ClassStrike.Step.FINISH,t)||c==null||!host.managed(actor,c.original(),t)||src==null||src.method_5526()!=actor||src.method_5529()!=actor||amount<=0||!Float.isFinite(amount)||permits.size()>=64)return null;
-   UUID id=UUID.randomUUID();var exact=new ClassFieldAction(host,gate,actor,c.original(),input.cue(),id,t,src,amount,kind,input.evaluator());var grant=host.writes.reserve(host.world,actor,exact);
+   UUID id=UUID.randomUUID();var exact=new ClassFieldAction(host,gate,actor,c.original(),input.cue(),id,t,src,amount,kind,input.evaluator(),input.milliB(),bonus,gearBps);var grant=host.writes.reserve(host.world,actor,exact);
    if(grant==null||!exact.current(host.server,host.world,t)||!host.writes.retained(grant,exact))return null;var p=new NativeStage33ClassStrike.Permit(id,grant,input,c,bonus,gearBps,src,amount,t,true);permits.put(p,new Write(exact,grant));return p;
   }
   public boolean retained(NativeStage33ClassStrike.Permit p,int t){var w=permits.get(p);return w!=null&&p.tick()==t&&host.writes!=null&&host.writes.retained(w.permit,w.original);}

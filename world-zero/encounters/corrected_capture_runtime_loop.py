@@ -33,7 +33,17 @@ class Loop:
         need(explicit is True and type(host)is Host and type(bundle)is Bundle and bundle.worker.host is host and type(clock)is ClockSource and clock.host is host and (scheduler is None or type(scheduler)is ArtifactScheduler and scheduler.bundle is bundle),'explicit actual capture worker loop')
         need(bundle.worker.projection_key not in (clock.key,host.expiry_key,host.snapshots.authority.key),'separate actual capture projection/clock/snapshot keys')
         self.host,self.bundle,self.clock,self.scheduler=host,bundle,clock,scheduler
-        self.control_frontier=None;self.artifact_frontier=None
+        self.control_frontier=None;self.artifact_frontier=None;self.nursery=None;self.nursery_roots=None;self.procurement=None
+    def bind_procurement(self,nursery,control,events,procurement):
+        from corrected_capture_nursery_authority import Authority
+        from corrected_capture_procurement import Procurement
+        need(self.nursery is None and type(nursery)is Authority and type(procurement)is Procurement and nursery.pop is self.host.pop and procurement.nursery is nursery and procurement.host is self.host,'exact independent nursery/paid stock procurement worker')
+        self.nursery,self.nursery_roots,self.procurement=nursery,(control,events),procurement
+    def _procurement(self,now,bootstrap):
+        if self.nursery is None:return
+        control,events=self.nursery_roots
+        if not bootstrap:self.nursery.process(events,now)
+        self.nursery.publish(control,now);self.procurement.step(now,bootstrap=bootstrap)
     def _stage(self,now):
         raw,tag=self.host.stage_wire();s=auth(raw,tag,self.host.artifact.stage_key,STAGE);need(self.host.current_capture_worker_stage(s,now) is True,'actual signed native stage unavailable');return raw,tag,s
     def bootstrap_read_only(self):
@@ -62,7 +72,7 @@ class Loop:
         current=self._next(self.control_frontier)
         if current is None:return None
         raw,tag,s=self._stage(current[0]);result=self._read_only(current[0],s) if current[2] else self.bundle.step(raw,tag,current[0],limit)
-        self.control_frontier=current;return result
+        self._procurement(current[0],current[2]);self.control_frontier=current;return result
     def artifact_step(self,limit=1):
         need(self.scheduler is not None,'dedicated capture artifact worker required')
         current=self._next(self.artifact_frontier)

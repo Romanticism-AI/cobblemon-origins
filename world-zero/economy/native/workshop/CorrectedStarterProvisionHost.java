@@ -9,9 +9,11 @@ import origins.qa.lifecycle.*;
 /** Concrete starter issuing source from independently released ORIGIN
  * native profile and actual canonical court. No scoreboard-only class,
  * no legacy issued tag conversion, no unrelated profession authority. */
-final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedCookCommonHost.Independent {
+final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTransport.Host,CorrectedStarterToolCommonHost.Independent,CorrectedWorkshopCommonHost.Independent,CorrectedStarterKitCommonHost.Independent,CorrectedRecurringToolCommonHost.Independent,CorrectedFoodCommonHost.Independent,CorrectedCookCommonHost.Independent,CorrectedAlchemyCommonHost.Independent,CorrectedSalveCommonHost.Independent {
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;
  private final java.util.concurrent.atomic.AtomicBoolean cookRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedCookRuntimeCache cookCache;private CorrectedCookRuntimeSource cook;private Path cookMailbox;private java.util.concurrent.Executor cookExecutor;private long cookPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean alchemyRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedAlchemyRuntimeCache alchemyCache;private CorrectedAlchemyRuntimeSource alchemy;private Path alchemyMailbox;private java.util.concurrent.Executor alchemyExecutor;private long alchemyPoll=-1;
+ private final java.util.concurrent.atomic.AtomicBoolean salveRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedSalveRuntimeCache salveCache;private CorrectedSalveRuntimeSource salve;private Path salveMailbox;private java.util.concurrent.Executor salveExecutor;private long salvePoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean foodRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedFoodRuntimeCache foodCache;private CorrectedFoodRuntimeSource food;private Path foodMailbox;private java.util.concurrent.Executor foodExecutor;private long foodPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean recurringRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedRecurringRuntimeCache recurringCache;private CorrectedRecurringRuntimeSource recurring;private Path recurringMailbox;private java.util.concurrent.Executor recurringExecutor;private long recurringPoll=-1;
  private final java.util.concurrent.atomic.AtomicBoolean starterRead=new java.util.concurrent.atomic.AtomicBoolean();private CorrectedStarterCustodyCache starterCache;private CorrectedStarterHarvestSource starterHarvest;private Path starterMailbox;private java.util.concurrent.Executor starterExecutor;private long starterPoll=-1;
@@ -94,6 +96,32 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
  CorrectedStarterCustodyCache.Head starterHead(UUID owner,long tick){return starterCache==null?null:starterCache.head(owner,tick);}
  CorrectedFoodRuntimeCache.Head foodHead(UUID owner,long tick){return foodCache==null?null:foodCache.head(owner,tick);}
  CorrectedCookRuntimeCache.Owner cookHead(UUID owner,long tick){return cookCache==null?null:cookCache.owner(owner,tick);}
+ @Override public CorrectedProfessionNativeTransport.AlchemyWitness independentlyVerifiedAlchemy(class_3218 w,class_3222 p,int realm,int quality,UUID nonce){return alchemy==null?null:alchemy.request(w,p,realm,quality,nonce);}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedAlchemyPaidWriter.Ticket t,String runtime){return alchemy!=null&&alchemy.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedAlchemyPaidWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return alchemy!=null&&alchemy.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+ boolean bindAlchemyMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor){
+  if(alchemy!=null||food==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedAlchemyRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedAlchemyRuntimeSource(server,world,fence,cache,origin,earnedCharacter,c);alchemy=source;alchemyCache=c;alchemyExecutor=executor;alchemyMailbox=privateRoot.resolve("alchemy-runtime.cache");return true;}catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshAlchemyMailbox(){
+  if(alchemyCache==null||!server.method_18854())return;long tick=world.method_8510();if(alchemyPoll>=0&&tick>=alchemyPoll&&tick-alchemyPoll<3)return;if(!alchemyRead.compareAndSet(false,true))return;alchemyPoll=tick;
+  try{alchemyExecutor.execute(()->{try{alchemyCache.refresh(alchemyMailbox,dir.getParent());}finally{alchemyRead.set(false);}});}catch(RuntimeException rejected){alchemyRead.set(false);}
+ }
+ CorrectedAlchemyRuntimeCache.Owner alchemyHead(UUID owner,long tick){return alchemyCache==null?null:alchemyCache.owner(owner,tick);}
+ @Override public boolean retainedSalve(class_3218 w,class_3222 p,CorrectedProfessionNativeTransport.SalveWitness witness,CorrectedOwnerPermit.Plan plan){return salve!=null&&salve.retained(w,p,witness,plan);}
+ @Override public CorrectedProfessionNativeTransport.SalveWitness independentlyVerifiedSalve(class_3218 w,class_3222 p,int quality){return salve==null?null:salve.request(w,p,quality);}
+ @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String runtime){return salve!=null&&salve.exactStageGateAndSource(w,p,t,runtime);}
+ @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedSalveUseWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return salve!=null&&salve.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}
+ boolean bindSalveMailbox(javax.crypto.SecretKey key,UUID boot,Path privateRoot,java.util.concurrent.Executor executor,origins.fishing.CorrectedMeltwaterPhysicalReview.Custody review){
+  if(salve!=null||food==null||earnedCharacter==null||privateRoot==null||!privateRoot.isAbsolute()||executor==null||!server.method_18854())return false;
+  try{var c=new CorrectedSalveRuntimeCache(fence.scope(),boot,Thread.currentThread(),key);var source=new CorrectedSalveRuntimeSource(server,world,fence,cache,origin,earnedCharacter,c,review);salve=source;salveCache=c;salveExecutor=executor;salveMailbox=privateRoot.resolve("salve-runtime.cache");return true;}catch(RuntimeException|LinkageError denied){return false;}
+ }
+ void refreshSalveMailbox(){
+  if(salveCache==null||!server.method_18854())return;long tick=world.method_8510();if(salvePoll>=0&&tick>=salvePoll&&tick-salvePoll<3)return;if(!salveRead.compareAndSet(false,true))return;salvePoll=tick;
+  try{salveExecutor.execute(()->{try{salveCache.refresh(salveMailbox,dir.getParent());}finally{salveRead.set(false);}});}catch(RuntimeException rejected){salveRead.set(false);}
+ }
+ @Override public boolean verifiedCorrectedReview(class_3218 w,String stage,String geometry,String packset,String source,String region,String packet){return salve!=null&&salve.verifiedCorrectedReview(w,stage,geometry,packset,source,region,packet);}
+ CorrectedSalveRuntimeCache.Owner salveHead(UUID owner,long tick){return salveCache==null?null:salveCache.owner(owner,tick);}
  CorrectedFrostironRuntimeCache.Owner frostironHead(UUID owner,long tick){return frostironCache==null?null:frostironCache.owner(owner,tick);}
  CorrectedRecurringRuntimeCache.Owner recurringHead(UUID owner,long tick){return recurringCache==null?null:recurringCache.owner(owner,tick);}
  CorrectedFoodRuntimeSource foodHitSource(){return food;}

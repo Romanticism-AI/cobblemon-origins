@@ -217,6 +217,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
                         str(native/'Stage33ReturnPathWitness.java'),str(native/'Stage33ReturnEventExporter.java'),str(native/'Stage33ReturnEventExporterTest.java'),
                         str(native/'Stage33EggContactWitness.java'),str(native/'Stage33EggEventExporter.java'),str(native/'Stage33EggEventExporterTest.java'),
                         str(native/'Stage33SurveyProgressWitness.java'),str(native/'Stage33SurveyProgressWitnessTest.java'),
+                        str(native/'renewable_population/Full43NativeRoster.java'),str(native/'renewable_population/Woodland43NativeRoster.java'),
                         str(native/'GuardianReedglassCurrentPairReview.java'),str(native/'GuardianReedglassCurrentPairReviewTest.java'),
                         str(native/'GuardianStage33LowerRealmPairReview.java'),str(native/'GuardianStage33LowerRealmPairReviewTest.java'),
                         str(native/'GuardianStage33BalanceDraft.java'),str(native/'GuardianStage33BalanceDraftTest.java'),
@@ -433,7 +434,7 @@ def verify(catalog, artifacts, java,candidate_out=None,candidate_proof_out=None,
         # Generated only inside this disposable bytecode-check classpath. Never
         # copied to the Fabric mod metadata or a deployed server.
         (out/'origins.guardian-multi-hp.offline-test.mixins.json').write_text(json.dumps({
-            'required':True,'minVersion':'0.8.7','package':'origins.nativeproof',
+            'required':True,'minVersion':'0.8.7','package':'origins.nativeproof.guardianmixins',
             'compatibilityLevel':'JAVA_21','mixins':['GuardianMultiDamageMixin','GuardianMultiHealMixin',
                 'GuardianMultiInstructionMixin','GuardianMultiSetterMixin'],'injectors':{'defaultRequire':1}}))
         result=subprocess.check_output([java,'-ea','-cp',os.pathsep.join((str(out),cp)),

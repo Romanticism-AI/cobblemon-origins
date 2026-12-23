@@ -84,6 +84,9 @@ public final class CorrectedCaptureFactory {
   private final CorrectedCaptureCompositionUnit unit;private final CorrectedCaptureRuntimeHost host;private final CorrectedCaptureEconomyDispatch dispatch;private final Prepared prepared;
   private Assembly(CorrectedCaptureCompositionUnit unit,CorrectedCaptureRuntimeHost host,CorrectedCaptureEconomyDispatch dispatch,Prepared prepared){this.unit=unit;this.host=host;this.dispatch=dispatch;this.prepared=prepared;}
   public CorrectedCaptureCompositionUnit unit(){return unit;}
+  /** Only actual opaque procurement writer same-file readback can use the
+   * shared stock proof spool; no caller-generated receipt or stock mutation. */
+  public boolean publishProcurementProof(CorrectedCaptureProcurementRuntime.SavedProof proof){try{return proof!=null&&prepared.stock.publish(proof.wire());}catch(Exception|LinkageError denied){return false;}}
   public CorrectedCaptureEconomyDispatch dispatch(){return dispatch;}
   public boolean exactNativePaidThrowClaim(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,int selected,class_1799 stack,String witness,long tick){return host.exactNativePaidThrowClaim(w,p,plan,selected,stack,witness,tick);}
   public boolean exactNativePaidReturnClaim(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,class_1542 item,String priorReceipt,long tick){return host.exactNativePaidReturnClaim(w,p,plan,item,priorReceipt,tick);}

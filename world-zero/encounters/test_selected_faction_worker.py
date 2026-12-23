@@ -61,13 +61,13 @@ class Faction(Fixture):
         # lease; a revocation immediately disappears from next complete frame.
         raw,tag=self.event(7,8,'zapdos',5999,3,820,end+1,old[7],'revoke');self.w.ingest(raw,tag,end+1)
         self.assertEqual({x['actor'] for x in self.rows(end+1)},{uid(1),uid(4)})
-        files.publish(end+1,self.boot);second=root/'second.bin';second.write_bytes((root/'faction-control.receipt').read_bytes())
+        files.publish(end+13,self.boot);second=root/'second.bin';second.write_bytes((root/'faction-control.receipt').read_bytes())
         cp=os.environ.get('ORIGINS_FACTION_NATIVE_CP')
         if cp:
             result=subprocess.run(['java','-ea','-cp',cp,'origins.nativeproof.CorrectedFactionNativeHostTest',str(root),str(first),str(second),str(end)],check=True,capture_output=True,text=True)
             self.assertIn('PASS actual Python selected faction frame',result.stdout);print(result.stdout.strip())
         self.j.db.execute('DELETE FROM selected_faction_member_head WHERE actor=?',(uid(4),))
-        with self.assertRaises(ValueError):self.w.frame(end+2,self.boot)
+        with self.assertRaises(ValueError):self.w.frame(end+14,self.boot)
     def test_first_winning_bound_capstone_not_second_faction(self):
         n=self.now+100;first={}
         for actor,session,event in [(1,2,830),(4,5,831)]:

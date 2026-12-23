@@ -1,0 +1,13 @@
+{
+  "schema":"origins/corrected-abra-teleport-v2-candidate/1",
+  "status":"separate-creative-review-OFF",
+  "family":"F007",
+  "species":"cobblemon:abra",
+  "role":"MAGE",
+  "affinity":"psychic",
+  "canonicalDesignSha":"4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "canonicalNote":"Teleport remains distinct from Rift Ring Blink; Blink is a 4-block, 25-second equipment effect without invulnerability. No signature equipment identity is supplied here.",
+  "candidate":{"minimumBlocks":2,"maximumBlocks":6,"stepBlocks":0.25,"windupTicks":10,"cooldownSavedTicks":600,"damage":0,"invulnerability":false},
+  "movement":"exact original forward horizontal gaze, uninterrupted loaded dry swept body and support, obey same independently approved room/collider and route constraints, no target required, no wall/height/door/occupied-body bypass",
+  "balanceRationale":"A longer range than equipment Blink compensates for 0.5-second committed stationary windup and 30-second saved cooldown; no damage or defensive immunity. New numerical proposal, not previously ratified. Safe exploration/combat relocation only under separately verified movement authority."
+}

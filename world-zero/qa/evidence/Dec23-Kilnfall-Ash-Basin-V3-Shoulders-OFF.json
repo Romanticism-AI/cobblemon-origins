@@ -1,0 +1,61 @@
+{
+  "actualAddedRootedNativeBlocks": 29,
+  "actualAffectedNativeD8Probes": 168,
+  "actualAllPriorGateReachableDistancesExact": 8152,
+  "actualNativeShoulderColumns": [
+    [
+      -1384,
+      1910,
+      5
+    ],
+    [
+      -1385,
+      1910,
+      4
+    ],
+    [
+      -1386,
+      1910,
+      4
+    ],
+    [
+      -1368,
+      1908,
+      5
+    ],
+    [
+      -1367,
+      1908,
+      4
+    ],
+    [
+      -1367,
+      1907,
+      4
+    ],
+    [
+      -1366,
+      1907,
+      3
+    ]
+  ],
+  "actualPriorHistoricalRawUnchanged": true,
+  "actualProtectedColumnsTouched": 0,
+  "actualUnsafeFalls": 0,
+  "archive": "c5eb2d54c5b88a6439b952f18555d540c541a3d32a437d883ec0e3f434f5e3da",
+  "base": "ead20485acc42ab74ee467123eb22c55a017fa9b34b40df823f90a2dc1f11ef6",
+  "regions": {
+    "region/r.-3.3.mca": {
+      "actualAdded": 29,
+      "changedPackets": [
+        745,
+        746
+      ],
+      "sourceRegion": "b1e54fcb84df7cbeab3658b2a8a9f9e2227edf605877fa0c1c5a9d99250747a3",
+      "targetRegion": "dcc6bb4ae75ce8001974ecefc2c0a44f2394f7b996ed5e3500c7828466e98913"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/kilnfall-actual-integrated-retaining-shoulders/1",
+  "visualApproval": false
+}

@@ -1,0 +1,12 @@
+{
+  "actualAllNativePackets": 53658,
+  "actualNewNativePackets": 323,
+  "actualWaterAuthorityUnchanged": 2283,
+  "archive": "09aadb011aa5f92e9399a75eaa9b65c75854cf90f9297440cc3ad6becd940add",
+  "nativePlayed": false,
+  "nativeReadback": "Mojang 1.21.1 RegionFile NBT and block-state codec decoded 53,658 chunks, 110,013 sections, 160,797,359 dry blocks, 2283 exact source-level water cells 19 exact horizontal logs and 127 exact partial roof states.",
+  "officialJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "runtimeActivated": false,
+  "schema": "origins/kilnfall-full-native-codec/1",
+  "visualApproval": false
+}

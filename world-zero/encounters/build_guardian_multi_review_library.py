@@ -7,6 +7,10 @@ from zipfile import ZipFile,ZipInfo,ZIP_DEFLATED
 
 ROOT=Path(__file__).resolve().parents[1]
 PACKAGE='origins/nativeproof/'
+MIXIN_PACKAGE=PACKAGE+'guardianmixins/'
+MIXINS={'GuardianMultiDamageMixin','GuardianMultiHealMixin','GuardianMultiInstructionMixin','GuardianMultiSetterMixin'}
+ROSTERS={'Full43NativeRoster','Woodland43NativeRoster'}
+def class_path(name):return (MIXIN_PACKAGE if name in MIXINS else PACKAGE)+name+'.class'
 PROOF='origins-review/BUILD-PROOF.json'
 MANIFEST='META-INF/MANIFEST.MF'
 HEADER=b'Manifest-Version: 1.0\r\nImplementation-Title: ORIGINS Guardian Symmetric Review Library (OFF)\r\n\r\n'
@@ -21,6 +25,7 @@ CLASSES={
  'GuardianMultiChoiceAI','GuardianMultiNativeBridge','GuardianMultiReviewSpool','GuardianMultiPrivateHost',
  'GuardianMultiApprovalProvider','GuardianMultiInstalledWorldTrust','GuardianMultiLateInstalledWorldTrust','Stage33NativeEventSpool','GuardianStage33BalanceDraft','Stage33SoloGuardianEventExporter','Stage33PairGuardianEventExporter','Stage33ReturnPathWitness','Stage33ReturnEventExporter','Stage33EggContactWitness','Stage33EggEventExporter','Stage33SurveyProgressWitness','GuardianReedglassCurrentPairReview','GuardianStage33LowerRealmPairReview',
 }
+CLASSES |= ROSTERS
 GEOMETRY={
  'moraine-stage33-rime-watch-profile-review.json':'c61e2b2bd527a75de1f69818c0a40f4fac3d435bdc5f9a4e916f94746250c308',
  'cinderline-stage33-warm-ash-profile-review.json':'a8d15020b1a15d0037e629ce0363b7e38fab8a320351575032c25b7276323abd',
@@ -50,18 +55,21 @@ def cls_base(p):return p.stem.split('$',1)[0]
 def candidate_entries(classes,generated,catalog,inputs,kotlin,compiler):
     native=ROOT/'wildlife/native';out={}
     for name in sorted(CLASSES):
-        need((classes/PACKAGE/(name+'.class')).is_file(),'missing exact production class '+name)
-    for p in sorted((classes/PACKAGE).glob('*.class')):
+        need((classes/class_path(name)).is_file(),'missing exact production class '+name)
+    for p in sorted([*(classes/PACKAGE).glob('*.class'),*(classes/MIXIN_PACKAGE).glob('*.class')]):
         if cls_base(p) not in CLASSES:continue
         raw=p.read_bytes()
         need(raw[:4]==b'\xca\xfe\xba\xbe' and int.from_bytes(raw[6:8],'big')==65,'not Java 21 class '+p.name)
-        out[PACKAGE+p.name]=raw
+        member=p.relative_to(classes).as_posix()
+        need(member==class_path(cls_base(p)).removesuffix('.class')+p.name[len(cls_base(p)):],'unexpected duplicate or wrong package '+member)
+        out[member]=raw
     # Check internal symbolic class references, not merely top-level allowlist.
     for name,raw in out.items():
-        for ref in set(re.findall(rb'origins/nativeproof/[A-Za-z0-9_$]+',raw)):
+        for ref in set(re.findall(rb'origins/nativeproof/(?:guardianmixins/)?[A-Za-z0-9_$]+',raw)):
             need(ref.decode()+'.class' in out,name+' missing internal '+ref.decode())
     class_pins={name:sha(raw) for name,raw in out.items()}
-    source_pins={str((native/(name+'.java')).relative_to(ROOT)):sha((native/(name+'.java')).read_bytes()) for name in sorted(CLASSES-{'GuardianLoadoutSpec'})}
+    source_paths=[(native/'renewable_population' if name in ROSTERS else native)/(name+'.java') for name in sorted(CLASSES-{'GuardianLoadoutSpec'})]
+    source_pins={str(path.relative_to(ROOT)):sha(path.read_bytes()) for path in source_paths}
     for script in ('simulate_guardian_multi.py','simulate_guardian_multi.cjs'):
         source_pins['encounters/'+script]=sha((ROOT/'encounters'/script).read_bytes())
     source_pins['encounters/guardian_loadouts.py']=sha((ROOT/'encounters/guardian_loadouts.py').read_bytes())
@@ -116,8 +124,10 @@ def verify_archive(path):
         need(proof['reviewLibraryOnly'] is True,'review-only scope')
         class_names=set(proof['classesSha256']);geometry=set(proof['geometrySha256']);stages=set(proof['stagePacksetSha256'])
         need(set(names)==class_names|geometry|stages|{PROOF,MANIFEST},'unlisted archive member')
-        need({n.removeprefix(PACKAGE).split('$',1)[0].removesuffix('.class') for n in class_names}==CLASSES,
+        need({Path(n).name.split('$',1)[0].removesuffix('.class') for n in class_names} in (CLASSES,CLASSES-ROSTERS),
              'wrong production class allowlist')
+        moved=[name for name in MIXINS if class_path(name) in class_names]
+        need(len(moved) in (0,len(MIXINS)) and all(n==((MIXIN_PACKAGE if moved and Path(n).stem.split('$')[0] in MIXINS else PACKAGE)+Path(n).name) for n in class_names),'wrong mixin package or alias')
         need(all(n.startswith(PACKAGE) and n.endswith('.class') and
                  not any(s in n for s in ('Test','TransformCheck','FabricGuardianMod')) for n in class_names),'test or entrypoint class included')
         need(proof['geometrySha256']=={'origins-review/geometry/'+k:v for k,v in GEOMETRY.items()},'wrong map review pins')

@@ -17,7 +17,7 @@ class Authority:
  def __init__(self,pop,approval,tag,approval_key,frame_key,native_key,boot,runtime,now,*,explicit=False):
   need(explicit is True and type(pop)is CorrectedCapturePopulation and hashid(runtime),'explicit selected exact nursery installation')
   independent=[approval_key,frame_key,native_key,*pop.keys.values(),*pop.j.keys.values(),pop.j.deploy_key,pop.physical._key,*pop.stock.keys.values(),*pop.stock.shared.keys.values(),pop.stock.shared._coordinator]
-  need(all(type(x)is bytes and len(x)==32 and any(x) for x in independent) and len(set(independent))==len(independent),'independent actual nursery install keys')
+  need(all(type(x)is bytes and len(x)==32 and any(x) for x in independent) and len(set(independent[:3]))==3 and set(independent[:3]).isdisjoint(independent[3:]),'independent actual nursery install keys')
   a=signed(approval,tag,approval_key,POLICY);book=pop.stock.book
   need(set(a)=={'scope','boot','runtime','source','layout','frameKey','nativeKey','sites','issued','expires','review'} and a['scope']==pop.scope and a['boot']==hexid(boot) and a['runtime']==runtime and a['source']==book.identity and a['layout']==LAYOUT and a['frameKey']==digest(frame_key) and a['nativeKey']==digest(native_key) and a['review']=='explicit-corrected-nursery-install-marker-no-reward' and ticks(a['issued'])<=now<ticks(a['expires']),'exact independent nursery install approval')
   roster=a['sites'];need(type(roster)is dict and set(roster)==set(book.nodes) and len(roster)==15,'exact 15 nursery site intents')

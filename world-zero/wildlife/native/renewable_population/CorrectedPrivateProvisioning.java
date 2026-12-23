@@ -1,0 +1,128 @@
+package origins.nativeproof;
+import java.nio.file.Path;
+import java.util.*;
+import javax.crypto.SecretKey;
+import net.minecraft.class_2960;
+import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.impl.attachment.AttachmentRegistryImpl;
+import origins.equipment.CorrectedEquipmentPrivateFactory;
+import origins.wilddrops.CorrectedDropHostTransport;
+import origins.huntxp.CorrectedProgressionMailbox;
+import origins.huntxp.CorrectedDropNativeFactory;
+import origins.partybond.root.CorrectedCombatRuntimeAssembly;
+import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.workshop.CorrectedProfessionEconomyFactory;
+import origins.workshop.CorrectedCaptureStockRegistrySpool;
+import origins.workshop.CorrectedCaptureNurserySource;
+import origins.workshop.CorrectedCaptureProcurementRuntime;
+
+/** Concrete provisioner for the typed integrated bootstrap. Caller supplies
+ * independently reviewed original asset bytes, private paths and named key
+ * pins. This class never generates production credentials, signs its own
+ * approval, adopts an old world or starts an unreviewed runtime. */
+public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUnitFactory.Provisioned{
+ public record PreWorld(CorrectedCoreRuntimeAssembly.Descriptors core,CorrectedProfessionEconomyFactory.Descriptors profession,CorrectedEquipmentPrivateFactory.Descriptors equipment,AttachmentType<?> dropReceipt){}
+ private static PreWorld registered;
+ /** Native registry setup only, before actual world/player NBT load. It
+  * intentionally installs no commands, effects, mixin activation or permit.
+  * Existing unknown IDs refuse rather than replacing player attachments. */
+ public static synchronized PreWorld registerBeforeWorld(boolean explicit,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code){
+  if(!explicit||permit==null||code==null||FabricLoader.getInstance().getEnvironmentType()!=EnvType.SERVER||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedPrivateProvisioning.class)||!code.matchesActualClassOrigin(CorrectedDropHostTransport.class))return null;
+  try{if(registered!=null)return registered.equipment().exact()&&CorrectedDropHostTransport.validDescriptor(registered.dropReceipt())&&AttachmentRegistryImpl.get(registered.dropReceipt().identifier())==registered.dropReceipt()?registered:null;
+   var id=class_2960.method_60654("origins:corrected_woodland_drop_grant_v1");if(AttachmentRegistryImpl.get(id)!=null)return null;
+   var core=CorrectedCoreRuntimeAssembly.registerBeforeWorld(true,permit,code);var profession=CorrectedProfessionEconomyFactory.registerDormant(true,permit,code);var gear=CorrectedEquipmentPrivateFactory.registerDormant(true,permit,code);
+   if(core==null||profession==null||gear==null||!gear.exact())return null;var drop=CorrectedDropHostTransport.receiptDescriptor(true);
+   return CorrectedDropHostTransport.validDescriptor(drop)&&AttachmentRegistryImpl.get(id)==drop?(registered=new PreWorld(core,profession,gear,drop)):null;
+  }catch(RuntimeException|LinkageError refused){return null;}
+ }
+ public record Party(Path events,CorrectedPartyDungeonFactory.Geometry geometry,CorrectedPartyDungeonFactory.Keys keys){}
+ public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense){}
+ public record Drop(Path control,Path proof,byte[] book,SecretKey quote,SecretKey projection,SecretKey receipt,Map<String,String> pins,SecretKey ingress,SecretKey controlKey,String ingressPin,String controlPin){
+  public Drop{book=book.clone();pins=Map.copyOf(pins);}
+  @Override public byte[] book(){return book.clone();}
+ }
+ public record Progression(Path mailbox,byte[] ingress,byte[] control){
+  public Progression{ingress=ingress.clone();control=control.clone();}
+  @Override public byte[] ingress(){return ingress.clone();}@Override public byte[] control(){return control.clone();}
+ }
+ public record Capture(CorrectedCaptureFactory.Paths paths,Path stage,Path registry,byte[] policy,byte[] catalog,CorrectedCaptureFactory.Keys keys){
+  public Capture{policy=policy.clone();catalog=catalog.clone();}
+  @Override public byte[] policy(){return policy.clone();}@Override public byte[] catalog(){return catalog.clone();}
+ }
+ public record Population(CorrectedOrdinaryFactory.Paths paths,byte[] policy,byte[] catalog,Set<String> slots,CorrectedOrdinaryFactory.Keys keys){
+  public Population{policy=policy.clone();catalog=catalog.clone();slots=Set.copyOf(slots);}
+  @Override public byte[] policy(){return policy.clone();}@Override public byte[] catalog(){return catalog.clone();}
+ }
+ public record Procurement(Path nurseryControl,Path nurseryEvents,Path procurementControl,Path procurementEvents,Map<String,SecretKey> keys,Map<String,String> pins){
+  public Procurement{keys=Map.copyOf(keys);pins=Map.copyOf(pins);}
+ }
+ public record Profession(CorrectedProfessionEconomyFactory.Paths paths,CorrectedProfessionEconomyFactory.Descriptors descriptors,CorrectedProfessionEconomyFactory.Keys keys,Procurement procurement){}
+ public record Faction(Path effectRoot,byte[] frameKey,String framePin,byte[] effectKey,String effectPin,Path issuerRoot,byte[] nativeKey,String nativePin,byte[] replyKey,String replyPin){
+  public Faction{frameKey=frameKey.clone();effectKey=effectKey.clone();nativeKey=nativeKey.clone();replyKey=replyKey.clone();}
+  @Override public byte[] frameKey(){return frameKey.clone();}@Override public byte[] effectKey(){return effectKey.clone();}@Override public byte[] nativeKey(){return nativeKey.clone();}@Override public byte[] replyKey(){return replyKey.clone();}
+ }
+ public record Config(Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code,CorrectedCoreRuntimeAssembly.Descriptors descriptors,CorrectedCoreRuntimeAssembly.Config core,Party party,Combat combat,Drop drop,Progression progression,CorrectedIntegratedUnitFactory.GearConfig gear,CorrectedIntegratedUnitFactory.RewardConfig rewards,Capture capture,Population population,Profession profession,Faction faction){}
+ private final Config c;private final CorrectedOriginScope scope;
+ private CorrectedPrivateProvisioning(Config c){this.c=c;scope=CorrectedOriginScope.from(c.permit().scope());}
+ public static CorrectedPrivateProvisioning candidate(boolean explicit,Config c){
+  try{
+   if(!explicit||c==null||c.permit()==null||c.code()==null||!c.code().matches(c.permit())||!c.code().matchesActualClassOrigin(CorrectedPrivateProvisioning.class)||CorrectedOriginScope.from(c.permit().scope())==null||c.descriptors()==null||c.core()==null||c.party()==null||c.combat()==null||c.drop()==null||c.progression()==null||c.gear()==null||c.rewards()==null||c.capture()==null||c.population()==null||c.profession()==null||c.faction()==null)return null;
+   if(registered==null||c.descriptors()!=registered.core()||c.profession().descriptors()!=registered.profession()||c.gear().virtual()!=registered.equipment().virtual()||c.gear().receipt()!=registered.equipment().receipt()||c.gear().signature()!=registered.equipment().signature()||c.rewards().dropReceipt()!=registered.dropReceipt()||c.rewards().descriptors()!=c.descriptors().character()||!Arrays.equals(c.rewards().progressionIngress(),c.progression().ingress())||!Arrays.equals(c.rewards().factionKey(),c.faction().effectKey())||!Arrays.equals(c.core().originKeys().coordinator().getEncoded(),c.core().characterKeys().coordinator().getEncoded()))return null;
+   var cap=c.capture().keys().values();var eco=c.profession().keys().values();
+   for(var pair:Map.of("ball","stock-reservation","stock","stock","return","return-save","debit","stock-debit","miss","return-miss").entrySet()){
+    var a=cap.get(pair.getKey());var b=eco.get(pair.getValue());if(a==null||b==null||!Arrays.equals(a.getEncoded(),b.getEncoded()))return null;
+   }
+   var pc=c.profession().procurement();if(pc==null||!pc.keys().keySet().equals(Set.of("nursery-frame","nursery-native","procurement-frame","procurement-bench"))||!pc.keys().keySet().equals(pc.pins().keySet()))return null;
+   var digests=new HashSet<String>();for(var k:eco.values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));for(var k:cap.values())digests.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+   for(var e:pc.keys().entrySet()){var b=e.getValue().getEncoded();if(b==null||b.length!=32||Arrays.equals(b,new byte[32])||!"HmacSHA256".equals(e.getValue().getAlgorithm()))return null;String hash=CorrectedWoodlandRuntimeComposition.sha(b);if(!hash.equals(pc.pins().get(e.getKey()))||!digests.add(hash))return null;}
+   return new CorrectedPrivateProvisioning(c);
+  }catch(RuntimeException|LinkageError denied){return null;}
+ }
+ private boolean exact(CorrectedPrivateBootHosts.Preparation b){return b!=null&&Thread.currentThread()!=b.nativeThread()&&b.request().scope().world().equals(scope.world())&&b.request().scope().deployment().equals(scope.deployment())&&b.request().scope().stage().equals(scope.stage())&&b.request().scope().geometry().equals(scope.archive())&&b.request().scope().packset().equals(scope.packset())&&b.request().scope().runtime().equals(c.permit().candidateRuntimeSha())&&b.request().boot().equals(c.permit().boot())&&b.actualWorld().equals(c.permit().root())&&c.capture().paths().actualWorld().equals(b.actualWorld())&&c.population().paths().world().equals(b.actualWorld())&&c.profession().paths().world().equals(b.actualWorld());}
+ @Override public CorrectedIntegratedUnitFactory.Initial initial(CorrectedPrivateBootHosts.Preparation b)throws Exception{
+  if(!exact(b))return null;Thread game=b.nativeThread();var p=c.party();var d=c.drop();var x=c.combat();
+  var party=CorrectedPartyDungeonFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),p.events(),b.actualWorld().resolve("datapacks"),p.geometry(),p.keys());
+  if(party==null)return null;var core=CorrectedCoreRuntimeAssembly.prepareOffThread(true,b,c.descriptors(),c.core(),party);if(core==null)return null;
+  CorrectedDropNativeFactory.Prepared drop=null;CorrectedProgressionMailbox progression=null;
+  try{
+   var combat=CorrectedCombatRuntimeAssembly.prepareOffThread(true,game,scope.world(),scope.deployment(),x.roots(),x.curve(),x.tree(),x.guardianTree(),x.cooldown(),x.resources(),x.capabilityKey(),x.capabilityPin(),x.floor(),x.resourceKey(),x.resourcePin(),x.initializeNew(),x.fieldCooldown(),x.design());if(combat==null){core.close();return null;}
+   drop=CorrectedDropNativeFactory.prepareOffThread(true,game,b.request().scope(),b.request().boot(),b.actualWorld(),d.control(),d.proof(),d.book(),c.core().originKeys().coordinator(),d.quote(),d.projection(),d.receipt(),d.pins(),d.ingress(),d.controlKey(),d.ingressPin(),d.controlPin());
+   if(drop==null){core.close();return null;}
+   progression=new CorrectedProgressionMailbox(true,c.progression().mailbox(),b.actualWorld(),game,scope,b.request().boot(),c.progression().ingress(),c.progression().control(),c.core().originKeys().coordinator());
+   return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards());
+  }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();return null;}
+ }
+ @Override public CorrectedIntegratedUnitFactory.Fenced fenced(CorrectedPrivateBootHosts.Preparation b,CorrectedNativeOwnerFence fence,CorrectedIntegratedUnitFactory.Initial initial)throws Exception{
+  if(!exact(b)||fence==null||initial==null||!fence.scope().equals(b.request().scope()))return null;var cap=c.capture();var pop=c.population();var eco=c.profession();
+  var capture=CorrectedCaptureFactory.prepareOffThread(true,cap.paths(),b.nativeThread(),scope,b.request().boot(),fence,cap.policy(),cap.catalog(),cap.keys());if(capture==null)return null;
+  CorrectedOrdinaryFactory.Prepared population=null;CorrectedProfessionEconomyFactory.Prepared profession=null;CorrectedCaptureStockRegistrySpool registry=null;CorrectedCaptureNurserySource.Prepared nursery=null;CorrectedCaptureProcurementRuntime.Prepared procurement=null;
+  try{
+   if(!capture.prepareStage(cap.stage())){capture.close();return null;}
+   population=CorrectedOrdinaryFactory.prepareOffThread(true,pop.paths(),b.nativeThread(),scope,b.request().boot(),fence,b.request().scope().runtime(),pop.policy(),pop.catalog(),pop.slots(),pop.keys());if(population==null){capture.close();return null;}
+   profession=CorrectedProfessionEconomyFactory.prepareOffThread(true,eco.paths(),b.nativeThread(),fence,b.request().boot(),eco.keys());
+   var bootstrap=CorrectedProfessionEconomyFactory.bootstrap(profession,eco.descriptors());if(bootstrap==null){capture.close();population.close();if(profession!=null)profession.close();return null;}
+   var registryPath=cap.registry();if(registryPath==null||!registryPath.isAbsolute()||registryPath.startsWith(b.actualWorld())||b.actualWorld().startsWith(registryPath)||registryPath.startsWith(cap.stage())||cap.stage().startsWith(registryPath)){bootstrap.close();capture.close();population.close();return null;}
+   registry=CorrectedCaptureStockRegistrySpool.prepareOffThread(true,registryPath,b.nativeThread(),scope,b.request().boot(),b.request().scope().runtime(),eco.keys().values().get("stock-registry"),eco.keys().pins().get("stock-registry"));
+   if(registry==null){bootstrap.close();capture.close();population.close();return null;}
+   var pc=eco.procurement();var paths=List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),b.actualWorld());
+   for(int i=0;i<4;i++){var x=paths.get(i);if(x==null||!x.isAbsolute()||!x.equals(x.toRealPath()))throw new IllegalArgumentException("non-private source root");for(int j=i+1;j<paths.size();j++)if(x.startsWith(paths.get(j))||paths.get(j).startsWith(x))throw new IllegalArgumentException("overlapping source root");}
+   var nk=pc.keys();var np=pc.pins();
+   nursery=CorrectedCaptureNurserySource.prepareOffThread(true,pc.nurseryControl(),pc.nurseryEvents(),b.nativeThread(),scope,b.request().boot(),b.request().scope().runtime(),nk.get("nursery-frame"),nk.get("nursery-native"),np.get("nursery-frame"),np.get("nursery-native"));
+   var pins=Map.of("frame",np.get("procurement-frame"),"hit",eco.keys().pins().get("stock-hit"),"bench",np.get("procurement-bench"),"save",eco.keys().pins().get("stock"));
+   procurement=CorrectedCaptureProcurementRuntime.prepareOffThread(true,pc.procurementControl(),pc.procurementEvents(),b.nativeThread(),scope,b.request().boot(),nk.get("procurement-frame"),eco.keys().values().get("stock-hit"),nk.get("procurement-bench"),eco.keys().values().get("stock"),pins);
+   if(nursery==null||procurement==null)throw new IllegalArgumentException("independent capture procurement sources missing");
+   return new CorrectedIntegratedUnitFactory.Fenced(capture,population,bootstrap,registry,nursery,procurement);
+  }catch(Exception|LinkageError refused){capture.close();if(population!=null)population.close();if(profession!=null)profession.close();if(registry!=null)registry.close();if(nursery!=null)nursery.close();if(procurement!=null)procurement.close();return null;}
+ }
+ @Override public CorrectedIntegratedUnitFactory.Faction factionOffThread(CorrectedPrivateBootHosts.Preparation b,CorrectedIntegratedUnitFactory.Initial initial)throws Exception{
+  if(!exact(b)||initial==null)return null;var f=c.faction();
+  var effect=CorrectedFactionNativeHost.prepareOffThread(true,b.nativeThread(),f.effectRoot(),scope,b.request().boot(),b.request().scope().runtime(),f.frameKey(),f.framePin(),f.effectKey(),f.effectPin());if(effect==null)return null;
+  var membership=CorrectedFactionMembershipNative.prepareOffThread(true,b.nativeThread(),f.issuerRoot(),scope,b.request().boot(),b.request().scope().runtime(),f.nativeKey(),f.nativePin(),f.replyKey(),f.replyPin());if(membership==null){effect.close();return null;}
+  return new CorrectedIntegratedUnitFactory.Faction(effect,membership,f.effectPin());
+ }
+ @Override public CorrectedCombatRuntimeAssembly.Parties parties(){return c.combat().parties();}
+ @Override public CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites(){return c.combat().fieldWrites();}
+ @Override public CorrectedCombatRuntimeAssembly.Defense defense(){return c.combat().defense();}
+}

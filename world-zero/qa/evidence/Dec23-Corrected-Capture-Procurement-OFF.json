@@ -1,0 +1,52 @@
+{
+  "actualAuthenticatedClientTest": false,
+  "actualNativeStockMutation": false,
+  "boundaries": [
+    "Independent actual loaded stock registry bootstrap and explicit boot-scoped registry, nursery and procurement keys.",
+    "Actual original native InteractionEntity attack identity and native plain command identity. No packet authority or invented profile.",
+    "Strict native current/retained actor and paid profile, independently signed worker source, same common owner CAPTURE_STOCK fence, one future exact plan claim and one same-file proof.",
+    "The 15-seat marker installation approval is boot-scoped; no automatic cross-boot marker rebinding.",
+    "No actual authenticated client stock mutation or production activation inferred.",
+    "Stock prepare validates exact event primary key, signed raw source SHA and authenticated native hit rather than full historic hit scan.",
+    "Native prepared bootstrap pulse only queues actual off-thread reader; checks current complete non-HELD nursery frame and empty procurement frame, rejects active/stale/foreign-thread readiness."
+  ],
+  "explicitSourceOnly": true,
+  "fixtures": {
+    "actualNativeNurseryGuardGameTest": {
+      "file": "world-zero/qa/evidence/Dec23-Capture-Nursery-Protection-Actual-GameTest-OFF.json",
+      "scope": "actual eight installed test-only transform marker interfaces and native world/harvest/copper furnace/Crafter suppression without fixture owner or production mount; actual loaded 4 distinct native stock units, full native Apricorn palette, exact pinned Pok\u00e9 Ball mode digest. No fence proof forged.",
+      "sha256": "bb734bf2c311bdde5895d7b4ae46596622eb79de60cda8f3139b314a8bd85dd8"
+    },
+    "actualSQLiteStockFlowDetached": "15 signed hits across five nursery seats, five independent paid harvest transactions, two signed bench operations, refine and assemble, final credits 4 balls and zero unused ingredients. Test-signed proof readbacks, not actual native player saves.",
+    "combinedSelectedSQLiteTests": 25,
+    "javaActualSQLiteProcurementDecoderDetachedChecks": 15,
+    "javaCaptureActionBundleDecoderDetachedChecks": 22,
+    "javaOrdinaryControlDecoderDetachedChecks": 14,
+    "strictNativeJava21Compile": "PASS"
+  },
+  "kind": "Concrete native nursery procurement and stock registry proof transport",
+  "nativeActivation": false,
+  "remaining": [
+    "Integrated reviewed private boot and exact actual player operations",
+    "Actual authenticated paid harvest, refine, assemble, throw, return, captured save and artifact retirement",
+    "Cross-boot independent nursery rebind review; ambiguous native writes remain frozen pending shared recovery"
+  ],
+  "source": {
+    "world-zero/economy/corrected_capture_stock.py": "577d1d6680af081ee872f87fc70f7936b2ee442f6358e415d8c35b2f374c80fb",
+    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "cfb43c40b9ac3318b7ca009c2ed13f080127ed9ce983bb2e401257967716fd19",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementCommand.java": "c40187574c91f92b45e32dc8e0a6dcb80a1fad3585906d62929c426297cfb040",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "3f555a0d65d3c91a99ccaa751f20bf14d529d14f65bb285585ad910563fe5667",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementRuntime.java": "14c0207559acd9e425b643037ac70c1c2624c9d405370a47d2e694627d904e09",
+    "world-zero/economy/native/workshop/CorrectedCaptureStockRegistryProof.java": "2d3580a2e9c148f2aaa089018987af7132513ec47ad6b92ddf38d036c20d13a3",
+    "world-zero/economy/native/workshop/CorrectedCaptureStockRegistrySpool.java": "e44436d8b8efe0b2a0955e6b153a1f83bd92ba54ec4c8f59a8fb4b97e0abd5ae",
+    "world-zero/economy/native/workshop/bridge/CorrectedCaptureStockCommonHost.java": "77be3d5f5b4ce8679811a1a3060bf219f53762ce2afc69bcf24ab8a1d45fe19b",
+    "world-zero/encounters/corrected_capture_nursery_authority.py": "4cb1f25ea1d1e10492d587869f60e3df7de73490551624398731dbbedc90ea94",
+    "world-zero/encounters/corrected_capture_procurement.py": "17fcca98109e87414d3a3fc44ad2dacb0062853fde7c35271ebef9f3583fd604",
+    "world-zero/encounters/corrected_capture_registry_bootstrap.py": "d205d768f01464e4591fd0e64f54626d18d3f2faa6bfe4abe3b51f81a812ef70",
+    "world-zero/encounters/corrected_capture_runtime_loop.py": "e80e398806eb00af85059f454399acb7418d6a76793fc9e864c27c558edeb945",
+    "world-zero/encounters/corrected_capture_runtime_worker_host.py": "61b1b7c6fcbef0ed87e760b3cc0c2afd8b4773e664d8ea6662627cd16659d10b",
+    "world-zero/encounters/test_corrected_capture_procurement.py": "e46c0aca44127b113a1a5ccaae48f21896c31bcdefceb65efa0e01fb4fc8c885",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureFactory.java": "dd157ef74e1a4372b760e982ee514b04e23035476369bf960861f4ae73852ad9",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureRuntimeHost.java": "c23f0ac7960127f04f7e056fe786bb2b8898ba7fb0427f466c23d197f6ca002b"
+  }
+}

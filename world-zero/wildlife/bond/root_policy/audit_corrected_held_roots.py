@@ -14,7 +14,6 @@ HELD={
 'F002':('IgglybuffSing.java','Server radial visible hostile cohort + native sleep instance authorization/expiry, independent from ordinary Cobblemon pose.','Radius/duration/cooldown not ratified; actual sleep source required.'),
 'F003':('MagikarpDesperateFighter.java','Actual scoped direct Warrior attack with native low-health crossing and one positive readback.','Threshold/cooldown/extra damage unratified.'),
 'F005':('PsyduckHeadacheProposal.java','Separate exact incoming confusion/mitigation direction; new Reedlock field geometry is not a grant.','Design proposal only; effect and coefficients await review.'),
-'F007':('RootBondPolicy.java','Exact Abra/Mage reviewed design route and independent native target/movement authority.','No root-specific reviewed native writer; derive exact design without generic Mage alias.'),
 'F008':('BergmiteGlacialRecovery.java','Actual positive hostile loss, independently witnessed glacial climate and exact owner capped recovery.','Heal amount/window/cooldown not ratified.'),
 'F009':('BuizelTidePursuit.java','Actual native wading start, independently traced loaded swept water corridor, first visible hostile, exact server reposition+readback.','Private numeric knobs and no native movement writer.'),
 'F010':('ChinglingHelpingHand.java','Actual consenting party roster and recipient one-use original offensive hit/effect.','Duration/radius/multiplier unratified; independent party consent and outgoing write source missing.'),
@@ -47,7 +46,7 @@ def audit():
     for family,(source,needed,blocker) in HELD.items():
         path=HERE/source;assert path.is_file()
         reviews[family]={**roster[family],'existingSource':source,'sourceSha':sha256(path.read_bytes()).hexdigest(),'neededAuthority':needed,'blocker':blocker}
-    return {'schema':'ORIGINS-CORRECTED-ROOT-HELD-EFFECTS-AUDIT-V1','canonicalRootSha':sha256(data).hexdigest(),'schedulerSha':sha256(scheduler.encode()).hexdigest(),'factorySha':sha256(factories.encode()).hexdigest(),'typedEnum':len(skills),'selectableCandidates':sum(len(x['selectable']) for x in roster.values()),'rootsWithSelectables':90-len(held),'heldByRole':dict(sorted(Counter(x['role'] for x in reviews.values()).items())),'held':reviews,'nextReviewedNativeCandidate':['F025','F026','F007'],'runtimeMounted':False,'authenticatedClientTest':False}
+    return {'schema':'ORIGINS-CORRECTED-ROOT-HELD-EFFECTS-AUDIT-V1','canonicalRootSha':sha256(data).hexdigest(),'schedulerSha':sha256(scheduler.encode()).hexdigest(),'factorySha':sha256(factories.encode()).hexdigest(),'typedEnum':len(skills),'selectableCandidates':sum(len(x['selectable']) for x in roster.values()),'rootsWithSelectables':90-len(held),'heldByRole':dict(sorted(Counter(x['role'] for x in reviews.values()).items())),'held':reviews,'nextReviewedNativeCandidate':['F025','F026','F009'],'runtimeMounted':False,'authenticatedClientTest':False}
 if __name__=='__main__':
     import argparse
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--out',type=Path);a=p.parse_args()

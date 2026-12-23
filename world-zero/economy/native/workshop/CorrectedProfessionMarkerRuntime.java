@@ -62,11 +62,11 @@ final class CorrectedProfessionMarkerRuntime implements CorrectedResourceMarkerH
   var view=cache.current(now);if(view==null||frozen.get()!=null)return;
   for(var r:view.markers().values().stream().sorted(Comparator.comparing(x->x.seat().kind()+":"+x.seat().site())).toList()){
    var s=r.seat();var shape=CorrectedResourceMarkerHost.shape(s.kind(),s.site());if(shape==null||now<s.issued()||now>s.expires())continue;
-   if("AUTHORIZED".equals(r.phase())&&!absent.contains(s.marker())&&!absencePending.contains(s.marker())&&world.method_8398().method_12123(shape.cx(),shape.cz())&&CorrectedResourceMarkerHost.physical(world,s)&&world.method_14190(s.marker())==null&&CorrectedResourceMarkerHost.atSite(world,shape).isEmpty()){
+   if("AUTHORIZED".equals(r.phase())&&!absent.contains(s.marker())&&!absencePending.contains(s.marker())&&world.method_8398().method_12123(shape.cx(),shape.cz())&&world.method_37116(new class_1923(shape.cx(),shape.cz()).method_8324())&&CorrectedResourceMarkerHost.physical(world,s)&&world.method_14190(s.marker())==null&&CorrectedResourceMarkerHost.atSite(world,shape).isEmpty()){
     if(absencePending.add(s.marker())){byte[] raw=event(r,"ABSENT",now,null,null);try{executor.execute(()->{try{if(write(raw))absent.add(s.marker());}finally{absencePending.remove(s.marker());}});}catch(RuntimeException denied){absencePending.remove(s.marker());}}return;
    }
    if("STARTED".equals(r.phase())&&absent.contains(s.marker())&&!attempted.contains(s.marker())){
-    if(!world.method_8398().method_12123(shape.cx(),shape.cz())||!CorrectedResourceMarkerHost.physical(world,s))continue;
+    if(!world.method_8398().method_12123(shape.cx(),shape.cz())||!world.method_37116(new class_1923(shape.cx(),shape.cz()).method_8324())||!CorrectedResourceMarkerHost.physical(world,s))continue;
     var entity=host.insertOnce(world,s,r.tag());if(entity==null)return;
     Long insertedAt=inserted.get(s.marker());if(insertedAt==null){quarantine(s);return;}var ticket=CorrectedResourceMarkerSave.flush(host,this,world,s,r.tag(),insertedAt,entity);if(ticket==null){quarantine(s);return;}
     var hold=new Frozen(ticket,s,insertedAt);if(!frozen.compareAndSet(null,hold)){quarantine(s);return;}

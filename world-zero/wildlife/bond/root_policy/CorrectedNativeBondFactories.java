@@ -27,6 +27,7 @@ final class CorrectedNativeBondFactories{
  case CORRECTED_DUSKULL_GRAVE->PrivateNativeCombatInputGate.correctedDuskull(s,w,p,ports.get(NativeCorrectedDuskullGaze.class,k,s,w,p,gate,original,t),NativeCorrectedDuskullGaze.Ability.GRAVE);
  case CORRECTED_DWEBBLE_RUBBLE_FAN->PrivateNativeCombatInputGate.correctedDwebbleRubble(s,w,p,ports.get(NativeCorrectedDwebbleRubbleFan.class,k,s,w,p,gate,original,t));
  case CORRECTED_HOOTHOOT_DREAM_EATER->PrivateNativeCombatInputGate.correctedHoothootDream(s,w,p,ports.get(NativeCorrectedHoothootDreamEater.class,k,s,w,p,gate,original,t));
+ case CORRECTED_ABRA_TELEPORT->PrivateNativeCombatInputGate.correctedAbraTeleport(s,w,p,ports.get(NativeCorrectedAbraTeleport.class,k,s,w,p,gate,original,t));
  case CORRECTED_PIDGEY_QUICK_ATTACK->PrivateNativeCombatInputGate.correctedPidgeyQuick(s,w,p,ports.get(NativeCorrectedPidgeyQuickAttack.class,k,s,w,p,gate,original,t));
  case CORRECTED_THREAD_GUARD->PrivateNativeCombatInputGate.correctedThreadGuard(s,w,p,ports.get(NativeCorrectedSewaddleThreadGuard.class,k,s,w,p,gate,original,t));
  case CORRECTED_TURTWIG_RAZOR_LEAF->PrivateNativeCombatInputGate.correctedTurtwigRazor(s,w,p,ports.get(NativeCorrectedTurtwigRazorLeaf.class,k,s,w,p,gate,original,t));

@@ -1,0 +1,6 @@
+Corrected Abra Teleport path checks=12; actual dry corridor candidate only
+Corrected Abra saved cooldown checks=14; detached worker custody only, no native movement
+Corrected exact combat roster checks=591; 224 candidate typed routes, 76/90 families, 10 baseline class routes; no runtime mounting
+PASS actual signed combat menu command projection=227 selectable Bond links and class gates; checks=931; detached, no client UI
+PASS private input scheduler exact role/root/payload, once-only start/due, exclusivity, reentry, expiry, session replacement and thread fences
+Corrected combat runtime assembly checks=12; exact dual trees/keys/durable preparation and no fake native actor

@@ -44,6 +44,8 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
   default CorrectedEquippedSignatureView.Signed signatureBinding(class_3218 w,class_3222 p,Stage33GearSlotProjection.Slot slot,Stage33GearSlotProjection.Identity id,String fingerprint,CorrectedSignatureAffinityWitness affinity,long observed){return null;}
   default boolean exactReviewedDeathRetention(MinecraftServer s,CorrectedNativeOwnerFence.Scope scope,Full43RuntimeCodeWitness.Witness code){return false;}
   default boolean ownerDeathHeld(UUID owner){return true;}
+  default long deathOwnerRevision(class_3218 w,class_3222 p){return -1;}
+  default boolean enqueueDeathPrior(CorrectedGearDeathRetention.DeathStartWork work){return false;}
   default boolean beginNativeDeathHold(class_3218 w,class_3222 p,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan,UUID nonce,CorrectedGearDeathRetention.Proof start){return false;}
   default boolean nativeDeathHold(UUID nonce,class_3222 old,long revision){return false;}
   default boolean durableDeathHold(UUID nonce,UUID owner,UUID session,long revision){return false;}
@@ -271,7 +273,8 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
    },scope,virtual,signatureBindingKey);}
    death=CorrectedGearDeathRetention.install(true,server,fence,code,new CorrectedGearDeathRetention.Host(){
     public boolean exactReviewedDeathRetention(MinecraftServer s,CorrectedNativeOwnerFence.Scope x,Full43RuntimeCodeWitness.Witness c){return current()&&adm.exactReviewedDeathRetention(s,x,c);}
-    public long settledOwnerRevision(class_3218 w,class_3222 p){return w==world&&current()?concreteRead.settledRevision(w,p):-1;}
+    public long settledOwnerRevision(class_3218 w,class_3222 p){return w==world&&current()?adm.deathOwnerRevision(w,p):-1;}
+    public boolean enqueuePrior(CorrectedGearDeathRetention.DeathStartWork work){return current()&&adm.enqueueDeathPrior(work);}
     public Path playerdata(class_3218 w){return w==world&&current()?adm.playerdata(w):null;}
     public CorrectedGearReconnectProjection.Signed priorProof(class_3218 w,class_3222 p,CorrectedGearReconnectProjection.Actual prior,long revision,long observed){return w==world&&current()?adm.reconnectProof(w,p,prior,revision,observed):null;}
     public boolean beginDeathHold(class_3218 w,class_3222 p,CorrectedGearReconnectProjection.Actual prior,CorrectedGearDeathProjection.Plan plan,UUID nonce,CorrectedGearDeathRetention.Proof start){return w==world&&current()&&adm.beginNativeDeathHold(w,p,prior,plan,nonce,start);}
@@ -291,6 +294,10 @@ public final class CorrectedEquipmentCompositionUnit implements CorrectedWoodlan
  public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token active){if(s!=server||p==null)return;Ready a=actors.remove(p.method_5667());checked.remove(p.method_5667());if(concreteRead!=null)concreteRead.invalidate(p.method_5667());if(a!=null&&a.actor()==p&&activated(active))adm.left(s,p,this,token);}
  CorrectedGearNativeWriter.Work dispatch(class_3222 p,CorrectedGearReceipt.Mark m,CorrectedWoodlandRuntimeComposition.Token exact)throws Exception{return activated(exact)&&ready(p)?writer.dispatch(world,p,m):null;}
  boolean verifyAndCommit(CorrectedGearNativeWriter.Work work,CorrectedWoodlandRuntimeComposition.Token exact)throws Exception{return exact==token&&worker()&&writer!=null&&writer.verifyAndCommit(work);}
+ CorrectedGearReconnectProjection.Actual verifyDeathPrior(CorrectedGearDeathRetention.DeathStartWork work,CorrectedWoodlandRuntimeComposition.Token exact){return exact==token&&worker()&&death!=null?death.verifyPrior(work):null;}
+ boolean acceptDeathPrior(UUID owner,UUID nonce,CorrectedGearReconnectProjection.Actual prior,CorrectedGearReconnectProjection.Signed proof,CorrectedWoodlandRuntimeComposition.Token exact){return activated(exact)&&server.method_18854()&&death.preparedPrior(owner,nonce,prior,proof);}
+ boolean resumeDeath(UUID owner,UUID nonce,String startSha,CorrectedWoodlandRuntimeComposition.Token exact){return activated(exact)&&server.method_18854()&&death.durableReady(owner,nonce,startSha);}
+ boolean acceptSettledDeath(UUID owner,UUID nonce,byte[] raw,byte[] tag,CorrectedWoodlandRuntimeComposition.Token exact){return activated(exact)&&server.method_18854()&&death.acceptSettled(owner,nonce,raw,tag);}
  boolean verifyAndCommitDeath(CorrectedGearDeathRetention.Work work,CorrectedWoodlandRuntimeComposition.Token exact){return exact==token&&worker()&&death!=null&&death.verifyAndCommit(work);}
  CorrectedSignatureNativeWriter.Work dispatchSignature(class_3222 p,CorrectedSignatureCraftReceipt.Mark m,CorrectedWoodlandRuntimeComposition.Token exact)throws Exception{return !ordinaryOnly&&activated(exact)&&ready(p)?signatureWriter.dispatch(world,p,m):null;}
  boolean verifyAndCommitSignature(CorrectedSignatureNativeWriter.Work work,CorrectedWoodlandRuntimeComposition.Token exact)throws Exception{return exact==token&&worker()&&signatureWriter!=null&&signatureWriter.verifyAndCommit(work);}

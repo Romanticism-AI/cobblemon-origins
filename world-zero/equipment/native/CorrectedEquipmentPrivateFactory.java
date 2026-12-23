@@ -4,6 +4,11 @@ import java.util.*;
 import java.nio.file.Path;
 import javax.crypto.SecretKey;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
+import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
+import net.fabricmc.fabric.impl.attachment.AttachmentRegistryImpl;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.api.EnvType;
+import com.mojang.serialization.Codec;
 import net.minecraft.*;
 import net.minecraft.server.MinecraftServer;
 import origins.nativeproof.*;
@@ -14,6 +19,23 @@ import origins.huntxp.CorrectedUnifiedProfileSource;
  * independently authenticated death/reconnect custody is not promoted. */
 public final class CorrectedEquipmentPrivateFactory {
  private CorrectedEquipmentPrivateFactory(){}
+ public static final class Descriptors{
+  private final AttachmentType<Map<String,class_1799>> virtual;private final AttachmentType<CorrectedGearReceipt.Mark> receipt;private final AttachmentType<CorrectedSignatureCraftReceipt.Mark> signature;private final List<AttachmentType<?>> legacy;
+  private Descriptors(AttachmentType<Map<String,class_1799>> v,AttachmentType<CorrectedGearReceipt.Mark> r,AttachmentType<CorrectedSignatureCraftReceipt.Mark> s,List<AttachmentType<?>> legacy){virtual=v;receipt=r;signature=s;this.legacy=List.copyOf(legacy);}
+  public AttachmentType<?> virtual(){return virtual;}public AttachmentType<?> receipt(){return receipt;}public AttachmentType<?> signature(){return signature;}
+  public boolean exact(){return CorrectedGearNativeWriter.virtualDescriptor(virtual)&&CorrectedGearNativeWriter.receiptDescriptor(receipt)&&CorrectedSignatureNativeWriter.descriptor(signature)&&AttachmentRegistryImpl.get(virtual.identifier())==virtual&&AttachmentRegistryImpl.get(receipt.identifier())==receipt&&AttachmentRegistryImpl.get(signature.identifier())==signature&&legacy.size()==3&&legacy.stream().allMatch(t->t!=null&&t.isPersistent()&&!t.isSynced()&&t.copyOnDeath()&&AttachmentRegistryImpl.get(t.identifier())==t);}
+ }
+ private static Descriptors registered;private static boolean attempted;
+ private static <T> AttachmentType<T> dormant(String id,Codec<T> codec){return AttachmentRegistry.<T>create(class_2960.method_60654(id),b->b.persistent(codec).copyOnDeath());}
+ /** Pre-world dormant metadata registration only. Old attachment types are
+  * detection-only and never bind old writers; signature descriptor is inert. */
+ public static synchronized Descriptors registerDormant(boolean explicit,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43RuntimeCodeWitness.Witness code){
+  if(!explicit||permit==null||code==null||FabricLoader.getInstance().getEnvironmentType()!=EnvType.SERVER||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedEquipmentPrivateFactory.class)||!code.matchesActualClassOrigin(CorrectedGearNativeWriter.class)||!code.matchesActualClassOrigin(CorrectedGearReceipt.class)||!code.matchesActualClassOrigin(CorrectedSignatureCraftReceipt.class))return null;
+  if(registered!=null)return registered.exact()?registered:null;if(attempted)return null;attempted=true;
+  try{for(String id:List.of(CorrectedGearSavedProjection.VIRTUAL,CorrectedGearReceipt.ID,CorrectedSignatureCraftReceipt.ID,Stage33GearSlotProjection.ATTACHMENT,Stage33GearOperationReceipt.ID,Stage33BasicCraftReceipt.ID))if(AttachmentRegistryImpl.get(class_2960.method_60654(id))!=null)return null;
+   var v=dormant(CorrectedGearSavedProjection.VIRTUAL,Stage33GearSlotProjection.VIRTUAL_CODEC);var r=dormant(CorrectedGearReceipt.ID,CorrectedGearReceipt.CODEC);var s=dormant(CorrectedSignatureCraftReceipt.ID,CorrectedSignatureCraftReceipt.CODEC);var old=List.<AttachmentType<?>>of(dormant(Stage33GearSlotProjection.ATTACHMENT,Stage33GearSlotProjection.VIRTUAL_CODEC),dormant(Stage33GearOperationReceipt.ID,Stage33GearOperationReceipt.CODEC),dormant(Stage33BasicCraftReceipt.ID,Stage33BasicCraftReceipt.CODEC));var d=new Descriptors(v,r,s,old);return d.exact()?(registered=d):null;
+  }catch(RuntimeException|LinkageError denied){return null;}
+ }
  public record Keys(Map<String,SecretKey> values,Map<String,String> independentlyReviewedPins){
   public Keys{values=Map.copyOf(values);independentlyReviewedPins=Map.copyOf(independentlyReviewedPins);}
   SecretKey get(String name){return values.get(name);}
@@ -30,7 +52,7 @@ public final class CorrectedEquipmentPrivateFactory {
    @SuppressWarnings("unchecked") var virtual=(AttachmentType<Map<String,class_1799>>)virtualDescriptor;
    @SuppressWarnings("unchecked") var receipt=(AttachmentType<CorrectedGearReceipt.Mark>)receiptDescriptor;
    @SuppressWarnings("unchecked") var signature=(AttachmentType<CorrectedSignatureCraftReceipt.Mark>)signatureDescriptor;
-   if(!CorrectedGearNativeWriter.virtualDescriptor(virtual)||!CorrectedGearNativeWriter.receiptDescriptor(receipt)||!CorrectedSignatureNativeWriter.descriptor(signature))return null;
+   if(registered==null||!registered.exact()||registered.virtual()!=virtual||registered.receipt()!=receipt||registered.signature()!=signature||!CorrectedGearNativeWriter.virtualDescriptor(virtual)||!CorrectedGearNativeWriter.receiptDescriptor(receipt)||!CorrectedSignatureNativeWriter.descriptor(signature))return null;
    var book=new Stage33BasicNativeGear.Index(basicIndex);var recipes=new Stage33BasicCraftProjection.Index(recipeIndex,w.method_30349());var roles=new CorrectedGearRolePolicy(rolePolicy);var p=new TreeMap<String,String>();for(String n:List.of("quality","profile","frame","physical","role"))p.put(n,keys.independentlyReviewedPins().get(n));
    var reader=CorrectedEquipmentNativeRead.candidate(true,s,w,fence,code,profiles,permit.boot(),basicIndex,virtual,new CorrectedEquipmentNativeRead.Keys(keys.get("quality"),keys.get("profile"),keys.get("frame"),keys.get("physical"),keys.get("role"),p));
    if(reader==null)return null;var admission=new CorrectedEquipmentPrivateAdmission(s,w,fence,common,code,reader,virtual,keys.get("mailbox"),keys.get("reconnect"));var unit=new CorrectedEquipmentCompositionUnit(permit,files,code,adapter,admission,virtual,receipt,recipes,book,roles,keys.get("quality"),keys.get("receipt"),keys.get("rank"),keys.get("title"),null,keys.get("physical"),keys.get("reconnect"),keys.get("role"),keys.get("death"),signature,keys.get("signaturePayment"),keys.get("signatureReceipt"),keys.get("signatureBinding"));if(!unit.ordinaryOnlyMode()||!unit.bindConcreteRead(reader)||!unit.bindOrdinaryRequestKey(keys.get("request"),keys.independentlyReviewedPins().get("request")))return null;return new Candidate(unit,admission,reader);
