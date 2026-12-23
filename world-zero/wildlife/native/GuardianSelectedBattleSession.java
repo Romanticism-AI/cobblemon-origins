@@ -56,7 +56,7 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         if(!spawn.ready(bound))return false;var p=bound.prepared().permit();var specs=bound.prepared().selected().profiles();var people=new ArrayList<PlayerBattleActor>();var opponents=new ArrayList<PokemonBattleActor>();
         for(var lead:leads){if(lead.pokemon().getCurrentHealth()<=0||BattleRegistry.getBattleByParticipatingPlayer(lead.player())!=null)return false;people.add(new PlayerBattleActor(lead.player().method_5667(),List.of(BattlePokemon.Companion.playerOwned(lead.pokemon()))));}
         float distance=Cobblemon.INSTANCE.getConfig().getDefaultFleeDistance();if(!Float.isFinite(distance)||distance<=0)return false;
-        for(int i=0;i<specs.size();i++){var e=bound.entities().get(i);var m=e.getPokemon();var ai=new GuardianSelectedChoiceAI(specs.get(i),this::active);choices.add(ai);opponents.add(new PokemonBattleActor(m.getUuid(),new BattlePokemon(m,m,new ArrayList<>(),new ArrayList<>()),distance,ai));}
+        for(int i=0;i<specs.size();i++){var e=bound.entities().get(i);var m=e.getPokemon();var ai=new GuardianSelectedChoiceAI(specs.get(i),this::active,this::cue);choices.add(ai);opponents.add(new PokemonBattleActor(m.getUuid(),new BattlePokemon(m,m,new ArrayList<>(),new ArrayList<>()),distance,ai));}
         var std=p.mode()==GuardianSelectedNativeScope.Mode.pair?BattleFormat.Companion.getGEN_9_MULTI():BattleFormat.Companion.getGEN_9_SINGLES();
         format=std.copy(std.getMod(),std.getBattleType(),new HashSet<>(std.getRuleSet()),std.getGen(),std.getAdjustLevel());
         // Selected fixed-seed studies were base Cobblemon formats. Native Alpha mark is
@@ -80,6 +80,27 @@ final class GuardianSelectedBattleSession implements AutoCloseable {
         }return true;
     }
     private boolean active(PokemonBattle b,PokemonBattleActor a){return phase==Phase.ACTIVE&&battle==b&&current()&&sides(b)&&BattleRegistry.getBattle(b.getBattleId())==b&&Arrays.stream(wild.getActors()).anyMatch(x->x==a);}
+    /** Read-only native opponent preparation cue to the two exact original
+     * authenticated seats only; never spectators, hidden coordinates, damage,
+     * or a different action. The choice was already accepted exactly once. */
+    private void cue(PokemonBattle b,PokemonBattleActor actor,GuardianSelectedChoiceAI.Cue c){
+        if(c==null||c.turn()<1||!Set.of("opening","signature","pressure").contains(c.phase())||!active(b,actor)||b.getTurn()+1!=c.turn())return;
+        int i=Arrays.asList(wild.getActors()).indexOf(actor);var specs=bound.prepared().selected().profiles();
+        if(i<0||i>=specs.size())return;var p=specs.get(i);
+        if(!p.alpha()||p.moves().stream().noneMatch(m->m.id().equals(c.move()))||actor.getPokemon().getOriginalPokemon()!=bound.entities().get(i).getPokemon())return;
+        var m=com.cobblemon.mod.common.api.moves.Moves.getByName(c.move());if(m==null)return;
+        String species=p.species().substring(p.species().indexOf(':')+1).replace('_',' ');
+        if(species.isEmpty())return;species=Character.toUpperCase(species.charAt(0))+species.substring(1);
+        String text=switch(c.phase()){
+            case "opening"->"Alpha "+species+" prepares its opening move: ";
+            case "signature"->"Alpha "+species+" prepares its signature move: ";
+            case "pressure"->"Alpha "+species+" is wounded. Its attack rhythm quickens. Next move: ";
+            default->null;
+        };
+        if(text==null)return;
+        var message=class_2561.method_43470(text).method_10852(m.getDisplayName());
+        for(var lead:leads){if(!active(b,actor))return;lead.player().method_7353(message,false);}
+    }
     Dispatch dispatch(){
         if(attempted||phase!=Phase.PREPARED||!current()||!spawn.ready(bound))return Dispatch.REFUSED;
         attempted=true;long now=world.method_8510();if(!host.beginBattle(bound,now))return Dispatch.REFUSED;

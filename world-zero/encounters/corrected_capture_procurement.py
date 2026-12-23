@@ -7,7 +7,7 @@ from pathlib import Path
 from uuid import UUID
 from native_stage33_scheduler import canonical,digest,signed,need,hashid,ticks
 from corrected_capture_runtime_worker_host import Host,PrivateRoot
-from corrected_capture_nursery_authority import Authority as Nursery
+from corrected_capture_nursery_authority import Authority as Nursery,no_pending_capture,REBIND_REVIEW as NURSERY_REBIND
 from corrected_owner_fence import DOMAIN as COMMON,Plan
 import corrected_capture_stock as stock
 BENCH='ORIGINS-CORRECTED-CAPTURE-STOCK-BENCH-V1'
@@ -15,6 +15,8 @@ FILE='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-FILE-V1'
 FRAME='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-CONTROL-V1'
 EXPIRY='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-NO-DISPATCH-V1'
 APPROVAL='ORIGINS-CORRECTED-CAPTURE-PROCUREMENT-POLICY-V1'
+INITIAL_REVIEW='explicit-corrected-stock-procurement-no-native-dispatch'
+REBIND_REVIEW='explicit-corrected-stock-procurement-rebind-no-native-dispatch'
 COURTS={'Articuno':(-1176,115,-502,'polished_andesite'),'Zapdos':(672,78,290,'andesite'),'Moltres':(-896,103,673,'polished_tuff')}
 ACTIONS=('harvest_apricorn','harvest_raw_copper','blacksmith_refine','artisan_assemble')
 ACTIVE_CAP=40
@@ -39,19 +41,36 @@ class Procurement:
   need(explicit is True and type(host)is Host and type(nursery)is Nursery and nursery.pop is host.pop and getattr(host,'procurement',None) is None,'exact actual capture procurement source')
   p=host.pop;independent=[approval_key,bench_key,frame_key,nursery.key,nursery.native,*p.keys.values(),*p.j.keys.values(),p.j.deploy_key,p.physical._key,*p.stock.keys.values(),*p.stock.shared.keys.values(),p.stock.shared._coordinator,host.snapshots.authority.key,host.snapshots.authority.actor.origin_key,host.snapshots.authority.actor.earned_key,host.snapshots.authority.actor.gate_key,host.artifact.stage_key,host.artifact.export_key]
   need(all(type(k)is bytes and len(k)==32 and any(k) for k in independent) and len(set(independent[:3]))==3 and set(independent[:3]).isdisjoint(independent[3:]),'independent actual stock procurement source keys')
-  a=signed(approval,tag,approval_key,APPROVAL);need(set(a)=={'scope','boot','source','nurseryApproval','benchKey','frameKey','issued','expires','review'} and a['scope']==p.scope and a['boot']==host.boot and a['source']==p.stock.book.identity and a['nurseryApproval']==digest(nursery.approval[0]) and a['benchKey']==digest(bench_key) and a['frameKey']==digest(frame_key) and ticks(a['issued'])<=now<ticks(a['expires']) and a['review']=='explicit-corrected-stock-procurement-no-native-dispatch','exact independent procurement approval')
+  a=signed(approval,tag,approval_key,APPROVAL);rebind=a.get('review')==REBIND_REVIEW
+  base={'scope','boot','source','nurseryApproval','benchKey','frameKey','issued','expires','review'}
+  need(set(a)==(base|({'priorApproval','priorBoot'} if rebind else set())) and a['scope']==p.scope and a['boot']==host.boot and a['source']==p.stock.book.identity and a['nurseryApproval']==digest(nursery.approval[0]) and a['benchKey']==digest(bench_key) and a['frameKey']==digest(frame_key) and ticks(a['issued'])<=now<ticks(a['expires']) and a['review'] in (INITIAL_REVIEW,REBIND_REVIEW),'exact independent procurement approval')
+  if rebind:need(nursery.a['review']==NURSERY_REBIND and a['priorBoot']==nursery.a['priorBoot'] and hashid(a['priorApproval']) and a['priorBoot']!=a['boot'],'exact same predecessor nursery and procurement boot')
   self.host,self.pop,self.nursery,self.stock,self.shared,self.a=host,p,nursery,p.stock,p.stock.shared,a;self.bench,self.key=bench_key,frame_key;self.events,self.control=PrivateRoot(events),PrivateRoot(control);self.approval=(approval,tag,digest(approval_key))
   roots=[self.events.path,self.control.path,host.live,host.events.path,host.profiles.path,host.proofs.path,host.stage.path,host.snapshots.root];need(len(set(roots))==len(roots) and all(x==y or x not in y.parents and y not in x.parents for x in roots for y in roots),'separate native procurement roots')
   self.stock.db.executescript("""CREATE TABLE IF NOT EXISTS corrected_procurement_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
-CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,source TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,state TEXT NOT NULL,plan BLOB,due INTEGER,terminal INTEGER);""")
+CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,source TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,state TEXT NOT NULL,plan BLOB,due INTEGER,terminal INTEGER);
+CREATE TABLE IF NOT EXISTS corrected_procurement_policy_history(sha TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL,next TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_procurement_epoch(boot TEXT PRIMARY KEY,floor INTEGER NOT NULL);""")
   with self.stock.tx():
    columns=tuple(v[1] for v in self.stock.db.execute('PRAGMA table_info(corrected_procurement_request)'))
    base=('nonce','source','raw','mac','state','plan','due')
    need(columns in (base,base+('terminal',)),'foreign procurement request schema')
    if columns==base:self.stock.db.execute('ALTER TABLE corrected_procurement_request ADD COLUMN terminal INTEGER')
    self.stock.db.execute('CREATE INDEX IF NOT EXISTS corrected_procurement_state ON corrected_procurement_request(state,terminal)')
-   self.stock.db.execute('INSERT OR IGNORE INTO corrected_procurement_policy VALUES(1,?,?,?)',self.approval)
-  self._gate(now);host.procurement=self;self.active_cursor=0;self.terminal_cursor=0;self.event_cursor=''
+   previous=self.stock.db.execute('SELECT raw,mac,pin FROM corrected_procurement_policy WHERE id=1').fetchone()
+   if previous is None:
+    need(not rebind,'cannot rebind a never-configured procurement worker');self.stock.db.execute('INSERT INTO corrected_procurement_policy VALUES(1,?,?,?)',self.approval);self.stock.db.execute('INSERT INTO corrected_procurement_epoch VALUES(?,0)',(a['boot'],))
+   elif previous!=self.approval:
+    need(rebind and digest(previous[0])==a['priorApproval'] and previous[2]==self.approval[2] and no_pending_capture(p),'explicit exact predecessor and no unresolved stock/common/physical capture operation')
+    old=signed(previous[0],previous[1],approval_key,APPROVAL)
+    need(old['scope']==a['scope'] and old['source']==a['source'] and old['boot']==a['priorBoot'] and old['nurseryApproval']==nursery.a['priorApproval'] and old['benchKey']==a['benchKey'] and old['frameKey']==a['frameKey'] and old['review'] in (INITIAL_REVIEW,REBIND_REVIEW),'exact prior procurement native key and approval lineage')
+    self.stock.db.execute('INSERT INTO corrected_procurement_policy_history VALUES(?,?,?,?,?)',(a['priorApproval'],*previous,digest(approval)))
+    floor=self.stock.db.execute('SELECT coalesce(max(rowid),0) FROM corrected_procurement_request').fetchone()[0]
+    self.stock.db.execute('INSERT INTO corrected_procurement_epoch VALUES(?,?)',(a['boot'],floor))
+    self.stock.db.execute('UPDATE corrected_procurement_policy SET raw=?,mac=?,pin=? WHERE id=1',self.approval)
+   elif not rebind:self.stock.db.execute('INSERT OR IGNORE INTO corrected_procurement_epoch VALUES(?,0)',(a['boot'],))
+   epoch=self.stock.db.execute('SELECT floor FROM corrected_procurement_epoch WHERE boot=?',(a['boot'],)).fetchone();need(epoch is not None and type(epoch[0])is int and epoch[0]>=0,'exact retained procurement boot frontier')
+  self._gate(now);host.procurement=self;self.epoch_floor=epoch[0];self.active_cursor=self.epoch_floor;self.terminal_cursor=self.epoch_floor;self.event_cursor=''
   self.archive=self.events.path/'archive';self.archive.mkdir(mode=0o700,exist_ok=True);self.archived=PrivateRoot(self.archive)
  def _gate(self,now):
   need(self.a['issued']<=ticks(now)<self.a['expires'] and self.stock.db.execute('SELECT raw,mac,pin FROM corrected_procurement_policy WHERE id=1').fetchone()==self.approval,'inactive procurement source')
@@ -157,22 +176,23 @@ CREATE TABLE IF NOT EXISTS corrected_procurement_request(nonce TEXT PRIMARY KEY,
   # New admission caps active requests at40, so all reservations and exact
   # due projections can coexist. Recovery over-cap is bounded and rotates.
   cols='rowid,nonce,source,state,plan,due,terminal';db=self.stock.db
-  cond="state NOT IN ('OBSERVED','IGNORED','HELD','SETTLED','EXPIRED')"
-  total=db.execute('SELECT count(*) FROM corrected_procurement_request WHERE '+cond).fetchone()[0]
-  if total<=ACTIVE_CAP:active=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' ORDER BY rowid').fetchall()
+  cond="state NOT IN ('OBSERVED','IGNORED','HELD','SETTLED','EXPIRED') AND rowid>?"
+  floor=self.epoch_floor
+  total=db.execute('SELECT count(*) FROM corrected_procurement_request WHERE '+cond,(floor,)).fetchone()[0]
+  if total<=ACTIVE_CAP:active=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' ORDER BY rowid',(floor,)).fetchall()
   else:
-   urgent=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND due BETWEEN ? AND ? ORDER BY due,rowid LIMIT 20',(now,now+20)).fetchall();ids={r[0] for r in urgent}
+   urgent=db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND due BETWEEN ? AND ? ORDER BY due,rowid LIMIT 20',(floor,now,now+20)).fetchall();ids={r[0] for r in urgent}
    candidates=[]
    for cmp in ('>','<='):
-    candidates.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(self.active_cursor,ACTIVE_CAP+20)).fetchall())
+    candidates.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(floor,self.active_cursor,ACTIVE_CAP+20)).fetchall())
    rest=[r for r in candidates if r[0] not in ids][:ACTIVE_CAP-len(urgent)]
    if rest:self.active_cursor=rest[-1][0]
    active=urgent+rest
   terminal=[]
-  cond="state IN ('SETTLED','EXPIRED') AND (terminal IS NULL OR terminal>=?)"
+  cond="state IN ('SETTLED','EXPIRED') AND rowid>? AND (terminal IS NULL OR terminal>=?)"
   for cmp in ('>','<='):
    remaining=TERMINAL_FRAME_CAP-len(terminal)
-   if remaining:terminal.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(max(0,now-1200),self.terminal_cursor,remaining)).fetchall())
+   if remaining:terminal.extend(db.execute('SELECT '+cols+' FROM corrected_procurement_request WHERE '+cond+' AND rowid'+cmp+'? ORDER BY rowid LIMIT ?',(floor,max(0,now-1200),self.terminal_cursor,remaining)).fetchall())
   if terminal:self.terminal_cursor=terminal[-1][0]
   return active+terminal
  def _rows(self,now):

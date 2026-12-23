@@ -1,0 +1,464 @@
+{
+  "actualAdditionalNativeArchitectureAndTrees": 3095,
+  "actualAllAddedNativeBlocksRooted": 266391,
+  "actualAllDiagonalOldNewContacts": [
+    [
+      [
+        -1682,
+        95,
+        -634
+      ],
+      [
+        -1681,
+        94,
+        -635
+      ]
+    ],
+    [
+      [
+        -1681,
+        95,
+        -634
+      ],
+      [
+        -1680,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1680,
+        96,
+        -634
+      ],
+      [
+        -1679,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1679,
+        96,
+        -634
+      ],
+      [
+        -1680,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1679,
+        96,
+        -634
+      ],
+      [
+        -1678,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1678,
+        96,
+        -634
+      ],
+      [
+        -1679,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1678,
+        96,
+        -634
+      ],
+      [
+        -1677,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1677,
+        96,
+        -634
+      ],
+      [
+        -1678,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1677,
+        96,
+        -634
+      ],
+      [
+        -1676,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1676,
+        96,
+        -634
+      ],
+      [
+        -1677,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1676,
+        96,
+        -634
+      ],
+      [
+        -1675,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1675,
+        96,
+        -634
+      ],
+      [
+        -1676,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1675,
+        96,
+        -633
+      ],
+      [
+        -1674,
+        95,
+        -634
+      ]
+    ],
+    [
+      [
+        -1674,
+        96,
+        -633
+      ],
+      [
+        -1673,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1673,
+        97,
+        -633
+      ],
+      [
+        -1672,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1672,
+        97,
+        -633
+      ],
+      [
+        -1673,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1672,
+        97,
+        -633
+      ],
+      [
+        -1671,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1671,
+        97,
+        -633
+      ],
+      [
+        -1672,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1671,
+        97,
+        -632
+      ],
+      [
+        -1670,
+        96,
+        -633
+      ]
+    ],
+    [
+      [
+        -1670,
+        97,
+        -632
+      ],
+      [
+        -1669,
+        97,
+        -633
+      ]
+    ],
+    [
+      [
+        -1668,
+        98,
+        -632
+      ],
+      [
+        -1669,
+        97,
+        -633
+      ]
+    ]
+  ],
+  "actualAllEligibleInteriorFloorConnected": 10663,
+  "actualAllOldNewVoidFacingProbesSafe": 707,
+  "actualAllPriorOldBoundaryReachable": 588,
+  "actualContiguousGroundBlocks": 263296,
+  "actualIndependentHistoricalRawStatesCompared": 764547,
+  "actualIndividualRootedSpruceProofs": [
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "3cf86166f29019a414b06ab99db04b55acb41c9b5a94d2b10612ee111a96991b",
+      "root": [
+        -1691,
+        85,
+        -675,
+        11,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 161,
+      "rawSha256": "f44cd5dd9616e38211b4e6d4af96cea62a690ce8ee8f2ada523cfec1cd3fccd1",
+      "root": [
+        -1684,
+        86,
+        -681,
+        12,
+        161
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 159,
+      "rawSha256": "75184a628adc70403baf7b3b76a07a322db81cd1739073746a410e71db33ca7c",
+      "root": [
+        -1699,
+        86,
+        -684,
+        10,
+        159
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 160,
+      "rawSha256": "c65275c8494c06d951942b6fc5a180e6bb681cfcd75a16e946b7639f0cfab5d1",
+      "root": [
+        -1688,
+        88,
+        -692,
+        11,
+        160
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 161,
+      "rawSha256": "f9dc00e093d8a7d5df2aa4cd615fc1b6755d9d34004a4798f6d04ae4935cd587",
+      "root": [
+        -1702,
+        89,
+        -694,
+        12,
+        161
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 158,
+      "rawSha256": "abdbc18faf307e2d5c3832b550734d5cfa09b6a2054e5901555833512cfac728",
+      "root": [
+        -1674,
+        86,
+        -698,
+        9,
+        158
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 161,
+      "rawSha256": "1e53e36cf552bc95cabb69be1811573b6200c5e3bfb7765a019c78e2517e543d",
+      "root": [
+        -1667,
+        82,
+        -709,
+        12,
+        161
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 159,
+      "rawSha256": "2a5d22c630e237128f352cdc0b69d14ccd9bb6d4c27056b62f9914119bfa6c8e",
+      "root": [
+        -1682,
+        90,
+        -717,
+        10,
+        159
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 158,
+      "rawSha256": "8a75145435e26ce943b78ba0ce9175614840c87a3a19a07ce6a06dc02c08cc82",
+      "root": [
+        -1669,
+        83,
+        -725,
+        9,
+        158
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 161,
+      "rawSha256": "44b2e05941c9a8824715dd453d31878230b2b094b588799d518256d33cbf6a8d",
+      "root": [
+        -1688,
+        94,
+        -729,
+        12,
+        161
+      ]
+    },
+    {
+      "actualPerTreeSixFaceConnectedVoxels": 159,
+      "rawSha256": "23af458e89f0546ba61d526ac389263e446f64c78f3ba30dbbbd69877ac4f88e",
+      "root": [
+        -1698,
+        97,
+        -735,
+        10,
+        159
+      ]
+    }
+  ],
+  "actualInheritedOldToOldUnsafeUnchanged": [
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      -1,
+      1
+    ],
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      0,
+      1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      -1,
+      -1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      0,
+      -1
+    ],
+    [
+      [
+        -1703,
+        97,
+        -636
+      ],
+      1,
+      0
+    ],
+    [
+      [
+        -1687,
+        96,
+        -634
+      ],
+      -1,
+      0
+    ],
+    [
+      [
+        -1665,
+        99,
+        -631
+      ],
+      1,
+      0
+    ]
+  ],
+  "actualInteriorFloorDisconnected": 0,
+  "actualNativeOldFaceRootContacts": 6767,
+  "actualNewLocalReachableStances": 37110,
+  "actualNewOrOldNewUnsafeFalls": 0,
+  "actualNewlyReachableHighStances": 0,
+  "actualOldGateOrderedDistancesExact": 169,
+  "actualPriorHistoricalLocalReachableDistancesExact": 26447,
+  "actualPriorLocalReachableStances": 37261,
+  "actualStrictD8Probes": 87656,
+  "archive": "f00337ede9d3fc3a88fc22a3a556fbfec15f86f414b5267a7493f237fe2c5dd1",
+  "runtimeActivated": false,
+  "schema": "origins/frostpine-kettle-aprons-whole-native/1",
+  "visualApproval": false
+}

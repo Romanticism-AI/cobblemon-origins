@@ -1,0 +1,26 @@
+package origins.equipment;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.security.MessageDigest;
+import javax.crypto.SecretKey;
+import com.google.gson.*;
+import net.minecraft.*;
+import origins.qa.lifecycle.CorrectedNativeOwnerFence;
+import origins.partybond.root.CorrectedSignatureAffinityWitness;
+/** Offthread independently signed exact binding frame. User's current actual native
+ * title, affinity, tick, and signed settled row must still match. */
+final class CorrectedSignatureBindingControl {
+ static final String DOMAIN="origins/corrected-signature-binding-frame/1";
+ private record Key(UUID owner,UUID serial,String slot){}
+ private record Frame(UUID session,long issued,long expires,Map<Long,CorrectedEquippedSignatureView.Signed> entries){}
+ private final CorrectedNativeOwnerFence.Scope scope;private final SecretKey key;private final Thread game;private final Map<Key,Frame> frames=new ConcurrentHashMap<>();
+ CorrectedSignatureBindingControl(CorrectedNativeOwnerFence.Scope scope,SecretKey key,Thread game){if(scope==null||!scope.valid()||!CorrectedGearAdmissionProof.key(key)||game==null)throw new IllegalArgumentException("exact signature binding authority");this.scope=scope;this.key=key;this.game=game;}
+ boolean install(byte[] raw,byte[] seal,long now){if(Thread.currentThread()==game||raw==null||raw.length>32768||seal==null||seal.length!=32)return false;try{if(!MessageDigest.isEqual(seal,CorrectedGearReadControl.tag(key,DOMAIN,raw)))return false;var o=JsonParser.parseString(new String(raw,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();if(!Arrays.equals(raw,CorrectedGearReadControl.canonical(o))||!o.keySet().equals(Set.of("scope","owner","session","serial","slot","issued","expires","proofs"))||!Arrays.equals(CorrectedGearReadControl.canonical(o.get("scope")),CorrectedGearReadControl.canonical(CorrectedGearReadControl.scope(scope))))return false;
+  UUID owner=u(o,"owner"),session=u(o,"session"),serial=u(o,"serial");String slot=o.get("slot").getAsString();long issued=o.get("issued").getAsLong(),expires=o.get("expires").getAsLong();if(!CorrectedGearReadControl.uuid(owner)||!CorrectedGearReadControl.uuid(session)||!CorrectedGearReadControl.uuid(serial)||!Set.of("FEET","RELIC").contains(slot)||issued<0||expires<issued||expires-issued>8||now<issued||now>expires)return false;var map=new TreeMap<Long,CorrectedEquippedSignatureView.Signed>();
+  for(var e:o.getAsJsonArray("proofs")){var x=e.getAsJsonObject();if(!x.keySet().equals(Set.of("raw","tag")))return false;byte[] b=HexFormat.of().parseHex(x.get("raw").getAsString()),t=HexFormat.of().parseHex(x.get("tag").getAsString());var j=JsonParser.parseString(new String(b,java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();var wanted=new CorrectedEquippedSignatureView.Binding(u(j,"owner"),u(j,"session"),u(j,"serial"),u(j,"specimen"),s(j,"item"),s(j,"family"),s(j,"species"),s(j,"slot"),j.get("grade").getAsInt(),j.get("epoch").getAsLong(),s(j,"profileSha"),j.get("profileRevision").getAsLong(),j.get("observed").getAsLong(),s(j,"fingerprint"),s(j,"titleReceipt"),s(j,"equipReceipt"),scope);var signed=new CorrectedEquippedSignatureView.Signed(wanted,t);if(!Arrays.equals(b,CorrectedGearReadControl.canonical(wanted.fields()))||!owner.equals(wanted.owner())||!session.equals(wanted.session())||!serial.equals(wanted.serial())||!slot.equals(wanted.slot())||wanted.observed()<issued||wanted.observed()>expires||!CorrectedEquippedSignatureView.authentic(signed,wanted,key)||map.put(wanted.observed(),signed)!=null)return false;}
+  if(map.size()!=expires-issued+1)return false;var id=new Key(owner,serial,slot);var f=new Frame(session,issued,expires,Map.copyOf(map));synchronized(this){frames.entrySet().removeIf(e->e.getValue().expires()<now-8);var prior=frames.get(id);if(prior!=null&&prior.issued()>=issued||prior==null&&frames.size()>=100)return false;frames.put(id,f);}return true;
+ }catch(Exception|LinkageError denied){return false;}}
+ private static UUID u(JsonObject j,String k){return UUID.fromString(s(j,k));}private static String s(JsonObject j,String k){return j.get(k).getAsString();}
+ CorrectedEquippedSignatureView.Signed current(class_3218 w,class_3222 p,Stage33GearSlotProjection.Slot slot,Stage33GearSlotProjection.Identity id,String fp,CorrectedSignatureAffinityWitness affinity,long now,CorrectedGearReadControl.Row row){if(Thread.currentThread()!=game||w==null||p==null||slot==null||id==null||affinity==null||row==null||p.method_45163()==null||now!=w.method_8510()||!affinity.current(w,p,w.method_8503().method_3780()))return null;var f=frames.get(new Key(p.method_5667(),id.instance(),slot.name()));if(f==null||now<f.issued()||now>f.expires()||!f.session().equals(p.method_45163().comp_1085()))return null;var v=f.entries().get(now);if(v==null)return null;var b=v.binding();var wanted=new CorrectedEquippedSignatureView.Binding(p.method_5667(),p.method_45163().comp_1085(),id.instance(),affinity.specimen(),id.item(),id.family(),id.species(),slot.name(),id.grade(),id.epoch(),affinity.nativeProfileSha(),affinity.profileRevision(),now,fp,row.titleReceipt(),row.equipReceipt(),scope);return CorrectedEquippedSignatureView.authentic(v,wanted,key)?v:null;}
+ void invalidate(UUID owner){frames.keySet().removeIf(k->k.owner().equals(owner));}
+}

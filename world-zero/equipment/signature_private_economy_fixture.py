@@ -43,6 +43,64 @@ def exercise(test,tmp,c,workshop,budget,commercial,owner,session,catalog,now):
   got=worker.preview(observed,seal,now);test.assertEqual(json.loads(got.raw)['offers'],[]);test.assertEqual(c.outstanding(owner),None)
   req=root/'signature-in';res=root/'signature-out';req.mkdir(mode=0o700);res.mkdir(mode=0o700);tk=key(164);transport=CorrectedSignaturePrivateTransport(worker,req,res,tk,explicit=True);name='00000000-0000-0000-0000-00000000abc2.SIG_OFFER.wire';nonce=name.split('.')[0];packet=enc(tk,dict(nonce=nonce,phase='SIG_OFFER',wire=wire(observed,seal)));publish(req,name,packet);test.assertEqual(transport.poll(now),[name]);reply=dec(tk,read(res,name));test.assertEqual(bytes.fromhex(reply['permit']['raw']),got.raw);test.assertEqual(transport.poll(now),[]);test.assertEqual(c.outstanding(owner),None)
   print('PASS actual paid starter/commercial/Workshop/MATERIAL + empty real selected DROP ledger -> separately signed native fixture observation, exact immutable signature mailbox, NO unfunded pilot issuance (detached)')
+  import os,subprocess
+  if os.getenv('ORIGINS_SIGNATURE_MOVE_NATIVE_CP'):
+   from corrected_signature_move_worker import CorrectedSignatureMoveWorker,REVIEW as MOVE_REVIEW,OBS as MOVE_OBS
+   from corrected_signature_journal import parse_plan as signature_plan,parse_receipt as signature_receipt
+   from corrected_gear_journal import parse_plan as gear_plan,parse_receipt as gear_receipt
+   from corrected_owner_fence import DOMAIN as FENCE
+   from corrected_ordinary_gear_worker import REQUEST as ORD_REQUEST,ACK as ORD_ACK
+   from corrected_gear_admission import TITLE,SCHEMA
+   from corrected_signature_binding import DOMAIN as BIND
+   mk,vk,bk=key(165),key(166),key(167);mr=canonical(dict(scope=scope,visualProfile=worker.visual_profile,visualKeySha=h(vk),bindingKeySha=h(bk),nativeRequestKeySha=h(request),issued=now-10,expires=now+10000,review='explicit-exact-signature-move-only'));mt=mac(mk,MOVE_REVIEW+mr,'sha256')
+   with test.assertRaises(Refused):CorrectedSignatureMoveWorker(worker,mr,b'x'*32,mk,vk,bk,now,explicit=True)
+   mover=CorrectedSignatureMoveWorker(worker,mr,mt,mk,vk,bk,now,explicit=True)
+   # Explicit detached previously-issued title fixture only: actual Minecraft
+   # compressed native snapshots, never actual paid signature genesis.
+   move_owner='00000000-0000-0000-0000-000000009001';move_session='00000000-0000-0000-0000-000000009002';native=root/'signature-native';native.mkdir()
+   args=json.loads(os.environ['ORIGINS_SIGNATURE_MOVE_NATIVE_ARGS']);subprocess.run(['java','-Xmx650m','-cp',os.environ['ORIGINS_SIGNATURE_MOVE_NATIVE_CP'],'origins.equipment.CorrectedSignatureCraftReceiptTest',*args,str(native/'historical'),str(native),move_owner,move_session,c.world,c.deployment,worker.visual_profile,str(now+20),receipt.hex(),gear.key.hex()],check=True)
+   plan=(native/'signature-0.plan').read_bytes();value=(native/'signature-0.receipt').read_bytes();vtag=(native/'signature-0.tag').read_bytes();g=signature_plan(plan);p=g.owner_plan;native_file=playerdata/(p.owner+'.dat');native_file.write_bytes((native/'signature-0.dat').read_bytes());r=signature_receipt(value,vtag,receipt)
+   class TestOnlyGenesis:
+    def independently_authorized_signature_plan(self,wanted):return wanted==g
+    def independently_durable_signature_receipt(self,wanted,seal):return wanted==r and seal==vtag and ordinary.independently_observed_primary(p.owner,r.native_file)
+   class FixtureMux:
+    def current_authenticated(self,plan,clock):return plan==p if plan.lane=='SIGNATURE_CRAFT' else ordinary.current_authenticated(plan,clock)
+    def exclusive_native_freeze(self,plan,clock):return plan==p if plan.lane=='SIGNATURE_CRAFT' else ordinary.exclusive_native_freeze(plan,clock)
+    def no_native_dispatch(self,plan):return ordinary.no_native_dispatch(plan)
+    def independently_durable_lane_commit(self,s):return worker.independently_durable_lane_commit(s) if s.plan.lane=='SIGNATURE_CRAFT' else ordinary.independently_durable_lane_commit(s)
+   previous=c.host;c.host=FixtureMux();worker.signature.host=TestOnlyGenesis();gear.host=ordinary
+   try:
+    c.reserve(p,worker._tag(p),p.observed);worker.signature.reserve(plan);c.start(p,worker._tag(p),p.observed+1);worker.commit(value,vtag);worker.signature.host=worker
+    for suffix,equip in (('-equip',True),('-unequip',False)):
+     stem=native/('signature-0'+suffix);raw=stem.with_suffix('.plan').read_bytes();move=gear_plan(raw);mp=move.owner_plan;native_receipt=stem.with_suffix('.receipt').read_bytes();native_tag=stem.with_suffix('.tag').read_bytes();expected=gear_receipt(native_receipt,native_tag,gear.key);obs=dict(scope=scope,planSha=mp.intent,owner=mp.owner,session=mp.session,serial=move.serial,fingerprint=move.title_fingerprint,visualProfile=worker.visual_profile,observed=mp.observed,registrySnapshotSha='9'*64 if equip else 'none',titleReceipt=r.receipt_sha,affinity=dict(specimen=g.body['craft']['specimen'],family='F028',species='cobblemon:swinub',role='HUNTER',level=3,profileSha=g.body['craft']['profileSha'],profileRevision=g.body['craft']['profileRevision'])if equip else None)
+     ob=canonical(obs);ot=mac(request,MOVE_OBS+ob,'sha256');pt=mac(ordinary.request,ORD_REQUEST+raw,'sha256')
+     with test.assertRaises(Refused):mover.admit(raw,pt,ob,b'x'*32,mp.observed)
+     if equip:
+      wrong=canonical(dict(obs,affinity=dict(obs['affinity'],species='cobblemon:pidgey')))
+      with test.assertRaises(Refused):mover.admit(raw,pt,wrong,mac(request,MOVE_OBS+wrong,'sha256'),mp.observed)
+     initial=enc(tk,dict(nonce=mp.nonce,phase='SIG_MOVE_REQUEST',wire=wire(ob,ot),plan=wire(raw,pt)));name=mp.nonce+'.SIG_MOVE_REQUEST.wire';publish(req,name,initial);test.assertEqual(transport.poll(mp.observed),[name]);reply=dec(tk,read(res,name));test.assertEqual(reply['visual'] is not None,equip)
+     permit=reply['permit'];ack=canonical(dict(nonce=mp.nonce,observed=mp.observed+1,phase='FROZEN',permit=permit['raw'],permitTag=permit['tag']));started=ordinary.ingest_ack(ack,mac(ordinary.request,ORD_ACK+ack,'sha256'),mp.observed+1);test.assertEqual(started.admission.raw,bytes.fromhex(reply['admission']['raw']))
+     native_file.write_bytes(stem.with_suffix('.dat').read_bytes()+b'x')
+     with test.assertRaises(Refused):ordinary.commit(native_receipt,native_tag)
+     native_file.write_bytes(stem.with_suffix('.dat').read_bytes());ordinary.commit(native_receipt,native_tag);test.assertEqual(gear.settled_binding(mp.owner,move.body['move']['slot'])is not None,equip)
+     if equip:
+      current=canonical(dict(scope=scope,owner=mp.owner,session=mp.session,observed=expected.committed_tick,profileSha=obs['affinity']['profileSha'],profileRevision=obs['affinity']['profileRevision'],specimen=obs['affinity']['specimen'],family='F028',species='cobblemon:swinub',role='HUNTER',level=3,realm='Articuno',visualProfile=worker.visual_profile));ct=mac(request,OBS+current,'sha256');frame=mover.binding_frame(current,ct,move.serial,move.body['move']['slot'],expected.committed_tick);test.assertEqual(len(json.loads(frame.raw)['proofs']),9)
+      native_evidence=os.getenv('ORIGINS_SIGNATURE_MOVE_EVIDENCE')
+      if native_evidence:
+       out=Path(native_evidence);out.mkdir(parents=True,exist_ok=True);(out/'equip.dat').write_bytes(stem.with_suffix('.dat').read_bytes());(out/'visual.raw').write_bytes(bytes.fromhex(reply['visual']['raw']));(out/'visual.tag').write_bytes(bytes.fromhex(reply['visual']['tag']));(out/'binding.raw').write_bytes(frame.raw);(out/'binding.tag').write_bytes(frame.tag);(out/'visual-key.hex').write_text(vk.hex());(out/'binding-key.hex').write_text(bk.hex());(out/'actual-review.raw').write_bytes(mr);(out/'actual-review.tag').write_bytes(mt);(out/'review-key.hex').write_text(mk.hex());(out/'request-key.hex').write_text(request.hex())
+     else:
+      with test.assertRaises(Refused):mover.binding_frame(current,ct,move.serial,move.body['move']['slot'],expected.committed_tick)
+    from corrected_gear_death_worker import CorrectedGearDeathWorker
+    from corrected_gear_death_transport import CorrectedGearDeathTransport
+    reconnect_key,death_key,prior_key=key(168),key(169),key(170);death_worker=CorrectedGearDeathWorker(ordinary,reconnect_key,death_key,prior_key,explicit=True);death_transport=CorrectedGearDeathTransport(death_worker,req,res,tk,explicit=True)
+    death_nonce='00000000-0000-0000-0000-000000009003';at=mp.observed+5;death_args=['java','-Xmx650m','-cp',os.environ['ORIGINS_SIGNATURE_MOVE_NATIVE_CP'],'origins.equipment.CorrectedSignatureDeathWireFixture',args[1],args[3],args[5],str(native),'signature-0-unequip.dat',death_nonce,str(at),reconnect_key.hex(),death_key.hex()]
+    subprocess.run([*death_args,'prior'],check=True);native_file.write_bytes((native/'sig-dead.dat').read_bytes());o=json.loads((native/'sig-death-observation.json').read_bytes());name=death_nonce+'.DEATH_PRIOR.wire';publish(req,name,enc(tk,dict(nonce=death_nonce,phase='DEATH_PRIOR',observation=o)));test.assertEqual(death_transport.poll(at),[name]);reply=dec(tk,read(res,name))['permit'];(native/'sig-death-prior.raw').write_bytes(bytes.fromhex(reply['raw']));(native/'sig-death-prior.tag').write_bytes(bytes.fromhex(reply['tag']))
+    subprocess.run([*death_args,'hold'],check=True);name=death_nonce+'.DEATH_HOLD.wire';publish(req,name,enc(tk,dict(nonce=death_nonce,phase='DEATH_HOLD',wire=wire((native/'sig-death-hold.raw').read_bytes(),(native/'sig-death-hold.tag').read_bytes()))));test.assertEqual(death_transport.poll(at+1),[name]);test.assertTrue(c.death_held(move_owner))
+    subprocess.run([*death_args,'receipt'],check=True);name=death_nonce+'.DEATH_RECEIPT.wire';publish(req,name,enc(tk,dict(nonce=death_nonce,phase='DEATH_RECEIPT',wire=wire((native/'sig-death-receipt.raw').read_bytes(),(native/'sig-death-receipt.tag').read_bytes()))));replacement=(native/'sig-replacement.dat').read_bytes();native_file.write_bytes(replacement+b'x');test.assertEqual(death_transport.poll(at+4),[]);test.assertTrue(c.death_held(move_owner));native_file.write_bytes(replacement);test.assertEqual(death_transport.poll(at+4),[name]);test.assertFalse(c.death_held(move_owner));test.assertIsNotNone(gear.settled_title(g.serial));test.assertEqual(gear.settled_binding(move_owner,'FEET'),None)
+    print('PASS exact actual native signature death prior and replacement, same retained signed owner death barrier, tampered primary stays held, released title remains one original serial (detached only)')
+    print('PASS real native signature title equip/unequip, actual immutable GEAR mailbox + SQLite common custody, altered primary denied, exact signed binding; detached prior genesis fixture only, no actual paid signature or native authentication')
+   finally:c.host=previous;worker.signature.host=worker
+
  finally:
   if gear:gear.close()
   if drop:drop.close()

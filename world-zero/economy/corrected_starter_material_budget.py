@@ -18,7 +18,7 @@ class MaterialBudget:
   if lockbank is not None:
    from corrected_lockbank_paid import Journal
    need(type(lockbank)is Journal and lockbank.shared is harvest.shared,'exact distinct Lockbank source')
-  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None;self.signature=None;self.lockbank_issuer=None
+  self.h=harvest;self.p=parts;self.r=routine;self.w=workshop;self.l=lockbank;self.shared=harvest.shared;self.brace=None;self.alchemy=None;self.signature=None;self.lockbank_issuer=None;self.lockbank_grade_issuer=None
  def attach_signature(self,signature):
   from corrected_signature_material_edges import attach
   self.signature=attach(signature,self.shared)
@@ -32,6 +32,10 @@ class MaterialBudget:
   from corrected_lockbank_issuer import Journal
   need(type(issuer)is Journal and issuer.material is self and issuer.shared is self.shared and (self.lockbank_issuer is None or self.lockbank_issuer is issuer),'separate exact paid Lockbank issuer budget')
   self.lockbank_issuer=issuer
+ def attach_lockbank_grade_issuer(self,issuer):
+  from corrected_lockbank_grade_issuer import Journal
+  need(type(issuer)is Journal and issuer.material is self and issuer.shared is self.shared and issuer.quotes.issuer is self.lockbank_issuer and (self.lockbank_grade_issuer is None or self.lockbank_grade_issuer is issuer),'separate actual v2 grade-choice paid issuer budget')
+  self.lockbank_grade_issuer=issuer
  def ledger(self,owner,*,before_revision=None):
   need(before_revision is None or type(before_revision)is int and before_revision>0,'exact optional historical material revision')
   def outer():return self.shared.db.execute("SELECT nonce,lane,revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,)).fetchall()
@@ -95,6 +99,10 @@ class MaterialBudget:
    for p,t,v in self.lockbank_issuer.released(owner):
     need(p.lane=='TOOL_ISSUE' and p.nonce not in source,'exact separate paid Lockbank issuer, not free starter tool')
     put(p,v,[(k,g,-n) for _,k,g,n in t.debits]);issuer_nonces.add(p.nonce)
+  if self.lockbank_grade_issuer is not None:
+   for p,t,v in self.lockbank_grade_issuer.released(owner):
+    need(p.lane=='TOOL_ISSUE' and p.nonce not in source and not issuer_nonces,'one old or new independently paid pick, no dual payment')
+    put(p,v,[(k,g,-n) for _,k,g,n in t.quote.debits]);issuer_nonces.add(p.nonce)
   watched={'HARVEST' ,'STARTER_REPAIR_CRAFT','FIELD_USE','TOOL_REPAIR_CRAFT','TOOL_REPAIR_USE','WORKSHOP','GEAR_CRAFT','FROSTIRON_BRACE','ALCHEMY','SIGNATURE_CRAFT'}
   for nonce,lane,rev in before:
    if lane not in watched and nonce not in issuer_nonces:continue

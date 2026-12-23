@@ -1,20 +1,23 @@
 """Actual selected source archives and SQLite; independently test-signed
 native bootstrap envelopes, not authenticated player or deployed native writer."""
-import json,os,tempfile,unittest,sqlite3
+import json,os,tempfile,unittest,sqlite3,shutil
 from pathlib import Path
 from dataclasses import fields,replace
 from uuid import UUID
 import hmac
+from zipfile import ZipFile
+import re
 import corrected_capture_stock as stock
 from corrected_capture_worker_factory import assemble,Paths,Keys,Signed,Approvals,DOMAIN,NATIVE,ECON_JOIN,ECON,PROC,WORKER
 from corrected_owner_runtime_mux import CorrectedOwnerRuntimeMux
+from corrected_integrated_worker_bootstrap import CorrectedIntegratedWorkerBootstrap
 from corrected_owner_fence import CorrectedOwnerFenceJournal,LANES,WOODLAND,GEOMETRY,PACKSET
 from selected_guardian_journal import SelectedJournal,DEPLOYMENT,POLICY as BASE_POLICY,GEOMETRY as BASIS,PAIR,SOLO
 from corrected_physical_mode_fence import CorrectedPhysicalModeFence,APPROVAL as PHYSICAL,MODES
 from selected_ordinary_population import POLICY_PATH,POLICY_PIN
 from corrected_capture_population import APPROVAL,CAPTURE,wrap,digest,canonical
-from corrected_capture_nursery_authority import POLICY as NPOL,LAYOUT
-from corrected_capture_procurement import APPROVAL as PAPP
+from corrected_capture_nursery_authority import POLICY as NPOL,LAYOUT,OBSERVED,REBOUND,REBIND_REVIEW as N_REBIND
+from corrected_capture_procurement import APPROVAL as PAPP,REBIND_REVIEW as P_REBIND
 from corrected_capture_saved_artifact import STAGE
 from corrected_capture_runtime_worker_host import STAGE_FILE
 from corrected_capture_runtime_loop import BOOTSTRAP,FILE as CLOCK_FILE
@@ -59,7 +62,8 @@ class Test(unittest.TestCase):
    reg=stock.sign(stock.REGISTRY,dict(scope=mode,source=book.identity,units={x:H(i+1) for i,x in enumerate(stock.ITEMS)},modeUnit=stock.MODE_UNIT),economy['stock-registry'])
    def write_registry(epoch):
     raw=canonical([REGFILE,dict(boot=UUID(epoch).hex,runtime=runtime,raw=reg[0].hex(),tag=reg[1].hex())]);p=paths.registry/'registry.receipt';p.write_bytes(canonical(dict(body=raw.hex(),seal=hmac.digest(economy['stock-registry'],raw,'sha256').hex())));p.chmod(0o600)
-   write_registry(boot)
+   cache_path=root/"owner.cache";coordinator=CorrectedIntegratedWorkerBootstrap(shared,mux,boot,runtime,cache_path,K(180),explicit=True)
+   self.assertFalse((paths.registry/"registry.receipt").exists());self.assertFalse(paths.stock_db.exists());self.assertIsNotNone(coordinator.read_only_step());self.assertTrue(cache_path.is_file());self.assertEqual(coordinator.publisher.seq,1);self.assertEqual(mux.sources,{})
    st=paths.live.stat();s,t=wrap(STAGE,dict(scope=mode,boot=UUID(boot).hex,policySha=POLICY_PIN,rootPathSha=digest(str(paths.live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=now,expiresTick=now+1200,nativeInstallationProofSha=H(9000)),native['stage']);put(paths.stage/'current.stage',STAGE_FILE,dict(raw=s.hex(),tag=t))
    c,t=wrap(BOOTSTRAP,dict(scope=mode,boot=UUID(boot).hex,tick=now,callbackTick=1),native['clock']);put(paths.clock/'current.clock',CLOCK_FILE,dict(raw=c.hex(),tag=t))
    popkeys={k:native[k] for k in ('prepared','generation','witness','debit','outcome','miss','removal','flush','store')};popkeys.update(saved=worker['capture-saved'],permit=native['removal-permit'])
@@ -80,10 +84,34 @@ class Test(unittest.TestCase):
    with self.assertRaises(ValueError):build()
    self.assertFalse(paths.stock_db.exists());self.assertNotIn('CAPTURE_STOCK',mux.sources)
    write_registry(boot)
-   assembly=build();self.assertIs(mux.sources['CAPTURE_STOCK'],assembly.host);self.assertIs(ranks.capture,assembly.ranks.capture);self.assertIsNotNone(assembly.population.custody);self.assertIsNotNone(assembly.population.return_offers);self.assertIsNotNone(assembly.population.requests)
+   assembly=coordinator.prepare_capture(selected,physical,ranks,paths,keys,ap,terrain,providers,cobblemon,policy,create=True);self.assertEqual(coordinator.publisher.seq,1);self.assertIs(mux.sources['CAPTURE_STOCK'],assembly.host);self.assertIs(ranks.capture,assembly.ranks.capture);self.assertIsNotNone(assembly.population.custody);self.assertIsNotNone(assembly.population.return_offers);self.assertIsNotNone(assembly.population.requests)
    mux.seal({'CAPTURE_STOCK'});self.assertEqual(assembly.loop.control_step(),1)
    self.assertTrue((paths.control/'current.bundle').is_file());self.assertTrue((paths.nursery_control/'current.nursery').is_file());self.assertTrue((paths.procurement_control/'current.procurement').is_file())
    self.assertEqual(assembly.ledger.db.execute('SELECT count(*) FROM owners').fetchone()[0],0);self.assertEqual(shared.db.execute('SELECT count(*) FROM owner_operation').fetchone()[0],0)
+   saved_fixture=os.getenv('ORIGINS_NURSERY_SAVED_FIXTURE')
+   if not saved_fixture:
+    packed=Path(__file__).resolve().parents[1]/'qa/evidence/Dec23-Nursery-Saved-Marker-Actual-Fixture.zip'
+    if packed.is_file():
+     self.assertEqual(digest(packed.read_bytes()),'1140762e08e0ddf2bfd1d0a27eb4cdf12acfefd358df9f62226284a7204738a5')
+     unpack=root/'actual-stock-saved-fixture';unpack.mkdir(mode=0o700)
+     with ZipFile(packed) as z:
+      self.assertEqual(len(z.namelist()),11)
+      for name in z.namelist():
+       self.assertTrue(name=='entities/' or re.fullmatch(r'entities/r\.-?[0-9]+\.-?[0-9]+\.mca',name))
+       if name.endswith('/'): (unpack/name).mkdir(mode=0o700)
+       else:(unpack/name).write_bytes(z.read(name))
+     saved_fixture=str(unpack)
+   if saved_fixture:
+    from selected_ordinary_saved_absence import entity_roster
+    actual_world=Path(saved_fixture).resolve(strict=True);files,dirs=entity_roster(actual_world)
+    for d in dirs:(paths.live/d).mkdir(parents=True,exist_ok=True)
+    for n in files:shutil.copyfile(actual_world/n,paths.live/n)
+    # The actual previous native marker result is separately test-signed;
+    # all fifteen expected InteractionEntity saved bytes originate in the
+    # real stock native GameTest, not a synthetic NBT writer.
+    for site,node in book.nodes.items():
+     body=dict(scope=mode,boot=UUID(boot).hex,runtime=runtime,source=book.identity,layout=LAYOUT,site=site,**roster[site],observed=now,target=list(node['target']),stance=assembly.loop.nursery.survey[site]['stance'],realm=node['realm'],resource=node['resource'])
+     assembly.loop.nursery.accept(*wrap(OBSERVED,body,proc['nursery-native']),now)
    assembly.close();selected.close();shared.close()
    # Separate actual process-local artifact connection: same journals, no
    # CAPTURE_STOCK mutation authority or control pump in artifact supervisor.
@@ -94,4 +122,46 @@ class Test(unittest.TestCase):
    art=build(a=approval(False,True),create=False,artifact=True)
    self.assertEqual(mux.sources,{});self.assertIsNone(ranks.capture);self.assertTrue(art.artifact_only);self.assertIsNotNone(art.loop.scheduler);self.assertIsNone(art.loop.artifact_step())
    art.close();selected.close();shared.close()
+   if saved_fixture:
+    old_boot=boot;old_nursery=nursery;old_procurement=procurement
+    boot=U(1000);runtime=H(9200);now=200
+    nursery=Signed(*wrap(NPOL,dict(scope=mode,boot=UUID(boot).hex,runtime=runtime,source=book.identity,layout=LAYOUT,frameKey=digest(proc['nursery-frame']),nativeKey=digest(proc['nursery-native']),sites=roster,issued=now,expires=9999,review=N_REBIND,priorApproval=digest(old_nursery.raw),priorBoot=UUID(old_boot).hex),worker['nursery-approval']))
+    procurement=Signed(*wrap(PAPP,dict(scope=mode,boot=UUID(boot).hex,source=book.identity,nurseryApproval=digest(nursery.raw),benchKey=digest(proc['procurement-bench']),frameKey=digest(proc['procurement-frame']),issued=now,expires=9999,review=P_REBIND,priorApproval=digest(old_procurement.raw),priorBoot=UUID(old_boot).hex),worker['procurement-approval']))
+    shared,mux,selected,physical,ranks=dependencies();new_ap=approval(False)
+    # New independent native boot and owner cache precede new registry.
+    cp=root/'owner-rebind.cache';coordinator=CorrectedIntegratedWorkerBootstrap(shared,mux,boot,runtime,cp,K(180),explicit=True);coordinator.read_only_step();write_registry(boot)
+    s,t=wrap(STAGE,dict(scope=mode,boot=UUID(boot).hex,policySha=POLICY_PIN,rootPathSha=digest(str(paths.live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=now,expiresTick=now+1200,nativeInstallationProofSha=H(9001)),native['stage']);put(paths.stage/'current.stage',STAGE_FILE,dict(raw=s.hex(),tag=t))
+    c,t=wrap(BOOTSTRAP,dict(scope=mode,boot=UUID(boot).hex,tick=now,callbackTick=2),native['clock']);put(paths.clock/'current.clock',CLOCK_FILE,dict(raw=c.hex(),tag=t))
+    # An unresolved durable native order is fail-closed before any policy
+    # rollover. This malformed pending row is only a detached negative test.
+    db=sqlite3.connect(paths.stock_db);db.execute("INSERT INTO orders(nonce,owner,phase) VALUES(?,?,'PREPARED')",(U(5000),U(6000)));db.commit();db.close()
+    try:
+     with self.assertRaises(ValueError):coordinator.prepare_capture(selected,physical,ranks,paths,keys,new_ap,terrain,providers,cobblemon,policy,create=False)
+     self.assertEqual(selected.db.execute('SELECT raw FROM corrected_nursery_policy').fetchone()[0],old_nursery.raw);self.assertNotIn('CAPTURE_STOCK',mux.sources)
+    finally:
+     db=sqlite3.connect(paths.stock_db);db.execute('DELETE FROM orders WHERE nonce=?',(U(5000),));db.commit();db.close()
+    # Preflight missing actual save region denies without changing previous policy.
+    # Select a real marker-bearing region via independently verified scan.
+    from corrected_capture_nursery_saved import scan
+    saved=scan(paths.live,book,assembly.loop.nursery.survey,roster,{k:'INSTALLED' for k in roster})
+    marker_region=paths.live/json.loads(next(iter(saved.values())))['region'];missing=root/'fixture-removed-region.mca';marker_region.rename(missing)
+    try:
+     with self.assertRaises(ValueError):coordinator.prepare_capture(selected,physical,ranks,paths,keys,new_ap,terrain,providers,cobblemon,policy,create=False)
+     self.assertEqual(selected.db.execute('SELECT raw FROM corrected_nursery_policy').fetchone()[0],old_nursery.raw);self.assertNotIn('CAPTURE_STOCK',mux.sources)
+    finally:missing.rename(marker_region)
+    # The same exact actual saved roster now authorizes read-only REBIND,
+    # not installed/credit until the fresh native loaded palette readback.
+    s,t=wrap(STAGE,dict(scope=mode,boot=UUID(boot).hex,policySha=POLICY_PIN,rootPathSha=digest(str(paths.live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=now,expiresTick=now+1200,nativeInstallationProofSha=H(9001)),native['stage']);put(paths.stage/'current.stage',STAGE_FILE,dict(raw=s.hex(),tag=t))
+    c,t=wrap(BOOTSTRAP,dict(scope=mode,boot=UUID(boot).hex,tick=now,callbackTick=2),native['clock']);put(paths.clock/'current.clock',CLOCK_FILE,dict(raw=c.hex(),tag=t))
+    rebound=coordinator.prepare_capture(selected,physical,ranks,paths,keys,new_ap,terrain,providers,cobblemon,policy,create=False);mux.seal({'CAPTURE_STOCK'});self.assertEqual(rebound.loop.control_step(),1)
+    self.assertEqual(selected.db.execute("SELECT count(*) FROM corrected_nursery_install WHERE state='REBIND'").fetchone()[0],15);self.assertEqual(selected.db.execute('SELECT count(*) FROM corrected_nursery_install_history').fetchone()[0],15);self.assertEqual(rebound.ledger.db.execute('SELECT count(*) FROM corrected_procurement_policy_history').fetchone()[0],1)
+    f=os.environ.get('ORIGINS_NURSERY_REBIND_CONTROL_FIXTURE')
+    if f:Path(f).write_bytes((paths.nursery_control/'current.nursery').read_bytes())
+    site=next(iter(roster));node=book.nodes[site];proof=selected.db.execute('SELECT saved_sha FROM corrected_nursery_rebind WHERE site=?',(site,)).fetchone()[0]
+    body=dict(scope=mode,boot=UUID(boot).hex,runtime=runtime,source=book.identity,layout=LAYOUT,site=site,**roster[site],observed=now,target=list(node['target']),stance=rebound.loop.nursery.survey[site]['stance'],realm=node['realm'],resource=node['resource'])
+    with self.assertRaises(ValueError):rebound.loop.nursery.accept(*wrap(OBSERVED,body,proc['nursery-native']),now)
+    with self.assertRaises(ValueError):rebound.loop.nursery.accept(*wrap(REBOUND,dict(body,savedProofSha=H(9999)),proc['nursery-native']),now)
+    rebound.loop.nursery.accept(*wrap(REBOUND,dict(body,savedProofSha=proof),proc['nursery-native']),now)
+    self.assertEqual(selected.db.execute("SELECT count(*) FROM corrected_nursery_install WHERE state='INSTALLED'").fetchone()[0],1);self.assertEqual(rebound.ledger.db.execute('SELECT count(*) FROM owners').fetchone()[0],0);rebound.close();selected.close();shared.close()
+
 if __name__=='__main__':unittest.main()

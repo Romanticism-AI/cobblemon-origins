@@ -22,7 +22,7 @@ TRUSTED_OVERRIDES=frozenset(('combat','economy','quests','dungeons','progression
 ADDON_NAMESPACES=r'(?:origins_[a-z0-9_]+|stillwing_economy)'
 ADDON_METADATA=frozenset(('origins-frostpine-geometry.json',))
 MARKER='.origins-test-instance.json'
-COBBLEMON={'enableSpawning':False,'playerDamagePokemon':True}
+COBBLEMON={'enableSpawning':False,'playerDamagePokemon':True,'maxPokemonLevel':10}
 REQUIRED_PROPERTIES={
     'level-name':'world-zero',
     'level-type':'origins_zero:void',
@@ -239,8 +239,8 @@ def inspect_instance(root):
     if not seen or seen[:2]!=['vanilla','file/'+PACK] or set(seen)!={'vanilla',*('file/'+n for n in s['packs'])}:
         raise Invalid('Unexpected initial datapack order or set')
     c=strict_json(file_safely(root,'config/cobblemon/main.json').read_text(encoding='utf-8'))
-    if any(c.get(k) is not v for k,v in COBBLEMON.items()):
-        raise Invalid('Cobblemon authored spawn/attack configuration was changed')
+    if any(type(c.get(k)) is not type(v) or c.get(k)!=v for k,v in COBBLEMON.items()):
+        raise Invalid('Cobblemon authored spawn/attack/level cap configuration was changed')
     return s
 
 def accepted_eula(text):

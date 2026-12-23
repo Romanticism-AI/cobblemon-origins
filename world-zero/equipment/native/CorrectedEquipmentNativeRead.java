@@ -62,10 +62,11 @@ public final class CorrectedEquipmentNativeRead implements CorrectedGearCombatVi
  private boolean record(class_3222 actor,Stage33GearSlotProjection.Snapshot snap,CorrectedGearReadControl.Frame frame,class_1799 stack,Stage33GearSlotProjection.Identity id,Map<UUID,Stage33GearSlotProjection.Title> seen){
   var row=frame.rows().get(id.instance());if(row==null||!id.owner().equals(snap.owner())||!id.item().equals(row.item())||id.epoch()!=row.epoch()||id.grade()!=row.grade()||!id.kind().equals(row.kind()))return false;
   class_1799 expected=null;boolean signature="complete_signature_visual".equals(row.appearance());
-  if(signature){if(signatureVisual==null||!CorrectedSignatureTitle.valid(stack))return false;var seat=signatureVisual.seat(world,actor);if(seat!=null)expected=CorrectedSignatureTitle.markNew(seat.expected(id.item(),id.owner(),id.instance(),id.grade(),id.epoch()));else if(!actor.method_5805()){
-    // Actual dead actor may retain only an already verified live exact title;
-    // no new visual proof, current role or title reconstructed while dead.
-    var prior=reads.get(actor.method_5667());var old=prior==null?null:prior.authority().read(id.owner(),id.instance());var r=prior==null?null:prior.frame().rows().get(id.instance());if(old!=null&&r!=null&&r.titleReceipt().equals(row.titleReceipt())&&r.fingerprint().equals(row.fingerprint()))expected=old.issued();
+  if(signature){if(signatureVisual==null||!CorrectedSignatureTitle.valid(stack))return false;var seat=signatureVisual.seat(world,actor);if(seat!=null)expected=CorrectedSignatureTitle.markNew(seat.expected(id.item(),id.owner(),id.instance(),id.grade(),id.epoch()));else {
+    // Custody (not appearance or combat): signed settled exact title fingerprint
+    // and genuine complete title marker suffice for storage/unequip/death.
+    // New equip and signature effects independently require live visual seat.
+    if(CorrectedGearReceipt.hash(row.titleReceipt())&&row.fingerprint().equals(CorrectedGearSlotProjection.fingerprint(stack,world.method_30349())))expected=stack.method_7972();
    }}else if(CorrectedGearTitle.correctedOrdinary(stack)&&CorrectedGearTitle.PLAIN.equals(CorrectedGearTitle.appearance(stack)))expected=CorrectedGearTitle.reconstructPlain(book,id.item(),id.owner(),id.instance(),id.grade(),id.epoch(),quality);
   String fp=CorrectedGearSlotProjection.fingerprint(stack,world.method_30349());return expected!=null&&class_1799.method_7973(expected,stack)&&row.fingerprint().equals(fp)&&seen.putIfAbsent(id.instance(),new Stage33GearSlotProjection.Title(id,expected,row.titleReceipt(),CorrectedGearScope.STAGE))==null;
  }

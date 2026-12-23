@@ -1,0 +1,92 @@
+{
+  "classFieldV3Index": "87d78ac9d819b74379083c36d24c684063bacd7eef004fee2381f38438139d01",
+  "nativeActivation": false,
+  "newPhysicalBeds": 0,
+  "rewardsApproved": false,
+  "schema": "origins/support-bond-field-index/1",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "sites": {
+    "cinderline-west-ash-fan-ekans/bed-01": {
+      "cellWitness": "a5d1f41b72e955ae16d797a2a1d27f26529eeb604407949c716483d5bc74934f",
+      "code": "support_moltres_l3",
+      "level": 3,
+      "policySha": "b1627ba941cdbb066d97f91560209c30845c5b9e2decff8f8b4a3b8bff4a0fab",
+      "realm": "Moltres",
+      "selectedRoot": {
+        "affinity": "normal",
+        "castTicks": 4,
+        "cooldownTicks": 80,
+        "family": "F074",
+        "percent": 85,
+        "range": 11,
+        "role": 5,
+        "skill": "SOUTH_PEBBLE_TAP",
+        "species": "cobblemon:happiny"
+      },
+      "species": "cobblemon:ekans"
+    },
+    "emberthorn-wash-igglybuff/bed-01": {
+      "cellWitness": "cd611d41a170847c35bb3e3105a4eea3550dd998fca58cf26ddc72ceed2d0338",
+      "code": "support_moltres_l1",
+      "level": 1,
+      "policySha": "70d7644228ba434d9b4a30291d5026dbd2b47c196af9173bbe995833be9824cb",
+      "realm": "Moltres",
+      "selectedRoot": {
+        "affinity": "normal",
+        "castTicks": 4,
+        "cooldownTicks": 80,
+        "family": "F074",
+        "percent": 85,
+        "range": 11,
+        "role": 5,
+        "skill": "SOUTH_PEBBLE_TAP",
+        "species": "cobblemon:happiny"
+      },
+      "species": "cobblemon:igglybuff"
+    },
+    "reedlock-fen-floodgate/bed-01": {
+      "cellWitness": "215f76102aa2ffc1522cfec8b7d7a1782356c26ee5d23ab597718d44665c551d",
+      "code": "support_zapdos_l3",
+      "level": 3,
+      "policySha": "37ada51af4714cfc65061d5c3364f877d23cc053b9d4288235cc73fde9172c92",
+      "realm": "Zapdos",
+      "selectedRoot": {
+        "affinity": "grass",
+        "castTicks": 4,
+        "cooldownTicks": 100,
+        "family": "F061",
+        "percent": 88,
+        "range": 6,
+        "role": 6,
+        "skill": "CORRECTED_TURTWIG_RAZOR_LEAF",
+        "species": "cobblemon:turtwig",
+        "width": 1.4
+      },
+      "species": "cobblemon:weedle"
+    },
+    "reedwind-meadows-igglybuff/bed-01": {
+      "cellWitness": "e0884b16aa2852589926758ae31b8c7b07b23c4fa8085cbc3e5283d4e4b5ac45",
+      "code": "support_zapdos_l1",
+      "level": 1,
+      "policySha": "925aac49b698965028bcd7ec045e591c401cb277ebc548bb9494e7b608dd1255",
+      "realm": "Zapdos",
+      "selectedRoot": {
+        "affinity": "grass",
+        "castTicks": 4,
+        "cooldownTicks": 100,
+        "family": "F061",
+        "percent": 88,
+        "range": 6,
+        "role": 6,
+        "skill": "CORRECTED_TURTWIG_RAZOR_LEAF",
+        "species": "cobblemon:turtwig",
+        "width": 1.4
+      },
+      "species": "cobblemon:igglybuff"
+    }
+  }
+}

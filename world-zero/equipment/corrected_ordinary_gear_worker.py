@@ -25,11 +25,11 @@ class CorrectedOrdinaryGearWorker:
   keys=(request_key,title_key,rank_key);need(all(type(k)is bytes and len(k)==32 and any(k)for k in keys)and len(set(keys))==3 and not set(keys)&{journal.key,journal.common._coordinator,*journal.common.keys.values()},'independent ordinary gear request/title/rank keys')
   self.j=journal;self.c=journal.common;self.request,self.title,self.rank=keys;self.workshop=workshop;self.budget=budget;self.playerdata=playerdata
   if playerdata is not None:need(isinstance(playerdata,Path)and playerdata.is_absolute()and playerdata.resolve()==playerdata and playerdata.name=="playerdata" and playerdata.is_dir(),"exact native primary directory")
-  self.materials={};self.requests={};self.freeze={};self.expired={}
+  self.materials={};self.requests={};self.freeze={};self.expired={};self.signature_move=None
   with journal.txn():journal.db.execute("CREATE TABLE IF NOT EXISTS ordinary_gear_material_request_v1(nonce TEXT PRIMARY KEY,plan BLOB NOT NULL,material BLOB NOT NULL)")
  def _native(self,raw,seal):
   need(type(raw)is bytes and type(seal)is bytes and len(seal)==32 and compare_digest(seal,digest(self.request,REQUEST+raw,'sha256')),'exact native ordinary request signature')
-  g=parse_plan(raw);self.j._scope(g);need(g.body['loadedVisualProfile']=='none' and g.body['appearance'] in ('plain','title_move') ,'ordinary PLAIN only');return g
+  g=parse_plan(raw);self.j._scope(g);need(g.body['loadedVisualProfile']=='none' and g.body['appearance'] in ('plain','title_move') or self.signature_move is not None and self.signature_move.authorized_move(g),'ordinary PLAIN or separately reviewed exact signature move only');return g
  def _lane_tag(self,p):return digest(self.c.keys[p.lane],DOMAIN+b'PLAN\0'+canonical(p.body()),'sha256')
  def reserve(self,raw,seal,now,*,materials=None):
   g=self._native(raw,seal);p=g.owner_plan;need(tick(now)and p.observed<=now<=p.expires,'exact saved request window')
@@ -81,7 +81,7 @@ class CorrectedOrdinaryGearWorker:
   proof=sign_current_title(self.j,raw,self.title,now)if p.lane=='GEAR' else sign_earned_rank(self.j,self.workshop,raw,self.rank,now)
   permit=self.c.start(p,self._lane_tag(p),now);return Reserved(p,permit,proof)
  def commit(self,raw,seal,frame_raw=None,frame_tag=None):
-  r=parse_receipt(raw,seal,self.j.key);p=r.plan.owner_plan;need(r.plan.body['loadedVisualProfile']=='none' ,'ordinary PLAIN receipt only')
+  r=parse_receipt(raw,seal,self.j.key);p=r.plan.owner_plan;need(r.plan.body['loadedVisualProfile']=='none' or self.signature_move is not None and self.signature_move.authorized_move(r.plan),'ordinary PLAIN or exact previously authorized signature move receipt only')
   if p.lane=='GEAR_CRAFT' and self.budget is not None:
    d=parse_frame_debit(frame_raw,frame_tag,self.j.key,r,self.j.frame_recipes);old=self.j.db.execute('SELECT plan,material FROM ordinary_gear_material_request_v1 WHERE nonce=?',(p.nonce,)).fetchone();need(old is not None and old[0]==r.plan.raw,'durable exact native material request');m=json.loads(old[1]);need(canonical(m)==old[1],'changed durable native material request')
    need(m is not None and all(d[k]==v for k,v in m.items()),'native saved grade debit differs from exact authorized material request')

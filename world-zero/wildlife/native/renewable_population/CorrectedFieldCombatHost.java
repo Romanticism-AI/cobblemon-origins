@@ -65,30 +65,39 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   final Pending pending;Phase phase=Phase.PREPARED;long inserted=-1,preparedAt;String boundSha,lastHitSha,terminal;int ordinal;Ticket ticket;Hp last;WriteFrame frame;boolean flushed,insertionAttempted,provoked;long lastFlushTick=-1;int lethalReceiptTick=-1;WriteFrame settledClassFrame;
   Encounter(Pending p,long now){pending=p;preparedAt=now;}
  }
- private static final Map<MinecraftServer,CorrectedFieldCombatHost> ACTIVE=new IdentityHashMap<>();private static boolean hooks,poisoned;
+ private static final Map<MinecraftServer,CorrectedFieldCombatHost> ACTIVE=new IdentityHashMap<>();
+ private static final Map<MinecraftServer,Map<String,CorrectedFieldCombatHost>> MULTI=new IdentityHashMap<>();
+ private static List<CorrectedFieldCombatHost> all(MinecraftServer s){var one=ACTIVE.get(s);if(one!=null)return List.of(one);var m=MULTI.get(s);return m==null?List.of():List.copyOf(m.values());}
+ private static CorrectedFieldCombatHost byActor(MinecraftServer s,class_3222 p){CorrectedFieldCombatHost out=null;for(var h:all(s))if(h.encounter!=null&&h.encounter.pending.actor().method_5667().equals(p.method_5667())){if(out!=null)return null;out=h;}return out;}
+ private static CorrectedFieldCombatHost byTarget(MinecraftServer s,PokemonEntity e){CorrectedFieldCombatHost out=null;for(var h:all(s))if(h.encounter!=null&&h.encounter.pending.target()==e){if(out!=null)return null;out=h;}return out;}
+ private boolean registered(){var m=MULTI.get(server);return v3==null?ACTIVE.get(server)==this:m!=null&&m.get(site.slot())==this;}
+ private static boolean hooks,poisoned;
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final CorrectedOrdinarySiteCatalog.Site site;private final CorrectedOrdinarySiteCatalog catalog;
- private final Woodland43NativeDeploymentPrerequisite.Permit runtimePermit;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final Worker worker;private final Keys keys;private final Field transport;private final boolean classMode;private final CorrectedFieldRetaliation.Permit defensive;private String domain(String old){return domain(classMode,old);}private String policy(){return classMode?CLASS_POLICY:POLICY;}private String mode(){return classMode?CLASS_MODE:MODE;}
+ private final Woodland43NativeDeploymentPrerequisite.Permit runtimePermit;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final Worker worker;private final Keys keys;private final Field transport;private final boolean classMode;private final CorrectedFieldRetaliation.Permit defensive;private final CorrectedClassFieldV3Catalog.SiteReview v3;private String domain(String old){return v3==null?domain(classMode,old):domain(true,old).replace("-V2","-V3");}private String policy(){return v3!=null?v3.policy():classMode?CLASS_POLICY:POLICY;}private String mode(){return v3!=null?CorrectedClassFieldV3Catalog.MODE:classMode?CLASS_MODE:MODE;}
  private Encounter encounter;private PokemonEntity loading;private boolean saw,duplicate,closed;
- private CorrectedFieldCombatHost(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog c,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness cw,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,Field f,boolean classMode,CorrectedFieldRetaliation.Permit defensive){this.classMode=classMode;this.defensive=defensive;server=s;world=w;scope=sc;catalog=c;site=c.site(SLOT);runtimePermit=p;code=cw;this.jar=jar;this.worker=worker;this.keys=keys;transport=f;}
+ private CorrectedFieldCombatHost(MinecraftServer s,class_3218 w,CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog c,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness cw,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,Field f,boolean classMode,CorrectedFieldRetaliation.Permit defensive,CorrectedClassFieldV3Catalog.SiteReview v3){this.classMode=classMode;this.defensive=defensive;this.v3=v3;server=s;world=w;scope=sc;catalog=c;site=v3==null?c.site(SLOT):v3.site();runtimePermit=p;code=cw;this.jar=jar;this.worker=worker;this.keys=keys;transport=f;}
  public static boolean transformed(){return CorrectedFieldLootFence.transformed()&&DamageMounted.class.isAssignableFrom(PokemonEntity.class)&&BattleMounted.class.isAssignableFrom(ChallengeHandler.class)&&SaveMounted.class.isAssignableFrom(class_3218.class);}
  public static synchronized CorrectedFieldCombatHost candidateOnly(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys){
-  return candidate(explicit,false,s,w,catalog,p,code,jar,worker,keys,null);
+  return candidate(explicit,false,s,w,catalog,p,code,jar,worker,keys,null,null);
  }
  public static synchronized CorrectedFieldCombatHost classCandidateOnly(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys){
-  return candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,null);
+  return candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,null,null);
  }
  public static synchronized CorrectedFieldCombatHost defensiveClassCandidateOnly(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,CorrectedFieldRetaliation.Permit defensive){
-  return defensive==null?null:candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,defensive);
+  return defensive==null?null:candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,defensive,null);
  }
- private static CorrectedFieldCombatHost candidate(boolean explicit,boolean classMode,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,CorrectedFieldRetaliation.Permit defensive){
-  if(!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||catalog.site(SLOT)==null||p==null||code==null||jar==null||worker==null||keys==null||!keys.valid()||!transformed()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedFieldCombatHost.class)||!code.matchesActualClassOrigin(CorrectedFieldLootFence.class)||!jar.matchesLoaded(catalog)||poisoned||ACTIVE.containsKey(s))return null;
-  try{var sc=CorrectedOriginScope.from(p.scope());if(defensive!=null&&(!classMode||!code.matchesActualClassOrigin(CorrectedFieldRetaliation.class)||!defensive.current(sc,p.boot(),p.candidateRuntimeSha(),w.method_8510())))return null;var site=catalog.site(SLOT);if(sc==null||!site.species().equals("cobblemon:swinub")||site.level()!=3||!site.family().equals("F028")||!site.witness().equals("dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6")||!worker.current(sc,classMode?CLASS_POLICY:POLICY,CURVE,w.method_8510()))return null;
+ public static synchronized CorrectedFieldCombatHost multiClassCandidateOnly(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,CorrectedClassFieldV3Catalog.SiteReview review){
+  return review==null?null:candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,null,review);
+ }
+ private static CorrectedFieldCombatHost candidate(boolean explicit,boolean classMode,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,CorrectedFieldRetaliation.Permit defensive,CorrectedClassFieldV3Catalog.SiteReview v3){
+  if(!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||catalog.site(SLOT)==null||p==null||code==null||jar==null||worker==null||keys==null||!keys.valid()||!transformed()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedFieldCombatHost.class)||!code.matchesActualClassOrigin(CorrectedFieldLootFence.class)||!jar.matchesLoaded(catalog)||poisoned||ACTIVE.containsKey(s)||v3==null&&MULTI.containsKey(s)||v3!=null&&(!v3.exact(catalog)||!code.matchesActualClassOrigin(CorrectedClassFieldV3Catalog.class)||MULTI.getOrDefault(s,Map.of()).containsKey(v3.slot())))return null;
+  try{var sc=CorrectedOriginScope.from(p.scope());if(defensive!=null&&(!classMode||!code.matchesActualClassOrigin(CorrectedFieldRetaliation.class)||!defensive.current(sc,p.boot(),p.candidateRuntimeSha(),w.method_8510())))return null;var site=v3==null?catalog.site(SLOT):v3.site();if(sc==null||v3==null&&(!site.species().equals("cobblemon:swinub")||site.level()!=3||!site.family().equals("F028")||!site.witness().equals("dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6"))||!worker.current(sc,v3!=null?v3.policy():classMode?CLASS_POLICY:POLICY,CURVE,w.method_8510()))return null;
    var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
-   if(!hooks){poisoned=true;ServerEntityEvents.ENTITY_LOAD.register((e,q)->{var x=ACTIVE.get(q.method_8503());if(x!=null&&q==x.world&&e==x.loading){if(x.saw)x.duplicate=true;else x.saw=true;}});ServerTickEvents.END_WORLD_TICK.register(q->{var x=ACTIVE.get(q.method_8503());if(x!=null&&q==x.world)x.tick();});ServerLifecycleEvents.SERVER_STOPPING.register(server->{var x=ACTIVE.get(server);if(x!=null)x.close();});hooks=true;poisoned=false;}
-   var h=new CorrectedFieldCombatHost(s,w,sc,catalog,p,code,jar,worker,keys,f,classMode,defensive);ACTIVE.put(s,h);return h;
+   if(!hooks){poisoned=true;ServerEntityEvents.ENTITY_LOAD.register((e,q)->{for(var x:all(q.method_8503()))if(q==x.world&&e==x.loading){if(x.saw)x.duplicate=true;else x.saw=true;}});ServerTickEvents.END_WORLD_TICK.register(q->{for(var x:all(q.method_8503()))if(q==x.world)x.tick();});ServerLifecycleEvents.SERVER_STOPPING.register(server->{for(var x:all(server))x.close();});hooks=true;poisoned=false;}
+   var h=new CorrectedFieldCombatHost(s,w,sc,catalog,p,code,jar,worker,keys,f,classMode,defensive,v3);if(v3==null)ACTIVE.put(s,h);else MULTI.computeIfAbsent(s,ignored->new HashMap<>()).put(v3.slot(),h);return h;
   }catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}
  }
- private boolean current(long now){return !closed&&ACTIVE.get(server)==this&&transformed()&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==now&&code.matches(runtimePermit)&&jar.matchesLoaded(catalog)&&worker.current(scope,policy(),CURVE,now)&&(defensive==null||defensive.current(scope,runtimePermit.boot(),runtimePermit.candidateRuntimeSha(),now));}
+ private boolean current(long now){return !closed&&registered()&&transformed()&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==now&&code.matches(runtimePermit)&&jar.matchesLoaded(catalog)&&worker.current(scope,policy(),CURVE,now)&&(defensive==null||defensive.current(scope,runtimePermit.boot(),runtimePermit.candidateRuntimeSha(),now));}
  private static String hex(UUID id){return FiftyRegionalAdmission.hex(id);}
  private static String sha(Signed x)throws GeneralSecurityException{return CorrectedOrdinarySiteCatalog.sha(x.raw());}
  static byte[] canonicalField(String domain,Map<String,Object> doc){return CorrectedCaptureBallFingerprint.canonical(new GsonBuilder().serializeNulls().create().toJsonTree(List.of(domain,doc))).getBytes(java.nio.charset.StandardCharsets.US_ASCII);}
@@ -98,14 +107,14 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   if(s==null||s.raw().length<1||s.raw().length>32768||s.tag().length!=32||!MessageDigest.isEqual(s.tag(),ModeCaptureSpawnProof.mac(key,s.raw())))return null;var a=JsonParser.parseString(new String(s.raw(),java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonArray();return a.size()==2&&domain.equals(a.get(0).getAsString())?a.get(1).getAsJsonObject():null;
  }
  private Map<String,Object> base(long gen,class_3222 a,class_7822 session,ActorGate profile,PokemonEntity e,Pokemon mon){
-  var m=new TreeMap<String,Object>();m.put("scope",scope.fields());m.put("mode",mode());m.put("policy",policy());m.put("slot",SLOT);m.put("generation",gen);if(classMode)m.put("encounterBoot",hex(runtimePermit.boot()));m.put("actor",hex(a.method_5667()));m.put("session",hex(session.comp_1085()));m.put("lead",hex(profile.lead()));m.put("entity",hex(e.method_5667()));m.put("pokemon",hex(mon.getUuid()));return m;
+  var m=new TreeMap<String,Object>();m.put("scope",scope.fields());m.put("mode",mode());m.put("policy",policy());m.put("slot",site.slot());m.put("generation",gen);if(classMode)m.put("encounterBoot",hex(runtimePermit.boot()));m.put("actor",hex(a.method_5667()));m.put("session",hex(session.comp_1085()));m.put("lead",hex(profile.lead()));m.put("entity",hex(e.method_5667()));m.put("pokemon",hex(mon.getUuid()));return m;
  }
  private Map<String,Object> base(Encounter x){var p=x.pending;return base(p.generation(),p.actor(),p.session(),p.profile(),p.target(),p.pokemon());}
- private boolean gate(ActorGate g){return g!=null&&(classMode?g.classRole()>=1&&g.classRole()<=4:g.classRole()==0)&&FiftyRegionalAdmission.real(g.lead())&&g.characterLevel()>=3&&g.characterLevel()<=10&&Set.of(0,3,6,10).contains(g.regionalMilestoneLevel())&&FiftyRegionalAdmission.digest(g.profileSha())&&FiftyRegionalAdmission.digest(g.authSha())&&FiftyRegionalAdmission.digest(g.regionalSha())&&new HashSet<>(List.of(g.profileSha(),g.authSha(),g.regionalSha())).size()==3;}
+ private boolean gate(ActorGate g){return g!=null&&(classMode?g.classRole()>=1&&g.classRole()<=4:g.classRole()==0)&&FiftyRegionalAdmission.real(g.lead())&&g.characterLevel()>=(v3==null?3:site.level())&&g.characterLevel()<=10&&g.regionalMilestoneLevel()>=site.regionalFloor()&&Set.of(0,3,6,10).contains(g.regionalMilestoneLevel())&&FiftyRegionalAdmission.digest(g.profileSha())&&FiftyRegionalAdmission.digest(g.authSha())&&FiftyRegionalAdmission.digest(g.regionalSha())&&new HashSet<>(List.of(g.profileSha(),g.authSha(),g.regionalSha())).size()==3;}
  private boolean actor(Pending p,long now,boolean observer)throws ReflectiveOperationException{
   var a=p.actor();var g=worker.actor(scope,site,a,now);if(!gate(g)||!g.lead().equals(p.profile().lead())||g.characterLevel()!=p.profile().characterLevel()||g.regionalMilestoneLevel()!=p.profile().regionalMilestoneLevel()||a.field_13987!=p.handler()||a.method_45163()!=p.session()||transport.get(p.handler())!=p.channel()||!FiftyRegionalAdmission.actor(server,world,a,p.session(),p.channel())||!worker.stillActor(scope,site,a,p.profile(),g,now))return false;
   var party=Cobblemon.INSTANCE.getStorage().getParty(a);var root=party==null?null:party.get(g.lead());if(root==null||!a.method_5667().equals(party.getPlayerUUID())||!a.method_5667().equals(root.getOwnerUUID())||root.isBattleClone()||root.getCurrentHealth()<=0||root.getSpecies()==null||!classMode&&!"cobblemon:duskull".equals(root.getSpecies().getResourceIdentifier().toString())||PokemonSpecies.getByIdentifier(root.getSpecies().getResourceIdentifier())!=root.getSpecies()||root.getPreEvolution()!=null||root.getForm()!=root.getSpecies().getStandardForm())return false;
-  if(observer)return Math.abs(a.method_23317()-site.ox()-.5)<=1.25&&Math.abs(a.method_23318()-site.oy())<=.5&&Math.abs(a.method_23321()-site.oz()-.5)<=1.25;
+  if(observer)return observerNear(a);
   return Math.abs(a.method_23317()-site.bx()-.5)<=16&&Math.abs(a.method_23318()-site.by())<=8&&Math.abs(a.method_23321()-site.bz()-.5)<=16;
  }
  private boolean raw(){for(int x=(site.bx()-8)>>4;x<=(site.bx()+8)>>4;x++)for(int z=(site.bz()-8)>>4;z<=(site.bz()+8)>>4;z++)if(!world.method_8398().method_12123(x,z))return false;
@@ -121,10 +130,13 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   var nearby=new class_238(site.bx()-8,site.by()-8,site.bz()-8,site.bx()+9,site.by()+9,site.bz()+9);return world.method_8333(e,nearby,q->q instanceof PokemonEntity&&q.method_5805()).isEmpty()&&unique(p,inserted);
  }
  private boolean unique(Pending p,boolean present){int count=0,seen=0;for(var w:server.method_3738())for(var e:w.method_27909()){if(++count>8192)return false;if(e==p.target()){if(!present||++seen>1)return false;continue;}if(e.method_5667().equals(p.target().method_5667())||e.method_5667().equals(p.pokemon().getUuid()))return false;if(e instanceof PokemonEntity pe&&pe.getPokemon()!=null&&(pe.getPokemon().getUuid().equals(p.target().method_5667())||pe.getPokemon().getUuid().equals(p.pokemon().getUuid())))return false;}return seen==(present?1:0);}
+ static boolean observerWithin(CorrectedOrdinarySiteCatalog.Site site,double x,double y,double z){return site!=null&&Double.isFinite(x)&&Double.isFinite(y)&&Double.isFinite(z)&&Math.abs(x-site.ox()-.5)<=1.25&&Math.abs(y-site.oy())<=.5&&Math.abs(z-site.oz()-.5)<=1.25;}
+ private boolean observerNear(class_3222 a){return a!=null&&a.method_37908()==world&&observerWithin(site,a.method_23317(),a.method_23318(),a.method_23321());}
  public static boolean enter(MinecraftServer s,class_3218 w,class_3222 actor,NativeFieldEntryWitness original,int t){
-  if(s==null||w==null||actor==null||original==null||!s.method_18854()||s.method_3780()!=t)return false;var h=ACTIVE.get(s);
-  if(h==null||h.classMode!=original.classMode()||w!=h.world||!original.consume(s,w,actor,t))return false;long now=w.method_8510();var g=h.worker.nextGeneration(now);
-  return g!=null&&h.prepare(g,actor,original.specimen());
+  if(s==null||w==null||actor==null||original==null||!s.method_18854()||s.method_3780()!=t)return false;CorrectedFieldCombatHost selected=null;
+  for(var h:all(s)){if(h.encounter!=null&&h.encounter.pending.actor().method_5667().equals(actor.method_5667()))return false;if(h.world==w&&h.classMode==original.classMode()&&h.observerNear(actor)){if(selected!=null)return false;selected=h;}}
+  if(selected==null||selected.encounter!=null||!original.consume(s,w,actor,t))return false;long now=w.method_8510();var g=selected.worker.nextGeneration(now);
+  return g!=null&&selected.prepare(g,actor,original.specimen());
  }
  private boolean prepare(long generation,class_3222 actor,UUID selected){
   if(actor==null||!server.method_18854()||encounter!=null)return false;long now=world.method_8510();
@@ -182,8 +194,8 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
  }
  public record ProfileRoom(boolean retained,Object identity){}
  public static ProfileRoom profileRoom(MinecraftServer s,class_3222 p,int tick){
-  if(s==null||p==null||!s.method_18854()||s.method_3780()!=tick)return new ProfileRoom(true,null);var h=ACTIVE.get(s);if(h==null||h.encounter==null)return new ProfileRoom(false,null);var x=h.encounter;var a=x.pending;
-  if(a.actor()!=p||x.boundSha==null)return new ProfileRoom(false,null);
+  if(s==null||p==null||!s.method_18854()||s.method_3780()!=tick)return new ProfileRoom(true,null);var h=byActor(s,p);if(h==null){return new ProfileRoom(all(s).stream().anyMatch(x->x.encounter!=null&&x.encounter.pending.actor().method_5667().equals(p.method_5667())),null);}if(h.encounter==null)return new ProfileRoom(false,null);var x=h.encounter;var a=x.pending;
+  if(a.actor()!=p)return new ProfileRoom(true,null);if(x.boundSha==null)return new ProfileRoom(false,null);
   try{if(!h.current(h.world.method_8510())||x.phase==Phase.QUARANTINED||p.field_13987!=a.handler()||p.method_45163()!=a.session()||h.transport.get(a.handler())!=a.channel()||!FiftyRegionalAdmission.actor(s,h.world,p,a.session(),a.channel())||!(h.shape(a,true,true)&&x.phase!=Phase.TERMINAL||h.lethalRoom(x,tick))||Math.abs(p.method_23317()-h.site.bx()-.5)>16||Math.abs(p.method_23318()-h.site.by())>8||Math.abs(p.method_23321()-h.site.bz()-.5)>16)return new ProfileRoom(true,null);
    return new ProfileRoom(true,x);
   }catch(ReflectiveOperationException|RuntimeException|LinkageError refused){return new ProfileRoom(true,null);}
@@ -193,39 +205,39 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   * call or target permission, avoiding circular unified profile/room assembly. */
  public static RoomGeometry profileGeometry(MinecraftServer s,class_3222 actor,int tick){
   var identity=profileRoom(s,actor,tick);if(identity==null||!identity.retained()||identity.identity()==null)return null;
-  var h=ACTIVE.get(s);if(h==null||h.encounter!=identity.identity())return null;
+  var h=byActor(s,actor);if(h==null||h.encounter!=identity.identity())return null;
   return new RoomGeometry(identity.identity(),h.site.bx()-16,h.site.by()-8,h.site.bz()-16,h.site.bx()+17,h.site.by()+9,h.site.bz()+17);
  }
- public static RoomGeometry room(MinecraftServer s,class_3222 actor,int t){if(s==null||actor==null||!s.method_18854()||s.method_3780()!=t)return null;var h=ACTIVE.get(s);if(h==null||h.encounter==null)return null;var x=h.encounter;
+ public static RoomGeometry room(MinecraftServer s,class_3222 actor,int t){if(s==null||actor==null||!s.method_18854()||s.method_3780()!=t)return null;var h=byActor(s,actor);if(h==null||h.encounter==null)return null;var x=h.encounter;
   try{if(!h.current(h.world.method_8510())||x.pending.actor()!=actor||x.boundSha==null||x.phase==Phase.QUARANTINED||!(h.shape(x.pending,true,true)&&x.phase!=Phase.TERMINAL||h.lethalRoom(x,t))||!h.actor(x.pending,h.world.method_8510(),false))return null;return new RoomGeometry(x,h.site.bx()-16,h.site.by()-8,h.site.bz()-16,h.site.bx()+17,h.site.by()+9,h.site.bz()+17);}catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}}
  public static PokemonEntity controlled(MinecraftServer s,class_3222 actor,PokemonEntity e,int t){
-  if(s==null||actor==null||e==null||!s.method_18854()||s.method_3780()!=t)return null;var h=ACTIVE.get(s);
+  if(s==null||actor==null||e==null||!s.method_18854()||s.method_3780()!=t)return null;var h=byTarget(s,e);
   if(h==null||h.encounter==null)return null;var x=h.encounter;long now=h.world.method_8510();
   try{if(!h.current(now)||x.phase!=Phase.ACTIVE||x.ticket==null||now<x.ticket.issued()||now>x.ticket.expires()||x.pending.actor()!=actor||x.pending.target()!=e||!h.actor(x.pending,now,false)||!h.shape(x.pending,true,true)||Math.abs(e.method_23317()-h.site.bx()-.5)>8||Math.abs(e.method_23318()-h.site.by())>4||Math.abs(e.method_23321()-h.site.bz()-.5)>8||!Objects.equals(x.last,hp(x.pending)))return null;return e;}catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return null;}
  }
  /** Same original successful class receipt, surviving target only, read-only
   * for already accepted post-contact effects. Never a damage permit. */
  public static boolean observedClassTarget(MinecraftServer s,class_3222 actor,PokemonEntity target,int t){
-  if(s==null||actor==null||target==null||!s.method_18854()||s.method_3780()!=t)return false;var h=ACTIVE.get(s);if(h==null||!h.classMode||h.encounter==null)return false;var x=h.encounter;var f=x.settledClassFrame;
+  if(s==null||actor==null||target==null||!s.method_18854()||s.method_3780()!=t)return false;var h=byTarget(s,target);if(h==null||!h.classMode||h.encounter==null)return false;var x=h.encounter;var f=x.settledClassFrame;
   return x.phase==Phase.WAIT_TICKET&&f!=null&&f.classAction!=null&&f.classAction.actor()==actor&&f.classAction.target()==target&&f.accepted&&f.before!=null&&f.after!=null&&Float.intBitsToFloat(f.after.field())>0&&Float.intBitsToFloat(f.after.field())<Float.intBitsToFloat(f.before.field())&&h.shape(x.pending,true,true)&&retainedClass(new Permit(h,f),f.classAction);
  }
  public static boolean classEffectTarget(MinecraftServer s,class_3222 actor,PokemonEntity target,int t){
-  if(s==null||actor==null||target==null||!s.method_18854()||s.method_3780()!=t)return false;var h=ACTIVE.get(s);if(h==null||!h.classMode||h.encounter==null)return false;var x=h.encounter;long now=h.world.method_8510();
+  if(s==null||actor==null||target==null||!s.method_18854()||s.method_3780()!=t)return false;var h=byTarget(s,target);if(h==null||!h.classMode||h.encounter==null)return false;var x=h.encounter;long now=h.world.method_8510();
   try{return (x.phase==Phase.WAIT_TICKET||x.phase==Phase.ACTIVE)&&x.boundSha!=null&&x.lastHitSha!=null&&x.pending.actor()==actor&&x.pending.target()==target&&h.current(now)&&h.actor(x.pending,now,false)&&h.shape(x.pending,true,true)&&Objects.equals(x.last,hp(x.pending))&&Math.abs(target.method_23317()-h.site.bx()-.5)<=8&&Math.abs(target.method_23318()-h.site.by())<=4&&Math.abs(target.method_23321()-h.site.bz()-.5)<=8;}catch(ReflectiveOperationException|RuntimeException|LinkageError denied){return false;}
  }
  /** Admission must leave enough of the saved-clock permit for the whole native cast. */
  public static boolean availableFor(MinecraftServer s,class_3222 actor,PokemonEntity e,int tick,int duration){
-  if(duration<1||duration>40||controlled(s,actor,e,tick)!=e)return false;var h=ACTIVE.get(s);return h.encounter.ticket.expires()-h.world.method_8510()>=duration;
+  if(duration<1||duration>40||controlled(s,actor,e,tick)!=e)return false;var h=byTarget(s,e);return h!=null&&h.encounter.ticket.expires()-h.world.method_8510()>=duration;
  }
  public static Permit reserve(MinecraftServer s,class_3222 actor,PokemonEntity e,class_1282 source,float amount,NativeFieldActionWitness witness,int tick){
   if(controlled(s,actor,e,tick)!=e||witness==null||!witness.current(s,(class_3218)actor.method_37908(),actor,e,amount,tick)||source==null||source.method_5526()!=actor||source.method_5529()!=actor||!source.method_49708(class_8111.field_42320)||!Float.isFinite(amount)||amount<=0)return null;
-  var h=ACTIVE.get(s);var x=h.encounter;if(h.classMode||x.frame!=null||!witness.specimen().equals(x.pending.profile().lead())||witness.level()!=x.pending.profile().characterLevel()||!CURVE.equals(witness.curve()))return null;
+  var h=byTarget(s,e);var x=h.encounter;if(h.classMode||x.frame!=null||!witness.specimen().equals(x.pending.profile().lead())||witness.level()!=x.pending.profile().characterLevel()||!CURVE.equals(witness.curve()))return null;
   var f=new WriteFrame(x,x.ticket,witness,null,source,amount,hp(x.pending),tick);x.frame=f;return new Permit(h,f);
  }
  public static boolean retained(Permit p,int tick){if(p==null)return false;var h=p.host;var f=p.frame;var x=f.encounter;return h.encounter==x&&x.frame==f&&f.writeTick==tick&&x.phase==Phase.ACTIVE&&x.ticket==f.ticket&&h.current(h.world.method_8510())&&(f.classAction!=null?f.classAction.retainedDispatch(h.server,h.world,tick):f.witness.current(h.server,h.world,x.pending.actor(),x.pending.target(),f.amount,tick));}
  public static Permit reserveClass(MinecraftServer s,class_3222 actor,ClassFieldAction original){
   if(s==null||actor==null||original==null||original.actor()!=actor||!(actor.method_37908() instanceof class_3218 w)||controlled(s,actor,original.target(),original.tick())!=original.target()||!original.current(s,w,original.tick()))return null;
-  var h=ACTIVE.get(s);var x=h.encounter;var src=original.source();float amount=original.amount();double exact=original.nominalMilliDamage()/1000.0;float expected=(float)exact;if(expected>exact)expected=Math.nextDown(expected);
+  var h=byTarget(s,original.target());var x=h.encounter;var src=original.source();float amount=original.amount();double exact=original.nominalMilliDamage()/1000.0;float expected=(float)exact;if(expected>exact)expected=Math.nextDown(expected);
   if(!h.classMode||x.frame!=null||x.pending.profile().classRole()!=original.role()||original.baseMilliB()!=1000+125*(x.pending.profile().characterLevel()-1)||original.gearPowerBps()<0||original.gearPowerBps()>1200||src==null||src.method_5526()!=actor||src.method_5529()!=actor||!src.method_49708(class_8111.field_42320)||!Float.isFinite(amount)||amount<=0||amount!=expected)return null;
   var f=new WriteFrame(x,x.ticket,null,original,src,amount,hp(x.pending),original.tick());x.frame=f;return new Permit(h,f);
  }
@@ -243,12 +255,12 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
  }
  /** Called at real PokemonEntity.damage HEAD. Marker-only orphans fail closed even if the field host isn't mounted. */
  public static boolean allowDamage(PokemonEntity e,class_1282 source,float amount){
-  if(e==null||!e.method_5752().contains(MARKER))return true;if(!(e.method_37908() instanceof class_3218 w))return false;var s=w.method_8503();var h=ACTIVE.get(s);if(h==null||h.encounter==null||!s.method_18854())return false;
+  if(e==null||!e.method_5752().contains(MARKER))return true;if(!(e.method_37908() instanceof class_3218 w))return false;var s=w.method_8503();var h=byTarget(s,e);if(h==null||h.encounter==null||!s.method_18854())return false;
   var x=h.encounter;var f=x.frame;int tick=s.method_3780();if(f==null||f.entered||f.returned||f.source!=source||f.amount!=amount||x.pending.target()!=e||!retained(new Permit(h,f),tick)||!Objects.equals(f.before,hp(x.pending)))return false;
   f.entered=true;return true;
  }
  public static void damageReturned(PokemonEntity e,class_1282 source,float amount,boolean accepted){
-  if(e==null||!e.method_5752().contains(MARKER)||!(e.method_37908() instanceof class_3218 w))return;var h=ACTIVE.get(w.method_8503());if(h==null||h.encounter==null)return;
+  if(e==null||!e.method_5752().contains(MARKER)||!(e.method_37908() instanceof class_3218 w))return;var h=byTarget(w.method_8503(),e);if(h==null||h.encounter==null)return;
   var x=h.encounter;var f=x.frame;if(f==null||!f.entered||f.returned||f.source!=source||f.amount!=amount||x.pending.target()!=e)return;f.after=hp(x.pending);f.accepted=accepted;f.returned=true;
  }
  public static boolean settle(Permit p,NativeFieldActionWitness.FieldProof evidence,boolean accepted,int tick){
@@ -264,12 +276,14 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   * required before the first native defensive melee. */
  public static boolean allowMelee(PokemonEntity original,class_1297 target){
   if(original==null||!original.method_5752().contains(MARKER))return true;if(!(original.method_37908() instanceof class_3218 w)||!(target instanceof class_3222 actor)||!CorrectedFieldRetaliation.originalStockMelee())return false;
-  var s=w.method_8503();var h=ACTIVE.get(s);if(h==null||!h.classMode||h.defensive==null||h.encounter==null||!s.method_18854())return false;var x=h.encounter;int t=s.method_3780();long now=w.method_8510();
+  var s=w.method_8503();var h=byTarget(s,original);if(h==null||!h.classMode||h.defensive==null||h.encounter==null||!s.method_18854())return false;var x=h.encounter;int t=s.method_3780();long now=w.method_8510();
   return x.provoked&&x.lastHitSha!=null&&x.pending.actor()==actor&&x.pending.target()==original&&CorrectedFieldRetaliation.current(original)&&classEffectTarget(s,actor,original,t)&&h.worker.durableHit(x.pending.generation(),x.boundSha,x.lastHitSha,now)&&original.method_18868().method_18904(class_4140.field_22355).orElse(null)==actor;
  }
  public static boolean blockBattle(BattleChallengePacket packet,MinecraftServer s,class_3222 a){if(packet==null||s==null||a==null||!s.method_18854())return false;var e=a.method_37908().method_8469(packet.getTargetedEntityId());return e instanceof PokemonEntity p&&p.method_5752().contains(MARKER);}
  public static void flushed(class_3218 w,boolean flush,boolean disabled){
-  if(w==null||!flush||disabled||!nativeFlushPath())return;var h=ACTIVE.get(w.method_8503());if(h==null||h.world!=w||h.encounter==null||!h.server.method_18854())return;var x=h.encounter;long now=w.method_8510();
+  if(w==null||!flush||disabled||!nativeFlushPath())return;for(var h:all(w.method_8503()))if(h.world==w&&h.encounter!=null&&h.server.method_18854())flushOne(h,w);
+ }
+ private static void flushOne(CorrectedFieldCombatHost h,class_3218 w){var x=h.encounter;long now=w.method_8510();
   try{if(!h.current(now)||x.lastFlushTick==now||x.terminal==null||!h.unique(x.pending,false))return;
    boolean unstarted="UNSTARTED".equals(x.terminal);if(unstarted?(x.insertionAttempted||x.inserted>=0||x.boundSha!=null||x.lastHitSha!=null||x.ordinal!=0):!x.pending.target().method_31481())return;
    var durable=h.worker.durableTerminal(x.pending.generation(),x.terminal,now);
@@ -280,5 +294,5 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   }catch(GeneralSecurityException|RuntimeException|LinkageError ignored){}
  }
  private static boolean nativeFlushPath(){return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(s->{var f=s.limit(24).toList();for(int i=0;i<f.size();i++)if(f.get(i).getDeclaringClass()==class_3218.class&&f.get(i).getMethodName().equals("method_14176")&&f.get(i).getDescriptor().equals("(Lnet/minecraft/class_3536;ZZ)V"))return i+1<f.size()&&f.get(i+1).getDeclaringClass()==MinecraftServer.class&&f.get(i+1).getMethodName().equals("method_3723")&&f.get(i+1).getDescriptor().equals("(ZZZ)Z");return false;});}
- @Override public void close(){if(server.method_18854()){closed=true;ACTIVE.remove(server,this);if(encounter!=null&&encounter.phase!=Phase.TERMINAL)quarantine(encounter);}}
+ @Override public void close(){if(server.method_18854()){closed=true;if(v3==null)ACTIVE.remove(server,this);else{var m=MULTI.get(server);if(m!=null){m.remove(site.slot(),this);if(m.isEmpty())MULTI.remove(server,m);}}if(encounter!=null&&encounter.phase!=Phase.TERMINAL)quarantine(encounter);}}
 }

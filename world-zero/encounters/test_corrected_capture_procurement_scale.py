@@ -5,7 +5,7 @@ from corrected_capture_procurement import Procurement,ACTIVE_CAP,TERMINAL_FRAME_
 class Test(unittest.TestCase):
  def test_all_active_and_fair_legacy_terminal_tail(self):
   db=sqlite3.connect(':memory:');db.execute('CREATE TABLE corrected_procurement_request(nonce,source,state,plan,due,terminal)')
-  p=object.__new__(Procurement);p.stock=SimpleNamespace(db=db);p.active_cursor=p.terminal_cursor=0
+  p=object.__new__(Procurement);p.stock=SimpleNamespace(db=db);p.epoch_floor=p.active_cursor=p.terminal_cursor=0
   def add(n,state,due=None,terminal=None):db.execute('INSERT INTO corrected_procurement_request VALUES(?,?,?,?,?,?)',(str(n),'source',state,None,due,terminal))
   for i in range(39):add(i,'RESERVED')
   self.assertTrue(p._capacity());add(39,'READY',100);self.assertFalse(p._capacity())

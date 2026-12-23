@@ -1,0 +1,17 @@
+{
+  "name": "Meltwater Lantern Salve",
+  "carrier": "minecraft:paper",
+  "identity": "origins_alchemy.recipe=meltwater_lantern_salve",
+  "quality": [
+    1,
+    2
+  ],
+  "customModelData": null,
+  "nativeSize": 32,
+  "opaquePixels": 430,
+  "pngSha256": "1806746c56c4138c9b24302e1bf1db1a430205652d7616ae2632c26e32660d64",
+  "mounted": false,
+  "visualApproval": false,
+  "nativeClientObserved": false,
+  "source": "explicit manual rows, native recipe carrier preserved"
+}

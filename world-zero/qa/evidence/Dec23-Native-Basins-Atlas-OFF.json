@@ -1,0 +1,24 @@
+{
+  "geometry": "77760d5b5e7d943138bd4c8fbf4ce0c09d345f0e2f881beabc297555ccc5189e",
+  "previousGeometry": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "newNativeColumns": 263093,
+  "newByRealm": {
+    "zapdos": 150537,
+    "moltres": 100843,
+    "articuno": 11713
+  },
+  "changedTopColumns": 263200,
+  "changedRegions": 8,
+  "changedPackets": 1192,
+  "actualTopColumns": 13422734,
+  "nativeActivation": false,
+  "visualApproval": false,
+  "htmlSha256": "13156e45aeb748fce0add79f0b8a80dd75eee6d4c57052f5f593eb8419af0132",
+  "actualOpaqueRasterVerified": true,
+  "exactPreviousUiJavascriptPreserved": true,
+  "javascriptSyntaxVerified": true,
+  "allThreeNativeLandmarkPixelsVerified": true,
+  "original72PhysicalHuntsRetained": true,
+  "actualHeadlessBrowserObserved": false,
+  "browserBlocker": "installed Chromium binary absent; external browser package download failed; test source retained"
+}

@@ -31,8 +31,8 @@ from corrected_capture_worker import Worker
 from corrected_capture_worker_bundle import Bundle
 from corrected_capture_artifact_scheduler import ArtifactScheduler
 from corrected_capture_runtime_loop import ClockSource,Loop,BOOTSTRAP,DOMAIN as ACTIVE_CLOCK,FILE as CLOCK_FILE
-from corrected_capture_nursery_authority import Authority as Nursery
-from corrected_capture_procurement import Procurement
+from corrected_capture_nursery_authority import Authority as Nursery,INITIAL_REVIEW as NURSERY_INITIAL,REBIND_REVIEW as NURSERY_REBIND
+from corrected_capture_procurement import Procurement,INITIAL_REVIEW as PROCUREMENT_INITIAL,REBIND_REVIEW as PROCUREMENT_REBIND
 from selected_ordinary_population import POLICY_PIN
 
 DOMAIN='ORIGINS-CORRECTED-CAPTURE-WORKER-FACTORY-V1'
@@ -169,15 +169,26 @@ def assemble(shared,mux,selected,physical,ranks,paths,keys,approvals,boot,runtim
  from corrected_capture_procurement import APPROVAL as PAPP
  from native_stage33_scheduler import hexid
  aa=auth(approvals.nursery.raw,approvals.nursery.mac(),w['nursery-approval'],NPOL);bb=auth(approvals.procurement.raw,approvals.procurement.mac(),w['procurement-approval'],PAPP)
- need(set(aa)=={'scope','boot','runtime','source','layout','frameKey','nativeKey','sites','issued','expires','review'} and aa['scope']==scope and aa['boot']==UUID(boot).hex and aa['runtime']==runtime and aa['source']==book.identity and aa['layout']==LAYOUT and aa['frameKey']==digest(q['nursery-frame']) and aa['nativeKey']==digest(q['nursery-native']) and aa['review']=='explicit-corrected-nursery-install-marker-no-reward' and ticks(aa['issued'])<=now<ticks(aa['expires']) and type(aa['sites'])is dict and set(aa['sites'])==set(book.nodes),'exact same boot independent nursery approval')
+ rebinding=aa.get('review')==NURSERY_REBIND
+ need(set(aa)==({'scope','boot','runtime','source','layout','frameKey','nativeKey','sites','issued','expires','review'}|({'priorApproval','priorBoot'} if rebinding else set())) and aa['scope']==scope and aa['boot']==UUID(boot).hex and aa['runtime']==runtime and aa['source']==book.identity and aa['layout']==LAYOUT and aa['frameKey']==digest(q['nursery-frame']) and aa['nativeKey']==digest(q['nursery-native']) and aa['review'] in (NURSERY_INITIAL,NURSERY_REBIND) and ticks(aa['issued'])<=now<ticks(aa['expires']) and type(aa['sites'])is dict and set(aa['sites'])==set(book.nodes),'exact same boot independent nursery approval')
+ if rebinding:need(not create and hashid(aa['priorApproval']) and hexid(aa['priorBoot'])!=aa['boot'],'exact explicit existing nursery predecessor')
  ids=set()
  for row in aa['sites'].values():
   need(type(row)is dict and set(row)=={'marker','intent'} and hexid(row['marker']) not in ids and hashid(row['intent']) not in ids and row['marker'] not in (aa['boot'],scope['world'],scope['deployment']),'exact independent nursery intent roster');ids.update(row.values())
- need(set(bb)=={'scope','boot','source','nurseryApproval','benchKey','frameKey','issued','expires','review'} and bb['scope']==scope and bb['boot']==UUID(boot).hex and bb['source']==book.identity and bb['nurseryApproval']==digest(approvals.nursery.raw) and bb['benchKey']==digest(q['procurement-bench']) and bb['frameKey']==digest(q['procurement-frame']) and bb['review']=='explicit-corrected-stock-procurement-no-native-dispatch' and ticks(bb['issued'])<=now<ticks(bb['expires']),'exact same boot independent procurement approval')
+ need(set(bb)==({'scope','boot','source','nurseryApproval','benchKey','frameKey','issued','expires','review'}|({'priorApproval','priorBoot'} if rebinding else set())) and bb['scope']==scope and bb['boot']==UUID(boot).hex and bb['source']==book.identity and bb['nurseryApproval']==digest(approvals.nursery.raw) and bb['benchKey']==digest(q['procurement-bench']) and bb['frameKey']==digest(q['procurement-frame']) and bb['review']==(PROCUREMENT_REBIND if rebinding else PROCUREMENT_INITIAL) and ticks(bb['issued'])<=now<ticks(bb['expires']),'exact same boot independent procurement approval')
+ if rebinding:need(hashid(bb['priorApproval']) and bb['priorBoot']==aa['priorBoot'],'exact same previous nursery and procurement boot')
  ledger=None
  try:
   ledger=stock.Journal(paths.stock_db,book,shared,*reg,{'registry':e['stock-registry'],'hit':e['stock-hit'],'native':n['stock'],'debit':n['debit'],'ball':n['ball']},create=create)
   returned=Returns(ledger,e['return-pre'],n['miss'],n['return'])
+  if rebinding:
+   # Preflight both separately durable predecessor policy rows before any
+   # nursery transition, so a foreign procurement predecessor cannot leave
+   # the selected nursery in a new epoch as a side effect.
+   for db,table,approval,prior,key in ((selected.db,'corrected_nursery_policy',approvals.nursery,aa,w['nursery-approval']),(ledger.db,'corrected_procurement_policy',approvals.procurement,bb,w['procurement-approval'])):
+    row=db.execute('SELECT raw,mac,pin FROM '+table+' WHERE id=1').fetchone();need(row is not None and row[2]==digest(key),'exact retained rollover signer')
+    if row[:2]!=(approval.raw,approval.mac()):need(digest(row[0])==prior['priorApproval'],'wrong independently approved predecessor policy')
+
   pop=CorrectedCapturePopulation(selected,physical,ledger,policy_raw,approvals.capture.raw,approvals.capture.mac(),w['capture-approval'],popkeys,now,returns=returned,explicit=True)
   Requests(pop,n['request'],explicit=True);Offers(pop,n['miss-drop'],explicit=True)
   artifact=CorrectedCaptureSavedArtifact(pop,n['stage'],w['artifact-export'],explicit=True)
@@ -194,7 +205,7 @@ def assemble(shared,mux,selected,physical,ranks,paths,keys,approvals,boot,runtim
   clock=ClockSource(host,paths.clock,n['clock'],explicit=True)
   scheduler=ArtifactScheduler(bundle,paths.live,paths.artifact_export,explicit=True) if artifact_only else None
   loop=Loop(host,bundle,clock,scheduler=scheduler,explicit=True)
-  nursery=Nursery(pop,approvals.nursery.raw,approvals.nursery.mac(),w['nursery-approval'],q['nursery-frame'],q['nursery-native'],UUID(boot).hex,runtime,now,explicit=True)
+  nursery=Nursery(pop,approvals.nursery.raw,approvals.nursery.mac(),w['nursery-approval'],q['nursery-frame'],q['nursery-native'],UUID(boot).hex,runtime,now,saved_root=paths.live if rebinding else None,explicit=True)
   proc=Procurement(host,nursery,paths.procurement_events,paths.procurement_control,approvals.procurement.raw,approvals.procurement.mac(),w['procurement-approval'],q['procurement-bench'],q['procurement-frame'],now,explicit=True)
   loop.bind_procurement(nursery,paths.nursery_control,paths.nursery_events,proc)
   if not artifact_only:

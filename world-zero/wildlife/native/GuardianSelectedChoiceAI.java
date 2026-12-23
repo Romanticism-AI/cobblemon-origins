@@ -11,11 +11,23 @@ import java.util.*;
  * No packet/response writes, direct damage, or unreviewed move injection. */
 final class GuardianSelectedChoiceAI implements BattleAI {
     interface Guard{boolean active(PokemonBattle battle,PokemonBattleActor actor);}
-    private final GuardianSelectedNativeScope.Profile profile;private final Guard guard;private final BattleAI stock=new RandomBattleAI();
-    private PokemonBattle battle;private PokemonBattleActor actor;private boolean busy,closed;
+    record Cue(int turn,String phase,String move){}
+    @FunctionalInterface interface CueSink{void offer(PokemonBattle battle,PokemonBattleActor actor,Cue cue);}
+    private final GuardianSelectedNativeScope.Profile profile;private final Guard guard;private final CueSink cues;private final BattleAI stock=new RandomBattleAI();
+    private PokemonBattle battle;private PokemonBattleActor actor;private boolean busy,closed,pressureAnnounced;
     private final GuardianChoiceAI.TurnFence fence=new GuardianChoiceAI.TurnFence();
     private static final StackWalker STACK=StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
-    GuardianSelectedChoiceAI(GuardianSelectedNativeScope.Profile p,Guard g){profile=Objects.requireNonNull(p);guard=Objects.requireNonNull(g);}
+    GuardianSelectedChoiceAI(GuardianSelectedNativeScope.Profile p,Guard g){this(p,g,(b,a,c)->{});}
+    GuardianSelectedChoiceAI(GuardianSelectedNativeScope.Profile p,Guard g,CueSink c){profile=Objects.requireNonNull(p);guard=Objects.requireNonNull(g);cues=Objects.requireNonNull(c);}
+    private void cue(PokemonBattle b,int turn,String move,int hp,int max){
+        if(!profile.alpha()||max<=0||!guard.active(b,actor))return;
+        boolean pressure=100L*hp<=35L*max;
+        String phase=null;
+        if(pressure&&!pressureAnnounced&&profile.pressure()!=profile.rhythm()){pressureAnnounced=true;phase="pressure";}
+        else if(!pressure&&turn==profile.openingTurn()&&move.equals(profile.opening()))phase="opening";
+        else if(move.equals(profile.signature())&&!move.equals(profile.basic()))phase="signature";
+        if(phase!=null)try{cues.offer(b,actor,new Cue(turn,phase,move));}catch(RuntimeException|LinkageError ignored){/* cosmetic cue cannot replace the already accepted stock response */}
+    }
     boolean bind(PokemonBattle b,PokemonBattleActor a){if(closed||battle!=null||b==null||a==null||a.getBattleAI()!=this||!guard.active(b,a))return false;battle=b;actor=a;return true;}
     static String preferred(GuardianSelectedNativeScope.Profile p,int turn,int hp,int max,Set<String> legal){
         if(p==null||turn<1||hp<1||max<hp||legal==null)return null;boolean press=100L*hp<=35L*max;
@@ -41,7 +53,7 @@ final class GuardianSelectedChoiceAI implements BattleAI {
                             var options=m.getTargets(active);if(options!=null){var expected=Arrays.asList(battle.getSide1().getActors());var foes=options.stream().filter(t->t instanceof ActiveBattlePokemon a&&a.isAlive()&&a.hasPokemon()&&expected.stream().anyMatch(p->p==a.getActor())&&!active.isAllied(t)&&t.getPNX()!=null).map(Targetable::getPNX).distinct().sorted().toList();
                                 if(!foes.isEmpty()){pnx=foes.get(Math.floorMod(turn-1,foes.size()));allowed=true;}}
                         }else if(Set.of(MoveTarget.self,MoveTarget.allAdjacentFoes,MoveTarget.foeSide,MoveTarget.all).contains(target)){allowed=true;} // field/opening and known spread only
-                        if(allowed){var response=new MoveActionResponse(move,pnx,null);if(response.isValid(active,moves,false)&&request(active,b,side,moves,forced)==req&&b.getTurn()==published&&fence.consume(req,turn))return response;}
+                        if(allowed){var response=new MoveActionResponse(move,pnx,null);if(response.isValid(active,moves,false)&&request(active,b,side,moves,forced)==req&&b.getTurn()==published&&fence.consume(req,turn)){try{cue(b,turn,move,mon.getHealth(),mon.getMaxHealth());}catch(RuntimeException|LinkageError ignored){}return response;}}
                     }
                 }
             }

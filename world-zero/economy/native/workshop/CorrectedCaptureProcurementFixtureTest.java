@@ -46,9 +46,14 @@ public final class CorrectedCaptureProcurementFixtureTest{
      }
     }
    }
-   if(args.length==4){var expired=Files.readAllBytes(Path.of(args[3]));var b=body(expired);long et=b.get("observed").getAsLong();check(b.getAsJsonArray("rows").asList().stream().anyMatch(x->"EXPIRED".equals(x.getAsJsonObject().get("kind").getAsString())&&x.getAsJsonObject().get("projection").isJsonNull()));
+   if(args.length>=4){var expired=Files.readAllBytes(Path.of(args[3]));var b=body(expired);long et=b.get("observed").getAsLong();check(b.getAsJsonArray("rows").asList().stream().anyMatch(x->"EXPIRED".equals(x.getAsJsonObject().get("kind").getAsString())&&x.getAsJsonObject().get("projection").isJsonNull()));
     put(dirs.get(2).resolve("current.procurement"),expired);
     try(var p=CorrectedCaptureProcurementRuntime.prepareOffThread(true,dirs.get(2),dirs.get(3),new Thread(),scope,boot,key(205),key(101),key(204),key(102),pins)){check(p!=null&&p.refresh(et));check(!p.refresh(et+21));}
+   }
+   if(args.length==5){var rebind=Files.readAllBytes(Path.of(args[4]));var b=body(rebind);long rt=b.get("observed").getAsLong();UUID epoch=id(b.get("boot").getAsString());check(!epoch.equals(boot)&&b.getAsJsonArray("rows").size()==15&&b.getAsJsonArray("rows").asList().stream().allMatch(x->"REBIND".equals(x.getAsJsonObject().get("state").getAsString())&&!x.getAsJsonObject().get("nativeReadbackSha").isJsonNull()));
+    put(dirs.get(0).resolve("current.nursery"),rebind);
+    try(var p=CorrectedCaptureNurserySource.prepareOffThread(true,dirs.get(0),dirs.get(1),new Thread(),scope,epoch,b.get("runtime").getAsString(),key(150),key(151),pin(key(150)),pin(key(151)))){check(p!=null&&p.refresh(rt));check(!p.refresh(rt+21));}
+    try(var p=CorrectedCaptureNurserySource.prepareOffThread(true,dirs.get(0),dirs.get(1),new Thread(),scope,boot,b.get("runtime").getAsString(),key(150),key(151),pin(key(150)),pin(key(151)))){check(p!=null&&!p.refresh(rt));}
    }
   }finally{try(var walk=Files.walk(root)){for(var p:walk.sorted(Comparator.reverseOrder()).toList())Files.deleteIfExists(p);}}
   System.out.println("PASS "+n+" exact nursery/install and paid stock SQLite→native decoder detached checks");

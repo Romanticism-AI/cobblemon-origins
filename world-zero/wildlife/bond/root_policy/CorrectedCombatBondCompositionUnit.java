@@ -67,6 +67,12 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
   var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime(),true);
  }
+ public CorrectedFieldCombatMailbox.ProfileSource multiClassFieldProfileSource(CorrectedCaptureWorkerBundle.Reader regional){
+  if(regional==null||server==null||world==null||scope==null||!server.method_18854()||!current())return null;
+  var origin=CorrectedOriginScope.from(permit.scope());return origin==null?null:new CorrectedFieldProfileSource(true,server,world,origin,permit.boot(),fence,admission,CorrectedFieldProfileSource.cachedProjection(regional),scope.runtime(),true,true);
+ }
+ /** Constructor identity proof only; no live read or gear mutation. */
+ public boolean preparedForEquipment(origins.equipment.CorrectedEquipmentCompositionUnit expected){return !retired&&admission!=null&&expected!=null&&admission.exactEquipment(expected);}
  public static boolean transformed(){return Mounted.class.isAssignableFrom(class_3244.class);}
  private boolean pin(){return code!=null&&code.matchesActualClassOrigin(getClass())&&code.fields().get("adapterPins") instanceof Map<?,?> p&&adapter!=null&&adapter.equals(p.get("COMBAT_BOND"));}
  public CorrectedWoodlandRuntimeComposition.Prepared prepare(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope x,CorrectedNativeOwnerFence f){

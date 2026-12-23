@@ -19,7 +19,7 @@ final class CorrectedProfessionAdmission implements CorrectedProfessionEconomyUn
   server=s;world=w;fence=f;coordinator=coord;permit=p;this.files=files;this.code=code;this.adapter=adapter;this.origin=origin;this.character=character;this.source=source;this.types=types;this.admission=admission;this.markers=markers;
  }
  boolean capture(CorrectedCaptureFactory.Assembly c){if(capture!=null||c==null||!server.method_18854()||server.method_3788()!=0)return false;capture=c;return true;}
- void closeProcurement(){if(procurement instanceof AutoCloseable c)try{c.close();}catch(Exception ignored){}}
+ void closeProcurement(){if(procurement instanceof AutoCloseable c)try{c.close();}catch(Exception ignored){}if((Object)nursery instanceof AutoCloseable c)try{c.close();}catch(Exception ignored){}}
  boolean procurement(CorrectedProfessionEconomyFactory.Procurement p){if(procurement!=null||p==null||!server.method_18854()||server.method_3788()!=0)return false;procurement=p;return true;}
  boolean nursery(CorrectedCaptureNurserySource c){if(nursery!=null||c==null||!server.method_18854()||server.method_3788()!=0||c.commonFence()!=fence||!c.exactCompleteNativeProtection(world,fence,CorrectedCaptureStockReceipt.SOURCE))return false;nursery=c;return true;}
  @Override public CorrectedNativeOwnerFence commonFence(){return fence;}

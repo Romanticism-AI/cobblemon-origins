@@ -1,0 +1,14 @@
+package origins.equipment;
+import java.util.*;import java.security.*;import javax.crypto.*;
+/** Ephemeral detached signer-wire test, not actual resource or visual approval. */
+final class CorrectedSignatureVisualSpoolTest{
+ static int n;static void need(boolean b){if(!b)throw new AssertionError("visual spool "+n);n++;}
+ static UUID u(long n){return new UUID(0,n);}
+ static byte[] signed(KeyPair k,byte[] b)throws Exception{var s=Signature.getInstance("Ed25519");s.initSign(k.getPrivate());s.update(b);return s.sign();}
+ public static void main(String[] args)throws Exception{
+  var maker=KeyPairGenerator.getInstance("Ed25519");var r=maker.generateKeyPair();var g=maker.generateKeyPair();var t=maker.generateKeyPair();var keys=new Stage33CompleteVisualAuthority.Keys(r.getPublic(),g.getPublic(),t.getPublic());var w=new Stage33BasicVisualStackFactory.Witness(u(1),u(2),u(3),CorrectedSignaturePilotPolicy.TRACK,1,4,null,Stage33CompleteSignatureVisualFactory.PROFILE,Stage33BasicVisualStackFactory.COMPLETE_RESOURCE,Stage33BasicVisualStackFactory.COMPLETE_RESOURCE,Stage33BasicVisualStackFactory.COMPLETE_DATA,true,true,true,true);
+  byte[] a=Stage33CompleteVisualAuthority.canonical(Stage33CompleteVisualAuthority.Signer.RESOURCE,w,1),b=Stage33CompleteVisualAuthority.canonical(Stage33CompleteVisualAuthority.Signer.REGISTRY,w,1),c=Stage33CompleteVisualAuthority.canonical(Stage33CompleteVisualAuthority.Signer.TITLE,w,1);var q=new CorrectedSignatureVisualControl.TitleReviewRequest(u(1),u(2),u(3),CorrectedSignaturePilotPolicy.TRACK,1,1,4,(1L<<33)+5,"a".repeat(64),a,b,c);byte[] request=CorrectedSignatureVisualSpool.request(q);String sha=CorrectedGearCombatView.sha(request);var m=new TreeMap<String,Object>(Map.of("schema",CorrectedSignatureVisualSpool.SCHEMA,"requestSha",sha,"resourceSignature",HexFormat.of().formatHex(signed(r,a)),"registrySignature",HexFormat.of().formatHex(signed(g,b)),"titleSignature",HexFormat.of().formatHex(signed(t,c))));var p=CorrectedSignatureVisualSpool.proof(q,CorrectedGearReadControl.canonical(m));need(p!=null&&Stage33CompleteVisualAuthority.verified(keys,new Stage33CompleteVisualAuthority.Signed(w,p.grade(),p.resource(),p.registry(),p.title()),1)==w);
+  m.put("requestSha","b".repeat(64));need(CorrectedSignatureVisualSpool.proof(q,CorrectedGearReadControl.canonical(m))==null);m.put("requestSha",sha);m.put("resourceSignature","ab");need(CorrectedSignatureVisualSpool.proof(q,CorrectedGearReadControl.canonical(m))==null);m.put("resourceSignature","00".repeat(64));p=CorrectedSignatureVisualSpool.proof(q,CorrectedGearReadControl.canonical(m));need(p!=null&&Stage33CompleteVisualAuthority.verified(keys,new Stage33CompleteVisualAuthority.Signed(w,p.grade(),p.resource(),p.registry(),p.title()),1)==null);
+  System.out.println("PASS "+n+" exact proposed native visual signer statements/response request-SHA and independent Ed25519, tamper refused; detached test keys, no production approval");
+ }
+}

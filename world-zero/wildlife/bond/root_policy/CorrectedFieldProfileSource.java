@@ -28,12 +28,13 @@ final class CorrectedFieldProfileSource implements CorrectedFieldCombatMailbox.P
   };
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedOriginScope scope;private final UUID boot;private final CorrectedNativeOwnerFence fence;private final CorrectedCombatGameplayHost gameplay;private final RegionalSource regional;
- private final Thread game;private final String runtime;private final boolean classMode;
+ private final Thread game;private final String runtime;private final boolean classMode,multiMode;
  CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime){
   this(explicit,s,w,scope,boot,fence,gameplay,regional,runtime,false);
  }
- CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime,boolean classMode){
-  this.classMode=classMode;
+ CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime,boolean classMode){this(explicit,s,w,scope,boot,fence,gameplay,regional,runtime,classMode,false);}
+ CorrectedFieldProfileSource(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOriginScope scope,UUID boot,CorrectedNativeOwnerFence fence,CorrectedCombatGameplayHost gameplay,RegionalSource regional,String runtime,boolean classMode,boolean multiMode){
+  this.classMode=classMode;this.multiMode=multiMode;if(multiMode&&!classMode)throw new IllegalArgumentException("V3 class-only mode");
   if(!explicit||s==null||w==null||scope==null||!scope.exact()||boot==null||boot.equals(new UUID(0,0))||boot.equals(scope.world())||boot.equals(scope.deployment())||fence==null||gameplay==null||regional==null||runtime==null||!runtime.matches("[a-f0-9]{64}")||!s.method_18854()||w.method_8503()!=s||!scopeMatches(scope,fence.scope(),runtime))throw new IllegalArgumentException("exact active field profile source required");
   server=s;world=w;this.scope=scope;this.boot=boot;this.fence=fence;this.gameplay=gameplay;this.regional=regional;game=Thread.currentThread();this.runtime=runtime;
  }
@@ -44,8 +45,8 @@ final class CorrectedFieldProfileSource implements CorrectedFieldCombatMailbox.P
  }
  @Override public CorrectedFieldCombatHost.ActorGate actor(CorrectedOriginScope sc,CorrectedOrdinarySiteCatalog.Site site,class_3222 p,long now){
   try{
-   if(!current(sc,now)||site==null||!CorrectedFieldCombatHost.SLOT.equals(site.slot())||!site.realm().equals("Articuno")||p==null||fence.frozen(p.method_5667())||!CorrectedLiveOwnerFenceHost.authenticatedNative(server,world,p))return null;
-   int t=server.method_3780();var a=classMode?gameplay.classFieldAdmission(world,p,t):gameplay.fieldAdmission(world,p,t);if(a==null||!a.profile().correctedSelected()||(classMode?a.profile().role()<1||a.profile().role()>4:a.profile().role()!=6)||a.profile().level()<3||a.profile().level()>10||!a.profile().account().equals(p.method_5667())||!scope.fields().equals(a.profile().fields().get("scope"))||!p.method_45163().comp_1085().toString().replace("-","").equals(a.profile().fields().get("session"))||!(a.profile().fields().get("observed") instanceof Number observed)||observed.longValue()!=now||!a.profile().nativeProfileSha().equals(a.profile().fields().get("nativeProfileSha")))return null;
+   if(!current(sc,now)||site==null||(multiMode?!CorrectedClassFieldV3Catalog.reviewedSlot(site.slot()):!CorrectedFieldCombatHost.SLOT.equals(site.slot())||!site.realm().equals("Articuno"))||p==null||fence.frozen(p.method_5667())||!CorrectedLiveOwnerFenceHost.authenticatedNative(server,world,p))return null;
+   int t=server.method_3780();var a=classMode?gameplay.classFieldAdmission(world,p,t):gameplay.fieldAdmission(world,p,t);if(a==null||!a.profile().correctedSelected()||(classMode?a.profile().role()<1||a.profile().role()>4:a.profile().role()!=6)||a.profile().level()<(multiMode?site.level():3)||a.profile().level()>10||!a.profile().account().equals(p.method_5667())||!scope.fields().equals(a.profile().fields().get("scope"))||!p.method_45163().comp_1085().toString().replace("-","").equals(a.profile().fields().get("session"))||!(a.profile().fields().get("observed") instanceof Number observed)||observed.longValue()!=now||!a.profile().nativeProfileSha().equals(a.profile().fields().get("nativeProfileSha")))return null;
    var grant=regional.projection(sc,boot,p.method_5667(),now);if(grant==null||!grant.actor().equals(p.method_5667())||!grant.session().equals(p.method_45163().comp_1085()))return null;
    var profile=new CorrectedCaptureActorGate.Profile(a.profile(),a.session(),a.life(),a.combatProfile(),a.room());
    var q=grant.gate(sc,server,world,p,profile,site,now);

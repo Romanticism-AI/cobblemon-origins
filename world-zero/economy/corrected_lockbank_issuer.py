@@ -61,7 +61,7 @@ class Journal:
   except BaseException:self.db.execute('ROLLBACK');raise
  def preview(self,host,q):
   from final_gather_xp_journal import stable
-  need(self.material.lockbank_issuer is self and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.discovery.receipt(q.owner)==q.discovery and stable(host.exact_native_lockbank_issuer_gate,q,self.source) is True,'actual independently earned Reedglass discovery and paid Zapdos native court')
+  need(self.material.lockbank_issuer is self and self.material.lockbank_grade_issuer is None and (q.world,q.deployment)==(self.shared.world,self.shared.deployment) and self.discovery.receipt(q.owner)==q.discovery and stable(host.exact_native_lockbank_issuer_gate,q,self.source) is True,'actual independently earned Reedglass discovery and paid Zapdos native court')
   stock,evidence=self.material.ledger(q.owner);need(stock.get((KEYS[0],1),0)>=2 and stock.get((KEYS[1],1),0)>=2,'independently earned exact Q1 Fiber and two Wraps required')
   custody=h(canonical(dict(source=self.source,material=evidence,owner=q.owner,nonce=q.nonce,counts=((KEYS[0],1,2),(KEYS[1],1,2)))))
   return project(q,stable(host.native_lockbank_issuer_inventory,q),custody)

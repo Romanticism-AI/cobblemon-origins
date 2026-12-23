@@ -38,7 +38,7 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
   }catch(RuntimeException|LinkageError refused){return null;}
  }
  public record Party(Path events,CorrectedPartyDungeonFactory.Geometry geometry,CorrectedPartyDungeonFactory.Keys keys){}
- public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense,CorrectedClassFieldFactory.Config classField,CorrectedClassFieldFactory.DefenseConfig fieldRetaliation){}
+ public record Combat(Path roots,Path curve,Path tree,Path guardianTree,Path cooldown,Path resources,SecretKey capabilityKey,String capabilityPin,int floor,SecretKey resourceKey,String resourcePin,boolean initializeNew,Path fieldCooldown,Path design,CorrectedCombatRuntimeAssembly.Parties parties,CorrectedCombatRuntimeAssembly.FieldWrites fieldWrites,CorrectedCombatRuntimeAssembly.Defense defense,CorrectedClassFieldFactory.Config classField,CorrectedClassFieldFactory.DefenseConfig fieldRetaliation,CorrectedClassFieldV3Factory.Config classFieldV3){}
  public record Drop(Path control,Path proof,byte[] book,SecretKey quote,SecretKey projection,SecretKey receipt,Map<String,String> pins,SecretKey ingress,SecretKey controlKey,String ingressPin,String controlPin){
   public Drop{book=book.clone();pins=Map.copyOf(pins);}
   @Override public byte[] book(){return book.clone();}
@@ -77,10 +77,18 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
    var pc=c.profession().procurement();if(pc==null||!pc.keys().keySet().equals(Set.of("nursery-frame","nursery-native","procurement-frame","procurement-bench"))||!pc.keys().keySet().equals(pc.pins().keySet()))return null;
    var digests=existingPins(c);
    for(var e:pc.keys().entrySet()){var b=e.getValue().getEncoded();if(b==null||b.length!=32||Arrays.equals(b,new byte[32])||!"HmacSHA256".equals(e.getValue().getAlgorithm()))return null;String hash=CorrectedWoodlandRuntimeComposition.sha(b);if(!hash.equals(pc.pins().get(e.getKey()))||!digests.add(hash))return null;}
+   if(!signaturePins(c.gear().signatureReview(),digests))return null;
    if(c.combat().fieldRetaliation()!=null&&c.combat().classField()==null)return null;
+   if(c.combat().classFieldV3()!=null&&(c.combat().classField()!=null||c.combat().fieldRetaliation()!=null||c.combat().fieldWrites()!=null||c.combat().defense()!=null||!CorrectedClassFieldV3Factory.keyPins(c.combat().classFieldV3(),digests)))return null;
+
    if(c.combat().classField()!=null&&(c.combat().fieldWrites()!=null||c.combat().defense()!=null||!CorrectedClassFieldFactory.keyPins(c.combat().classField(),digests)))return null;
    return new CorrectedPrivateProvisioning(c);
   }catch(Exception|LinkageError denied){return null;}
+ }
+ private static boolean signaturePins(CorrectedIntegratedUnitFactory.SignatureReview r,Set<String> seen){
+  if(r==null)return true;
+  for(var k:List.of(r.reviewKey(),r.request(),r.offer(),r.moveReviewKey(),r.moveVisualKey())){var raw=k.getEncoded();if(raw==null||raw.length!=32||Arrays.equals(raw,new byte[32])||!"HmacSHA256".equals(k.getAlgorithm())||!seen.add(CorrectedWoodlandRuntimeComposition.sha(raw)))return false;}
+  return r.publicKeys()!=null;
  }
  private static Set<String> existingPins(Config c){
    var digests=new HashSet<String>();
@@ -96,20 +104,21 @@ public final class CorrectedPrivateProvisioning implements CorrectedIntegratedUn
   if(!exact(b))return null;Thread game=b.nativeThread();var p=c.party();var d=c.drop();var x=c.combat();
   var party=CorrectedPartyDungeonFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),p.events(),b.actualWorld().resolve("datapacks"),p.geometry(),p.keys());
   if(party==null)return null;var core=CorrectedCoreRuntimeAssembly.prepareOffThread(true,b,c.descriptors(),c.core(),party);if(core==null)return null;
-  CorrectedDropNativeFactory.Prepared drop=null;CorrectedProgressionMailbox progression=null;CorrectedClassFieldFactory.Prepared field=null;
+  CorrectedDropNativeFactory.Prepared drop=null;CorrectedProgressionMailbox progression=null;CorrectedClassFieldFactory.Prepared field=null;CorrectedClassFieldV3Factory.Prepared fieldV3=null;
   try{
    var combat=CorrectedCombatRuntimeAssembly.prepareOffThread(true,game,scope.world(),scope.deployment(),x.roots(),x.curve(),x.tree(),x.guardianTree(),x.cooldown(),x.resources(),x.capabilityKey(),x.capabilityPin(),x.floor(),x.resourceKey(),x.resourcePin(),x.initializeNew(),x.fieldCooldown(),x.design());if(combat==null){core.close();return null;}
    drop=CorrectedDropNativeFactory.prepareOffThread(true,game,b.request().scope(),b.request().boot(),b.actualWorld(),d.control(),d.proof(),d.book(),c.core().originKeys().coordinator(),d.quote(),d.projection(),d.receipt(),d.pins(),d.ingress(),d.controlKey(),d.ingressPin(),d.controlPin());
    if(drop==null){core.close();return null;}
    progression=new CorrectedProgressionMailbox(true,c.progression().mailbox(),b.actualWorld(),game,scope,b.request().boot(),c.progression().ingress(),c.progression().control(),c.core().originKeys().coordinator());
-   if(x.classField()!=null){
-    var ps=existingPins(c);for(var k:c.profession().procurement().keys().values())ps.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));
+   if(x.classField()!=null||x.classFieldV3()!=null){
+    var ps=existingPins(c);for(var k:c.profession().procurement().keys().values())ps.add(CorrectedWoodlandRuntimeComposition.sha(k.getEncoded()));if(!signaturePins(c.gear().signatureReview(),ps))throw new IllegalArgumentException("foreign signature source key");
     var cap=c.capture();var pop=c.population();var eco=c.profession();var pc=eco.procurement();
     var paths=new HashSet<>(List.of(pc.nurseryControl(),pc.nurseryEvents(),pc.procurementControl(),pc.procurementEvents(),eco.paths().spool(),cap.stage(),cap.registry(),cap.paths().control(),cap.paths().events(),cap.paths().snapshots(),cap.paths().profiles(),cap.paths().stockProofs(),cap.paths().clock(),cap.paths().returnExpiry(),pop.paths().frame(),pop.paths().lifecycle(),pop.paths().terminal(),pop.paths().profiles(),pop.paths().stage(),pop.paths().flush(),pop.paths().clock(),c.core().originReceipts(),c.core().originControl(),c.core().talentRoot(),c.party().events(),c.drop().control(),c.drop().proof(),c.progression().mailbox(),c.gear().profiles(),c.gear().controls(),c.gear().requests(),c.gear().responses(),c.faction().effectRoot(),c.faction().issuerRoot()));
-    field=x.fieldRetaliation()==null?CorrectedClassFieldFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField()):CorrectedClassFieldFactory.prepareDefensiveOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField(),x.fieldRetaliation());if(field==null)throw new IllegalArgumentException("missing independent class field source");
+    if(x.classFieldV3()!=null){fieldV3=CorrectedClassFieldV3Factory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classFieldV3());if(fieldV3==null)throw new IllegalArgumentException("missing six independent class field sources");}
+    else {field=x.fieldRetaliation()==null?CorrectedClassFieldFactory.prepareOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField()):CorrectedClassFieldFactory.prepareDefensiveOffThread(true,game,scope,b.request().boot(),b.request().scope().runtime(),b.actualWorld(),paths,ps,x.classField(),x.fieldRetaliation());if(field==null)throw new IllegalArgumentException("missing independent class field source");}
    }
-   return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards(),field);
-  }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();if(field!=null)field.close();return null;}
+   return new CorrectedIntegratedUnitFactory.Initial(core,combat,drop,progression,c.gear(),c.rewards(),fieldV3==null?field:fieldV3);
+  }catch(Exception|LinkageError refused){core.close();if(drop!=null)drop.close();if(progression!=null)progression.close();if(field!=null)field.close();if(fieldV3!=null)fieldV3.close();return null;}
  }
  @Override public CorrectedIntegratedUnitFactory.Fenced fenced(CorrectedPrivateBootHosts.Preparation b,CorrectedNativeOwnerFence fence,CorrectedIntegratedUnitFactory.Initial initial)throws Exception{
   if(!exact(b)||fence==null||initial==null||!fence.scope().equals(b.request().scope()))return null;var cap=c.capture();var pop=c.population();var eco=c.profession();

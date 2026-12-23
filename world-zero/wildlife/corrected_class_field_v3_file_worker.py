@@ -20,7 +20,7 @@ class FileWorker:
         a=signed(approval,mac,approval_key,APPROVAL)
         need(a==dict(scope=journal.j.scope,fieldPolicy=journal.policySha,approvalSha=digest(journal.approval[0]),runtimeSha=runtime,boot=boot,statusKey=digest(status_key),issued=a['issued'],expires=a['expires'],review='explicit-class-field-native-file-worker-no-reward') and hexid(boot) not in (journal.j.scope['world'],journal.j.scope['deployment']) and ticks(a['issued'])<=now<ticks(a['expires']),'foreign field runtime worker approval')
         st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private field worker directory')
-        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None;self.boot=boot
+        self.field,self.root,self.runtime,self.status_key,self.a=journal,root,runtime,status_key,a;self.identity=(st.st_dev,st.st_ino,st.st_uid);self.cursor=None;self.boot=boot;self.workerPins=dict(workerApproval=digest(approval_key),workerStatus=digest(status_key))
         with journal.j.txn():journal._gate(now);journal.reserve_site_keys_locked(dict(workerApproval=approval_key,workerStatus=status_key))
         self.absence,self.stage_provider,self.live_root,self.export_root=absence,stage_provider,live_root,export_root
         if absence is not None:need(type(absence)is FieldSavedAbsence and absence.field is journal and callable(stage_provider) and isinstance(live_root,Path) and isinstance(export_root,Path) and export_root.resolve(strict=True)==export_root,'explicit separate actual field saved-absence worker')
@@ -28,6 +28,7 @@ class FileWorker:
         st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino,st.st_uid)==self.identity and stat.S_IMODE(st.st_mode)==0o700,'changed private field mailbox')
     def _gate(self,now):
         self._current();need(self.a['issued']<=ticks(now)<self.a['expires'],'expired field mailbox')
+        with self.field.j.txn():self.field._gate(now);self.field.verify_site_key_pins_locked(self.workerPins)
     def _read(self,path):
         self._current();need(path.parent==self.root,'foreign field mailbox file');fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
         try:

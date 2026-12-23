@@ -1,6 +1,7 @@
 """Separate actual paid-pick supervised direct-hit certification, no material or XP.
 Requires independently released issuer and exact reviewed physical marker."""
 from corrected_lockbank_issuer import Journal as Issuer
+from corrected_lockbank_grade_issuer import Journal as GradeIssuer
 from corrected_lockbank_marker_journal import Journal as Marker,Seat as MarkerSeat
 from corrected_lockbank_paid import Head,tool_text
 from corrected_owner_fence import canonical,need,uid,sh
@@ -19,7 +20,8 @@ class Hit:
 def event(q):return str(UUID(bytes=md5(f'{DOMAIN}/{q.stage}/{q.geometry}/{q.owner}/{q.marker}/{q.serial}/{q.tick}'.encode()).digest(),version=3))
 class Journal:
  def __init__(self,path,issuer,marker,seat,tag,key,*,create=False):
-  need(type(issuer)is Issuer and type(marker)is Marker and type(seat)is MarkerSeat and issuer.discovery.scope[:3]==marker.scope[:3] and issuer.discovery.book.lockbank.identity==marker.book.identity and type(key)is bytes and len(key)==32 and any(key) and key not in (issuer.key,issuer.discovery.key,marker.key,marker.native,*issuer.shared.keys.values(),issuer.shared._coordinator),'independent exact supervised practical source')
+  need(type(issuer) in (Issuer,GradeIssuer),"explicit old or separate reviewed grade-confirmed issuer");discovery=issuer.discovery if type(issuer)is Issuer else issuer.quotes.issuer.discovery
+  need(type(marker)is Marker and type(seat)is MarkerSeat and discovery.scope[:3]==marker.scope[:3] and discovery.book.lockbank.identity==marker.book.identity and type(key)is bytes and len(key)==32 and any(key) and key not in (issuer.key,discovery.key,marker.key,marker.native,*issuer.shared.keys.values(),issuer.shared._coordinator),'independent exact supervised practical source')
   marker.exact(seat,tag);self.issuer=issuer;self.marker=marker;self.seat=seat;self.tag=tag;self.key=key
   self.source=h(canonical(dict(schema=DOMAIN,issuer=issuer.source,marker=marker.book.identity,scope=marker.scope,stance=(1398,67,318),cadence=(8,14),hits=3,noAward=True)))
   p=Path(path).absolute();need(not p.is_symlink(),'private exact practical journal')
@@ -35,7 +37,7 @@ class Journal:
   d=json.loads(raw);need(d.pop('schema')==DOMAIN,'exact supervised domain');q=Hit(**d);need(canonical(q.fields())==raw and all(uid(x) for x in (q.owner,q.session,q.world,q.deployment,q.boot,q.marker,q.serial,q.event)) and len({q.owner,q.session,q.world,q.deployment,q.boot,q.marker,q.serial,q.event})==8 and all(map(sh,(q.stage,q.geometry,q.packset,q.runtime,q.source,q.markerProof,q.paidToolProof,q.discovery,q.toolDigest))) and (q.stage,q.geometry,q.packset,q.world,q.deployment,q.runtime,q.marker,q.source)==(self.seat.stage,self.seat.geometry,self.seat.packset,self.seat.world,self.seat.deployment,self.seat.runtime,self.seat.marker,self.source) and q.event==event(q) and type(q.tick)is int and 0<=q.tick<2**63-80 and type(q.callback)is int and q.callback>=0 and type(q.selected)is int and 0<=q.selected<9 and q.toolDigest==fingerprint(tool_text(q.owner,q.serial,12)),'exact native paid pick and scoped marker strike')
   return q
  def _issued(self,q):
-  paid=self.issuer.released(q.owner);need(len(paid)==1,'actual independently released paid Prospector Pick required');_,t,v=paid[0];need((t.request.serial,t.request.discovery,v.receipt)==(q.serial,q.discovery,q.paidToolProof) and self.marker.durable(self.seat,self.tag)==q.markerProof,'exact independently earned discovery, paid issuer and durable marker source');return t,v
+  paid=self.issuer.released(q.owner);need(len(paid)==1,'actual independently released paid Prospector Pick required');_,t,v=paid[0];request=t.request if type(self.issuer)is Issuer else t.quote.request;need((request.serial,request.discovery,v.receipt)==(q.serial,q.discovery,q.paidToolProof) and self.marker.durable(self.seat,self.tag)==q.markerProof,'exact independently earned discovery, paid issuer and durable marker source');return t,v
  def ingest(self,raw,tag,boot,tick):
   q=self._verify(raw,tag);self._issued(q);need(q.boot==boot and type(tick)is int and q.tick<=tick<=q.tick+20,'exact current native practical boot/clock')
   self.db.execute('BEGIN IMMEDIATE')
@@ -61,4 +63,4 @@ class Journal:
    row=self.db.execute('SELECT raw,tag FROM events WHERE event=? AND owner=?',(id,owner)).fetchone();need(row is not None,'missing original native supervised strike');q=self._verify(*row);self._issued(q);rows.append(q)
   q=rows[-1];need(all((x.owner,x.session,x.boot,x.serial,x.marker,x.paidToolProof,x.discovery)==(owner,r[1],r[2],r[0],q.marker,q.paidToolProof,q.discovery) for x in rows) and all(8<=y.tick-x.tick<=14 for x,y in zip(rows,rows[1:])) and (rows[0].tick,q.tick)==r[3:5] and r[6]==h(canonical(dict(source=self.source,owner=q.owner,serial=q.serial,marker=q.marker,paid=q.paidToolProof,discovery=q.discovery,hits=ids,first=r[3],last=r[4]))),'changed independently certified supervised sequence');return r[6]
  def enrollment_head(self,owner):
-  practical=self.receipt(owner);need(practical is not None,'actual three supervised taps before paid harvest');paid=self.issuer.released(owner);need(len(paid)==1,'actual released paid issuer');_,t,v=paid[0];return Head(owner,t.request.serial,v.receipt,practical,t.request.discovery,12)
+  practical=self.receipt(owner);need(practical is not None,'actual three supervised taps before paid harvest');paid=self.issuer.released(owner);need(len(paid)==1,'actual released paid issuer');_,t,v=paid[0];request=t.request if type(self.issuer)is Issuer else t.quote.request;return Head(owner,request.serial,v.receipt,practical,request.discovery,12)

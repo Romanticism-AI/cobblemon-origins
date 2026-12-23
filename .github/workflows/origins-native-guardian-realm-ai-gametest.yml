@@ -1,0 +1,49 @@
+name: ORIGINS native selected guardian realm authored AI GameTest
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianRealmAiGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_realm_ai_gametest.py'
+      - 'world-zero/wildlife/native/Guardian*.java'
+      - 'world-zero/wildlife/native/Stage33*.java'
+      - 'world-zero/wildlife/native/ReceiptAuthority.java'
+      - 'world-zero/wildlife/native/renewable_population/mixin/GuardianSelected*GuardMixin.java'
+      - 'world-zero/wildlife/native/renewable_population/staging/corrected_selected_guardian/**'
+      - '.github/workflows/origins-native-guardian-realm-ai-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-realm-ai-gametest-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-realm-ai:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Execute actual Fabric and Cobblemon actual Guardian realm authored AI GameTest
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_realm_ai_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-realm-ai"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-selected-guardian-realm-ai
+          path: |
+            ${{ runner.temp }}/native-guardian-realm-ai/native-gametest.log
+            ${{ runner.temp }}/native-guardian-realm-ai/gametest.xml
+            ${{ runner.temp }}/native-guardian-realm-ai/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

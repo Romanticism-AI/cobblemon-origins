@@ -87,6 +87,23 @@ class Platform(unittest.TestCase):
         with self.assertRaisesRegex(s.Invalid,'must not exist'):self.setup()
         (self.instance/'mods/unexpected.jar').write_text('not a mod')
         with self.assertRaisesRegex(s.Invalid,'Unexpected mod'):s.inspect_instance(self.instance)
+    def test_private_stock_level_cap_is_exact_integer(self):
+        self.setup()
+        path=self.instance/'config/cobblemon/main.json'
+        cfg=json.loads(path.read_text())
+        self.assertEqual(cfg['maxPokemonLevel'],10)
+        for wrong in (100,11,10.0,True,'10',None):
+            changed=dict(cfg,maxPokemonLevel=wrong)
+            path.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(s.Invalid,'level cap'):
+                s.inspect_instance(self.instance)
+        cfg.pop('maxPokemonLevel')
+        path.write_text(json.dumps(cfg))
+        with self.assertRaisesRegex(s.Invalid,'level cap'):
+            s.inspect_instance(self.instance)
+        cfg['maxPokemonLevel']=10
+        path.write_text(json.dumps(cfg))
+        self.assertEqual(s.inspect_instance(self.instance)['scope'],'isolated-loopback-test')
     def test_only_safe_addon_registration(self):
         a=self.root/'combat.zip'
         pack(a,{'data/origins_zero/function/combat/tick.mcfunction':'# module',

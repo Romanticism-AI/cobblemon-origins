@@ -1,0 +1,464 @@
+{
+  "actualAllPriorLocalBoundaryReachable": 588,
+  "actualAllPriorLocalDistancesExact": 26447,
+  "actualGateToGroveViewDrySteps": 66,
+  "actualHandPlacedNativeSpruceRoots": [
+    [
+      -1691,
+      85,
+      -675,
+      8
+    ],
+    [
+      -1684,
+      86,
+      -681,
+      10
+    ],
+    [
+      -1699,
+      86,
+      -684,
+      8
+    ],
+    [
+      -1688,
+      88,
+      -692,
+      9
+    ],
+    [
+      -1702,
+      89,
+      -694,
+      9
+    ],
+    [
+      -1674,
+      86,
+      -698,
+      8
+    ],
+    [
+      -1667,
+      82,
+      -709,
+      10
+    ],
+    [
+      -1682,
+      90,
+      -717,
+      9
+    ],
+    [
+      -1669,
+      83,
+      -725,
+      8
+    ],
+    [
+      -1688,
+      94,
+      -729,
+      10
+    ],
+    [
+      -1698,
+      97,
+      -735,
+      9
+    ]
+  ],
+  "actualHistoricLocalReachableStances": 26447,
+  "actualInheritedOldToOldUnsafeUnchanged": [
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      -1,
+      1
+    ],
+    [
+      [
+        -1738,
+        92,
+        -643
+      ],
+      0,
+      1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      -1,
+      -1
+    ],
+    [
+      [
+        -1738,
+        102,
+        -642
+      ],
+      0,
+      -1
+    ],
+    [
+      [
+        -1703,
+        97,
+        -636
+      ],
+      1,
+      0
+    ],
+    [
+      [
+        -1687,
+        96,
+        -634
+      ],
+      -1,
+      0
+    ],
+    [
+      [
+        -1665,
+        99,
+        -631
+      ],
+      1,
+      0
+    ]
+  ],
+  "actualLocalD8StrictProbes": 88864,
+  "actualMainGroveViewFeet": [
+    -1680,
+    88,
+    -690
+  ],
+  "actualNativeAddedBlocks": 256870,
+  "actualNativeDryFloorHeightRange": [
+    81,
+    98
+  ],
+  "actualNativeExtraVegetationAndRock": 1366,
+  "actualNativeInteriorFloorColumns": 10880,
+  "actualNativeMoraineShieldColumns": 833,
+  "actualNativeNewChunks": 29,
+  "actualNativeNewTerrainColumns": 11713,
+  "actualNativeShieldHeightRange": [
+    97,
+    137
+  ],
+  "actualNewLocalReachableStances": 37261,
+  "actualNewOldStances": 0,
+  "actualNewOrOldNewUnsafeFalls": 0,
+  "actualNewlyReachableHighStances": 0,
+  "actualNoSourceWaterAdded": true,
+  "actualOldGateOrderedDistancesExact": 169,
+  "actualOldNewGateContacts": [
+    [
+      [
+        -1681,
+        95,
+        -634
+      ],
+      [
+        -1681,
+        94,
+        -635
+      ]
+    ],
+    [
+      [
+        -1680,
+        96,
+        -634
+      ],
+      [
+        -1680,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1679,
+        96,
+        -634
+      ],
+      [
+        -1679,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1678,
+        96,
+        -634
+      ],
+      [
+        -1678,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1677,
+        96,
+        -634
+      ],
+      [
+        -1677,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1676,
+        96,
+        -634
+      ],
+      [
+        -1676,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1675,
+        96,
+        -634
+      ],
+      [
+        -1675,
+        95,
+        -635
+      ]
+    ],
+    [
+      [
+        -1675,
+        96,
+        -634
+      ],
+      [
+        -1674,
+        95,
+        -634
+      ]
+    ],
+    [
+      [
+        -1674,
+        96,
+        -633
+      ],
+      [
+        -1674,
+        95,
+        -634
+      ]
+    ],
+    [
+      [
+        -1673,
+        97,
+        -633
+      ],
+      [
+        -1673,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1672,
+        97,
+        -633
+      ],
+      [
+        -1672,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1671,
+        97,
+        -633
+      ],
+      [
+        -1671,
+        96,
+        -634
+      ]
+    ],
+    [
+      [
+        -1671,
+        97,
+        -633
+      ],
+      [
+        -1670,
+        96,
+        -633
+      ]
+    ],
+    [
+      [
+        -1670,
+        97,
+        -632
+      ],
+      [
+        -1670,
+        96,
+        -633
+      ]
+    ],
+    [
+      [
+        -1669,
+        98,
+        -632
+      ],
+      [
+        -1669,
+        97,
+        -633
+      ]
+    ]
+  ],
+  "actualOldRawStatesExactInChangedPackets": 60796,
+  "actualOldToNewVoidFacingProbesSafe": 707,
+  "archive": "77760d5b5e7d943138bd4c8fbf4ce0c09d345f0e2f881beabc297555ccc5189e",
+  "base": "171ded9458a7d158fc3e749c95d86c459b7057a22a46f9ee2567a5444affe109",
+  "lore": "Dry seasonal glacial kettle with enclosing moraine rock/snow, split calcite erratic and hand-located spruce lee. The real historic void edge is shielded except deliberate wide southern access. No new water/paid resource/spawns.",
+  "name": "Frostpine Kettle Cirque",
+  "nativeActivation": false,
+  "nativeSpawnApproved": false,
+  "newPaidResourceAuthority": false,
+  "original": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "realm": "Articuno",
+  "regions": {
+    "region/r.-4.-2.mca": {
+      "addedNativeBlocks": 256870,
+      "changedPackets": [
+        470,
+        471,
+        501,
+        502,
+        503,
+        532,
+        533,
+        534,
+        535,
+        564,
+        565,
+        566,
+        567,
+        596,
+        597,
+        598,
+        599,
+        600,
+        628,
+        629,
+        630,
+        631,
+        632,
+        633,
+        660,
+        661,
+        662,
+        663,
+        664,
+        665,
+        666,
+        692,
+        693,
+        694,
+        695,
+        696,
+        697,
+        698,
+        723,
+        724,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        731,
+        755,
+        756,
+        757,
+        758,
+        759,
+        760,
+        761,
+        762,
+        763,
+        789,
+        790,
+        791,
+        792,
+        793,
+        794
+      ],
+      "exactOldRawStates": 60796,
+      "newPackets": [
+        534,
+        565,
+        566,
+        597,
+        598,
+        599,
+        629,
+        630,
+        631,
+        661,
+        662,
+        663,
+        664,
+        693,
+        694,
+        695,
+        696,
+        697,
+        725,
+        726,
+        727,
+        728,
+        729,
+        730,
+        758,
+        759,
+        760,
+        761,
+        762
+      ],
+      "sourceRegion": "40decbc9f4ada022e281c2db0be8dfa84d0f0dc980911073b07d55eedb51ecdc",
+      "targetRegion": "e43bcbc711694c26bf2a08fa4f34cf18b8fab1947777ab991ecde7edcd45308c"
+    }
+  },
+  "schema": "origins/frostpine-kettle-native-cirque/1",
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

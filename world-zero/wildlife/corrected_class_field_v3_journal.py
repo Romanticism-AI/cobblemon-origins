@@ -52,7 +52,7 @@ class Journal:
         need(explicit is True and type(physical)is CorrectedPhysicalModeFence and set(native_keys)==set(KEYS),'explicit separate field review required')
         need(slot in CLASS_FIELD_V3_SITES,'unknown independently reviewed class V3 site')
         self.slot,self.mode=slot,MODE;self.code,self.policySha=CLASS_FIELD_V3_SITES[slot]
-        self.p=physical;self.j=physical.j;self.key=extension_key;self.keys=dict(native_keys)
+        self.p=physical;self.j=physical.j;self.key=extension_key;self.keys=dict(native_keys);self.sitePins={k:digest(v) for k,v in dict(approval=approval_key,extension=extension_key,**native_keys).items()}
         independent=[approval_key,extension_key,*native_keys.values(),physical._key,self.j.deploy_key,*self.j.keys.values()]
         need(all(keyok(k) for k in independent) and len(set(independent))==len(independent) and all(digest(k)!=physical.approval[2] for k in independent),'independent field, physical and native keys')
         index=(POLICY_ROOT/'index.json').read_bytes();need(digest(index)==CLASS_FIELD_V3_INDEX,'wrong exact V3 site index');raw=(POLICY_ROOT/(self.code+'.json')).read_bytes();need(digest(raw)==self.policySha,'wrong exact field alternate policy')
@@ -68,7 +68,10 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_policy(id INTEGER PRIMARY KEY C
 CREATE TABLE IF NOT EXISTS corrected_class_field_generation(generation INTEGER PRIMARY KEY,phase TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,generation INTEGER NOT NULL,ordinal INTEGER NOT NULL,status TEXT NOT NULL,ticket BLOB NOT NULL,ticketMac TEXT NOT NULL,hit BLOB,hitMac TEXT,UNIQUE(generation,ordinal));""")
         with self.j.txn():
-            self.reserve_site_keys_locked(dict(approval=approval_key,extension=extension_key,**native_keys));self._execute('INSERT OR IGNORE INTO corrected_class_field_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
+            prior=physical._class_field_v3_registry_locked(self.slot)
+            if prior is None:self.reserve_site_keys_locked(dict(approval=approval_key,extension=extension_key,**native_keys))
+            else:self.verify_site_key_pins_locked(self.sitePins)
+            self._execute('INSERT OR IGNORE INTO corrected_class_field_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
             r=physical._class_field_v3_registry_locked(self.slot)
             if r is None:
                 physical._class_field_v3_head_locked(self.slot)
@@ -80,16 +83,32 @@ CREATE TABLE IF NOT EXISTS corrected_class_field_action(id TEXT PRIMARY KEY,gene
         return sql.replace('corrected_class_field_policy','corrected_class_field_v3_'+self.code+'_policy').replace('corrected_class_field_generation','corrected_class_field_v3_'+self.code+'_generation').replace('corrected_class_field_action','corrected_class_field_v3_'+self.code+'_action')
     def _execute(self,sql,args=()):return self.j.db.execute(self._sql(sql),args)
     def _script(self,sql):return self.j.db.executescript(self._sql(sql))
+    def historical_key_pins_locked(self):
+        self.p._gate();out=set()
+        for registry,table in ((self.p._field_registry_locked(),'corrected_field_policy'),(self.p._class_field_registry_locked(),'corrected_class_field_policy')):
+            if registry is None:continue
+            row=self.j.db.execute('SELECT raw,pin FROM '+table+' WHERE id=1').fetchone()
+            need(row and digest(row[0])==registry['approvalSha'],'lost exact historical field approval')
+            parsed=json.loads(row[0]);need(type(parsed)is list and len(parsed)==2 and canonical(parsed)==row[0] and type(parsed[1])is dict,'damaged historical field approval')
+            a=parsed[1];need(type(a.get('nativeKeys'))is dict and hashid(a.get('extensionKey')) and hashid(row[1]),'damaged historical field key pins')
+            out.update(hashid(x) for x in a['nativeKeys'].values());out.add(a['extensionKey']);out.add(row[1])
+        return out
     def reserve_site_keys_locked(self,keys):
-        self.p._gate();need(type(keys)is dict and keys and len(set(keys.values()))==len(keys),'distinct V3 site key pins')
+        self.p._gate();need(type(keys)is dict and keys and len(set(keys.values()))==len(keys),'distinct V3 site key pins');prior=self.historical_key_pins_locked()
         for lane,key in keys.items():
-            pin=digest(key);want=dict(scope=self.j.scope,mode=self.mode,slot=self.slot,lane=lane,pin=pin)
+            pin=digest(key);need(pin not in prior,'V3 key aliases independently signed historical field lane');want=dict(scope=self.j.scope,mode=self.mode,slot=self.slot,lane=lane,pin=pin)
             row=self.j.db.execute('SELECT slot,lane,raw,mac FROM corrected_class_field_v3_key_pin WHERE pin=?',(pin,)).fetchone()
             if row is None:
                 raw,mac=self.p._sign(KEY_DOMAIN,want);self.j.db.execute('INSERT INTO corrected_class_field_v3_key_pin VALUES(?,?,?,?,?)',(pin,self.slot,lane,raw,mac))
             else:need(row[:2]==(self.slot,lane) and signed(row[2],row[3],self.p._key,KEY_DOMAIN)==want,'cross-site or damaged V3 signing key alias')
+    def verify_site_key_pins_locked(self,pins):
+        self.p._gate()
+        for lane,pin in pins.items():
+            row=self.j.db.execute('SELECT slot,lane,raw,mac FROM corrected_class_field_v3_key_pin WHERE pin=?',(pin,)).fetchone()
+            need(row and row[:2]==(self.slot,lane) and signed(row[2],row[3],self.p._key,KEY_DOMAIN)==dict(scope=self.j.scope,mode=self.mode,slot=self.slot,lane=lane,pin=pin),'lost/changed independent V3 site key')
     def _gate(self,now=None):
         self.p._gate(now)
+        self.verify_site_key_pins_locked(self.sitePins)
         need(self._execute('SELECT raw,mac,pin FROM corrected_class_field_policy WHERE id=1').fetchone()==self.approval,'exact field approval required in shared transaction')
         if now is not None:need(self.a['issued']<=ticks(now)<self.a['expires'],'expired field alternate review')
     def _registry(self,g):

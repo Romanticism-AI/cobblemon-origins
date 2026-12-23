@@ -1,0 +1,364 @@
+Unpacking 1.21.1/server-1.21.1.jar (versions:1.21.1) to versions/1.21.1/server-1.21.1.jar
+Unpacking com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar (libraries:com.github.oshi:oshi-core:6.4.10) to libraries/com/github/oshi/oshi-core/6.4.10/oshi-core-6.4.10.jar
+Unpacking com/google/code/gson/gson/2.10.1/gson-2.10.1.jar (libraries:com.google.code.gson:gson:2.10.1) to libraries/com/google/code/gson/gson/2.10.1/gson-2.10.1.jar
+Unpacking com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar (libraries:com.google.guava:failureaccess:1.0.1) to libraries/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar
+Unpacking com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar (libraries:com.google.guava:guava:32.1.2-jre) to libraries/com/google/guava/guava/32.1.2-jre/guava-32.1.2-jre.jar
+Unpacking com/mojang/authlib/6.0.54/authlib-6.0.54.jar (libraries:com.mojang:authlib:6.0.54) to libraries/com/mojang/authlib/6.0.54/authlib-6.0.54.jar
+Unpacking com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar (libraries:com.mojang:brigadier:1.3.10) to libraries/com/mojang/brigadier/1.3.10/brigadier-1.3.10.jar
+Unpacking com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar (libraries:com.mojang:datafixerupper:8.0.16) to libraries/com/mojang/datafixerupper/8.0.16/datafixerupper-8.0.16.jar
+Unpacking com/mojang/logging/1.2.7/logging-1.2.7.jar (libraries:com.mojang:logging:1.2.7) to libraries/com/mojang/logging/1.2.7/logging-1.2.7.jar
+Unpacking commons-io/commons-io/2.15.1/commons-io-2.15.1.jar (libraries:commons-io:commons-io:2.15.1) to libraries/commons-io/commons-io/2.15.1/commons-io-2.15.1.jar
+Unpacking io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar (libraries:io.netty:netty-buffer:4.1.97.Final) to libraries/io/netty/netty-buffer/4.1.97.Final/netty-buffer-4.1.97.Final.jar
+Unpacking io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar (libraries:io.netty:netty-codec:4.1.97.Final) to libraries/io/netty/netty-codec/4.1.97.Final/netty-codec-4.1.97.Final.jar
+Unpacking io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar (libraries:io.netty:netty-common:4.1.97.Final) to libraries/io/netty/netty-common/4.1.97.Final/netty-common-4.1.97.Final.jar
+Unpacking io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar (libraries:io.netty:netty-handler:4.1.97.Final) to libraries/io/netty/netty-handler/4.1.97.Final/netty-handler-4.1.97.Final.jar
+Unpacking io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar (libraries:io.netty:netty-resolver:4.1.97.Final) to libraries/io/netty/netty-resolver/4.1.97.Final/netty-resolver-4.1.97.Final.jar
+Unpacking io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar (libraries:io.netty:netty-transport:4.1.97.Final) to libraries/io/netty/netty-transport/4.1.97.Final/netty-transport-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar (libraries:io.netty:netty-transport-classes-epoll:4.1.97.Final) to libraries/io/netty/netty-transport-classes-epoll/4.1.97.Final/netty-transport-classes-epoll-4.1.97.Final.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-x86_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar
+Unpacking io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar (libraries:io.netty:netty-transport-native-epoll:4.1.97.Final:linux-aarch_64) to libraries/io/netty/netty-transport-native-epoll/4.1.97.Final/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar
+Unpacking io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar (libraries:io.netty:netty-transport-native-unix-common:4.1.97.Final) to libraries/io/netty/netty-transport-native-unix-common/4.1.97.Final/netty-transport-native-unix-common-4.1.97.Final.jar
+Unpacking it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar (libraries:it.unimi.dsi:fastutil:8.5.12) to libraries/it/unimi/dsi/fastutil/8.5.12/fastutil-8.5.12.jar
+Unpacking net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar (libraries:net.java.dev.jna:jna:5.14.0) to libraries/net/java/dev/jna/jna/5.14.0/jna-5.14.0.jar
+Unpacking net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar (libraries:net.java.dev.jna:jna-platform:5.14.0) to libraries/net/java/dev/jna/jna-platform/5.14.0/jna-platform-5.14.0.jar
+Unpacking net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar (libraries:net.sf.jopt-simple:jopt-simple:5.0.4) to libraries/net/sf/jopt-simple/jopt-simple/5.0.4/jopt-simple-5.0.4.jar
+Unpacking org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar (libraries:org.apache.commons:commons-lang3:3.14.0) to libraries/org/apache/commons/commons-lang3/3.14.0/commons-lang3-3.14.0.jar
+Unpacking org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-api:2.22.1) to libraries/org/apache/logging/log4j/log4j-api/2.22.1/log4j-api-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-core:2.22.1) to libraries/org/apache/logging/log4j/log4j-core/2.22.1/log4j-core-2.22.1.jar
+Unpacking org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar (libraries:org.apache.logging.log4j:log4j-slf4j2-impl:2.22.1) to libraries/org/apache/logging/log4j/log4j-slf4j2-impl/2.22.1/log4j-slf4j2-impl-2.22.1.jar
+Unpacking org/joml/joml/1.10.5/joml-1.10.5.jar (libraries:org.joml:joml:1.10.5) to libraries/org/joml/joml/1.10.5/joml-1.10.5.jar
+Unpacking org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar (libraries:org.lz4:lz4-java:1.8.0) to libraries/org/lz4/lz4-java/1.8.0/lz4-java-1.8.0.jar
+Unpacking org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar (libraries:org.slf4j:slf4j-api:2.0.9) to libraries/org/slf4j/slf4j-api/2.0.9/slf4j-api-2.0.9.jar
+Starting net.fabricmc.loader.impl.game.minecraft.BundlerClassPathCapture
+[16:14:27] [main/INFO]: Loading Minecraft 1.21.1 with Fabric Loader 0.20.1
+[16:14:27] [main/INFO]: Fabric is preparing JARs on first launch, this may take a few seconds...
+[16:14:28] [main/INFO]: Loading 66 mods:
+	- cobblemon 1.8.4+1.21.1
+	   |-- com_ibm_icu_icu4j 71.1
+	   |-- fabric-language-kotlin 1.13.6+kotlin.2.2.20
+	   |    |-- org_jetbrains_kotlin_kotlin-reflect 2.2.20
+	   |    |-- org_jetbrains_kotlin_kotlin-stdlib 2.2.20
+	   |    |-- org_jetbrains_kotlin_kotlin-stdlib-jdk7 2.2.20
+	   |    |-- org_jetbrains_kotlin_kotlin-stdlib-jdk8 2.2.20
+	   |    |-- org_jetbrains_kotlinx_atomicfu-jvm 0.29.0
+	   |    |-- org_jetbrains_kotlinx_kotlinx-coroutines-core-jvm 1.10.2
+	   |    |-- org_jetbrains_kotlinx_kotlinx-coroutines-jdk8 1.10.2
+	   |    |-- org_jetbrains_kotlinx_kotlinx-datetime-jvm 0.7.1
+	   |    |-- org_jetbrains_kotlinx_kotlinx-io-bytestring-jvm 0.8.0
+	   |    |-- org_jetbrains_kotlinx_kotlinx-io-core-jvm 0.8.0
+	   |    |-- org_jetbrains_kotlinx_kotlinx-serialization-cbor-jvm 1.9.0
+	   |    |-- org_jetbrains_kotlinx_kotlinx-serialization-core-jvm 1.9.0
+	   |    \-- org_jetbrains_kotlinx_kotlinx-serialization-json-jvm 1.9.0
+	   |-- org_graalvm_js_js 22.3.0
+	   |-- org_graalvm_regex_regex 22.3.0
+	   |-- org_graalvm_sdk_graal-sdk 22.3.0
+	   |-- org_graalvm_truffle_truffle-api 22.3.0
+	   |-- org_mongodb_mongodb-driver-core 4.10.2
+	   \-- org_mongodb_mongodb-driver-sync 4.10.2
+	- fabric-api 0.116.19+1.21.1
+	   |-- fabric-api-base 0.4.42+6573ed8c19
+	   |-- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	   |-- fabric-biome-api-v1 13.0.31+d527f9fd19
+	   |-- fabric-block-api-v1 1.1.0+0bc3503219
+	   |-- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	   |-- fabric-command-api-v1 1.2.49+f71b366f19
+	   |-- fabric-command-api-v2 2.2.28+6ced4dd919
+	   |-- fabric-commands-v0 0.2.66+df3654b319
+	   |-- fabric-content-registries-v0 8.0.20+b559734419
+	   |-- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	   |-- fabric-convention-tags-v2 2.12.0+c3656daa19
+	   |-- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	   |-- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	   |-- fabric-data-generation-api-v1 20.3.2+7439032a19
+	   |-- fabric-dimensions-v1 4.0.1+65213ef819
+	   |-- fabric-entity-events-v1 1.8.0+2b27e0a419
+	   |-- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	   |-- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	   |-- fabric-item-api-v1 11.3.1+467044f319
+	   |-- fabric-item-group-api-v1 4.1.8+def88e3a19
+	   |-- fabric-lifecycle-events-v1 2.6.0+0865547519
+	   |-- fabric-loot-api-v2 3.0.16+3f89f5a519
+	   |-- fabric-loot-api-v3 1.0.4+3f89f5a519
+	   |-- fabric-message-api-v1 6.0.14+8aaf3aca19
+	   |-- fabric-networking-api-v1 4.3.1+d30f6a7919
+	   |-- fabric-object-builder-api-v1 15.2.2+40875a9319
+	   |-- fabric-particles-v1 4.0.2+6573ed8c19
+	   |-- fabric-recipe-api-v1 5.0.16+2475392c19
+	   |-- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	   |-- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	   |-- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	   |-- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	   |-- fabric-resource-loader-v0 1.3.2+c57a902519
+	   |-- fabric-screen-handler-api-v1 1.3.91+b559734419
+	   |-- fabric-tag-api-v1 1.3.1+1eb36c0719
+	   |-- fabric-transfer-api-v1 5.4.5+9eaf054019
+	   \-- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabricloader 0.20.1
+	   \-- mixinextras 0.5.5
+	- java 21
+	- minecraft 1.21.1
+	- origins_guardian_level_cap_test_only 1.0.0
+[16:14:28] [main/INFO]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/workspace/scratch/77e5cb6e5870/dec23-guardian-level-cap-v3/libs/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[16:14:29] [main/WARN]: Error loading class: juuxel/adorn/block/variant/BlockVariantSets (java.lang.ClassNotFoundException: juuxel/adorn/block/variant/BlockVariantSets)
+[16:14:29] [main/WARN]: @Mixin target juuxel.adorn.block.variant.BlockVariantSets was not found mixins.cobblemon-common.json:invoker.AdornRegisterInvoker from mod cobblemon
+[16:14:29] [main/WARN]: Error loading class: net/minecraft/class_1140 (java.lang.ClassNotFoundException: net/minecraft/class_1140)
+[16:14:29] [main/WARN]: @Mixin target net.minecraft.class_1140 was not found mixins.cobblemon-fabric.json:FabricSoundEngineMixin from mod cobblemon
+[16:14:29] [main/INFO]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[16:14:33] [main/INFO]: Booting LaxPermissionValidator, permissions will be checked using Minecrafts permission level system, see https://minecraft.wiki/w/Permission_level
+[16:14:33] [main/INFO]: Launching Cobblemon 1.8.4 
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:pokemon
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:empty_pokeball
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:boat
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:chest_boat
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:poke_bobber
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:generic_bedrock
+[16:14:34] [main/ERROR]: No data fixer registered for cobblemon:npc
+[16:14:35] [main/INFO]: Starting the Best Spawner...
+[16:14:35] [main/INFO]: Loaded 7 spawning condition types.
+[16:14:35] [main/INFO]: Loaded 6 spawnable position types.
+[16:14:35] [main/INFO]: Loaded 4 spawn detail types.
+[16:14:35] [Cobblemon Showdown/INFO]: Starting showdown service...
+[16:14:37] [Cobblemon Showdown/INFO]: Showdown has been started!
+[16:14:37] [main/INFO]: Note: Cobblemon data registries are only loaded once per server instance as Pokémon species are not safe to reload.
+[16:14:37] [main/INFO]: Registered the cobblemon:molang registry
+[16:14:37] [main/INFO]: Registered the cobblemon:species_features registry
+[16:14:37] [main/INFO]: Registered the cobblemon:global_species_features registry
+[16:14:37] [main/INFO]: Registered the cobblemon:species_feature_assignments registry
+[16:14:37] [main/INFO]: Registered the cobblemon:action_effects registry
+[16:14:37] [main/INFO]: Registered the cobblemon:moves registry
+[16:14:37] [main/INFO]: Registered the cobblemon:moveset_builders registry
+[16:14:37] [main/INFO]: Registered the cobblemon:abilities registry
+[16:14:37] [main/INFO]: Registered the cobblemon:behaviours registry
+[16:14:37] [main/INFO]: Registered the cobblemon:marks registry
+[16:14:37] [main/INFO]: Registered the cobblemon:species registry
+[16:14:37] [main/INFO]: Registered the cobblemon:species_additions registry
+[16:14:37] [main/INFO]: Registered the cobblemon:pokeballs registry
+[16:14:37] [main/INFO]: Registered the cobblemon:properties_tab_completion registry
+[16:14:37] [main/INFO]: Registered the cobblemon:party_pools registry
+[16:14:37] [main/INFO]: Registered the cobblemon:party_compositions registry
+[16:14:37] [main/INFO]: Registered the cobblemon:spawn_detail_presets registry
+[16:14:37] [main/INFO]: Registered the cobblemon:spawn_rules registry
+[16:14:37] [main/INFO]: Registered the cobblemon:mechanics registry
+[16:14:37] [main/INFO]: Registered the cobblemon:bag_items registry
+[16:14:37] [main/INFO]: Registered the cobblemon:held_items registry
+[16:14:37] [main/INFO]: Registered the cobblemon:dialogues registry
+[16:14:37] [main/INFO]: Registered the cobblemon:natural_materials registry
+[16:14:37] [main/INFO]: Registered the cobblemon:fossils registry
+[16:14:37] [main/INFO]: Registered the cobblemon:npc_preset registry
+[16:14:37] [main/INFO]: Registered the cobblemon:npc registry
+[16:14:37] [main/INFO]: Registered the cobblemon:dex_entries registry
+[16:14:37] [main/INFO]: Registered the cobblemon:dex_entry_additions registry
+[16:14:37] [main/INFO]: Registered the cobblemon:dexes registry
+[16:14:37] [main/INFO]: Registered the cobblemon:dex_additions registry
+[16:14:37] [main/INFO]: Registered the cobblemon:cosmetic_items registry
+[16:14:37] [main/INFO]: Registered the cobblemon:callbacks registry
+[16:14:37] [main/INFO]: Registered the cobblemon:unlockable_pc_box_wallpapers registry
+[16:14:37] [main/INFO]: Registered the cobblemon:starters registry
+[16:14:37] [main/INFO]: Registered the cobblemon:spawn_pool_world registry
+[16:14:37] [main/INFO]: Registered the cobblemon:pokerods registry
+[16:14:37] [main/INFO]: Registered the cobblemon:berries registry
+[16:14:37] [main/INFO]: Registered the cobblemon:habitat_pools registry
+[16:14:37] [main/INFO]: Registered the cobblemon:seasonings registry
+[16:14:37] [main/INFO]: Registered the cobblemon:pokemon_interactions registry
+[16:14:37] [main/INFO]: Registered the cobblemon:spawn_bait_effects registry
+[16:14:37] [main/INFO]: Registered the cobblemon:ride_settings registry
+[16:14:37] [main/INFO]: Registered the cobblemon:technical_machines registry
+[16:14:38] [main/WARN]: Failed to load eula.txt
+[16:14:38] [main/INFO]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[16:14:38] [main/INFO]: Starting test server
+[16:14:38] [Yggdrasil Key Fetcher/ERROR]: Failed to request yggdrasil public key
+com.mojang.authlib.exceptions.MinecraftClientException: Failed to read from https://api.minecraftservices.com/publickeys due to api.minecraftservices.com
+	at knot/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:108) ~[authlib-6.0.54.jar:?]
+	at knot/com.mojang.authlib.minecraft.client.MinecraftClient.get(MinecraftClient.java:57) ~[authlib-6.0.54.jar:?]
+	at knot/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo.fetch(YggdrasilServicesKeyInfo.java:114) ~[authlib-6.0.54.jar:?]
+	at knot/com.mojang.authlib.yggdrasil.YggdrasilServicesKeyInfo$1.run(YggdrasilServicesKeyInfo.java:89) ~[authlib-6.0.54.jar:?]
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572) ~[?:?]
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317) ~[?:?]
+	at java.base/java.util.concurrent.ScheduledThreadPoolExecutor$ScheduledFutureTask.run(ScheduledThreadPoolExecutor.java:304) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144) ~[?:?]
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642) ~[?:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+Caused by: java.net.UnknownHostException: api.minecraftservices.com
+	at java.base/sun.nio.ch.NioSocketImpl.connect(NioSocketImpl.java:567) ~[?:?]
+	at java.base/java.net.SocksSocketImpl.connect(SocksSocketImpl.java:351) ~[?:?]
+	at java.base/java.net.Socket.connect(Socket.java:751) ~[?:?]
+	at java.base/sun.security.ssl.SSLSocketImpl.connect(SSLSocketImpl.java:304) ~[?:?]
+	at java.base/sun.net.NetworkClient.doConnect(NetworkClient.java:178) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:539) ~[?:?]
+	at java.base/sun.net.www.http.HttpClient.openServer(HttpClient.java:644) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.<init>(HttpsClient.java:265) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsClient.New(HttpsClient.java:378) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.getNewHttpClient(AbstractDelegateHttpsURLConnection.java:196) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect0(HttpURLConnection.java:1305) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.plainConnect(HttpURLConnection.java:1146) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.connect(HttpURLConnection.java:1075) ~[?:?]
+	at java.base/sun.net.www.protocol.https.AbstractDelegateHttpsURLConnection.connect(AbstractDelegateHttpsURLConnection.java:181) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream0(HttpURLConnection.java:1707) ~[?:?]
+	at java.base/sun.net.www.protocol.http.HttpURLConnection.getInputStream(HttpURLConnection.java:1632) ~[?:?]
+	at java.base/java.net.HttpURLConnection.getResponseCode(HttpURLConnection.java:531) ~[?:?]
+	at java.base/sun.net.www.protocol.https.HttpsURLConnectionImpl.getResponseCode(HttpsURLConnectionImpl.java:307) ~[?:?]
+	at knot/com.mojang.authlib.minecraft.client.MinecraftClient.readInputStream(MinecraftClient.java:84) ~[authlib-6.0.54.jar:?]
+	... 9 more
+[16:14:39] [main/INFO]: Loaded 2080 recipes
+[16:14:39] [main/INFO]: Loaded 2211 advancements
+[16:14:39] [main/INFO]: Loaded 11 server scripts and 1 client scripts
+[16:14:41] [main/INFO]: Loaded 936 moves
+[16:14:41] [main/INFO]: Loaded 314 abilities
+[16:14:41] [main/INFO]: Loaded 49 entity behaviours
+[16:14:41] [main/INFO]: Loaded 168 marks
+[16:14:43] [main/INFO]: Finished additions
+[16:14:43] [cobblemon Datafixer Bootstrap/INFO]: 6 Datafixer optimizations took 22 milliseconds
+[16:14:44] [main/INFO]: Loaded 1025 Pokémon species
+[16:14:44] [main/INFO]: Loaded 0 party compositions.
+[16:14:44] [main/INFO]: Loaded 22 spawn detail presets.
+[16:14:44] [main/INFO]: Starting dummy Showdown battle to force it to pre-load data.
+[16:14:44] [main/INFO]: Imported 266 held item IDs from showdown
+[16:14:44] [main/INFO]: Loaded 15 fossils
+[16:14:45] [main/INFO]: Loaded 8 callbacks and 0 client callbacks
+[16:14:46] [main/INFO]: Loaded 70 berries
+[16:14:46] [main/INFO]: Loaded 167 Pokémon interaction sets
+[16:14:47] [main/INFO]: Applied 985 biome modifications to 64 of 64 new biomes in 11.09 ms
+[16:14:48] [Server thread/INFO]: Preparing start region for dimension minecraft:overworld
+[16:14:48] [Worker-Main-1/INFO]: Preparing spawn area: 2%
+[16:14:48] [Server thread/INFO]: Time elapsed: 138 ms
+[16:14:48] [Server thread/INFO]: Started game test server
+[16:14:48] [Server thread/INFO]: Optimizing spawn pools...
+[16:14:48] [Server thread/INFO]: 1 tests are now running at position 14531191, -59, 1064761!
+[16:14:48] [Server thread/INFO]: Running test batch 'defaultBatch:0' (1 tests)...
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:48] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [ ]
+[16:14:49] [Server thread/INFO]: [_]
+[16:14:49] [Server thread/INFO]: test-mock-player[embedded] logged in with entity id 3 at (-4.5, -60.0, -2.5)
+[16:14:49] [Server thread/ERROR]: .old File tm_moves for df29a2b6-06a2-41d3-a58d-1787d6127a83 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/ERROR]: .old File pokedex for df29a2b6-06a2-41d3-a58d-1787d6127a83 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/ERROR]: .old File cobblemonplayerdata for df29a2b6-06a2-41d3-a58d-1787d6127a83 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/INFO]: test-mock-player joined the game
+[16:14:49] [Server thread/INFO]: test-mock-player[embedded] logged in with entity id 4 at (1.5, -60.0, -9.5)
+[16:14:49] [Server thread/ERROR]: .old File tm_moves for 5273a943-909c-4452-b34e-f85ecd1d4112 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/ERROR]: .old File pokedex for 5273a943-909c-4452-b34e-f85ecd1d4112 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/ERROR]: .old File cobblemonplayerdata for 5273a943-909c-4452-b34e-f85ecd1d4112 is corrupt or missing. Data is lost
+[16:14:49] [Server thread/INFO]: test-mock-player joined the game
+[16:14:49] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP IDENTITIES first=df29a2b6-06a2-41d3-a58d-1787d6127a83 second=5273a943-909c-4452-b34e-f85ecd1d4112 firstLead=19b015b1-70b6-47f3-b752-3720f52a04d5 secondLead=8b63ed9b-0869-4693-8532-4a557a8e1323 guardianEntity=6e1253eb-8342-4625-8a74-8e331f704021 guardianPokemon=78fa63a3-3cc4-4dc5-b061-df68435a9914 supportEntity=069e9652-7a4b-4b43-ba0d-66acefb92e6f supportPokemon=215f99f5-6b40-452e-836d-9fda3ae0728d
+[16:14:49] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP STARTED true [started:true]
+[16:14:49] [Server thread/INFO]: [_]
+[16:14:50] [Server thread/INFO]: [_]
+[16:14:50] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP CHOICE seat=0 turn=1 target=p2a move=watergun
+[16:14:50] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP CHOICE seat=1 turn=1 target=p4b move=tackle
+[16:14:50] [Server thread/INFO]: [_]
+[16:14:50] [Server thread/INFO]: [_]
+[16:14:51] [Server thread/INFO]: [_]
+[16:14:51] [Server thread/INFO]: [_]
+[16:14:51] [Server thread/INFO]: [_]
+[16:14:51] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP FAINT 78fa63a3-3cc4-4dc5-b061-df68435a9914 hp=0 marker=0
+[16:14:51] [Server thread/INFO]: [_]
+[16:14:51] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [_]
+[16:14:52] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP FAINT 215f99f5-6b40-452e-836d-9fda3ae0728d hp=0 marker=1
+[16:14:53] [Server thread/INFO]: [_]
+[16:14:53] [Server thread/INFO]: [_]
+[16:14:53] [Server thread/INFO]: [_]
+[16:14:53] [Server thread/INFO]: [_]
+[16:14:53] [Server thread/INFO]: [_]
+[16:14:54] [Server thread/INFO]: [_]
+[16:14:54] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP POLL nativeTime=17 turn=1 queued=8
+[16:14:55] [Server thread/INFO]: [_]
+[16:14:55] [Server thread/INFO]: [_]
+[16:14:55] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP ENDED [started:true, ended:true] exact=true
+[16:14:55] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP VICTORY [started:true, ended:true, victory:false] exact=true
+[16:14:55] [Server thread/INFO]: [_]
+[16:14:55] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP XP first=9:559>10:560 second=10:560>10:560 events=[first:9>10:65] nativeCap=10 exact=true
+[16:14:55] [Server thread/INFO]: [STDOUT]: ORIGINS_GUARDIAN_LEVEL_CAP COMPLETE [started:true, ended:true, victory:false] choices=[1, 1] turns=1 faints=0,1 battle=9b817398-3492-4d4f-8a44-0ba5ca48162b
+[16:14:55] [Server thread/INFO]: [+]
+[16:14:55] [Server thread/INFO]: ========= 1 GAME TESTS COMPLETE IN 7.200 s ======================
+[16:14:55] [Server thread/INFO]: All 1 required tests passed :)
+[16:14:55] [Server thread/INFO]: ====================================================
+[16:14:55] [Server thread/INFO]: Stopping server
+[16:14:55] [Server thread/INFO]: Saving players
+[16:14:55] [Server thread/INFO]: Saving worlds
+[16:14:55] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:overworld
+[16:14:56] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_nether
+[16:14:56] [Server thread/INFO]: Saving chunks for level 'ServerLevel[Test Level]'/minecraft:the_end
+[16:14:57] [Server thread/INFO]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[16:14:57] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[16:14:57] [Server thread/INFO]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[16:14:57] [Server thread/INFO]: ThreadedAnvilChunkStorage: All dimensions are saved
+[16:14:57] [Server thread/INFO]: Game test server shutting down

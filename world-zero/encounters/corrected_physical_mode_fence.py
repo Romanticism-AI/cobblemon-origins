@@ -26,6 +26,15 @@ CLASS_FIELD_V3_SITES={
     'reedlock-fen-floodgate/bed-01':('zapdos_l3','4672648fce91b4532b96cb266c722e1c7d06a866a0624b765c650fa56e092a13'),
     'reedwind-meadows-igglybuff/bed-01':('zapdos_l1','f29c35667f0e83e0b69f0fe686fa567e65c2d97da20ffa864dcf8310beb7a7b8'),
 }
+SUPPORT_FIELD_MODE='support-bond-field-review-v1'
+SUPPORT_FIELD_REGISTRY='ORIGINS-CORRECTED-SUPPORT-BOND-PER-SITE-REGISTRY-V1'
+SUPPORT_FIELD_INDEX='e80c788e9e1b6bcc0aad96a700e47b684b37bbd836098720af29919481363647'
+SUPPORT_FIELD_SITES={
+    'cinderline-west-ash-fan-ekans/bed-01':('support_moltres_l3','b1627ba941cdbb066d97f91560209c30845c5b9e2decff8f8b4a3b8bff4a0fab'),
+    'emberthorn-wash-igglybuff/bed-01':('support_moltres_l1','70d7644228ba434d9b4a30291d5026dbd2b47c196af9173bbe995833be9824cb'),
+    'reedlock-fen-floodgate/bed-01':('support_zapdos_l3','37ada51af4714cfc65061d5c3364f877d23cc053b9d4288235cc73fde9172c92'),
+    'reedwind-meadows-igglybuff/bed-01':('support_zapdos_l1','925aac49b698965028bcd7ec045e591c401cb277ebc548bb9494e7b608dd1255'),
+}
 POLICY='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 APPROVAL='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-POLICY-V1'
 ROW='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-ROW-V1'
@@ -52,6 +61,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_ref(id TEXT PRIMARY KEY,raw 
 CREATE TABLE IF NOT EXISTS corrected_physical_field_registry(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_class_field_registry(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_class_field_v3_registry(slot TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_physical_support_field_registry(slot TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,actor TEXT NOT NULL,session TEXT NOT NULL,lead TEXT,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));""")
         with self.j.txn():
             self.j.db.execute('INSERT OR IGNORE INTO corrected_physical_fence_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
@@ -127,8 +137,25 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         if r is None or r['latestFieldGeneration']==0:need(not rows and burns==0,'orphan V3 field global rows');return
         need(rows and rows[-1][0]==r['latestFieldGeneration'] and burns>=2*len(rows),'lost independent V3 field head')
         need(not self.j.db.execute('SELECT 1 FROM corrected_physical_identity i LEFT JOIN corrected_physical_generation g ON g.slot=i.slot AND g.generation=i.generation AND g.mode=i.mode WHERE i.slot=? AND i.mode=? AND g.generation IS NULL',(slot,CLASS_FIELD_V3_MODE)).fetchone(),'orphan V3 field identity')
+    def _support_field_registry_locked(self,slot):
+        self._gate();need(slot in SUPPORT_FIELD_SITES,'unknown independent support class field bed')
+        row=self.j.db.execute('SELECT raw,mac FROM corrected_physical_support_field_registry WHERE slot=?',(slot,)).fetchone()
+        if row is None:return None
+        v=signed(row[0],row[1],self._key,SUPPORT_FIELD_REGISTRY)
+        need(set(v)=={'scope','mode','slot','policySha','approvalSha','latestFieldGeneration'} and v['scope']==self.j.scope and v['mode']==SUPPORT_FIELD_MODE and v['slot']==slot and v['policySha']==SUPPORT_FIELD_SITES[slot][1] and hashid(v['approvalSha']) and type(v['latestFieldGeneration']) is int and v['latestFieldGeneration']>=0,'damaged independently reviewed support slot registry')
+        return v
+    def _support_field_head_locked(self,slot):
+        if slot not in SUPPORT_FIELD_SITES:return
+        r=self._support_field_registry_locked(slot)
+        rows=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? AND mode=? ORDER BY generation',(slot,SUPPORT_FIELD_MODE)).fetchall()
+        burns=self.j.db.execute('SELECT count(*) FROM corrected_physical_identity WHERE slot=? AND mode=?',(slot,SUPPORT_FIELD_MODE)).fetchone()[0]
+        if r is None or r['latestFieldGeneration']==0:need(not rows and burns==0,'orphan support field global rows');return
+        need(rows and rows[-1][0]==r['latestFieldGeneration'] and burns>=2*len(rows),'lost independent support field head')
+        need(not self.j.db.execute('SELECT 1 FROM corrected_physical_identity i LEFT JOIN corrected_physical_generation g ON g.slot=i.slot AND g.generation=i.generation AND g.mode=i.mode WHERE i.slot=? AND i.mode=? AND g.generation IS NULL',(slot,SUPPORT_FIELD_MODE)).fetchone(),'orphan support field identity')
     def _mode_row_locked(self,mode,slot,generation):
         if mode in MODES:return True
+        if mode==SUPPORT_FIELD_MODE and slot in SUPPORT_FIELD_SITES:
+            v=self._support_field_registry_locked(slot);return v is not None and 0<generation<=v['latestFieldGeneration']
         if mode==CLASS_FIELD_V3_MODE and slot in CLASS_FIELD_V3_SITES:
             v=self._class_field_v3_registry_locked(slot);return v is not None and 0<generation<=v['latestFieldGeneration']
         if mode==CLASS_FIELD_MODE and slot==CLASS_FIELD_SLOT:
@@ -174,7 +201,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         else:need(hashid(v['retirementSha']) and ticks(v['readyAt'])>=0 and (v['boundSha'] is None or hashid(v['boundSha'])),'damaged retired physical generation')
         return v
     def latest_locked(self,slot):
-        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');self._field_head_locked(slot);self._class_field_head_locked(slot);self._class_field_v3_head_locked(slot);row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
+        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');self._field_head_locked(slot);self._class_field_head_locked(slot);self._class_field_v3_head_locked(slot);self._support_field_head_locked(slot);row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
         return None if row is None else self._row(slot,row[0])
     def assert_locked(self,mode,slot,generation,entity,pokemon):
         self._gate();v=self._row(slot,generation);need(v and (v['mode'],v['entity'],v['pokemon'])==(mode,entity,pokemon),'wrong exact corrected physical mode/generation');return v

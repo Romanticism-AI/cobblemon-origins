@@ -79,7 +79,9 @@ def run(inputs,bundle,core,geometry,config,out,java,accept_eula_for_this_fixture
     shutil.copyfile(inputs/'fabric.jar',out/'mods/fabric-api.jar');shutil.copyfile(inputs/'cobblemon.jar',out/'mods/cobblemon.jar')
     raw_config=config.read_bytes();need(h(raw_config)=='2a3718cdca8597748218f61d6efb73c51cdf59bcb450c2c7df3045c6c28e2d63','exact actual stock Cobblemon fixture config required');cfg=json.loads(raw_config);need(cfg.get('enableSpawning') is True,'expected actual stock Cobblemon test config')
     cfg['enableSpawning']=False
-    if curated_policy:cfg['exportStarterConfig']=True
+    if curated_policy:
+        cfg['exportStarterConfig']=True
+        cfg['maxPokemonLevel']=10
     (out/'config/cobblemon').mkdir(parents=True);(out/'config/cobblemon/main.json').write_text(json.dumps(cfg,indent=2)+'\n')
     probe=None
     if curated_policy:
@@ -106,7 +108,7 @@ def run(inputs,bundle,core,geometry,config,out,java,accept_eula_for_this_fixture
             observed=next((l for l in console.lines if 'ORIGINS_CURATED_BOOT {' in l),None)
             if observed is None:observed=console.wait(lambda l:'ORIGINS_CURATED_BOOT {' in l,'native curated config readback',20)
             flags=json.loads(observed.split('ORIGINS_CURATED_BOOT ',1)[1])
-            need(flags==dict(players=0,cobblemonNatural=False,starterOnJoin=False,useConfigStarters=True,starterCategories=0,vanillaNatural='false',randomTickSpeed='0',weatherCycle='false'),'actual curated stock configuration differs')
+            need(flags==dict(players=0,cobblemonNatural=False,starterOnJoin=False,useConfigStarters=True,starterCategories=0,maxPokemonLevel=10,vanillaNatural='false',randomTickSpeed='0',weatherCycle='false'),'actual curated stock configuration differs')
             probe['actualNativeFlags']=flags
         console.send('datapack list enabled');line=console.wait(lambda l:'enabled:' in l and '[vanilla' in l,'actual loaded file packs',30)
         active=re.findall(r'\[file/([^\]]+?\.zip) \(world\)\]',line);need(active==names,'unexpected actual ordered file pack registry '+str(active))

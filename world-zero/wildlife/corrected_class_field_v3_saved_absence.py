@@ -17,14 +17,15 @@ class FieldSavedAbsence:
         need(explicit is True and type(journal)is Journal,'explicit independent field file absence authority')
         allkeys=[stage_key,export_key,journal.key,*journal.keys.values(),journal.p._key,journal.j.deploy_key,*journal.j.keys.values()]
         need(all(type(k)is bytes and len(k)==32 and any(k) for k in allkeys) and len(set(allkeys))==len(allkeys) and all(digest(k) not in (journal.approval[2],journal.p.approval[2]) for k in allkeys),'independent field stage/export/native keys')
-        self.field=journal;self.stage_key=stage_key;self.export_key=export_key
+        self.field=journal;self.stage_key=stage_key;self.export_key=export_key;self.scannerPins=dict(savedStage=digest(stage_key),savedExport=digest(export_key))
+        with journal.j.txn():journal._gate();journal.reserve_site_keys_locked(dict(savedStage=stage_key,savedExport=export_key))
     def _flush(self,raw,tag,now):
         d=json.loads(raw)[0];need(d in (FLUSH,UNSTARTED_FLUSH),'foreign field native flush domain')
         f=signed(raw,tag,self.field.keys['flush'],d)
         with self.field.j.txn():
             if d==UNSTARTED_FLUSH:
-                self.field._gate(now);self.field._verify_unstarted_locked(self.field._latest(),f,now);return f
-            self.field._gate(now);v=self.field._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no retained field removal')
+                self.field._gate(now);self.field.verify_site_key_pins_locked(self.scannerPins);self.field._verify_unstarted_locked(self.field._latest(),f,now);return f
+            self.field._gate(now);self.field.verify_site_key_pins_locked(self.scannerPins);v=self.field._latest();need(v and v['phase'] in ('INSERTING','ACTIVE','ACTION_ISSUED','TERMINAL_PENDING'),'no retained field removal')
             want=dict(**self.field._doc(v),boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason=f['reason'],observed=f['observed'],flushTick=f['flushTick'],boot=f['boot'],actualRemoval=True,explicitFlush=True,loadedAbsence=True)
             need(f==want and f['boot']==v['encounterBoot'] and hexid(f['boot']) not in (self.field.j.scope['world'],self.field.j.scope['deployment'],v['actor'],v['session'],v['lead'],v['entity'],v['pokemon']) and f['reason'] in ('KILLED','DISCARDED') and (f['reason']=='KILLED')==(v['phase']=='TERMINAL_PENDING') and v['observed']<=ticks(f['observed'])<=ticks(f['flushTick'])<=now,'wrong true-flush field generation boundary')
         return f

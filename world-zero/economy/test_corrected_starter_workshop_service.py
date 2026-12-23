@@ -131,6 +131,108 @@ class Test(unittest.TestCase):
      if out:Path(out).write_text(raw.hex()+':'+tag.hex()+'\n'+raw2.hex()+':'+tag2.hex()+'\n')
      private=Path(tmp)/'private';private.mkdir(mode=0o700);file=private/'recurring-runtime.cache';self.assertEqual(repair_publish(file,routine,boot,mj.scope[2],2,due+1,[s.owner],cachekey),len(raw2));self.assertEqual(file.read_bytes(),tag2+raw2)
      hs=gather(10500,rs,RoutineContinuation,ROUTINE);self.assertEqual(j.current_wear(s.owner),7 if realm==2 else 8);self.assertEqual(routine.material_budget.available(s.owner,'stormfern_wrap' if realm==2 else 'cistern_fitting',1),0)
+     if realm==2 and os.getenv('ORIGINS_LOCKBANK_POSITIVE_QUOTE'):
+      from corrected_lockbank_discovery import Book as DiscoveryBook,Journal as DiscoveryJournal,Observation,DOMAIN as DISCOVERY_DOMAIN
+      from corrected_lockbank_issuer import Journal as PickIssuer,Request as PickRequest
+      from corrected_lockbank_grade_choice import QuoteJournal,NATIVE_QUOTE,NATIVE_CONFIRM,Confirm,grades,Quote
+      from corrected_starter_parts import part_digest
+      clock=12000;counter=11000;budget=routine.material_budget
+      for cycle in range(25):
+       # Actual recurring gathers preserve Q3 quality. Each extract is an
+       # independently settled native receipt; repairs consume paid Wraps.
+       while hj.custody(s.owner).uses>=3:
+        hs=gather(clock,hs,RoutineContinuation,ROUTINE);clock+=1000
+       host.wear=hj.custody(s.owner).uses
+       stock,_=budget.ledger(s.owner);fibers=sum(stock.get(('stormfern_fiber',g),0) for g in (1,2,3));wraps=sum(stock.get(('stormfern_wrap',g),0) for g in (1,2,3))
+       if fibers>=6 and wraps==0:
+        # two actual paid Wrap crafts, leaving >=2 earned fibers
+        for k in range(2):counter+=1;_,hs,_=craft('stormfern_wrap',clock,counter,hs);clock+=1000
+        break
+       counter+=1;res,hs,partv=craft('stormfern_wrap',clock,counter,hs);clock+=1000
+       inv=list(host.cells);inv[40],inv[res.output_slot]=inv[res.output_slot],inv[40];host.cells=tuple(inv);counter+=1;q=RoutineRequest(s.owner,s.world,s.deployment,s.session,U(counter),clock,7,'repair',part_digest('stormfern_wrap',1),partv.receipt,1,False)
+       rr,_=routine.preview(host,q);rp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.nonce,'TOOL_REPAIR_USE',hs.revision+1,clock,clock+60,routine_intent(routine.source,rr));fh.ledger=routine;routine.prepare(host,q,rp);start(f,rp);routine.start(host,rp);host.cells=rr.inventoryAfter;host.tick=clock+1;doc=routine_fields(routine.source,rr,rp,host.tick);doc['nativeFileSha']=h(f'quote-repair:{clock}'.encode());raw=canonical(doc);host.wire=HarvestWire(raw,digest(routine.repair_key,(ROUTINE_REPAIR+'\0').encode()+raw,'sha256'));v=routine.recover(host,rp);settle(f,v);hj.apply_first_service(s.owner);hs=rp;clock+=1000
+      else:raise AssertionError('actual earned Lockbank repair loop did not accumulate reserve')
+      stock,_=budget.ledger(s.owner);self.assertGreaterEqual(sum(stock.get(('stormfern_fiber',g),0) for g in (1,2,3)),2);self.assertEqual(stock.get(('stormfern_wrap',1),0),2)
+      db=DiscoveryBook(Path(os.environ['ORIGINS_CORRECTED_WOODLAND']).read_bytes(),Path(os.environ['ORIGINS_CORRECTED_PROVIDER_CONTAINER']).read_bytes());dj=DiscoveryJournal(Path(tmp)/'lockbank-discovery',db,s.world,s.deployment,mj.scope[2],b'T'*32,create=True)
+      obs=Observation(s.owner,s.session,s.world,s.deployment,boot,s.stage,s.geometry,s.packset,mj.scope[2],db.identity,'a'*64,'b'*64,3,clock,999,(float(1534.5).hex(),float(69.1).hex(),float(672.5).hex()));raw=canonical(obs.fields());discovery=dj.ingest(raw,digest(b'T'*32,(DISCOVERY_DOMAIN+'\0').encode()+raw,'sha256'),boot,clock)
+      issuer=PickIssuer(Path(tmp)/'lockbank-issuer',dj,budget,b'V'*32,create=True);budget.attach_lockbank_issuer(issuer);quotes=QuoteJournal(Path(tmp)/'lockbank-quotes',issuer,b'Y'*32,b'X'*32,create=True)
+      q=PickRequest(s.owner,s.world,s.deployment,s.session,U(20000),U(20001),clock+1,7,'a'*64,'b'*64,discovery,'c'*64,3)
+      env=dict(schema=NATIVE_QUOTE,scope=dict(stage=s.stage,geometry=s.geometry,packset=s.packset,world=s.world,deployment=s.deployment,runtime=mj.scope[2]),boot=boot,observed=clock+1,request=asdict(q),cells=[asdict(c) if c else None for c in host.cells]);raw=canonical(env);ack,tag=quotes.ingest_quote(raw,digest(b'Y'*32,(NATIVE_QUOTE+'\0').encode()+raw,'sha256'),boot,clock+1)
+      d=json.loads(ack);quote=quotes._quote(canonical(d['quote']));self.assertTrue(quote.higher);c=Confirm(s.owner,s.session,quote.sha(),clock+2,True,grades(quote));env=dict(schema=NATIVE_CONFIRM,scope=env['scope'],boot=boot,observed=clock+2,confirm=asdict(c),cells=env['cells']);raw=canonical(env);(_,tag),after=quotes.ingest_confirm(raw,digest(b'Y'*32,(NATIVE_CONFIRM+'\0').encode()+raw,'sha256'),boot,clock+2)
+      self.assertEqual(sum(x.count for x in after if x and x.key=='stormfern_wrap'),1);self.assertEqual(quotes.db.execute("SELECT phase FROM quotes").fetchone()[0],'CONFIRMED')
+      # Confirmation is not a tool payment, so independently earned stock
+      # still unchanged until actual native same-file shared release.
+      self.assertEqual(budget.ledger(s.owner)[0],stock)
+      from corrected_lockbank_grade_issuer import Journal as GradeIssuer,intent as grade_intent,fields as grade_fields,WIRE as GRADE_WIRE
+      class IssuerHost:
+       def exact_grade_issuer_inventory(self,*a):return host.cells
+       def exact_grade_issuer_gate(self,*a):return True
+       def exact_grade_issuer_frozen(self,*a):return True
+       def exact_grade_issuer_saved_tick(self,*a):return self.saved
+       def exact_grade_issuer_saved_wire(self,*a):return self.wire
+       def exact_grade_issuer_same_file(self,*a):return True
+      gi=GradeIssuer(Path(tmp)/'lockbank-grade-issuer',quotes,b'W'*32,create=True);budget.attach_lockbank_grade_issuer(gi);ih=IssuerHost();order=gi.preview(ih,s.owner,quote.sha(),clock+2);plan=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,q.nonce,'TOOL_ISSUE',hs.revision+1,clock+2,clock+60,grade_intent(gi.source,order));gi.prepare(ih,s.owner,quote.sha(),plan);fh.ledger=gi;start(f,plan);gi.start(ih,plan);host.cells=order.after;ih.saved=clock+3;doc=grade_fields(gi.source,order,plan,ih.saved)
+      fixture=os.getenv('ORIGINS_LOCKBANK_GRADE_PAID_CASE')
+      if fixture:Path(fixture).write_bytes(canonical(dict(fields=doc,starterSerial=issue.request.serial,before=[asdict(c) if c else None for c in order.before],after=[asdict(c) if c else None for c in order.after])))
+      golden=os.getenv('ORIGINS_LOCKBANK_GRADE_PAID_GOLDEN')
+      if golden:
+       raw,tag=map(bytes.fromhex,next(l.split('CORRECTED_LOCKBANK_GRADE_ISSUER_GOLDEN ',1)[1].strip() for l in Path(golden).read_text().splitlines() if 'CORRECTED_LOCKBANK_GRADE_ISSUER_GOLDEN ' in l).split(':'));saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(canonical(doc),canonical(saved))
+      else:doc['nativeFileSha']=h(b'detached paid grade issuer');raw=canonical(doc);tag=digest(b'W'*32,(GRADE_WIRE+'\0').encode()+raw,'sha256')
+      ih.wire=(raw,tag);paid_issuer=gi.recover(ih,plan);settle(f,paid_issuer)
+      self.assertEqual(gi.released(s.owner)[0][2],paid_issuer);post,_=budget.ledger(s.owner);self.assertEqual(sum(post.get(('stormfern_wrap',g),0) for g in (1,2,3)),1)
+      self.assertEqual(sum(post.get(('stormfern_fiber',g),0) for g in (1,2,3)),sum(stock.get(('stormfern_fiber',g),0) for g in (1,2,3))-2)
+      marker_candidate=os.getenv('ORIGINS_LOCKBANK_OFFLINE_CANDIDATE')
+      if marker_candidate:
+       from corrected_lockbank_marker_journal import Journal as MarkerJournal,Seat as MarkerSeat,OFFLINE_REVIEW
+       from corrected_lockbank_practical import Journal as Practical,Hit as PracticalHit,event as practical_event,DOMAIN as PRACTICAL_DOMAIN
+       directory=Path(marker_candidate);mr=(directory/'candidate.json').read_bytes();md=json.loads(mr);sd=dict(md['seat']);sd.pop('schema');sd.pop('legacy');marker_seat=MarkerSeat(**sd);mt=bytes.fromhex(md['tag'])
+       marker_journal=MarkerJournal(Path(tmp)/'lockbank-marker',db.lockbank,s.world,s.deployment,mj.scope[2],b'm'*32,b'n'*32,create=True,offline_review_key=b'D'*32)
+       marker_proof=marker_journal.import_reviewed_offline(marker_seat,mt,mr,digest(b'D'*32,(OFFLINE_REVIEW+'\0').encode()+mr,'sha256'),directory,[U(n) for n in range(10,54)],stopped=True)
+       practical=Practical(Path(tmp)/'lockbank-practical',gi,marker_journal,marker_seat,mt,b'F'*32,create=True)
+       from corrected_lockbank_paid import tool_text
+       from stage33_cook_paid import fingerprint
+       tool=fingerprint(tool_text(s.owner,q.serial,12));selected=order.quote.slot;self.assertLess(selected,9);self.assertEqual(host.cells[selected].digest,tool);events=[]
+       # Genuine paid higher-grade pick, no supervised award or wear debit.
+       for i,tick in enumerate((clock+100,clock+108,clock+122)):
+        hit=PracticalHit(s.owner,s.session,s.world,s.deployment,boot,s.stage,s.geometry,s.packset,mj.scope[2],practical.source,marker_seat.marker,marker_proof,q.serial,paid_issuer.receipt,discovery,U(999),tick,1000+i,selected,tool);hit=replace(hit,event=practical_event(hit));raw=canonical(hit.fields());events.append(hit.fields())
+        golden=os.getenv('ORIGINS_LOCKBANK_PRACTICAL_GOLDEN')
+        if golden:
+         lines=[l.split('CORRECTED_LOCKBANK_PRACTICAL_GOLDEN ',1)[1].strip() for l in Path(golden).read_text().splitlines() if 'CORRECTED_LOCKBANK_PRACTICAL_GOLDEN ' in l];native_raw,seal=map(bytes.fromhex,lines[i].split(':'));self.assertEqual(native_raw,raw)
+        else:seal=digest(b'F'*32,(PRACTICAL_DOMAIN+'\0').encode()+raw,'sha256')
+        result=practical.ingest(raw,seal,boot,tick);self.assertEqual(result is not None,i==2)
+       head=practical.enrollment_head(s.owner);self.assertEqual(head.uses,12);self.assertEqual(head.xp,0);self.assertEqual(head.issuer,paid_issuer.receipt);self.assertEqual(head.discovery,discovery)
+       out=os.getenv('ORIGINS_LOCKBANK_PRACTICAL_CASE')
+       if out:Path(out).write_bytes(canonical(events))
+       if os.getenv('ORIGINS_LOCKBANK_ACTUAL_HARVEST'):
+        from corrected_lockbank_paid import Journal as ClayJournal,Hit as ClayHit,Wire as ClayWire,HIT as CLAY_HIT,WIRE as CLAY_WIRE,event_id as clay_event,fields as clay_fields,Order as ClayOrder
+        clay=ClayJournal(Path(tmp)/'lockbank-clay',db.lockbank,f,marker_journal,marker_seat,b'H'*32,b'N'*32,create=True)
+        class ClayHost:
+         def exact_current_corrected_paid_pick_and_practical(self,owner):return practical.enrollment_head(owner)
+         def exact_current_corrected_pick_issuer_and_discovery(self,q,*a):return q==head
+         def actual_current_corrected_lockbank_hit(self,q):return True
+         def native_corrected_lockbank_inventory(self,*a):return host.cells
+         def exact_corrected_lockbank_frozen(self,*a):return True
+         def native_corrected_lockbank_saved_tick(self,*a):return self.tick
+         def native_corrected_lockbank_wire(self,*a):return self.wire
+         def exact_corrected_lockbank_same_file_frozen(self,*a):return True
+        ch=ClayHost();clay.enroll(ch,s.owner);self.assertEqual(clay.current(s.owner),head);fh.ledger=clay;budget.l=clay
+        for i,tick in enumerate((clock+300,clock+309,clock+318)):
+         hit=ClayHit(s.stage,s.geometry,s.packset,db.lockbank.identity,marker_proof,s.owner,s.world,s.deployment,s.session,marker_seat.marker,q.serial,U(999),tick,0,3,selected,12,tool,head.issuer,head.discovery,head.practical);hit=replace(hit,event=clay_event(hit));raw=canonical(hit.fields());w=ClayWire(raw,digest(b'H'*32,(CLAY_HIT+'\0').encode()+raw,'sha256'))
+         if i<2:clay.observe(ch,hit,w)
+         else:
+          order=clay.preview(ch,hit,w);self.assertIsInstance(order,ClayOrder);cp=Plan(s.stage,s.geometry,s.packset,s.world,s.deployment,s.owner,s.session,hit.event,'HARVEST',plan.revision+1,tick,tick+60,h(canonical(asdict(order))));clay.observe(ch,hit,w,cp)
+        start(f,cp);clay.start(ch,cp);host.cells=order.afterCells;ch.tick=tick+1;doc=clay_fields(order,cp,ch.tick)
+        out=os.getenv('ORIGINS_LOCKBANK_ACTUAL_HARVEST_CASE')
+        if out:Path(out).write_bytes(canonical([dict(fields=doc,starterSerial=issue.request.serial,before=[asdict(c) if c else None for c in order.beforeCells],after=[asdict(c) if c else None for c in order.afterCells])]))
+        golden=os.getenv('ORIGINS_LOCKBANK_ACTUAL_HARVEST_GOLDEN')
+        if golden:
+         row=next(json.loads(l.split('CORRECTED_LOCKBANK_PAID_GOLDEN ',1)[1]) for l in Path(golden).read_text().splitlines() if 'CORRECTED_LOCKBANK_PAID_GOLDEN ' in l);raw=row['raw'].encode();saved=json.loads(raw);saved.pop('nativeFileSha');self.assertEqual(canonical(doc),canonical(saved));seal=bytes.fromhex(row['tag'])
+        else:doc['nativeFileSha']=h(b'fixture clay native saved file');raw=canonical(doc);seal=digest(b'N'*32,(CLAY_WIRE+'\0').encode()+raw,'sha256')
+        ch.wire=ClayWire(raw,seal);settled=clay.recover(ch,cp);settle(f,settled);clay.release(cp);self.assertEqual(clay.current(s.owner).uses,9);self.assertEqual(clay.xp(s.owner),6);self.assertEqual(order.grade,3)
+        # Actual separate paid clay source is not misread as starter material.
+        self.assertEqual(budget.ledger(s.owner)[0],post);clay.close();budget.l=None
+       practical.close();marker_journal.close()
+      gi.close();quotes.close();issuer.close();dj.close();budget.lockbank_grade_issuer=None;budget.lockbank_issuer=None
      j.close();wj.close();hj.close();mj.close()
     finally:ij.close();f.close()
 if __name__=='__main__':unittest.main()

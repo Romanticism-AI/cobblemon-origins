@@ -1,0 +1,77 @@
+{
+  "authenticatedPlayerCastProven": false,
+  "checks": {
+    "actualStockRealmGameTests": 3,
+    "actualStockSpeciesLevelSamples": 6,
+    "combatAssembly": 22,
+    "nativeLethalProfileWindow": 14,
+    "sqliteJournalSuites": 3,
+    "v2WireAndBoot": 20,
+    "v3CatalogAndNativeKeys": 77
+  },
+  "exactOriginalGroundRosterSize": 40,
+  "files": {
+    "world-zero/encounters/corrected_physical_mode_fence.py": "b4594f06e52eca28d63e819a31845e49724d8ef944bc45410dbbdbbc67b43e70",
+    "world-zero/runtime/corrected_class_field_v3_supervisor.py": "f961bd507178fa88a2f7cc206057445f1d71a3f8b60e6f37a3a37e26441c3981",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatBondCompositionUnit.java": "168d89df9607dc04db94a7fe3f9927abfcb651454937d16a3f35b2b80fd29731",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatGameplayHost.java": "16d59ec6d934b8a4a1ee47988728068e4c6f1d6a0ad5706ebb5f342eec032225",
+    "world-zero/wildlife/bond/root_policy/CorrectedCombatRuntimeAssembly.java": "bf870b53fc5d4706752d6c691812b3b09e29762f98e5f0d5d1eb46191f19c478",
+    "world-zero/wildlife/bond/root_policy/CorrectedFieldProfileSource.java": "880924bbf7469692f01afa3ee963f5ef7cadf0ab53a598ab09dbce26652e96ba",
+    "world-zero/wildlife/bond/root_policy/CorrectedSignatureAffinityWitness.java": "23f40b2337ee9e52b190b37ea3e5f4801bcb29694c5399b366a0cca09113b0c2",
+    "world-zero/wildlife/class-field-v3/articuno_l1.json": "7ce8b32a0108e021aa194189eff28e825b0ee85ec46c3a178dd682d6b6683fcf",
+    "world-zero/wildlife/class-field-v3/articuno_l3.json": "234ce1bf0f31cf858422609ee90f9eede8d4c582bf30073d64ef37884e5491bc",
+    "world-zero/wildlife/class-field-v3/index.json": "87d78ac9d819b74379083c36d24c684063bacd7eef004fee2381f38438139d01",
+    "world-zero/wildlife/class-field-v3/moltres_l1.json": "df0cc6facb7734f2b977e263d75421c507ee744936f8b45a3515469cb69434f9",
+    "world-zero/wildlife/class-field-v3/moltres_l3.json": "269ede0d171c4638c284f014c3348aee4b5519d5e75dee03b6bb40b1f219e413",
+    "world-zero/wildlife/class-field-v3/zapdos_l1.json": "f29c35667f0e83e0b69f0fe686fa567e65c2d97da20ffa864dcf8310beb7a7b8",
+    "world-zero/wildlife/class-field-v3/zapdos_l3.json": "4672648fce91b4532b96cb266c722e1c7d06a866a0624b765c650fa56e092a13",
+    "world-zero/wildlife/corrected_class_field_v3_file_worker.py": "528b573d3c308730da2057e2ba55f8f1a78cf78a2195dfe66d56fa512e56e986",
+    "world-zero/wildlife/corrected_class_field_v3_journal.py": "0a5d0ed230177334fc06a2e78ee0463fb12a690dbfdbe16d78961ff35f5f53c8",
+    "world-zero/wildlife/corrected_class_field_v3_saved_absence.py": "f0b6700e935387d6242d49e4dfe5a5359828c58971b6e3d09841d5c94cd9023c",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldFactory.java": "68741f2ec3b8c8711ed4d1d6d22183ad0544d535cf0c7b4596a0f031c82d54f3",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldMount.java": "3153605f101ab09c7b70e9a265a0155e9aeb50a5bfadbd02c4003c09a4200273",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldV3Catalog.java": "a53782d2e8730c54720c511733bf43ef3ff971f57f558fe3c2e61df8ebb975dd",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldV3CatalogTest.java": "8caa8b79144c62ac5e31b65beb6d8082f66eda089d4594e73d9dcb3f073ad834",
+    "world-zero/wildlife/native/renewable_population/CorrectedClassFieldV3Factory.java": "d93162ae0272c81a3c78245be54b33569a8c4f1be576b9d7f0d9902ec87e1b12",
+    "world-zero/wildlife/native/renewable_population/CorrectedFieldCombatHost.java": "4e038a23850c29d9731ba18bd0d8e71b453574cf1fa73ef931d085fb190bbf7f",
+    "world-zero/wildlife/native/renewable_population/CorrectedFieldCombatMailbox.java": "608995d5c6fa42fdb035abc07f0c297a82d8ab8cfc471bfcb320cd31cba1277b",
+    "world-zero/wildlife/native/renewable_population/CorrectedFieldWireTest.java": "21580e8dcc8bb5c27091a5b5816e79c91b8966d37ad98de12d34fdd07e88c986",
+    "world-zero/wildlife/test_corrected_class_field_v3_journal.py": "e62909dbece7cca7c77d20f137f314943aad835c7be6ca0a900cd6cdc0eafc11"
+  },
+  "historicalModeV1AndV2PoliciesUnchanged": true,
+  "level2Progression": "Use same L1 starter encounter; no symmetric existing L2 static seats fabricated",
+  "limitations": [
+    "No actual authenticated class cast or interactive client",
+    "No actual multi-site host mounted in native world; actual stock mob fixture only",
+    "Role 1\u20134 direct class strikes, Guardian/Priest offensive source held",
+    "V3 temperament/retaliation is separately unapproved; V2 optional defensive policy cannot repin new sites",
+    "No actual XP/drop/capture/ordinary battle conversion",
+    "Long saved region scan can delay V3 status across sites; independent native main game thread remains async"
+  ],
+  "nativeActivation": false,
+  "nativeCompile": "strict actual JDK21/Cobblemon1.8.4/Minecraft1.21.1 compile PASS",
+  "nativeModeMutualExclusion": "V1 or V2 singleton cannot coexist with V3 host set; only exact six original site worker approvals and all current statuses arm six-site set, partial mount rollback",
+  "newPhysicalBeds": 0,
+  "rewardsApproved": false,
+  "schema": "origins/class-field-v3-multi-site-source-review/3",
+  "scopeIndexSha": "87d78ac9d819b74379083c36d24c684063bacd7eef004fee2381f38438139d01",
+  "sqliteProof": "Six simultaneous site generations and independent workers, globally exclusive original actor/lead/specimen IDs, actual signed receipt per site, saved region alias refused; one retirement leaves five others active; historical capture resumes exact next generation after cooldown",
+  "starterAndHuntParity": {
+    "Articuno": [
+      1,
+      3
+    ],
+    "Moltres": [
+      1,
+      3
+    ],
+    "Zapdos": [
+      1,
+      3
+    ]
+  },
+  "status": "OFF_NATIVE_TYPED_SOURCE_AND_STOCK_MOB_TESTS",
+  "stockGameTestSha": "09dcdbf6cfc17801ed702bf967ad430634a3e803aeea42de5831d186ef0d57a7",
+  "v3SiteCount": 6,
+  "worldMounted": false
+}

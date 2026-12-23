@@ -1933,6 +1933,8 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
                                ('correctedFieldWireOffline','CorrectedFieldWireTest')):
                 warrior_transform[name]=subprocess.check_output([java,'-ea','-cp',(frostpine_cp if klass=='CorrectedFieldWireTest' else test_cp),'origins.nativeproof.'+klass],cwd=root,text=True,timeout=30).strip()
             warrior_transform['correctedOrdinaryCatalogOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedOrdinarySiteCatalogTest',str(ordinary_policy),str(ordinary_floor)],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedClassFieldV3CatalogOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedClassFieldV3CatalogTest',str(ordinary_policy),str(ordinary_floor),str(HERE.parents[2]/'wildlife'/'class-field-v3')],cwd=root,text=True,timeout=20).strip()
+
             ecology_book=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedBalancedEcologyReviewBookTest',str(HERE.parents[2]/'qa/evidence/Dec23-Ecology-Balanced-72-and-Conditional-Habitats-OFF.json')],cwd=root,text=True,timeout=30).strip()
             if 'PASS typed exact 51-seat dry + 51-seat conditional review' not in ecology_book:raise ValueError('corrected separate ecology review book regression')
             warrior_transform['correctedBalancedEcologyReviewOffline']=ecology_book
@@ -1961,11 +1963,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedFieldRetaliationReviewOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldRetaliationTest',str(HERE.parents[2]/'wildlife'/'corrected-class-field-defensive-swinub-review.json')],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedProfessionDirectCommandOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.workshop.CorrectedProfessionCommandIngressTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedSignatureVisualReviewOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.equipment.CorrectedSignatureVisualReviewTest'],cwd=root,text=True,timeout=20).strip()
+            warrior_transform['correctedSignatureVisualSpoolOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.equipment.CorrectedSignatureVisualSpoolTest'],cwd=root,text=True,timeout=20).strip()
+
 
             warrior_transform['correctedFieldLethalWindow']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldLethalWindowTest'],cwd=root,text=True,timeout=20).strip()
             root_env={**os.environ,'PYTHONPATH':os.pathsep.join(str(HERE.parents[2]/x) for x in ('encounters','runtime','wildlife','economy','equipment'))}
             subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_progression_worker.Test.test_progression_worker_exact_dual_lane'],cwd=root,env=root_env,check=True,timeout=45)
-            subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_owner_cache_publisher','test_corrected_integrated_worker_bootstrap','test_corrected_class_field_combat_journal','test_corrected_class_field_v3_journal'],cwd=root,env=root_env,check=True,timeout=60)
+            subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_owner_cache_publisher','test_corrected_integrated_worker_bootstrap','test_corrected_class_field_combat_journal','test_corrected_class_field_v3_journal','test_corrected_support_field_journal'],cwd=root,env=root_env,check=True,timeout=60)
             warrior_transform['correctedOwnerFirstPhaseAndClassFieldOffline']='Actual SQLite pre-mux read-only owner cache handoff and independently shared physical mode class-field custody; no live authenticated runtime'
 
             warrior_transform['correctedProgressionRewardAndXpOffline']='Actual signed native-shaped file ingress, exact selected SQLite guardian/ordinary journals and common owner reserve/freeze/start/receipt/release; no authenticated native grant'

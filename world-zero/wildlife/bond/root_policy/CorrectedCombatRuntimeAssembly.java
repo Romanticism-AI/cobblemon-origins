@@ -182,6 +182,7 @@ public final class CorrectedCombatRuntimeAssembly {
   }
   static boolean contains(RoomGeometry r,class_3222 p){var box=p.method_5829();return box.field_1323>=r.minX&&box.field_1322>=r.minY&&box.field_1321>=r.minZ&&box.field_1320<=r.maxX&&box.field_1325<=r.maxY&&box.field_1324<=r.maxZ;}
   NativeLitwickWicklight.Room room(class_3222 p,CorrectedCombatBondCompositionUnit.Binding b,int t){var r=rooms.geometry(world,p,t);return r!=null&&r.valid()&&b!=null&&r.identity()==b.room()&&contains(r,p)?new NativeLitwickWicklight.Room(r.identity(),r.collider(),new V(r.minX,r.minY,r.minZ),new V(r.maxX,r.maxY,r.maxZ)):null;}
+  public boolean exactEquipment(CorrectedEquipmentCompositionUnit expected){return !retired&&expected!=null&&expected==gearUnit;}
   public CorrectedCaptureActorGate.Profile retainedAffinityProfile(class_3218 w,class_3222 p,int t,CorrectedOwnerPermit.Plan plan,CorrectedNativeOwnerFence.WriteToken write){
    if(!active(t)||w!=world||p==null||plan==null||write==null)return null;
    return switch(plan.lane()){case "SIGNATURE_CRAFT"->profiles.retainedSignature(w,p,t,plan,write);case "GEAR"->profiles.retainedGear(w,p,t,plan,write);default->null;};

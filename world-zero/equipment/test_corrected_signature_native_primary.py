@@ -40,5 +40,22 @@ class ActualSignaturePrimary(unittest.TestCase):
       with self.assertRaises(Refused):ordinary.issue(o,tag(pk,PROFILE,o),r.committed_tick)
       explicit=CorrectedGearReadControl(s.local,boot,pk,fk,phk,rk,policy.read_bytes(),explicit=True,signature_visual_profile=g.body['loadedVisualProfile'])
       frame=json.loads(explicit.issue(o,tag(pk,PROFILE,o),r.committed_tick).raw);self.assertEqual(len(frame['titles']),1);row=frame['titles'][0];self.assertEqual((row['serial'],row['appearance'],row['binding']), (g.serial,g.body['appearance'],'NONE'));self.assertEqual(row['roleProofs'],[]);self.assertEqual(len(row['physicalProofs']),9)
+
+     # Actual same native signature title moves from bag to physical FEET or virtual RELIC
+     # and back, preserving original sig marker in each real compressed NBT file.
+     from corrected_gear_journal import parse_plan as gear_plan,parse_receipt as gear_receipt
+     from corrected_gear_admission import sign_current_title
+     from corrected_gear_reconnect import sign_reconnect
+     for suffix,equipped,revision in (('-equip',True,2),('-unequip',False,3)):
+      moved=root/f'signature-{i}{suffix}';gr=gear_plan(moved.with_suffix('.plan').read_bytes());gr_raw=moved.with_suffix('.receipt').read_bytes();gr_tag=moved.with_suffix('.tag').read_bytes();native=moved.with_suffix('.dat').read_bytes();mr=gear_receipt(gr_raw,gr_tag,s.receipt_key);self.assertEqual((mr.plan,gr.owner_plan.revision,mr.native_file),(gr,revision,sha256(native).hexdigest()));self.assertEqual(gr.serial,g.serial)
+      s.host.independently_durable_corrected_gear_receipt=lambda receipt,proof:receipt==mr and proof==gr_tag and sha256(file.read_bytes()).hexdigest()==receipt.native_file
+      s.host.independently_durable_lane_commit=lambda settlement: s.local.local_receipt(gr.owner_plan.nonce)==mr and settlement.native_file==mr.native_file
+      mp=gr.owner_plan;s.common.reserve(mp,s.tag(mp),mp.observed);s.local.reserve(gr.raw);titleproof=sign_current_title(s.local,gr.raw,b'T'*32,mp.observed);self.assertEqual(json.loads(titleproof.raw)['instance'],g.serial)
+      s.common.start(mp,s.tag(mp),mp.observed+1);file.write_bytes(native+b'x')
+      with self.assertRaises(Refused):s.local.commit_native(gr_raw,gr_tag)
+      file.write_bytes(native);v=s.local.commit_native(gr_raw,gr_tag);s.settle(v);bound=s.local.settled_binding(p.owner,gr.body['move']['slot']);self.assertEqual(bound is not None,equipped)
+      proof=sign_reconnect(s.local,p.owner,p.session,mr.committed_tick,revision,mr.native_file,gr.body['move']['after'],mp.intent,[dict(serial=g.serial,epoch=1,fingerprint=g.body['titleFingerprint'])],b'C'*32);self.assertEqual(len(json.loads(proof.raw)['bindings']),int(equipped))
+      if policy.is_file():
+       current=json.loads(o);current['observed']=mr.committed_tick;payload=canonical(current);fr=json.loads(explicit.issue(payload,tag(pk,PROFILE,payload),mr.committed_tick).raw);self.assertEqual(fr['titles'][0]['binding'],gr.body['move']['slot'] if equipped else 'NONE');self.assertEqual(fr['titles'][0]['roleProofs'],[])
     finally:s.doCleanups()
 if __name__=='__main__':unittest.main()

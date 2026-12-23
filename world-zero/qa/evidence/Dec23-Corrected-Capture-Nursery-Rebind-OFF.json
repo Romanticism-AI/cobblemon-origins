@@ -1,0 +1,37 @@
+{
+  "actualAuthenticatedPlayerObserved": false,
+  "boundaries": [
+    "No rollover of capture stock/common/physical/custody while unresolved. Same independently signed previous policy SHA, prior boot, marker UUID/intent roster and signer/key lineage; new approval boot/runtime bound.",
+    "Native actual read-only REBIND checks loaded exact marker identity/shape/tag/cross-dimension uniqueness and exact physical Cobblemon palette twice; sends distinct new boot savedProofSha domain only. Does not install, spawn, write terrain, harvest, or grant credit.",
+    "READY predecessor remains untouched, previously installed REBIND requires actual whole saved marker roster. No automatic rebinding, no new IDs or stock credits.",
+    "Existing valid capture/selected approval remains required; extending those independent authorities beyond expiry remains separate."
+  ],
+  "checks": {
+    "actualIntegratedFactoryTwoBoot": "PASS; explicit read-only owner cache before registry on both boots; signed predecessor+new boot config, same actual selected archive/provider/Cobblemon; unresolved order and missing native saved region deny without changing old nursery, successful 15 REBIND rows no stock/owner, old install domain or wrong saved proof refused; one test-signed new native loaded readback joins exact prior saved proof; historical 15 old rows and previous procurement/nursery policies retained; old boot frame denied native reader.",
+    "pythonCombinedSelectedSQLiteTests": 27,
+    "strictNativeJavaCompile": "PASS",
+    "strictNativeJavaDecoderDetachedChecks": 22
+  },
+  "exactNativeSavedFixture": {
+    "actualGameTestReceiptSha": "a16ab5f1181d07c92c5989c968af9a89d3c5fd599d5f3f9ad5c1f93ff34af564",
+    "actualLogSha": "a5ffc5c6465aa1e44157182e8f3d44372136e9c09f7b90210bc1ef9aa0045c48",
+    "actualXmlSha": "c0f80e31153a55b1bf29c81f9599da0d27b96bf55ca82edce39582b4122e46a0",
+    "archive": "world-zero/qa/evidence/Dec23-Nursery-Saved-Marker-Actual-Fixture.zip",
+    "archiveSha": "1140762e08e0ddf2bfd1d0a27eb4cdf12acfefd358df9f62226284a7204738a5",
+    "scope": "Actual released stock Fabric/Cobblemon server spawned exact 15 native InteractionEntities in real forced/ticking authored chunks, same IDs/marker geometry/tags/response, stock native world save+shutdown. Whole native saved entity region scan includes stable empty placeholders, exact UUID/tag/shape and complete roster. No ORIGINS runtime or player."
+  },
+  "kind": "Explicit prior-boot nursery saved marker and procurement authority rebind",
+  "nativeActivation": false,
+  "source": {
+    "world-zero/economy/native/workshop/CorrectedCaptureNurserySource.java": "be06e5293226dfbc72a313e2f1d454afd55075d2c0fc6c07ab7db66206764a83",
+    "world-zero/economy/native/workshop/CorrectedCaptureProcurementFixtureTest.java": "7e5d8aeeb61b75a497db94234585ca2e5a39fafcc9a275561a745acf8e3f91ab",
+    "world-zero/encounters/corrected_capture_nursery_authority.py": "58a7267c2a8de5e5f3ea54711dc78f6cf0cccdd02b34603cbb3624240412bc85",
+    "world-zero/encounters/corrected_capture_nursery_saved.py": "437aabc550f5b75a8973886b42eca7d4ad6731e84f9a3b281b56acffa149a53a",
+    "world-zero/encounters/corrected_capture_procurement.py": "ebdd9c6a6371491c8167bfd693fd98a301be3a5836b9e9f587520d544ef789fc",
+    "world-zero/encounters/corrected_capture_worker_factory.py": "472d368d6bce10fea168d31968e1d6446c09717f38e99b6b09ff6e0830997d5d",
+    "world-zero/encounters/test_corrected_capture_worker_factory.py": "7c4d07ba06a838da12db43d1c48083692a8a30e54d53786e3759e1a2ac8662ed",
+    "world-zero/qa/native/gametest/OriginsNurseryRebindGameTest.java": "f3bbdbe2947fa50e0e97e91c5bcaabfa360db8923ddec5cef4e5d77bdd34399f",
+    "world-zero/qa/native/gametest/run_nursery_rebind_gametest.py": "d07b63b87d495572b9574f1491c90fd27bb8a1127c1955d98c9b5214b8edbc6a",
+    "world-zero/runtime/corrected_integrated_worker_bootstrap.py": "70ffd9e7761b58c2e17a25e1044cb4c5ae557442766f3059c289e083316341b6"
+  }
+}

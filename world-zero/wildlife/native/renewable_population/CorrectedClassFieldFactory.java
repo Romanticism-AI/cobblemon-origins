@@ -42,7 +42,7 @@ public final class CorrectedClassFieldFactory {
   public CorrectedFieldCombatHost.ActorGate actor(CorrectedOriginScope s,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,long now){return current(s,now)?actual.actor(s,site,actor,now):null;}
   public boolean stillActor(CorrectedOriginScope s,CorrectedOrdinarySiteCatalog.Site site,class_3222 actor,CorrectedFieldCombatHost.ActorGate original,CorrectedFieldCombatHost.ActorGate current,long now){return current(s,now)&&actual.stillActor(s,site,actor,original,current,now);}
  }
- public static final class Prepared implements AutoCloseable{
+ public static final class Prepared implements CorrectedClassFieldMount{
   private final Thread game;private final CorrectedOriginScope scope;private final UUID boot;private final String runtime;private final CorrectedOrdinarySiteCatalog catalog;private final CorrectedNativeSpeciesJarWitness.Witness jar;private final DeferredSource source;private final CorrectedFieldCombatMailbox mailbox;private final CorrectedFieldCombatHost.Keys keys;
   private final ScheduledExecutorService refresh=Executors.newSingleThreadScheduledExecutor(r->{var t=new Thread(r,"origins-class-field-species-refresh");t.setDaemon(true);return t;});
   private volatile boolean closed,invalid;private CorrectedFieldRetaliation.Permit retaliation;private boolean scheduled,bound;private CorrectedFieldCombatHost mounted;
@@ -50,6 +50,7 @@ public final class CorrectedClassFieldFactory {
   public CorrectedCombatRuntimeAssembly.FieldWrites writes(){return closed||invalid?null:CorrectedCombatRuntimeAssembly.nativeClassFieldWrites(true);}
   public CorrectedCombatRuntimeAssembly.Defense defense(){return closed||invalid?null:CorrectedCombatRuntimeAssembly.nativeFieldDefense(true);}
   public boolean mounted(){return Thread.currentThread()==game&&!closed&&!invalid&&mounted!=null;}
+  public int mountedSites(){return mounted()?1:0;}
   /** Register one bounded readiness pulse, no filesystem I/O on game thread.
    * The actual class authority can only be obtained from the active combat
    * unit after all ten composition units have armed. */

@@ -63,6 +63,23 @@ class Test(unittest.TestCase):
      p,payload=settle(send('REQUEST',U(23),4300,request=request(U(23),4300,inv)),4300,wj._key,WORKSHOP_DOMAIN)
      self.assertEqual(routine.material_budget.available(owner,material,1),1);self.assertEqual(routine.material_budget.available(owner,recipe,1),1)
      self.assertEqual(wj.levels(owner)[0],(16,0,0) if realm==2 else (0,16,0))
+     # Actual paid source only: one Fiber + one Wrap cannot finance a
+     # Prospector Pick even when native-looking grade stacks are fabricated.
+     if realm==2 and os.getenv('ORIGINS_LOCKBANK_QUOTE_NEGATIVE'):
+      from corrected_lockbank_discovery import Book as DiscoveryBook,Journal as DiscoveryJournal,Observation,DOMAIN as DISCOVERY_DOMAIN
+      from corrected_lockbank_issuer import Journal as PickIssuer,Request as PickRequest,material_unit
+      from corrected_lockbank_grade_choice import QuoteJournal,NATIVE_QUOTE
+      db=DiscoveryBook(data,providers);dj=DiscoveryJournal(d/'lockbank-discovery',db,world,deploy,'a'*64,b'T'*32,create=True)
+      observation=Observation(owner,session,world,deploy,boot,scope['stage'],scope['geometry'],scope['packset'],'a'*64,db.identity,'a'*64,'b'*64,3,4500,999,(float(1534.5).hex(),float(69.1).hex(),float(672.5).hex()));raw=canonical(observation.fields());survey=dj.ingest(raw,digest(b'T'*32,(DISCOVERY_DOMAIN+'\0').encode()+raw,'sha256'),boot,4500)
+      issuer=PickIssuer(d/'lockbank-issuer',dj,routine.material_budget,b'V'*32,create=True);routine.material_budget.attach_lockbank_issuer(issuer)
+      quotes=QuoteJournal(d/'lockbank-quotes',issuer,b'Y'*32,b'X'*32,create=True)
+      q=PickRequest(owner,world,deploy,session,U(500),U(501),4600,0,'a'*64,'b'*64,survey,'c'*64,3)
+      forged=[None]*41;forged[1]=Cell(material_unit('stormfern_fiber',1),2,'stormfern_fiber',1);forged[2]=Cell(material_unit('stormfern_wrap',1),2,'stormfern_wrap',1);forged[3]=Cell(material_unit('stormfern_fiber',3),8,'stormfern_fiber',3);forged[4]=Cell(material_unit('stormfern_wrap',3),8,'stormfern_wrap',3)
+      raw=canonical(dict(schema=NATIVE_QUOTE,scope=dict(scope,runtime='a'*64),boot=boot,observed=4600,request=asdict(q),cells=[asdict(c) if c else None for c in forged]))
+      with self.assertRaises(ValueError):quotes.ingest_quote(raw,digest(b'Y'*32,(NATIVE_QUOTE+'\0').encode()+raw,'sha256'),boot,4600)
+      self.assertEqual(quotes.db.execute('SELECT count(*) FROM quotes').fetchone()[0],0)
+      self.assertEqual(routine.material_budget.available(owner,'stormfern_fiber',1),1);self.assertEqual(routine.material_budget.available(owner,'stormfern_wrap',1),1)
+      quotes.close();issuer.close();dj.close();routine.material_budget.lockbank_issuer=None
      out=os.getenv('ORIGINS_CORRECTED_WORKSHOP_TRANSPORT_'+str(realm))
      if out:Path(out).write_bytes(canonical(payload))
      if realm==3:
