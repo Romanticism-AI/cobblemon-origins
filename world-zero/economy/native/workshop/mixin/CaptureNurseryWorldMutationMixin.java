@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Central loaded-world native mutation & break entry. Actual stock display
  * transitions require a separate exact approved capability; none supplied. */
 @Mixin(value=class_1937.class,remap=false)
-public abstract class CaptureNurseryWorldMutationMixin{
+public abstract class CaptureNurseryWorldMutationMixin implements NativeCaptureNurseryProtection.WorldMounted{
  @Inject(method="method_30092(Lnet/minecraft/class_2338;Lnet/minecraft/class_2680;II)Z",at=@At("HEAD"),cancellable=true,require=1,expect=1,allow=1,remap=false)
  private void origins$denyNurseryState(class_2338 p,class_2680 state,int flags,int depth,CallbackInfoReturnable<Boolean> ci){
   if(NativeCaptureNurseryTerrainGuard.denyStateWrite((class_1937)(Object)this,p,state))ci.setReturnValue(false);

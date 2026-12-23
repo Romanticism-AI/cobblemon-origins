@@ -65,7 +65,7 @@ def run(inputs,out,java,gametest,dependency_classes):
     need(report.is_file(),'native GameTest did not produce XML')
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==1 and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'actual class guard transform GameTest refused')
-    expected="ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 stockControl=1 fixtureWorldOnly=true"
+    expected="ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 piston=1 stockControl=2 fixtureWorldOnly=true"
     samples=[x for x in log.read_text().splitlines() if expected in x]
     need(len(samples)==1,'missing actual guarded stock native mutation proof')
     need(source_hashes=={p.relative_to(W).as_posix():h(p.read_bytes()) for p in [*sources,config,Path(__file__).resolve()]},'source changed during GameTest')

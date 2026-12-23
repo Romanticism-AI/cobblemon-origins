@@ -99,7 +99,9 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   }catch(Exception|LinkageError denied){return null;}
  }
  private boolean custodyCurrent(long t){try{var r=host.pendingOwnedRoster(scope,t);if(r==null||!r.current(scope,t))return false;LAST_CUSTODY.put(server,r);return true;}catch(RuntimeException|LinkageError denied){return false;}}
- private boolean current(long t){return !closed&&ACTIVE.get(server)==this&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==t&&code.matches(permit)&&jar.matchesLoaded(catalog)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&host.current(scope,server,world,t)&&custodyCurrent(t);}
+ private boolean structural(long t){return !closed&&ACTIVE.get(server)==this&&FiftyRegionalAdmission.runtime(server,world)&&FiftyRegionalAdmission.versions()&&world.method_8510()==t&&code.matches(permit)&&jar.matchesLoaded(catalog)&&Full43NativeInventory.currentWoodlandRuntimeReadOnly(server,world,files,permit)&&host.current(scope,server,world,t);}
+ boolean structurallyReady(){return server.method_18854()&&structural(world.method_8510());}
+ private boolean current(long t){return structural(t)&&custodyCurrent(t);}
  private static boolean gate(Gate g,CorrectedOrdinarySiteCatalog.Site s){
   return g!=null&&g.characterLevel()>=s.level()&&g.characterLevel()<=10&&g.regionalMilestoneLevel()>=s.regionalFloor()&&Set.of(0,3,6,10).contains(g.regionalMilestoneLevel())&&FiftyRegionalAdmission.digest(g.profileProofSha())&&FiftyRegionalAdmission.digest(g.authProofSha())&&FiftyRegionalAdmission.digest(g.regionalProofSha())&&new HashSet<>(List.of(g.profileProofSha(),g.authProofSha(),g.regionalProofSha())).size()==3;
  }
@@ -148,7 +150,11 @@ public final class CorrectedCaptureSpawnHost implements AutoCloseable{
   host.uncertain(p.p());
  }
  private void tick(){
-  if(closed||!server.method_18854())return;long now=world.method_8510();if(!current(now)){close();return;}
+  if(closed||!server.method_18854())return;long now=world.method_8510();if(!structural(now)){close();return;}
+  // Worker lease temporarily stale: no spawn/insertion/removal/stock claim,
+  // no original discard. All opaque native custody stays retained, and
+  // pending-owned checks remain conservative until a fresh signed frame.
+  if(!custodyCurrent(now))return;
   for(var q:List.copyOf(prepared.entrySet())){
    var x=q.getValue();try{
     if(now-x.p().tick()>40){prepared.remove(q.getKey(),x);fail(x);continue;}

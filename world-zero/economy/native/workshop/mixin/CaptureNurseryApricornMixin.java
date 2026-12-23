@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 /** Native released crop-specific ordinary harvesting and growth suppression.
  * Explicitly unregistered. This is only one part of protected world closure. */
 @Mixin(value=ApricornBlock.class,remap=false)
-public abstract class CaptureNurseryApricornMixin{
+public abstract class CaptureNurseryApricornMixin implements NativeCaptureNurseryProtection.ApricornMounted{
  @Inject(method="method_55766(Lnet/minecraft/class_2680;Lnet/minecraft/class_1937;Lnet/minecraft/class_2338;Lnet/minecraft/class_1657;Lnet/minecraft/class_3965;)Lnet/minecraft/class_1269;",at=@At("HEAD"),cancellable=true,require=1,expect=1,allow=1,remap=false)
  private void origins$denyUse(class_2680 state,class_1937 w,class_2338 p,class_1657 actor,class_3965 hit,CallbackInfoReturnable<class_1269> ci){
   if(NativeCaptureNurseryProtection.denyOrdinary(w,p))ci.setReturnValue(class_1269.field_5814);

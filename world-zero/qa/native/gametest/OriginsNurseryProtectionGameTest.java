@@ -25,6 +25,9 @@ public final class OriginsNurseryProtectionGameTest implements FabricGameTest {
   var control=new class_2338(-1237,117,-503);var controlBlock=new class_2338(-1237,119,-503);
   c.method_46226(NativeCaptureNurseryProtection.localProtected(mature)&&NativeCaptureNurseryProtection.localProtected(support)&&NativeCaptureNurseryProtection.localProtected(immature)&&!NativeCaptureNurseryProtection.localProtected(control)&&!NativeCaptureNurseryProtection.localProtected(controlBlock),"Exact authored guard roster mismatch");
   install(w,mature,class_2350.field_11043,3);install(w,immature,class_2350.field_11035,0);install(w,control,class_2350.field_11043,3);set(w,controlBlock,block("minecraft:stone").method_9564());
+  var pistonPos=new class_2338(-1244,119,-507);var pistonFront=pistonPos.method_10093(class_2350.field_11034);var pistonEnd=pistonFront.method_10093(class_2350.field_11034);var piston=block("minecraft:piston");
+  c.method_46226(!NativeCaptureNurseryProtection.localProtected(pistonPos)&&NativeCaptureNurseryTerrainGuard.pistonNear(pistonPos)&&!NativeCaptureNurseryProtection.localProtected(pistonFront)&&!NativeCaptureNurseryProtection.localProtected(pistonEnd),"Piston control near exact source envelope invalid");
+  set(w,pistonPos,state(w,"minecraft:piston",Map.of("facing","east","extended","false")));set(w,pistonFront,block("minecraft:stone").method_9564());set(w,pistonEnd,air());
   var before=w.method_8320(mature);var young=w.method_8320(immature);var supportState=w.method_8320(support);c.method_46226(drops(w,mature).isEmpty(),"Fixture contamination");
   fixture=w;
   try{
@@ -38,7 +41,13 @@ public final class OriginsNurseryProtectionGameTest implements FabricGameTest {
    var explosion=new class_1927(w,null,support.method_10263()+.5,support.method_10264()+.5,support.method_10260()+.5,1f,false,class_1927.class_4179.field_18687,new ArrayList<>(List.of(support,controlBlock)));
    explosion.method_8350(false);
    c.method_46226(w.method_8320(support)==supportState&&w.method_8320(mature)==before&&w.method_8320(controlBlock).method_26215()&&!explosion.method_8346().contains(support),"Actual explosion list fence failed to preserve only protected support");
-   System.out.println("ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 stockControl=1 fixtureWorldOnly=true");
+   try{
+    var move=class_2665.class.getDeclaredMethod("method_11481",class_1937.class,class_2338.class,class_2350.class,boolean.class);if(!move.trySetAccessible())throw new IllegalStateException("actual piston move inaccessible");
+    c.method_46226(Boolean.FALSE.equals(move.invoke(piston,w,pistonPos,class_2350.field_11034,true))&&w.method_8320(pistonFront).method_26204()==block("minecraft:stone")&&w.method_8320(pistonEnd).method_26215(),"Actual protected near-piston mutation not denied");
+    fixture=null;c.method_46226(Boolean.TRUE.equals(move.invoke(piston,w,pistonPos,class_2350.field_11034,true)),"Native stock piston control did not move when fixture disabled");
+   }catch(ReflectiveOperationException denied){throw new IllegalStateException("actual stock piston call failed",denied);}
+   System.out.println("ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 piston=1 stockControl=2 fixtureWorldOnly=true");
+
   }finally{fixture=null;}
   c.method_46226(!NativeCaptureNurseryProtection.protectedWorld(w),"Test-only guard persisted after fixture");
   c.method_36036();

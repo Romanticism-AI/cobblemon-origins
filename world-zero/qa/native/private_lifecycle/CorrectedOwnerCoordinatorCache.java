@@ -12,11 +12,11 @@ import com.google.gson.*;
 /** Worker-only immutable exact durable coordinator frames. No native I/O or
  * caller-authored permit can become authority through this cache. */
 public final class CorrectedOwnerCoordinatorCache {
- public static final String DOMAIN="origins/corrected-owner-coordinator-cache/1";
+ public static final String DOMAIN="origins/corrected-owner-coordinator-cache/2";
  private record Signed(CorrectedOwnerPermit.Permit permit,byte[] payload,byte[] tag){
   Signed{payload=payload.clone();tag=tag.clone();}
  }
- private record Snapshot(long sequence,long issued,long expires,Map<UUID,Signed> active,Map<UUID,Signed> releases){}
+ private record Snapshot(long sequence,long issued,long expires,Map<UUID,Signed> active,Map<UUID,Signed> releases,Set<UUID> deathHeld){}
  private final CorrectedNativeOwnerFence.Scope scope;
  private final UUID boot;
  private final Thread nativeThread;
@@ -51,14 +51,15 @@ public final class CorrectedOwnerCoordinatorCache {
   try{
    byte[] raw=payload.clone(),seal=tag.clone();var mac=Mac.getInstance("HmacSHA256");mac.init(frameKey);mac.update((DOMAIN+"\0").getBytes(StandardCharsets.US_ASCII));if(!MessageDigest.isEqual(seal,mac.doFinal(raw)))return false;
    var o=JsonParser.parseString(new String(raw,StandardCharsets.US_ASCII)).getAsJsonObject();
-   if(!o.keySet().equals(Set.of("schema","scope","boot","sequence","issued","expires","active","releases"))||!DOMAIN.equals(string(o,"schema"))||!boot.toString().equals(string(o,"boot"))||!new Gson().toJson(new TreeMap<>(scope.fields())).equals(new Gson().toJson(o.get("scope"))))return false;
+   if(!o.keySet().equals(Set.of("schema","scope","boot","sequence","issued","expires","active","releases","deathHeld"))||!DOMAIN.equals(string(o,"schema"))||!boot.toString().equals(string(o,"boot"))||!new Gson().toJson(new TreeMap<>(scope.fields())).equals(new Gson().toJson(o.get("scope"))))return false;
    var ordered=new TreeMap<String,JsonElement>();o.entrySet().forEach(e->ordered.put(e.getKey(),e.getValue()));
    if(!Arrays.equals(raw,new GsonBuilder().disableHtmlEscaping().create().toJson(ordered).getBytes(StandardCharsets.US_ASCII)))return false;
    long seq=number(o,"sequence"),issued=number(o,"issued"),expires=number(o,"expires"),now=Instant.now().getEpochSecond();
    if(seq<=0||issued>now||expires<now||expires-issued!=10)return false;
    var a=rows(o.getAsJsonArray("active"),true);var r=rows(o.getAsJsonArray("releases"),false);
    for(var x:a.values())if(r.containsKey(x.permit.plan().nonce()))return false;
-   var snap=new Snapshot(seq,issued,expires,a,r);
+   var death=new HashSet<UUID>();for(var v:o.getAsJsonArray("deathHeld")){if(!v.isJsonPrimitive()||!v.getAsJsonPrimitive().isString()||death.size()>=1024)return false;String text=v.getAsString();var id=UUID.fromString(text);if(!id.toString().equals(text)||id.equals(new UUID(0,0))||Set.of(scope.world(),scope.deployment(),boot).contains(id)||!death.add(id))return false;}
+   var snap=new Snapshot(seq,issued,expires,a,r,Set.copyOf(death));
    while(true){var old=current.get();if(old!=null){
      if(seq<=old.sequence||issued<old.issued)return false;
      for(var prior:old.active.values()){
@@ -89,6 +90,8 @@ public final class CorrectedOwnerCoordinatorCache {
  private static boolean privateMode(Set<PosixFilePermission> mode){return mode.stream().noneMatch(p->p.name().startsWith("GROUP_")||p.name().startsWith("OTHERS_"));}
  private Snapshot frame(){var s=current.get();return fresh(s,Instant.now().getEpochSecond())?s:null;}
  public boolean ready(){return frame()!=null;}
+ /** Exact signed complete durable death roster; unknown/expired is held. */
+ public boolean deathHeld(UUID owner){var f=frame();return f==null||owner==null||owner.equals(new UUID(0,0))||f.deathHeld.contains(owner);}
  public boolean active(CorrectedOwnerPermit.Permit p){var f=frame();if(f==null||p==null)return false;var s=f.active.get(p.plan().owner());return s!=null&&s.permit.equals(p);}
  public boolean active(CorrectedOwnerPermit.Plan p,String phase){var f=frame();if(f==null||p==null)return false;var s=f.active.get(p.owner());return s!=null&&s.permit.plan().equals(p)&&s.permit.phase().equals(phase);}
  public record Wire(byte[] raw,byte[] tag){public Wire{raw=raw.clone();tag=tag.clone();}@Override public byte[] raw(){return raw.clone();}@Override public byte[] tag(){return tag.clone();}}

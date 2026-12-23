@@ -1,0 +1,41 @@
+{
+  "claims": [
+    "independently signed monotonic provider membership event history, current head and revocation",
+    "same native admission tick exact original selected capstone duo, same faction and two distinct independent member proofs",
+    "durable negative admission decision prevents retroactive faction",
+    "complete original selected capstone terminal, egg contact and both native return proofs; synthetic detached fixture proves first bound winning faction immutable",
+    "current nonparticipant member in winning faction receives same credential; second completed faction refused",
+    "native signed complete boot/sequence frame and exact 2% effect independently verified; scope/current actual actor/session/realm joined against earned/PAID/CLASS/FIELD identity proof only",
+    "actual primitive same nonstacking transient modifier ID and no healing; separate mock native test does not install gameplay lane",
+    "optional concrete independently signed explicit player membership issuer must be bound before actual faction host arms; reader threads start only after binding",
+    "read-only signed issuer bootstrap frame publication does not execute pending requests; new boot membership effects withheld until actual current boot command/heartbeat; issuer-mode capstone admission binds same exact boot provider proofs"
+  ],
+  "detachedActualJavaPythonTransport": "PASS current winning credential and nonparticipant member, exact scope, boot, sequence, stale/revocation/wrong signature/tamper/rollback refusal",
+  "detachedPythonCases": 4,
+  "limitations": [
+    "actual externally provisioned membership provider not installed",
+    "actual authenticated user/current faction, real capstone battle victory and faction effect grant not observed",
+    "outer worker must pass independently authenticated current saved tick and boot and own exact independent keys; no default generated keys or inferred group"
+  ],
+  "nativeSeparateGameTest": {
+    "actualMaxHealthBase": 20.0,
+    "actualRaised": 20.4,
+    "cases": 2,
+    "currentHpUnchanged": 20.0,
+    "foreignSameIdUnchanged": true,
+    "nonstacking": true,
+    "receiptSha256": "39175939b348510be7fc6a83dd6b3c78e98b32bab155ea3f2c11cb4fc6328aab",
+    "transientNbtUnchanged": true
+  },
+  "sources": {
+    "encounters/selected_faction_worker.py": "b7e92fbf4c9ee6377c262315240fc72fcc8426cdf56fd9347c383eccf72966b7",
+    "encounters/selected_guardian_worker.py": "a6fc3df9761816e582a3a08e0c34799b479bd83c7e8effbc12499fe900ebab21",
+    "encounters/test_selected_faction_worker.py": "1a3f965954711409a62286419c72cdea71b91c34e37ed0a0c2e224b13151c282",
+    "wildlife/native/dungeon_reward/FactionHealthModifierPrimitive.java": "4984c1e1ad22f54ca4a3b9f38ccebad9d7c3dc42b5c870c72416b56c378cbe47",
+    "wildlife/native/dungeon_reward/FactionHealthNativeLease.java": "0616e192c66c9fdde55d71d5ca30e9aa6bc4fb6247084c87f50d60c845111d51",
+    "wildlife/native/renewable_population/CorrectedFactionNativeHost.java": "3c2fc71ad7464b5b7479eeb294903d779aec947ddb2ca1011b6a90e869d5876c",
+    "wildlife/native/renewable_population/CorrectedFactionNativeHostTest.java": "439f97c9ab551ab44d67b48cee5986f45ef466f1ea494aed8aeddb79d4bb06e1"
+  },
+  "status": "OFF: concrete explicit player faction issuer source now implemented; not a live mounted authenticated membership provider",
+  "strictNativeJdk21Compile": "PASS actual pinned release native classpath"
+}

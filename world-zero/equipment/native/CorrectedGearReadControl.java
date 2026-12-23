@@ -27,7 +27,7 @@ final class CorrectedGearReadControl {
  static Map<String,Object> scope(CorrectedNativeOwnerFence.Scope x){return new TreeMap<>(Map.of("world",x.world().toString(),"deployment",x.deployment().toString(),"stage",x.stage(),"geometry",x.geometry(),"packset",x.packset(),"runtime",x.runtime()));}
  private static JsonElement sorted(JsonElement e){if(e.isJsonObject()){var o=new JsonObject();var m=new TreeMap<String,JsonElement>();e.getAsJsonObject().entrySet().forEach(x->m.put(x.getKey(),x.getValue()));m.forEach((k,v)->o.add(k,sorted(v)));return o;}if(e.isJsonArray()){var a=new JsonArray();e.getAsJsonArray().forEach(x->a.add(sorted(x)));return a;}return e;}
  static byte[] canonical(JsonElement e){return new GsonBuilder().disableHtmlEscaping().serializeNulls().create().toJson(sorted(e)).getBytes(StandardCharsets.US_ASCII);}
- static byte[] canonical(Map<String,?> m){return canonical(new Gson().toJsonTree(m));}
+ static byte[] canonical(Map<String,?> m){return canonical(new GsonBuilder().serializeNulls().create().toJsonTree(m));}
  static byte[] tag(SecretKey key,String domain,byte[] raw)throws Exception{var mac=Mac.getInstance("HmacSHA256");mac.init(key);mac.update((domain+"\0").getBytes(StandardCharsets.US_ASCII));return mac.doFinal(raw);}
  private static void keys(JsonObject o,String... keys){if(o==null||!o.keySet().equals(Set.of(keys)))throw new IllegalArgumentException("exact fields");}
  private static String str(JsonObject o,String key){var x=o.get(key);if(x==null||!x.isJsonPrimitive()||!x.getAsJsonPrimitive().isString())throw new IllegalArgumentException(key);String v=x.getAsString();if(!v.matches("[ -~]{1,256}"))throw new IllegalArgumentException(key);return v;}
@@ -65,5 +65,6 @@ final class CorrectedGearReadControl {
  /** A frame observed before reservation can only be retained under the exact
   * same claimed GEAR token, not used as a current combat/physical permission. */
  Frame retained(CorrectedOwnerPermit.Plan p,long now){if(Thread.currentThread()!=nativeThread||p==null||!"GEAR".equals(p.lane())||now<p.observed()||now>p.expires())return null;var f=frames.get(p.owner());return f!=null&&f.session().equals(p.session())&&f.issued()<=p.observed()&&p.observed()<=f.expires()&&f.ownerRevision()+1==p.revision()&&p.world().equals(scope.world())&&p.deployment().equals(scope.deployment())&&p.stage().equals(scope.stage())&&p.geometry().equals(scope.geometry())&&p.packset().equals(scope.packset())?f:null;}
+ Frame last(UUID owner){return Thread.currentThread()==nativeThread?frames.get(owner):null;}
  void invalidate(UUID owner){if(Thread.currentThread()==nativeThread)frames.remove(owner);}
 }

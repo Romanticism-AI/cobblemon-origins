@@ -15,7 +15,7 @@ import origins.qa.lifecycle.CorrectedOwnerPermit;
 final class CorrectedProgressionAdmission implements CorrectedRewardsCompositionUnit.Host{
  private static final class State{
   final CorrectedProgressionProfileSource.Snapshot before;final CorrectedRewardsCompositionUnit.Request request;final CorrectedProgressionMailbox.Control reservation;
-  volatile CorrectedNativeOwnerFence.WriteToken token;boolean started,offered;volatile boolean held;long lastAck=-1;
+  volatile CorrectedNativeOwnerFence.WriteToken token;boolean installed,started,offered;volatile boolean held;long lastAck=-1;
   State(CorrectedProgressionProfileSource.Snapshot b,CorrectedRewardsCompositionUnit.Request q,CorrectedProgressionMailbox.Control r){before=b;request=q;reservation=r;}
  }
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;private final Full43RuntimeCodeWitness.Witness code;private final CorrectedOriginScope scope;private final CorrectedProgressionProfileSource profiles;private final CorrectedProgressionMailbox mailbox;private final Path playerdata;private final UUID boot;
@@ -42,23 +42,28 @@ final class CorrectedProgressionAdmission implements CorrectedRewardsComposition
    switch(p.phase()){
     case "RESERVED" -> {
       if(state==null){
-       var candidates=snapshots.get(owner);if(candidates==null||byOwner.size()>=50||now>plan.expires())continue;
+       if(now>plan.expires()){
+        var original=server.method_3760().method_14602(owner);
+        if(actual(original)&&original.method_45163()!=null&&plan.session().equals(original.method_45163().comp_1085())&&!fence.frozen(owner))mailbox.acknowledge(row,now,true);
+        continue;
+       }
+       var candidates=snapshots.get(owner);if(candidates==null||byOwner.size()>=50)continue;
        State chosen=null;for(var b:candidates){try{var a=CorrectedProgressionWire.successor(scope,b,plan,row.marker());if(a==null||!actual(b.actor)||b.actor.method_45163()!=b.session||now-b.frame.observed()>40||plan.observed()<b.frame.observed()||fence.frozen(owner))continue;var request=new CorrectedRewardsCompositionUnit.Request(b.actor,b.before,b.first,a,plan.nonce(),row.marker());chosen=new State(b,request,row);break;}catch(Exception|LinkageError denied){}}
-       if(chosen==null)continue;var b=chosen.before;
-       if(!fence.installReserved(row.raw(),row.tag(),b.actor))continue;
-       byOwner.put(owner,chosen);state=chosen;
+       if(chosen==null)continue;byOwner.put(owner,chosen);state=chosen;
       }
       if(state.held||state.started||!state.reservation.permit().plan().equals(plan))continue;
+      if(!state.installed&&now<=plan.expires()&&actual(state.before.actor)&&state.before.actor.method_45163()==state.before.session&&!fence.frozen(owner))state.installed=fence.installReserved(row.raw(),row.tag(),state.before.actor);
       if(now>plan.expires()){
-       if(state.lastAck!=now&&fence.expiredUnstartedExact(state.before.actor,plan)&&mailbox.acknowledge(row,now,true))state.lastAck=now;
-      }else if(state.lastAck!=now&&profiles.retainedBefore(state.before,plan,null)&&mailbox.acknowledge(row,now,false))state.lastAck=now;
+       boolean noDispatch=state.installed?fence.expiredUnstartedExact(state.before.actor,plan):actual(state.before.actor)&&state.before.actor.method_45163()==state.before.session&&state.before.actor.field_13987==state.before.handler&&!fence.frozen(owner);
+       if(state.lastAck!=now&&noDispatch&&mailbox.acknowledge(row,now,true))state.lastAck=now;
+      }else if(state.installed&&state.lastAck!=now&&profiles.retainedBefore(state.before,plan,null)&&mailbox.acknowledge(row,now,false))state.lastAck=now;
     }
     case "STARTED" -> {
-      if(state==null||state.held||state.started||!state.reservation.permit().plan().equals(plan)||!profiles.retainedBefore(state.before,plan,null))continue;
+      if(state==null||!state.installed||state.held||state.started||!state.reservation.permit().plan().equals(plan)||!profiles.retainedBefore(state.before,plan,null))continue;
       if(fence.advance(row.raw(),row.tag())&&profiles.retainedBefore(state.before,plan,null))state.started=true;
     }
     case "SETTLED" -> {if(state!=null&&state.started&&state.token!=null&&state.reservation.permit().plan().equals(plan))releases.put(owner,row);}
-    case "EXPIRED" -> {if(state!=null&&!state.started&&state.token==null&&state.reservation.permit().plan().equals(plan)&&fence.release(row.raw(),row.tag())){byOwner.remove(owner,state);snapshots.remove(owner);}}
+    case "EXPIRED" -> {if(state!=null&&!state.started&&state.token==null&&state.reservation.permit().plan().equals(plan)&&(state.installed?fence.releasePlanExact(plan,"EXPIRED",row.raw(),row.tag()):!fence.frozen(owner))){byOwner.remove(owner,state);snapshots.remove(owner);}}
     default -> {}
    }
   }

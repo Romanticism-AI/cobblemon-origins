@@ -1,0 +1,14 @@
+test_actual_codec_sqlite_title_equip (test_corrected_gear_native_wire.NativeWire.test_actual_codec_sqlite_title_equip) ... [15:22:39] [main/INFO]: [STDOUT]: PASS exact Workshop source rank HMAC accepted by native gear admission
+[15:22:42] [main/INFO]: [STDOUT]: PASS actual offthread native gear mailbox REQUEST immutable request
+[15:22:46] [main/INFO]: [STDOUT]: PASS actual offthread native gear mailbox REQUEST signed response
+[15:22:55] [main/INFO]: [STDOUT]: PASS actual offthread native gear mailbox FROZEN immutable request
+[15:22:59] [main/INFO]: [STDOUT]: PASS actual offthread native gear mailbox FROZEN signed response
+[15:23:03] [main/INFO]: [STDOUT]: PASS exact Workshop source rank HMAC accepted by native gear admission
+[15:23:03] [main/INFO]: [STDOUT]: PASS actual native craft and move compressed NBT + SQLite signed complete custody, 9 role proofs, wrong session/expiry/replay/tag refused
+[15:23:10] [main/INFO]: [STDOUT]: PASS actual native compressed reconnect file + exact SQLite signed title binding
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 41.065s
+
+OK

@@ -91,6 +91,11 @@ final class CorrectedStarterProvisionHost implements CorrectedProfessionNativeTr
   if(cookCache==null||!server.method_18854())return;long tick=world.method_8510();if(cookPoll>=0&&tick>=cookPoll&&tick-cookPoll<3)return;if(!cookRead.compareAndSet(false,true))return;cookPoll=tick;
   try{cookExecutor.execute(()->{try{cookCache.refresh(cookMailbox,dir.getParent());}finally{cookRead.set(false);}});}catch(RuntimeException rejected){cookRead.set(false);}
  }
+ CorrectedStarterCustodyCache.Head starterHead(UUID owner,long tick){return starterCache==null?null:starterCache.head(owner,tick);}
+ CorrectedFoodRuntimeCache.Head foodHead(UUID owner,long tick){return foodCache==null?null:foodCache.head(owner,tick);}
+ CorrectedCookRuntimeCache.Owner cookHead(UUID owner,long tick){return cookCache==null?null:cookCache.owner(owner,tick);}
+ CorrectedFrostironRuntimeCache.Owner frostironHead(UUID owner,long tick){return frostironCache==null?null:frostironCache.owner(owner,tick);}
+ CorrectedRecurringRuntimeCache.Owner recurringHead(UUID owner,long tick){return recurringCache==null?null:recurringCache.owner(owner,tick);}
  CorrectedFoodRuntimeSource foodHitSource(){return food;}
  @Override public boolean exactStageGateAndSource(class_3218 w,class_3222 p,CorrectedFoodHarvestWriter.Ticket t,String runtime){return food!=null&&food.exactStageGateAndSource(w,p,t,runtime);}
  @Override public boolean exactStageGateAndSourceAfterClaim(class_3218 w,class_3222 p,CorrectedFoodHarvestWriter.Ticket t,String runtime,CorrectedNativeOwnerFence.WriteToken token){return food!=null&&food.exactStageGateAndSourceAfterClaim(w,p,t,runtime,token);}

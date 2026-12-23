@@ -64,6 +64,7 @@ class CorrectedGearDeathJournal:
     def begin(self,raw,tag):
         hold=self.parse_hold(raw,tag);o=hold.body
         with self.common.txn():
+            self.common._death_cache_verify()
             head=self.head(hold.owner)
             need(head[0]==o["revision"] and head[1]<=o["observed"] and self.common.outstanding(hold.owner)is None and not self.common.death_held(hold.owner),"unresolved owner operation or death hold")
             need(self.common.db.execute("SELECT 1 FROM owner_death_hold WHERE nonce=?",(hold.nonce,)).fetchone()is None and self.common.db.execute("SELECT 1 FROM owner_operation WHERE nonce=?",(hold.nonce,)).fetchone()is None,"death nonce already consumed")
@@ -71,6 +72,7 @@ class CorrectedGearDeathJournal:
             need(self.host.independently_authenticated_death_start(hold) is True and self.host.independently_authenticated_death_start(hold) is True,"actual dead actor/primary source not independently verified")
             need(self.head(hold.owner)==head and self.common.outstanding(hold.owner)is None,"owner state changed during death start")
             self.common.db.execute("INSERT INTO owner_death_hold(nonce,owner,session,revision,observed,phase,start,start_tag,start_sha) VALUES(?,?,?,?,?,'held',?,?,?)",(hold.nonce,hold.owner,o["session"],o["revision"],o["observed"],raw,tag,h(raw)))
+            self.common._death_cache_write()
         return hold
     def row(self,nonce):
         return self.common.db.execute("SELECT owner,session,revision,observed,phase,start,start_tag,start_sha,receipt,receipt_tag,receipt_sha,native_file,committed_tick FROM owner_death_hold WHERE nonce=?",(nonce,)).fetchone()
@@ -87,8 +89,10 @@ class CorrectedGearDeathJournal:
         return row[:3]==(owner,session,revision) and row[4] in ("held","quarantined") and self.head(owner)[0]==revision and self.common.outstanding(owner)is None and self.common.death_held(owner)
     def quarantine(self,nonce,owner):
         with self.common.txn():
+            self.common._death_cache_verify()
             checked=self.checked_row(nonce);need(checked is not None and checked[0].owner==owner and checked[1][4] in ("held","quarantined"),"no exact held death")
             self.common.db.execute("UPDATE owner_death_hold SET phase='quarantined' WHERE nonce=?",(nonce,))
+            self.common._death_cache_write()
         return True
     def parse_receipt(self,raw,tag,hold):
         o=auth(raw,tag,self.key,RECEIPT);p=hold.body
@@ -99,6 +103,7 @@ class CorrectedGearDeathJournal:
         # Parse MAC before lookup, then require immutable prior hold and same-file receipt.
         o=auth(raw,tag,self.key,RECEIPT);need(uid(o.get("nonce")),"invalid death receipt nonce")
         with self.common.txn():
+            self.common._death_cache_verify()
             checked=self.checked_row(o["nonce"]);need(checked is not None,"missing durable death hold");hold,row=checked
             r=self.parse_receipt(raw,tag,hold);o=r.body
             if row[4]=="settled":
@@ -111,4 +116,5 @@ class CorrectedGearDeathJournal:
             self.common.db.execute("UPDATE owner_death_hold SET phase='settled',receipt=?,receipt_tag=?,receipt_sha=?,native_file=?,committed_tick=? WHERE nonce=?",(raw,tag,r.sha,o["replacementFileSha"],o["committedTick"],hold.nonce))
             # Same title and common owner revision; durable clock advances only.
             self.common.db.execute("UPDATE owner_head SET tick=? WHERE owner=?",(o["committedTick"],hold.owner))
+            self.common._death_cache_write()
         return r

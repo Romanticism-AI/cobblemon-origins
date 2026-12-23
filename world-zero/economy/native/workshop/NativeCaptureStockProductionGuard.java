@@ -8,6 +8,9 @@ import net.minecraft.class_8786;
  * crafting/furnace/crafter results cannot mint capture stock; no existing
  * inventory changes or credits. No runtime registration. */
 public final class NativeCaptureStockProductionGuard{
+ public interface CraftMounted{}
+ public interface FurnaceMounted{}
+ public interface CrafterMounted{}
  private static final Set<String> STOCK=Set.of("cobblemon:red_apricorn","minecraft:raw_copper","minecraft:copper_ingot","cobblemon:poke_ball");
  private NativeCaptureStockProductionGuard(){}
  static boolean stockOutput(class_1799 stack){

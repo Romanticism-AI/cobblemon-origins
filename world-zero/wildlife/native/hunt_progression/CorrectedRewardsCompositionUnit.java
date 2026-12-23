@@ -53,7 +53,7 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
    public Path playerdata(class_3218 w){return w==world?host.playerdata(w):null;}
    public class_2487 exactNativeInventoryWitness(class_3218 w,class_3222 p){return w==world&&current(w.method_8510())?host.exactNativeInventoryWitness(w,p):null;}
    public boolean stillFrozen(FiftyHuntXpNativeSave.Ticket t){return !retired&&token.active()&&t!=null&&work(t.mark())!=null&&host.stillFrozen(t);}
-  },profile);mirror=FiftyHuntXpScoreMirror.candidateOnly(true,(w,p,proof)->{var x=work(proof.mark());return w==world&&current(w.method_8510())&&x!=null&&x.request.actor()==p&&x.proof==proof&&host.exactMirror(x.request,proof,w.method_8510());},profile);faction=CorrectedFactionRewardLane.candidate(true,scope,world,factionHost,this::active,factionKey,factionPin);dropActive=dropHost.bind(true,dropReceipt,token);if(save==null||mirror==null||faction==null||dropActive==null)throw new IllegalStateException("actual native reward/faction lanes not armed");armed=true;
+  },profile);mirror=FiftyHuntXpScoreMirror.candidateOnly(true,(w,p,proof)->{var x=work(proof.mark());return w==world&&current(w.method_8510())&&x!=null&&x.request.actor()==p&&x.proof==proof&&host.exactMirror(x.request,proof,w.method_8510());},profile);if(!factionHost.arm(token))throw new IllegalStateException("actual native faction membership authority absent");faction=CorrectedFactionRewardLane.candidate(true,scope,world,factionHost,this::active,factionKey,factionPin);dropActive=dropHost.bind(true,dropReceipt,token);if(save==null||mirror==null||faction==null||dropActive==null)throw new IllegalStateException("actual native reward/faction lanes not armed");armed=true;
   }catch(Exception|LinkageError denied){retire();throw new IllegalStateException("corrected native reward arm failed",denied);}
  }
  private boolean request(Request q,long t){
@@ -92,5 +92,5 @@ public final class CorrectedRewardsCompositionUnit implements CorrectedWoodlandR
  }
  @Override public void join(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s!=server||!activated(a))throw new IllegalStateException("corrected reward lane unavailable");if(p!=null){faction.reconcile(p);dropActive.join(p);}}
  @Override public void leave(MinecraftServer s,class_3222 p,CorrectedWoodlandRuntimeComposition.Token a){if(s==server&&p!=null){if(dropActive!=null)dropActive.leave(p);var w=pending.get(p.method_5667());if(w!=null)hold(w);}}
- @Override public void retire(){if(retired)return;retired=true;armed=false;for(var w:pending.values())hold(w);worker.shutdown();if(faction!=null)faction.retire();if(dropActive!=null)dropActive.retire();else dropHost.retireTransport();host.retireHost();}
+ @Override public void retire(){if(retired)return;retired=true;armed=false;for(var w:pending.values())hold(w);worker.shutdown();if(faction!=null)faction.retire();else factionHost.close();if(dropActive!=null)dropActive.retire();else dropHost.retireTransport();host.retireHost();}
 }

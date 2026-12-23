@@ -1,0 +1,48 @@
+{
+  "actualAuthenticatedClientTest": false,
+  "actualPaidNativeStockDebitTest": false,
+  "boundaries": [
+    "Off-thread preparation requires actual scope/fence but no native economy object. Immutable verifier owns independent projection key and no native actor/world writer.",
+    "Each opaque Projection is stamped by same exact verifier instance used by final actual native dispatch.",
+    "Zero-client actual stage and distinct bootstrap clock are published and refreshed before whole composition activation; worker emits only empty actor/action read-only control.",
+    "Actual native callback exact selected/seat/plan and returned-item/prior receipt admission; same pending native ticket/claim verified by stock writer admission.",
+    "No initial capture stock inference from general economy readiness, and no harvest/refine/assemble authority minted by this bridge.",
+    "Native independent decoder rejects projection signer equal to any witness/ball/removal/custody/actor gate signer, even if independently supplied same pin.",
+    "Transient expired/missing control frame pauses source native shape/seat/custody operations without closing structurally valid capture host; signed clock, profile and actual receipt readback continue. Structural loss retires; private preboot species proof refreshed every100 saved ticks."
+  ],
+  "explicitSourceOnly": true,
+  "fixtures": {
+    "actionBundleKinds": [
+      "THROW_STARTED",
+      "THROW_READY",
+      "WRITE_PROJECTION"
+    ],
+    "bootstrapClock": "distinct signed read-only saved clock; monotonic switch active; regression denied",
+    "javaActualSQLiteActionBundleDetachedChecks": 22,
+    "projectionSignature": "independently signed actual selected SQLite worker source; witness key explicitly refused",
+    "pythonCombinedSelectedSQLiteSuites": 24,
+    "strictNativeJava21Compile": "PASS"
+  },
+  "kind": "Corrected capture independent pre-economy bootstrap verifier and actual native stock boundary",
+  "nativeActivation": false,
+  "remaining": [
+    "Private exact independent runtime deployment key/code witness and actual corrected boot assembly integration.",
+    "Actual authenticated player with stock, paid native projectile/return save, and selected world artifact retirement.",
+    "No production map or runtime activation."
+  ],
+  "source": {
+    "world-zero/economy/native/workshop/CorrectedCaptureEconomyDispatch.java": "9fb107521405cee5514fe0fa7ae926de7346aba7c7ef44194fb92eae5c66fbaf",
+    "world-zero/encounters/corrected_capture_runtime_loop.py": "bc3d288772e56ab8336a261bda83e3e76796c24e92b153a9fce1a21e5b93948f",
+    "world-zero/encounters/corrected_capture_worker.py": "abe469fb517cfe5796ee54c9aeec3a096caafc50a46fdb5d872aa01a635666ad",
+    "world-zero/encounters/corrected_capture_worker_bundle.py": "181447d2f5dede10f37c72f8c2a569a234a5b4d72407b87b09f0442fc95de280",
+    "world-zero/encounters/test_corrected_capture_population.py": "b5872769af286f399db8dd5561e78fdccb6cb7d0f25d5de1bcee3d719fb1c3d9",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureCompositionUnit.java": "956f94d59cf4a006162689350c9d6688a78a0b1829c9b3ee4844eb23a30a6422",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureFactory.java": "5e3e86113d50e91ccd02246c2fa3cb2c9a641f7a0d8e2476c1fb081960c77232",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureFactoryFixtureTest.java": "5ff7d70504f62e9507920c66ca44cdb419e96c9ddd64ebc483d3d0bd6877bd1f",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureNativeObserver.java": "c9c626c6f5cfd2df0384eed4ce19615bd6af9caea2fe6a2f67986a1373126b3e",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureRuntimeHost.java": "f384ab637f59f268599fcafb820e04fefcd20cd2fadb261ee5c3e782ff3dd639",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureSpawnHost.java": "ec8b506d495341d8b31c40949ff173ac217568a5da3c5f05f2b9b86adcce78e3",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureWorkerBundle.java": "cd81f18c4bf94a52fd3807090c1f3ec37a01e5f35173b4b6e56e504c100ead45",
+    "world-zero/wildlife/native/renewable_population/CorrectedCaptureWorkerClock.java": "e694c4d914a6d80bdaa533bd6b40128a042af47e8c189a4c5c85d6fa4e7de19c"
+  }
+}

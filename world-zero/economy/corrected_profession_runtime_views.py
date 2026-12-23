@@ -15,7 +15,7 @@ from hmac import digest,compare_digest
 import json
 CLOCK="origins/corrected-profession-runtime-clock/1"
 class RuntimeViews:
- def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,clock_key=None):
+ def __init__(self,spool,runtime,starter_key,*,commercial_key=None,recurring_key=None,food_key=None,cook_key=None,clock_key=None,marker_admission=None):
   need(type(spool)is Spool and spool.worker.live is not None and sh(runtime),'actual boot-scoped live profession spool only')
   w=spool.worker;a=w.adapters
   need(a.harvest.marker_journal.scope[:3]==(w.shared.world,w.shared.deployment,runtime) and (commercial_key is None)==(a.commercial is None) and (recurring_key is None)==(a.recurring is None) and (food_key is None)==(a.food is None) and (cook_key is None)==(a.cook is None),'exact independently configured actual profession view roster')
@@ -33,6 +33,10 @@ class RuntimeViews:
      if hasattr(capture,name):lanes.append(getattr(capture,name))
   keys=[key for key in (starter_key,commercial_key,recurring_key,food_key,cook_key,clock_key) if key is not None]
   need(all(type(k)is bytes and len(k)==32 and any(k) and k not in lanes for k in keys) and len(set(keys))==len(keys),'distinct independent runtime view keys')
+  if marker_admission is not None:
+   from corrected_profession_admission import MarkerAdmission
+   need(type(marker_admission)is MarkerAdmission and marker_admission.spool is spool and marker_admission.runtime==runtime and marker_admission.frame_key not in keys and marker_admission.event_key not in keys,'exact independently keyed actual marker control')
+  self.marker_admission=marker_admission
   self.spool=spool;self.runtime=runtime;self.clock_key=clock_key;self.views=[('starter-custody.cache',starter,a.harvest,starter_key)]
   if a.commercial is not None:self.views.append(('frostiron-runtime.cache',frostiron,a.commercial.j,commercial_key))
   if a.recurring is not None:self.views.append(('recurring-runtime.cache',recurring,a.recurring,recurring_key))
@@ -66,6 +70,9 @@ class RuntimeViews:
    except (OSError,ValueError,KeyError,TypeError) as refused:
     # Preserve prior exact immutable signed frame; it expires independently.
     out.append((name,'held',str(refused)))
+  if self.marker_admission is not None:
+   try:seq,size=self.marker_admission.publish(tick,owners);out.append(('profession-admission.cache','published',seq,size))
+   except (OSError,ValueError,KeyError,TypeError) as refused:out.append(('profession-admission.cache','held',str(refused)))
   return tuple(out)
  def publish(self,tick,owners):
   need(self.clock_key is None,'actual native clock required for configured source')
@@ -73,8 +80,8 @@ class RuntimeViews:
  def step(self,tick,owners,limit=16):
   need(self.clock_key is None,'actual native clock required for configured source')
   self._validate(tick,owners)
-  return self.spool.drain(tick,limit),self._publish(tick,owners)
- def step_clock(self,limit=16):
+  native=self.spool.drain(tick,limit);markers=() if self.marker_admission is None else self.marker_admission.drain(tick);return native+markers,self._publish(tick,owners)
+ def step_clock(self,limit=16,*,read_only=False):
   key=self.clock_key;w=self.spool.worker;need(key is not None,'explicit actual native clock source required')
   raw=self.spool._read('profession-runtime.clock')
   need(33<=len(raw)<=32768 and compare_digest(raw[:32],digest(key,raw[32:],'sha256')),'exact actual native clock signature')
@@ -85,12 +92,12 @@ class RuntimeViews:
   for a in rows:
    need(type(a)is dict and set(a)=={'owner','session'} and uid(a['owner']) and uid(a['session']) and a['owner']!=a['session'] and not ids.intersection((a['owner'],a['session'])),'unique current actor/session')
    owners.append(a['owner']);ids.update((a['owner'],a['session']))
-  need(owners==sorted(owners),'canonical native clock roster order')
+  need(owners==sorted(owners) and type(read_only)is bool and (not read_only or not owners),'canonical native clock roster / zero-authenticated boot read-only only')
   cursor=w.db.execute('SELECT sequence,tick,frameSha FROM runtime_clock_cursor WHERE boot=? AND keyPin=?',(w.live.boot,sha256(key).hexdigest())).fetchone()
   need(cursor is not None and seq>=cursor[0] and tick>=cursor[1],'foreign/backward native clock')
   if seq==cursor[0]:
    need(tick==cursor[1] and cursor[2]==sha256(raw[32:]).hexdigest(),'changed replayed native clock')
    return (),()
-  self._validate(tick,owners);out=self.spool.drain(tick,limit),self._publish(tick,owners)
+  self._validate(tick,owners);native=() if read_only else self.spool.drain(tick,limit);markers=() if read_only or self.marker_admission is None else self.marker_admission.drain(tick);out=native+markers,self._publish(tick,owners)
   need(w.db.execute('UPDATE runtime_clock_cursor SET sequence=?,tick=?,frameSha=? WHERE boot=? AND keyPin=? AND sequence=? AND tick=? AND frameSha=?',(seq,tick,sha256(raw[32:]).hexdigest(),w.live.boot,sha256(key).hexdigest(),*cursor)).rowcount==1,'concurrent clock worker cursor changed')
   return out

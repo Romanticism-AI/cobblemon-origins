@@ -114,7 +114,7 @@ class GuardianFileWorker(TerminalFileWorker):
             b=os.fstat(fd);c=path.lstat();need((a.st_dev,a.st_ino,a.st_size,a.st_mtime_ns)==(b.st_dev,b.st_ino,b.st_size,b.st_mtime_ns)==(c.st_dev,c.st_ino,c.st_size,c.st_mtime_ns) and len(raw)==a.st_size,'changing exact guardian source')
             self._current();return raw
         finally:os.close(fd)
-    def process(self,path,now):
+    def process(self,path,now,boot=None):
         import json
         from selected_guardian_journal import _signed_large
         data=self._read(path);lines=data.split(b'\n',5);need(len(lines)==6 and lines[0]==FILE.encode() and lines[1].decode()==self.worker.runtime,'wrong guardian source header/runtime')
@@ -124,7 +124,7 @@ class GuardianFileWorker(TerminalFileWorker):
         payload=None;kind='accepted';w=self.worker
         if domain==SURVEY:
             p,pt=w.accept_survey(raw,tag,now)
-            if self.faction is not None:self.faction.bind_admitted(v['run'],now)
+            if self.faction is not None:self.faction.bind_admitted(v['run'],now,boot)
             payload=dict(raw=p.hex(),tag=pt);kind='permit'
         elif domain in (PARTS['prepared'],PARTS['bound']):
             insertion=domain==PARTS['prepared'];phase='insertion' if insertion else 'battle';run=(w.accept_prepared if insertion else w.accept_bound)(raw,tag,now)
@@ -179,6 +179,6 @@ class GuardianFileWorker(TerminalFileWorker):
             except (ValueError,TypeError,KeyError,UnicodeError,OSError):continue
         accepted=[]
         for _,p in sorted(candidates)[:limit]:
-            try:accepted.append(self.process(p,now))
+            try:accepted.append(self.process(p,now,boot))
             except (ValueError,TypeError,KeyError,UnicodeError,OSError):continue
         return dict(accepted=tuple(accepted),roomFrame=self.room_frame(now,boot))

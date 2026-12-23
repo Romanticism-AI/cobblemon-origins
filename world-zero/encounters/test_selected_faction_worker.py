@@ -2,7 +2,7 @@
 import math,os,json,subprocess,unittest
 from test_selected_guardian_journal import Test as Fixture,uid,key,sign
 from selected_guardian_journal import *
-from native_stage33_rewards import REWARD,FACTION_EFFECT
+from native_stage33_rewards import REWARD,FACTION_EFFECT,MEMBER
 from selected_guardian_rewards import SelectedRewards
 from stage33_owner_fence import OwnerFenceJournal,LANES
 from native_stage33_scheduler import native_id
@@ -53,6 +53,9 @@ class Faction(Fixture):
         for actor,session,event in [(1,2,810),(4,5,811),(7,8,812)]:
             raw,tag=self.event(actor,session,'zapdos',5999,2,event,end,old[actor]);self.w.ingest(raw,tag,end);old[actor]=digest(raw)
         rows=self.rows(end);self.assertEqual({x['actor'] for x in rows},{uid(1),uid(4),uid(7)});self.assertTrue(all(x['maxHealthBasisPoints']==200 and x['expires']==end+12 for x in rows));self.assertEqual(len({x['credentialProofSha'] for x in rows}),1)
+        member=dict(scope=self.scope,actor=uid(1),session=uid(2),realm='zapdos',faction=uid(5999),observed=end,expires=end+12,membershipProofSha=old[1])
+        effect,et=self.r.faction_effect_wire(*sign(MEMBER,member,self.reward_keys['member']),end)
+        self.assertEqual(signed(effect,et,key(85),FACTION_EFFECT),next(x for x in rows if x['actor']==uid(1)))
         root=self.path.parent/'java-faction';root.mkdir(mode=0o700);files=FactionFileWorker(self.w,root,explicit=True);files.publish(end,self.boot);first=root/'first.bin';first.write_bytes((root/'faction-control.receipt').read_bytes())
         # Non-participant current member obtains the same first winning faction
         # lease; a revocation immediately disappears from next complete frame.
@@ -100,4 +103,7 @@ class Faction(Fixture):
         self.assertEqual((v['boot'],v['sequence'],v['observed'],v['expires'],v['rows']),(self.boot,1,n,n+12,[]))
         self.assertEqual(stat.S_IMODE((root/'faction-control.receipt').stat().st_mode),0o600)
         with self.assertRaises(ValueError):self.w.frame(n-1,self.boot)
+        fresh,ft=self.event(7,8,'zapdos',5999,2,803,n+300,digest(mr));newsrc=root/('membership-'+digest(fresh)+'.receipt');newsrc.write_bytes(canonical(dict(raw=fresh.hex(),tag=ft)));newsrc.chmod(0o600)
+        self.assertEqual(f.poll(n+300,self.boot)['accepted'],((digest(fresh),'join'),));f.poll(n+301,self.boot)
+        self.assertFalse(src.exists());self.assertTrue(newsrc.exists());self.assertIsNotNone(self.j.db.execute('SELECT raw FROM selected_faction_member_history WHERE sha=?',(digest(mr),)).fetchone())
 if __name__=='__main__':unittest.main()

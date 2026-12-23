@@ -28,11 +28,12 @@ class ProgressionMailbox:
         need(path.name==v['owner']+'.progression-profile','foreign owner file')
         return self.worker.ingest_frame(raw,tag,now)
     def _event(self,path,now):
-        raw,tag=_wire(self.root.read(path,65536));need(path.name==digest(raw)+'.progression-in','foreign immutable event path')
-        v=json.loads(raw);kind=v[0]
+        raw,tag=_wire(self.root.read(path,65536));v=json.loads(raw);kind=v[0]
         if kind==ACK:
+            need(path.name in (v[1]['plan']['nonce']+'.progression-ack',digest(raw)+'.progression-in'),'foreign native ACK event path')
             p=self.worker.ingest_ack(raw,tag,now);q=self.worker.proposals[v[1]['plan']['nonce']]
         else:
+            need(path.name==digest(raw)+'.progression-in','foreign immutable receipt path')
             p=self.worker.accept(raw,tag,now);q=self.worker.proposals[v[1]['nonce']]
         need(p is not None,'missing durable worker permit');self.rows[q.plan.nonce]=self._row(q,p)
         if len(self.rows)>100:raise ValueError('bounded progression permit roster')
@@ -79,7 +80,10 @@ class ProgressionMailbox:
             try:owners.append(self._profile(path,now))
             except (ValueError,OSError,TypeError,KeyError):continue
         need(len(set(owners))==len(owners) and len(owners)<=50,'overfull native progression source')
-        ev=sorted(self.root.root.glob('*.progression-in'));need(len(ev)<=4096,'bounded native progression events')
+        ev=sorted(self.root.root.glob('*.progression-in'));ack=sorted(self.root.root.glob('*.progression-ack'));need(len(ev)<=4096 and len(ack)<=512,'bounded native progression events')
+        for path in ack:
+            try:self._event(path,now)
+            except (ValueError,OSError,TypeError,KeyError):continue
         if ev:
             start=self.cursor%len(ev);self.cursor=start+min(128,len(ev))
             for path in (ev[start:]+ev[:start])[:128]:

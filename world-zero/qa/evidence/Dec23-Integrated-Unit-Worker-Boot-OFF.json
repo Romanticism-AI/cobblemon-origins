@@ -1,0 +1,36 @@
+{
+  "actualNativeDeathRoster": "PASS actual Java cache reads real Python signed complete absence/held/released roster; no live player",
+  "actualNativeStrictJava21": "PASS core and typed ten-unit assembly, owner death roster, exact root native proof classes; not activated",
+  "actualPython": "PASS actual selected dual-lane progression through same exact common owner mux; 22 owner/death/gear test suites; typed integrated worker supervisor imports",
+  "allTenNativeUnitsMounted": false,
+  "alphaReady": false,
+  "authenticatedClientObserved": false,
+  "commandTransform": {
+    "correctedGuardianClassAuthenticatedAdmissionObserved": false,
+    "correctedGuardianClassDescriptorStubOnly": true,
+    "correctedGuardianClassMounted": false,
+    "correctedGuardianClassOfflineTransforms": {
+      "exact": "PASS exact noncanceling corrected Guardian/capture/combat/talent/faction/stock plain ordered six-way HEAD/RETURN around single stock native command; normalized SHA c126f39d559da38569fb7c502436ed4cfcac167b2b6fd4992a47321f2e40148c",
+      "extra-return": "PASS exact corrected Guardian plain frame rejects extra-return",
+      "missing": "PASS exact corrected Guardian plain frame rejects missing",
+      "unmounted": "PASS unmounted play handler byte exact: 3d8dabb602b892fd340e8d31b9adcc66831cfac7e51100aa2f23f191bb9b8ed3"
+    }
+  },
+  "schema": "origins/corrected-integrated-native-worker-boot-review/1",
+  "sourceSha256": {
+    "qa/native/private_lifecycle/CorrectedDeathOwnerCacheTest.java": "b969fa3b5aae2db8553f6ce7654dcfb87640c0b6c0e287b7166cef662a27f9b5",
+    "qa/native/private_lifecycle/CorrectedOwnerCoordinatorCache.java": "d20ed5e3b1935475f4f123da829d05dccdc63a45813429f336cbcb588ec21b1a",
+    "runtime/corrected_integrated_worker_supervisor.py": "e5f323202d8f85f5a710fc59c03d114e7e17cf71744a8760d094750086742c24",
+    "runtime/corrected_owner_cache.py": "ccc6f4b99fd15ea6ce7ed9190eff773bee7d556133f90889ccd16d3d6f75adbc",
+    "runtime/corrected_owner_fence.py": "02147c63ec5f0653e31453229ecb57e720563f7cd5d3b3d68cc367c448e164f6",
+    "runtime/corrected_owner_runtime_mux.py": "0ed0821d30fb474de8eec41710897d172f697cb50d4c28ff46341489c32316f7",
+    "wildlife/native/hunt_progression/CorrectedProgressionProfileSource.java": "50de47a284746823b86cb4a444c6b6645774b6fd5a0658f90b9830aa5be5efc4",
+    "wildlife/native/hunt_progression/CorrectedRewardsFactory.java": "170a60e1ed0f4c2520b5dc0edfb5a78c31287161b720b9f9028a2c9021e1f0c2",
+    "wildlife/native/renewable_population/CorrectedCoreRuntimeAssembly.java": "77eb71529cfbbdaa1b36e2fe1f40ca6cea67061d9e73c6402d8a5f1e4b77e9b0",
+    "wildlife/native/renewable_population/CorrectedIntegratedUnitFactory.java": "b3fe83640a881c500cd00ae42dc01cee726fe6b357180c3a82c3da74563b178d",
+    "wildlife/native/renewable_population/CorrectedPrivateBootHosts.java": "689171f9133b95af7a55e505d0b51e7596f15b5171f7b41251313b2bbe62d577",
+    "wildlife/native/renewable_population/CorrectedWoodlandBootCoordinator.java": "f1ab5ef93a775fc71f06aa27f4c7f83e1cdf707a346850d12e50553a15ee85b9",
+    "wildlife/native/renewable_population/mixin/CorrectedGuardianPlainExecutorMixin.java": "e65f1ec4b05a9a3c152d101a929e2a04c90df322352f48d8267bb49cde2fdef2"
+  },
+  "supervisorFullLiveRun": false
+}

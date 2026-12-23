@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Exact direct vanilla native tryBreakBlock cancellation; no registration. */
 @Mixin(value=class_3225.class,remap=false)
-public abstract class CaptureNurseryBlockBreakMixin{
+public abstract class CaptureNurseryBlockBreakMixin implements NativeCaptureNurseryProtection.BreakMounted{
  @Shadow protected class_3218 field_14007;
  @Inject(method="method_14266(Lnet/minecraft/class_2338;)Z",at=@At("HEAD"),cancellable=true,require=1,expect=1,allow=1,remap=false)
  private void origins$denyNativeNurseryBreak(class_2338 pos,CallbackInfoReturnable<Boolean> ci){

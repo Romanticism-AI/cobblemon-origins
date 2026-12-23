@@ -69,6 +69,13 @@ public final class CorrectedEquipmentNativeRead implements CorrectedGearCombatVi
   var row=r.frame().rows().get(id.instance());return row!=null&&row.binding().equals(slot.name())&&row.fingerprint().equals(fp)?row.roleProofs().get(now):null;
  }
  @Override public boolean freshEmpty(CorrectedGearCombatView.Admission a){return a!=null&&a.currentAuthority() instanceof Read r&&r.frame().rows().isEmpty()&&"none".equals(r.frame().lastGearPlan())&&r.snapshot().virtual().isEmpty();}
+ CorrectedGearReadControl.Frame deathFrame(class_3218 w,class_3222 p){
+  try{if(Thread.currentThread()!=game||w!=world||p==null||!fence.accepts(server,fence.scope())||fence.frozen(p.method_5667())||p.method_5805()||p.method_6032()>0||p.method_37908()!=w||p.method_31481()||p.field_13974.method_14257()!=class_1934.field_9216||p.field_13987==null||p.field_13987.method_32311()!=p||p.method_45163()==null||p.method_45163().method_51466()||server.method_3760().method_14602(p.method_5667())!=p)return null;
+   var field=class_8609.class.getDeclaredField("field_45013");if(!field.trySetAccessible())return null;var conn=(class_2535)field.get(p.field_13987);var profile=p.method_7334();var mgr=server.method_3760();if(conn==null||!conn.method_10758()||!conn.method_10771()||conn.method_10756()||profile==null||!p.method_5667().equals(profile.getId())||!mgr.method_14587(profile)||mgr.method_14569(profile)||!(conn.method_10755() instanceof java.net.InetSocketAddress peer)||peer.getAddress()==null||!peer.getAddress().isLoopbackAddress())return null;
+   var frame=control.current(p.method_5667(),p.method_45163().comp_1085(),w.method_8510());return frame!=null&&!frame.rows().isEmpty()&&read(p,frame)!=null?frame:null;
+  }catch(Exception|LinkageError denied){return null;}
+ }
+ CorrectedGearReadControl.Frame lastFrame(UUID owner){return control.last(owner);}
  CorrectedGearReadControl.Frame rawFrame(class_3218 w,class_3222 p){long now=w.method_8510();return currentFrame(w,p,now,nativeProfile(w,p,now));}
  String homeRealm(class_3218 w,class_3222 p){var n=nativeProfile(w,p,w.method_8510());if(n==null||!profileMatches(n,rawFrame(w,p),false))return null;Object r=n.nativeProfile().fields().get("realm");return r instanceof String s?List.of("Articuno","Zapdos","Moltres").stream().filter(x->x.equalsIgnoreCase(s)).findFirst().orElse(null):null;}
  boolean frameAvailable(class_3218 w,class_3222 p){long now=w.method_8510();return currentFrame(w,p,now,nativeProfile(w,p,now))!=null;}

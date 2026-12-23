@@ -15,6 +15,7 @@ class Bundle:
   from corrected_capture_saved_artifact import CorrectedCaptureSavedArtifact
   from corrected_capture_actor_gate import Authority as GateAuthority
   need(explicit is True and type(worker)is Worker and type(artifact)is CorrectedCaptureSavedArtifact and artifact.pop is worker.pop and type(actor_gate)is GateAuthority and actor_gate.pop is worker.pop and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'explicit independent corrected capture worker bundle')
+  need(worker.projection_key not in (artifact.stage_key,artifact.export_key,actor_gate.origin_key,actor_gate.earned_key,actor_gate.gate_key),'independent capture projection/actor/artifact keys')
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private native worker control root')
   self.worker,self.pop,self.artifact,self.root=worker,worker.pop,artifact,root;self.pin=(st.st_dev,st.st_ino);self.cursor=None;self.actor_gate=actor_gate
   self.pop.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_bundle_sequence(boot TEXT PRIMARY KEY,sequence INTEGER NOT NULL,tick INTEGER NOT NULL)')

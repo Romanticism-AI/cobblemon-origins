@@ -1,0 +1,35 @@
+{
+  "actualFactionGrantObserved": false,
+  "actualGameTestServerExecuted": true,
+  "actualNativeAttributeSample": {
+    "base": 20.0,
+    "fixtureOnly": true,
+    "nbtUnchanged": true,
+    "raised": 20.4,
+    "removed": true,
+    "unchangedHp": 20.0
+  },
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "1526f1f8b9eec45bf5bcfc12350662418af6bedca5973202597ce02503fbff1c",
+  "nativeAuthenticationObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "dc3ddf984b08fd8d91ec9986be5a6e8abf1dc252e253d56c73741cb77d13c8e4",
+  "schema": "origins/native-faction-modifier-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsFactionModifierGameTest.java": "f67453d97625d51282a4caee7ceaa992569d9bdbfc4f200b1a1f7f76c4d66337",
+    "qa/native/gametest/run_faction_modifier_gametest.py": "8015dee9fac553c64f13549990d38a15ca7283d7ff4036489067e64d7f164c6e",
+    "wildlife/native/dungeon_reward/FactionHealthModifierPrimitive.java": "4984c1e1ad22f54ca4a3b9f38ccebad9d7c3dc42b5c870c72416b56c378cbe47"
+  },
+  "tests": [
+    "originsfactionmodifiergametest.foreignsameidrefusesnoremoval",
+    "originsfactionmodifiergametest.transientexacttwopercentnoheal"
+  ]
+}

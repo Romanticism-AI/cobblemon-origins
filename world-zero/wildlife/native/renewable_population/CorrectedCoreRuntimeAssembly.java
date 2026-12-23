@@ -40,7 +40,7 @@ public final class CorrectedCoreRuntimeAssembly implements AutoCloseable{
  private final MinecraftServer server;private final class_3218 world;private final CorrectedNativeOwnerFence fence;private final Woodland43NativeDeploymentPrerequisite.Permit permit;private final Full43NativeInventory.Witness files;private final Full43RuntimeCodeWitness.Witness code;private final Prepared p;
  private final CorrectedOriginFactory.Assembly origin;private final CorrectedPartyDungeonFactory.Assembly party;private final CorrectedWorldRoomSource room;
  private final ScheduledThreadPoolExecutor worker=new ScheduledThreadPoolExecutor(1,r->{var t=new Thread(r,"origins-core-origin-worker-custody");t.setDaemon(true);return t;});
- private volatile boolean closed;private CorrectedCharacterTalentUnit character;private CorrectedUnifiedProfileSource unified;private CorrectedPresentationCompositionUnit presentation;
+ private volatile boolean closed,failed;private CorrectedCharacterTalentUnit character;private CorrectedUnifiedProfileSource unified;private CorrectedPresentationCompositionUnit presentation;
  private CorrectedCoreRuntimeAssembly(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,Prepared p,CorrectedOriginFactory.Assembly o,CorrectedPartyDungeonFactory.Assembly d,CorrectedWorldRoomSource r){server=s;world=w;fence=f;this.permit=permit;this.files=files;this.code=code;this.p=p;origin=o;party=d;room=r;}
  public static CorrectedCoreRuntimeAssembly beginNative(boolean explicit,MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence f,CorrectedOwnerCoordinatorCache owner,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,Prepared p){
   if(!explicit||s==null||w==null||f==null||owner==null||permit==null||files==null||code==null||p==null||Thread.currentThread()!=p.boot.nativeThread()||!s.method_18854()||s.method_3788()!=0||!f.accepts(s,p.boot.request().scope())||!code.matches(permit)||!code.matchesActualClassOrigin(CorrectedCoreRuntimeAssembly.class))return null;
@@ -54,16 +54,17 @@ public final class CorrectedCoreRuntimeAssembly implements AutoCloseable{
  private void workerPass(){if(closed)return;try{origin.workerPass(p.config.originReceipts(),p.config.originControl(),p.boot.actualWorld());}catch(Exception|LinkageError ignored){/* no signed frame; bounded native bootstrap waits */}}
  /** Called in distinct zero-client native tick phase. No filesystem wait. */
  public boolean bootstrapReady(){
-  if(closed||!server.method_18854()||server.method_3788()!=0||!fence.accepts(server,p.boot.request().scope()))return false;
+  if(closed||failed||!server.method_18854()||server.method_3788()!=0||!fence.accepts(server,p.boot.request().scope()))return false;
   if(character!=null)return unified!=null&&presentation!=null;
   if(!origin.bootstrapClock()||!origin.bootstrapReady(world.method_8510())||!p.talents.ready())return false;
   try{
-   var c=CorrectedCharacterProfileFactory.candidate(true,server,world,fence,code,p.talents,p.types.character(),p.types.origin().origin(),origin.admission(),room,p.config.talentTree());if(c==null||!party.bindCharacter(c))return false;
-   var early=CorrectedEarlyOriginCombatFacade.candidate(true,server,world,fence,code,origin.admission(),room,p.types.origin().origin(),p.types.character());var u=CorrectedUnifiedProfileSource.candidate(true,server,world,fence,code,c,early);if(u==null){c.retire();return false;}
-   var admission=CorrectedPresentationNativeAdmission.candidate(true,server,world,fence,code,u);if(admission==null||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!(pins.get("PRESENTATION") instanceof String adapter)){c.retire();return false;}
+   var c=CorrectedCharacterProfileFactory.candidate(true,server,world,fence,code,p.talents,p.types.character(),p.types.origin().origin(),origin.admission(),room,p.config.talentTree());if(c==null||!party.bindCharacter(c)){if(c!=null)c.retire();failed=true;return false;}
+   var early=CorrectedEarlyOriginCombatFacade.candidate(true,server,world,fence,code,origin.admission(),room,p.types.origin().origin(),p.types.character());var u=CorrectedUnifiedProfileSource.candidate(true,server,world,fence,code,c,early);if(u==null){c.retire();failed=true;return false;}
+   var admission=CorrectedPresentationNativeAdmission.candidate(true,server,world,fence,code,u);if(admission==null||!(code.fields().get("adapterPins") instanceof Map<?,?> pins)||!(pins.get("PRESENTATION") instanceof String adapter)){c.retire();failed=true;return false;}
    var nativePresentation=new CorrectedPresentationCompositionUnit(permit,files,code,adapter,admission,null,null,p.config.hudKey());character=c;unified=u;presentation=nativePresentation;return true;
-  }catch(RuntimeException|LinkageError denied){return false;}
+  }catch(RuntimeException|LinkageError denied){failed=true;return false;}
  }
+ public boolean bootstrapFailed(){return failed||closed;}
  public CorrectedOriginPrivateAdmission originAdmission(){return origin.admission();}
  public CorrectedOriginCompositionUnit originUnit(){return origin.unit();}
  public CorrectedPartyDungeonCompositionUnit partyUnit(){return party.unit();}

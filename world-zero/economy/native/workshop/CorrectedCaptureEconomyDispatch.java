@@ -38,6 +38,7 @@ public final class CorrectedCaptureEconomyDispatch {
   private final SecretKey key;private final String pin;
   public Verifier(boolean explicit,SecretKey key,String pin){if(!explicit||!CorrectedCaptureEconomyDispatch.key(key)||pin==null||!pin.equals(sha(key.getEncoded())))throw new IllegalArgumentException("exact independent projection verifier");this.key=key;this.pin=pin;}
   public Projection verify(CorrectedCaptureNativeObserver.Seat seat,byte[] raw,byte[] tag,long now){return verifyProjection(this,seat,raw,tag,now);}
+  public boolean distinctFrom(SecretKey... keys){if(keys==null)return false;for(var k:keys)if(k!=null&&(!CorrectedCaptureEconomyDispatch.key(k)||MessageDigest.isEqual(key.getEncoded(),k.getEncoded())))return false;return true;}
  }
  public CorrectedCaptureEconomyDispatch(boolean explicit,CorrectedProfessionEconomyUnit economy,CorrectedNativeOwnerFence fence,SecretKey projection,SecretKey stock,SecretKey returned,Map<String,String> pins){
   this(explicit,economy,fence,new Verifier(explicit,projection,pins==null?null:pins.get("projection")),stock,returned,pins);
@@ -123,6 +124,15 @@ public final class CorrectedCaptureEconomyDispatch {
    pending.put(claim,new Pending(p,actual,ticket,claim,true,false));if(r.returned().commit(world,actor,ticket)!=ticket)return false;pending.put(claim,new Pending(p,actual,ticket,claim,true,true));return true;
   }catch(Exception|LinkageError denied){return false;}finally{if(pending.containsKey(claim)&&!pending.get(claim).committed())fence.quarantine(claim);}
  }
+ /** Exact actual writer ticket issued by this dispatcher after the native
+  * paid debit/return callback. Stage/owner/plan/current tick stay exact. */
+ private boolean stageTicket(class_3218 w,class_3222 actor,Object ticket,String runtime,boolean returned){
+  if(w==null||actor==null||ticket==null||!w.method_8503().method_18854()||actor.method_37908()!=w||!Objects.equals(runtime,fence.scope().runtime())||!fence.accepts(w.method_8503(),fence.scope()))return false;
+  for(var e:pending.entrySet()){var claim=e.getKey();var p=e.getValue();if(p.ticket()==ticket&&p.returned()==returned&&p.projection().verifier==verifier&&p.claim()==claim&&p.projection().plan.equals(claim.plan())&&claim.plan().owner().equals(actor.method_5667())&&actor.method_45163()!=null&&claim.plan().session().equals(actor.method_45163().comp_1085())&&p.projection().current(p.projection().seat,w.method_8510())&&fence.stillFrozen(claim))return returned?exactReturnTicket((CorrectedCaptureReturnWriter.Ticket)ticket,claim):exactThrowTicket((CorrectedCaptureStockWriter.Ticket)ticket,claim);}
+  return false;
+ }
+ synchronized boolean exactStageThrowTicket(class_3218 w,class_3222 actor,CorrectedCaptureStockWriter.Ticket ticket,String runtime){return stageTicket(w,actor,ticket,runtime,false);}
+ synchronized boolean exactStageReturnTicket(class_3218 w,class_3222 actor,CorrectedCaptureReturnWriter.Ticket ticket,String runtime){return stageTicket(w,actor,ticket,runtime,true);}
  /** Economy host checks independently retained actual opaque callback
   * under exact same common token at the native writer's custody boundary. */
  synchronized boolean exactThrowTicket(CorrectedCaptureStockWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken claim){var p=pending.get(claim);return p!=null&&!p.returned()&&p.ticket()==t&&p.nativeToken() instanceof CorrectedCaptureNativeObserver.PaidDebitToken a&&a.proofSha().equals(t.mark().debitProof())&&fence.stillFrozen(claim);}

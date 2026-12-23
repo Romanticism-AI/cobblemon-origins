@@ -86,6 +86,12 @@ class CorrectedOwnerFenceJournal:
                     receipt BLOB,receipt_tag BLOB,receipt_sha TEXT UNIQUE,native_file TEXT UNIQUE,committed_tick INTEGER)""")
                 self.db.execute("""CREATE UNIQUE INDEX IF NOT EXISTS owner_death_single_open ON owner_death_hold(owner)
                     WHERE phase IN ('held','quarantined')""")
+                self.db.execute("CREATE TABLE IF NOT EXISTS owner_death_cache_head(singleton INTEGER PRIMARY KEY CHECK(singleton=1),roster BLOB NOT NULL,tag BLOB NOT NULL)")
+                # A fresh empty death journal can establish a signed complete
+                # roster. Existing unsigned history cannot be auto-adopted.
+                if not self.db.execute("SELECT 1 FROM owner_death_cache_head").fetchone() and not self.db.execute("SELECT 1 FROM owner_death_hold").fetchone():
+                    self._death_cache_write()
+
             fd=os.open(path.parent.resolve(),os.O_RDONLY|os.O_DIRECTORY)
             try:os.fsync(fd)
             finally:os.close(fd)
@@ -144,8 +150,27 @@ class CorrectedOwnerFenceJournal:
         if receipt is not None:body["receipt"]=receipt
         payload=canonical(body)
         return Permit(payload,digest(self._coordinator,DOMAIN+b"PERMIT\0"+payload,"sha256"))
+    def _death_roster(self):
+        rows=self.db.execute("SELECT nonce,owner,session,revision,observed,phase,start,start_tag,start_sha,receipt,receipt_tag,receipt_sha,native_file,committed_tick FROM owner_death_hold ORDER BY nonce LIMIT 100001").fetchall()
+        need(len(rows)<=100000,"death journal high-water bound")
+        roster=[]
+        for nonce,owner,session,revision,observed,phase,start,start_tag,start_sha,receipt,receipt_tag,receipt_sha,native_file,committed in rows:
+            need(all(map(uid,(nonce,owner,session))) and len({nonce,owner,session,self.world,self.deployment})==5 and tick(revision) and tick(observed) and phase in ('held','quarantined','settled') and type(start)is bytes and 0<len(start)<=32768 and type(start_tag)is bytes and len(start_tag)==32 and sh(start_sha) and sha256(start).hexdigest()==start_sha,"changed death source")
+            if phase=='settled':
+                need(type(receipt)is bytes and 0<len(receipt)<=32768 and type(receipt_tag)is bytes and len(receipt_tag)==32 and sh(receipt_sha) and sha256(receipt).hexdigest()==receipt_sha and sh(native_file) and tick(committed) and committed>=observed,"changed death receipt")
+            else:need(all(x is None for x in (receipt,receipt_tag,receipt_sha,native_file,committed)),"unexpected open death receipt")
+            roster.append([nonce,owner,session,revision,observed,phase,start_sha,start_tag.hex(),receipt_sha,receipt_tag.hex() if receipt_tag else None,native_file,committed])
+        return canonical(roster)
+    def _death_cache_write(self):
+        roster=self._death_roster();tag=digest(self._coordinator,DOMAIN+b"DEATH-COMPLETE-HEAD\0"+roster,"sha256")
+        self.db.execute("INSERT INTO owner_death_cache_head VALUES(1,?,?) ON CONFLICT(singleton) DO UPDATE SET roster=excluded.roster,tag=excluded.tag",(roster,tag))
+    def _death_cache_verify(self):
+        old=self.db.execute("SELECT roster,tag FROM owner_death_cache_head WHERE singleton=1").fetchone()
+        roster=self._death_roster();tag=digest(self._coordinator,DOMAIN+b"DEATH-COMPLETE-HEAD\0"+roster,"sha256")
+        need(old is not None and old[0]==roster and type(old[1])is bytes and compare_digest(old[1],tag),"missing/changed complete death custody roster")
     def death_held(self,owner):
         need(uid(owner),"invalid death hold owner")
+        self._death_cache_verify()
         return self.db.execute("SELECT 1 FROM owner_death_hold WHERE owner=? AND phase IN ('held','quarantined')",(owner,)).fetchone() is not None
     def _reserve(self,p,now):
         self._cache_head_verify()

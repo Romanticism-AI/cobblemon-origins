@@ -40,7 +40,7 @@ public final class CorrectedLiveOwnerFenceHost implements CorrectedNativeOwnerFe
   return recovered&&exactDeployment(s,w,scope)&&plan!=null&&plan.valid()&&authenticatedNative(s,w,p)&&plan.owner().equals(p.method_5667())&&plan.session().equals(p.method_45163().comp_1085())&&(cache.active(plan,"RESERVED")||cache.active(plan,"STARTED"));
  }
  @Override public boolean safeToFreeze(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan){
-  try{return originalAuthenticated(server,w,p,plan)&&cache.active(plan,"RESERVED")&&p.method_24828()&&!p.method_5765()&&!p.method_5799()&&p.method_5854()==null&&!p.method_6115()&&p.field_7512==p.field_7498&&p.field_7512.method_34255().method_7960()&&BattleRegistry.getBattleByParticipatingPlayer(p)==null&&!origins.equipment.CorrectedGearDeathRetention.frozen(p);}
+  try{return originalAuthenticated(server,w,p,plan)&&cache.active(plan,"RESERVED")&&!cache.deathHeld(plan.owner())&&p.method_24828()&&!p.method_5765()&&!p.method_5799()&&p.method_5854()==null&&!p.method_6115()&&p.field_7512==p.field_7498&&p.field_7512.method_34255().method_7960()&&BattleRegistry.getBattleByParticipatingPlayer(p)==null&&!origins.equipment.CorrectedGearDeathRetention.frozen(p);}
   catch(RuntimeException|LinkageError refused){return false;}
  }
  @Override public boolean exactPaidThrowInput(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,int selected,String unit){

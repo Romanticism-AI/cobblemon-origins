@@ -31,6 +31,7 @@ class ClockSource:
 class Loop:
     def __init__(self,host,bundle,clock,*,scheduler=None,explicit=False):
         need(explicit is True and type(host)is Host and type(bundle)is Bundle and bundle.worker.host is host and type(clock)is ClockSource and clock.host is host and (scheduler is None or type(scheduler)is ArtifactScheduler and scheduler.bundle is bundle),'explicit actual capture worker loop')
+        need(bundle.worker.projection_key not in (clock.key,host.expiry_key,host.snapshots.authority.key),'separate actual capture projection/clock/snapshot keys')
         self.host,self.bundle,self.clock,self.scheduler=host,bundle,clock,scheduler
         self.control_frontier=None;self.artifact_frontier=None
     def _stage(self,now):

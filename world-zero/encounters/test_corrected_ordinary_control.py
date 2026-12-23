@@ -44,7 +44,7 @@ class Test(unittest.TestCase):
     from selected_ordinary_lifecycle_worker import SelectedOrdinaryLifecycleWorker,LifecycleFileWorker,APPROVAL as LAPP
     from selected_ordinary_terminal_ingress import TerminalFileWorker
     from selected_ordinary_saved_absence import CorrectedOrdinarySavedAbsence,STAGE
-    from corrected_ordinary_worker import Worker,STAGE_FILE,CLOCK,CLOCK_FILE,PROFILE_FILE
+    from corrected_ordinary_worker import Worker,STAGE_FILE,CLOCK,CLOCK_FILE,PROFILE_FILE,BOOTSTRAP
     w,wt=sign(LAPP,dict(scope=scope,physicalApproval=p.physical.approvalPin,populationApproval=digest(p.approval[0]),workerKey=digest(key(193)),runtimeSha=runtime,issued=fixture.now,expires=fixture.now+9999,review='explicit-corrected-ordinary-lifecycle-worker-no-native-dispatch'),key(194))
     lifecycle=SelectedOrdinaryLifecycleWorker(p,w,wt,key(194),key(193),runtime,now,explicit=True)
     root=fixture.path.parent;life=LifecycleFileWorker(lifecycle,root/'lifecycle',explicit=True);term=TerminalFileWorker(ingress,root/'terminals',key(192),explicit=True);absence=CorrectedOrdinarySavedAbsence(p,key(45),key(46),key(47),p.keys['absence'],explicit=True)
@@ -53,12 +53,18 @@ class Test(unittest.TestCase):
     def write(path,obj):path.write_bytes(canonical(obj));path.chmod(0o600)
     st=dirs['live'].stat();stage=sign(STAGE,dict(scope=scope,boot=boot,policySha=p.a['policySha'],rootPathSha=digest(str(dirs['live']).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=now,expiresTick=now+1200,nativeInstallationProofSha=sha(900)),key(46));write(dirs['stage']/'current.stage',[STAGE_FILE,dict(raw=stage[0].hex(),tag=stage[1])])
     worker=Worker(c,life,term,absence,clock_key=key(48),explicit=True,**dirs);worker.bootstrap_read_only()
-    profile=dict(scope=scope,realm='Zapdos',actor=uid(1),session=uid(2),role=2,characterLevel=3,profileRevision=3,nativeProfileSha=sha(501),playerFileSha=sha(502),observed=now+1,phase='DUNGEON_REWARD')
+    bc=sign(BOOTSTRAP,dict(scope=scope,boot=boot,tick=now+1,callbackTick=11),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=bc[0].hex(),tag=bc[1])])
+    bootstrap=worker.step();bs=json.loads(bootstrap.read_bytes());self.assertEqual(signed(bytes.fromhex(bs['raw']),bs['tag'],key(41),FRAME)['actors'],[])
+
+    profile=dict(scope=scope,realm='Zapdos',actor=uid(1),session=uid(2),role=2,characterLevel=3,profileRevision=3,nativeProfileSha=sha(501),playerFileSha=sha(502),observed=now+2,phase='DUNGEON_REWARD')
     r,m=sign(EARNED,profile,key(43));write(dirs['profiles']/(str(__import__('uuid').UUID(hex=uid(1)))+'.profile'),[PROFILE_FILE,dict(kind='earned',raw=r.hex(),tag=m)])
-    clock=sign(CLOCK,dict(scope=scope,boot=boot,tick=now+1,callbackTick=12),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=clock[0].hex(),tag=clock[1])])
+    clock=sign(CLOCK,dict(scope=scope,boot=boot,tick=now+2,callbackTick=12),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=clock[0].hex(),tag=clock[1])])
     dst=worker.step();data=json.loads(dst.read_bytes());out=signed(bytes.fromhex(data['raw']),data['tag'],key(41),FRAME);self.assertEqual(out['actors'][0]['realm'],'Zapdos');self.assertEqual(out['rows'][0]['terminalSha'],terminal);self.assertIsNone(worker.step())
-    foreign=sign(CLOCK,dict(scope=scope,boot=uid(93),tick=now+2,callbackTick=13),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=foreign[0].hex(),tag=foreign[1])])
+    foreign=sign(CLOCK,dict(scope=scope,boot=uid(93),tick=now+3,callbackTick=13),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=foreign[0].hex(),tag=foreign[1])])
     with self.assertRaises(ValueError):worker.step()
+    regression=sign(BOOTSTRAP,dict(scope=scope,boot=boot,tick=now+3,callbackTick=13),key(48));write(dirs['clock']/'current.clock',[CLOCK_FILE,dict(raw=regression[0].hex(),tag=regression[1])])
+    with self.assertRaises(ValueError):worker.step()
+
 
    fixture._run_hunt(True,terminal_hook)
   finally:fixture.tearDown()

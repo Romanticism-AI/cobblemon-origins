@@ -57,28 +57,39 @@ class SelectedFactionWorker:
                 prev=db.execute('SELECT raw,mac,sha FROM selected_faction_member_history WHERE actor=? AND revision=?',(actor,rev-1)).fetchone()
                 need(prev and prev[2]==v['previousSha']==digest(prev[0]) and self._member(prev[0],prev[1])['actor']==actor,'missing membership predecessor')
             result[actor]=(v,sha)
+        table=db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='selected_faction_issuer_policy'").fetchone()
+        if table and db.execute('SELECT 1 FROM selected_faction_issuer_policy').fetchone():
+            issuer=getattr(self,'_issuer',None);need(issuer is not None,'independent native issuer not reopened');issuer.verify_heads(result)
         return result
     def ingest(self,raw,tag,now):
-        with self.j.txn():
-            self._gate(now);v=self._member(raw,tag);need(v['issued']<=now<v['expires'] and now-v['issued']<=40,'stale provider membership')
-            old=self._heads().get(v['actor']);sha=digest(raw)
-            if old and old[1]==sha:return 'replay'
-            if old:
-                prior,pr=old;need(v['revision']==prior['revision']+1 and v['previousSha']==pr and v['issued']>=prior['issued'],'stale or forked member event')
-                if v['action']=='revoke':need(prior['action']=='join' and all(prior[k]==v[k] for k in ('actor','session','realm','faction')),'wrong revoked membership')
-            else:need(v['revision']==1 and v['action']=='join','missing original member event')
-            need(not any(a!=v['actor'] and q['action']=='join' and q['issued']<=now<q['expires'] and q['session']==v['session'] for a,(q,_) in self._heads().items()),'active session alias')
-            db=self.j.db;need(not db.execute('SELECT 1 FROM selected_faction_member_history WHERE event=?',(v['event'],)).fetchone(),'member event replay alias')
-            db.execute('INSERT INTO selected_faction_member_history VALUES(?,?,?,?,?,?)',(v['event'],v['actor'],v['revision'],raw,tag,sha))
-            db.execute('INSERT INTO selected_faction_member_head VALUES(?,?,?,?) ON CONFLICT(actor) DO UPDATE SET event=excluded.event,revision=excluded.revision,sha=excluded.sha',(v['actor'],v['event'],v['revision'],sha))
-            return v['action']
-    def bind_admitted(self,run,now):
+        with self.j.txn():return self._ingest_locked(raw,tag,now,None)
+    def _ingest_locked(self,raw,tag,now,issuer):
+        # Once explicitly bound, only the same-file independent command issuer
+        # can mint membership. Existing external-only approval remains separate.
+        table=self.j.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='selected_faction_issuer_policy'").fetchone()
+        if table and self.j.db.execute('SELECT 1 FROM selected_faction_issuer_policy').fetchone():
+            need(issuer is not None and getattr(self,'_issuer',None) is issuer,'independent command issuer required')
+        self._gate(now);v=self._member(raw,tag);need(v['issued']<=now<v['expires'] and now-v['issued']<=40,'stale provider membership')
+        old=self._heads().get(v['actor']);sha=digest(raw)
+        if old and old[1]==sha:return 'replay'
+        if old:
+            prior,pr=old;need(v['revision']==prior['revision']+1 and v['previousSha']==pr and v['issued']>=prior['issued'],'stale or forked member event')
+            if v['action']=='revoke':need(prior['action']=='join' and all(prior[k]==v[k] for k in ('actor','session','realm','faction')),'wrong revoked membership')
+        else:need(v['revision']==1 and v['action']=='join','missing original member event')
+        need(not any(a!=v['actor'] and q['action']=='join' and q['issued']<=now<q['expires'] and q['session']==v['session'] for a,(q,_) in self._heads().items()),'active session alias')
+        db=self.j.db;need(not db.execute('SELECT 1 FROM selected_faction_member_history WHERE event=?',(v['event'],)).fetchone(),'member event replay alias')
+        db.execute('INSERT INTO selected_faction_member_history VALUES(?,?,?,?,?,?)',(v['event'],v['actor'],v['revision'],raw,tag,sha))
+        db.execute('INSERT INTO selected_faction_member_head VALUES(?,?,?,?) ON CONFLICT(actor) DO UPDATE SET event=excluded.event,revision=excluded.revision,sha=excluded.sha',(v['actor'],v['event'],v['revision'],sha))
+        return v['action']
+    def bind_admitted(self,run,now,boot=None):
         """Atomic original selected pair binding; missing/different membership
         durably declines this admission, never becomes eligible on late replay."""
         with self.j.txn():
             self._gate(now);p,row=self.j._row(run,now);a=self.j._admission(p,row[2],row[3]);realm,level=SITES[p['site']]
             if level!=10 or p['mode']!='pair':return None
-            db=self.j.db;admission=digest(row[2]);prior=db.execute('SELECT raw,mac FROM selected_faction_admission_decision WHERE run=?',(run,)).fetchone()
+            db=self.j.db;admission=digest(row[2]);issuer=getattr(self,'_issuer',None)
+            if issuer is not None:hexid(boot)
+            prior=db.execute('SELECT raw,mac FROM selected_faction_admission_decision WHERE run=?',(run,)).fetchone()
             if prior:
                 d=signed(prior[0],prior[1],self.frame_key,DECISION)
                 need(d['scope']==self.j.scope and d['run']==run and d['admissionSha']==admission and d['admitted']==a['observed'] and d['decided']<=now,'changed faction admission decision')
@@ -87,7 +98,9 @@ class SelectedFactionWorker:
                 need(existing and digest(existing[0])==d['bindingSha'],'missing original positive faction decision');return d['bindingSha']
             need(row[4]=='admitted','original selected admission only')
             def decide(binding):
-                raw,tag=_sign(DECISION,dict(scope=self.j.scope,run=run,admissionSha=admission,admitted=a['observed'],decided=now,bindingSha=binding),self.frame_key)
+                body=dict(scope=self.j.scope,run=run,admissionSha=admission,admitted=a['observed'],decided=now,bindingSha=binding)
+                if issuer is not None:body['boot']=boot
+                raw,tag=_sign(DECISION,body,self.frame_key)
                 db.execute('INSERT INTO selected_faction_admission_decision VALUES(?,?,?)',(run,raw,tag));return binding
             # New binding must be evaluated in the native admission tick. A
             # crash/replay after that tick never retroactively joins the faction.
@@ -97,7 +110,7 @@ class SelectedFactionWorker:
                 m=heads.get(actor)
                 if m is None:return decide(None)
                 v,sha=m
-                if v['action']!='join' or v['session']!=session or v['realm']!=realm or not v['issued']<=now<v['expires']:return decide(None)
+                if v['action']!='join' or v['session']!=session or v['realm']!=realm or not v['issued']<=now<v['expires'] or issuer is not None and not issuer.current_boot_member(v,boot):return decide(None)
                 members.append((v,sha))
             if members[0][0]['faction']!=members[1][0]['faction']:return decide(None)
             faction=members[0][0]['faction'];proofs=[x[1] for x in members];need(len(set(proofs))==2,'distinct original memberships')
@@ -113,13 +126,16 @@ class SelectedFactionWorker:
         for run,raw,tag in bindings:
             b=self.r._envelope(raw,tag,'binding',BIND,now,False);s=db.execute('SELECT raw,mac FROM selected_faction_binding_source WHERE run=?',(run,)).fetchone()
             need(s and signed(s[0],s[1],self.frame_key,BIND)==b,'changed independently bound original duo')
-            d=db.execute('SELECT raw,mac FROM selected_faction_admission_decision WHERE run=?',(run,)).fetchone();need(d and signed(d[0],d[1],self.frame_key,DECISION)==dict(scope=self.j.scope,run=run,admissionSha=b['admissionSha'],admitted=b['observed'],decided=b['observed'],bindingSha=digest(raw)),'missing same-tick positive faction decision')
+            d=db.execute('SELECT raw,mac FROM selected_faction_admission_decision WHERE run=?',(run,)).fetchone();need(d,'missing same-tick positive faction decision')
+            decision=signed(d[0],d[1],self.frame_key,DECISION);expected=dict(scope=self.j.scope,run=run,admissionSha=b['admissionSha'],admitted=b['observed'],decided=b['observed'],bindingSha=digest(raw));issuer=getattr(self,'_issuer',None)
+            if issuer is not None:expected['boot']=hexid(decision['boot'])
+            need(decision==expected,'changed same-tick positive faction decision')
             p,row=self.j._row(run,now);a=self.j._admission(p,row[2],row[3])
             need(b['scope']==self.j.scope and b['run']==run and p['mode']=='pair' and SITES[p['site']]==(b['realm'],10) and b['admissionSha']==digest(row[2]) and b['observed']==a['observed'] and b['roster']==[x[:2] for x in p['seats']] and len(b['memberships'])==2,'changed original capstone binding')
             for (actor,session),membership in zip(b['roster'],b['memberships']):
                 h=db.execute('SELECT raw,mac,sha FROM selected_faction_member_history WHERE sha=?',(membership,)).fetchone()
                 need(h and digest(h[0])==h[2]==membership,'missing original membership proof')
-                m=self._member(h[0],h[1]);need(m['actor']==actor and m['session']==session and m['realm']==b['realm'] and m['faction']==b['faction'] and m['action']=='join' and m['issued']<=a['observed']<m['expires'],'damaged original member lineage')
+                m=self._member(h[0],h[1]);need(m['actor']==actor and m['session']==session and m['realm']==b['realm'] and m['faction']==b['faction'] and m['action']=='join' and m['issued']<=a['observed']<m['expires'] and (issuer is None or issuer.current_boot_member(m,decision['boot'])),'damaged original member lineage')
             if row[4]!='complete':continue
             proof=self.j._completion(run,now);candidate=(proof['completed'],run,b['faction'],canonical(proof));realm=b['realm']
             if realm not in winning or candidate<winning[realm]:winning[realm]=candidate
@@ -135,6 +151,8 @@ class SelectedFactionWorker:
             rows=[]
             for actor,(m,sha) in heads.items():
                 if m['action']!='join' or not m['issued']<=now<m['expires'] or m['realm'] not in winners:continue
+                issuer=getattr(self,'_issuer',None)
+                if issuer is not None and not issuer.current_boot_member(m,boot):continue
                 _,run,faction,lineage=winners[m['realm']]
                 if faction!=m['faction']:continue
                 expires=min(limit,m['expires']);lease=dict(scope=self.j.scope,realm=m['realm'],faction=faction,actor=actor,session=m['session'],maxHealthBasisPoints=200,observed=now,expires=expires,credentialProofSha=digest(lineage))

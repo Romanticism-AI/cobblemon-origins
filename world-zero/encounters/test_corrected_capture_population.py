@@ -98,7 +98,7 @@ class Test(unittest.TestCase):
    worker=CorrectedCaptureSavedArtifact(capture,K(180),K(181),explicit=True)
    custody=Custody(capture,worker,K(182),K(183),K(184),explicit=True) if success else None
    requests=Requests(capture,K(185),explicit=True);host.authorize_capture_stock_plan=lambda plan,o,raw:hmac.digest(lane['CAPTURE_STOCK'],DOMAIN+b'PLAN\0'+stock.canonical(plan.body()),'sha256')
-   spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,insertion_lead=2,explicit=True)
+   spool=d/'receipts';spool.mkdir(mode=0o700);transport=Worker(capture,spool,host,insertion_lead=2,projection_key=K(199),projection_key_pin=digest(K(199)),explicit=True)
    def receipt(kind,raw,tag,now):
     ser=digest(raw);path=spool/(ser+'.receipt');body=canonical([TRANSPORT,dict(kind=kind,serial=ser,raw=raw.hex(),tag=macstr(tag))])
     if path.exists():self.assertEqual(path.read_bytes(),body)
@@ -134,6 +134,11 @@ class Test(unittest.TestCase):
      path.write_bytes(canonical([domain,v]));path.chmod(0o600)
     st=live.stat();native_stage,nt=wrap(STAGE,dict(scope=ledger.scope,boot=X(999),policySha=POLICY_PIN,rootPathSha=digest(str(live).encode()),rootDevice=str(st.st_dev),rootInode=str(st.st_ino),issuedTick=515,expiresTick=700,nativeInstallationProofSha=H(9000)),K(180))
     put(stagedir/'current.stage',STAGE_FILE,dict(raw=native_stage.hex(),tag=nt));self.assertEqual(loop.bootstrap_read_only(),1)
+    from corrected_capture_runtime_loop import BOOTSTRAP
+    br,bt=wrap(BOOTSTRAP,dict(scope=ledger.scope,boot=X(999),tick=516,callbackTick=1),K(194));put(clockdir/'current.clock',CLOCK_FILE,dict(raw=br.hex(),tag=bt))
+    self.assertEqual(loop.control_step(),2)
+    boot_bundle=json.loads((control/'current.bundle').read_bytes())[1];boot_body=json.loads(bytes.fromhex(boot_bundle['raw']))[1]
+    self.assertEqual((boot_body['actorGates'],boot_body['actions'],boot_body['observed']),([],[],516))
     def observation(t,phase='UNLOCKED',plan=None,state=None):
      if state is None:state=host.state
      profile=dict(scope=scope,actor=X(1),session=X(3),realm='articuno',role=1,characterLevel=3,xp=3,profileRevision=5,phase='PAID',observed=t,nativeProfileSha=H(800),playerFileSha=H(801))
@@ -157,7 +162,11 @@ class Test(unittest.TestCase):
      r,k=wrap(CLOCK,dict(scope=ledger.scope,boot=boot,tick=t,callbackTick=cb),K(194));put(clockdir/'current.clock',CLOCK_FILE,dict(raw=r.hex(),tag=k))
     clock_observation(X(998),520,10)
     with self.assertRaises(ValueError):loop.control_step()
-    clock_observation(X(999),520,10);self.assertEqual(loop.control_step(),2);self.assertIsNone(loop.control_step())
+    clock_observation(X(999),520,10);self.assertEqual(loop.control_step(),3);self.assertIsNone(loop.control_step())
+    br,bt=wrap(BOOTSTRAP,dict(scope=ledger.scope,boot=X(999),tick=521,callbackTick=11),K(194));put(clockdir/'current.clock',CLOCK_FILE,dict(raw=br.hex(),tag=bt))
+    with self.assertRaises(ValueError):loop.control_step()
+    clock_observation(X(999),520,10)
+
     import os
     fixture=os.environ.get("ORIGINS_CAPTURE_CONTROL_FIXTURE")
     if fixture:Path(fixture).write_bytes((control/"current.bundle").read_bytes())
@@ -195,6 +204,13 @@ class Test(unittest.TestCase):
     with self.assertRaises(ValueError):transport.confirm_throw(slot,1,524)
     observation(524,'STARTED',p)
    ready=transport.confirm_throw(slot,1,524);self.assertEqual(auth(*ready,keys['witness'],THROW_READY)['plan'],p.body())
+   if worker_host:
+    clock_observation(X(999),524,11);loop.control_step();action_file=(control/'current.bundle').read_bytes();action_env=json.loads(action_file)[1];action_raw=bytes.fromhex(action_env['raw']);self.assertEqual(hmac.digest(keys['witness'],action_raw,'sha256').hex(),action_env['tag'])
+    action_body=json.loads(action_raw)[1];projection=next(x['wire'] for x in action_body['actions'] if x['kind']=='WRITE_PROJECTION');projection_raw=bytes.fromhex(projection['raw'])
+    self.assertEqual(auth(projection_raw,projection['tag'],K(199),__import__('corrected_capture_worker').WRITE_PROJECTION)['plan'],p.body())
+    with self.assertRaises(ValueError):auth(projection_raw,projection['tag'],keys['witness'],__import__('corrected_capture_worker').WRITE_PROJECTION)
+    fixture=os.environ.get('ORIGINS_CAPTURE_ACTION_FIXTURE')
+    if fixture:Path(fixture).write_bytes(action_file)
    dr,dt=stock.sign(DEBIT,dict(seat,projectile=X(502),throwTick=525,selected=0,beforeCount=4,afterCount=3),sk['debit']);receipt('DEBIT',dr,dt,525)
    terminalTick=530;flushTick=533;reviewTick=534
    if missed:

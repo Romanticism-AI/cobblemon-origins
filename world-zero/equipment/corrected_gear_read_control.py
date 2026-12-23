@@ -69,8 +69,9 @@ class CorrectedGearReadControl:
    economy=None
    if self.workshop is not None:
     from corrected_starter_material_budget import PROTECTED
-    _,levels=self.workshop.levels(owner);stock,evidence=self.budget.ledger(owner)
-    economy=dict(levels=list(levels),credits={k:[stock.get((k,g),0) for g in (1,2,3)] for k in sorted(PROTECTED)},evidence=evidence)
+    if self.workshop.current(owner) is not None:
+     _,levels=self.workshop.levels(owner);stock,evidence=self.budget.ledger(owner)
+     economy=dict(levels=list(levels),credits={k:[stock.get((k,g),0) for g in (1,2,3)] for k in sorted(PROTECTED)},evidence=evidence)
    obj=dict(schema=FRAME,scope=self.scope,boot=self.boot,owner=owner,session=session,sequence=sequence,issued=now,expires=end,ownerRevision=head[0],profileObserved=p['observed'],nativeProfileSha=p['nativeProfileSha'],profileRevision=p['profileRevision'],scopeSha=p['scopeSha'],role=p['role'],level=p['level'],phase=p['phase'],originOnly=p['originOnly'],lastGearPlan=receipts[local[-1][0]].plan.owner_plan.intent if local else 'none',titles=titles,economy=economy)
    raw=canonical(obj);need(len(raw)<=2000000,'bounded complete gear frame');return Signed(raw,tag(self.fk,FRAME,raw))
 

@@ -81,3 +81,96 @@ and lower-floor identity. The hillside bands remain too horizontal and
 repetitive, and the original far perimeter cliff and sparse tree scale
 still require deeper authoring. Visual HOLD remains, not accepted client
 quality. The candidate has no active geometry repin or gameplay authority.
+
+## V4 local relief and mixed woodland (separate OFF review)
+
+Exact archive 8730bb8765c1ad7eb9960a88254cac2945db1331154367e4098af393f698b5fa
+replays from V3 using stormcatch_relief_gullies.py. Two tapering crooked dry
+gullies, two irregular raised talus terraces, three rooted rock interruptions
+and ten individually placed oak/birch forms change the newly authored basin
+only. The actual native delta is +2,764 six-face rooted blocks, -802 former
+basin-only blocks and 665 material changes. Actual terrain floor heights
+change in 854 columns; rock masses occupy 165 columns. All historic e549
+states remain exact; 362 prior local boundary stances remain reachable, and
+the 15,840 actual affected D8 safety probes show no unsupported falls. Two
+earlier tree and boulder arrangements failed this test and were rejected.
+No newly reachable tree canopy is introduced.
+
+Official Mojang full codec: 53,335 chunks, 108,965 sections, 158,769,193
+dry states, unchanged 2,283 exact source-water cells. The independent
+nine-dungeon retention verifier passes. The exact F036/F037 ecology and
+three clay prospects still pass with 56,755 locally bounded reachable stances;
+none introduces an active site, spawn rate or extraction entitlement.
+
+Matched stock eye review: outcrops visibly interrupt the slope and mixed
+groves give the dry gully foot a better sense of scale. Underlying broad
+planar hills and regimented perimeter cliff nevertheless remain visibly
+synthetic. Visual HOLD persists. These images are stock texture renderer
+comparisons, not authenticated client gameplay or approval.
+
+Independent full native floor and boundary readback (V4): all 150,244
+actual eligible dry floor stances connect to the broad gate (zero
+disconnected), 1,201,952 D8 support checks with zero unsupported falls.
+All 150,537 actual new columns retain 3,010,463 contiguous ground blocks.
+The scan independently retained 233,481 historical raw states, with
+exactly 14 D4 and 19 direct diagonal old/new contacts at the planned gate.
+Obstructed rock/tree/architecture columns are excluded from floor travel,
+not silently counted as walkable terrain.
+
+**Safety correction (V4 forensic follow-up).** The earlier full-floor
+D8 audit checked whether any old-rim solid existed above the minimum
+safe height. That was insufficient: tall native historical rim columns
+can begin above the player's head, leaving a reachable unsupported
+void underneath. The exact feet/head/support interval check in
+verify_stormcatch_strict_perimeter.py identifies 714 inherited unsafe
+D8 probes, involving 314 actual old edge columns. Zero of those target
+columns are protected by the pinned route/geometry guard. Previous
+claims of zero full-perimeter unsupported falls are superseded; the
+150,244-stance connectivity proof remains valid. Do not play/mount V4.
+
+## V5 strict inherited perimeter foundation correction
+
+Exact candidate 9eb0f87a281a54a290f62f867d1950fe95351023044865061705462671ea758d
+extends 314 demonstrably undercut old native rock columns with 8,752
+native stone/tuff/andesite blocks down to the 20-layer adjacent basin
+floor base. No historical state is replaced, no old column top changes,
+and no protected column is touched. 25 actual native packets in three
+regions change; all other packets and timestamps are byte-identical.
+The independent strict (not top-height proxy) full-floor audit passes:
+1,201,952 D8 interval checks, zero unsafe, 150,244 eligible dry floor
+stances all connected, in addition to all 233,481 scanned historical raw
+states exact and the same 14/19 permitted boundary contacts.
+Official Mojang native full codec passes 53,335 chunks, 108,965 sections,
+158,777,945 dry blocks, and unchanged 2,283 source-water cells.
+
+## V6 hand-profiled three eastern cliff spurs (separate OFF review)
+
+Selected exact candidate 4ac05523217dd39d6334a84ae5078ed21ee83f53d8d5116727ab75548b09b63b.
+Three hand-row mineral buttress profiles extend from the inherited rim
+base. Their staggered summits remain below the historical crest; no
+old voxel is changed or protected column touched. The first prototype
+had ten isolated floor pockets behind the new rock and was rejected.
+This selected candidate seals all ten with 47 additional rooted stones
+(2,181 total native additions, 269 actual affected spur/pocket columns).
+All 6,401 local prior historical dry adjacencies and 260 previous local
+boundary stances remain exact/reachable. All 976 affected D8 checks
+clear; no newly reachable local stances.
+
+Full independent native readback: 149,975 eligible dry floor stances,
+all connected, zero disconnected, 1,199,800 strict D8 interval probes
+and zero unsafe; 14 D4 / 19 diagonal old-new gate contacts unchanged,
+233,481 historical raw states independently exact. Official Mojang
+full codec passes 53,335 chunks, 108,965 sections, 158,780,126 dry blocks
+and unchanged 2,283 native source-level water cells. Nine dungeon
+retention passes 3,116 distinct exact cells and 162 exact rays; F036,
+F037 and all three unpaid clay prospects still pass (56,486 bounded
+local stances, prior recorded candidate niche/body/route facts exact).
+
+Matched stock eye images show the actual fractures interrupt the
+inherited repetitive ridge locally and reveal layered mineral relief;
+the original broad cliff is still visibly regular outside the treated
+zone. Lower terrain and stunted visual palette also require improved
+material composition and hand-authoring. Visual HOLD remains. The
+native stock renderer cannot represent client movement or gameplay.
+No actual production repin, spawn, water/rates, paid resource authority
+or playable alpha claim.

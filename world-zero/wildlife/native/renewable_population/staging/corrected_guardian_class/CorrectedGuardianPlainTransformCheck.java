@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.transformer.IMixinTransformer;
 public final class CorrectedGuardianPlainTransformCheck{
     static final String CLASS="net.minecraft.class_3244", OWNER=CLASS.replace('.','/'), PACKET="net/minecraft/class_7472";
     static final String EXEC="method_44356", EXEC_DESC="(L"+PACKET+";)V", STOCK="method_58590", STOCK_DESC="(Ljava/lang/String;)V";
-    static final String CONFIG="origins.corrected-guardian-class.private.mixins.json",BRIDGE="origins/nativeproof/CorrectedGuardianClassObserver",REQUEST="origins/nativeproof/CorrectedCaptureRequestObserver",MARKER=REQUEST+"$Mounted",COMBAT="origins/partybond/root/CorrectedCombatBondCompositionUnit",COMBAT_MARKER=COMBAT+"$Mounted",TALENT="origins/huntxp/CorrectedTalentCommandInput",TALENT_MARKER=TALENT+"$Mounted";
+    static final String CONFIG="origins.corrected-guardian-class.private.mixins.json",BRIDGE="origins/nativeproof/CorrectedGuardianClassObserver",REQUEST="origins/nativeproof/CorrectedCaptureRequestObserver",MARKER=REQUEST+"$Mounted",COMBAT="origins/partybond/root/CorrectedCombatBondCompositionUnit",COMBAT_MARKER=COMBAT+"$Mounted",TALENT="origins/huntxp/CorrectedTalentCommandInput",TALENT_MARKER=TALENT+"$Mounted",FACTION="origins/nativeproof/CorrectedFactionMembershipNative",FACTION_MARKER=FACTION+"$CommandMounted",STOCK_SOURCE="origins/workshop/CorrectedCaptureProcurementCommand",STOCK_MARKER=STOCK_SOURCE+"$Mounted";
     static void check(boolean b,String why){if(!b)throw new AssertionError(why);}
     static byte[] bytes(ClassLoader l,String n)throws IOException{
         try(var in=l.getResourceAsStream(n.replace('.','/')+".class")){return in==null?null:in.readAllBytes();}}
@@ -65,18 +65,18 @@ public final class CorrectedGuardianPlainTransformCheck{
         var n=model(transformed);var applied=find(n,EXEC,EXEC_DESC);String head=null,tail=null;
         for(var m:n.methods){if(calls(m,BRIDGE,"head","(L"+OWNER+";L"+PACKET+";)V")==1){check(head==null&&m.name.contains("origins$guardianPlainHead"),"duplicate/wrong head");head=m.name;}
             if(calls(m,BRIDGE,"tail","(L"+OWNER+";L"+PACKET+";)V")==1){check(tail==null&&m.name.contains("origins$guardianPlainTail"),"duplicate/wrong tail");tail=m.name;}}
-        check(head!=null&&tail!=null&&n.interfaces.stream().filter(MARKER::equals).count()==1&&n.interfaces.stream().filter(COMBAT_MARKER::equals).count()==1&&n.interfaces.stream().filter(TALENT_MARKER::equals).count()==1,"missing exact merged native hooks or request marker");
-        String descriptor="(L"+OWNER+";L"+PACKET+";)V";int requestHead=0,requestTail=0,guardianHead=0,guardianTail=0,combatHead=0,combatTail=0,talentHead=0,talentTail=0;
+        check(head!=null&&tail!=null&&n.interfaces.stream().filter(MARKER::equals).count()==1&&n.interfaces.stream().filter(COMBAT_MARKER::equals).count()==1&&n.interfaces.stream().filter(TALENT_MARKER::equals).count()==1&&n.interfaces.stream().filter(FACTION_MARKER::equals).count()==1&&n.interfaces.stream().filter(STOCK_MARKER::equals).count()==1,"missing exact merged native hooks or request marker");
+        String descriptor="(L"+OWNER+";L"+PACKET+";)V";int requestHead=0,requestTail=0,guardianHead=0,guardianTail=0,combatHead=0,combatTail=0,talentHead=0,talentTail=0,factionHead=0,factionTail=0,stockHead=0,stockTail=0;
         for(var m:n.methods){
-          requestHead+=calls(m,REQUEST,"head",descriptor);requestTail+=calls(m,REQUEST,"tail",descriptor);guardianHead+=calls(m,BRIDGE,"head",descriptor);guardianTail+=calls(m,BRIDGE,"tail",descriptor);combatHead+=calls(m,COMBAT,"head",descriptor);combatTail+=calls(m,COMBAT,"tail",descriptor);talentHead+=calls(m,TALENT,"head",descriptor);talentTail+=calls(m,TALENT,"tail",descriptor);
+          requestHead+=calls(m,REQUEST,"head",descriptor);requestTail+=calls(m,REQUEST,"tail",descriptor);guardianHead+=calls(m,BRIDGE,"head",descriptor);guardianTail+=calls(m,BRIDGE,"tail",descriptor);combatHead+=calls(m,COMBAT,"head",descriptor);combatTail+=calls(m,COMBAT,"tail",descriptor);talentHead+=calls(m,TALENT,"head",descriptor);talentTail+=calls(m,TALENT,"tail",descriptor);factionHead+=calls(m,FACTION,"head",descriptor);factionTail+=calls(m,FACTION,"tail",descriptor);stockHead+=calls(m,STOCK_SOURCE,"head",descriptor);stockTail+=calls(m,STOCK_SOURCE,"tail",descriptor);
           if(m.name.equals(head)||m.name.equals(tail)){
             String hook=m.name.equals(head)?"head":"tail";var owners=new java.util.ArrayList<String>();
             for(var op:m.instructions)if(op instanceof MethodInsnNode c){check(c.name.equals(hook)&&c.desc.equals(descriptor)&&c.getOpcode()==Opcodes.INVOKESTATIC,"unexpected native hook side effect");owners.add(c.owner);}
-            check(owners.equals(java.util.List.of(BRIDGE,REQUEST,COMBAT,TALENT)),"wrong exact paired native command callback ordering");
+            check(owners.equals(java.util.List.of(BRIDGE,REQUEST,COMBAT,TALENT,FACTION,STOCK_SOURCE)),"wrong exact paired native command callback ordering");
             new Analyzer<>(new BasicVerifier()).analyze(OWNER,m);
           }
         }
-        check(requestHead==1&&requestTail==1&&guardianHead==1&&guardianTail==1&&combatHead==1&&combatTail==1&&talentHead==1&&talentTail==1,"duplicate or missing distinct native command callbacks");
+        check(requestHead==1&&requestTail==1&&guardianHead==1&&guardianTail==1&&combatHead==1&&combatTail==1&&talentHead==1&&talentTail==1&&factionHead==1&&factionTail==1&&stockHead==1&&stockTail==1,"duplicate or missing distinct native command callbacks");
         int enter=-1,stock=-1,extract=-1,spam=-1,exit=-1,index=0;
         for(var op:applied.instructions){if(op instanceof MethodInsnNode c){
             if(c.owner.equals(OWNER)&&c.name.equals(head)){check(enter<0,"duplicate HEAD");enter=index;}
@@ -89,7 +89,7 @@ public final class CorrectedGuardianPlainTransformCheck{
         new Analyzer<>(new BasicVerifier()).analyze(OWNER,applied);
         int norm=0;for(var m:n.methods)for(var annotations:java.util.Arrays.asList(m.visibleAnnotations,m.invisibleAnnotations)){if(annotations==null)continue;for(var tag:annotations)if(tag.desc.equals("Lorg/spongepowered/asm/mixin/transformer/meta/MixinMerged;")&&tag.values!=null)for(int i=0;i+1<tag.values.size();i+=2)if(tag.values.get(i).equals("sessionId")){tag.values.set(i+1,"origins-private-transform-reviewed");norm++;}}
         check(norm==2,"unexpected merged runtime session count "+norm);var stable=new ClassWriter(0);n.accept(stable);var normalized=sha(stable.toByteArray());
-        check(normalized.equals("8e44d92b77e50c3a7b5edaa5bec042bb78c6592f5143d96093e4b807ec04f29f"),"unreviewed normalized corrected Guardian/capture/combat/talent command frame "+normalized);
-        System.out.println("PASS exact noncanceling corrected Guardian/capture/combat/talent plain ordered quadruple HEAD/RETURN around single stock native command; normalized SHA "+normalized);
+        check(normalized.equals("c126f39d559da38569fb7c502436ed4cfcac167b2b6fd4992a47321f2e40148c"),"unreviewed normalized corrected Guardian/capture/combat/talent/faction/stock command frame "+normalized);
+        System.out.println("PASS exact noncanceling corrected Guardian/capture/combat/talent/faction/stock plain ordered six-way HEAD/RETURN around single stock native command; normalized SHA "+normalized);
     }
 }

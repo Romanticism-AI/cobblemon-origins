@@ -20,7 +20,11 @@ class Test(HuntFixture):
             fresh_key=key(89);frame_key=key(88);boot=native_id(uid(45000))
             approval,tag=sign(REWARD,dict(scope=self.scope,review='explicit-selected-dungeon-reward-native-saved-no-item-grant',keys={k:digest(v) for k,v in keys.items()},lane=digest(shared.keys['DUNGEON_REWARD']),personalXp={'3':1,'6':2,'10':0},factionHealthBasisPoints=200,freshOriginKey=digest(fresh_key)),key(87))
             rewards=SelectedRewards(self.j,shared,approval,tag,key(87),keys,now,fresh_origin_key=fresh_key,explicit=True)
-            work=CorrectedProgressionWorker(rewards,xp,boot,frame_key,explicit=True);shared.host=work
+            work=CorrectedProgressionWorker(rewards,xp,boot,frame_key,explicit=True)
+            from corrected_owner_runtime_mux import CorrectedOwnerRuntimeMux
+            mux=CorrectedOwnerRuntimeMux(boot,explicit=True);shared.host=mux;mux.attach(shared);mux.bind_progression(work)
+            with self.assertRaises(ValueError):mux.seal({'DROP'})
+            self.assertEqual(mux.seal({'XP','DUNGEON_REWARD'}),frozenset(('XP','DUNGEON_REWARD')))
             def wire(raw,tag):return dict(raw=raw.hex(),tag=tag)
             owner,session=native_id(uid(1)),native_id(uid(2))
             first=dict(scope=self.scope,actor=uid(1),session=uid(2),realm='zapdos',role=2,xp=3,level=3,points=2,talents=[0,0,0,0],originRevision=5,phase='PAID',observed=now,markerSavedTick=now-10,nativeFileSha='a'*64,nativeProfileSha='b'*64,originAttachment='origins:corrected_origin_profile',paidReceiptSha='c'*64)
@@ -66,7 +70,11 @@ class Test(HuntFixture):
             work.ingest_frame(*sign(FRAME,v2,frame_key),now+4)
             with self.assertRaises(ValueError):work.ingest_frame(*sign(FRAME,v,frame_key),now+4)
             q2,reserved2=work.propose(owner,now+4);self.assertEqual((q2.plan.lane,q2.plan.revision,q2.target),('XP',2,terminal))
+            # A genuine positive no-dispatch ACK is required; early or absent
+            # expiry cannot release a common reserved owner. We exercise a
+            # detached separate expiry below instead of changing this STARTED case.
             a2=dict(a,plan=q2.plan.body(),observed=now+5,permit=wire(reserved2.payload,reserved2.tag.hex()))
+            with self.assertRaises(ValueError):work.ingest_ack(*sign(ACK,dict(a2,phase='UNSTARTED'),frame_key),now+5)
             work.ingest_ack(*sign(ACK,a2,frame_key),now+5)
             m2=json.loads(q2.marker)
             r2=dict(scope=self.scope,claim=m2['claim'],terminal=terminal,nonce=q2.plan.nonce,actor=uid(1),session=uid(2),markerSha=q2.plan.intent,nativeFileSha='f'*64,afterProfileSha='1'*64,after={k:m2[k] for k in ('afterRevision','xp','level','points','role','milestones','talents','outcome')},observed=now+6)
@@ -76,5 +84,7 @@ class Test(HuntFixture):
             self.assertEqual(json.loads(work.accept(rr2,rt2,now+6).payload)['phase'],'SETTLED')
             self.assertIsNone(shared.outstanding(owner))
             self.assertIsNone(work.propose(owner,now+6))
+            with self.assertRaises(ValueError):work.ingest_frame(*sign(FRAME,v2,frame_key),now+7) # old signed earned revision cannot mint another terminal
+
         self._run_hunt(True,hook)
 if __name__=='__main__':unittest.main()

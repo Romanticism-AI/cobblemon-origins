@@ -22,6 +22,7 @@ public final class CorrectedDropLane{
   Release release(CorrectedDropReceipt.Mark mark,long tick);
   void uncertain(UUID owner,UUID nonce);
   default void pump(class_3218 world,long tick){}
+  default void released(CorrectedDropReceipt.Mark mark,long tick){}
   default void retireTransport(){}
  }
  private static final class Pending{
@@ -41,7 +42,7 @@ public final class CorrectedDropLane{
  private void hold(Pending p){if(!p.failed.compareAndSet(false,true))return;try{writer.quarantine(p.work);}catch(RuntimeException|LinkageError denied){}try{host.uncertain(p.q.mark().scope().owner(),p.q.mark().scope().nonce());}catch(RuntimeException|LinkageError denied){}}
  public void tick(MinecraftServer s){
   if(s!=server||!ready())throw new IllegalStateException("corrected DROP lane unavailable");long now=world.method_8510();host.pump(world,now);
-  for(var p:List.copyOf(pending.values())){if(p.failed.get())continue;if(p.committed){var release=host.release(p.q.mark(),now);if(release!=null&&writer.release(p.work,release.raw(),release.seal()))pending.remove(p.q.mark().scope().owner(),p);}else if(!writer.still(p.work))hold(p);}
+  for(var p:List.copyOf(pending.values())){if(p.failed.get())continue;if(p.committed){var release=host.release(p.q.mark(),now);if(release!=null&&writer.release(p.work,release.raw(),release.seal())){host.released(p.q.mark(),now);pending.remove(p.q.mark().scope().owner(),p);}}else if(!writer.still(p.work))hold(p);}
   if(pending.size()>=8||consumed.size()>=100000)return;var q=host.next(world,now,Set.copyOf(pending.keySet()));if(q==null||q.actor()==null||!CorrectedDropReceipt.valid(q.mark())||q.actor().method_37908()!=world||pending.containsKey(q.mark().scope().owner())||consumed.contains(q.mark().scope().nonce()))return;
   try{var work=writer.dispatch(world,q.actor(),q.mark());if(work==null){consumed.add(q.mark().scope().nonce());fence.externalMutation(q.mark().scope().owner());host.uncertain(q.mark().scope().owner(),q.mark().scope().nonce());return;}consumed.add(q.mark().scope().nonce());var p=new Pending(q,work);pending.put(q.mark().scope().owner(),p);
    try{worker.execute(()->{try{if(!retired&&token.active()&&writer.verifyAndCommit(work))p.committed=true;else hold(p);}catch(Exception|LinkageError denied){hold(p);}});}catch(RejectedExecutionException unavailable){hold(p);}

@@ -68,7 +68,7 @@ public final class CorrectedProgressionMailbox implements AutoCloseable{
   if(dead||w==null)return false;byte[] body=canonical(new TreeMap<>(Map.of("raw",HexFormat.of().formatHex(w.raw()),"tag",w.mac())));try{io.execute(()->{try{write(path,body,replace);}catch(Exception|LinkageError ignored){}});return true;}catch(RejectedExecutionException denied){return false;}
  }
  boolean profile(CorrectedProgressionProfileSource.Frame f){if(Thread.currentThread()!=nativeThread)return false;try{return enqueue(root.resolve(f.owner()+".progression-profile"),CorrectedProgressionWire.frame(scope,boot,f,ingress),true);}catch(Exception|LinkageError refused){return false;}}
- boolean acknowledge(Control row,long now,boolean expired){if(Thread.currentThread()!=nativeThread||row==null||!"RESERVED".equals(row.permit().phase()))return false;try{var w=CorrectedProgressionWire.freeze(scope,boot,row.permit().plan(),now,row.raw(),row.tag(),expired,ingress);return event(w);}catch(Exception|LinkageError refused){return false;}}
+ boolean acknowledge(Control row,long now,boolean expired){if(Thread.currentThread()!=nativeThread||row==null||!"RESERVED".equals(row.permit().phase()))return false;try{var w=CorrectedProgressionWire.freeze(scope,boot,row.permit().plan(),now,row.raw(),row.tag(),expired,ingress);return enqueue(root.resolve(row.permit().plan().nonce()+".progression-ack"),w,true);}catch(Exception|LinkageError refused){return false;}}
  boolean receipt(byte[] raw,String tag){try{
   if(dead||Thread.currentThread()==nativeThread||raw==null||tag==null||!tag.matches("[0-9a-f]{64}"))return false;
   var p=root.resolve(DungeonRewardCommitWire.sha(raw)+".progression-in");write(p,canonical(new TreeMap<>(Map.of("raw",HexFormat.of().formatHex(raw),"tag",tag))),false);return true;

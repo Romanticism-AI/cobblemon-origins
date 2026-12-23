@@ -1,0 +1,16 @@
+{
+  "actualD4BoundaryContacts": 14,
+  "actualD8SupportChecks": 1201952,
+  "actualDiagonalBoundaryContacts": 19,
+  "actualHistoricalRawStatesCompared": 233481,
+  "actualNativeContiguousFloorBlocks": 3010463,
+  "actualNativeFloorConnectedStances": 150244,
+  "actualNativeFloorDisconnectedStances": 0,
+  "actualNativeFloorStances": 150244,
+  "actualNativeInteriorColumnCount": 150537,
+  "actualUnsupportedD8Falls": 0,
+  "archive": "8730bb8765c1ad7eb9960a88254cac2945db1331154367e4098af393f698b5fa",
+  "nativeActivation": false,
+  "schema": "origins/stormcatch-relief-full-native-floor/1",
+  "visualApproval": false
+}

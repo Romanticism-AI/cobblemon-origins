@@ -113,6 +113,7 @@ public final class CorrectedProfessionEconomyUnit implements CorrectedWoodlandRu
   server=s;world=w;scope=x;fence=f;prepared=new CorrectedWoodlandRuntimeComposition.Prepared(CorrectedWoodlandRuntimeComposition.Kind.PROFESSION_ECONOMY,x,adapter,new Proof(adapter,CorrectedCaptureStockReceipt.SOURCE,15,18),f);return prepared;
  }
  public boolean attach(MinecraftServer s,class_3218 w,CorrectedWoodlandRuntimeComposition.Token inactive,CorrectedWoodlandRuntimeComposition.Prepared own){if(retired||token!=null||s!=server||w!=world||inactive==null||inactive.active()||own!=prepared||!Stage33OwnerFreezeHooks.installedCorrectedExact(s,fence))return false;token=inactive;seat=new Seat(this);return true;}
+ boolean preparedOnce(){return prepared!=null||retired;}
  private boolean current(){return !retired&&token!=null&&token.current(server,scope);}
  private boolean actorReady(class_3222 p){if(!current()||p==null||p.method_37908()!=world||!p.method_5805()||p.method_45163()==null||p.method_45163().method_51466()||p.field_13987==null||p.field_13987.method_32311()!=p||server.method_3760().method_14602(p.method_5667())!=p)return false;var a=ready.get(p.method_5667());return a!=null&&a.player()==p&&a.session()==p.method_45163()&&a.handler()==p.field_13987&&admission.exactCurrentOwner(world,p,scope);}
  private void inspect(class_3222 p){

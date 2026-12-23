@@ -285,7 +285,10 @@ class LiveOwnerEvidence:
   need(type(scope)is dict and set(scope)=={'stage','geometry','packset','world','deployment'} and uid(boot) and boot not in (scope['world'],scope['deployment']) and type(request_key)is bytes and len(request_key)==32 and any(request_key),'exact boot scoped profession owner source')
   self.scope=dict(scope);self.boot=boot;self.key=request_key;self._context=None;self.adapters=None
  def bind(self,adapters):
-  need(type(adapters)is StarterAdapters and self.adapters is None and adapters.shared.host is self and self.scope==dict(stage=adapters.shared.stage,geometry=adapters.shared.geometry,packset=adapters.shared.packset,world=adapters.shared.world,deployment=adapters.shared.deployment),'exact profession owner source bind')
+  from corrected_owner_runtime_mux import CorrectedOwnerRuntimeMux
+  need(type(adapters)is StarterAdapters and self.adapters is None and self.scope==dict(stage=adapters.shared.stage,geometry=adapters.shared.geometry,packset=adapters.shared.packset,world=adapters.shared.world,deployment=adapters.shared.deployment),'exact profession owner source bind')
+  host=adapters.shared.host
+  need(host is self or type(host)is CorrectedOwnerRuntimeMux and host.bind_profession(self,adapters),'exact single common profession host')
   self.adapters=adapters
  def begin(self,raw,tag,now):
   v=auth(raw,tag,self.key,LIVE)
@@ -317,7 +320,8 @@ class Worker:
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private worker journal');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA synchronous=EXTRA')
   self.scope=dict(stage=shared.stage,geometry=shared.geometry,packset=shared.packset,world=shared.world,deployment=shared.deployment)
-  need(live_evidence is None or type(live_evidence)is LiveOwnerEvidence and shared.host is live_evidence and live_evidence.key==request_key and live_evidence.adapters is adapters,'exact actual worker owner evidence')
+  from corrected_owner_runtime_mux import CorrectedOwnerRuntimeMux
+  need(live_evidence is None or type(live_evidence)is LiveOwnerEvidence and (shared.host is live_evidence or type(shared.host)is CorrectedOwnerRuntimeMux and shared.host.has_source(live_evidence)) and live_evidence.key==request_key and live_evidence.adapters is adapters,'exact actual worker owner evidence')
   self.live=live_evidence
   if create:
    self.db.execute('CREATE TABLE meta(scope,keyPin,ackPin)');self.db.execute('INSERT INTO meta VALUES(?,?,?)',(canonical(self.scope),h(request_key),h(ack_key)))

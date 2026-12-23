@@ -16,10 +16,12 @@ WRITE_PROJECTION='ORIGINS-STAGE33-CORRECTED-CAPTURE-WRITE-PROJECTION-V1'
 KEY={'REQUEST':'request','PREPARED':'prepared','BOUND':'generation','DEBIT':'debit','TERMINAL':'outcome','DROP_OFFER':'miss-drop','MISS':'miss','REMOVAL':'removal','STORE':'store','FLUSH':'flush','CUSTODY_CLEAR_STORE':'custody-clear-store'}
 ORDER={k:i for i,k in enumerate(KEY)}
 class Worker:
- def __init__(self,population,root,host,*,insertion_lead=8,explicit=False):
+ def __init__(self,population,root,host,*,insertion_lead=8,projection_key=None,projection_key_pin=None,explicit=False):
   need(explicit is True and type(insertion_lead)is int and 2<=insertion_lead<=20 and type(population)is CorrectedCapturePopulation and type(root)is type(Path()) and root.is_absolute() and root.resolve(strict=True)==root,'exact private corrected worker')
+  independent=[*population.keys.values(),*population.j.keys.values(),population.j.deploy_key,population.physical._key,*population.stock.keys.values(),*population.stock.shared.keys.values(),population.stock.shared._coordinator]
+  need(type(projection_key)is bytes and len(projection_key)==32 and any(projection_key) and projection_key not in independent and projection_key_pin==digest(projection_key),'independent exact capture worker projection signer')
   st=root.stat();need(stat.S_ISDIR(st.st_mode) and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'private corrected native receipt spool')
-  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino);self.cursor=None;self.insertion_lead=insertion_lead
+  self.pop,self.root,self.host=population,root,host;self.root_pin=(st.st_dev,st.st_ino);self.cursor=None;self.insertion_lead=insertion_lead;self.projection_key=projection_key;self.projection_key_pin=projection_key_pin
   population.j.db.execute('CREATE TABLE IF NOT EXISTS corrected_capture_transport(serial TEXT PRIMARY KEY,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,accepted INTEGER NOT NULL,ack BLOB NOT NULL,ack_mac TEXT NOT NULL)')
  def _root(self):
   st=self.root.stat();need(self.root.resolve(strict=True)==self.root and (st.st_dev,st.st_ino)==self.root_pin and stat.S_IMODE(st.st_mode)==0o700 and st.st_uid==os.geteuid(),'changed actual native transport root')
@@ -144,7 +146,7 @@ class Worker:
    need(r[0]=='seated','actual native throw projection unavailable');plan=prior;row,o=self.pop.stock._row(plan);need(row[0]=='STARTED' and row[8] is None and json.loads(row[5])==seat,'actual native selected stock not independently started')
    extra=None;selected=o.selected
   held=self.pop.stock.shared.outstanding(plan.owner);need(held is not None and held[:2]==(plan,'started') and plan.observed<=now<=plan.expires,'exact independently durable common STARTED stock projection')
-  return wrap(WRITE_PROJECTION,dict(scope=self.pop.scope,seat=seat,plan=plan.body(),action='miss_return' if returned else 'ball_throw',realm=o.before.realm,revision=o.after.revision,priorNonce=o.before.last_nonce,selected=selected,beforeCells=[None if x is None else asdict(x) for x in o.before.cells],beforeInventory=inventory_digest(o.before),afterInventory=inventory_digest(o.after),creditsBefore=list(o.before.credits),creditsAfter=list(o.after.credits),stockDigests=[self.pop.stock.units[x] for x in ITEMS],extra=extra,observed=now,expires=min(plan.expires,now+20)),self.pop.keys['witness'])
+  return wrap(WRITE_PROJECTION,dict(scope=self.pop.scope,seat=seat,plan=plan.body(),action='miss_return' if returned else 'ball_throw',realm=o.before.realm,revision=o.after.revision,priorNonce=o.before.last_nonce,selected=selected,beforeCells=[None if x is None else asdict(x) for x in o.before.cells],beforeInventory=inventory_digest(o.before),afterInventory=inventory_digest(o.after),creditsBefore=list(o.before.credits),creditsAfter=list(o.after.credits),stockDigests=[self.pop.stock.units[x] for x in ITEMS],extra=extra,observed=now,expires=min(plan.expires,now+20)),self.projection_key)
  def control(self,now):
   """Exact signed worker snapshot; native reads only in-memory immutable
   verified frame, no synchronous SQLite or future-tick mutation from polling."""

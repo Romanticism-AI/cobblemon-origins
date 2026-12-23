@@ -29,6 +29,10 @@ final class CorrectedProfessionRuntimeClock{
  private JsonObject scope(){
   var s=fence.scope();var o=new JsonObject();o.addProperty("stage",s.stage());o.addProperty("geometry",s.geometry());o.addProperty("packset",s.packset());o.addProperty("world",s.world().toString());o.addProperty("deployment",s.deployment().toString());o.addProperty("runtime",s.runtime());return o;
  }
+ boolean bootstrap(origins.nativeproof.Woodland43NativeDeploymentPrerequisite.Permit permit,origins.nativeproof.Full43NativeInventory.Witness files,origins.nativeproof.Full43RuntimeCodeWitness.Witness code){
+  if(Thread.currentThread()!=nativeThread||server.method_3788()!=0||permit==null||files==null||code==null||!permit.boot().equals(boot)||!code.matches(permit)||!code.matchesActualClassOrigin(getClass())||!fence.accepts(server,fence.scope())||origins.nativeproof.Full43NativeInventory.observeWoodlandLoadedReadOnly(server,world,files,permit)==null||!pending.compareAndSet(false,true))return false;
+  try{var snap=new Snapshot(world.method_8510(),List.of());executor.execute(()->{try{publish(snap);}finally{pending.set(false);}});return true;}catch(RuntimeException rejected){pending.set(false);return false;}
+ }
  void tick(CorrectedWoodlandRuntimeComposition.Token active){
   if(Thread.currentThread()!=nativeThread||active==null||!active.current(server,fence.scope())||!fence.accepts(server,fence.scope()))return;long t=world.method_8510();if(t<0||t>Long.MAX_VALUE-80||last>=0&&t>=last&&t-last<3||!pending.compareAndSet(false,true))return;
   try{

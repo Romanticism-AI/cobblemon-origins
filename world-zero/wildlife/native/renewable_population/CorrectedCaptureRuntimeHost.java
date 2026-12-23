@@ -43,8 +43,8 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public boolean bindStage(CorrectedCaptureStageSpool spool,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code){if(Thread.currentThread()!=gameThread||closed||unit!=null||stageSpool!=null||spool==null||permit==null||files==null||code==null||!scope.equals(CorrectedOriginScope.from(permit.scope()))||!boot.equals(permit.boot())||!code.matches(permit))return false;stageSpool=spool;stagePermit=permit;stageFiles=files;stageCode=code;return true;}
  public boolean bind(CorrectedCaptureCompositionUnit exact){if(Thread.currentThread()!=gameThread||unit!=null||exact==null||closed||snapshots==null||profileSpool==null||workerClock==null||returnExpiry==null)return false;unit=exact;return true;}
  private CorrectedCaptureWorkerBundle bundle(long t){var b=reader.current(t);return b!=null&&b.current(scope,boot,t)?b:null;}
- public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return !closed&&Thread.currentThread()==gameThread&&unit!=null&&s==server&&w==world&&scope.equals(sc)&&w.method_8510()==t&&fence.accepts(s,fence.scope())&&bundle(t)!=null&&profiles.ready(scope,s,w);}
- public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedOriginScope origin,CorrectedOrdinarySiteCatalog sites,String adapter){return exact!=null&&exact.equals(fence.scope())&&sites==catalog&&FiftyRegionalAdmission.digest(adapter)&&current(origin,s,w,w.method_8510());}
+ public boolean current(CorrectedOriginScope sc,MinecraftServer s,class_3218 w,long t){return !closed&&Thread.currentThread()==gameThread&&unit!=null&&s==server&&w==world&&scope.equals(sc)&&w.method_8510()==t&&fence.accepts(s,fence.scope())&&profiles.ready(scope,s,w);}
+ public boolean readOnlyReady(MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence.Scope exact,CorrectedOriginScope origin,CorrectedOrdinarySiteCatalog sites,String adapter){return exact!=null&&exact.equals(fence.scope())&&sites==catalog&&FiftyRegionalAdmission.digest(adapter)&&current(origin,s,w,w.method_8510())&&bundle(w.method_8510())!=null;}
  public CorrectedCaptureControlFrame controlFrame(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.frame():null;}
  public CorrectedCaptureOwnedRoster pendingOwnedRoster(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.roster():null;}
  public List<CorrectedCaptureNativeSaveBoundary.Pending> pending(CorrectedOriginScope sc,long t){var b=bundle(t);return b!=null&&scope.equals(sc)?b.pending():List.of();}
@@ -76,6 +76,14 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
  public CorrectedCaptureReturnAuthorization currentReturnReady(CorrectedCaptureNativeObserver.Seat q,class_3222 actor,class_1542 item,long t){
   var b=bundle(t);if(b==null||q==null||actor==null||item==null||!q.actor().equals(actor.method_5667()))return null;var drop=CorrectedCaptureNativeObserver.currentDropOffer(actor,item);
   for(var a:b.actions())if(a.proof() instanceof CorrectedCaptureReturnAuthorization ready&&ready.ready()&&a.actor().equals(q.actor())&&ready.item().equals(item.method_5667())&&ready.current(q,drop,t)&&dispatch.exactBefore(active,actor,projection(ready.plan(),q,t),true,t))return ready;return null;
+ }
+ /** Exact same native callback and independently retained actual readiness,
+  * exposed only to the separately composed economy admission. No claim here. */
+ public boolean exactNativePaidThrowClaim(class_3218 w,class_3222 actor,CorrectedOwnerPermit.Plan plan,int selected,class_1799 stack,String witness,long tick){
+  return w==world&&active!=null&&current(scope,server,w,tick)&&CorrectedCaptureNativeObserver.exactNativePaidThrowClaim(w,actor,plan,selected,stack,witness,tick);
+ }
+ public boolean exactNativePaidReturnClaim(class_3218 w,class_3222 actor,CorrectedOwnerPermit.Plan plan,class_1542 item,String priorReceipt,long tick){
+  try{if(w!=world||active==null||!current(scope,server,w,tick)||actor==null||item==null||plan==null||!FiftyRegionalAdmission.digest(priorReceipt))return false;var drop=CorrectedCaptureNativeObserver.currentDropOffer(actor,item);var q=drop==null?null:seatFor(drop.evidence(),tick);var ready=q==null?null:currentReturnReady(q,actor,item,tick);return ready!=null&&priorReceipt.equals(ready.priorReceipt())&&plan.equals(ready.plan())&&CorrectedCaptureNativeObserver.paidReturnPlanExact(item,actor,plan,q.unitFingerprint());}catch(RuntimeException|LinkageError denied){return false;}
  }
  private boolean submit(AtomicBoolean gate,Runnable task){
   if(closed)return false;if(!gate.compareAndSet(false,true))return true;
@@ -125,6 +133,7 @@ public final class CorrectedCaptureRuntimeHost implements CorrectedCaptureCompos
   // so it can recover without inventing a tick or stopping other units.
   if(!current(scope,server,world,now))return;
   if(active!=null&&active!=token)throw new IllegalStateException("wrong active capture token");active=token;long t=world.method_8510();var b=bundle(t);
+  if(b==null){for(var a:server.method_3760().method_14571())if(a.method_37908()==world)observeProfile(a);for(var c:List.copyOf(claims.values()))enqueueReadback(c.token());return;}
   for(var a:b.actions()){
    var p=actor(a.actor());try{
     switch(a.kind()){

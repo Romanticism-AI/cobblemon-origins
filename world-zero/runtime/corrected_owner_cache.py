@@ -3,7 +3,7 @@ from native inputs; only the exact current durable journal supplies rows."""
 from corrected_owner_fence import *
 from base64 import b64encode
 from time import time
-CACHE="origins/corrected-owner-coordinator-cache/1"
+CACHE="origins/corrected-owner-coordinator-cache/2"
 
 def frame(journal, runtime, boot, sequence, key, release_plans=(), now=None):
     need(type(journal) is CorrectedOwnerFenceJournal and sh(runtime) and uid(boot) and tick(sequence) and sequence>0,"exact coordinator snapshot scope")
@@ -17,7 +17,9 @@ def frame(journal, runtime, boot, sequence, key, release_plans=(), now=None):
         p=Plan(**body);journal._scope(p);need(canonical(p.body())==raw,"changed canonical plan")
         return p
     with journal.txn():
-        journal._cache_head_verify()
+        journal._cache_head_verify();journal._death_cache_verify()
+        death=[r[0] for r in journal.db.execute("SELECT owner FROM owner_death_hold WHERE phase IN ('held','quarantined') ORDER BY owner LIMIT 1025")]
+        need(len(death)<=1024 and len(death)==len(set(death)) and all(map(uid,death)),"complete bounded native death hold roster")
         rows=journal.db.execute("SELECT plan,state,started FROM owner_operation WHERE state IN ('reserved','started','quarantined') ORDER BY owner").fetchall()
         need(len(rows)<=1024,"too many current open locks")
         known=journal.db.execute("SELECT nonce FROM owner_cache_state WHERE state IN ('reserved','started','quarantined') ORDER BY nonce").fetchall()
@@ -35,7 +37,7 @@ def frame(journal, runtime, boot, sequence, key, release_plans=(), now=None):
             need(q is not None,"release is not durable")
             releases.append(wire(q))
         body=dict(schema=CACHE,scope=dict(world=journal.world,deployment=journal.deployment,stage=journal.stage,geometry=journal.geometry,packset=journal.packset,runtime=runtime),
-                  boot=boot,sequence=sequence,issued=now,expires=now+10,active=active,releases=releases)
+                  boot=boot,sequence=sequence,issued=now,expires=now+10,active=active,releases=releases,deathHeld=death)
         raw=canonical(body)
     return raw,digest(key,(CACHE+"\0").encode()+raw,"sha256")
 

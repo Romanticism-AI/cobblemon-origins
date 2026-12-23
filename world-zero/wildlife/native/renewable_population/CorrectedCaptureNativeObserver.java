@@ -261,6 +261,11 @@ public final class CorrectedCaptureNativeObserver implements AutoCloseable {
    return inv.field_7545==selected&&stack==actor.method_5998(class_1268.field_5808)&&x.seat.unitFingerprint().equals(unit)&&unit.equals(CorrectedCaptureBallFingerprint.fingerprint(stack,x.world.method_30349()))&&CorrectedCaptureEconomyBridge.joins(x.seat,expected,false,tick)&&x.host.paidThrowPlanExact(x.seat,actor,expected,selected,stack,unit,tick)&&x.current()&&x.wild()&&x.selected(class_1268.field_5808,stack,tick);
   }catch(Exception|LinkageError denied){return false;}
  }
+ /** Same native stock callback only: exact selected identity, source plan
+  * and actual seat witness before the shared owner claim. */
+ public static boolean exactNativePaidThrowClaim(class_3218 w,class_3222 actor,CorrectedOwnerPermit.Plan expected,int selected,class_1799 stack,String witness,long tick){
+  try{if(w==null||actor==null||actor.method_37908()!=w||w.method_8510()!=tick||!nativeUse()||selected<0||selected>8||actor.method_31548().method_5438(selected)!=stack)return false;var x=active(w,actor.method_5667());return x!=null&&x.actor==actor&&x.seat.witness().equals(witness)&&paidUsePlanExact(actor,expected,selected,x.seat.unitFingerprint());}catch(RuntimeException|LinkageError denied){return false;}
+ }
  /** Actual server-side stock use boundary. An active capture seat cannot
   * spend an offhand, foreign stock or second unreserved ball. */
  public static boolean withholdUse(class_1937 w,class_1657 a,class_1268 hand){

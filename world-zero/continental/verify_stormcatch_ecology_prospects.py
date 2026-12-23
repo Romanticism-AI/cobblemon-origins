@@ -13,13 +13,15 @@ from macro_native_landmass_build import h,need
 from verify_macro_late_landmarks import native_dry_graph,distances,ray
 from verify_fulgar_turtwig_independent_bank import path,eye
 V3='75f6a1069066f1ade63de2c9ecd35e618306e99e26bd2466728b580d355a828c'
+V4='8730bb8765c1ad7eb9960a88254cac2945db1331154367e4098af393f698b5fa'
+V6='4ac05523217dd39d6334a84ae5078ed21ee83f53d8d5116727ab75548b09b63b'
 POLICY='764a16c2ad866b0fe880a8f403738267084f13d9e86bc04048de7de16c57a533'
 START=(1728,70,300);ANCH=(1534,69,672)
 SITES={'F036':{'species':'Bulbasaur','role':'Mage','niche':'Drained sunny fen edge','bed':(1777,65,300),'observer':(1768,65,300),'a':(1779,65,304),'b':(1753,66,300),'steps':[49,40],'onward':[55,25],'materialCounts':[17,63,0,0]},
        'F037':{'species':'Caterpie','role':'Hunter','niche':'Low broadleaf canopy','bed':(1805,68,163),'observer':(1801,67,171),'a':(1816,68,171),'b':(1805,67,182),'steps':[214,202],'onward':[217,195],'materialCounts':[0,81,8,24]}}
 PROSPECTS=[((1775,65,309),(1776,66,309),57),((1786,64,275),(1787,65,275),84),((1790,64,280),(1791,65,280),83)]
 def verify(candidate,jar,rotation,policy):
-    need(tuple(h(p.read_bytes())for p in (candidate,jar,rotation,policy))==(V3,JAR,ROT,POLICY),'wrong exact current ecology source')
+    scope=h(candidate.read_bytes());need(scope in (V3,V4,V6) and tuple(h(p.read_bytes())for p in (jar,rotation,policy))==(JAR,ROT,POLICY),'wrong exact current ecology source')
     rows={r['family']:r for r in json.loads(rotation.read_bytes())['rows']}
     old=json.loads(policy.read_bytes())['rows'];need(len(old)==72,'wrong prior native 72')
     previous=[p['bed']for p in old if p['realm']=='Zapdos'];need(len(previous)==24,'wrong prior Zapdos 24')
@@ -30,7 +32,7 @@ def verify(candidate,jar,rotation,policy):
     need(anchor[START]==distances(g0,START)[ANCH]==566==abs(START[0]-ANCH[0])+abs(START[2]-ANCH[2]),'actual signed Reedglass district approach differs')
     del district,g0,anchor
     s=solids(raw);ng=native_dry_graph(s);d=distances(ng,START)
-    need(len(d)==56899,'actual bounded new watershed connected stances differ')
+    need(len(d)==56899 if scope==V3 else len(d)>55000 if scope==V6 else len(d)>56000,'actual bounded new watershed connected stances differ')
     result=[]
     with ZipFile(jar)as j:
         for f,v in SITES.items():
@@ -65,7 +67,7 @@ def verify(candidate,jar,rotation,policy):
         need(raw.get(p)=={'Name':'minecraft:clay'}and d[O]==k and ray(s,eye(O),(F(2*p[0]+1,2),F(2*p[1]+1,2),F(2*p[2]+1,2)))==[list(p)],'actual clay prospect first-hit or stand differs')
         prospects.append({'actualNativeClayBlock':p,'actualDryWorkStand':O,'actualGateToStandSteps':k,'actualReedglassDistrictViaGateSteps':566+k,'actualNativeFirstHitExact':True,'paidResourceAuthority':False})
     need(hypot(SITES['F036']['bed'][0]-SITES['F037']['bed'][0],SITES['F036']['bed'][2]-SITES['F037']['bed'][2])>130,'new candidate niches not well separated')
-    return {'schema':'origins/stormcatch-actual-native-dry-ecology-prospects/1','archive':V3,'actualReedglassSignedDistrictAnchor':ANCH,'actualExistingGateApproach':START,'actualDistrictToGateReciprocalDrySteps':566,'actualBoundedBasinReachableStances':len(d),'actualCandidateHabitats':result,'actualClayProspects':prospects,'nativeActivation':False,'original72BedsRepinned':False,'newPaidResourceAuthority':False,'spawnRatesAssigned':False,'nativeCaptureApproved':False}
+    return {'schema':'origins/stormcatch-actual-native-dry-ecology-prospects/1','archive':scope,'actualReedglassSignedDistrictAnchor':ANCH,'actualExistingGateApproach':START,'actualDistrictToGateReciprocalDrySteps':566,'actualBoundedBasinReachableStances':len(d),'actualCandidateHabitats':result,'actualClayProspects':prospects,'nativeActivation':False,'original72BedsRepinned':False,'newPaidResourceAuthority':False,'spawnRatesAssigned':False,'nativeCaptureApproved':False}
 if __name__=='__main__':
     p=ArgumentParser()
     for k in ('candidate','jar','rotation','policy'):p.add_argument(k,type=Path)

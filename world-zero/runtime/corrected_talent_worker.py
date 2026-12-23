@@ -143,13 +143,14 @@ class CorrectedTalentWorker:
    if not 0<=now-v['observed']<=20:self.earned_candidates.pop(owner,None);continue
    if self.independent.current_selected_profile_matches(v) is True:earned.append(v)
   self.seq+=1;issued=int(time());return packed(self.frame_key,OUT,dict(schema=OUT,scope=self.scope,boot=self.boot,sequence=self.seq,issued=issued,expires=issued+5,current=cur,permits=permits,settled=settled,earned=earned))
- def pump(self,folder,now):
+ def pump(self,folder,now,*,read_only=False):
+  need(type(read_only)is bool,'explicit talent bootstrap mode')
   folder=Path(folder).absolute();a=folder.lstat();need(folder.resolve()==folder and stat.S_ISDIR(a.st_mode) and stat.S_IMODE(a.st_mode)==0o700,'private exact worker mailbox')
   if self.seq==0 and (folder/'latest.talent-frame').exists():
    prior=unpack(self.frame_key,OUT,private_read(folder/'latest.talent-frame',524288))
    need(prior.get('scope')==self.scope and prior.get('boot')==self.boot and prior.get('schema')==OUT and tick(prior.get('sequence')),'foreign worker frame on this boot')
    self.seq=prior['sequence']
-  files=sorted(folder.glob('*.talent-in'),key=lambda p:p.stat().st_mtime_ns)[:128]
+  files=[] if read_only else sorted(folder.glob('*.talent-in'),key=lambda p:p.stat().st_mtime_ns)[:128]
   for p in files:
    raw=None
    try:

@@ -26,6 +26,8 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
    * privately; no blocking or fake roster is permitted on the game thread. */
   default Object beginNativeBootstrap(MinecraftServer s,class_3218 w,Preparation exact,Map<CorrectedWoodlandRuntimeComposition.Kind,Object> prepared,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,CorrectedOwnerCoordinatorCache owner){return null;}
   default boolean nativeBootstrapReady(MinecraftServer s,class_3218 w,Preparation exact,Object bootstrap){return false;}
+  default boolean nativeBootstrapFailed(Preparation exact,Object bootstrap){return false;}
+  default void retireNative(Preparation exact,Object bootstrap){}
   /** Actual typed unit construction at the admitted zero-client native thread. */
   CorrectedWoodlandRuntimeComposition.Unit bindNative(CorrectedWoodlandRuntimeComposition.Kind kind,MinecraftServer s,class_3218 w,Preparation preparation,Object own,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedNativeOwnerFence fence,Map<CorrectedWoodlandRuntimeComposition.Kind,CorrectedWoodlandRuntimeComposition.Unit> dependencies);
   /** Construction order may resolve dependencies differently from fixed native activation order. */
@@ -53,7 +55,7 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
    workers.execute(()->{try{var p=factory.prepareOffThread(exact);if(!complete(p)||closed.get()){failure.set(true);if(p!=null)factory.retired(exact,p);return;}prepared.set(Map.copyOf(p));}catch(Exception|LinkageError e){failure.set(true);}});return true;
   }catch(RuntimeException|LinkageError refused){failure.set(true);return false;}
  }
- public boolean failed(CorrectedWoodlandBootCoordinator.Request q){return request(q)&&failure.get();}
+public boolean failed(CorrectedWoodlandBootCoordinator.Request q){return request(q)&&(failure.get()||bootstrap!=null&&factory.nativeBootstrapFailed(exact,bootstrap));}
  public boolean readyToInstall(CorrectedWoodlandBootCoordinator.Request q){return request(q)&&!failure.get()&&cache!=null&&cache.ready()&&complete(prepared.get());}
  public String trustedOperatorReviewerPin(CorrectedWoodlandBootCoordinator.Request q){return request(q)?reviewerPin:null;}
  public String trustedFenceActivationPin(CorrectedWoodlandBootCoordinator.Request q){return request(q)?fencePin:null;}
@@ -83,5 +85,5 @@ public final class CorrectedPrivateBootHosts implements CorrectedWoodlandBootCoo
   catch(RuntimeException|LinkageError refused){for(var u:out.values())try{u.retire();}catch(RuntimeException|LinkageError ignored){}failure.set(true);return null;}
  }
  public void retired(CorrectedWoodlandBootCoordinator.Request q){if(request(q))close();}
- public void close(){if(!closed.compareAndSet(false,true))return;var live=preparedFence.getAndSet(null);var initial=prepared.getAndSet(null);var p=live!=null?live:initial;if(p!=null&&exact!=null)try{workers.execute(()->factory.retired(exact,p));}catch(RejectedExecutionException refused){/* no native-thread file cleanup */}workers.shutdown();}
+ public void close(){if(!closed.compareAndSet(false,true))return;if(bootstrap!=null&&server!=null){Runnable nativeClose=()->factory.retireNative(exact,bootstrap);if(server.method_18854())nativeClose.run();else server.execute(nativeClose);}var live=preparedFence.getAndSet(null);var initial=prepared.getAndSet(null);var p=live!=null?live:initial;if(p!=null&&exact!=null)try{workers.execute(()->factory.retired(exact,p));}catch(RejectedExecutionException refused){/* no native-thread file cleanup */}workers.shutdown();}
 }

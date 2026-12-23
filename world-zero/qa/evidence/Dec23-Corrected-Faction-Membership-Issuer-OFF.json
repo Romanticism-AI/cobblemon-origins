@@ -1,0 +1,39 @@
+{
+  "actualJavaPythonFileTransport": "PASS Java real canonical command wire with spaces; Python signed same-file durable group creation; Java signed ACK; issuer cached readiness/expiry/wrong boot/wrong session/tampered reply refusal",
+  "canonicalDecision": "Separate competing player factions within each realm, based on FACTION_FIRST_EGG.md competing factions, transfers, rejoin; not faction=realm or inferred party",
+  "claims": [
+    "native actual authenticated direct unsigned command packet only, exact current PAID or earned original profile realm/session/file proof; no console/execute-as or arbitrary actor parameter",
+    "explicit public faction group stable server-issued UUID and case-insensitive unique name per actual realm, no inferred group membership",
+    "atomic durable command event/group/assignment/provider event/ACK same selected journal, stale old session refused, heartbeat renews only existing explicit group, logout old session expires and reconnect reissues correct new session",
+    "durable issuer mode refuses external-provider adoption/bypass; independent issuer-signed source lineage checked at faction frame publication",
+    "current signed issuer control boot/sequence/scope/key pins, native cached readiness only, readers start after exact concrete issuer bound",
+    "same-tick original two distinct selected capstone memberships, first valid winning faction complete original return/egg, current nonparticipant member can join verified winning faction later; leave revokes",
+    "read-only signed issuer bootstrap frame publication does not execute pending requests; new boot membership effects withheld until actual current boot command/heartbeat; issuer-mode capstone admission binds same exact boot provider proofs"
+  ],
+  "commands": [
+    "/origins_faction create <public name>",
+    "/origins_faction join <public 32-hex code>",
+    "/origins_faction leave",
+    "/origins_faction status",
+    "/origins_faction list"
+  ],
+  "detachedIssuerCases": 3,
+  "detachedRelatedFactionCases": 4,
+  "detachedRelatedGuardianScheduleCases": 3,
+  "limitations": [
+    "no real authenticated player command execution or mounted private worker/actual membership observed",
+    "native boot runner must instantiate same-file MembershipIssuer, poll MembershipFileWorker and FactionFileWorker under actual authenticated saved tick and boot before native readiness; exact keys independently provisioned",
+    "public list returns first 12 alphabetically, alpha cap64 groups per realm, one founder group per actor; no guild moderation/invite/private factions implemented"
+  ],
+  "nativeStrictJdk21Compilation": "PASS actual pinned native classpath",
+  "sources": {
+    "encounters/selected_faction_membership_issuer.py": "e646a1dfdb44d1ef02d0b44c9f0186f588e18bb44bdb46d7b27e4e60b570d5bc",
+    "encounters/selected_faction_worker.py": "b7e92fbf4c9ee6377c262315240fc72fcc8426cdf56fd9347c383eccf72966b7",
+    "encounters/selected_guardian_worker.py": "a6fc3df9761816e582a3a08e0c34799b479bd83c7e8effbc12499fe900ebab21",
+    "encounters/test_selected_faction_membership_issuer.py": "72b1e48dc02be642815bb669917059fbe49fff1cedef2a4960e61adc3aaf6801",
+    "wildlife/native/renewable_population/CorrectedFactionMembershipNative.java": "8462f5b926a5dd2634aed974b6282b163abb9000afea4f1e490bb32f5c23b08d",
+    "wildlife/native/renewable_population/CorrectedFactionMembershipNativeTest.java": "337d85467aa98dd5c4e91c3cbbab7a1f24af7ef1202ab41b17783894e02db4db",
+    "wildlife/native/renewable_population/CorrectedFactionNativeHost.java": "3c2fc71ad7464b5b7479eeb294903d779aec947ddb2ca1011b6a90e869d5876c"
+  },
+  "status": "OFF concrete authenticated player faction membership issuer; no actual mounted native command/user or faction grant observed"
+}

@@ -11,6 +11,11 @@ import net.minecraft.class_3176;
  * plant states, never an arbitrary world or generic material alias.
  * Until independently approved active runtime is populated, activation refuses. */
 public final class NativeCaptureNurseryProtection{
+ public interface ApricornMounted{}
+ public interface BreakMounted{}
+ public interface WorldMounted{}
+ public interface PistonMounted{}
+ public interface ExplosionMounted{}
  private static final String ACTIVE_RUNTIME=null;
  private static final String GROUNDWORKS="a5194d0e425aa95e89dba207320c647ec14b8c45fe4407a5858473f0093b4c9b";
  private static final String COMBINED="564377487920d0320d994324ef255a5154a72afce8f6817ee5972a9bd99d4d26";

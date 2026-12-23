@@ -4,7 +4,7 @@
   "dependencyClasses": 6287,
   "dependencyClassesSha256": "b328222ffa2597bdee77cf16499d286024c9f9e77c70970b1f18581d536d6601",
   "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
-  "logSha256": "b266443bcd0b8b9111cab1c3929ddac4b930de9fadf6a8cf4c7d0cd98a61541b",
+  "logSha256": "91a6d97d5fbbbc475e69ea49ac83a9d5a01a09858a78c254518905b0e8d1458e",
   "nativeAuthenticationObserved": false,
   "officialSourcePins": {
     "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
@@ -15,7 +15,7 @@
   },
   "productionRuntimeMounted": false,
   "protectedWorldPredicateFixtureOnly": true,
-  "reportSha256": "f7d6abf0fff5e74beb0d2edd934b888af30fefe1bcfcc598216b83e181d4ede7",
+  "reportSha256": "0184e2013bcda44f59bbf4c3ddfa69bcc6276790281b385b0f5f75637cfa4970",
   "resourceCreditsAuthorized": false,
   "schema": "origins/native-nursery-protection-gametest/1",
   "sourceFiles": {
@@ -28,11 +28,11 @@
     "economy/native/workshop/mixin/CaptureNurseryPistonMixin.java": "77fc1702cb9de4b5bd6aa27f4f7c7557db5a6523c1825711b3e9866a127ba827",
     "economy/native/workshop/mixin/CaptureNurseryWorldMutationMixin.java": "3018ebdf52185847524b7f982d9d1f2db2fcdf84b9dc5ca875e1c848c6726abe",
     "qa/native/gametest/OriginsNurseryProtectionFixtureMixin.java": "09e7e61fe576c1e44020ac1b803c0c4e17c7a34f4dcaa5d2cc9fe405be1607ed",
-    "qa/native/gametest/OriginsNurseryProtectionGameTest.java": "11ddce34a1c680f0d4f7c010d4a904bdb59c7382b2296a8d0bb112f550133f10",
+    "qa/native/gametest/OriginsNurseryProtectionGameTest.java": "e1a25bf7041f48a30996bd4fa83128ba572a481720d673d8922f7dad0946a919",
     "qa/native/gametest/origins.nursery-protection-fixture.mixins.json": "6ea9724c2d0c98e8121360eda4dcb5b5dd4bec00caf822802f104600239c4fd8",
-    "qa/native/gametest/run_nursery_protection_gametest.py": "fc7acbad31bafd171b5442bb63d6f175d5d8ff1a92c84813726f7a2fedf7d037"
+    "qa/native/gametest/run_nursery_protection_gametest.py": "3e2b7848df77e819ba22479a63e95c48aaefeb086137538056c1729895c7ed6f"
   },
-  "stockMutationGuardProof": "ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 stockControl=1 fixtureWorldOnly=true",
+  "stockMutationGuardProof": "ORIGINS_NURSERY_GUARD_NATIVE PASS harvest=1 shear=1 growth=2 worldWriteBreak=2 explosion=1 piston=1 stockControl=2 fixtureWorldOnly=true",
   "tests": [
     "originsnurseryprotectiongametest.actualprotectedstockmutationdenied"
   ]

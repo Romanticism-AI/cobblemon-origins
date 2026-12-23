@@ -1,0 +1,18 @@
+{
+  "actualD4BoundaryContacts": 14,
+  "actualD8SupportChecks": 1201952,
+  "actualDiagonalBoundaryContacts": 19,
+  "actualHistoricalRawStatesCompared": 233481,
+  "actualNativeContiguousFloorBlocks": 3010463,
+  "actualNativeFloorConnectedStances": 150244,
+  "actualNativeFloorDisconnectedStances": 0,
+  "actualNativeFloorStances": 150244,
+  "actualNativeInteriorColumnCount": 150537,
+  "actualUnsafeD8": [],
+  "actualUnsupportedD8Falls": 0,
+  "archive": "9eb0f87a281a54a290f62f867d1950fe95351023044865061705462671ea758d",
+  "nativeActivation": false,
+  "schema": "origins/stormcatch-strict-perimeter-diagnostic/1",
+  "supersedesTopOnlyPerimeterSafety": true,
+  "visualApproval": false
+}

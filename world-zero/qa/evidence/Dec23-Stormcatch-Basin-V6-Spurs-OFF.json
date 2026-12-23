@@ -1,0 +1,37 @@
+{
+  "actualAddedNativeBlocks": 2181,
+  "actualAffectedD8Probes": 976,
+  "actualAffectedUnsafeFalls": 0,
+  "actualAllAddedVoxelsRooted": 2181,
+  "actualAllPriorLocalBoundaryReachable": 260,
+  "actualHistoricalRawUnchanged": true,
+  "actualNewLocalReachableStances": 6872,
+  "actualNewlyReachableStances": 0,
+  "actualOldLocalDryAdjacenciesExact": 6401,
+  "actualPriorLocalReachableStances": 7141,
+  "actualProtectedColumnsTouched": 0,
+  "actualRockSpurColumns": 269,
+  "archive": "4ac05523217dd39d6334a84ae5078ed21ee83f53d8d5116727ab75548b09b63b",
+  "base": "9eb0f87a281a54a290f62f867d1950fe95351023044865061705462671ea758d",
+  "regions": {
+    "region/r.3.0.mca": {
+      "actualAdded": 2181,
+      "changedPackets": [
+        564,
+        565,
+        595,
+        596,
+        597,
+        627,
+        628,
+        659,
+        660
+      ],
+      "sourceRegion": "23185197cd603f356b7b8930e6eeae40017ea9f891d0bec2331f30c2ec4b213f",
+      "targetRegion": "ede23c4ff3cdd2b0bc3699e28be4e5d8279a55bbdfa71e2c3b748b639f72bf55"
+    }
+  },
+  "runtimeActivation": false,
+  "schema": "origins/stormcatch-hand-profiled-rim-spurs/1",
+  "visualApproval": false
+}

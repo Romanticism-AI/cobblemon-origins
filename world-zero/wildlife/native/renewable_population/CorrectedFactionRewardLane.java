@@ -10,6 +10,8 @@ public final class CorrectedFactionRewardLane {
   boolean reviewReady(CorrectedOriginScope scope,MinecraftServer server,class_3218 world);
   Signed claim(CorrectedOriginScope scope,class_3222 player,long now);
   boolean exactCurrent(CorrectedOriginScope scope,class_3218 world,class_3222 player,Signed claim,long now);
+  default boolean arm(CorrectedWoodlandRuntimeComposition.Token token){return false;}
+  default boolean tickMembership(){return false;}
   default void close(){}
  }
  private final CorrectedOriginScope scope;private final class_3218 world;private final Host host;private final BooleanSupplier active;private final SelectedFactionHealthLease lease;private boolean retired;
@@ -23,6 +25,6 @@ public final class CorrectedFactionRewardLane {
   SelectedFactionHealthLease.Claim c=q==null||!q.scope().equals(scope.fields())?null:new SelectedFactionHealthLease.Claim(q.scope(),q.realm(),q.faction(),q.actor(),q.session(),q.basis(),q.observed(),q.expires(),q.proof());
   var result=lease.reconcile(world,actor,c,c==null?null:q.tag());if(result==FactionHealthNativeLease.Result.FOREIGN||result==FactionHealthNativeLease.Result.HELD)throw new IllegalStateException("faction modifier foreign/uncertain");
  }
- public void tick(){if(!ready())throw new IllegalStateException("faction lane not current");lease.expire(world);for(var p:world.method_18456())reconcile(p);}
+ public void tick(){if(!ready()||!host.tickMembership())throw new IllegalStateException("faction lane or native membership authority not current");lease.expire(world);for(var p:world.method_18456())reconcile(p);}
  public void retire(){if(retired)return;retired=true;host.close();if(world.method_8503().method_18854())lease.expire(world);else world.method_8503().execute(()->lease.expire(world));}
 }

@@ -5,9 +5,10 @@ Each stage has immutable input/output; no retry after ambiguous STARTED.
 from pathlib import Path
 from hmac import digest,compare_digest
 import json,os,stat,tempfile
+from hashlib import sha256
 from corrected_owner_fence import canonical,need,uid,tick,Refused
 from corrected_ordinary_gear_worker import CorrectedOrdinaryGearWorker
-DOMAIN=b'origins/corrected-ordinary-gear-mailbox/1\0'
+DOMAIN=b'origins/corrected-ordinary-gear-mailbox/2\0'
 MAX=65536
 def _dir(p):
  return isinstance(p,Path)and p.is_absolute()and p.resolve()==p and p.is_dir()and stat.S_IMODE(p.stat().st_mode)==0o700
@@ -47,24 +48,32 @@ def wire(raw,tag):return {'raw':raw.hex(),'tag':tag.hex()}
 def parts(w):
  need(type(w)is dict and set(w)=={'raw','tag'}and type(w['raw'])is str and type(w['tag'])is str and len(w['tag'])==64,'exact gear wire');return bytes.fromhex(w['raw']),bytes.fromhex(w['tag'])
 class CorrectedOrdinaryGearTransport:
- def __init__(self,broker,requests,responses,mailbox_key,*,explicit=False):
+ def __init__(self,broker,requests,responses,mailbox_key,*,explicit=False,reconnect_key=None):
   need(explicit is True and type(broker)is CorrectedOrdinaryGearWorker and _dir(requests)and _dir(responses)and requests!=responses and requests not in responses.parents and responses not in requests.parents,'exact private distinct gear mailboxes')
   need(type(mailbox_key)is bytes and len(mailbox_key)==32 and any(mailbox_key)and mailbox_key not in {broker.request,broker.title,broker.rank,broker.j.key,broker.c._coordinator,*broker.c.keys.values()},'independent mailbox key')
-  self.b=broker;self.requests=requests;self.responses=responses;self.key=mailbox_key;self.done=set()
+  self.b=broker;self.requests=requests;self.responses=responses;self.key=mailbox_key;self.done=set();self.reconnect=reconnect_key
+  if reconnect_key is not None:need(type(reconnect_key)is bytes and len(reconnect_key)==32 and any(reconnect_key) and reconnect_key not in {mailbox_key,broker.request,broker.title,broker.rank,broker.j.key,broker.c._coordinator,*broker.c.keys.values()},'independent actual reconnect key')
  def poll(self,now):
   need(tick(now),'exact saved worker tick');names=sorted(p.name for p in self.requests.glob('*.wire'));need(len(names)<=4096,'bounded mailbox roster');out=[]
   for name in names:
    nonce,_,phasefile=name.partition('.');phase=phasefile.removesuffix('.wire')
-   if not uid(nonce)or phase not in ('REQUEST','FROZEN','RECEIPT','UNSTARTED')or name in self.done:continue
+   if not uid(nonce)or phase not in ('REQUEST','FROZEN','RECEIPT','UNSTARTED','RECONNECT')or name in self.done:continue
    try:
-    v=dec(self.key,read(self.requests,name));need(v.get('nonce')==nonce and v.get('phase')==phase,'exact mailbox identity');base=dict(nonce=nonce,phase=phase)
+    packet=read(self.requests,name);v=dec(self.key,packet);need(v.get('nonce')==nonce and v.get('phase')==phase,'exact mailbox identity');identity=sha256(packet).hexdigest();base=dict(nonce=nonce,phase=phase,inputSha=identity)
+    try:
+     existing=dec(self.key,read(self.responses,name));need(all(existing.get(k)==value for k,value in base.items()),'retained response differs from exact native input');self.done.add(name);continue
+    except FileNotFoundError:pass
     if phase=='REQUEST':
-     need(set(v)=={'nonce','phase','wire'},'exact native request');raw,seal=parts(v['wire']);r=self.b.reserve(raw,seal,now);need(r.plan.nonce==nonce,'wrong native request nonce');res=dict(base,permit=wire(r.permit.payload,r.permit.tag),admission=wire(r.admission.raw,r.admission.tag))
+     need(set(v)=={'nonce','phase','wire','materials'},'exact native request');raw,seal=parts(v['wire']);g=self.b._native(raw,seal);need(g.owner_plan.nonce==nonce and (g.owner_plan.lane!='GEAR_CRAFT' or self.b.budget is not None),'exact actual native request and paid frame source');r=self.b.reserve(raw,seal,now,materials=v["materials"]);need(r.plan.nonce==nonce,'wrong native request nonce');res=dict(base,permit=wire(r.permit.payload,r.permit.tag),admission=wire(r.admission.raw,r.admission.tag))
     elif phase in ('FROZEN','UNSTARTED'):
-     need(set(v)=={'nonce','phase','wire'},'exact native freeze request');raw,seal=parts(v['wire']);r=self.b.ingest_ack(raw,seal,now)
+     need(set(v)=={'nonce','phase','wire'},'exact native freeze request');raw,seal=parts(v['wire']);need(json.loads(raw).get('nonce')==nonce,'wrong native ACK nonce');r=self.b.ingest_ack(raw,seal,now)
      if phase=='FROZEN':need(r.plan.nonce==nonce,'wrong native started nonce');res=dict(base,permit=wire(r.permit.payload,r.permit.tag),admission=wire(r.admission.raw,r.admission.tag))
      else:
       need(r is True,'exact unstarted expiry');p=self.b.requests[nonce][0];permit=self.b.c.release_permit(p);need(permit is not None,'missing exact expiry release');res=dict(base,permit=wire(permit.payload,permit.tag))
+    elif phase=='RECONNECT':
+     from corrected_gear_reconnect import sign_reconnect
+     need(self.reconnect is not None and set(v)=={'nonce','phase','observation'},'actual reconnect source required');o=v['observation'];need(type(o)is dict and set(o)=={'owner','session','observed','revision','file','inventory','lastPlan','titles'} and tick(o['observed']) and 0<=now-o['observed']<=12,'bounded actual reconnect observation')
+     need(self.b.independently_observed_primary(o['owner'],o['file']),'actual independently read reconnect primary');proof=sign_reconnect(self.b.j,o['owner'],o['session'],o['observed'],o['revision'],o['file'],o['inventory'],o['lastPlan'],o['titles'],self.reconnect);res=dict(base,permit=wire(proof.raw,proof.tag))
     else:
      need(set(v)=={'nonce','phase','wire','frame'},'exact native receipt request');raw,seal=parts(v['wire']);from corrected_gear_journal import parse_receipt
      r=parse_receipt(raw,seal,self.b.j.key);need(r.plan.owner_plan.nonce==nonce,'wrong native receipt nonce');args=()if v['frame']is None else parts(v['frame']);p=self.b.commit(raw,seal,*args);res=dict(base,permit=wire(p.payload,p.tag))

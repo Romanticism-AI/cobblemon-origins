@@ -491,9 +491,25 @@ public final class CorrectedTalentCommandInput {
  public static void head(class_3244 h,class_7472 p){}
  public static void tail(class_3244 h,class_7472 p){}
 }""")
+    faction_stub=stage/'CorrectedFactionMembershipNative.java'
+    faction_stub.write_text("""package origins.nativeproof;
+import net.minecraft.*;
+public final class CorrectedFactionMembershipNative {
+ public interface CommandMounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
+    stock_stub=stage/'CorrectedCaptureProcurementCommand.java'
+    stock_stub.write_text("""package origins.workshop;
+import net.minecraft.*;
+public final class CorrectedCaptureProcurementCommand {
+ public interface Mounted {}
+ public static void head(class_3244 h,class_7472 p){}
+ public static void tail(class_3244 h,class_7472 p){}
+}""")
     cp=os.pathsep.join(v for v in test_cp.split(os.pathsep) if v!=str(out))
     subprocess.run([java,'-m','jdk.compiler/com.sun.tools.javac.Main','-proc:none','-Werror',
-        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(talent_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
+        '-Xlint:all,-classfile','-source','21','-target','21','-cp',cp,'-d',str(stage),str(stub),str(request_stub),str(combat_stub),str(talent_stub),str(faction_stub),str(stock_stub),str(origin/'mixin'/'CorrectedGuardianPlainExecutorMixin.java'),str(src/'CorrectedGuardianPlainTransformCheck.java')],cwd=root,check=True,timeout=45)
     receipts={}
     for mode in ('exact','missing','extra-return','unmounted'):
         response=subprocess.check_output([java,'-Xverify:all','-ea','-cp',os.pathsep.join((str(stage),cp)),
@@ -1959,6 +1975,11 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             owner_fixture=root/'owner-cache-fixture';owner_mailbox=root/'owner-cache-private'/'frame';world_fixture=root/'owner-cache-world';world_fixture.mkdir()
             subprocess.run([sys.executable,'-B',str(runtime_dir/'test_corrected_owner_cache.py')],cwd=root,env={**os.environ,'ORIGINS_CORRECTED_OWNER_CACHE_FIXTURE':str(owner_fixture),'ORIGINS_CORRECTED_OWNER_CACHE_MAILBOX':str(owner_mailbox)},check=True,timeout=30)
             warrior_transform['correctedOwnerCacheOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedOwnerCoordinatorCacheTest',str(owner_fixture),str(owner_mailbox),str(world_fixture)],cwd=root,text=True,timeout=25).strip()
+            death_cache=root/'death-owner-cache-fixture.txt'
+            death_env={**os.environ,'ORIGINS_DEATH_OWNER_CACHE_FIXTURE':str(death_cache),'PYTHONPATH':os.pathsep.join(str(HERE.parents[2]/x) for x in ('runtime','equipment','economy','encounters'))}
+            subprocess.run([sys.executable,'-B','-m','unittest','test_corrected_gear_death_journal.DeathHold.test_death_hold_persists_beyond_ordinary_window_and_exact_replacement'],cwd=root,env=death_env,check=True,timeout=45)
+            warrior_transform['correctedOwnerDeathRosterOffline']=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.qa.lifecycle.CorrectedDeathOwnerCacheTest',str(death_cache)],cwd=root,text=True,timeout=25).strip()
+
             signer_request=root/'boot-signing-request';signer_response=root/'boot-signing-response'
             signer_java=[java,'-ea','-cp',test_cp,'origins.nativeproof.CorrectedWoodlandBootSignerTest']
             subprocess.run([*signer_java,'request',str(signer_request)],cwd=root,check=True,timeout=20)

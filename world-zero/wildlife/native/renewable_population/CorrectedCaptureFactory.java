@@ -30,7 +30,7 @@ public final class CorrectedCaptureFactory {
   private final Paths paths;private CorrectedCaptureStageSpool stageSource;private final Thread game;private final CorrectedOriginScope scope;private final UUID boot;private final Keys keys;private final CorrectedNativeOwnerFence fence;private final CorrectedProfessionEconomyUnit legacyEconomy;
   private final CorrectedOrdinarySiteCatalog catalog;private final CorrectedNativeSpeciesJarWitness.Witness species;private final CorrectedCaptureEconomyDispatch.Verifier verifier;private final CorrectedCaptureWorkerBundle.Reader reader;private final CorrectedCaptureNativeReceiptQueue receipts;
   private final CorrectedCaptureSnapshotSpool snapshots;private final CorrectedCaptureProfileSpool profiles;private final CorrectedCaptureStockProofSpool stock;private final CorrectedCaptureWorkerClock clock;private final CorrectedCaptureReturnExpirySpool expiry;
-  private final ThreadPoolExecutor executor;private boolean consumed,bootstrapStarted;private long bootstrapClock=Long.MIN_VALUE,bootstrapStage=Long.MIN_VALUE;
+  private final ThreadPoolExecutor executor;private boolean consumed,bootstrapStarted;private long bootstrapClock=Long.MIN_VALUE,bootstrapStage=Long.MIN_VALUE,bootstrapSpecies=Long.MIN_VALUE;
   private Prepared(Paths paths,Thread game,CorrectedOriginScope scope,UUID boot,Keys keys,CorrectedNativeOwnerFence fence,CorrectedProfessionEconomyUnit economy,CorrectedOrdinarySiteCatalog catalog,CorrectedNativeSpeciesJarWitness.Witness species,CorrectedCaptureEconomyDispatch.Verifier verifier,CorrectedCaptureWorkerBundle.Reader reader,CorrectedCaptureNativeReceiptQueue receipt,CorrectedCaptureSnapshotSpool snapshots,CorrectedCaptureProfileSpool profiles,CorrectedCaptureStockProofSpool stock,CorrectedCaptureWorkerClock clock,CorrectedCaptureReturnExpirySpool expiry){
    this.paths=paths;this.game=game;this.scope=scope;this.boot=boot;this.keys=keys;this.fence=fence;this.legacyEconomy=economy;this.catalog=catalog;this.species=species;this.verifier=verifier;this.reader=reader;receipts=receipt;this.snapshots=snapshots;this.profiles=profiles;this.stock=stock;this.clock=clock;this.expiry=expiry;
    executor=new ThreadPoolExecutor(1,1,0,TimeUnit.MILLISECONDS,new ArrayBlockingQueue<>(128),r->{var t=new Thread(r,"origins-private-capture-io");t.setDaemon(true);return t;},new ThreadPoolExecutor.AbortPolicy());
@@ -45,14 +45,15 @@ public final class CorrectedCaptureFactory {
    * Private worker can begin before any economy unit exists. */
   public boolean bootstrapStage(MinecraftServer s,class_3218 w,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code){
    if(Thread.currentThread()!=game||stageSource==null||consumed||bootstrapStarted)return false;var stage=stageSource.observeBootstrap(s,w,fence,permit,files,code);var pulse=clock.observeBootstrap(s,w,fence,permit,files,code);if(stage==null||pulse==null)return false;
-   long t=w.method_8510();try{executor.execute(stage);executor.execute(pulse);bootstrapStarted=true;bootstrapClock=t;bootstrapStage=t;return true;}catch(RejectedExecutionException denied){return false;}
+   long t=w.method_8510();try{executor.execute(stage);executor.execute(pulse);bootstrapStarted=true;bootstrapClock=t;bootstrapStage=t;bootstrapSpecies=t;return true;}catch(RejectedExecutionException denied){return false;}
   }
   /** Native boot coordinator calls while waiting, never waits for disk.
    * Keep signed saved clock/stage fresh and refresh independent worker frame
    * even if its initial 20-tick window expires before unit construction. */
   public boolean pumpBootstrap(MinecraftServer s,class_3218 w,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code){
    if(Thread.currentThread()!=game||!bootstrapStarted||consumed||s==null||w==null||!s.method_18854()||s.method_3788()!=0)return false;long t=w.method_8510();
-   try{if(t-bootstrapStage>=200){var r=stageSource.observeBootstrap(s,w,fence,permit,files,code);if(r==null)return false;executor.execute(r);bootstrapStage=t;}
+   try{if(t-bootstrapSpecies>=100){executor.execute(species::refreshOffThread);bootstrapSpecies=t;}
+    if(t-bootstrapStage>=200){var r=stageSource.observeBootstrap(s,w,fence,permit,files,code);if(r==null)return false;executor.execute(r);bootstrapStage=t;}
     if(t-bootstrapClock>=5){var r=clock.observeBootstrap(s,w,fence,permit,files,code);if(r==null)return false;executor.execute(r);executor.execute(()->reader.refresh(t));bootstrapClock=t;}return true;
    }catch(RejectedExecutionException denied){return false;}
   }
@@ -80,9 +81,12 @@ public final class CorrectedCaptureFactory {
   return new Prepared(paths,nativeThread,scope,boot,keys,fence,economy,catalog,species,verifier,reader,receipts,snapshots,profiles,stock,clock,expiry);
  }
  public static final class Assembly implements AutoCloseable{
-  private final CorrectedCaptureCompositionUnit unit;private final CorrectedCaptureRuntimeHost host;private final Prepared prepared;
-  private Assembly(CorrectedCaptureCompositionUnit unit,CorrectedCaptureRuntimeHost host,Prepared prepared){this.unit=unit;this.host=host;this.prepared=prepared;}
+  private final CorrectedCaptureCompositionUnit unit;private final CorrectedCaptureRuntimeHost host;private final CorrectedCaptureEconomyDispatch dispatch;private final Prepared prepared;
+  private Assembly(CorrectedCaptureCompositionUnit unit,CorrectedCaptureRuntimeHost host,CorrectedCaptureEconomyDispatch dispatch,Prepared prepared){this.unit=unit;this.host=host;this.dispatch=dispatch;this.prepared=prepared;}
   public CorrectedCaptureCompositionUnit unit(){return unit;}
+  public CorrectedCaptureEconomyDispatch dispatch(){return dispatch;}
+  public boolean exactNativePaidThrowClaim(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,int selected,class_1799 stack,String witness,long tick){return host.exactNativePaidThrowClaim(w,p,plan,selected,stack,witness,tick);}
+  public boolean exactNativePaidReturnClaim(class_3218 w,class_3222 p,CorrectedOwnerPermit.Plan plan,class_1542 item,String priorReceipt,long tick){return host.exactNativePaidReturnClaim(w,p,plan,item,priorReceipt,tick);}
   @Override public void close(){host.close();prepared.close();}
  }
  private CorrectedCaptureFactory(){}
@@ -107,7 +111,7 @@ public final class CorrectedCaptureFactory {
     public void uncertain(CorrectedCaptureCustodyClear.Permit q){/* retained native marker/worker custody remains held */}
    },p.receipts);
    var unit=new CorrectedCaptureCompositionUnit(permit,files,code,p.catalog,p.species,host,economy,p.receipts,custody,adapter,p.keys.pin("prepared"),p.keys.pin("generation"),p.keys.pin("flush"),p.keys.key("stage"),p.keys.key("witness"),p.keys.key("ball"),p.keys.key("request"),p.keys.pin("request"),p.keys.pin("miss-drop"));
-   if(!host.bind(unit))return null;p.consumed=true;return new Assembly(unit,host,p);
+   if(!host.bind(unit))return null;p.consumed=true;return new Assembly(unit,host,dispatch,p);
   }catch(Exception|LinkageError denied){return null;}
  }
 }

@@ -1,6 +1,6 @@
 """Concrete bounded file-only ordinary worker loop. No fake current clock,
 actor roster, active native battle or saved absence. Default OFF."""
-import os,stat,json,re
+import os,stat,json,re,time
 from pathlib import Path
 from uuid import UUID
 from native_stage33_scheduler import canonical,digest,signed,need
@@ -10,6 +10,7 @@ from selected_ordinary_terminal_ingress import TerminalFileWorker,FILE as TERMIN
 from selected_ordinary_saved_absence import CorrectedOrdinarySavedAbsence,STAGE,FLUSH
 CLOCK='ORIGINS-STAGE33-CORRECTED-ORDINARY-WORKER-CLOCK-V1'
 CLOCK_FILE='ORIGINS-STAGE33-CORRECTED-ORDINARY-WORKER-CLOCK-FILE-V1'
+BOOTSTRAP='ORIGINS-STAGE33-CORRECTED-ORDINARY-WORKER-BOOTSTRAP-CLOCK-V1'
 STAGE_FILE='ORIGINS-STAGE33-CORRECTED-ORDINARY-STAGE-FILE-V1'
 FLUSH_FILE='ORIGINS-CORRECTED-ORDINARY-FLUSH-FILE-V1'
 PROFILE_FILE='ORIGINS-STAGE33-CORRECTED-CAPTURE-PROFILE-FILE-V1'
@@ -34,7 +35,7 @@ class Worker:
  def __init__(self,control,lifecycle,terminal,absence,*,clock,profiles,stage,flush,frame,live,export,clock_key,explicit=False):
   need(explicit is True and type(control)is OrdinaryControl and type(lifecycle)is LifecycleFileWorker and type(terminal)is TerminalFileWorker and type(absence)is CorrectedOrdinarySavedAbsence and lifecycle.lifecycle.pop is control.pop and terminal.ingress.xp.population is control.pop and absence.pop is control.pop and absence.flush_key not in (clock_key,control.key,control.origin,control.earned) and type(clock_key)is bytes and len(clock_key)==32 and any(clock_key) and clock_key not in (control.key,control.origin,control.earned,control.terminal,absence.stage_key,absence.export_key),'explicit exact selected private ordinary worker')
   self.control,self.lifecycle,self.terminal,self.absence=control,lifecycle,terminal,absence;self.clock,self.profiles,self.stage,self.flush,self.frame,self.export=[Private(x) for x in (clock,profiles,stage,flush,frame,export)]
-  self.live=live;self.clock_key=clock_key;self.last=-1;self.processed=set();self.cursors={};self.profile_cache={};self.ignored={}
+  self.live=live;self.clock_key=clock_key;self.last=-1;self.last_phase=None;self.last_callback=-1;self.processed=set();self.cursors={};self.profile_cache={};self.ignored={}
   dirs=[x.root for x in (self.clock,self.profiles,self.stage,self.flush,self.frame,self.export)]+[lifecycle.root,terminal.root,live]
   need(live.is_absolute() and live==live.resolve(strict=True) and len(set(dirs))==len(dirs) and all(p==q or p not in q.parents and q not in p.parents for p in dirs for q in dirs),'separate exact ordinary native roots')
  def _stage(self):
@@ -42,12 +43,17 @@ class Worker:
   need(v['scope']==self.control.j.scope and v['boot']==self.control.a['boot'] and v['policySha']==self.control.pop.a['policySha'],'foreign native ordinary stage')
   return r,x['tag'],v
  def bootstrap_read_only(self):
-  r,tag,v=self._stage();now=v['issuedTick'];st=self.live.stat();need(v['rootPathSha']==digest(str(self.live).encode()) and v['rootDevice']==str(st.st_dev) and v['rootInode']==str(st.st_ino),'foreign actual ordinary live root')
+  r,tag,v=self._stage();st=self.live.stat();need(v['rootPathSha']==digest(str(self.live).encode()) and v['rootDevice']==str(st.st_dev) and v['rootInode']==str(st.st_ino),'foreign actual ordinary live root')
+  if (self.clock.root/'current.clock').exists():
+   tick,cb,boot=self._clock();need(boot,'active ordinary clock cannot re-enter bootstrap');now=tick
+  else:now=v['issuedTick']
+  need(v['issuedTick']<=now<=v['expiresTick'],'stale exact ordinary bootstrap stage')
   return self.control.publish(self.frame.root,[],now)
  def _clock(self):
-  x=self.clock.wire(self.clock.root/'current.clock',CLOCK_FILE);v=signed(bytes.fromhex(x['raw']),x['tag'],self.clock_key,CLOCK)
-  need(set(v)=={'scope','boot','tick','callbackTick'} and v['scope']==self.control.j.scope and v['boot']==self.control.a['boot'] and type(v['tick'])is int and type(v['callbackTick'])is int and 0<=v['callbackTick'] and self.last<=v['tick'],'wrong current actual ordinary clock')
-  return v['tick']
+  path=self.clock.root/'current.clock';before=self._finger(path);x=self.clock.wire(path,CLOCK_FILE);after=self._finger(path);need(before==after and 0<=time.time_ns()-after[3]<=5_000_000_000,'stale actual ordinary native clock')
+  raw=bytes.fromhex(x['raw']);domain=json.loads(raw)[0];need(domain in (CLOCK,BOOTSTRAP),'wrong actual ordinary clock phase');v=signed(raw,x['tag'],self.clock_key,domain);bootstrap=domain==BOOTSTRAP
+  need(set(v)=={'scope','boot','tick','callbackTick'} and v['scope']==self.control.j.scope and v['boot']==self.control.a['boot'] and type(v['tick'])is int and type(v['callbackTick'])is int and 0<=v['callbackTick'] and self.last<=v['tick'] and self.last_callback<=v['callbackTick'] and (self.last_phase is not False or not bootstrap),'wrong current actual ordinary clock')
+  return v['tick'],v['callbackTick'],bootstrap
  @staticmethod
  def _finger(path):
   q=path.lstat();return (q.st_dev,q.st_ino,q.st_size,q.st_mtime_ns,q.st_ctime_ns,q.st_mode,q.st_uid,q.st_nlink)
@@ -111,9 +117,11 @@ class Worker:
   with tempfile.TemporaryDirectory(prefix='ordinary-verified-',dir=self.export.root) as temporary:
    dest=Path(temporary)/'snapshot';a=self.absence.export(self.live,dest,raw,x['tag'],sr,st,now);proof,tag=self.absence.issue(a,now);self.control.pop.retire(proof,tag,now)
  def step(self):
-  now=self._clock()
+  now,cb,bootstrap=self._clock()
   if now==self.last:return None
+  if bootstrap:
+   out=self.bootstrap_read_only();self.last=now;self.last_callback=cb;self.last_phase=True;return out
   self._scan(Private(self.lifecycle.root),LIFE,now,self.lifecycle.process)
   self._scan(Private(self.terminal.root),TERMINAL,now,self.terminal.process)
   self._scan(self.flush,FLUSH_FILE,now,self._flush)
-  out=self.control.publish(self.frame.root,self._profiles(now),now);self.last=now;return out
+  out=self.control.publish(self.frame.root,self._profiles(now),now);self.last=now;self.last_callback=cb;self.last_phase=False;return out

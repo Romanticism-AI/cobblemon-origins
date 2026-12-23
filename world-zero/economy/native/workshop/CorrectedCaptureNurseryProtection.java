@@ -14,6 +14,9 @@ public final class CorrectedCaptureNurseryProtection{
   boolean exactCompleteNativeProtection(class_3218 w,CorrectedNativeOwnerFence f,String source);
   boolean consumeOneDurableInstall(class_3218 w,String site,String source);
   boolean retainDurableInstallReadback(class_3218 w,String site,NativeCaptureNurserySite.Witness proof);
+  /** Native observation is queued, not a durable grant. Actual worker ACK is
+   * independently required by the gather observer. */
+  default boolean observeInstalledNativeNursery(class_3218 w,String site,NativeCaptureNurserySite.Witness proof){return retainDurableInstallReadback(w,site,proof);}
   void quarantineInstall(class_3218 w,String site);
  }
  private record Bound(class_3218 world,CorrectedNativeOwnerFence fence,Host host,CorrectedProfessionEconomyUnit.Seat seat){}
@@ -47,7 +50,7 @@ public final class CorrectedCaptureNurseryProtection{
     if(!changed||w.method_8320(cell.pos())!=cell.state())return false;
    }
    var physical=CorrectedCaptureNurseryPlacement.physical(w,site);
-   if(physical==null||!b.host.retainDurableInstallReadback(w,site,physical))return false;done=true;return true;
+   if(physical==null||!b.host.observeInstalledNativeNursery(w,site,physical))return false;done=true;return true;
   }catch(RuntimeException|LinkageError refused){return false;}finally{write=null;if(!done)b.host.quarantineInstall(w,site);}
  }
  private CorrectedCaptureNurseryProtection(){}
