@@ -28,9 +28,10 @@ class MaterialBudget:
  def attach_brace(self,brace):
   from corrected_frostiron_brace import Journal
   need(type(brace)is Journal and brace.material is self and brace.shared is self.shared,'exact corrected Frostiron Brace material source');self.brace=brace
- def ledger(self,owner):
+ def ledger(self,owner,*,before_revision=None):
+  need(before_revision is None or type(before_revision)is int and before_revision>0,'exact optional historical material revision')
   def outer():return self.shared.db.execute("SELECT nonce,lane,revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,)).fetchall()
-  before=outer();source={};stock=Counter();trace=[]
+  before=outer();source={};stock=Counter();trace=[];prefix_stock=Counter();prefix_trace=[]
   def put(p,v,deltas):
    release=self.shared.release_permit(p);need(p.owner==owner and release is not None and release.payload==canonical(dict(plan=p.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)) and p.nonce not in source,'exact shared paid source')
    source[p.nonce]=(p.revision,p.lane,v.receipt,tuple(deltas))
@@ -93,9 +94,11 @@ class MaterialBudget:
    for key,g,n in deltas:
     need(key in PROTECTED and g in (1,2,3) and type(n)is int and n!=0,'exact protected grade delta')
     stock[key,g]+=n;need(stock[key,g]>=0,'graded credits spent before earning')
+    if before_revision is None or rev<before_revision:prefix_stock[key,g]+=n
    trace.append((nonce,rev,receipt,deltas))
+   if before_revision is None or rev<before_revision:prefix_trace.append((nonce,rev,receipt,deltas))
   need(before==outer() and set(source)=={n for n,lane,_ in before if lane in watched},'graded source changed during replay')
-  return dict(stock),h(canonical(dict(scope=self.shared.packset,owner=owner,world=self.shared.world,deployment=self.shared.deployment,trace=trace)))
+  return dict(prefix_stock),h(canonical(dict(scope=self.shared.packset,owner=owner,world=self.shared.world,deployment=self.shared.deployment,trace=prefix_trace)))
  def available(self,owner,key,grade):
   need(key in PROTECTED and type(grade)is int and grade in (1,2,3),'unsupported protected commodity')
   return self.ledger(owner)[0].get((key,grade),0)

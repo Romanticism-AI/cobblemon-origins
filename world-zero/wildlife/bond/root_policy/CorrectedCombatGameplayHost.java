@@ -24,12 +24,12 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   void left(class_3218 w,class_3222 p);
  }
  private record Seat(class_3222 actor,Object connection,CorrectedCombatCommandAuthority commands,CorrectedNativeBondSelection selection) {}
- private final Source source;private final CorrectedCombatRoster bonds;private final CorrectedClassControllerRoster classes;private final RootBondPolicy catalog;private final CorrectedBondDeck deck;
+ private final Source source;private final CorrectedCombatRoster bonds;private final CorrectedClassControllerRoster classes;private final RootBondPolicy catalog;private final CorrectedBondDeck deck;private final CorrectedCombatBaseCurve base;
  private final HashMap<UUID,Seat> seats=new HashMap<>();
  private record Detached(class_3222 actor,Object connection,int tick,CorrectedNativeBondSelection selection){}
  private final Map<UUID,Detached> rebinds=new HashMap<>();
- CorrectedCombatGameplayHost(Source independentlyTrusted,RootBondPolicy catalog,CorrectedBondDeck deck,Set<Skill> signedBond,Set<ClassSkill> signedClasses){
-  source=Objects.requireNonNull(independentlyTrusted);this.catalog=Objects.requireNonNull(catalog);this.deck=Objects.requireNonNull(deck);bonds=CorrectedCombatRoster.exact(catalog,CorrectedNativeBondFactories.explicit(source,signedBond),signedBond);classes=new CorrectedClassControllerRoster(source,signedClasses);
+ CorrectedCombatGameplayHost(Source independentlyTrusted,RootBondPolicy catalog,CorrectedBondDeck deck,CorrectedCombatBaseCurve base,Set<Skill> signedBond,Set<ClassSkill> signedClasses){
+  source=Objects.requireNonNull(independentlyTrusted);this.catalog=Objects.requireNonNull(catalog);this.deck=Objects.requireNonNull(deck);this.base=Objects.requireNonNull(base);bonds=CorrectedCombatRoster.exact(catalog,CorrectedNativeBondFactories.explicit(source,signedBond),signedBond);classes=new CorrectedClassControllerRoster(source,signedClasses);
   if(bonds.wired().isEmpty())throw new IllegalArgumentException("no exact callable Bond routes");
  }
  private boolean live(class_3218 w,class_3222 p,int t){if(w==null||p==null)return false;var s=w.method_8503();return s!=null&&s.method_18854()&&s.method_3780()==t&&p.method_37908()==w&&p.method_5805()&&!p.method_31481()&&p.field_13987!=null&&p.field_13987.method_32311()==p&&s.method_3760().method_14602(p.method_5667())==p;}
@@ -47,7 +47,7 @@ final class CorrectedCombatGameplayHost implements CorrectedCombatBondCompositio
   var authority=new CorrectedCombatCommandAuthority(w.method_8503(),w,p,context,bonds);seats.put(p.method_5667(),new Seat(p,p.field_13987,authority,selection));return authority;
  }
  public CorrectedRootBondEligibility.Authority bondAuthority(class_3218 w,class_3222 p){return (s,q,a,t)->{var x=exact(w,p,t);return q==w&&a==p&&x!=null?x.selection.admission(t):null;};}
- public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
+ public boolean bindClass(class_3218 w,class_3222 p,CorrectedCombatBondCompositionUnit.Binding profile,PrivateNativeCombatInputGate gate,int t){var x=exact(w,p,t);return x!=null&&profile!=null&&profile.same(current(w,p,t))&&x.commands.bind(gate,t)&&x.selection.bind(gate,t)&&gate.bindBase(base,t)&&classes.bind(w.method_8503(),w,p,profile,gate,x.commands.classAuthority(),t);}
  public Handler bondHandler(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,Skill skill,int t){if(exact(w,p,t)==null)return null;var h=bonds.resolve(w.method_8503(),w,p,gate,original,skill,t);return h!=null&&gate.prepareController(h,t)?h:null;}
  public boolean showSkills(class_3218 w,class_3222 p,PrivateNativeCombatInputGate gate,CorrectedCombatBondCompositionUnit.NativeCommand original,int t){
   var x=exact(w,p,t);var b=current(w,p,t);if(x==null||b==null||gate==null||!gate.boundTo(w.method_8503(),w,p)||original==null||original.actor()!=p||original.tick()!=t||original.saved()!=w.method_8510()||!original.action().equals("skills")||!original.direction().equals("none")||!CorrectedCombatBondCompositionUnit.exactOriginal(original))return false;

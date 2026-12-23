@@ -32,10 +32,13 @@ final class CorrectedFishingSpawnController{
   private final CorrectedFishingNativeProof.ReadyToken ready;
   private final CorrectedOwnerPermit.Plan plan;
   private final PokemonEntity specimen;
-  private final UUID entity,pokemon;private boolean attempted;
-  private Prepared(CorrectedFishingNativeProof.ReadyToken r,CorrectedOwnerPermit.Plan p,PokemonEntity e){ready=r;plan=p;specimen=e;entity=e.method_5667();pokemon=e.getPokemon().getUuid();}
+  private final UUID entity,pokemon;private final long observed;private final int callback;private boolean attempted;
+  private Prepared(CorrectedFishingNativeProof.ReadyToken r,CorrectedOwnerPermit.Plan p,PokemonEntity e){ready=r;plan=p;specimen=e;entity=e.method_5667();pokemon=e.getPokemon().getUuid();observed=r.world().method_8510();callback=r.world().method_8503().method_3780();}
   CorrectedFishingNativeProof.ReadyToken ready(){return ready;}CorrectedOwnerPermit.Plan plan(){return plan;}
   UUID entity(){return entity;}UUID pokemon(){return pokemon;}
+  static final String PREPARED="origins/corrected-woodland-fishing-prepared/1";
+  byte[] canonical(){return CorrectedFishingPhysicalWire.prepared(ready.seat(),ready.proofSha(),ready.actorSha(),plan,entity,pokemon,observed,callback);}
+  byte[] seal(byte[] key)throws Exception{return CorrectedFishingNativeProof.sign(PREPARED,canonical(),key);}
  }
  private final CorrectedNativeOwnerFence fence;private final Host host;private final CorrectedFishingReelIngress ingress;
  private Prepared pending;

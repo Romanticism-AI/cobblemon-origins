@@ -6,6 +6,7 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"runtime"))
 from stage33_owner_fence import Plan,Settlement,DOMAIN,canonical as fence_canonical
+import corrected_owner_fence as corrected_fence
 import hmac,json
 from contextlib import nullcontext
 APPROVAL='ORIGINS-STAGE33-SELECTED-PROFILE-MIGRATION-APPROVAL-V1'
@@ -18,6 +19,10 @@ class ScopeMigration:
     def __init__(self,journal,shared,approval,tag,approval_key,keys,now,*,explicit=False):
         need(explicit is True and type(journal) is SelectedJournal and set(keys)=={'old','auth','permit','receipt'},'explicit selected migration authority')
         self.journal,self.shared,self.keys=journal,shared,dict(keys);self.lane=shared.keys['DUNGEON_REWARD']
+        self.corrected=type(shared) is corrected_fence.CorrectedOwnerFenceJournal
+        if 'survey' in journal.keys:need(self.corrected,'actual selected migration requires corrected owner fence')
+        if self.corrected:need((shared.stage,shared.geometry,shared.packset)==(journal.scope['stage'],journal.scope['archive'],journal.scope['packset']),'exact corrected migration owner scope')
+        self.Plan,self.Settlement,self.DOMAIN,self.fence_canonical=(corrected_fence.Plan,corrected_fence.Settlement,corrected_fence.DOMAIN,corrected_fence.canonical) if self.corrected else (Plan,Settlement,DOMAIN,fence_canonical)
         allkeys=[approval_key,journal.deploy_key,*journal.keys.values(),*keys.values(),*shared.keys.values(),shared._coordinator]
         need(all(type(x) is bytes and len(x)==32 and any(x) for x in allkeys) and len(set(allkeys))==len(allkeys),'independent scope migration keys')
         a=signed(approval,tag,approval_key,APPROVAL);self.prior=a['prior'];self.next=scope(a['next'])
@@ -78,19 +83,19 @@ CREATE TABLE IF NOT EXISTS selected_origin_reward_bridge(actor TEXT PRIMARY KEY,
                 milestones=self.journal._milestones(v['actor'],v['realm'],now)
                 return len(milestones)==1 and digest(canonical(milestones))==p['selectedMilestoneSha']
         except (ValueError,TypeError,KeyError,AttributeError):return False
-    def _plan_tag(self,p):return hmac.digest(self.lane,DOMAIN+b'PLAN\0'+fence_canonical(p.body()),'sha256')
+    def _plan_tag(self,p):return hmac.digest(self.lane,self.DOMAIN+b'PLAN\0'+self.fence_canonical(p.body()),'sha256')
     def prepare(self,p,old,oldtag,auth,authtag,permit,tag,now):
-        need(type(p) is Plan and p.valid() and p.lane=='DUNGEON_REWARD' and p.intent==digest(permit),'wrong common migration plan')
+        need(type(p) is self.Plan and p.valid() and p.lane=='DUNGEON_REWARD' and p.intent==digest(permit),'wrong common migration plan')
         v=signed(permit,tag,self.keys['permit'],PERMIT);need((p.owner,p.session,p.nonce)==tuple(native_id(v[k]) for k in ('actor','session','nonce')) and (p.world,p.deployment)==(self.shared.world,self.shared.deployment) and p.observed<=now<=p.expires,'wrong exact migration scope')
         with self.journal.txn():
             self._gate(now);need(self._quote(old,oldtag,auth,authtag,v['nonce'],v['issued'])==(permit,tag) and now<v['expires'] and not self.journal.db.execute('SELECT 1 FROM selected_profile_migration WHERE actor=?',(v['actor'],)).fetchone(),'stale or prior migration')
         token=self.shared.reserve(p,self._plan_tag(p),now)
         with self.journal.txn():
-            self._gate(now);self.journal.db.execute('INSERT INTO selected_profile_migration VALUES(?,?,?,?,?,?,?,?,?,\'reserved\',NULL,NULL)',(p.nonce,v['actor'],permit,tag,fence_canonical(p.body()),old,oldtag,auth,authtag))
+            self._gate(now);self.journal.db.execute('INSERT INTO selected_profile_migration VALUES(?,?,?,?,?,?,?,?,?,\'reserved\',NULL,NULL)',(p.nonce,v['actor'],permit,tag,self.fence_canonical(p.body()),old,oldtag,auth,authtag))
         return token
     def _row(self,p):
         row=self.journal.db.execute('SELECT permit,permit_mac,plan,old,old_mac,auth,auth_mac,state,receipt,receipt_mac FROM selected_profile_migration WHERE nonce=?',(p.nonce,)).fetchone()
-        need(row and row[2]==fence_canonical(p.body()) and digest(row[0])==p.intent,'wrong retained selected profile migration')
+        need(row and row[2]==self.fence_canonical(p.body()) and digest(row[0])==p.intent,'wrong retained selected profile migration')
         return row
     def dispatch(self,p,now):
         with self.journal.txn():
@@ -111,7 +116,7 @@ CREATE TABLE IF NOT EXISTS selected_origin_reward_bridge(actor TEXT PRIMARY KEY,
         v=signed(raw,tag,self.keys['receipt'],SAVED);row=self._row(p);permit=signed(row[0],row[1],self.keys['permit'],PERMIT);old=signed(row[3],row[4],self.keys['old'],OLD)
         need(set(v)=={'scope','actor','session','nonce','permitSha','oldProfileSha','nativeFileSha','afterProfileSha','xp','level','role','profileRevision','milestones','observed'} and v['scope']==self.next and (v['actor'],v['session'],v['nonce'],v['permitSha'],v['oldProfileSha'])==(permit['actor'],permit['session'],p.nonce,p.intent,permit['oldProfileSha']) and type(v['profileRevision']) is int and v['profileRevision']==old['profileRevision']+1 and (v['xp'],v['level'],v['role'],v['milestones'])==(old['xp'],old['characterLevel'],old['role'],permit['milestones']) and p.observed<=ticks(v['observed'])<=now and v['observed']<permit['expires'],'wrong exact native migration receipt')
         need(hashid(v['nativeFileSha'])!=permit['oldFileSha'] and hashid(v['afterProfileSha'])!=permit['oldProfileSha'],'no native scope migration save')
-        return Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
+        return self.Settlement(p,digest(raw+tag.encode()),v['nativeFileSha'],v['observed'])
     def durable_matches(self,s):
         try:r=self._row(s.plan);return r[7]=='settled' and self._receipt(s.plan,r[8],r[9],s.settled_tick)==s
         except (ValueError,TypeError,KeyError,AttributeError):return False
@@ -123,13 +128,15 @@ CREATE TABLE IF NOT EXISTS selected_origin_reward_bridge(actor TEXT PRIMARY KEY,
             if r[7]=='settled':need(r[8:]==(raw,tag),'changed migration receipt')
             else:need(r[7]=='started','migration not started');self.journal.db.execute('UPDATE selected_profile_migration SET state=\'settled\',receipt=?,receipt_mac=? WHERE nonce=?',(raw,tag,p.nonce))
         need(self.durable_matches(s),'missing durable selected migration receipt')
-        return self.shared.settle(s,hmac.digest(self.lane,DOMAIN+b'SETTLE\0'+fence_canonical(s.body()),'sha256'))
+        return self.shared.settle(s,hmac.digest(self.lane,self.DOMAIN+b'SETTLE\0'+self.fence_canonical(s.body()),'sha256'))
     def current_profile_matches(self,v,now):
         try:
             with (nullcontext() if self.journal.db.in_transaction else self.journal.txn()):
                 self._gate(now);need(v['scope']==self.next,'wrong selected current scope')
                 row=self.journal.db.execute('SELECT permit,permit_mac,plan,old,old_mac,receipt,receipt_mac FROM selected_profile_migration WHERE actor=? AND state=\'settled\'',(v['actor'],)).fetchone();need(row,'no exact selected migration')
-                fields=json.loads(row[2]);fields.pop('schema');fields.pop('stage');p=Plan(**fields);receipt=signed(row[5],row[6],self.keys['receipt'],SAVED);permit=signed(row[0],row[1],self.keys['permit'],PERMIT)
+                fields=json.loads(row[2]);fields.pop('schema')
+                if not self.corrected:fields.pop('stage')
+                p=self.Plan(**fields);receipt=signed(row[5],row[6],self.keys['receipt'],SAVED);permit=signed(row[0],row[1],self.keys['permit'],PERMIT)
                 need(self._receipt(p,row[5],row[6],now).valid() and self.shared.release_permit(p) is not None and v['migrationProofSha']==p.intent and v['nativeProfileSha']==receipt['afterProfileSha'] and v['revision']==receipt['profileRevision'] and (v['xp'],v['level'],v['role'],v['milestones'])==(receipt['xp'],receipt['level'],receipt['role'],receipt['milestones']),'wrong selected current migration proof')
                 milestones=self.journal._milestones(v['actor'],v['realm'],now);need(len(milestones)>=permit['milestones'] and digest(canonical(milestones[:permit['milestones']]))==permit['selectedMilestoneSha'],'selected milestone lineage changed')
                 return True

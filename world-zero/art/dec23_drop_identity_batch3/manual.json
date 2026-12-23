@@ -1,0 +1,265 @@
+{
+  "schema": "origins/dec23-drop-identity-batch3-manual/1",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F059",
+      "id": "origins:drop_f059_serrate_barb",
+      "name": "Serrate Barb",
+      "reason": "Curved, rigid rust-brown barb; hooked point, uneven dark teeth and a pale keratin spine.",
+      "palette": {
+        "d": "49382f",
+        "L": "e7cea1",
+        "M": "c6a477",
+        "m": "9c7658",
+        "s": "78503c",
+        "S": "5b4436"
+      },
+      "rows": [
+        "................",
+        "............ddd.",
+        "..........ddLMd.",
+        "........ddLMmd..",
+        "......ddLMMmd...",
+        "....ddLMMmmd....",
+        "..ddLMMMmmmd....",
+        ".dLMMmmmmsdd....",
+        ".dMMmsssd.dMd...",
+        "..dMmsd.dMmd....",
+        "...dMmd..dMd....",
+        "....dd...dd.....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F059",
+      "id": "origins:drop_f059_scree_quill",
+      "name": "Scree Quill",
+      "reason": "Spearow feather with broad cream vane, asymmetric stepped tip and graphite feather shaft.",
+      "palette": {
+        "d": "53463e",
+        "L": "f5e6c1",
+        "M": "d5c19c",
+        "m": "aa9476",
+        "s": "806b58",
+        "S": "645447"
+      },
+      "rows": [
+        "................",
+        "..........dddd..",
+        "........ddLLMd..",
+        ".......dLLMLmd..",
+        "......dLLMLmmd..",
+        ".....dLLMLMmd...",
+        "....dLLMMLmsd...",
+        "....dLMMMLmsd...",
+        "...dLMMMmsd.....",
+        "...dMMMmsd......",
+        "..dMmsdd........",
+        "..dMsdd.........",
+        ".dMsd...........",
+        ".ddd............",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F060",
+      "id": "origins:drop_f060_fork_quill",
+      "name": "Fork Quill",
+      "reason": "Two separated rose-colored feather tines meet at a short darker shaft; bifurcation visible at inventory scale.",
+      "palette": {
+        "d": "4d3541",
+        "L": "f7d3ba",
+        "M": "dfa192",
+        "m": "b97578",
+        "s": "8b5265",
+        "S": "633d54"
+      },
+      "rows": [
+        "................",
+        "..........ddd...",
+        ".........dLMd...",
+        "........dLMmd.d.",
+        "......dLMmd.dMd.",
+        "......dLMmd.dMd.",
+        ".....dLMmd.dMd..",
+        ".....dLMmddLMd..",
+        "....dLMmMMmsd...",
+        "...dLMmMmsd.....",
+        "...dMMmmsd......",
+        "..dMmsdd........",
+        ".dMsd...........",
+        ".ddd............",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F053",
+      "id": "origins:drop_f053_canopy_barb",
+      "name": "Canopy Barb",
+      "reason": "Rowlet canopy thorn with green outer husk and exposed tan woody bent hook; no straight lance shape.",
+      "palette": {
+        "d": "394a32",
+        "L": "e9e8a5",
+        "M": "b7c677",
+        "m": "7f9d56",
+        "s": "55713e",
+        "W": "c99d64",
+        "w": "8c6549"
+      },
+      "rows": [
+        "................",
+        "........dddd....",
+        "......ddLLMd....",
+        ".....dLLMmd.....",
+        "....dLLmmd......",
+        "....dLMmd.......",
+        "....dLMmd.......",
+        "....dLMmdd......",
+        "....dMwmMmd.....",
+        "...dMwwMmsd.....",
+        "..dMwmwmsd......",
+        ".dMwmmsd........",
+        ".dMmsdd.........",
+        ".ddd............",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F054",
+      "id": "origins:drop_f054_chitin_shaving",
+      "name": "Chitin Shaving",
+      "reason": "Bent Scyther armor shaving with broad iridescent pale outer facet and dark ribbed broken inner edge.",
+      "palette": {
+        "d": "3d503c",
+        "L": "e7edb4",
+        "M": "bfce85",
+        "m": "8da35c",
+        "s": "607d48",
+        "S": "3c6544"
+      },
+      "rows": [
+        "................",
+        "........dddd....",
+        ".....dddLLMdd...",
+        "...ddLLMMMmd....",
+        "..dLLMmmMMmd....",
+        ".dLMmSmmMmd.....",
+        ".dLMmsmMMmd.....",
+        ".dLMmsdMMmd.....",
+        "..dMmsd.dMmd....",
+        "..dMmsd..dmd....",
+        "...dMMmd...dd...",
+        "....dmmmd.......",
+        ".....dddd.......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F046",
+      "id": "origins:drop_f046_tension_fiber",
+      "name": "Tension Fiber",
+      "reason": "Two taut pale strands and darker bound ends, intentionally elongated with a negative gap between strands.",
+      "palette": {
+        "d": "514032",
+        "L": "f0d4a2",
+        "M": "d5aa70",
+        "m": "ad8051",
+        "s": "8d633e",
+        "S": "634f3d"
+      },
+      "rows": [
+        "................",
+        "..........dddd..",
+        ".........dLMMd..",
+        "........dLMmmd..",
+        ".......dLM..md..",
+        "......dLM..md...",
+        ".....dLM..md....",
+        "....dLM..md.....",
+        "...dLM..md......",
+        "..dLM..md.......",
+        "..dLM.msd.......",
+        ".dLMMmmsd.......",
+        ".dMMmmsd........",
+        ".dddssdd........",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F044",
+      "id": "origins:drop_f044_tacking_silk",
+      "name": "Tacking Silk",
+      "reason": "A sticky joltik web fragment: angular crossing threads, two distinct open gaps and one pale adhesive bead.",
+      "palette": {
+        "d": "4e3e58",
+        "L": "fce3d5",
+        "M": "e6bccd",
+        "m": "b68db2",
+        "s": "866989",
+        "S": "674d70"
+      },
+      "rows": [
+        "................",
+        ".....ddd...dd...",
+        "....dLMd.dLMd...",
+        "...dLMmddLMmd...",
+        "..dLM..ML..Md...",
+        "..dMm..ML..md...",
+        "..dMmd.ML.dmd...",
+        "...dLMMLMLMmd...",
+        "....dLMMLMMmd...",
+        "....dLM..mmd....",
+        "...dLM...mmd....",
+        "..dLMmddMmd.....",
+        "..dMMmMmsd......",
+        "...dddssdd......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F087",
+      "id": "origins:drop_f087_spore_fiber",
+      "name": "Spore Fiber",
+      "reason": "Branched paras root fibers carrying two red fungal buds; soft pale root ends and visible separations.",
+      "palette": {
+        "d": "533d36",
+        "L": "f4ca96",
+        "M": "d5a66f",
+        "m": "ad8055",
+        "s": "856246",
+        "R": "d66f58",
+        "r": "a54e45",
+        "P": "f4aa71"
+      },
+      "rows": [
+        "................",
+        "....ddd...ddd...",
+        "...dPRRd.dPRRd..",
+        "..dPRRrd.PRrrd..",
+        "..dRrrd.dRrrd...",
+        "...dMmd...dMmd..",
+        "...dLMd...dMmd..",
+        "....dLMd.dMmd...",
+        "....dLMddMmd....",
+        ".....dLMMmsd....",
+        ".....dMMmmsd....",
+        "....dLMmd.md....",
+        "...dLMmd.dmd....",
+        "..dMmd...dmd....",
+        "..ddd......dd...",
+        "................"
+      ]
+    }
+  ]
+}

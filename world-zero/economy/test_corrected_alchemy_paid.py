@@ -44,7 +44,12 @@ class Test(unittest.TestCase):
      with self.assertRaises(ValueError):project(book.alchemy,r,replace(host.b,cells=tuple(bad)),g)
      bad=list(host.b.cells);bad[40]=replace(bad[40],count=bad[40].count-1)
      with self.assertRaises(ValueError):project(book.alchemy,r,replace(host.b,cells=tuple(bad)),g)
-     scope=SharedPlan(book.stage,book.geometry,book.packset,w,d,o,s,r.nonce,'ALCHEMY',i,r.tick,r.tick+60,intent(book,t));j.prepare(host,r,scope,g);tag=digest(keys['ALCHEMY'],FENCE+b'PLAN\0'+canonical(scope.body()),'sha256');f.reserve(scope,tag,r.tick);f.start(scope,tag,r.tick);j.start(host,scope);old=j.level(o);host.b=t.after;host.tick=r.tick+1;m=fields(book,t,scope,host.tick);m['nativeFileSha']=h(payload(t)+b'synthetic fixture');raw=canonical(m);host.wire=Wire(raw,digest(key,DOMAIN+raw,'sha256'));v=j.recover(host,scope);self.assertEqual(j.level(o),old);j.close();j=CorrectedAlchemyJournal(p,book,f,key);fh.ledger=j;self.assertEqual(j.recover(host,scope),v);st=digest(keys['ALCHEMY'],FENCE+b'SETTLE\0'+canonical(v.body()),'sha256');self.assertEqual(f.settle(v,st),'settled')
-    self.assertEqual(j.level(o),(51,3,(3,0,0)))
+     scope=SharedPlan(book.stage,book.geometry,book.packset,w,d,o,s,r.nonce,'ALCHEMY',i,r.tick,r.tick+60,intent(book,t))
+     # Exact synthetic native inventory and projected recipe alone never
+     # authorizes corrected paid Alchemy. Pure projection still tests all
+     # canonical ranks/grades for the detached native codec fixture.
+     with self.assertRaises(ValueError):j.prepare(host,r,scope,g)
+     host.b=t.after
+    self.assertEqual(host.b.progress.xp,51);self.assertEqual(host.b.progress.practice,(3,0,0))
    finally:j.close();f.close()
 if __name__=='__main__':unittest.main()

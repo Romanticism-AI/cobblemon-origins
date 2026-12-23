@@ -1,0 +1,14 @@
+{
+  "activeBeds": 0,
+  "conditionalReviewSeats": 51,
+  "desktopMobileBrowserTests": [
+    "1280 \u00d7 820 PASS original 72 unchanged, two independent 51-seat review layers, six Zapdos roles, reset and active=0",
+    "390 \u00d7 844 PASS original 72 unchanged, two independent 51-seat review layers, six Zapdos roles, reset and active=0"
+  ],
+  "geometry": "f25c35e3a352ef0ad64f97a2e0e7c4703b06da8f0d2e56dd562efa2349ed9fcb",
+  "groundReviewSeats": 51,
+  "htmlSha256": "6fbab68abeb91fe54809a6557b5775f3df2051f19f3f0c36968c8d03c9ae5deb",
+  "originalPhysicalBeds": 72,
+  "seatsPerRealm": 17,
+  "sourceReviewSha256": "7354185a4cc5a0763997e0c83178dd694e91f0de0d9e27bc26b2c3ddebe4a886"
+}

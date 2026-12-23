@@ -1,0 +1,66 @@
+name: ORIGINS actual native nursery terrain review
+on:
+  workflow_dispatch:
+    inputs:
+      woodland_run:
+        description: Exact retained Woodland gameplay-basis artifact workflow run
+        required: true
+        default: '51131935002'
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/economy/author_woodland_capture_nursery_anvil.py'
+      - 'world-zero/economy/review_woodland_capture_nursery_gametest.py'
+      - 'world-zero/qa/native/gametest/OriginsNurseryAnvilGameTest.java'
+      - 'world-zero/qa/native/gametest/run_nursery_anvil_gametest.py'
+      - '.github/workflows/origins-native-nursery-anvil.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: origins-native-nursery-anvil-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  exact-native-mod-palette:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: actions/download-artifact@v4
+        with:
+          name: ORIGINS-Woodland-gameplay-basis-and-latest-cold-shores-geometry-OFF
+          run-id: ${{ inputs.woodland_run || '51131935002' }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ${{ runner.temp }}/woodland-input
+      - name: Recreate actual native mod terrain and verify in isolated running Cobblemon
+        run: |
+          set -euo pipefail
+          base=$(find "$RUNNER_TEMP/woodland-input" -name woodland.zip -type f -print -quit)
+          test -n "$base"
+          echo "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba  $base" | sha256sum -c -
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          E=world-zero/qa/evidence
+          python3 -B world-zero/economy/author_woodland_capture_nursery_anvil.py "$base" "$RUNNER_TEMP/native-inputs/cobblemon.jar" "$E/Dec23-Capture-Nursery-Actual-Palette-Placement-Review-OFF.json" "$E/Dec23-Capture-Nursery-Actual-GameTest-OFF.json" "$E/Dec23-Capture-Nursery-Actual-GameTest-OFF.xml" "$RUNNER_TEMP/ORIGINS-Woodland-Nursery-Mod-States-OFF.zip" "$RUNNER_TEMP/nursery-packets"
+          echo "339aacb4203d11cf653458ac2d43e99a4b2feb08cf11cb346373187e139b00c6  $RUNNER_TEMP/ORIGINS-Woodland-Nursery-Mod-States-OFF.zip" | sha256sum -c -
+          python3 -B world-zero/qa/native/gametest/run_nursery_anvil_gametest.py "$RUNNER_TEMP/native-inputs" "$base" "$RUNNER_TEMP/ORIGINS-Woodland-Nursery-Mod-States-OFF.zip" "$RUNNER_TEMP/nursery-packets" "$RUNNER_TEMP/nursery-native"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-Woodland-Nursery-Mod-States-OFF
+          path: |
+            ${{ runner.temp }}/ORIGINS-Woodland-Nursery-Mod-States-OFF.zip
+            ${{ runner.temp }}/nursery-native/receipt.json
+            ${{ runner.temp }}/nursery-native/gametest.xml
+            ${{ runner.temp }}/nursery-native/native-gametest.log
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: warn

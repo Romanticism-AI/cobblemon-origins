@@ -1,0 +1,1361 @@
+{
+  "actualStockMeasurementSource": {
+    "actualStockSamples": 12,
+    "logSha256": "3bc3556ec6dcfcd916f529408ed541f491c5eed3654e4181c193978ee5fa2629",
+    "receiptSha256": "5b739bf540ff5d627cc09e8a7cc6fe8907759d3601a4795daced59821212a240",
+    "reportSha256": "4a529f9076ed04cdd1fa35502fc1cb4e6c2f40e20e7af664ff39f5563e40a7f2"
+  },
+  "balanceRatified": false,
+  "candidateCurvePin": "335597d75c02531130f2c3f94e0bef672f1b7fa9c1eca8a405c581a570ab58de",
+  "fieldCombatMounted": false,
+  "oldCurvePin": "4ef162d3051330a0d676602b3c903c33b329e2a02156663b62260c02c1a8bd8c",
+  "rows": [
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.0,
+        "fieldHpBefore": 6.0,
+        "fieldLossHp": 3.0,
+        "fieldMaxHp": 6.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 1,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3000,
+        "pokemonHpAfter": 12,
+        "pokemonHpBefore": 12,
+        "pokemonMaxHp": 12,
+        "realm": "Articuno",
+        "species": "cobblemon:swinub",
+        "stockOperandHp": 3.0
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 850,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 8
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 952,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1054,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1120,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1240,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1350,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1512,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1674,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1792,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1984,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1000,
+      "v2HealingMilliPlayerHpUnchanged": 2000,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.5,
+        "fieldHpBefore": 7.0,
+        "fieldLossHp": 3.5,
+        "fieldMaxHp": 7.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 3,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3500,
+        "pokemonHpAfter": 16,
+        "pokemonHpBefore": 16,
+        "pokemonMaxHp": 16,
+        "realm": "Articuno",
+        "species": "cobblemon:swinub",
+        "stockOperandHp": 3.5
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1062,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1189,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1316,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1250,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1400,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1550,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1687,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1889,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2091,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2240,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2480,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1250,
+      "v2HealingMilliPlayerHpUnchanged": 2500,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 4.75,
+        "fieldHpBefore": 9.0,
+        "fieldLossHp": 4.25,
+        "fieldMaxHp": 9.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 6,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 4250,
+        "pokemonHpAfter": 22,
+        "pokemonHpBefore": 22,
+        "pokemonMaxHp": 22,
+        "realm": "Articuno",
+        "species": "cobblemon:swinub",
+        "stockOperandHp": 4.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1381,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1546,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1712,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1625,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1820,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2015,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2193,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2456,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2719,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2912,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3224,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 3,
+      "v2BaseMilliFieldHp": 1625,
+      "v2HealingMilliPlayerHpUnchanged": 3250,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 5.75,
+        "fieldHpBefore": 11.0,
+        "fieldLossHp": 5.25,
+        "fieldMaxHp": 11.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 10,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 5250,
+        "pokemonHpAfter": 31,
+        "pokemonHpBefore": 31,
+        "pokemonMaxHp": 31,
+        "realm": "Articuno",
+        "species": "cobblemon:swinub",
+        "stockOperandHp": 5.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1806,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2022,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2239,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2125,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2380,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2635,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2868,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3212,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3556,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3400,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3808,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 4216,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 3,
+      "v2BaseMilliFieldHp": 2125,
+      "v2HealingMilliPlayerHpUnchanged": 4250,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.0,
+        "fieldHpBefore": 6.0,
+        "fieldLossHp": 3.0,
+        "fieldMaxHp": 6.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 1,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3000,
+        "pokemonHpAfter": 12,
+        "pokemonHpBefore": 12,
+        "pokemonMaxHp": 12,
+        "realm": "Moltres",
+        "species": "cobblemon:numel",
+        "stockOperandHp": 3.0
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 850,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 8
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 952,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1054,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1120,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1240,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1350,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1512,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1674,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1792,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1984,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1000,
+      "v2HealingMilliPlayerHpUnchanged": 2000,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.5,
+        "fieldHpBefore": 7.0,
+        "fieldLossHp": 3.5,
+        "fieldMaxHp": 7.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 3,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3500,
+        "pokemonHpAfter": 17,
+        "pokemonHpBefore": 17,
+        "pokemonMaxHp": 17,
+        "realm": "Moltres",
+        "species": "cobblemon:numel",
+        "stockOperandHp": 3.5
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1062,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1189,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1316,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1250,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1400,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1550,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1687,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1889,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2091,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2240,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2480,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1250,
+      "v2HealingMilliPlayerHpUnchanged": 2500,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 4.75,
+        "fieldHpBefore": 9.0,
+        "fieldLossHp": 4.25,
+        "fieldMaxHp": 9.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 6,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 4250,
+        "pokemonHpAfter": 24,
+        "pokemonHpBefore": 24,
+        "pokemonMaxHp": 24,
+        "realm": "Moltres",
+        "species": "cobblemon:numel",
+        "stockOperandHp": 4.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1381,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1546,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1712,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1625,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1820,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2015,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2193,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2456,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2719,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2912,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3224,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 3,
+      "v2BaseMilliFieldHp": 1625,
+      "v2HealingMilliPlayerHpUnchanged": 3250,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 6.75,
+        "fieldHpBefore": 12.0,
+        "fieldLossHp": 5.25,
+        "fieldMaxHp": 12.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 10,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 5250,
+        "pokemonHpAfter": 33,
+        "pokemonHpBefore": 33,
+        "pokemonMaxHp": 33,
+        "realm": "Moltres",
+        "species": "cobblemon:numel",
+        "stockOperandHp": 5.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1806,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2022,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2239,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2125,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2380,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2635,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2868,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3212,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3556,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3400,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3808,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 4216,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 3,
+      "v2BaseMilliFieldHp": 2125,
+      "v2HealingMilliPlayerHpUnchanged": 4250,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.0,
+        "fieldHpBefore": 6.0,
+        "fieldLossHp": 3.0,
+        "fieldMaxHp": 6.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 1,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3000,
+        "pokemonHpAfter": 11,
+        "pokemonHpBefore": 11,
+        "pokemonMaxHp": 11,
+        "realm": "Zapdos",
+        "species": "cobblemon:spearow",
+        "stockOperandHp": 3.0
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 850,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 8
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 952,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1054,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1120,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1240,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1350,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1512,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1674,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1792,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 1984,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1000,
+      "v2HealingMilliPlayerHpUnchanged": 2000,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.5,
+        "fieldHpBefore": 7.0,
+        "fieldLossHp": 3.5,
+        "fieldMaxHp": 7.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 3,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 3500,
+        "pokemonHpAfter": 15,
+        "pokemonHpBefore": 15,
+        "pokemonMaxHp": 15,
+        "realm": "Zapdos",
+        "species": "cobblemon:spearow",
+        "stockOperandHp": 3.5
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1062,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1189,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1316,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1250,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1400,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1550,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1687,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 1889,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2091,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2000,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2240,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2480,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1250,
+      "v2HealingMilliPlayerHpUnchanged": 2500,
+      "v2NominalBaseHits": 6
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 3.75,
+        "fieldHpBefore": 8.0,
+        "fieldLossHp": 4.25,
+        "fieldMaxHp": 8.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 6,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 4250,
+        "pokemonHpAfter": 21,
+        "pokemonHpBefore": 21,
+        "pokemonMaxHp": 21,
+        "realm": "Zapdos",
+        "species": "cobblemon:spearow",
+        "stockOperandHp": 4.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1381,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1546,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1712,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1625,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 1820,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2015,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2193,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2456,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2719,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2600,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 2912,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3224,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 2,
+      "v2BaseMilliFieldHp": 1625,
+      "v2HealingMilliPlayerHpUnchanged": 3250,
+      "v2NominalBaseHits": 5
+    },
+    {
+      "measured": {
+        "absorptionAfter": 0.0,
+        "absorptionBefore": 0.0,
+        "fieldHpAfter": 5.75,
+        "fieldHpBefore": 11.0,
+        "fieldLossHp": 5.25,
+        "fieldMaxHp": 11.0,
+        "hpEv": 0,
+        "hpIv": 15,
+        "level": 10,
+        "mockStockAttackOnly": true,
+        "nominalBMilliHp": 5250,
+        "pokemonHpAfter": 29,
+        "pokemonHpBefore": 29,
+        "pokemonMaxHp": 29,
+        "realm": "Zapdos",
+        "species": "cobblemon:spearow",
+        "stockOperandHp": 5.25
+      },
+      "sensitivity": [
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 1806,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 7
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2022,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 85,
+          "damageMilliFieldHp": 2239,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2125,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 6
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2380,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 100,
+          "damageMilliFieldHp": 2635,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 5
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 2868,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3212,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 135,
+          "damageMilliFieldHp": 3556,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3400,
+          "gearAddedBps": 0,
+          "mode": "model-only",
+          "nominalResolvedHits": 4
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 3808,
+          "gearAddedBps": 1200,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        },
+        {
+          "abilityPercentB": 160,
+          "damageMilliFieldHp": 4216,
+          "gearAddedBps": 2400,
+          "mode": "model-only",
+          "nominalResolvedHits": 3
+        }
+      ],
+      "v1NominalHits": 3,
+      "v2BaseMilliFieldHp": 2125,
+      "v2HealingMilliPlayerHpUnchanged": 4250,
+      "v2NominalBaseHits": 6
+    }
+  ],
+  "schema": "origins/corrected-field-balance-v2-review/1",
+  "selectedByDefault": false,
+  "sensitivityAllResolvedHitRange": [
+    3,
+    8
+  ],
+  "sensitivityNotes": "Model only; stock max field HP measured, not actual timed hunt. Gear maximum added BPS 1200 Power or 2400 Power+matching Spirit; no armor/immunity/crit/proc, movement or cooldown timings. Healing H remains V1 player HP curve, not sampled by monster field damage.",
+  "v1NominalBaseHitRange": [
+    2,
+    3
+  ],
+  "v2NominalBaseHitRange": [
+    5,
+    6
+  ]
+}

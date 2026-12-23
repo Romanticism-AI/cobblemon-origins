@@ -40,8 +40,16 @@ class Test(SelectedFixture):
         self.assertEqual(bridge.accept(plan,raw2,tag2,end+3),'replay')
         with self.assertRaises(ValueError):bridge.quote('reedglass',p,t,end+3)
         shared.close()
-    def test_explicit_migration_and_selected_reward(self):
-        now=self.now+1;host=Host();shared=OwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),{k:key(i+120) for i,k in enumerate(sorted(LANES))},key(150),host)
+    def test_explicit_migration_and_selected_reward(self):self._run_migration(False)
+    def test_corrected_scope_migration_owner_fence(self):self._run_migration(True)
+    def _run_migration(self,corrected):
+        now=self.now+1;host=Host()
+        if corrected:
+            import corrected_owner_fence as c
+            from selected_guardian_journal import DEPLOYMENT
+            self.j.close();self.path.unlink();self.scope.update(stage=c.WOODLAND,archive=c.GEOMETRY[c.WOODLAND]);raw=json.loads(self.approval)[1];raw['scope']=self.scope;self.approval,self.mac=sign(DEPLOYMENT,raw,key(99));self.j=self.open()
+            shared=c.CorrectedOwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),c.WOODLAND,c.GEOMETRY[c.WOODLAND],c.PACKSET,{k:key(i+120) for i,k in enumerate(sorted(c.LANES))},key(190),host)
+        else:shared=OwnerFenceJournal(self.path.parent/'owners.sqlite',native_id(self.scope['world']),native_id(self.scope['deployment']),{k:key(i+120) for i,k in enumerate(sorted(LANES))},key(150),host)
         keys={x:key(i+60) for i,x in enumerate(('old','auth','permit','receipt'))}
         prior=dict(deployment=uid(501),world=uid(502),archive=GEOMETRY,stage=STAGE,packset=OLD_PACKSET,policy=POLICY)
         approval,tag=sign(APPROVAL,dict(prior=prior,next=self.scope,keys={k:digest(v) for k,v in keys.items()},lane=digest(shared.keys['DUNGEON_REWARD']),issued=now,expires=now+500,review='explicit-selected-same-file-profile-scope-migration',installationProofSha='e'*64),key(68))
@@ -51,7 +59,7 @@ class Test(SelectedFixture):
         o,ot=sign(OLD,old,keys['old']);a,at=sign(AUTH,auth,keys['auth'])
         with self.assertRaises(ValueError):helper.quote(*sign(OLD,dict(old,xp=15,characterLevel=6),keys['old']),a,at,uid(60000),now)
         raw,tag=helper.quote(o,ot,a,at,uid(60000),now);v=json.loads(raw)[1]
-        plan=Plan(shared.world,shared.deployment,native_id(uid(1)),native_id(uid(2)),native_id(uid(60000)),'DUNGEON_REWARD',1,now,now+80,digest(raw))
+        plan=helper.Plan(*((c.WOODLAND,c.GEOMETRY[c.WOODLAND],c.PACKSET) if corrected else ()),shared.world,shared.deployment,native_id(uid(1)),native_id(uid(2)),native_id(uid(60000)),'DUNGEON_REWARD',1,now,now+80,digest(raw))
         helper.prepare(plan,o,ot,a,at,raw,tag,now);helper.dispatch(plan,now+1)
         receipt=dict(scope=self.scope,actor=uid(1),session=uid(2),nonce=plan.nonce,permitSha=plan.intent,oldProfileSha='a'*64,nativeFileSha='d'*64,afterProfileSha='e'*64,xp=3,level=3,role=2,profileRevision=6,milestones=0,observed=now+2)
         r,t=sign(SAVED,receipt,keys['receipt']);self.assertEqual(helper.accept(plan,r,t,now+2),'settled')

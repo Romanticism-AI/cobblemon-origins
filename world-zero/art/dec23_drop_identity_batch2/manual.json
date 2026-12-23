@@ -1,0 +1,271 @@
+{
+  "schema": "origins/dec23-drop-identity-batch2-manual/1",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F030",
+      "id": "origins:drop_f030_cloudglass_needle",
+      "name": "Cloudglass Needle",
+      "reason": "Faceted translucent icy needle, split aperture in wide tail and taper to one glinting point.",
+      "palette": {
+        "d": "334c68",
+        "L": "edffff",
+        "M": "c0e4ed",
+        "m": "80b7da",
+        "s": "4d84af",
+        "S": "345c93"
+      },
+      "rows": [
+        "................",
+        ".............d..",
+        "............dLd.",
+        "...........dLMd.",
+        "..........dLMd..",
+        ".........dLMmd..",
+        "........dLMmd...",
+        ".......dLMmd....",
+        "......dLMmd.....",
+        ".....dLMmd......",
+        "....dLMmsd......",
+        "...dLM..sd......",
+        "..dLM...sd......",
+        ".dLMMmssd.......",
+        ".dmmsssdd.......",
+        "................"
+      ]
+    },
+    {
+      "family": "F048",
+      "id": "origins:drop_f048_coiled_fleece",
+      "name": "Coiled Fleece",
+      "reason": "Irregular tuft with visibly coiled wool strands and curled lower tail; not flat felt.",
+      "palette": {
+        "d": "62574d",
+        "L": "fff8d9",
+        "M": "e9dfbd",
+        "m": "ccbb99",
+        "s": "a79778",
+        "S": "8b7a67"
+      },
+      "rows": [
+        "................",
+        "....ddd...dd....",
+        "..ddLLMddLMd....",
+        ".dLLLLMMLMmd....",
+        ".dLLMMMMLMmsd...",
+        ".dLMMssMMMmsd...",
+        "..dLMsLMMmMmsd..",
+        "..dLMsLLMmMmsd..",
+        "..dLMssMmmmsd...",
+        "...dMMmmmmssd...",
+        "...dMmsmsssd....",
+        "....dMmmmdd.....",
+        "......dMmsd.....",
+        ".......dMmd.....",
+        "........dd......",
+        "................"
+      ]
+    },
+    {
+      "family": "F049",
+      "id": "origins:drop_f049_night_pollen",
+      "name": "Night Pollen",
+      "reason": "Dust bank with grain clusters and pale moonlit speckles across a low organic mound.",
+      "palette": {
+        "d": "344453",
+        "L": "dae9bd",
+        "M": "b2cda1",
+        "m": "7f9f8b",
+        "s": "506e77",
+        "S": "46566c"
+      },
+      "rows": [
+        "................",
+        "........dd......",
+        ".......dLd......",
+        "......dLMd..dd..",
+        ".....dMmd.dLMd..",
+        "....ddMmmmLMMd..",
+        "..ddLMmMmsMmd...",
+        ".dLLMmsMMmmmd...",
+        ".dMMmLMmLmsmd...",
+        ".dMsMmmmmMmsd...",
+        "..dmmmssmsssd...",
+        "...dddsssssdd...",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F054",
+      "id": "origins:drop_f054_shear_serration",
+      "name": "Shear Serration",
+      "reason": "Rigid chitin saw edge three wide, angular serrations and straight pale beveled spine.",
+      "palette": {
+        "d": "354b3b",
+        "L": "e9eebc",
+        "M": "bfd38b",
+        "m": "89a957",
+        "s": "577846",
+        "S": "3c5c43"
+      },
+      "rows": [
+        "................",
+        ".......ddddddd..",
+        "....dddLLLMMmd..",
+        "..ddLLLMMMmmmd..",
+        ".dLLMMMmmmmmd...",
+        ".dMMmMMmmMmsd...",
+        ".dMMMd.MMd.MMd..",
+        "..dMmd.dMd.dMd..",
+        "...dMdd.dmd.dm..",
+        "....dd...dd..dd.",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F056",
+      "id": "origins:drop_f056_conductive_tuft",
+      "name": "Conductive Tuft",
+      "reason": "Forked midnight-blue Shinx fur with a bright yellow central charged strand and two blue frayed tips.",
+      "palette": {
+        "d": "263b59",
+        "L": "fff6b0",
+        "M": "efc54f",
+        "m": "b9953c",
+        "B": "93d9e9",
+        "b": "54a6c9",
+        "s": "3b688e",
+        "S": "314e77"
+      },
+      "rows": [
+        "................",
+        "........ddd.....",
+        ".......dLMd.....",
+        "....dd..dLMd....",
+        "...dBbdLMmd.....",
+        "..dBBbdLMmd.dd..",
+        "..dBbsdMMmd.Bbd.",
+        "..dbbsMMmmdBbd..",
+        "...dBsMMmssBbd..",
+        "...dbsMMmssbsd..",
+        "....dssMmbsssd..",
+        ".....dssbsssdd..",
+        "......dssssdd...",
+        ".......dddd.....",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F073",
+      "id": "origins:drop_f073_scentglass_lens",
+      "name": "Scentglass Lens",
+      "reason": "Oblique amber optical lens, distinct copper rim, specular light on glass and shaped mounting lip.",
+      "palette": {
+        "d": "493a3b",
+        "L": "e6ddae",
+        "M": "bc965f",
+        "m": "996d51",
+        "s": "735353",
+        "S": "55454d",
+        "B": "e1f5e6",
+        "b": "9fcfc2",
+        "g": "739d9a",
+        "G": "537d83"
+      },
+      "rows": [
+        "................",
+        ".......ddd......",
+        "....dddLMMdd....",
+        "...dLMbbgMmmd...",
+        "..dLMbBBbgMmd...",
+        "..dLMbBbbgMmsd..",
+        ".dLMbbgGGMMmsd..",
+        ".dLMbggGGMMmsd..",
+        "..dLMggGMMmsdd..",
+        "..dLMmMMMmsd....",
+        "...dMmmmmsssdd..",
+        "....dddSSddd....",
+        "....dMmsd.......",
+        ".....ddd........",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F086",
+      "id": "origins:drop_f086_counterglow_wick",
+      "name": "Counterglow Wick",
+      "reason": "Short dark wax column with red ember crater, single curved blue inner flame and amber outer tongue.",
+      "palette": {
+        "d": "392f42",
+        "L": "fff0ac",
+        "M": "f5b65c",
+        "m": "cc754f",
+        "r": "a94e52",
+        "B": "a3e5e0",
+        "b": "66a4b2",
+        "s": "735568",
+        "S": "514153"
+      },
+      "rows": [
+        "................",
+        ".........d......",
+        "........dMd.....",
+        ".......dLMd.....",
+        "......dLMMd.....",
+        "......dLMmd.....",
+        ".....dLMrmd.....",
+        ".....dMBBmd.....",
+        ".....dMbBmd.....",
+        "....ddrmmmdd....",
+        "....dLrSsrmd....",
+        "....dsrsssmd....",
+        "....dssSsSsd....",
+        "....dssSSSsd....",
+        ".....dddddd.....",
+        "................"
+      ]
+    },
+    {
+      "family": "F090",
+      "id": "origins:drop_f090_boreweight",
+      "name": "Boreweight",
+      "reason": "Chunky solid plumb bob with small hollow suspension eye and sharply faceted lower point.",
+      "palette": {
+        "d": "473a31",
+        "L": "e4d5a5",
+        "M": "bc9c68",
+        "m": "93764f",
+        "s": "6d5846",
+        "S": "56463c"
+      },
+      "rows": [
+        "................",
+        "......dddd......",
+        ".....dL..Md.....",
+        ".....dM..md.....",
+        "......dMmd......",
+        "....dddLMddd....",
+        "...dLLLMMmmd....",
+        "...dLMMMmmmd....",
+        "...dLMMsmmmd....",
+        "...dMMMsmmmd....",
+        "....dMMsmmmd....",
+        ".....dMmsmmd....",
+        "......dmssmd....",
+        ".......dsmd.....",
+        "........dd......",
+        "................"
+      ]
+    }
+  ]
+}

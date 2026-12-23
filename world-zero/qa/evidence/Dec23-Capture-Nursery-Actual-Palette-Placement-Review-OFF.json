@@ -1,0 +1,1722 @@
+{
+  "actualCropRegistryAndOutlineValidated": true,
+  "actualGameTestReceiptSha256": "f5669a3c4983093d7a9da06f0e5f636579671b4275007723f3f2f5a9a9b256af",
+  "actualGameTestXmlSha256": "39a939aea464af4fd07f12427de0fc40529f4f557805581617465a88ee765407",
+  "actualNativePlacementAtTheseCoordinates": false,
+  "base": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "currentNativeHosts": {
+    "airApricornSurveyHosts": 12,
+    "alreadyAuthoredCopper": 3
+  },
+  "dryRoutes": {
+    "Articuno": {
+      "ascents": 27,
+      "descents": 27,
+      "dryRoundTripEdges": 240,
+      "oldStances": 121
+    },
+    "Moltres": {
+      "ascents": 26,
+      "descents": 26,
+      "dryRoundTripEdges": 240,
+      "oldStances": 121
+    },
+    "Zapdos": {
+      "ascents": 25,
+      "descents": 25,
+      "dryRoundTripEdges": 240,
+      "oldStances": 121
+    }
+  },
+  "existingProtectedCoordinates": 199,
+  "gameTestSourceSha256": "f2c9a2628718e53e47fb597b2f6e17e7953a203fec51a11186ce64823fe75ab3",
+  "guardFeasibility": "DENIAL_HOOK_POINTS_REVIEW_ONLY; no protected-world GameTest or installed protection",
+  "guardStates": 199,
+  "missingLocalSourceGuardCoordinates": [],
+  "noSurrogateReplacementNeededOnPinnedBase": true,
+  "nodes": [
+    {
+      "actualRayAir": [
+        [
+          -1241,
+          117,
+          -502
+        ]
+      ],
+      "id": "articuno_apricorn_1",
+      "modelAim": [
+        -1240.5,
+        117.375,
+        -502.8125
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -1241,
+            116,
+            -504
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1241,
+            117,
+            -504
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1241,
+            118,
+            -504
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1240,
+            118,
+            -504
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "north"
+            }
+          },
+          "at": [
+            -1241,
+            117,
+            -503
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "rootGround": {
+        "at": [
+          -1241,
+          115,
+          -504
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -1241,
+        116,
+        -502
+      ],
+      "support": [
+        -1241,
+        117,
+        -504
+      ],
+      "target": [
+        -1241,
+        117,
+        -503
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -1255,
+          113,
+          -501
+        ],
+        [
+          -1255,
+          113,
+          -500
+        ]
+      ],
+      "id": "articuno_apricorn_2",
+      "modelAim": [
+        -1254.5,
+        114.375,
+        -499.1875
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -1255,
+            113,
+            -499
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1255,
+            114,
+            -499
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1255,
+            115,
+            -499
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1256,
+            115,
+            -499
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "south"
+            }
+          },
+          "at": [
+            -1255,
+            114,
+            -500
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "rootGround": {
+        "at": [
+          -1255,
+          112,
+          -499
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -1255,
+        112,
+        -501
+      ],
+      "support": [
+        -1255,
+        114,
+        -499
+      ],
+      "target": [
+        -1255,
+        114,
+        -500
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -1263,
+          111,
+          -495
+        ],
+        [
+          -1263,
+          111,
+          -494
+        ]
+      ],
+      "id": "articuno_apricorn_3",
+      "modelAim": [
+        -1262.5,
+        112.375,
+        -493.1875
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -1263,
+            111,
+            -493
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1263,
+            112,
+            -493
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1263,
+            113,
+            -493
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1264,
+            113,
+            -493
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "south"
+            }
+          },
+          "at": [
+            -1263,
+            112,
+            -494
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "rootGround": {
+        "at": [
+          -1263,
+          110,
+          -493
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -1263,
+        110,
+        -495
+      ],
+      "support": [
+        -1263,
+        112,
+        -493
+      ],
+      "target": [
+        -1263,
+        112,
+        -494
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -1265,
+          111,
+          -483
+        ]
+      ],
+      "id": "articuno_apricorn_4",
+      "modelAim": [
+        -1265.8125,
+        111.375,
+        -482.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -1267,
+            110,
+            -483
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1267,
+            111,
+            -483
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1267,
+            112,
+            -483
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -1267,
+            112,
+            -484
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "west"
+            }
+          },
+          "at": [
+            -1266,
+            111,
+            -483
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Articuno",
+      "rootGround": {
+        "at": [
+          -1267,
+          109,
+          -483
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -1265,
+        110,
+        -483
+      ],
+      "support": [
+        -1267,
+        111,
+        -483
+      ],
+      "target": [
+        -1266,
+        111,
+        -483
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -1264,
+          112,
+          -473
+        ],
+        [
+          -1263,
+          112,
+          -473
+        ]
+      ],
+      "id": "articuno_copper_wash",
+      "modelAim": [
+        -1263.5,
+        111.5,
+        -472.5
+      ],
+      "place": [],
+      "realm": "Articuno",
+      "stance": [
+        -1263,
+        111,
+        -473
+      ],
+      "support": null,
+      "target": [
+        -1264,
+        111,
+        -473
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          694,
+          76,
+          333
+        ]
+      ],
+      "id": "zapdos_apricorn_1",
+      "modelAim": [
+        694.5,
+        76.375,
+        334.8125
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            694,
+            75,
+            335
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            694,
+            76,
+            335
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            694,
+            77,
+            335
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            693,
+            77,
+            335
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "south"
+            }
+          },
+          "at": [
+            694,
+            76,
+            334
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "rootGround": {
+        "at": [
+          694,
+          74,
+          335
+        ],
+        "state": "minecraft:dirt"
+      },
+      "stance": [
+        694,
+        75,
+        333
+      ],
+      "support": [
+        694,
+        76,
+        335
+      ],
+      "target": [
+        694,
+        76,
+        334
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          699,
+          75,
+          342
+        ]
+      ],
+      "id": "zapdos_apricorn_2",
+      "modelAim": [
+        698.5,
+        75.375,
+        342.1875
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            698,
+            74,
+            341
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            698,
+            75,
+            341
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            697,
+            75,
+            341
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            698,
+            76,
+            341
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "north"
+            }
+          },
+          "at": [
+            698,
+            75,
+            342
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "rootGround": {
+        "at": [
+          698,
+          73,
+          341
+        ],
+        "state": "minecraft:dirt"
+      },
+      "stance": [
+        699,
+        74,
+        342
+      ],
+      "support": [
+        698,
+        75,
+        341
+      ],
+      "target": [
+        698,
+        75,
+        342
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          706,
+          75,
+          350
+        ]
+      ],
+      "id": "zapdos_apricorn_3",
+      "modelAim": [
+        707.5,
+        75.375,
+        350.8125
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            707,
+            74,
+            351
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            707,
+            75,
+            351
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            707,
+            76,
+            351
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            708,
+            75,
+            351
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "south"
+            }
+          },
+          "at": [
+            707,
+            75,
+            350
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "rootGround": {
+        "at": [
+          707,
+          73,
+          351
+        ],
+        "state": "minecraft:dirt"
+      },
+      "stance": [
+        706,
+        74,
+        350
+      ],
+      "support": [
+        707,
+        75,
+        351
+      ],
+      "target": [
+        707,
+        75,
+        350
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          706,
+          78,
+          364
+        ]
+      ],
+      "id": "zapdos_apricorn_4",
+      "modelAim": [
+        707.8125,
+        78.375,
+        364.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            708,
+            77,
+            364
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            708,
+            78,
+            364
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            708,
+            78,
+            363
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            708,
+            79,
+            364
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            708,
+            79,
+            365
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "east"
+            }
+          },
+          "at": [
+            707,
+            78,
+            364
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Zapdos",
+      "rootGround": {
+        "at": [
+          708,
+          76,
+          364
+        ],
+        "state": "minecraft:dirt"
+      },
+      "stance": [
+        706,
+        77,
+        364
+      ],
+      "support": [
+        708,
+        78,
+        364
+      ],
+      "target": [
+        707,
+        78,
+        364
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          705,
+          83,
+          376
+        ],
+        [
+          706,
+          83,
+          376
+        ]
+      ],
+      "id": "zapdos_copper_wash",
+      "modelAim": [
+        705.5,
+        82.5,
+        376.5
+      ],
+      "place": [],
+      "realm": "Zapdos",
+      "stance": [
+        706,
+        82,
+        376
+      ],
+      "support": null,
+      "target": [
+        705,
+        82,
+        376
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -895,
+          99,
+          615
+        ]
+      ],
+      "id": "moltres_apricorn_1",
+      "modelAim": [
+        -895.8125,
+        99.375,
+        615.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -897,
+            98,
+            615
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -897,
+            99,
+            615
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -897,
+            100,
+            615
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -897,
+            100,
+            616
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "west"
+            }
+          },
+          "at": [
+            -896,
+            99,
+            615
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "rootGround": {
+        "at": [
+          -897,
+          97,
+          615
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -895,
+        98,
+        615
+      ],
+      "support": [
+        -897,
+        99,
+        615
+      ],
+      "target": [
+        -896,
+        99,
+        615
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -877,
+          99,
+          609
+        ]
+      ],
+      "id": "moltres_apricorn_2",
+      "modelAim": [
+        -876.1875,
+        99.375,
+        608.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -876,
+            98,
+            608
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -876,
+            99,
+            608
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -876,
+            100,
+            608
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -876,
+            100,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "east"
+            }
+          },
+          "at": [
+            -877,
+            99,
+            608
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "rootGround": {
+        "at": [
+          -876,
+          97,
+          608
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -877,
+        98,
+        609
+      ],
+      "support": [
+        -876,
+        99,
+        608
+      ],
+      "target": [
+        -877,
+        99,
+        608
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -865,
+          103,
+          608
+        ]
+      ],
+      "id": "moltres_apricorn_3",
+      "modelAim": [
+        -864.1875,
+        103.375,
+        607.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -864,
+            102,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -864,
+            103,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -864,
+            104,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -864,
+            104,
+            606
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "east"
+            }
+          },
+          "at": [
+            -865,
+            103,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "rootGround": {
+        "at": [
+          -864,
+          101,
+          607
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -865,
+        102,
+        608
+      ],
+      "support": [
+        -864,
+        103,
+        607
+      ],
+      "target": [
+        -865,
+        103,
+        607
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -855,
+          102,
+          606
+        ]
+      ],
+      "id": "moltres_apricorn_4",
+      "modelAim": [
+        -855.8125,
+        102.375,
+        606.5
+      ],
+      "place": [
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_log",
+            "Properties": {
+              "axis": "y"
+            }
+          },
+          "at": [
+            -857,
+            101,
+            606
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "1",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -857,
+            102,
+            606
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "2",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -857,
+            103,
+            606
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:apricorn_leaves",
+            "Properties": {
+              "distance": "3",
+              "persistent": "true",
+              "waterlogged": "false"
+            }
+          },
+          "at": [
+            -857,
+            103,
+            607
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        },
+        {
+          "after": {
+            "Name": "cobblemon:red_apricorn",
+            "Properties": {
+              "age": "3",
+              "facing": "west"
+            }
+          },
+          "at": [
+            -856,
+            102,
+            606
+          ],
+          "before": {
+            "Name": "minecraft:air"
+          }
+        }
+      ],
+      "realm": "Moltres",
+      "rootGround": {
+        "at": [
+          -857,
+          100,
+          606
+        ],
+        "state": "minecraft:podzol"
+      },
+      "stance": [
+        -855,
+        101,
+        606
+      ],
+      "support": [
+        -857,
+        102,
+        606
+      ],
+      "target": [
+        -856,
+        102,
+        606
+      ]
+    },
+    {
+      "actualRayAir": [
+        [
+          -856,
+          95,
+          594
+        ],
+        [
+          -855,
+          95,
+          594
+        ]
+      ],
+      "id": "moltres_copper_wash",
+      "modelAim": [
+        -855.5,
+        94.5,
+        594.5
+      ],
+      "place": [],
+      "realm": "Moltres",
+      "stance": [
+        -855,
+        94,
+        594
+      ],
+      "support": null,
+      "target": [
+        -856,
+        94,
+        594
+      ]
+    }
+  ],
+  "oldOccupiedChanges": 0,
+  "ordinaryStockHarvestAndSupportRuptureObserved": true,
+  "physicalArchiveWritten": false,
+  "priorGroundworks": "ce3a76341728f36e51ba210b7c971fae1d8ccda7bd0b631513673617cd6a7e83",
+  "priorPalette": "1631f0a748fbc5850a34d10c00852b57184d55f5f925593d4336e0ec0f9bb16c",
+  "releasedCobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "resourceCreditsAuthorized": false,
+  "reviewedModStateAdditions": {
+    "cobblemon:apricorn_leaves": 37,
+    "cobblemon:apricorn_log": 12,
+    "cobblemon:red_apricorn": 12
+  },
+  "routeEnvelopeCells": 1452,
+  "routeOrAimOverlap": 0,
+  "runtimeActivated": false,
+  "schema": "origins/dec23-corrected-woodland-native-capture-nursery-install-review/1",
+  "sourceJavaPlacementSha256": "6b8fd1d66e9833f96a242f29df20010fcbea6a4a53464b4ff579c0009f2a3aae",
+  "sourceJavaProtectionSha256": "0208a3d78d433b031b9a37ce6302b53c5549a3052b8935501f01f501d80aba95",
+  "stage33AuthorityRepinned": false,
+  "survey": "257120c982a366fd5a751040c48275921af54be6af2b271afc8e82544ad50129"
+}

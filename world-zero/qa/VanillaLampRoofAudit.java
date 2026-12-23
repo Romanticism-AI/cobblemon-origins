@@ -77,7 +77,9 @@ public static void main(String[] args) throws Exception {
         for(int[] row:marsh)for(int x=row[1];x<=row[2];x++)expectedWater.add(x+",67,"+row[0]);
         for(int z=555;z<=559;z++)for(int x=923;x<=927;x++)expectedWater.add(x+",66,"+z);
         if(expectedWater.size()!=115)throw new IllegalStateException("Wrong marsh source scope");
-        boolean full=args.length==2&&args[1].equals("full");
+        boolean sedge=args.length==3&&args[1].equals("full")&&args[2].equals("reedlock-sedge");
+        boolean full=(args.length==2&&args[1].equals("full"))||sedge;
+        if(args.length>2&&!sedge)throw new IllegalStateException("unknown native water review scope");
         if(full){
             int[][] rimewood={{-1531,-1673,-1669},{-1530,-1675,-1667},{-1529,-1675,-1666},
                               {-1528,-1675,-1666},{-1527,-1675,-1666},{-1526,-1674,-1668},{-1525,-1672,-1670}};
@@ -97,6 +99,11 @@ public static void main(String[] args) throws Exception {
         int[][] late0={{-4,-1,1},{-3,-2,2},{-2,-3,2},{-1,-3,3},{0,-3,3},{1,-2,3},{2,-2,2},{3,-1,1}};addPool(expectedWater,late0,-1300,103,-465,false);
  int[][] late1={{-3,-1,1},{-2,-2,1},{-1,-3,2},{0,-2,3},{1,-1,2},{2,0,2},{3,1,1}};addPool(expectedWater,late1,-1791,94,-1130,false);
  int[][] late2={{-3,-1,1},{-2,-2,2},{-1,-3,3},{0,-3,3},{1,-3,2},{2,-2,2},{3,-1,1}};addPool(expectedWater,late2,-1457,129,-1927,false); expectedWater.add("-1457,127,-1927");if(expectedWater.size()!=2127)throw new IllegalStateException("wrong complete exact habitat source scope");
+        if(sedge){
+            int[][] reedlock={{-5,-1,2},{-4,-3,4},{-3,-4,5},{-2,-5,5},{-1,-5,6},{0,-6,6},{1,-6,5},{2,-5,5},{3,-4,4},{4,-3,3},{5,-1,1}};
+            addPool(expectedWater,reedlock,1281,64,469,false);
+            if(expectedWater.size()!=2283)throw new IllegalStateException("wrong exact Reedlock Sedge source scope");
+        }
         var expectedLogs=new java.util.HashMap<String,String>();
         for(int x=914;x<=917;x++)expectedLogs.put(x+",69,553","Block{minecraft:spruce_log}[axis=x]");
         for(int x=-2350;x<=-2346;x++)expectedLogs.put(x+",168,-1490","Block{minecraft:spruce_log}[axis=x]");

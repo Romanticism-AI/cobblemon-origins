@@ -32,7 +32,7 @@ def clip(archive,x,z,radius=42):
             if '_log' in m and axis in ('x','z'):m+='[axis='+axis+']'
             if m=='water' or m in FLORA or not s.get('Properties') or '_log' in m or '_leaves' in m or m in ('grass_block','podzol'):out[X,y,Z]=m
     return B,out
-def draw(archive,client,out,kind,name,feet,aim,radius=42,lens=23):
+def draw(archive,client,out,kind,name,feet,aim,radius=42,lens=23,allow_sea_lantern_frame=False,static_water_review=False):
     x,y,z=feet;X,Z=(aim[0]+x)//2,(aim[2]+z)//2;BOX,cells=clip(archive,X,Z,radius)
     assert (x,y-1,z) in cells and cells.get((x,y,z)) in (None,*FLORA) and cells.get((x,y+1,z)) in (None,*FLORA),'actual eye no longer dry'
     bpy.ops.wm.read_factory_settings(use_empty=True);mesh.BOX=BOX;mesh.CENTER=(x,y-1,z)
@@ -44,13 +44,23 @@ def draw(archive,client,out,kind,name,feet,aim,radius=42,lens=23):
     stock.TOP['podzol']=('podzol_side','podzol_top','dirt')
     for m in ('oak_log','birch_log','acacia_log'):stock.TOP[m]=(m,m+'_top',m+'_top')
     mesh.PALETTE.update({m:(.5,.5,.5) for m in stock.DIRECT|stock.TOP.keys()|{v.removeprefix('minecraft:') for v in MACRO_VISTA_LOG_KEYS}})
-    ref=AxisStock(client);facets=mesh.create_mesh({p:v for p,v in cells.items() if v not in FLORA|{'water'}},ref);plants=plant_mesh(cells,client)
+    ref=AxisStock(client,allow_sea_lantern_frame);facets=mesh.create_mesh({p:v for p,v in cells.items() if v not in FLORA|{'water'}},ref);plants=plant_mesh(cells,client)
+    water=None
+    if static_water_review:
+        wet={p for p,v in cells.items() if v=='water'}
+        if wet:
+            from render_windfold_stilltarn_eyes import water_mesh
+            water={'actualStaticSourceColumns':len({p[::2] for p in wet}),'actualSourceCells':len(wet),
+                   'stockWaterTextureSha256':water_mesh(wet,client),'firstStaticFrameOnly':True}
     scene=bpy.context.scene;scene.render.engine='CYCLES';scene.cycles.samples=14;scene.cycles.use_denoising=False;scene.render.threads_mode='FIXED';scene.render.threads=3;scene.render.resolution_x=900;scene.render.resolution_y=540;scene.render.resolution_percentage=100
     scene.world=bpy.data.worlds.new('Offline daylight');scene.world.use_nodes=True;bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.56,.68,.79,1);bg.inputs[1].default_value=.9
     sun=bpy.data.lights.new('Side daylight','SUN');sun.energy=2.5;sun.angle=radians(8);light=bpy.data.objects.new(sun.name,sun);bpy.context.collection.objects.link(light);light.location=mesh.xyz((x+24,y+70,z+15));mesh.aim(light,mesh.xyz((x,y,z)))
     c=bpy.data.cameras.new('Actual native eye');c.lens=lens;cam=bpy.data.objects.new(c.name,c);bpy.context.collection.objects.link(cam);scene.camera=cam;cam.location=mesh.xyz((x+.5,y+1.62,z+.5));mesh.aim(cam,mesh.xyz(aim));scene.view_settings.exposure=.55
     file=out/(name.lower().replace(' ','-')+'-'+kind+'.png');scene.render.filepath=str(file.resolve());bpy.ops.render.render(write_still=True)
-    return {'sha256':h(file),'archive':h(archive),'actualFeet':feet,'aim':aim,'actualNativeFaces':sum(facets.values()),'textures':ref.texture_hashes|plants}
+    result={'sha256':h(file),'archive':h(archive),'actualFeet':feet,'aim':aim,'actualNativeFaces':sum(facets.values()),'textures':ref.texture_hashes|plants}
+    if ref.preview_animated_frames:result['previewAnimatedStockTextureFrames']=ref.preview_animated_frames
+    if static_water_review:result['staticWaterReview']=water
+    return result
 def main(before,after,client,out):
     assert (h(before),h(after),h(client))==(OLD,NEW,CLIENT)
     out.mkdir();r={'schema':'origins/main-route-rock-relief-stock-eyes/1','images':{},'nativeClient':False,'visualApproval':False}

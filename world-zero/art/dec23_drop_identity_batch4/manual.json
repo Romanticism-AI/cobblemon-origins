@@ -1,0 +1,328 @@
+{
+  "schema": "origins/dec23-drop-identity-batch4-manual/1",
+  "unbound": true,
+  "studies": [
+    {
+      "family": "F082/F083",
+      "id": "origins:drop_shared_dune_fiber",
+      "name": "Dune Fiber",
+      "reason": "Dry sandy roots in three forked straw ends, gathered into a low golden knot.",
+      "palette": {
+        "d": "594b36",
+        "L": "f2ddb0",
+        "M": "d6b977",
+        "m": "ba9358",
+        "s": "8c714b",
+        "S": "6c593d"
+      },
+      "rows": [
+        "................",
+        "...dd..dd...ddd.",
+        "..dLMd.dM.dLMd..",
+        "..dLM..dM.dMmd..",
+        "..dLM..dM.dMmd..",
+        "...dLM.dM.dMmd..",
+        "...dLM.dM.dMmd..",
+        "....dLMddMmd....",
+        "....dLMMmmsd....",
+        "....dMMmmsd.....",
+        ".....dMMmsd.....",
+        ".....dMmsd......",
+        "......dMmd......",
+        "......ddd.......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F080/F084/F086",
+      "id": "origins:drop_shared_heat_treated_fiber",
+      "name": "Heat-Treated Fiber",
+      "reason": "Soot-dark twisted strands with warm ember seams and two scalloped curls at the base.",
+      "palette": {
+        "d": "392c32",
+        "L": "f5bb79",
+        "M": "d37a4d",
+        "m": "79504a",
+        "s": "514048",
+        "S": "46343d",
+        "R": "f08b4d"
+      },
+      "rows": [
+        "................",
+        "..........ddd...",
+        ".........dLmd...",
+        "........dLMmd...",
+        ".......dLMmsd...",
+        "......dLMmsd....",
+        ".....dLMmsd.....",
+        "....dLMmssdd....",
+        "...dLMm..smd....",
+        "..dLMm...smd....",
+        "..dMMm...smd....",
+        "...dMmsd.smd....",
+        "....dMMmddMmd...",
+        ".....dmmssMmsd..",
+        "......ddddddd...",
+        "................"
+      ]
+    },
+    {
+      "family": "F033",
+      "id": "origins:drop_f033_magnetite_scale",
+      "name": "Magnetite Scale",
+      "reason": "Chipped hard blue steel plate with two polished ribs, dark oxide fracture and edge rivulet.",
+      "palette": {
+        "d": "303b4e",
+        "L": "d7e0dd",
+        "M": "9faeb7",
+        "m": "778d9f",
+        "s": "566a80",
+        "S": "42536c"
+      },
+      "rows": [
+        "................",
+        ".......dddd.....",
+        "....dddLLMdd....",
+        "...dLLLMMmmd....",
+        "..dLLMmMMmsd....",
+        ".dLMmLMmsmsd....",
+        ".dLMmMMmsmsd....",
+        ".dMMmLMmsmsd....",
+        "..dMMmMMmsmd....",
+        "..dMMmMmsmsd....",
+        "...dmmMMmssdd...",
+        "....dmmssssdd...",
+        ".....dddSSddd...",
+        ".......ddd......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F069",
+      "id": "origins:drop_f069_keystone_nodule",
+      "name": "Keystone Nodule",
+      "reason": "Trapezoidal Dwebble socket stone with a strong ridge and carved stepped side notch.",
+      "palette": {
+        "d": "4f4b44",
+        "L": "ddd4ae",
+        "M": "bdb292",
+        "m": "9b947d",
+        "s": "797365",
+        "S": "5a594f"
+      },
+      "rows": [
+        "................",
+        ".....ddddddd....",
+        "...ddLLLMMmmd...",
+        "..dLLLMMmmsd....",
+        "..dLLMmmMmsd....",
+        "..dLMmmMMmsd....",
+        ".dLMMmmMMmsd....",
+        ".dMMmmsMMmsd....",
+        ".dMMmsd.Mmsd....",
+        ".dMMmsd.MMmd....",
+        "..dMMmdddMmd....",
+        "...dMMmmMmsd....",
+        "....dddssssdd...",
+        "......dddd......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F069",
+      "id": "origins:drop_f069_scree_chip",
+      "name": "Scree Chip",
+      "reason": "Thin angular layered flake of sandstone with pale upper plane and dark broken underside.",
+      "palette": {
+        "d": "5a5243",
+        "L": "e8d8ae",
+        "M": "c5b58a",
+        "m": "9f8d6b",
+        "s": "7d6f58",
+        "S": "5b5247"
+      },
+      "rows": [
+        "................",
+        ".........ddd....",
+        ".......ddLLmd...",
+        ".....ddLLMmd....",
+        "...ddLLMMmmd....",
+        "..dLLMMMmmsd....",
+        ".dLMMMMmmsd.....",
+        ".dMMmmmmsd......",
+        "..dmmmsssd......",
+        "...dmsddd.......",
+        "....ddd.........",
+        "................",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F001/F081/F089",
+      "id": "origins:drop_shared_rock_fragment",
+      "name": "Rock Fragment",
+      "reason": "Ragged slate rock fragment with three planar facets, irregular silhouette and low dark edge.",
+      "palette": {
+        "d": "42464a",
+        "L": "c7cdc9",
+        "M": "9ca5a4",
+        "m": "7b8688",
+        "s": "5d666c",
+        "S": "4c545b"
+      },
+      "rows": [
+        "................",
+        ".......dddd.....",
+        "....dddLLMdd....",
+        "..ddLLMMmd......",
+        ".dLLMMMmmdd.....",
+        ".dLMMMMmmMmd....",
+        "..dMMmMMmsMmsd..",
+        "..dMMmMmsMmsd...",
+        ".dMMmmsMmsd.....",
+        "..dMmmmmsmsd....",
+        "...dmmsssssdd...",
+        ".....dssssdd....",
+        "......dddd......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F085/F090",
+      "id": "origins:drop_shared_grainstone",
+      "name": "Grainstone",
+      "reason": "Layered ochre sediment chip, distinctive parallel bands on flat broad upper plane.",
+      "palette": {
+        "d": "594b38",
+        "L": "ead49a",
+        "M": "cab079",
+        "m": "a78a5a",
+        "s": "8d7149",
+        "S": "69583e"
+      },
+      "rows": [
+        "................",
+        "......ddddd.....",
+        "...dddLLLMdd....",
+        "..dLLLMMmmd.....",
+        ".dLMMMMmmmd.....",
+        ".dMmmmmMMsdd....",
+        ".dMMMLMMmsmd....",
+        ".dMmmmmmsMsd....",
+        "..dMMMMmsMmsd...",
+        "..dMmmmmmsmd....",
+        "...dmmmmssdd....",
+        "....dsssssdd....",
+        "......dddd......",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F076",
+      "id": "origins:drop_f076_scree_meal",
+      "name": "Scree Meal",
+      "reason": "Low rough mound of crushed pale grit with visible chunky grains rather than one round nugget.",
+      "palette": {
+        "d": "5a4e38",
+        "L": "ebd8a0",
+        "M": "cfb780",
+        "m": "a88d5d",
+        "s": "896e49",
+        "S": "67533c"
+      },
+      "rows": [
+        "................",
+        ".......dd.......",
+        "......dLLd......",
+        "....ddLMmd..dd..",
+        "..ddLMmMd.dLMd..",
+        ".dLLMmmMLMMmd...",
+        ".dMMmLMMmMmsd...",
+        ".dLMmMMsMMLmd...",
+        "..dMMmLMMmmsd...",
+        "..dmmmMMmsssd...",
+        "...dddssssdd....",
+        ".....dddddd.....",
+        "................",
+        "................",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F073",
+      "id": "origins:drop_f073_warm_fur",
+      "name": "Warm Fur",
+      "reason": "Growlithe torn shaggy orange pelt with an exposed dark stripe and three ragged soft fringes.",
+      "palette": {
+        "d": "583d32",
+        "L": "ffe6ad",
+        "M": "e9af6d",
+        "m": "c88650",
+        "s": "9a5f45",
+        "S": "6f4b3c",
+        "B": "5b504b"
+      },
+      "rows": [
+        "................",
+        "...ddd...ddd....",
+        "..dLLMdddLMmd...",
+        ".dLLMMMLMMmd....",
+        ".dLMMmsMMmmd....",
+        ".dMMmBBMmsmd....",
+        "..dMMBBMmmmsd...",
+        "..dLMMmMmmmsd...",
+        ".dLMMmmMmsd.....",
+        ".dMMmBmmmsd.....",
+        ".dMmsBBMmd......",
+        "..dMMmssmd......",
+        "..dMd.dMmd......",
+        "..dd...ddd......",
+        "................",
+        "................"
+      ]
+    },
+    {
+      "family": "F074",
+      "id": "origins:drop_f074_softfelt_tuft",
+      "name": "Softfelt Tuft",
+      "reason": "Happiny soft tuft with cream clustered lobes, pale rose core and soft curved lower edge.",
+      "palette": {
+        "d": "6d535d",
+        "L": "fff6e8",
+        "M": "f4dfd8",
+        "m": "d8bac3",
+        "s": "b18fa6",
+        "S": "8c6e88"
+      },
+      "rows": [
+        "................",
+        "....ddd...dd....",
+        "..ddLLMddLMd....",
+        ".dLLLLLLLMmd....",
+        ".dLLLMMMMMmd....",
+        ".dLLMMMLMmmd....",
+        ".dLMMmMMMMmsd...",
+        "..dLLMMMmMmsd...",
+        "..dMMmMMmmmsd...",
+        "...dMMMmmmsmd...",
+        "....dmmmmmssdd..",
+        ".....dddsssssdd.",
+        ".......dddd.....",
+        "................",
+        "................",
+        "................"
+      ]
+    }
+  ]
+}

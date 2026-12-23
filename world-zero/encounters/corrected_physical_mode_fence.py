@@ -6,6 +6,11 @@ from selected_guardian_journal import SelectedJournal
 ORDINARY='ordinary-battle-v2'
 CAPTURE='capture-only-v2'
 MODES=frozenset((ORDINARY,CAPTURE))
+# Independently reviewed alternate mode; never admitted by original reserve_locked.
+FIELD_MODE='field-combat-review-v1'
+FIELD_SLOT='frostpine-hollow/bed-01'
+FIELD_POLICY='8f4afc50b32aa92a023cdea767f68288d2fd517941d2ccb58f1aeaf43dd6139e'
+FIELD_REGISTRY='ORIGINS-CORRECTED-FIELD-ALTERNATE-SLOT-REGISTRY-V1'
 POLICY='bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74'
 APPROVAL='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-POLICY-V1'
 ROW='ORIGINS-STAGE33-CORRECTED-PHYSICAL-MODE-FENCE-ROW-V1'
@@ -29,6 +34,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_generation(slot TEXT NOT NULL,gene
 CREATE UNIQUE INDEX IF NOT EXISTS corrected_physical_exclusive_slot ON corrected_physical_generation(slot) WHERE state<>'retired';
 CREATE TABLE IF NOT EXISTS corrected_physical_identity(id TEXT PRIMARY KEY,slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,kind TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_actor_ref(id TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_physical_field_registry(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,generation INTEGER NOT NULL,mode TEXT NOT NULL,actor TEXT NOT NULL,session TEXT NOT NULL,lead TEXT,raw BLOB NOT NULL,mac TEXT NOT NULL,PRIMARY KEY(slot,generation));""")
         with self.j.txn():
             self.j.db.execute('INSERT OR IGNORE INTO corrected_physical_fence_policy VALUES(1,?,?,?)',self.approval);self._gate(now)
@@ -50,7 +56,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
     def reference_locked(self,ids):
         self._gate();need(type(ids) is tuple and 1<=len(ids)<=12 and len(set(ids))==len(ids),'exact distinct participant references')
         for ident in ids:
-            need(hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']) and self._verify_identity(ident) is None and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone(),'participant alias with native identity')
+            need(hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']) and self._verify_identity(ident) is None and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_run WHERE run=? OR nonce=?',(ident,ident)).fetchone(),'participant alias with native identity or prior guardian operation')
             if not self._reference(ident):
                 raw,mac=self._sign(REFERENCE,dict(scope=self.j.scope,id=ident));self.j.db.execute('INSERT INTO corrected_physical_actor_ref VALUES(?,?,?)',(ident,raw,mac))
     def _seat(self,slot,generation):
@@ -80,14 +86,35 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         self._burn_locked(mode,slot,generation,ident,kind)
     def _burn_locked(self,mode,slot,generation,ident,kind):
         self._gate();need(mode in MODES and slot in self.sites and type(generation) is int and generation>0 and kind in ('entity','pokemon','battle','ball') and hexid(ident) not in (self.j.scope['world'],self.j.scope['deployment']),'wrong shared corrected identity')
-        need(self._verify_identity(ident) is None and not self._reference(ident) and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone(),'global corrected identity already burned or participant alias')
+        need(self._verify_identity(ident) is None and not self._reference(ident) and not self.j.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(ident,)).fetchone() and not self.j.db.execute('SELECT 1 FROM selected_run WHERE run=? OR nonce=?',(ident,ident)).fetchone(),'global corrected identity already burned or participant alias')
         v=dict(scope=self.j.scope,id=ident,slot=slot,generation=generation,mode=mode,kind=kind);raw,mac=self._sign(IDENTITY,v)
         self.j.db.execute('INSERT INTO corrected_physical_identity VALUES(?,?,?,?,?,?,?)',(ident,slot,generation,mode,kind,raw,mac))
+    def _field_registry_locked(self):
+        self._gate();row=self.j.db.execute('SELECT raw,mac FROM corrected_physical_field_registry WHERE id=1').fetchone()
+        if row is None:return None
+        v=signed(row[0],row[1],self._key,FIELD_REGISTRY)
+        need(set(v)=={'scope','mode','slot','policySha','approvalSha','latestFieldGeneration'} and v['scope']==self.j.scope and v['mode']==FIELD_MODE and v['slot']==FIELD_SLOT and v['policySha']==FIELD_POLICY and hashid(v['approvalSha']) and type(v['latestFieldGeneration']) is int and v['latestFieldGeneration']>=0,'damaged independently reviewed field alternate registry')
+        return v
+    def _mode_row_locked(self,mode,slot,generation):
+        if mode in MODES:return True
+        if mode!=FIELD_MODE or slot!=FIELD_SLOT:return False
+        field=self._field_registry_locked()
+        return field is not None and 0<generation<=field['latestFieldGeneration']
+    def _field_head_locked(self,slot):
+        if slot!=FIELD_SLOT:return
+        field=self._field_registry_locked()
+        count=self.j.db.execute('SELECT count(*) FROM corrected_physical_generation WHERE slot=? AND mode=?',(slot,FIELD_MODE)).fetchone()[0]
+        burns=self.j.db.execute('SELECT count(*) FROM corrected_physical_identity WHERE slot=? AND mode=?',(slot,FIELD_MODE)).fetchone()[0]
+        if field is None:need(count==burns==0,'orphan native field mode rows');return
+        last=field['latestFieldGeneration']
+        if last==0:need(count==burns==0,'orphan unstarted field generation');return
+        need(count>0 and burns>=2*count and self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation=?',(slot,FIELD_MODE,last)).fetchone() and not self.j.db.execute('SELECT 1 FROM corrected_physical_generation WHERE slot=? AND mode=? AND generation>?',(slot,FIELD_MODE,last)).fetchone(),'lost or changed signed field generation head')
+        need(not self.j.db.execute('SELECT 1 FROM corrected_physical_identity i LEFT JOIN corrected_physical_generation g ON g.slot=i.slot AND g.generation=i.generation AND g.mode=i.mode WHERE i.slot=? AND i.mode=? AND g.generation IS NULL',(slot,FIELD_MODE)).fetchone(),'orphan globally signed field identity')
     def _row(self,slot,generation):
         row=self.j.db.execute('SELECT mode,state,entity,pokemon,raw,mac FROM corrected_physical_generation WHERE slot=? AND generation=?',(slot,generation)).fetchone()
         if row is None:return None
         v=signed(row[4],row[5],self._key,ROW)
-        need(set(v)=={'scope','slot','generation','mode','state','entity','pokemon','preparedSha','boundSha','retirementSha','readyAt','observed'} and v['scope']==self.j.scope and v['slot']==slot and v['generation']==generation and tuple(v[k] for k in ('mode','state','entity','pokemon'))==row[:4] and v['mode'] in MODES and v['state'] in ('held','active','retired') and slot in self.sites and hashid(v['preparedSha']) and ticks(v['observed'])>=0,'damaged shared corrected physical state')
+        need(set(v)=={'scope','slot','generation','mode','state','entity','pokemon','preparedSha','boundSha','retirementSha','readyAt','observed'} and v['scope']==self.j.scope and v['slot']==slot and v['generation']==generation and tuple(v[k] for k in ('mode','state','entity','pokemon'))==row[:4] and self._mode_row_locked(v['mode'],slot,generation) and v['state'] in ('held','active','retired') and slot in self.sites and hashid(v['preparedSha']) and ticks(v['observed'])>=0,'damaged shared corrected physical state')
         for field in ('entity','pokemon'):
             burn=self._verify_identity(v[field]);need(burn is not None and (burn['slot'],burn['generation'],burn['mode'],burn['kind'])==(slot,generation,v['mode'],field),'damaged shared corrected target burn')
         if v['state']=='held':need(v['boundSha'] is None and v['retirementSha'] is None and v['readyAt'] is None,'damaged held physical generation')
@@ -95,7 +122,7 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         else:need(hashid(v['retirementSha']) and ticks(v['readyAt'])>=0 and (v['boundSha'] is None or hashid(v['boundSha'])),'damaged retired physical generation')
         return v
     def latest_locked(self,slot):
-        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
+        self._gate();need(slot in self.sites,'held/unknown corrected physical slot');self._field_head_locked(slot);row=self.j.db.execute('SELECT generation FROM corrected_physical_generation WHERE slot=? ORDER BY generation DESC LIMIT 1',(slot,)).fetchone()
         return None if row is None else self._row(slot,row[0])
     def assert_locked(self,mode,slot,generation,entity,pokemon):
         self._gate();v=self._row(slot,generation);need(v and (v['mode'],v['entity'],v['pokemon'])==(mode,entity,pokemon),'wrong exact corrected physical mode/generation');return v
@@ -106,10 +133,10 @@ CREATE TABLE IF NOT EXISTS corrected_physical_actor_seat(slot TEXT NOT NULL,gene
         v=dict(scope=self.j.scope,slot=slot,generation=generation,mode=mode,state='held',entity=entity,pokemon=pokemon,preparedSha=hashid(prepared_sha),boundSha=None,retirementSha=None,readyAt=None,observed=now)
         raw,mac=self._sign(ROW,v);self.j.db.execute('INSERT INTO corrected_physical_generation VALUES(?,?,?,?,?,?,?,?)',(slot,generation,mode,'held',entity,pokemon,raw,mac));return v
     def activate_locked(self,mode,slot,generation,entity,pokemon,prepared_sha,bound_sha,now):
-        self._gate(now);v=self.assert_locked(mode,slot,generation,entity,pokemon)
+        self._gate(now);need(mode in MODES,'external field activation requires independent authority');v=self.assert_locked(mode,slot,generation,entity,pokemon)
         need(v['state']=='held' and v['preparedSha']==hashid(prepared_sha) and hashid(bound_sha)!=prepared_sha and now>=v['observed'],'wrong same exact prepared physical generation')
         v.update(state='active',boundSha=bound_sha,observed=now);raw,mac=self._sign(ROW,v);self.j.db.execute('UPDATE corrected_physical_generation SET state=?,raw=?,mac=? WHERE slot=? AND generation=?',('active',raw,mac,slot,generation));return v
     def retire_locked(self,mode,slot,generation,entity,pokemon,retirement_sha,ready_at,now,*,expected='active'):
-        self._gate(now);v=self.assert_locked(mode,slot,generation,entity,pokemon)
+        self._gate(now);need(mode in MODES,'external field retirement requires independent authority');v=self.assert_locked(mode,slot,generation,entity,pokemon)
         need(expected in ('held','active') and v['state']==expected and now>=v['observed'] and now+self.sites[slot]['cooldownMinTicks']<=ticks(ready_at)<=now+self.sites[slot]['cooldownMaxTicks'] and hashid(retirement_sha) not in (v['preparedSha'],v['boundSha']),'wrong verified physical mode retirement/cooldown')
         v.update(state='retired',retirementSha=retirement_sha,readyAt=ready_at,observed=now);raw,mac=self._sign(ROW,v);self.j.db.execute('UPDATE corrected_physical_generation SET state=?,raw=?,mac=? WHERE slot=? AND generation=?',('retired',raw,mac,slot,generation));return v

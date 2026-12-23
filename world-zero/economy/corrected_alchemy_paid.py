@@ -20,7 +20,7 @@ def verify(book,t,s,tick,wire,key):
  d=json.loads(wire.raw);need(type(d) is dict and canonical(d)==wire.raw,'noncanonical native Alchemy proof');file=d.pop('nativeFileSha',None);need(sh(file) and canonical(d)==canonical(fields(book,t,s,tick)),'wrong native Alchemy food/XP projection');return Settlement(s,h(wire.raw),file,tick)
 class CorrectedAlchemyJournal:
  def __init__(self,path,book,shared,key,*,create=False):
-  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/ALCHEMY/native key required');self.book=book;self.shared=shared;self.key=key;self.material_budget=None;p=Path(path).absolute();need(not p.is_symlink(),'no Alchemy journal symlink')
+  need(type(book) is CorrectedSources and type(shared) is CorrectedOwnerFenceJournal and (book.stage,book.geometry,book.packset)==(shared.stage,shared.geometry,shared.packset) and type(key) is bytes and len(key)==32 and any(key) and key not in (*shared.keys.values(),shared._coordinator),'independent source/ALCHEMY/native key required');self.book=book;self.shared=shared;self.key=key;self.material_budget=None;self.food_credit=None;p=Path(path).absolute();need(not p.is_symlink(),'no Alchemy journal symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private Alchemy ledger required');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5)
   try:
@@ -48,16 +48,22 @@ class CorrectedAlchemyJournal:
   with self.tx():need(self.current(owner) is None,'duplicated Alchemy enrollment');self.db.execute('INSERT INTO owners VALUES(?,0,NULL,?)',(owner,canonical(asdict(Progress()))))
  def attach_material_budget(self,budget):
   from corrected_starter_material_budget import MaterialBudget
-  need(type(budget)is MaterialBudget and budget.alchemy is self and budget.shared is self.shared,'exact independent protected Alchemy material budget');self.material_budget=budget
+  need(type(budget)is MaterialBudget and budget.alchemy is self and budget.shared is self.shared and (self.material_budget is None or self.material_budget is budget),'exact independent protected Alchemy material budget')
+  keys=(budget.h.issue.key,budget.h.native_key,budget.h.hit_key,budget.p.key,budget.r.craft_key,budget.r.repair_key,budget.w._key,budget.h.marker_journal.key,budget.h.marker_journal.native)
+  need(self.key not in keys,'Alchemy native receipt key cannot alias any native earned binder source');self.material_budget=budget
+ def attach_edible_credit(self,cook):
+  from corrected_cook_paid import CorrectedCookJournal
+  need(type(cook)is CorrectedCookJournal and cook.shared is self.shared and cook.food_credit is not None and self.key not in (cook.key,cook.food_credit.food.key,cook.food_credit.food.hit_key,cook.food_credit.food.marker_journal.key,cook.food_credit.food.marker_journal.native),'independent exact edible and Alchemy paid keys')
+  need(self.food_credit is None or self.food_credit is cook.food_credit,'cannot replace exact Alchemy edible source')
+  self.food_credit=cook.food_credit;self.food_credit.attach_alchemy(self)
  def exact_material_input(self,t):
-  if self.material_budget is None:return True # detached source review only; actual host must attach
-  from collections import Counter
-  from corrected_starter_material_budget import PROTECTED
-  stock,_=self.material_budget.ledger(t.request.owner);cost=Counter()
-  for i,n in t.debits:
-   c=t.before.cells[i]
-   if c.key in PROTECTED:cost[c.key,c.grade]+=n
-  return bool(cost) and all(stock.get(k,0)>=n for k,n in cost.items())
+  from corrected_food_credit import alchemy_raw,alchemy_custody
+  need(self.material_budget is not None and self.food_credit is not None,'independently earned exact Alchemy edible plus binder source required')
+  grade,raw=alchemy_raw(t);credit=self.food_credit.calculate(t.request.owner);stock,sha=self.material_budget.ledger(t.request.owner)
+  return credit.count(*grade)>=raw+t.recipe.raw_reserve and stock.get((t.recipe.material,t.recipe.material_grade),0)>=1 and sum(stock.get((t.recipe.material,g),0) for g in (1,2,3))>=1+t.recipe.material_reserve and t.gate.custody_sha==alchemy_custody(credit.evidence_sha,sha,t)
+ def custody(self,t):
+  from corrected_food_credit import alchemy_custody
+  need(self.material_budget is not None and self.food_credit is not None,'exact actual earned Alchemy source required');return alchemy_custody(self.food_credit.calculate(t.request.owner).evidence_sha,self.material_budget.ledger(t.request.owner)[1],t)
  def prepare(self,host,r,s,g):
   t=project(self.book.alchemy,r,stable(host.snapshot,r.owner),g);fields(self.book,t,s,r.tick)
   need((s.deployment,s.world)==(self.shared.deployment,self.shared.world) and self.exact_material_input(t) and stable(host.exact_corrected_alchemy_gate,t,self.book.identity) is True,'native current paid ingredient, court, profile not independently verified')
@@ -77,6 +83,7 @@ class CorrectedAlchemyJournal:
  def recover(self,host,s):
   r,t=self.row(s)
   if r[0]=='COMMITTED':return self.durable(s)
+  need(self.exact_material_input(t),'changed exact earned Alchemy ingredients before settlement')
   held=self.shared.outstanding(s.owner);need(r[0]=='STARTED' and held is not None and held[0]==s and held[1] in ('started','quarantined') and held[2]==r[3],'missing exact native Alchemy dispatch')
   tick=stable(host.native_corrected_alchemy_tick,t);need(type(tick) is int and r[3]<=tick<=min(r[3]+40,s.expires+40),'wrong native save tick');wire=stable(host.native_corrected_alchemy_wire,t);v=verify(self.book,t,s,tick,wire,self.key)
   need(stable(host.exact_corrected_alchemy_same_file_frozen,t,s,v.native_file) is True and stable(host.snapshot,s.owner)==t.after,'changed native Alchemy same-file inventory and XP')
@@ -84,7 +91,7 @@ class CorrectedAlchemyJournal:
    need(self.row(s)==(r,t) and self.current(s.owner)==(t.before.revision,t.before.last_nonce,t.before.progress) and self.shared.outstanding(s.owner)==held,'changed Alchemy head during commit');self.db.execute('UPDATE owners SET revision=?,nonce=?,progress=? WHERE owner=?',(t.after.revision,s.nonce,canonical(asdict(t.after.progress)),s.owner));self.db.execute("UPDATE orders SET phase='COMMITTED',saved=?,raw=?,tag=?,file=?,receipt=? WHERE nonce=?",(tick,wire.raw,wire.tag,v.native_file,v.receipt,s.nonce))
   return v
  def level(self,owner):
-  current=self.current(owner);need(current is not None,'unknown Alchemy');released=prior=Progress();rev=0;nonce=None;seen=set()
+  current=self.current(owner);need(current is not None,'unknown Alchemy');need(self.material_budget is not None and self.food_credit is not None,'independent released Alchemy source required');self.food_credit.calculate(owner);self.material_budget.ledger(owner);released=prior=Progress();rev=0;nonce=None;seen=set()
   for raw, in self.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED' ORDER BY rowid",(owner,)):
    d=json.loads(raw);d.pop('schema');s=SharedPlan(**d);_,t=self.row(s);v=self.durable(s);need((t.before.revision,t.before.last_nonce,t.before.progress)==(rev,nonce,prior),'changed Alchemy chain');rev=t.after.revision;nonce=s.nonce;prior=t.after.progress;permit=self.shared.release_permit(s)
    if permit is None:need(self.shared.outstanding(owner) is not None and self.shared.outstanding(owner)[0]==s and rev==current[0],'unreleased Alchemy outside current owner fence')

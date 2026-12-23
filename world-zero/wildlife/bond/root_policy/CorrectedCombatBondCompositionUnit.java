@@ -109,7 +109,7 @@ public final class CorrectedCombatBondCompositionUnit implements CorrectedWoodla
   else if(!EnumSet.of(State.APPLIED,State.NO_CHANGE,State.REFUSED,State.CONSUMED,State.MARKED,State.ARMED_BACKGROUND,State.CLOSED_POLICY).contains(state))return false;
   if(next!=null&&(due<=t||seat.jobs.size()>=4))return false;
   if(!admission.phaseSettled(world,seat.player,job.bond,job.clazz,job.phase,t,next,due))return false;
-  if(next!=null)seat.jobs.add(new Job(job.bond,job.clazz,next,due));return true;
+  if(next!=null)seat.jobs.add(new Job(job.bond,job.clazz,next,due));else seat.gate.retireBase(job.bond!=null?job.bond:job.clazz);return true;
  }
  private void processCosts(int t){for(int n=0;n<128;n++){var ready=resources.take();if(ready==null)return;var p=pendingCosts.remove(ready.intent().event());if(p==null){retire();throw new IllegalStateException("resource native original lost");}var seat=p.seat;if(ready.result()!=CombatResourceModel.Result.READY){admission.abandonOriginal(world,seat.player,p.original,t);continue;}boolean attempted=false;
    try{var subject=resourceSubject(seat,t);if(subject==null||!resources.mayStart(ready,subject)||seat.jobs.size()>=4)continue;

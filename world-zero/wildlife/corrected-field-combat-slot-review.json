@@ -1,0 +1,45 @@
+{
+  "basePolicySha": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "captureModeAllowed": false,
+  "maxActionTickets": 64,
+  "mode": "field-combat-review-v1",
+  "nativeActivation": false,
+  "rewardsApproved": false,
+  "schema": "origins/field-combat-alternate-physical-slot-review/1",
+  "scope": {
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "packset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "site": {
+    "bed": [
+      -1295,
+      105,
+      -447
+    ],
+    "cellWitness": "dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6",
+    "cooldownMaxTicks": 1100,
+    "cooldownMinTicks": 700,
+    "dayWindow": "any",
+    "declaredFlying": false,
+    "declaredGroundLocomotion": true,
+    "family": "F028",
+    "level": 3,
+    "nativeGuardProof": "08fc483cfecf12aedb0920a4622daee2ba4f426dc69942fccc781b955969c8ad",
+    "nativeRegion": "region/r.-3.-1.mca",
+    "nativeSpeciesSha256": "b8d3f024d3cc40b359687789262f76e749f18d3538180bca30031a57803d9bee",
+    "observer": [
+      -1294,
+      105,
+      -455
+    ],
+    "realm": "Articuno",
+    "regionSha": "e8632435b864cd72e44f822f8dcdd37ca275346fb0d8bcefa164002bb0e43fb1",
+    "regionalMilestoneFloor": 0,
+    "slot": "frostpine-hollow/bed-01",
+    "species": "cobblemon:swinub"
+  },
+  "slotSharing": "same global physical generation/slot; mutually exclusive, no additional bed",
+  "stockBattleModeAllowed": false,
+  "ticketLifetimeTicks": 40
+}

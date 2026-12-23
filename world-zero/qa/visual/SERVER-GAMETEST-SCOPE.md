@@ -72,3 +72,13 @@ corrected and its union with all reviewed sources is now regression tested.
 Two actual drop tests cover all 153 registry carriers, native stack identity,
 full bag refusal, and detached item entity save/reload without duplication.
 This tests actual primitives, never production admission, capture or rewards.
+
+V5 measures twelve actual stock field samples: Swinub, Spearow and Numel
+at levels 1, 3, 6 and 10, fixed HP IV 15/EV 0, direct native damage operand
+from the separately pinned candidate B curve. The loaded game reports field
+max HP 6 to 12 while Pokemon battle-data max HP is 11 to 33. The prior
+3.0–5.25 B curve is therefore too large for a sustained ordinary field
+encounter (two to three nominal hits); this is a balance finding, not a
+ratified skill coefficient. The runner validates all twelve structured
+samples and keeps them in the receipt. No actual authenticated ability
+input, capture weakening, or PvW victory is inferred.

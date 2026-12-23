@@ -1,0 +1,2045 @@
+{
+  "actualNativeChanges": {
+    "dryMaterialChanged": 113,
+    "solidToAir": 150,
+    "solidToWater": 156
+  },
+  "actualPostWriteNativeHabitatAndDistrictProof": true,
+  "archive": "2a95a0d11ff73050363764950ae8e59983b89a59aee0b5ff27175d1d448fd905",
+  "base": "f25c35e3a352ef0ad64f97a2e0e7c4703b06da8f0d2e56dd562efa2349ed9fcb",
+  "exactNegativeUnscopedOrWrongPositionRefusals": 4,
+  "nativeBehaviorApproved": false,
+  "original72BedsRepinned": false,
+  "regions": {
+    "region/r.2.0.mca": {
+      "dryMaterialChanged": 113,
+      "packets": [
+        911,
+        912,
+        943,
+        944
+      ],
+      "solidToAir": 150,
+      "solidToWater": 156,
+      "sourceRegion": "bbb4ff3804c58a31905c11cde4eb1257c908c42b797fa7dee77656c7d774143b",
+      "targetRegion": "fbb8c81c2e2fab8fb024c7dda6aad662a8d40299b585ba45279a7fe31029439e"
+    }
+  },
+  "runtimeActivated": false,
+  "schema": "origins/reedlock-sedge-backswale-static-habitat/1",
+  "site": {
+    "actualDistrict": {
+      "actualDryRoutesAvoidBodyRadius": 2,
+      "actualIndependentNorthWithdrawal": [
+        [
+          1272,
+          66,
+          465
+        ],
+        [
+          1271,
+          66,
+          465
+        ],
+        [
+          1270,
+          66,
+          465
+        ],
+        [
+          1269,
+          66,
+          465
+        ],
+        [
+          1268,
+          65,
+          465
+        ],
+        [
+          1267,
+          65,
+          465
+        ],
+        [
+          1266,
+          65,
+          465
+        ],
+        [
+          1265,
+          65,
+          465
+        ],
+        [
+          1264,
+          65,
+          465
+        ],
+        [
+          1263,
+          64,
+          465
+        ],
+        [
+          1262,
+          64,
+          465
+        ],
+        [
+          1261,
+          64,
+          465
+        ],
+        [
+          1260,
+          64,
+          465
+        ],
+        [
+          1259,
+          64,
+          465
+        ],
+        [
+          1258,
+          64,
+          465
+        ],
+        [
+          1257,
+          64,
+          465
+        ],
+        [
+          1256,
+          64,
+          465
+        ],
+        [
+          1255,
+          64,
+          465
+        ],
+        [
+          1254,
+          63,
+          465
+        ],
+        [
+          1253,
+          63,
+          465
+        ],
+        [
+          1252,
+          63,
+          465
+        ],
+        [
+          1251,
+          63,
+          465
+        ],
+        [
+          1250,
+          63,
+          465
+        ],
+        [
+          1249,
+          63,
+          465
+        ],
+        [
+          1248,
+          63,
+          465
+        ],
+        [
+          1247,
+          63,
+          465
+        ],
+        [
+          1246,
+          63,
+          465
+        ],
+        [
+          1245,
+          63,
+          465
+        ],
+        [
+          1244,
+          63,
+          465
+        ],
+        [
+          1243,
+          63,
+          465
+        ],
+        [
+          1242,
+          63,
+          465
+        ],
+        [
+          1241,
+          63,
+          465
+        ],
+        [
+          1240,
+          63,
+          465
+        ],
+        [
+          1239,
+          63,
+          465
+        ],
+        [
+          1238,
+          63,
+          465
+        ],
+        [
+          1237,
+          63,
+          465
+        ],
+        [
+          1236,
+          63,
+          465
+        ],
+        [
+          1235,
+          63,
+          465
+        ],
+        [
+          1234,
+          63,
+          465
+        ],
+        [
+          1233,
+          63,
+          465
+        ],
+        [
+          1232,
+          62,
+          465
+        ],
+        [
+          1231,
+          62,
+          465
+        ],
+        [
+          1230,
+          61,
+          465
+        ],
+        [
+          1229,
+          61,
+          465
+        ],
+        [
+          1228,
+          60,
+          465
+        ],
+        [
+          1227,
+          60,
+          465
+        ],
+        [
+          1226,
+          60,
+          465
+        ],
+        [
+          1225,
+          61,
+          465
+        ],
+        [
+          1224,
+          62,
+          465
+        ],
+        [
+          1223,
+          62,
+          465
+        ],
+        [
+          1222,
+          62,
+          465
+        ],
+        [
+          1221,
+          63,
+          465
+        ],
+        [
+          1220,
+          63,
+          465
+        ],
+        [
+          1219,
+          63,
+          465
+        ],
+        [
+          1218,
+          63,
+          465
+        ],
+        [
+          1217,
+          63,
+          465
+        ],
+        [
+          1216,
+          63,
+          465
+        ],
+        [
+          1215,
+          63,
+          465
+        ],
+        [
+          1214,
+          63,
+          465
+        ],
+        [
+          1213,
+          63,
+          465
+        ],
+        [
+          1212,
+          63,
+          465
+        ],
+        [
+          1211,
+          63,
+          465
+        ],
+        [
+          1210,
+          63,
+          465
+        ],
+        [
+          1210,
+          62,
+          464
+        ],
+        [
+          1210,
+          62,
+          463
+        ],
+        [
+          1209,
+          62,
+          463
+        ],
+        [
+          1208,
+          62,
+          463
+        ],
+        [
+          1207,
+          62,
+          463
+        ],
+        [
+          1207,
+          63,
+          462
+        ],
+        [
+          1206,
+          62,
+          462
+        ],
+        [
+          1205,
+          62,
+          462
+        ],
+        [
+          1205,
+          62,
+          461
+        ],
+        [
+          1205,
+          62,
+          460
+        ],
+        [
+          1205,
+          62,
+          459
+        ],
+        [
+          1205,
+          63,
+          458
+        ],
+        [
+          1205,
+          63,
+          457
+        ],
+        [
+          1205,
+          63,
+          456
+        ],
+        [
+          1205,
+          64,
+          455
+        ],
+        [
+          1205,
+          65,
+          454
+        ],
+        [
+          1205,
+          66,
+          453
+        ],
+        [
+          1205,
+          66,
+          452
+        ],
+        [
+          1205,
+          67,
+          451
+        ],
+        [
+          1205,
+          67,
+          450
+        ],
+        [
+          1205,
+          68,
+          449
+        ],
+        [
+          1205,
+          68,
+          448
+        ],
+        [
+          1205,
+          68,
+          447
+        ],
+        [
+          1205,
+          68,
+          446
+        ],
+        [
+          1205,
+          68,
+          445
+        ],
+        [
+          1205,
+          68,
+          444
+        ],
+        [
+          1205,
+          68,
+          443
+        ],
+        [
+          1205,
+          68,
+          442
+        ],
+        [
+          1205,
+          68,
+          441
+        ],
+        [
+          1205,
+          69,
+          440
+        ],
+        [
+          1205,
+          69,
+          439
+        ],
+        [
+          1205,
+          70,
+          438
+        ],
+        [
+          1205,
+          70,
+          437
+        ],
+        [
+          1205,
+          69,
+          436
+        ],
+        [
+          1205,
+          69,
+          435
+        ],
+        [
+          1205,
+          68,
+          434
+        ],
+        [
+          1205,
+          68,
+          433
+        ],
+        [
+          1205,
+          68,
+          432
+        ],
+        [
+          1205,
+          68,
+          431
+        ],
+        [
+          1205,
+          68,
+          430
+        ],
+        [
+          1205,
+          68,
+          429
+        ],
+        [
+          1205,
+          68,
+          428
+        ],
+        [
+          1205,
+          68,
+          427
+        ],
+        [
+          1205,
+          68,
+          426
+        ],
+        [
+          1205,
+          68,
+          425
+        ]
+      ],
+      "actualIndependentSouthWithdrawal": [
+        [
+          1272,
+          66,
+          465
+        ],
+        [
+          1273,
+          66,
+          465
+        ],
+        [
+          1274,
+          66,
+          465
+        ],
+        [
+          1274,
+          66,
+          466
+        ],
+        [
+          1274,
+          66,
+          467
+        ],
+        [
+          1274,
+          66,
+          468
+        ],
+        [
+          1274,
+          66,
+          469
+        ],
+        [
+          1273,
+          66,
+          469
+        ],
+        [
+          1273,
+          66,
+          470
+        ],
+        [
+          1272,
+          66,
+          470
+        ],
+        [
+          1272,
+          66,
+          471
+        ],
+        [
+          1271,
+          66,
+          471
+        ],
+        [
+          1270,
+          65,
+          471
+        ],
+        [
+          1269,
+          65,
+          471
+        ],
+        [
+          1268,
+          65,
+          471
+        ],
+        [
+          1267,
+          65,
+          471
+        ],
+        [
+          1266,
+          65,
+          471
+        ],
+        [
+          1265,
+          65,
+          471
+        ],
+        [
+          1264,
+          64,
+          471
+        ],
+        [
+          1263,
+          64,
+          471
+        ],
+        [
+          1262,
+          64,
+          471
+        ],
+        [
+          1261,
+          64,
+          471
+        ],
+        [
+          1260,
+          64,
+          471
+        ],
+        [
+          1259,
+          64,
+          471
+        ],
+        [
+          1258,
+          64,
+          471
+        ],
+        [
+          1257,
+          64,
+          471
+        ],
+        [
+          1256,
+          64,
+          471
+        ],
+        [
+          1255,
+          64,
+          471
+        ],
+        [
+          1254,
+          64,
+          471
+        ],
+        [
+          1253,
+          63,
+          471
+        ],
+        [
+          1252,
+          63,
+          471
+        ],
+        [
+          1251,
+          63,
+          471
+        ],
+        [
+          1250,
+          63,
+          471
+        ],
+        [
+          1249,
+          63,
+          471
+        ],
+        [
+          1248,
+          63,
+          471
+        ],
+        [
+          1247,
+          63,
+          471
+        ],
+        [
+          1246,
+          63,
+          471
+        ],
+        [
+          1245,
+          63,
+          471
+        ],
+        [
+          1244,
+          63,
+          471
+        ],
+        [
+          1243,
+          63,
+          471
+        ],
+        [
+          1242,
+          63,
+          471
+        ],
+        [
+          1241,
+          63,
+          471
+        ],
+        [
+          1241,
+          63,
+          472
+        ],
+        [
+          1241,
+          64,
+          473
+        ],
+        [
+          1240,
+          64,
+          473
+        ],
+        [
+          1239,
+          63,
+          473
+        ],
+        [
+          1238,
+          63,
+          473
+        ],
+        [
+          1237,
+          63,
+          473
+        ],
+        [
+          1236,
+          63,
+          473
+        ],
+        [
+          1235,
+          63,
+          473
+        ],
+        [
+          1234,
+          63,
+          473
+        ],
+        [
+          1233,
+          62,
+          473
+        ],
+        [
+          1232,
+          62,
+          473
+        ],
+        [
+          1231,
+          61,
+          473
+        ],
+        [
+          1230,
+          61,
+          473
+        ],
+        [
+          1229,
+          60,
+          473
+        ],
+        [
+          1228,
+          61,
+          473
+        ],
+        [
+          1227,
+          61,
+          473
+        ],
+        [
+          1226,
+          62,
+          473
+        ],
+        [
+          1225,
+          62,
+          473
+        ],
+        [
+          1224,
+          63,
+          473
+        ],
+        [
+          1223,
+          63,
+          473
+        ],
+        [
+          1222,
+          63,
+          473
+        ],
+        [
+          1221,
+          63,
+          473
+        ],
+        [
+          1220,
+          63,
+          473
+        ],
+        [
+          1219,
+          63,
+          473
+        ],
+        [
+          1218,
+          63,
+          473
+        ],
+        [
+          1217,
+          63,
+          473
+        ],
+        [
+          1216,
+          63,
+          473
+        ],
+        [
+          1215,
+          63,
+          473
+        ],
+        [
+          1214,
+          63,
+          473
+        ],
+        [
+          1213,
+          63,
+          473
+        ],
+        [
+          1212,
+          63,
+          473
+        ],
+        [
+          1211,
+          63,
+          473
+        ],
+        [
+          1210,
+          63,
+          473
+        ],
+        [
+          1209,
+          63,
+          473
+        ],
+        [
+          1208,
+          63,
+          473
+        ],
+        [
+          1207,
+          63,
+          473
+        ],
+        [
+          1206,
+          63,
+          473
+        ],
+        [
+          1205,
+          63,
+          473
+        ],
+        [
+          1204,
+          63,
+          473
+        ],
+        [
+          1204,
+          63,
+          474
+        ],
+        [
+          1203,
+          63,
+          474
+        ],
+        [
+          1202,
+          62,
+          474
+        ],
+        [
+          1201,
+          61,
+          474
+        ],
+        [
+          1200,
+          61,
+          474
+        ],
+        [
+          1199,
+          61,
+          474
+        ],
+        [
+          1199,
+          61,
+          475
+        ],
+        [
+          1198,
+          61,
+          475
+        ],
+        [
+          1198,
+          61,
+          476
+        ],
+        [
+          1197,
+          61,
+          476
+        ],
+        [
+          1197,
+          61,
+          477
+        ],
+        [
+          1196,
+          61,
+          477
+        ],
+        [
+          1196,
+          61,
+          478
+        ],
+        [
+          1195,
+          61,
+          478
+        ],
+        [
+          1195,
+          61,
+          479
+        ],
+        [
+          1194,
+          61,
+          479
+        ],
+        [
+          1194,
+          61,
+          480
+        ],
+        [
+          1193,
+          61,
+          480
+        ],
+        [
+          1193,
+          62,
+          481
+        ],
+        [
+          1192,
+          63,
+          481
+        ],
+        [
+          1191,
+          64,
+          481
+        ],
+        [
+          1190,
+          64,
+          481
+        ],
+        [
+          1189,
+          64,
+          481
+        ],
+        [
+          1188,
+          63,
+          481
+        ],
+        [
+          1187,
+          63,
+          481
+        ],
+        [
+          1187,
+          63,
+          480
+        ],
+        [
+          1187,
+          63,
+          479
+        ],
+        [
+          1187,
+          63,
+          478
+        ],
+        [
+          1187,
+          62,
+          477
+        ],
+        [
+          1187,
+          62,
+          476
+        ],
+        [
+          1187,
+          62,
+          475
+        ],
+        [
+          1187,
+          62,
+          474
+        ],
+        [
+          1187,
+          63,
+          473
+        ],
+        [
+          1187,
+          63,
+          472
+        ],
+        [
+          1187,
+          64,
+          471
+        ],
+        [
+          1187,
+          64,
+          470
+        ],
+        [
+          1187,
+          65,
+          469
+        ],
+        [
+          1187,
+          66,
+          468
+        ],
+        [
+          1187,
+          66,
+          467
+        ],
+        [
+          1187,
+          66,
+          466
+        ],
+        [
+          1187,
+          67,
+          465
+        ],
+        [
+          1187,
+          67,
+          464
+        ],
+        [
+          1187,
+          67,
+          463
+        ],
+        [
+          1187,
+          67,
+          462
+        ],
+        [
+          1187,
+          67,
+          461
+        ],
+        [
+          1187,
+          67,
+          460
+        ]
+      ],
+      "actualLocalReachableDryColumns": 268,
+      "actualLocalReachableDryStances": 268,
+      "actualNorthReciprocalDrySteps": 107,
+      "actualOldF062Bed": [
+        1247,
+        63,
+        478
+      ],
+      "actualOldF062Observer": [
+        1241,
+        64,
+        474
+      ],
+      "actualOldObserverToNewDryBedSteps": 48,
+      "actualOldObserverToNewObservationSteps": 40,
+      "actualPriorF062BodyRawCellsExact": 36,
+      "actualPriorNamedRouteDistancesExact": [
+        [
+          [
+            1247,
+            63,
+            478
+          ],
+          10
+        ],
+        [
+          [
+            1241,
+            64,
+            474
+          ],
+          0
+        ],
+        [
+          [
+            1205,
+            68,
+            425
+          ],
+          85
+        ],
+        [
+          [
+            1187,
+            67,
+            460
+          ],
+          68
+        ],
+        [
+          [
+            1277,
+            66,
+            462
+          ],
+          48
+        ],
+        [
+          [
+            1272,
+            66,
+            465
+          ],
+          40
+        ]
+      ],
+      "actualSouthReciprocalDrySteps": 126,
+      "maxAdditionalSideDetourSteps": 4,
+      "oldDryStancesConvertedToWaterOnly": 100,
+      "oldUnprotectedSideStanceDistancesLengthened": 28,
+      "otherOldDryStancesLost": 0
+    },
+    "actualWetHabitat": {
+      "actualClayProspects": [
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:clay"
+          },
+          "actualObserverToWorkDrySteps": 7,
+          "actualWorkAir": [
+            [
+              1274,
+              66,
+              470
+            ],
+            [
+              1274,
+              67,
+              470
+            ]
+          ],
+          "actualWorkFeet": [
+            1274,
+            66,
+            470
+          ],
+          "host": [
+            1274,
+            65,
+            471
+          ],
+          "hostSupport": [
+            [
+              1274,
+              64,
+              471
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Sedge clay prospect, Miner",
+          "workSupport": [
+            [
+              1274,
+              65,
+              470
+            ],
+            {
+              "Name": "minecraft:moss_block"
+            }
+          ]
+        },
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:clay"
+          },
+          "actualObserverToWorkDrySteps": 11,
+          "actualWorkAir": [
+            [
+              1281,
+              66,
+              463
+            ],
+            [
+              1281,
+              67,
+              463
+            ]
+          ],
+          "actualWorkFeet": [
+            1281,
+            66,
+            463
+          ],
+          "host": [
+            1282,
+            65,
+            463
+          ],
+          "hostSupport": [
+            [
+              1282,
+              64,
+              463
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Sedge clay prospect, Miner",
+          "workSupport": [
+            [
+              1281,
+              65,
+              463
+            ],
+            {
+              "Name": "minecraft:moss_block"
+            }
+          ]
+        },
+        {
+          "actualFirstNativeFaceHit": true,
+          "actualHostRaw": {
+            "Name": "minecraft:clay"
+          },
+          "actualObserverToWorkDrySteps": 14,
+          "actualWorkAir": [
+            [
+              1277,
+              66,
+              474
+            ],
+            [
+              1277,
+              67,
+              474
+            ]
+          ],
+          "actualWorkFeet": [
+            1277,
+            66,
+            474
+          ],
+          "host": [
+            1278,
+            65,
+            474
+          ],
+          "hostSupport": [
+            [
+              1278,
+              64,
+              474
+            ],
+            {
+              "Name": "minecraft:tuff"
+            }
+          ],
+          "markerRegistered": false,
+          "paidMaterialAuthority": false,
+          "proposedResourceContext": "Sedge clay prospect, Miner",
+          "workSupport": [
+            [
+              1277,
+              65,
+              474
+            ],
+            {
+              "Name": "minecraft:moss_block"
+            }
+          ]
+        }
+      ],
+      "actualContainmentProbes": 624,
+      "actualDistinctStaticFamilyCandidates": 2,
+      "actualDryAirEnvelope": [
+        [
+          1276,
+          66,
+          461
+        ],
+        [
+          1276,
+          66,
+          462
+        ],
+        [
+          1276,
+          66,
+          463
+        ],
+        [
+          1276,
+          67,
+          461
+        ],
+        [
+          1276,
+          67,
+          462
+        ],
+        [
+          1276,
+          67,
+          463
+        ],
+        [
+          1276,
+          68,
+          461
+        ],
+        [
+          1276,
+          68,
+          462
+        ],
+        [
+          1276,
+          68,
+          463
+        ],
+        [
+          1277,
+          66,
+          461
+        ],
+        [
+          1277,
+          66,
+          462
+        ],
+        [
+          1277,
+          66,
+          463
+        ],
+        [
+          1277,
+          67,
+          461
+        ],
+        [
+          1277,
+          67,
+          462
+        ],
+        [
+          1277,
+          67,
+          463
+        ],
+        [
+          1277,
+          68,
+          461
+        ],
+        [
+          1277,
+          68,
+          462
+        ],
+        [
+          1277,
+          68,
+          463
+        ],
+        [
+          1278,
+          66,
+          461
+        ],
+        [
+          1278,
+          66,
+          462
+        ],
+        [
+          1278,
+          66,
+          463
+        ],
+        [
+          1278,
+          67,
+          461
+        ],
+        [
+          1278,
+          67,
+          462
+        ],
+        [
+          1278,
+          67,
+          463
+        ],
+        [
+          1278,
+          68,
+          461
+        ],
+        [
+          1278,
+          68,
+          462
+        ],
+        [
+          1278,
+          68,
+          463
+        ]
+      ],
+      "actualDryLandingFeet": [
+        1277,
+        66,
+        462
+      ],
+      "actualDryObserverFeet": [
+        1272,
+        66,
+        465
+      ],
+      "actualDryRimColumns": 52,
+      "actualDrySupportRaw": [
+        [
+          [
+            1276,
+            65,
+            461
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1276,
+            65,
+            462
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1276,
+            65,
+            463
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1277,
+            65,
+            461
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1277,
+            65,
+            462
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1277,
+            65,
+            463
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1278,
+            65,
+            461
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1278,
+            65,
+            462
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ],
+        [
+          [
+            1278,
+            65,
+            463
+          ],
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ]
+      ],
+      "actualRimFallProbes": 110,
+      "actualSourceWaterCells": 156,
+      "actualSourceWaterEnvelope": [
+        [
+          [
+            1280,
+            63,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1280,
+            63,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1280,
+            63,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1280,
+            64,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1280,
+            64,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1280,
+            64,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            63,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            63,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            63,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            64,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            64,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1281,
+            64,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            63,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            63,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            63,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            64,
+            468
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            64,
+            469
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            1282,
+            64,
+            470
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ]
+      ],
+      "actualWaterColumns": 100,
+      "actualWaterSurfaceAirProbes": 400,
+      "mutuallyExclusiveSeat": true,
+      "nativeSpawnApproved": false,
+      "nativeWaterInteractionApproved": false,
+      "paidMaterialAuthority": false,
+      "simultaneousEntitiesAuthorized": 0,
+      "speciesStaticRows": [
+        {
+          "actualDryAndTransparentWaterEyeRaysClear": true,
+          "actualDryBodyFeet": [
+            1277,
+            66,
+            462
+          ],
+          "actualRuntimeBboxRecheckRequired": true,
+          "actualWaterBodyFeetModel": [
+            1281,
+            63,
+            469
+          ],
+          "canonicalPlacement": {
+            "district": "Reedlock Fen",
+            "family": "F005",
+            "level": "3",
+            "niche": "Sedge Backswale",
+            "realm": "Zapdos",
+            "source": "survey",
+            "temperament": "defensive"
+          },
+          "declaredBody": {
+            "baseScale": 0.8,
+            "conservativeHeight": 1.0,
+            "conservativeWidth": 0.8,
+            "fixed": false,
+            "modelHeight": 0.8,
+            "modelWidth": 0.6400000000000001,
+            "rawHeight": 1.0,
+            "rawWidth": 0.8
+          },
+          "declaredMoving": {
+            "swim": {
+              "canBreatheUnderwater": true,
+              "swimSpeed": "0.2"
+            }
+          },
+          "family": "F005",
+          "nativeBehaviorApproved": false,
+          "nativeSpawnApproved": false,
+          "releasedSpeciesSha256": "55fb17c9eb4a42f2c6efba5fb0742cca79c777f2564372177b4c9f2e8de5d9fa",
+          "role": "Guardian",
+          "species": "Psyduck"
+        },
+        {
+          "actualDryAndTransparentWaterEyeRaysClear": true,
+          "actualDryBodyFeet": [
+            1277,
+            66,
+            462
+          ],
+          "actualRuntimeBboxRecheckRequired": true,
+          "actualWaterBodyFeetModel": [
+            1281,
+            64,
+            469
+          ],
+          "canonicalPlacement": {
+            "district": "Reedlock Fen",
+            "family": "F088",
+            "level": "3",
+            "niche": "Slow shallow marsh pool",
+            "realm": "Zapdos",
+            "source": "proposal",
+            "temperament": "skittish"
+          },
+          "declaredBody": {
+            "baseScale": 0.8,
+            "conservativeHeight": 0.8,
+            "conservativeWidth": 0.6,
+            "fixed": false,
+            "modelHeight": 0.6400000000000001,
+            "modelWidth": 0.48,
+            "rawHeight": 0.8,
+            "rawWidth": 0.6
+          },
+          "declaredMoving": {
+            "swim": {
+              "canBreatheUnderwater": true,
+              "swimSpeed": "0.2"
+            }
+          },
+          "family": "F088",
+          "nativeBehaviorApproved": false,
+          "nativeSpawnApproved": false,
+          "releasedSpeciesSha256": "500f4fb942bb1d1aee96bfcfb04d63892a860cd5ab596c28884ce8c44f43250d",
+          "role": "Warrior",
+          "species": "Poliwag"
+        }
+      ]
+    },
+    "district": "Reedlock Fen",
+    "level": 3,
+    "localTopology": {
+      "actualBoundaryStances": 230,
+      "actualProtectedAndBoundaryTerminals": 230,
+      "changedPriorDistances": 0,
+      "lostOutsideRockFootprint": 0,
+      "newReachableD8SupportProbes": 0,
+      "newReachableStances": 2938,
+      "newlyReachableStances": 0,
+      "oldReachableStances": 3038,
+      "orderedPriorPairsExact": 52900
+    },
+    "lore": "Broad off-towpath shallow sedge backswale and clay edge with two dry withdrawals; new water habitat distinct from the nearby Weedle bank.",
+    "name": "Reedlock Sedge Backswale",
+    "original72BedsRepinned": false,
+    "realm": "zapdos",
+    "runtimeActivated": false,
+    "visualApproval": false
+  },
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

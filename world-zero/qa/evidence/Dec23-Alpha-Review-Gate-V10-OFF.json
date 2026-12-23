@@ -1,0 +1,182 @@
+{
+  "authenticatedClientObserved": false,
+  "laterWorldGeometry": "2a95a0d11ff73050363764950ae8e59983b89a59aee0b5ff27175d1d448fd905",
+  "legacyStageRepinned": false,
+  "nativeActivation": false,
+  "noAutomaticPromotion": true,
+  "offline": {
+    "actualLoadedStableFilePackCount": 44,
+    "actualStableNativeAnchorsVerified": 21,
+    "actualStableNativeGateScoresBeforeAfter": 35,
+    "actualStableNativeProductionRuntimeMounted": false,
+    "actualStableWoodlandNativeZeroClientBoots": 2,
+    "captureLifecycleFixtures": 4,
+    "combatBondCompositionUnitSource": true,
+    "compiledUnitCount": 10,
+    "deathCustodySQLFixtureTests": 19,
+    "distinctRootsPhysicalOrStatic": 82,
+    "dungeonRawCells": 3116,
+    "exactHistoricalProviderArchiveRestored": true,
+    "exactHistoricalVisualArchiveRestored": true,
+    "forestUnderstoryAtlas": "fd1802ed272ee62612bb59ca4673a0039fc6afccdc2ba9b51621d710f209e699",
+    "fullSourceArchive": "6e35b63d2ee6d1446ea92e14656b177c52ad8575a5baac118d3b067053a543a8",
+    "iceglassLampHouseNativeBlocks": 828,
+    "iceglassLampHouseVisualApproval": false,
+    "iceglassSurveyTerraceNativeV2NewDryStances": 29,
+    "latestAtlasGeometry": "f25c35e3a352ef0ad64f97a2e0e7c4703b06da8f0d2e56dd562efa2349ed9fcb",
+    "latestColdShoreChangedNativePackets": 8,
+    "latestColdShoreNativeReadback": "52820 chunks,107281 sections,155641286 dry blocks,2127 exact source-level waters,19 horizontal logs; no actual gameplay",
+    "latestColdShoreNativeSources": 140,
+    "latestColdShoreStaticRoots": 4,
+    "latestColdShoreWaterColumns": 105,
+    "latestVerifiedSourceCommit": "a368d5ee27171afde44866783a8cef25832a51a5",
+    "mainRouteRockReliefNativeBlocks": 785,
+    "mainRouteRockReliefPriorDistances": 201241,
+    "mainRouteSideBankNativeBlocks": 3396,
+    "mainRouteSideBankNativeColumns": 283,
+    "mainRouteSideBankPriorRoutePairs": 248946,
+    "manaStaminaMailboxChecks": 32,
+    "modelCodecRecoveredCuboids": 283,
+    "nativeActualStockFieldBalanceSamples": 12,
+    "nativeApricornCandidateGeometry": "339aacb4203d11cf653458ac2d43e99a4b2feb08cf11cb346373187e139b00c6",
+    "nativeApricornModBlocksCandidate": 61,
+    "nativeAshenFaultAddedColumns": 1750,
+    "nativeBalancedEcologyActiveSeats": 0,
+    "nativeBalancedEcologyReviewSeatsPerRealm": 17,
+    "nativeCaptureDetachedCases": 28,
+    "nativeColdShoreShapeStates": 127,
+    "nativeCompilerEvidenceFields": 749,
+    "nativeCompilerEvidenceNote": "V76 exact frozen source, official detached native compile and all ten unit package roster PASS, 6560 actual compiled classes. Native stock game test and field/slow/drop primitives tested separately in live test-only world; no production activation.",
+    "nativeCompilerFrozenSources": 7507,
+    "nativeCorrectedGearEquipRoleCases": 15249,
+    "nativeCorrectedGearReceiptCases": 7332,
+    "nativeCorrectedStarterToolCases": 324,
+    "nativeCorrectedTalentCases": 351,
+    "nativeDropCatalogEntries": 153,
+    "nativeDropInventoryReadbackCases": 317,
+    "nativeEquipmentVisualRoutes": 376,
+    "nativeForestFlora": 13913,
+    "nativeForestGateDistances": 1162,
+    "nativeForestTrees": 4180,
+    "nativeGameTestActualDropRegistry": true,
+    "nativeGameTestActualSlowExpiry": true,
+    "nativeGameTestFieldHpDomain": true,
+    "nativeGameTestPassedRequiredCases": 12,
+    "nativeGameTestProductionRuntimeMounted": false,
+    "nativeGameTestServerExecuted": true,
+    "nativeGameTestStockApricornHarvestRegrowth": true,
+    "nativeGameTestStockEntityNbtReload": true,
+    "nativeGameTestStockPokeballRecipe": true,
+    "nativeGameTestStockSpecies": [
+      "cobblemon:swinub",
+      "cobblemon:spearow",
+      "cobblemon:numel"
+    ],
+    "nativeGearDeathProjectionCases": 13,
+    "nativeGearDeathTransformHooks": 11,
+    "nativeHorizontalLogCells": 19,
+    "nativeIndustrialDepthAddedBlocks": 237,
+    "nativeIndustrialGeologyRecolors": 3983,
+    "nativeIndustrialRelicBlocks": 412,
+    "nativeMarkedCarrierInteractionCases": 451,
+    "nativeNewTerrainChunks": 2,
+    "nativeOrdinaryCompositionKeyCases": 57,
+    "nativePhysicalGearCustodyCases": 18861,
+    "nativePhysicalHuntBeds": 72,
+    "nativePhysicalWaypointLabels": 21,
+    "nativePhysicalWaypointRawCells": 63,
+    "nativePositiveEggRayGeometry": 162,
+    "nativeReedlockSedgeSourceWater": 156,
+    "nativeReedlockSedgeWaterColumns": 100,
+    "nativeReviewedGroundHuntCapacity": {
+      "Articuno": 17,
+      "Moltres": 24,
+      "Zapdos": 22
+    },
+    "nativeRushwaterAddedColumns": 1327,
+    "nativeSelectedCombatCandidateFamilies": 72,
+    "nativeSelectedCombatCandidateRoutes": 220,
+    "nativeSignaturePaidPilotCases": 115,
+    "nativeSplitMoraineAddedColumns": 1035,
+    "nativeStaticHuntCandidates": 40,
+    "nativeStaticHuntHeld": 32,
+    "nativeStockFieldBalanceRatified": false,
+    "nativeTerrainVisualApproval": false,
+    "nativeTopColumns": 13159641,
+    "nativeVistaReshapedTrees": 19,
+    "ordinaryCompositionUnitSource": true,
+    "partyDungeonCompositionUnitSource": true,
+    "protectedHabitatRawCells": 19141,
+    "providerRawStates": 276,
+    "recoveredFlightGeometryCandidates": 13,
+    "recoveredFlightNativeEdges": 65,
+    "rewardsCompositionUnitSource": true,
+    "staticPhysicalRootProposals": 82,
+    "targetedArtV3NativeThresholdCases": 10668,
+    "unresolvedAerialHoverRoots": 8
+  },
+  "ready": false,
+  "schema": "origins/dec23-alpha-review-gate/10",
+  "stableCorrectedDevelopmentScope": {
+    "coreIncludedSeparate": true,
+    "description": "development review only; later map is separate",
+    "gameplayProviderPackset": "ac61e583eaeb09ce9af9a6549cabab0114af8e7b63339be27c328808cbf18390",
+    "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+    "sourceFiles": 44,
+    "stage": "cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65"
+  },
+  "unmet": {
+    "authenticated_class_bond_equipment": {
+      "latestSource": "Selected Bond command, current role/life/party custody, four Guardian family native candidates and 72/90 typed candidate families; no live selected effect.",
+      "nextNativeAcceptance": "All six class paths including Guardian, native owned bond, talents, equipped title and visible items.",
+      "status": "UNMET"
+    },
+    "authenticated_clients": {
+      "latestSource": "Two real dedicated private zero-client Woodland boots, all 44 file packs and all 21 exact native waypoint anchors read, 35 native dormant gate readings unchanged. Twelve native GameTests passed. No authenticated client or production native host.",
+      "nextNativeAcceptance": "Actual licensed online Fabric client: realm selection, reconnect and death on an independently active reviewed deployment.",
+      "status": "UNMET"
+    },
+    "coherent_campaign_traversal": {
+      "latestSource": "Latest Iceglass terrace and industrial structures independently preserve old district and nine dungeon geometry; broader environment still visual hold.",
+      "nextNativeAcceptance": "Full sanctuary-to-capstone campaign in all three realms with meaningful hunts, resources, actual wildlife and progression.",
+      "status": "UNMET"
+    },
+    "common_and_rare_drop_delivery": {
+      "latestSource": "153 exact native drop carrier codecs and detached paid receipt settlement, stock real GameTest only; no real player reward.",
+      "nextNativeAcceptance": "Approved rates and native reward delivery across full inventory, restart and competing eligible actors.",
+      "status": "UNMET"
+    },
+    "in_game_visual_review": {
+      "latestSource": "Actual stock renders and 8 hand-keyed texture revisions remain visual review candidates, not approved native client.",
+      "nextNativeAcceptance": "Native client/screenshots of all three realms, build scale, resource sprites and equipped/held models.",
+      "status": "UNMET"
+    },
+    "native_capture_persistence": {
+      "latestSource": "Private signed runtime snapshot/profile/clock transport, stock/custody ACK + expiry; actual stock entity GameTest save only, not owned capture.",
+      "nextNativeAcceptance": "Native stock debit, genuine hit, success/failure/miss, owned Party/PC save, restart and no duplicate entitlement.",
+      "status": "UNMET"
+    },
+    "natural_wild_lifecycle": {
+      "latestSource": "40 ground static candidates; 13 held flying placements have exact native air circuits and stock target redirect verified detached, still need complete native AI and admission.",
+      "nextNativeAcceptance": "Two enrolled native players, safe/aggressive species responses, claim and genuine online removal/regeneration.",
+      "status": "UNMET"
+    },
+    "party_egg_and_faction_settlement": {
+      "nextNativeAcceptance": "Original independent group and faction, real boss, egg and returns, reward once each and no rival grant.",
+      "status": "UNMET"
+    },
+    "professions_economy_multiplayer": {
+      "latestSource": "Paid Food/Cook same-file credit review and corrected Fishing physical 49 guards/paid receipt route; still no actual authenticated profession dispatch.",
+      "nextNativeAcceptance": "Native contested node, earned tools/rank, actual material conservation, paid craft and durable transfer.",
+      "status": "UNMET"
+    },
+    "rooted_dungeon_battles": {
+      "nextNativeAcceptance": "All nine exact guardian encounters from real authenticated play, selected puzzle, combat, return.",
+      "status": "UNMET"
+    },
+    "wild_native_battle": {
+      "nextNativeAcceptance": "Original actor and specimen, real accepted native PvW start and terminal.",
+      "status": "UNMET"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+"""Detached same-SQLite field vs ordinary/capture/Guardian/actor identity regression."""
+import tempfile,unittest
+from pathlib import Path
+from selected_guardian_journal import SelectedJournal,DEPLOYMENT,PACKSET,POLICY as BASE,GEOMETRY as BASIS,PAIR,SOLO
+from corrected_physical_mode_fence import CorrectedPhysicalModeFence,APPROVAL as PA,ORDINARY,CAPTURE,POLICY,MODES
+from corrected_field_combat_journal import *
+def uid(i):return f'{i:032x}'
+def key(i):return bytes([i])*32
+def sha(i):return f'{i:064x}'
+class Tests(unittest.TestCase):
+ def test_cross_mode_generation_and_field_terminal(self):
+  with tempfile.TemporaryDirectory() as directory:
+   now=2**34;scope=dict(deployment=uid(9000),world=uid(9001),archive='60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba',stage='cd68335d96df7496d6d5f538fc29127c3f7a4b7fbbe517ddc0ebb94a3ef15a65',packset=PACKSET,policy=BASE,geometryBasis=BASIS,pairSelection=PAIR,soloSelection=SOLO)
+   keys={k:key(i+10) for i,k in enumerate(('permit','admission','spawn','terminal','completion'))};auth,deploy_mac=wire(DEPLOYMENT,dict(scope=scope,keys={k:digest(v) for k,v in keys.items()},issued=now,expires=now+100000,review='explicit-selected-corrected-native-guardian-terminal-no-reward',installationProofSha=sha(1),rawWitnessRetentionSha=sha(2),puzzleInstallationSha=sha(3),nativeHostProofSha=sha(4)),key(99))
+   appr,tag=wire(PA,dict(scope=scope,policySha=POLICY,review='explicit-corrected-physical-mode-fence-no-activation',fenceKey=digest(key(71)),modes=sorted(MODES),issued=now,expires=now+99999),key(70))
+   path=Path(directory)/'global.sqlite'
+   def open_base(t):return SelectedJournal(path,auth,deploy_mac,key(99),keys,t,explicit=True)
+   j=open_base(now);p=CorrectedPhysicalModeFence(j,appr,tag,key(70),key(71),now,explicit=True)
+   native={k:key(i+100) for i,k in enumerate(KEYS)}
+   aa,am=wire(APPROVAL,dict(scope=scope,mode=MODE,slot=SLOT,fieldPolicy=FIELD_POLICY,basePolicy=POLICY,baseApproval=p.approvalPin,review=REVIEW,baseCurve=BASE_CURVE,extensionKey=digest(key(81)),nativeKeys={k:digest(v) for k,v in native.items()},issued=now,expires=now+99998),key(80));f=Journal(p,aa,am,key(80),key(81),native,now,explicit=True)
+   other=next(s for s in p.sites if s!=SLOT);delay=p.sites[SLOT]['cooldownMinTicks']
+   with j.txn():p.reserve_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(11),now+1);p.activate_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(11),sha(12),now+2)
+   def prepared(g,actor,session,lead,e,mon,t):
+    return dict(scope=scope,mode=MODE,policy=FIELD_POLICY,slot=SLOT,generation=g,actor=uid(actor),session=uid(session),lead=uid(lead),entity=uid(e),pokemon=uid(mon),species='cobblemon:swinub',family='F028',level=3,geometryWitness=f.policy['site']['cellWitness'],characterLevel=3,regionalMilestoneLevel=0,profileSha=sha(41),authSha=sha(42),regionalSha=sha(43),observed=t,actualNativePrepared=True,inserted=False,uncatchable=True,stockBattleBlocked=True)
+   def submit_prepare(a,t):raw,mac=wire(PREPARED,a,native['prepared']);return f.prepare(raw,mac,t)
+   with self.assertRaises(ValueError):submit_prepare(prepared(2,20,21,22,10,11,now+3),now+3)
+   with j.txn():p.retire_locked(ORDINARY,SLOT,1,uid(1),uid(2),sha(13),now+3+delay,now+3)
+   t=now+3+delay
+   with j.txn():p.reserve_locked(CAPTURE,other,1,uid(30),uid(31),sha(20),now+3);p.activate_locked(CAPTURE,other,1,uid(30),uid(31),sha(20),sha(21),now+4);p.claim_seat_locked(CAPTURE,other,1,uid(20),uid(40))
+   with self.assertRaises(ValueError):submit_prepare(prepared(2,20,21,22,10,11,t),t)
+   with j.txn():p.release_seat_locked(CAPTURE,other,1,uid(20),uid(40))
+   with self.assertRaises(ValueError):submit_prepare(prepared(2,20,21,22,1,11,t),t) # previous ordinary specimen alias
+   v=submit_prepare(prepared(2,20,21,22,10,11,t),t)
+   self.assertEqual(v['phase'],'PREPARED')
+   with j.txn():
+    self.assertEqual(p.active_refs_locked(),{uid(20),uid(21),uid(22)})
+    self.assertEqual(p.latest_locked(SLOT)['mode'],MODE)
+   with self.assertRaises(ValueError),j.txn():p.reserve_locked(CAPTURE,SLOT,3,uid(70),uid(71),sha(31),t+1)
+   with self.assertRaises(ValueError),j.txn():p.claim_seat_locked(CAPTURE,other,1,uid(21),uid(40))
+   with self.assertRaises(ValueError),j.txn():p.activate_locked(MODE,SLOT,2,uid(10),uid(11),v['preparedSha'],sha(55),t+1)
+   due=t+3;f.schedule(2,t+1,due)
+   doc=f._doc(v);bound=dict(**doc,preparedSha=v['preparedSha'],inserted=due,observed=due+1,fieldHpBits=bits(7),fieldMaxHpBits=bits(7),absorptionBits=bits(0),pokemonHp=16,pokemonMax=16,actualNativeBound=True,actualEntityAssociation=True,uncatchable=True,stockBattleBlocked=True)
+   raw,mac=wire(BOUND,bound,native['bound']);v=f.bound(raw,mac,due+1);self.assertEqual(v['phase'],'ACTIVE')
+   # One durable ticket at a time; exact field health progression, no PokeData change until lethal.
+   damage_bits=bits(1062/1000);damage_bits-=int(fp(damage_bits)>1062/1000);damage=fp(damage_bits);hp=7.0
+   for i in range(7):
+    t=due+2+i*2;act=uid(100+i);ticket,tt=f.ticket(2,act,t,t+12)
+    with self.assertRaises(ValueError):f.ticket(2,uid(200+i),t,t+12)
+    hit=dict(**doc,action=act,ticketSha=digest(ticket),boundSha=v['boundSha'],fieldBeforeBits=bits(hp),fieldAfterBits=bits(max(0,hp-damage)),fieldMaxHpBits=bits(7),absBeforeBits=bits(0),absAfterBits=bits(0),operandBits=damage_bits,pokemonBefore=16,pokemonAfter=0 if i==6 else 16,pokemonMax=16,accepted=True,observed=t+1,skill='CORRECTED_DUSKULL_GAZE',baseCurve=BASE_CURVE,baseMilliB=1250,nominalMilliDamage=1062,source='player_attack',actualNativeReadback=True,fieldOnly=True,battleHpProven=False,captureWeakeningProven=False,persistentPokemonHpProven=False)
+    if i==0:
+     bad=dict(hit,battleHpProven=True);r,m=wire(HIT,bad,native['hit'])
+     with self.assertRaises(ValueError):f.hit(r,m,t+1)
+    raw,mac=wire(HIT,hit,native['hit']);v=f.hit(raw,mac,t+1);hp=fp(hit['fieldAfterBits'])
+    self.assertEqual(v['phase'],'TERMINAL_PENDING' if i==6 else 'ACTIVE')
+    with self.assertRaises(ValueError):f.hit(raw,mac,t+1)
+   self.assertEqual(v['terminal'],'FIELD_LETHAL_NO_REWARD')
+   # Lease persists through reopen, no actor released before explicit saved native absence.
+   j.close();j=open_base(t+3);p=CorrectedPhysicalModeFence(j,appr,tag,key(70),key(71),t+3,explicit=True);f=Journal(p,aa,am,key(80),key(81),native,t+3,explicit=True)
+   with j.txn():self.assertEqual(p.active_refs_locked(),{uid(20),uid(21),uid(22)})
+   fdoc=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,actualRemoval=True,explicitFlush=True,loadedAbsence=True);fr,fm=wire(FLUSH,fdoc,native['flush'])
+   a=dict(**doc,boundSha=v['boundSha'],lastHitSha=v['lastHitSha'],reason='KILLED',observed=t+4,flushTick=t+5,flushSha=digest(fr),entityFileSha=sha(77),actualRemoval=True,explicitFlush=True,durableNativeAbsence=True,fieldOnly=True,rewardDelivered=False)
+   raw,mac=wire(ABSENCE,dict(a,rewardDelivered=True),native['absence'])
+   with self.assertRaises(ValueError):f.retire(fr,fm,raw,mac,t+5)
+   raw,mac=wire(ABSENCE,a,native['absence']);v=f.retire(fr,fm,raw,mac,t+5);self.assertEqual(v['phase'],'RETIRED')
+   with j.txn():self.assertEqual(p.active_refs_locked(),set());self.assertEqual(p.latest_locked(SLOT)['generation'],2)
+   with self.assertRaises(ValueError),j.txn():p.reserve_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(78),t+5+delay-1)
+   with j.txn():p.reserve_locked(CAPTURE,SLOT,3,uid(80),uid(81),sha(78),t+5+delay)
+   j.close()
+if __name__=='__main__':unittest.main()

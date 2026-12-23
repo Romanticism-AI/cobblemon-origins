@@ -23,7 +23,7 @@ class OnlineRetirement:
         hashid(v['safeOriginalSeatsSha'])
         with self.j.txn():
             self.j._gate(now);p,row=self.j._row(v['run'],now)
-            need(all(p[k]==v[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and row[5] is not None,'wrong exact selected original run')
+            need(all(p[k]==v[k] for k in ('scope','run','nonce','seats')) and v['permitSha']==digest(row[0]) and p['issued']<=v['removed'] and row[5] is not None and v['boot'] not in ({p['run'],p['nonce']}|{x for a in p['seats'] for x in a}|{x for a in v['specimens'] for x in a}),'wrong exact selected original run or native boot alias')
             prepared=self.j._part(p,row[5],row[6],'prepared',now);need(prepared['specimens']==v['specimens'] and self.j._burns(v['run'],prepared),'wrong exact native guardian specimens')
             if abandon:
                 need(row[4]=='terminal' and v['terminalSha']==row[13]==digest(row[11]),'wrong actual unreturned terminal')

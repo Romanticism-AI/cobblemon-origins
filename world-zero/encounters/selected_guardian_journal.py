@@ -117,8 +117,8 @@ class SelectedJournal:
                 need(len(milestones)>=({3:0,6:1,10:2}[floor]),'missing exact earlier selected regional completion')
             ids={x for a in p['seats'] for x in a}|{p['run'],p['nonce']}
             if self._shared_physical(physical) is not None:
-                refs=tuple(x for a in p['seats'] for x in a);physical.reference_locked(refs);need(set(refs).isdisjoint(physical.active_refs_locked()),'physical-mode original seat already active')
-            need(not any(self.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(x,)).fetchone() for x in ids),'original identity aliases prior native specimen')
+                refs=tuple(x for a in p['seats'] for x in a);need(not physical._reference(p['run']) and not physical._reference(p['nonce']),'guardian operation aliases prior native participant or operation');physical.reference_locked((*refs,p['run'],p['nonce']));need(ids.isdisjoint(physical.active_refs_locked()),'physical-mode original seat or operation already active')
+            need(not any(self.db.execute('SELECT 1 FROM selected_specimen WHERE id=?',(x,)).fetchone() or self.db.execute('SELECT 1 FROM selected_battle WHERE id=?',(x,)).fetchone() or self.db.execute('SELECT 1 FROM selected_run WHERE run=? OR nonce=?',(x,x)).fetchone() for x in ids),'original identity aliases prior native specimen, battle or operation')
             for a in self.db.execute('SELECT actor,session,lead FROM selected_active_seat'):need(ids.isdisjoint(a),'original seat already active')
             for a in p['seats']:self.db.execute('INSERT INTO selected_active_seat VALUES(?,?,?,?)',(*a,p['run']))
             self.db.execute('INSERT INTO selected_run(run,nonce,permit,permit_mac,admission,admission_mac,state) VALUES(?,?,?,?,?,?,\'admitted\')',(p['run'],p['nonce'],permit,tag,admission,admission_tag))

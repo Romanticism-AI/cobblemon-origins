@@ -109,11 +109,33 @@ jobs:
           echo "59071a7ab035fc3bc0faaf327e692ed080007e3f0da135375c695fa050e76525  $D/late-industrial-depth.zip" | sha256sum -c -
           python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/late-industrial-depth.zip" --server-jar "$D/server.jar" > "$D/late-industrial-depth-native-codec.json"
           sha256sum "$D/iceglass-survey-terrace-v2.zip" "$D/late-industrial-depth.zip" >> "$D/checksums.txt"
+          python3 -B world-zero/continental/iceglass_split_moraine.py "$D/late-industrial-depth.zip" "$D/macro/surface.npz" "$G" "$T" "$D/iceglass-split-moraine.zip" > "$D/iceglass-split-moraine.json"
+          echo "422979297de4a5b9033ef426e78f8fdb26d3f4b26614c767e3e01f407fcd9812  $D/iceglass-split-moraine.zip" | sha256sum -c -
+          python3 -B world-zero/continental/ashen_crown_triple_fault.py "$D/iceglass-split-moraine.zip" "$D/macro/surface.npz" "$G" "$T" "$D/ashen-crown-triple-fault.zip" > "$D/ashen-crown-triple-fault.json"
+          echo "c3e31580d2968eb6ee908ff9be676c9842ab89fab9bf0b8dbd649064def6aa07  $D/ashen-crown-triple-fault.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/ashen-crown-triple-fault.zip" --server-jar "$D/server.jar" > "$D/ashen-crown-triple-fault-native-codec.json"
+          sha256sum "$D/iceglass-split-moraine.zip" "$D/ashen-crown-triple-fault.zip" >> "$D/checksums.txt"
+          python3 -B world-zero/continental/rushwater_silt_hollow.py "$D/ashen-crown-triple-fault.zip" "$D/macro/surface.npz" "$G" "$T" "$D/rushwater-silt-hollow.zip" > "$D/rushwater-silt-hollow.json"
+          echo "f25c35e3a352ef0ad64f97a2e0e7c4703b06da8f0d2e56dd562efa2349ed9fcb  $D/rushwater-silt-hollow.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/rushwater-silt-hollow.zip" --server-jar "$D/server.jar" > "$D/rushwater-silt-hollow-native-codec.json"
+          sha256sum "$D/rushwater-silt-hollow.zip" >> "$D/checksums.txt"
+          python3 -B world-zero/continental/reedlock_sedge_backswale.py "$D/rushwater-silt-hollow.zip" "$D/cobblemon.jar" world-zero/qa/evidence/Seventy-Two-Rotation-Ecology-Candidates-OFF.json "$G" "$T" "$D/reedlock-sedge-backswale.zip" > "$D/reedlock-sedge-backswale.json"
+          echo "2a95a0d11ff73050363764950ae8e59983b89a59aee0b5ff27175d1d448fd905  $D/reedlock-sedge-backswale.zip" | sha256sum -c -
+          python3 -B world-zero/qa/verify_late_industrial_geology_native_codec.py "$D/reedlock-sedge-backswale.zip" --server-jar "$D/server.jar" > "$D/reedlock-sedge-backswale-native-codec.json"
+          sha256sum "$D/reedlock-sedge-backswale.zip" >> "$D/checksums.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: ORIGINS-latest-terrace-and-industrial-geometry-OFF
+          name: ORIGINS-latest-reedlock-and-three-realm-terrain-OFF
           path: |
-            ${{ runner.temp }}/origins-replay/late-industrial-depth.zip
+            ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale.zip
+            ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale.json
+            ${{ runner.temp }}/origins-replay/reedlock-sedge-backswale-native-codec.json
+            ${{ runner.temp }}/origins-replay/rushwater-silt-hollow.json
+            ${{ runner.temp }}/origins-replay/rushwater-silt-hollow.json
+            ${{ runner.temp }}/origins-replay/rushwater-silt-hollow-native-codec.json
+            ${{ runner.temp }}/origins-replay/ashen-crown-triple-fault.json
+            ${{ runner.temp }}/origins-replay/ashen-crown-triple-fault-native-codec.json
+            ${{ runner.temp }}/origins-replay/iceglass-split-moraine.json
             ${{ runner.temp }}/origins-replay/late-industrial-depth.json
             ${{ runner.temp }}/origins-replay/late-industrial-depth-native-codec.json
             ${{ runner.temp }}/origins-replay/iceglass-survey-terrace-v2.json

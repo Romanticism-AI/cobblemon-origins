@@ -109,18 +109,18 @@ jobs:
           scope=world-zero/fishing/native/settlement
           python3 -B "$scope/stage_rebuilt_reference.py" "$base"
           python3 -B world-zero/qa/visual/check_server_gametest_capability.py "$base/mojang.jar" "$base/fabric.jar" > "$RUNNER_TEMP/Server-GameTest-Capability.json"
+          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$base/catalog.json"
+          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
           python3 -B "$scope/compile_rebuilt_reference.py" \
             --mojang "$base/mojang.jar" --loader "$base/loader.jar" \
             --intermediary "$base/intermediary.jar" --fabric "$base/fabric.jar" \
             --cobblemon "$base/cobblemon.jar" --loader-libs "$base/loader-libs" --include-root-bond \
-            --review-class-directory "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --review-class-directory "$RUNNER_TEMP/compiled-woodland-OFF" --canonical-catalog "$base/catalog.json" \
             | tee "$RUNNER_TEMP/Meltwater-Fabric-Compile.json"
           python3 -B world-zero/qa/corrected_woodland_runtime_packager.py \
             --classes "$RUNNER_TEMP/compiled-woodland-OFF" \
             --out "$RUNNER_TEMP/ORIGINS-Woodland-Compile-OFF.jar" \
             --report "$RUNNER_TEMP/ORIGINS-Woodland-Compile-Readiness.json"
-          curl --fail --silent --show-error --location --retry 2 https://raw.githubusercontent.com/Romanticism-AI/cobblemon-origins/db6e4a11bef54f02b3838dcfdd11be0cc6a56882/design/stage-ii/catalog.json --output "$base/catalog.json"
-          echo "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2  $base/catalog.json" | sha256sum -c -
           python3 -B world-zero/economy/native/iceglass/verify_native_read.py "$base" | tee "$RUNNER_TEMP/Iceglass-Native-Receipt-Compile.json"
           ORIGINS_CANONICAL_CATALOG="$base/catalog.json" ORIGINS_COBBLEMON_JAR="$base/cobblemon.jar" python3 -B world-zero/encounters/test_guardian_loadouts.py
           python3 -B world-zero/encounters/test_select_guardian_multi_balance.py

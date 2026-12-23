@@ -1,0 +1,35 @@
+{
+  "actualChangedHeightColumns": 37,
+  "actualGameTestServerExecuted": true,
+  "actualModStates": 61,
+  "actualNativeChunks": 13,
+  "actualPreservedOccupiedStates": 20053,
+  "actualReciprocalEdges": {
+    "Articuno": 240,
+    "Moltres": 240,
+    "Zapdos": 240
+  },
+  "alphaReady": false,
+  "base": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "candidateArchive": "339aacb4203d11cf653458ac2d43e99a4b2feb08cf11cb346373187e139b00c6",
+  "exactNativeRawPaletteAndHeightPredicatesObserved": true,
+  "exactRouteEnvelopeStates": 1452,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "guardInstalled": false,
+  "logSha256": "f0162ae1089b07c7f004eabdd0df345c3acd98e22239bdcb9f606999ca901b12",
+  "manifestSha256": "700114d3ae44550245739f374899c55014e28368d9d30eec0cb309858dbf7d80",
+  "nativeAuthenticationObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "2269c1bdff4668b531e773672c5e72a5d86e25e61cece67acf0dbad0d914e3f2",
+  "resourceCreditsAuthorized": false,
+  "schema": "origins/dec23-native-nursery-anvil-gametest-review/1",
+  "sourceSha256": "0f39b6d72e3abc33e6d773346dc47a29ddce41fae2aeec73bf9c52fa8efbb997",
+  "test": "originsnurseryanvilgametest.actualcandidatenativerawpaletteandheights"
+}

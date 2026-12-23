@@ -1006,6 +1006,18 @@ final class PrivateNativeCombatInputGate {
       if(s==null||w==null||a==null||admission==null||authority==null||bond==null||roots==null||!s.method_18854()||w.method_8503()!=s||a.method_37908()!=w)throw new IOException("exact corrected native combat gate scope");
       var owned=NativeRootBondEligibility.candidateOnly(true,s,roots,admission);var gate=new PrivateNativeCombatInputGate(s,w,a,owned,authority,NativeEarnedTalentLedger.candidateProfileOnly(false,null,null,null,null),admission);gate.corrected=new CorrectedRootBondEligibility(s,w,a,owned,RootBondPolicy.readExact(roots),bond);return gate;
     }
+    private CorrectedNativeCombatValueAuthority values;
+    boolean bindBase(CorrectedCombatBaseCurve base,int t){if(corrected==null||!live(t)||values!=null||base==null)return false;values=new CorrectedNativeCombatValueAuthority(this,base);return true;}
+    boolean retainedBase(CorrectedNativeCombatValueAuthority candidate){return candidate!=null&&values==candidate&&!retired;}
+    /** Actual typed source callers may use these exact gear-neutral B/H witnesses during a dispatched phase only. */
+    CorrectedNativeCombatValueAuthority.Witness bondBase(Object cue,Skill skill,Phase phase,int t){
+        if(values==null||!dispatchWitness(cue,skill,phase,t))return null;var b=selectedBond(t);var c=classScope(t);
+        return b!=null&&c!=null&&b.role()==CorrectedRootBondEligibility.role(c.talents.role())&&b.profileSha().equals(c.talents.nativeProfileSha())&&b.profileRevision()==c.talents.profileRevision()?values.current(cue,c.talents,b.specimen(),b.family(),t):null;
+    }
+    CorrectedNativeCombatValueAuthority.Witness classBase(Object cue,ClassSkill skill,Phase phase,int t){
+        if(values==null||!classDispatchWitness(cue,skill,phase,t))return null;var c=classScope(t);return c==null?null:values.current(cue,c.talents,null,null,t);
+    }
+    void retireBase(Object cue){if(values!=null)values.retire(cue);}
     RootBondPolicy.Read selectionOwned(UUID specimen,int t){return corrected==null||!live(t)?null:ownership.correctedOwned(world,actor,t,specimen);}
     CorrectedRootBondEligibility.Verified selectedBond(int t){return corrected==null||!live(t)?null:corrected.exact(t);}
     int due(Cue cue,Phase phase){return cue==null||phase==null?-1:scheduler.expectedTick(cue,phase);}
@@ -1201,7 +1213,7 @@ final class PrivateNativeCombatInputGate {
     void advance(int t){
         if(server==null||!server.method_18854()||busy)return;
         if(!live(t)){close();return;}
-        busy=true;try{var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);if(classAid!=null||classStrike!=null||classGuardian!=null)advanceClass(t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
+        busy=true;try{if(values!=null)values.prune(t);var s=scope(t);scheduler.advance(t,s);advanceBackground(s,t);if(classAid!=null||classStrike!=null||classGuardian!=null)advanceClass(t);}catch(RuntimeException|LinkageError uncertain){close();}finally{busy=false;}
     }
-    void close(){if(server!=null&&server.method_18854()){retired=true;correctedLast=null;dispatchScope=null;scheduler.close();retireBackground();retireClass();profiles.revoke();}}
+    void close(){if(server!=null&&server.method_18854()){retired=true;correctedLast=null;dispatchScope=null;if(values!=null)values.close();scheduler.close();retireBackground();retireClass();profiles.revoke();}}
 }
