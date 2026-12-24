@@ -75,6 +75,10 @@ final class CorrectedGuardianLifecyclePort implements AutoCloseable {
   for(var q:pending.values())if(q.domain.equals(CorrectedGuardianSurveyHost.DOMAIN)&&!q.consumed){try{var b=JsonParser.parseString(new String(q.raw,StandardCharsets.US_ASCII)).getAsJsonArray().get(1).getAsJsonObject();for(var r:b.getAsJsonArray("roster")){var o=r.getAsJsonObject();if(id.equals(o.get("actor").getAsString())||sid.equals(o.get("session").getAsString()))if(q.ack!=null||now<b.get("expires").getAsLong()||f.observed()<b.get("expires").getAsLong())return new RoomSeat(false,false,null,false);}}catch(Exception denied){return new RoomSeat(false,false,null,false);}}
   return new RoomSeat(true,true,null,false);
  }
+ boolean terminalSeat(UUID boot,UUID actor,UUID session,String run,long now){
+  var f=roomFrame;if(Thread.currentThread()!=game||closed||boot==null||actor==null||session==null||run==null||f==null||!FiftyRegionalAdmission.hex(boot).equals(f.boot())||now<f.observed()||now>=f.expires())return false;
+  var original=f.seats().get(FiftyRegionalAdmission.hex(actor));return original!=null&&original.session().equals(FiftyRegionalAdmission.hex(session))&&original.run().equals(run)&&original.state().equals("terminal");
+ }
  private Ack exchange(Pending p)throws Exception{
   if(Thread.currentThread()==game||closed||!current())return null;
   byte[] h=(FILE+"\n"+runtime+"\n"+p.domain+"\n"+p.tag+"\n"+p.raw.length+"\n").getBytes(StandardCharsets.US_ASCII);byte[] data=Arrays.copyOf(h,h.length+p.raw.length);System.arraycopy(p.raw,0,data,h.length,p.raw.length);

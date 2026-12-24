@@ -1,0 +1,232 @@
+{
+  "activation": false,
+  "actualNativeBattle": false,
+  "approval": false,
+  "baselineSha256": "cb094dbb983a16ec2381f7ba904d0d0c5e4965dca66744402ec6c1d7f3d4ee4e",
+  "candidateSha256": "944bd76c4f520956e5246fb8c21e53da8689826f1ac806e0a5de1f296b1cf3a0",
+  "groups": {
+    "ashencrown/alpha-body-expanded": {
+      "cells": 100,
+      "rawProofSha256": "a92847ad2a3c32b74b9651c03d207f34a5ee9a6205762d03aa1bda82206f0e86"
+    },
+    "egg-ray/ashencrown": {
+      "cells": 9,
+      "nativePositiveRays": 54,
+      "rawProofSha256": "17c942463812bbf7f5aa98f10f1d2daa178fb79d5a2aa35f8e555f146c406165"
+    },
+    "egg-ray/thunderhead": {
+      "cells": 7,
+      "nativePositiveRays": 54,
+      "rawProofSha256": "87eb57e7cf4742ba871f2a71fd29bedd58676d60e5e2e3b794c1504d175399c9"
+    },
+    "egg-ray/whiteout": {
+      "cells": 13,
+      "nativePositiveRays": 54,
+      "rawProofSha256": "42c28002ef9719b50b859cbf10638321df15ca945dd4e8523507bef51c9dad43"
+    },
+    "egg/ashencrown": {
+      "cells": 9,
+      "rawProofSha256": "528c2931473a956ed0706cdc3d41a16030978c8807f211fb207b1f17f9c79e53"
+    },
+    "egg/thunderhead": {
+      "cells": 9,
+      "rawProofSha256": "ee34e2f0c79edb0e0bd02fba467c3631da18fb8f91c6ec35db4239d59d47332a"
+    },
+    "egg/whiteout": {
+      "cells": 9,
+      "rawProofSha256": "2f78914a74b5ee75ac6912a143dd00366d13c853135431234761b12c9e6bc74d"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/ashencrown": {
+      "cells": 127,
+      "rawProofSha256": "4cd8965616ac047a25bf0601b9ce96fb654f09569aac9e1a97828e01a57a5453"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/blackglass": {
+      "cells": 140,
+      "rawProofSha256": "a2be6535d6d1ef60c56eafa26306a99a3ac92f4d15c58af7ca64481971834d48"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/cinderline": {
+      "cells": 124,
+      "rawProofSha256": "dc148b34798db23801a544d669fddfe0fbf8c7d78a589c41039e7a5e1daa1f86"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/fulgar": {
+      "cells": 135,
+      "rawProofSha256": "a99cebdec95257f22ab252d8c046731c05b898d932508977c14403da9e434fe0"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/iceglass": {
+      "cells": 114,
+      "rawProofSha256": "7eeed4334f6a139da3eab135814522ef2df2f9ed2e3289ea0a57e1e6e0b15505"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/moraine": {
+      "cells": 139,
+      "rawProofSha256": "bb0c763eaa6e008213c5303f6bec4620f92429602a6ccbfb9edb978cd65723f2"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/thunderhead": {
+      "cells": 141,
+      "rawProofSha256": "23064c16e61e22c53b61ed4a1b00c23279e7514b09a360e74b8b3163bc1f291f"
+    },
+    "guardian_multi_arenas-full-v3-physical-commercial-stage33.json/whiteout": {
+      "cells": 118,
+      "rawProofSha256": "d582a795cc75a89abd7c04c37444d2394afe535d6eeeae047de11ef6f5da5ec9"
+    },
+    "level36-stock-solo-fallback-31db-stage33.json/blackglass": {
+      "cells": 553,
+      "rawProofSha256": "6c768dad563483e61b1ed72cc7924aecd712265ea128c665bddaf85459eb188d"
+    },
+    "level36-stock-solo-fallback-31db-stage33.json/cinderline": {
+      "cells": 542,
+      "rawProofSha256": "77e4d69fe4331b959cf6c344c328f1b491bc8bcc7bf38069fa7f7b20d461d53f"
+    },
+    "level36-stock-solo-fallback-31db-stage33.json/fulgar": {
+      "cells": 132,
+      "rawProofSha256": "bdea0d5abd75606a48eb711fd24e5b0e4805da92144876c0593ca35718c5785a"
+    },
+    "level36-stock-solo-fallback-31db-stage33.json/iceglass": {
+      "cells": 371,
+      "rawProofSha256": "dae0436909caa3080a01f274f8f3fc7bbea98c7f0b7797abca16dd6ebdbf1794"
+    },
+    "level36-stock-solo-fallback-31db-stage33.json/moraine": {
+      "cells": 417,
+      "rawProofSha256": "da551e5d6bbcae33830654baaa8200f167f62932bfa1e2f88993573467fd14bf"
+    },
+    "reedglass-canonical-solo-31db-stage33.json/reedglass": {
+      "cells": 176,
+      "rawProofSha256": "bc5142010877888b47b8e7582eda6b4648760b7a7b08fa6b09ef9b316dd97445"
+    },
+    "reedglass-optional-pair-31db-stage33.json/reedglass": {
+      "cells": 225,
+      "rawProofSha256": "3da35b00e67c97034ab5722cfed487bc457f62862e79578652e27eb699a74049"
+    },
+    "return/ashencrown": {
+      "cells": 21,
+      "rawProofSha256": "e6b082b2ac5de1314f2f882ebb1e40e0bfdd90e7f0201bf11b17dc09e1e78a95"
+    },
+    "return/blackglass": {
+      "cells": 6,
+      "rawProofSha256": "2f814662fd74a1d8278c6f00b4fd1e0472f80780d0fc18f89661307f53734ad4"
+    },
+    "return/cinderline": {
+      "cells": 6,
+      "rawProofSha256": "fe965adf80592543533cb64ccfd5c469194bef30a34c9c9c0e9972d0fe86d432"
+    },
+    "return/fulgar": {
+      "cells": 6,
+      "rawProofSha256": "f1088bc297d229b6b83d41a53b801527a9a58382bb2ebdfcac1563dd8ee357ff"
+    },
+    "return/iceglass": {
+      "cells": 6,
+      "rawProofSha256": "35c09452776d5ce8fc54147ffe8a5eb2c15bb8e7a8f64ac49b1f5b1e9f47bce8"
+    },
+    "return/moraine": {
+      "cells": 6,
+      "rawProofSha256": "8ac3ed76978f0528ce95b4e2c025d1a78c16c3e1e11aa142fb0db61303c4cb90"
+    },
+    "return/reedglass": {
+      "cells": 6,
+      "rawProofSha256": "7992968659d47ac30d461161cf3489bb9a0a0e5a5d4a4d84282b1b7831db3ecc"
+    },
+    "return/thunderhead": {
+      "cells": 15,
+      "rawProofSha256": "82f68c2d5432f2745f72639235b9aa66cc716e67d41e5f9f7a9dcd098f9c3609"
+    },
+    "return/whiteout": {
+      "cells": 18,
+      "rawProofSha256": "1c12cf4a92e849a074a5ee5e89140f931b7890990f974a43ecad2474fe826ebf"
+    },
+    "survey/ashencrown": {
+      "cells": 12,
+      "rawProofSha256": "fa313a86ab7e26429b8060ab7fcaa371ed0fe71f2d06d429f75fad93c9d4d5a3"
+    },
+    "survey/blackglass": {
+      "cells": 12,
+      "rawProofSha256": "25a0026a3316382ada7650091bb4f8ed8225b4332bf7bc6b1be2f3789a6d0046"
+    },
+    "survey/cinderline": {
+      "cells": 12,
+      "rawProofSha256": "630d9b818dc376b94496e7ed0181832fb1fd21b81274bd6c6cef47199acc5d65"
+    },
+    "survey/fulgar": {
+      "cells": 12,
+      "rawProofSha256": "a0eda0f0fd0575363f64d4b92543a97378c2964ba8e08901df3ae212f351a248"
+    },
+    "survey/iceglass": {
+      "cells": 12,
+      "rawProofSha256": "d8b274e7678edc93ce082756bc75a836d41e1305ee12cf510a24d5a96c7702a8"
+    },
+    "survey/moraine": {
+      "cells": 12,
+      "rawProofSha256": "2f5196b9b2a9247b7cd06c70cb49b2c0a27871b25de3d3e1d58bcce91eda0e23"
+    },
+    "survey/reedglass": {
+      "cells": 12,
+      "rawProofSha256": "1f85cb90475f987dc48129a167fafde0415364b60d44759e79f35f33e6e99315"
+    },
+    "survey/thunderhead": {
+      "cells": 12,
+      "rawProofSha256": "72d82c6b9492b82044c860da1319a1eac6b6a49524468f1417cb46d0b9207b2a"
+    },
+    "survey/whiteout": {
+      "cells": 12,
+      "rawProofSha256": "b48f0124de59ab415294bebe57c9f1038aae19817e3a0ab99c987a256a1ae688"
+    }
+  },
+  "nativePositiveEggRays": 162,
+  "regions": [
+    {
+      "baselineSha256": "92ae5f621fcc043bf0395b52a446eefd3d28cad74c80599ed1000360d38900b8",
+      "candidateSha256": "4ebc0c3cdec2b1d3139f41d799f495c8f2539698ea19ab9aac857137af526a7e",
+      "region": "region/r.-2.-5.mca"
+    },
+    {
+      "baselineSha256": "f9d6789ef343b12c62f9b08dcd79ac405b5a19cd50d244a420936072ba1ba35d",
+      "candidateSha256": "8200ce1399a4b6f1056cfefbab9e7c994fccb4b550eca21c66a39d91a6fedaed",
+      "region": "region/r.-3.-4.mca"
+    },
+    {
+      "baselineSha256": "c66d1b8c55e55fff2ec2eeeb23c320c799ec8178cfebf1e6989114dc6977e5e1",
+      "candidateSha256": "b9f06c79ccb41899b600660389c1690f375a7ad817b7cdcb78f2f015d7826751",
+      "region": "region/r.-3.3.mca"
+    },
+    {
+      "baselineSha256": "ee3ac4ef0364a0db7ba004bd3b7e13fa8ffcb3a4aa612c64a82047b4e635283a",
+      "candidateSha256": "05c7780a4bb69fe444cb2b8f9a99e6a4a08b75cd8628eba109cf71a2e9c3b80c",
+      "region": "region/r.-3.4.mca"
+    },
+    {
+      "baselineSha256": "04b6728310de84ceb90a4deacaf4ec47b7affc6270f14849b01e9b9220dca28d",
+      "candidateSha256": "203904aa31c03627c540edb0240ad738774e0934a8dc34c8990d36ef3157495b",
+      "region": "region/r.-4.-3.mca"
+    },
+    {
+      "baselineSha256": "6046a0d849605e49bac89797b9c9ce9c2d447be618778b950e79041bdfb2e644",
+      "candidateSha256": "859833fa6ce8cc65c9271fd2ca8efdffd09503240b20adbe295fb79280e3d126",
+      "region": "region/r.-4.2.mca"
+    },
+    {
+      "baselineSha256": "eb61fe5914b6c1cb419f0e7bc0fcb322fafd680b7bc0f40c0cb85ab94f9a5320",
+      "candidateSha256": "b030e3531f57abe354a959546d7530306019537eb88072bac0441328d264d279",
+      "region": "region/r.0.4.mca"
+    },
+    {
+      "baselineSha256": "6930c963086ad47162882595c6044fdb3554adc3dcb8a79b9d181f31481c0b3b",
+      "candidateSha256": "5071872de350cce9cde39fb01fbb6f34d1e0257d786d0f89356d1eedeab6577a",
+      "region": "region/r.2.1.mca"
+    },
+    {
+      "baselineSha256": "cd40dff1a6e5ec62fcc113590fc6c85cfe0f89a5d13a3a4a27b9150c4a18a2ed",
+      "candidateSha256": "121e6d8931586dad3c5af35839e0a2da1a3dcc460bdc1acb3a36c3251e7d08eb",
+      "region": "region/r.3.-2.mca"
+    },
+    {
+      "baselineSha256": "f540740d81265e2b5ae4ac5d819a653e6d5b2b8e9f8d11803c711d2c135b9927",
+      "candidateSha256": "492d08c91d7167516610d9c0a8a34967527fa9518ccbf3bd04b185e1508571b0",
+      "region": "region/r.3.1.mca"
+    },
+    {
+      "baselineSha256": "f770800543b19641c8e2794917d7c65ee5b615d78e592daba32e65161a3d751c",
+      "candidateSha256": "c9a01c265e93b2fcbe397d5dc59a78643b961d72a755d55f01276299cce75c55",
+      "region": "region/r.4.0.mca"
+    }
+  ],
+  "schema": "origins/stage33-selected-dungeon-descendant-raw-retention/1",
+  "uniqueRawCells": 3116
+}

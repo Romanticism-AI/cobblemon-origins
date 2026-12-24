@@ -1,0 +1,40 @@
+Fixture module /tmp/v91-common-fixture/signature_funded_fixture.py
+Fixture module /tmp/v91-common-fixture/signature_private_economy_fixture.py
+Requested variant common
+test_issue_three_harvests_kit_and_one_paid_native_service_join (test_corrected_starter_service_acquisition.Test.test_issue_three_harvests_kit_and_one_paid_native_service_join) ... Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:41] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:45] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:48] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:51] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:54] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:35:57] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:00] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:03] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:06] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:10] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:13] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:16] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:20] [main/INFO]: [STDOUT]: PASS actual funded signature canonical native projection and real compressed primary fixture
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:25] [main/INFO]: [STDOUT]: PASS independently earned actual paid signature proof accepted by released native exact codec; detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:36:28] [main/INFO]: [STDOUT]: PASS actual funded signature primary reconnect exact settled title, original serial and scope
+PASS F028 common independently earned actual material/commercial/Workshop plus 12 exact selected ordinary native DROP receipts, actual signed native signature payment and primary receipt, conserved debit and no duplicate; detached actors/visual keys only
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 71.609s
+
+OK

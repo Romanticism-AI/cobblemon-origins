@@ -1,0 +1,31 @@
+{
+  "carrier": "minecraft:stone_pickaxe",
+  "held3DModelChanged": false,
+  "historicalCustomModelData": 423215,
+  "installed": false,
+  "name": "Moraine Pick",
+  "nativeClientScreenshot": false,
+  "nativeSize": 32,
+  "opaque": 318,
+  "palette": {
+    "a": "#394c5c",
+    "b": "#547085",
+    "c": "#779eac",
+    "d": "#a6ccd0",
+    "e": "#d8eeea",
+    "f": "#243b47",
+    "g": "#3f6470",
+    "h": "#79a6ad",
+    "o": "#23303c",
+    "q": "#44352e",
+    "r": "#76573f",
+    "t": "#af8052",
+    "u": "#d0a877",
+    "w": "#79706b",
+    "x": "#aca29a",
+    "y": "#c5d1cf"
+  },
+  "sha256": "79c7b79cbd7acf82d4658974debb2a2b573cc7f9e88c6b0dd9b411d3afbca721",
+  "source": "explicit original literal hand-placed pixel rows",
+  "visualApproval": false
+}

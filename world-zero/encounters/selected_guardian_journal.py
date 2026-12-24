@@ -318,6 +318,7 @@ class SelectedJournal:
         # journal, never from caller/native completion observation expiry.
         need(row[4]=='terminal' and row[11] is not None and digest(row[11])==row[13],'exact retained successful terminal required')
         terminal=self._terminal(p,row,row[11],row[12],now)
+        need(self.db.execute('SELECT run FROM selected_battle WHERE id=?',(terminal['battle'],)).fetchone()==(p['run'],),'damaged retained selected terminal battle identity')
         deadline=terminal['observed']+13200
         if p['site'] in CONTACTS:
             egg=self.db.execute('SELECT raw,mac,sha FROM selected_egg WHERE run=?',(p['run'],)).fetchone()

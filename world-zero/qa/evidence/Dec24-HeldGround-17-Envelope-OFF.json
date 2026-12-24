@@ -1,0 +1,1079 @@
+{
+  "agentReviewedSelectedSites": 15,
+  "currentNativeActiveBedsUnchanged": 0,
+  "currentStaticGroundRosterUnchanged": 40,
+  "exactRegionFiles": {
+    "region/r.-2.1.mca": "df5a93f1ef38eea661efd4d997b959a51284fe5b6c2051117b93482f5986a7c6",
+    "region/r.-3.-1.mca": "e8632435b864cd72e44f822f8dcdd37ca275346fb0d8bcefa164002bb0e43fb1",
+    "region/r.-3.-4.mca": "ed17550d22c5dcb5a6e4b4737d3220d051dab03f632733ed8e07ce4d221ca56c",
+    "region/r.-4.-4.mca": "cc719f8305fed167447c9b509b26d5b771992e7a80b7e42aeb5aa1cf880d750b",
+    "region/r.-4.3.mca": "183cf9d42ed3391210f3100a73481e942e43916dbfdce591427f50131db4b40d",
+    "region/r.-5.3.mca": "18e481596d54a1c3ce31476c5dd1abea918fd90bab974366462caeb269ee72d8",
+    "region/r.0.4.mca": "b4126eb6e6582a2b3456aec84d76055cfb460c6acf31f6177a3ebcd4bce0b453",
+    "region/r.1.0.mca": "3d8c7360ae1cbf8ba7de731a874651766445c636dc39a47f4000cae62ae27fce",
+    "region/r.3.1.mca": "7750870a9313525c05e9318ad037966b4317cebc82fe4eab22ccb916b509e20f",
+    "region/r.4.0.mca": "6f69ecda8c4ed0409971a28a9218d511aafa5830129973c5fc60d74c5abc083b"
+  },
+  "geometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "rawBodyCells": 24,
+  "rawFloorCells": 17,
+  "releasedCobblemonSha256": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "repin": false,
+  "rows": [
+    {
+      "approval": "user_approved",
+      "baseScale": 0.8,
+      "bed": [
+        -1195,
+        110,
+        -443
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-75,-28": "46ebe71a4b1fa74bddbb5b1b143c39686e29af73dacf07f1390481ce8a9f0836",
+        "-76,-28": "7c4562c5f97e883fbe962c0130eaef3fac13a912178c510e70d7ad4b08afb149"
+      },
+      "conservativeHeight": 0.5,
+      "conservativeWidth": 0.6,
+      "cooldownMaxTicks": 850,
+      "cooldownMinTicks": 500,
+      "family": "F006",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:andesite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 1,
+      "nativeRegion": "region/r.-3.-1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/rattata.json",
+      "nativeSpeciesSha256": "52ead839cf8060ec5a48b61a9dfa13320cf813946af7c0ca25e1071bd59b3c65",
+      "observer": [
+        -1202,
+        110,
+        -443
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Articuno",
+      "regionSha": "e8632435b864cd72e44f822f8dcdd37ca275346fb0d8bcefa164002bb0e43fb1",
+      "requiredCharacterLevel": 1,
+      "requiredRegionalMilestone": 0,
+      "site": "frostwillow-run-geodude",
+      "slot": "frostwillow-run-geodude/bed-01",
+      "species": "cobblemon:rattata",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.55,
+      "bed": [
+        -1167,
+        108,
+        -419
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-73,-27": "73a3be4e0acc28e4216dbef63416395f7d3402909297cd821153799409c74742",
+        "-74,-27": "0f15297d07a88e02972fcfe4917f72e9eaec8d1f55b03b9b84f21d05aa4659c3"
+      },
+      "conservativeHeight": 1,
+      "conservativeWidth": 1,
+      "cooldownMaxTicks": 800,
+      "cooldownMinTicks": 500,
+      "family": "F029",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:tuff"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 2,
+      "nativeRegion": "region/r.-3.-1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation2/togepi.json",
+      "nativeSpeciesSha256": "319cef679ec7fb6acf0546813a1eba13410e4ae26d1b7e2de1d8285232f0004b",
+      "observer": [
+        -1174,
+        108,
+        -419
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Articuno",
+      "regionSha": "e8632435b864cd72e44f822f8dcdd37ca275346fb0d8bcefa164002bb0e43fb1",
+      "requiredCharacterLevel": 2,
+      "requiredRegionalMilestone": 0,
+      "site": "frostwillow-run-rattata",
+      "slot": "frostwillow-run-rattata/bed-01",
+      "species": "cobblemon:togepi",
+      "temperament": "passive"
+    },
+    {
+      "approval": "user_approved",
+      "baseScale": 0.8,
+      "bed": [
+        -813,
+        91,
+        676
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-51,42": "bee60080e18f587043aad71fb0ad660eb8465e05f5bac1c3338f194a1521b63f",
+        "-52,42": "00d872b3cb727b3014450ba5eed578fda7776d81d269f8b67e4e165fb87dff5d"
+      },
+      "conservativeHeight": 0.5,
+      "conservativeWidth": 0.6,
+      "cooldownMaxTicks": 850,
+      "cooldownMinTicks": 500,
+      "family": "F006",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:blackstone"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 1,
+      "nativeRegion": "region/r.-2.1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/rattata.json",
+      "nativeSpeciesSha256": "52ead839cf8060ec5a48b61a9dfa13320cf813946af7c0ca25e1071bd59b3c65",
+      "observer": [
+        -820,
+        91,
+        676
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "df5a93f1ef38eea661efd4d997b959a51284fe5b6c2051117b93482f5986a7c6",
+      "requiredCharacterLevel": 1,
+      "requiredRegionalMilestone": 0,
+      "site": "emberthorn-wash-geodude",
+      "slot": "emberthorn-wash-geodude/bed-01",
+      "species": "cobblemon:rattata",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.6,
+      "bed": [
+        -786,
+        90,
+        697
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-50,43": "8e0eeba87e9e243a6615720b04d5c70454395015b1f95aeecfab0621e85e0c2f"
+      },
+      "conservativeHeight": 1.1,
+      "conservativeWidth": 0.7,
+      "cooldownMaxTicks": 800,
+      "cooldownMinTicks": 500,
+      "family": "F084",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:terracotta"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 2,
+      "nativeRegion": "region/r.-2.1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation3/torchic.json",
+      "nativeSpeciesSha256": "f70cd81d4bd47044290ae4707687767f6e035a549586bdbf5a0d4726aa714938",
+      "observer": [
+        -793,
+        90,
+        697
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "df5a93f1ef38eea661efd4d997b959a51284fe5b6c2051117b93482f5986a7c6",
+      "requiredCharacterLevel": 2,
+      "requiredRegionalMilestone": 0,
+      "site": "emberthorn-wash-rattata",
+      "slot": "emberthorn-wash-rattata/bed-01",
+      "species": "cobblemon:torchic",
+      "temperament": "passive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.4,
+      "bed": [
+        801,
+        74,
+        397
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "49,24": "0141715f1f3f7839b02fd93c50ba731a9391c7ec6b4b52324acb07fc7b7c9c31",
+        "50,24": "6b7f820d3fe3d0e7ca362c999e9d5fceb4445cfe38230861e1f7e522ab4431fa"
+      },
+      "conservativeHeight": 0.9,
+      "conservativeWidth": 0.6,
+      "cooldownMaxTicks": 850,
+      "cooldownMinTicks": 500,
+      "family": "F050",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:tuff"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 1,
+      "nativeRegion": "region/r.1.0.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation2/pichu.json",
+      "nativeSpeciesSha256": "d00cd8c14e0de33c7c4fe28823b1622f743108499098999079e2cbc225f8358a",
+      "observer": [
+        794,
+        74,
+        397
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "3d8c7360ae1cbf8ba7de731a874651766445c636dc39a47f4000cae62ae27fce",
+      "requiredCharacterLevel": 1,
+      "requiredRegionalMilestone": 0,
+      "site": "reedwind-meadows-geodude",
+      "slot": "reedwind-meadows-geodude/bed-01",
+      "species": "cobblemon:pichu",
+      "temperament": "skittish"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.6,
+      "bed": [
+        827,
+        74,
+        423
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "51,26": "d8f0e9f442fe942010846b830f83018a60091e3e086e3b64801eb518f6490b1e"
+      },
+      "conservativeHeight": 1.1,
+      "conservativeWidth": 0.7,
+      "cooldownMaxTicks": 800,
+      "cooldownMinTicks": 500,
+      "family": "F038",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:clay"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 2,
+      "nativeRegion": "region/r.1.0.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation2/chikorita.json",
+      "nativeSpeciesSha256": "986e5a400a6ff718f06704fffe6985892d984d50db1c34a672dd0d472ff7dd3d",
+      "observer": [
+        820,
+        74,
+        423
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "3d8c7360ae1cbf8ba7de731a874651766445c636dc39a47f4000cae62ae27fce",
+      "requiredCharacterLevel": 2,
+      "requiredRegionalMilestone": 0,
+      "site": "reedwind-meadows-rattata",
+      "slot": "reedwind-meadows-rattata/bed-01",
+      "species": "cobblemon:chikorita",
+      "temperament": "passive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.7,
+      "bed": [
+        -1684,
+        99,
+        -1541
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-106,-97": "329045b1dc63fd881de4fcaa69445cc613df657cc6fbbdd37b4b17a1dfe29165"
+      },
+      "conservativeHeight": 0.5,
+      "conservativeWidth": 1,
+      "cooldownMaxTicks": 1150,
+      "cooldownMinTicks": 700,
+      "family": "F087",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:tuff_bricks"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 4,
+      "nativeRegion": "region/r.-4.-4.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/paras.json",
+      "nativeSpeciesSha256": "8b17218b5b85ab2b886a95ae68073af12775846cab6f137dbef946991f980816",
+      "observer": [
+        -1684,
+        99,
+        -1549
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Articuno",
+      "regionSha": "cc719f8305fed167447c9b509b26d5b771992e7a80b7e42aeb5aa1cf880d750b",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestone": 3,
+      "site": "hangingwater-rimewood-abra",
+      "slot": "hangingwater-rimewood-abra/bed-01",
+      "species": "cobblemon:paras",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.625,
+      "bed": [
+        -2007,
+        75,
+        1662
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-126,103": "ae547ff7add695ebfd2a0700bcf5de87e6f2f188c9b888f148af350403a340f3"
+      },
+      "conservativeHeight": 1.3,
+      "conservativeWidth": 0.8,
+      "cooldownMaxTicks": 1150,
+      "cooldownMinTicks": 700,
+      "family": "F065",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:blackstone"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 4,
+      "nativeRegion": "region/r.-4.3.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/charmander.json",
+      "nativeSpeciesSha256": "612841dc856e4dce317ed5257f854808236ac3a50bf963935390e4b00c40bf97",
+      "observer": [
+        -2015,
+        75,
+        1662
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "183cf9d42ed3391210f3100a73481e942e43916dbfdce591427f50131db4b40d",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestone": 3,
+      "site": "blackglass-cinderwood-ekans",
+      "slot": "blackglass-cinderwood-ekans/bed-01",
+      "species": "cobblemon:charmander",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.5,
+      "bed": [
+        -1971,
+        81,
+        1660
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-124,103": "7f68c5d6841ccd97cba8f51bc42afdd430d01fc9cd0bebe354b6e2644de2d1ee"
+      },
+      "conservativeHeight": 1.15,
+      "conservativeWidth": 0.8,
+      "cooldownMaxTicks": 1300,
+      "cooldownMinTicks": 800,
+      "family": "F067",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:calcite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 5,
+      "nativeRegion": "region/r.-4.3.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation2/cyndaquil.json",
+      "nativeSpeciesSha256": "0093fd206264289e8cbed61c8db3d6ee78089631b7f6156570d7d1c0c287c4c1",
+      "observer": [
+        -1979,
+        81,
+        1660
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "183cf9d42ed3391210f3100a73481e942e43916dbfdce591427f50131db4b40d",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestone": 3,
+      "site": "blackglass-cinderwood-nacli",
+      "slot": "blackglass-cinderwood-nacli/bed-01",
+      "species": "cobblemon:cyndaquil",
+      "temperament": "skittish"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.85,
+      "bed": [
+        1947,
+        92,
+        947
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "121,58": "27c6370b602bf58e7ab78967e7cf3a11de69d20877218039b628968c4c1396a9",
+        "121,59": "1ca6da6addc0e4e5ce285f89ecf928d4293ee6ae1663ad77b07fdb13008a6b8c"
+      },
+      "conservativeHeight": 0.8,
+      "conservativeWidth": 0.7,
+      "cooldownMaxTicks": 1150,
+      "cooldownMinTicks": 700,
+      "family": "F036",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:moss_block"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 4,
+      "nativeRegion": "region/r.3.1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/bulbasaur.json",
+      "nativeSpeciesSha256": "4873260d28958d6696ad88d6da8f10ff81cabd2661b9266c9341a96d8135484d",
+      "observer": [
+        1947,
+        92,
+        939
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "7750870a9313525c05e9318ad037966b4317cebc82fe4eab22ccb916b509e20f",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestone": 3,
+      "site": "gale-reed-commons-budew",
+      "slot": "gale-reed-commons-budew/bed-01",
+      "species": "cobblemon:bulbasaur",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.6,
+      "bed": [
+        1947,
+        96,
+        986
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "121,61": "d70e8453441dbfb46df5a63ffbbaed7ee942be802fd7d5061ec6cfb6f86a1212"
+      },
+      "conservativeHeight": 0.7,
+      "conservativeWidth": 0.75,
+      "cooldownMaxTicks": 1300,
+      "cooldownMinTicks": 800,
+      "family": "F055",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:andesite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 5,
+      "nativeRegion": "region/r.3.1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation5/sewaddle.json",
+      "nativeSpeciesSha256": "b918f70b3e0589477d3e418d5db3fb26aa191525a7e79d6332ebf3433fec51c4",
+      "observer": [
+        1947,
+        96,
+        978
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "7750870a9313525c05e9318ad037966b4317cebc82fe4eab22ccb916b509e20f",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestone": 3,
+      "site": "gale-reed-commons-mareep",
+      "slot": "gale-reed-commons-mareep/bed-01",
+      "species": "cobblemon:sewaddle",
+      "temperament": "passive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.7,
+      "bed": [
+        1974,
+        91,
+        985
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "123,61": "c351fe3df899edad7de5c2d8f8efce36ffa00b88309d0ba010df1fb6741be814"
+      },
+      "conservativeHeight": 1,
+      "conservativeWidth": 0.75,
+      "cooldownMaxTicks": 1450,
+      "cooldownMinTicks": 900,
+      "family": "F061",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:tuff_bricks"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 6,
+      "nativeRegion": "region/r.3.1.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation4/turtwig.json",
+      "nativeSpeciesSha256": "4c772f06fb3f6c85bfa0fb5b582220e551b14e8298db8867fd20b25a85a30240",
+      "observer": [
+        1974,
+        91,
+        977
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "7750870a9313525c05e9318ad037966b4317cebc82fe4eab22ccb916b509e20f",
+      "requiredCharacterLevel": 6,
+      "requiredRegionalMilestone": 3,
+      "site": "gale-reed-commons-riolu",
+      "slot": "gale-reed-commons-riolu/bed-01",
+      "species": "cobblemon:turtwig",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.9,
+      "bed": [
+        48,
+        158,
+        2139
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "3,133": "4a77607af0efd7e2adae5dab0d2acfd03ab43a8f40a13c31213aeafda5defeac"
+      },
+      "conservativeHeight": 1.1,
+      "conservativeWidth": 0.6,
+      "cooldownMaxTicks": 2000,
+      "cooldownMinTicks": 1300,
+      "family": "F064",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:andesite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 9,
+      "nativeRegion": "region/r.0.4.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation3/bagon.json",
+      "nativeSpeciesSha256": "224644a09af7b11ab8dc00c69d7d4afa8c7ed06c7423df355af54d7c97903354",
+      "observer": [
+        56,
+        158,
+        2139
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "b4126eb6e6582a2b3456aec84d76055cfb460c6acf31f6177a3ebcd4bce0b453",
+      "requiredCharacterLevel": 9,
+      "requiredRegionalMilestone": 6,
+      "site": "ashen-crown-shoulders-rhyhorn",
+      "slot": "ashen-crown-shoulders-rhyhorn/bed-01",
+      "species": "cobblemon:bagon",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.85,
+      "bed": [
+        -1410,
+        141,
+        -1928
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-89,-121": "ca8232be263866fcc40d78039fd584840e2aa2e3f08b404600c388b9527948d6"
+      },
+      "conservativeHeight": 1,
+      "conservativeWidth": 1,
+      "cooldownMaxTicks": 1800,
+      "cooldownMinTicks": 1150,
+      "family": "F024",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:tuff"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 8,
+      "nativeRegion": "region/r.-3.-4.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation3/snorunt.json",
+      "nativeSpeciesSha256": "ed44a0b3d3073d349a730e76f9eaa553c9f458b6ad4584e8424923816fbed464",
+      "observer": [
+        -1418,
+        141,
+        -1928
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Articuno",
+      "regionSha": "ed17550d22c5dcb5a6e4b4737d3220d051dab03f632733ed8e07ce4d221ca56c",
+      "requiredCharacterLevel": 8,
+      "requiredRegionalMilestone": 6,
+      "site": "needlewind-tarns-zorua",
+      "slot": "needlewind-tarns-zorua/bed-01",
+      "species": "cobblemon:snorunt",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.625,
+      "bed": [
+        -2052,
+        88,
+        1641
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "-129,102": "b96c37e15d592e6d07c79b8e454df5e5a371b14c1a0fc55d02cbb06daa11aa1e"
+      },
+      "conservativeHeight": 1.3,
+      "conservativeWidth": 0.8,
+      "cooldownMaxTicks": 1150,
+      "cooldownMinTicks": 700,
+      "family": "F065",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:blackstone"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 4,
+      "nativeRegion": "region/r.-5.3.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/charmander.json",
+      "nativeSpeciesSha256": "612841dc856e4dce317ed5257f854808236ac3a50bf963935390e4b00c40bf97",
+      "observer": [
+        -2052,
+        88,
+        1633
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Moltres",
+      "regionSha": "18e481596d54a1c3ce31476c5dd1abea918fd90bab974366462caeb269ee72d8",
+      "requiredCharacterLevel": 4,
+      "requiredRegionalMilestone": 3,
+      "site": "warmlee-ekans-2",
+      "slot": "warmlee-ekans-2/bed-01",
+      "species": "cobblemon:charmander",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.8,
+      "bed": [
+        2358,
+        112,
+        198
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          0,
+          1,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "147,11": "a245a5c6e9b82532cd846bc14b481e75b6c24d3558ab3d758d8bf05381d7aa48",
+        "147,12": "7975189b27525d07e298a53437f3c8e45652fb4a2cc9a05128c96ffa4cd2396f"
+      },
+      "conservativeHeight": 1.4,
+      "conservativeWidth": 0.7,
+      "cooldownMaxTicks": 1450,
+      "cooldownMinTicks": 900,
+      "family": "F046",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:andesite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 5,
+      "nativeRegion": "region/r.4.0.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation1/machop.json",
+      "nativeSpeciesSha256": "794efcf6534bbea2405a4775ba0e838fb398e5f85dc86116c010090e3e4a471b",
+      "observer": [
+        2358,
+        112,
+        190
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "6f69ecda8c4ed0409971a28a9218d511aafa5830129973c5fc60d74c5abc083b",
+      "requiredCharacterLevel": 5,
+      "requiredRegionalMilestone": 3,
+      "site": "fulgar-riolu-2",
+      "slot": "fulgar-riolu-2/bed-01",
+      "species": "cobblemon:machop",
+      "temperament": "defensive"
+    },
+    {
+      "approval": "agent_reviewed",
+      "baseScale": 0.7,
+      "bed": [
+        2300,
+        99,
+        237
+      ],
+      "bodyRelative": [
+        [
+          0,
+          0,
+          0,
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "chunkPacketSha": {
+        "143,14": "35e63ac5c331b28aca5baec5ba4aafa2422563613e75d0c716cecdcc81013b04",
+        "144,14": "5e0171eb73924d83d47a22adc7488d04bab6ae21aed3c914116dc5a35d530eea"
+      },
+      "conservativeHeight": 1,
+      "conservativeWidth": 0.75,
+      "cooldownMaxTicks": 1450,
+      "cooldownMinTicks": 900,
+      "family": "F061",
+      "floorRelative": [
+        [
+          0,
+          -1,
+          0,
+          {
+            "Name": "minecraft:andesite"
+          }
+        ]
+      ],
+      "independentTypedGateRequired": true,
+      "level": 6,
+      "nativeRegion": "region/r.4.0.mca",
+      "nativeRuntimeApproved": false,
+      "nativeSpeciesPath": "data/cobblemon/species/generation4/turtwig.json",
+      "nativeSpeciesSha256": "4c772f06fb3f6c85bfa0fb5b582220e551b14e8298db8867fd20b25a85a30240",
+      "observer": [
+        2308,
+        99,
+        237
+      ],
+      "observerEyeRaySampled": true,
+      "observerSupportExact": true,
+      "realm": "Zapdos",
+      "regionSha": "6f69ecda8c4ed0409971a28a9218d511aafa5830129973c5fc60d74c5abc083b",
+      "requiredCharacterLevel": 6,
+      "requiredRegionalMilestone": 3,
+      "site": "fulgar-leeward-basin-riolu",
+      "slot": "fulgar-leeward-basin-riolu/bed-01",
+      "species": "cobblemon:turtwig",
+      "temperament": "defensive"
+    }
+  ],
+  "runtimeActivation": false,
+  "schema": "origins/held-ground-replacement-insertion-envelope/1",
+  "selectedStaticGroundReplacements": 17,
+  "sourceHeldBeds": 32,
+  "sourcePolicySha256": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "userApprovedRootsInSelectedSites": 2
+}

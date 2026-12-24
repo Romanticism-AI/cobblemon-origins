@@ -67,7 +67,7 @@ public final class CorrectedPresentationCompositionUnit implements CorrectedWood
   if(!guideAvailable(src))return 0;var p=src.method_44023();long now=world.method_8510();var ctx=admission.currentProfile(world,p,now);String realm=null;
   if(profileCurrent(ctx,p,now)){String raw=(String)ctx.profile().fields().get("realm");realm=raw.substring(0,1).toUpperCase(Locale.ROOT)+raw.substring(1).toLowerCase(Locale.ROOT);}
   var root=server.method_3734().method_9235().getRoot();var available=new HashSet<String>();for(String name:CorrectedPlayerGuide.roots())if(root.getChild(name)!=null)available.add(name);
-  if(!guideAvailable(src))return 0;for(String line:CorrectedPlayerGuide.lines(available,realm))p.method_7353(class_2561.method_43470(line),false);return 1;
+  if(!guideAvailable(src))return 0;for(String line:CorrectedPlayerGuide.lines(available,realm))p.method_7353(CorrectedPlayerGuide.nativeLine(line),false);return 1;
  }
  private static boolean sameClient(Client c,class_3222 p){return c!=null&&c.actor()==p&&c.session()==p.method_45163()&&c.handler()==p.field_13987;}
  private Client client(class_3222 p){var c=clients.get(p.method_5667());return sameClient(c,p)?c:null;}

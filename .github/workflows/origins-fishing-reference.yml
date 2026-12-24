@@ -21,6 +21,15 @@ on:
       - 'world-zero/qa/native/gametest/run_gear_gametest.py'
       - 'world-zero/qa/native/gametest/OriginsIntegratedDormantGameTest.java'
       - 'world-zero/qa/native/gametest/run_integrated_dormant_gametest.py'
+      - 'world-zero/qa/native/gametest/OriginsNativeStockCaptureGameTest.java'
+      - 'world-zero/qa/native/gametest/OriginsStockPopulationRegistryGameTest.java'
+      - 'world-zero/qa/native/gametest/run_native_stock_capture_gametest.py'
+      - 'world-zero/qa/native/gametest/OriginsPopulationTemperament*.java'
+      - 'world-zero/qa/native/gametest/run_population_temperament*.py'
+      - 'world-zero/qa/native/gametest/OriginsStockFishingBiteGameTest.java'
+      - 'world-zero/qa/native/gametest/run_stock_fishing_bite_gametest.py'
+      - 'world-zero/qa/native/gametest/run_explicit_missing_manifest_gametest.py'
+      - 'world-zero/qa/corrected_woodland_explicit_runtime_packager.py'
       - 'world-zero/wildlife/native/renewable_population/**'
       - 'world-zero/wildlife/native/dungeon_reward/**'
       - 'world-zero/wildlife/corrected-drop-book-153.json'
@@ -94,7 +103,7 @@ concurrency:
 jobs:
   closed-reference:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -182,6 +191,64 @@ jobs:
             ${{ runner.temp }}/native-integrated-gametest/gametest.xml
             ${{ runner.temp }}/native-integrated-gametest/receipt.json
           retention-days: 14
+          if-no-files-found: warn
+
+
+      - name: Actual stock capture with independent post-stop party and entity-region scan
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/qa/native/gametest/run_native_stock_capture_gametest.py \
+            "$RUNNER_TEMP/origins-fishing-inputs" "$RUNNER_TEMP/native-stock-capture" \
+            --dependency-classes "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --gametest "$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+      - name: Actual native scoped stock wild aggression, defense and gate loss
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/qa/native/gametest/run_population_temperament_lifecycle_gametest.py \
+            "$RUNNER_TEMP/origins-fishing-inputs" "$RUNNER_TEMP/native-population-temperament" \
+            --dependency-classes "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --gametest "$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+      - name: Actual stock fishing natural READY, stock reel and no-loot discard
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/qa/native/gametest/run_stock_fishing_bite_gametest.py \
+            "$RUNNER_TEMP/origins-fishing-inputs" "$RUNNER_TEMP/native-stock-fishing" \
+            --compile-reference "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --gametest "$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+      - name: Actual explicit installer rejects absent independent configuration
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          python3 -B world-zero/qa/corrected_woodland_explicit_runtime_packager.py \
+            --classes "$RUNNER_TEMP/compiled-woodland-OFF" \
+            --out "$RUNNER_TEMP/ORIGINS-Woodland-EXPLICIT-OFF.jar" \
+            --report "$RUNNER_TEMP/ORIGINS-Woodland-EXPLICIT-Readiness.json"
+          python3 -B world-zero/qa/native/gametest/run_explicit_missing_manifest_gametest.py \
+            "$RUNNER_TEMP/origins-fishing-inputs" "$RUNNER_TEMP/native-explicit-denial" \
+            --artifact "$RUNNER_TEMP/ORIGINS-Woodland-EXPLICIT-OFF.jar" \
+            --readiness "$RUNNER_TEMP/ORIGINS-Woodland-EXPLICIT-Readiness.json" \
+            --gametest "$RUNNER_TEMP/gear-fabric-gametest-api-v1.jar"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-stock-and-explicit-OFF
+          path: |
+            ${{ runner.temp }}/native-stock-capture/native-gametest.log
+            ${{ runner.temp }}/native-stock-capture/gametest.xml
+            ${{ runner.temp }}/native-stock-capture/receipt.json
+            ${{ runner.temp }}/native-population-temperament/native-gametest.log
+            ${{ runner.temp }}/native-population-temperament/gametest.xml
+            ${{ runner.temp }}/native-population-temperament/receipt.json
+            ${{ runner.temp }}/native-stock-fishing/native-gametest.log
+            ${{ runner.temp }}/native-stock-fishing/gametest.xml
+            ${{ runner.temp }}/native-stock-fishing/receipt.json
+            ${{ runner.temp }}/native-explicit-denial/native-explicit-denial.log
+            ${{ runner.temp }}/native-explicit-denial/receipt.json
+            ${{ runner.temp }}/ORIGINS-Woodland-EXPLICIT-Readiness.json
+          retention-days: 7
           if-no-files-found: warn
 
       - uses: actions/upload-artifact@v4

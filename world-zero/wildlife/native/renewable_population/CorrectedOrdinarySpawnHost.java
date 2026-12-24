@@ -62,7 +62,7 @@ public final class CorrectedOrdinarySpawnHost implements AutoCloseable{
  private PokemonEntity loading;private boolean saw,duplicate,closed;
  private CorrectedOrdinarySpawnHost(MinecraftServer s,class_3218 w,CorrectedOriginScope scope,CorrectedOrdinarySiteCatalog c,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness cw,CorrectedNativeSpeciesJarWitness.Witness jar,Host h,String pp,String gp,Field f){server=s;world=w;this.scope=scope;catalog=c;permit=p;code=cw;this.jar=jar;host=h;preparedPin=pp;generationPin=gp;transport=f;}
  public static synchronized CorrectedOrdinarySpawnHost armPrivate(boolean explicit,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Host h,String preparedPin,String generationPin){
-  if(!CorrectedPopulationTemperament.transformed()||!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||p==null||code==null||h==null||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedOrdinarySpawnHost.class)||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!FiftyRegionalAdmission.digest(preparedPin)||!FiftyRegionalAdmission.digest(generationPin)||preparedPin.equals(generationPin)||!CorrectedOrdinaryFirstEngagementHost.transformed()||!CorrectedOrdinarySaveBoundary.SaveMounted.class.isAssignableFrom(class_3218.class)||ACTIVE.containsKey(s)||hooksPoisoned)return null;
+  if(!CorrectedPopulationTemperament.transformed()||!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||p==null||code==null||h==null||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedOrdinarySpawnHost.class)||!code.matchesActualClassOrigin(CorrectedPopulationGroundContact.class)||!code.matchesActualClassOrigin(CorrectedPopulationTemperament.class)||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!FiftyRegionalAdmission.digest(preparedPin)||!FiftyRegionalAdmission.digest(generationPin)||preparedPin.equals(generationPin)||!CorrectedOrdinaryFirstEngagementHost.transformed()||!CorrectedOrdinarySaveBoundary.SaveMounted.class.isAssignableFrom(class_3218.class)||ACTIVE.containsKey(s)||hooksPoisoned)return null;
   try{
    if(jar==null||!jar.matchesLoaded(catalog))return null;var scope=CorrectedOriginScope.from(p.scope());if(scope==null||!h.current(scope,s,w,w.method_8510()))return null;
    var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
@@ -133,7 +133,12 @@ public final class CorrectedOrdinarySpawnHost implements AutoCloseable{
   for(var q:List.copyOf(inserted.entrySet())){
    var i=q.getValue();var x=i.pending();try{
     if(now-i.tick()>40){inserted.remove(q.getKey(),i);fail(x);continue;}
-    if(now<=i.tick()||!landing(x,true,true)||!actor(x,now))continue;
+    // Wait for the actual original entity association. NoAI stock entities
+    // remain ungrounded on a solid floor until stock collision is observed.
+    // Exact existing actor, durable insertion, body, raw and alias rules
+    // precede the single physical move. A failed attempt is held, never retried.
+    if(now<=i.tick()||!actor(x,now)||!landing(x,true,false)||x.pokemon().getEntity()!=x.entity())continue;
+    var site=x.p().site;if(!CorrectedPopulationGroundContact.confirm(x.entity(),world,site.bx(),site.by(),site.bz())||!landing(x,true,true)){inserted.remove(q.getKey(),i);fail(x);continue;}
     var b=new Bound(x.p(),i.tick(),now,generationPin);inserted.remove(q.getKey(),i);awaiting.put(q.getKey(),new Retained(x,b));host.bound(b);
    }catch(ReflectiveOperationException|GeneralSecurityException|RuntimeException|LinkageError denied){inserted.remove(q.getKey(),i);awaiting.remove(q.getKey());fail(x);}
   }

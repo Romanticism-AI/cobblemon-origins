@@ -1,0 +1,48 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStageInstallation": false,
+  "actualStockInsertionSamples": [
+    "frostwillow-run-geodude cobblemon:rattata 1 actualW=0.4320000112056732 actualH=0.35999998450279236 grounded=true translatedFloorExact=true approval=user_approved",
+    "frostwillow-run-rattata cobblemon:togepi 2 actualW=0.5018749833106995 actualH=0.5018749833106995 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "emberthorn-wash-geodude cobblemon:rattata 1 actualW=0.4320000112056732 actualH=0.35999998450279236 grounded=true translatedFloorExact=true approval=user_approved",
+    "emberthorn-wash-rattata cobblemon:torchic 2 actualW=0.38324999809265137 actualH=0.6022500395774841 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "reedwind-meadows-geodude cobblemon:pichu 1 actualW=0.2160000056028366 actualH=0.32399997115135193 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "reedwind-meadows-rattata cobblemon:chikorita 2 actualW=0.38324999809265137 actualH=0.6022500395774841 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "hangingwater-rimewood-abra cobblemon:paras 4 actualW=0.65625 actualH=0.328125 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "blackglass-cinderwood-ekans cobblemon:charmander 4 actualW=0.46875 actualH=0.76171875 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "blackglass-cinderwood-nacli cobblemon:cyndaquil 5 actualW=0.3799999952316284 actualH=0.5462499856948853 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "gale-reed-commons-budew cobblemon:bulbasaur 4 actualW=0.557812511920929 actualH=0.637499988079071 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "gale-reed-commons-mareep cobblemon:sewaddle 5 actualW=0.42750000953674316 actualH=0.39899998903274536 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "gale-reed-commons-riolu cobblemon:turtwig 6 actualW=0.5053125023841858 actualH=0.6737499833106995 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "ashen-crown-shoulders-rhyhorn cobblemon:bagon 9 actualW=0.5400000214576721 actualH=0.9900000095367432 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "needlewind-tarns-zorua cobblemon:snorunt 8 actualW=0.8393750190734863 actualH=0.8393750190734863 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "warmlee-ekans-2 cobblemon:charmander 4 actualW=0.46875 actualH=0.76171875 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "fulgar-riolu-2 cobblemon:machop 5 actualW=0.5320000052452087 actualH=1.0640000104904175 grounded=true translatedFloorExact=true approval=agent_reviewed",
+    "fulgar-leeward-basin-riolu cobblemon:turtwig 6 actualW=0.5053125023841858 actualH=0.6737499833106995 grounded=true translatedFloorExact=true approval=agent_reviewed"
+  ],
+  "alphaReady": false,
+  "exactEnvelopeSha256": "503c5d58b01763bc8872dadee0ddd391be1eff65560954ddcea8bbf12f940f64",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "c1a9003e029c054283859287764e9db4ef0c20104b5125b17bd5fb1895594c8a",
+  "nativeAuthenticationObserved": false,
+  "nativeFieldAbilityObserved": false,
+  "nativeRosterRepinned": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "ec22db2cab649031e42f9e51cb480f2b35b37491e24c9d622a965fcd215ec439",
+  "schema": "origins/native-held-ground-replacement-insertion-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsHeldGroundReplacementInsertionGameTest.java": "94238454f4fbdfa0e5e7c20899c58310062a43b4c6b7d9455e6db028b8aeb411",
+    "qa/native/gametest/run_held_ground_replacement_insertion_gametest.py": "a9314dbef1fc1a2cd1ebe4e7e7975167a3ce6df88e6ff898a68b8957153f8227",
+    "wildlife/native/renewable_population/CorrectedPopulationGroundContact.java": "4e48d1a7a500a74f803f57d8efd25f98d15688acc97fd750458ad92895baad2d"
+  },
+  "tests": [
+    "originsheldgroundreplacementinsertiongametest.actualheldgroundinsets"
+  ]
+}

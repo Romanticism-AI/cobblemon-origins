@@ -2,6 +2,7 @@
 No real native actor; ephemeral signed observation fixture. Refuses unfunded
 signature despite existing Q3 timber, paid Brace and real commercial history."""
 from pathlib import Path
+import os as env_os
 from hashlib import sha256
 from hmac import digest as mac
 from corrected_owner_fence import canonical,Refused
@@ -20,31 +21,32 @@ from corrected_signature_private_worker import CorrectedSignaturePrivateWorker,R
 from corrected_signature_private_transport import CorrectedSignaturePrivateTransport
 from corrected_ordinary_gear_transport import enc,dec,wire,publish,read
 def exercise(test,tmp,c,workshop,budget,commercial,owner,session,catalog,now,*,funded=False,family="F028"):
+ variant=env_os.getenv('ORIGINS_SIGNATURE_FUNDED_VARIANT','rare');assert variant in ('rare','common');ttl=30000 if funded and variant=='common' else 10000
  root=Path(tmp);source=Path(__file__).parent;runtime='a'*64;scope=dict(world=c.world,deployment=c.deployment,stage=c.stage,geometry=c.geometry,packset=c.packset,runtime=runtime)
  ss=dict(world=c.world.replace('-',''),deployment=c.deployment.replace('-',''),archive=c.geometry,stage=c.stage,packset=c.packset,policy=GP,geometryBasis=GB,pairSelection=PAIR,soloSelection=SOLO)
  keys={k:key(i+130) for i,k in enumerate(('permit','admission','spawn','terminal','completion'))}
- approval,seal=sign(DEPLOYMENT,dict(scope=ss,keys={k:digest(v)for k,v in keys.items()},issued=now-10,expires=now+10000,review='explicit-selected-corrected-native-guardian-terminal-no-reward',installationProofSha='1'*64,rawWitnessRetentionSha='2'*64,puzzleInstallationSha='3'*64,nativeHostProofSha='4'*64),key(139))
+ approval,seal=sign(DEPLOYMENT,dict(scope=ss,keys={k:digest(v)for k,v in keys.items()},issued=now-10,expires=now+ttl,review='explicit-selected-corrected-native-guardian-terminal-no-reward',installationProofSha='1'*64,rawWitnessRetentionSha='2'*64,puzzleInstallationSha='3'*64,nativeHostProofSha='4'*64),key(139))
  selected=SelectedJournal(root/'signature-selected.sqlite',approval,seal,key(139),keys,now,explicit=True)
  drop=None;gear=None
  try:
   xk={k:key(i+140)for i,k in enumerate(('generation','engagement','terminal','profile','receipt'))};pk=dict(prepared=key(145),generation=xk['generation'],reservation=key(146),engagement=xk['engagement'],absence=key(147));policy=POLICY_PATH.read_bytes();import json
-  guard=json.loads(policy)['nativeGuardProof'];a,t=sign(POP,dict(scope=ss,review='explicit-corrected-static-ordinary-candidate-no-auto-spawn',keys={k:digest(v)for k,v in pk.items()},policySha=POLICY_PIN,geometryRetentionSha=guard,nativeHostSha='c'*64,issued=now-10,expires=now+10000),key(148));pop=SelectedOrdinaryPopulation(selected,policy,a,t,key(148),pk,now,explicit=True)
-  a,t=sign(XP,dict(scope=ss,review='explicit-corrected-ordinary-native-hunt-xp-no-spawn',keys={k:digest(v)for k,v in xk.items()},lane=digest(c.keys['XP']),sitePolicy=SITES_PIN,retentionSha=guard,nativeHostSha='b'*64,issued=now-10,expires=now+10000),key(149));xp=SelectedHuntXP(selected,c,a,t,key(149),xk,now,population=pop,explicit=True)
-  a,t=sign(INGRESS,dict(scope=ss,runtimeSha=runtime,xpPolicySha=digest(xp.approval[0]),terminalKeySha=digest(xk['terminal']),issued=now-10,expires=now+10000,review='explicit-corrected-ordinary-terminal-shared-xp-drop'),key(150));ing=SelectedOrdinaryTerminalIngress(xp,runtime,a,t,key(150),now,explicit=True)
+  guard=json.loads(policy)['nativeGuardProof'];a,t=sign(POP,dict(scope=ss,review='explicit-corrected-static-ordinary-candidate-no-auto-spawn',keys={k:digest(v)for k,v in pk.items()},policySha=POLICY_PIN,geometryRetentionSha=guard,nativeHostSha='c'*64,issued=now-10,expires=now+ttl),key(148));pop=SelectedOrdinaryPopulation(selected,policy,a,t,key(148),pk,now,explicit=True)
+  a,t=sign(XP,dict(scope=ss,review='explicit-corrected-ordinary-native-hunt-xp-no-spawn',keys={k:digest(v)for k,v in xk.items()},lane=digest(c.keys['XP']),sitePolicy=SITES_PIN,retentionSha=guard,nativeHostSha='b'*64,issued=now-10,expires=now+ttl),key(149));xp=SelectedHuntXP(selected,c,a,t,key(149),xk,now,population=pop,explicit=True)
+  a,t=sign(INGRESS,dict(scope=ss,runtimeSha=runtime,xpPolicySha=digest(xp.approval[0]),terminalKeySha=digest(xk['terminal']),issued=now-10,expires=now+ttl,review='explicit-corrected-ordinary-terminal-shared-xp-drop'),key(150));ing=SelectedOrdinaryTerminalIngress(xp,runtime,a,t,key(150),now,explicit=True)
   dropbook=DropBook(catalog)
   if funded:
    from signature_funded_fixture import choose_ephemeral_roll
-   roll=choose_ephemeral_roll(dropbook,scope,owner,family)
+   roll=choose_ephemeral_roll(dropbook,scope,owner,family,variant)
   else:roll=key(151)
   drop=CorrectedDropJournal(root/'signature-drop.sqlite',c,ing,dropbook,roll,key(152),runtime,object());gear=CorrectedGearJournal(root/'signature-gear.sqlite',c,runtime,(source/'stage33_basic_native_index.json').read_bytes(),key(153),object(),(source/'stage33_basic_craft_native_index.json').read_bytes())
   workshop.basic_bridge=CorrectedBasicGearContribution(gear,(source/'stage33_basic_craft_native_index.json').read_bytes());playerdata=root/'playerdata';playerdata.mkdir()
   ordinary=CorrectedOrdinaryGearWorker(gear,key(154),key(155),key(156),workshop,explicit=True,budget=budget,playerdata=playerdata)
-  book=CorrectedDropCreditBudget(drop,gear);request,payment,material,drop_key,receipt,review_key,offer=(key(i)for i in range(157,164));review=dict(scope=scope,resourceSha=RESOURCE,resourceSha1=RESOURCE_SHA1,dataSha=DATA,pilotSha=PILOT,basicVisualIndex=VISUAL,signatureIndex=INDEX,recipes=sorted(RULES),requestKeySha=h(request),paymentKeySha=h(payment),materialKeySha=h(material),dropKeySha=h(drop_key),receiptKeySha=h(receipt),offerKeySha=h(offer),review='explicit-historical-visual-paid-pilot-only',issued=now-10,expires=now+10000,packUuid='00000000-0000-0000-0000-00000000abcd',resourceUri='https://example.invalid/exact.zip',registryRevision=1,visualKeys={'resource':'e'*64,'registry':'f'*64,'title':'b'*64})
+  book=CorrectedDropCreditBudget(drop,gear);request,payment,material,drop_key,receipt,review_key,offer=(key(i)for i in range(157,164));review=dict(scope=scope,resourceSha=RESOURCE,resourceSha1=RESOURCE_SHA1,dataSha=DATA,pilotSha=PILOT,basicVisualIndex=VISUAL,signatureIndex=INDEX,recipes=sorted(RULES),requestKeySha=h(request),paymentKeySha=h(payment),materialKeySha=h(material),dropKeySha=h(drop_key),receiptKeySha=h(receipt),offerKeySha=h(offer),review='explicit-historical-visual-paid-pilot-only',issued=now-10,expires=now+ttl,packUuid='00000000-0000-0000-0000-00000000abcd',resourceUri='https://example.invalid/exact.zip',registryRevision=1,visualKeys={'resource':'e'*64,'registry':'f'*64,'title':'b'*64})
   review_raw=canonical(review);tag=mac(review_key,REVIEW+review_raw,'sha256')
   worker=CorrectedSignaturePrivateWorker(ordinary,(source/'stage33_signature_native_carriers.json').read_bytes(),receipt,workshop,budget,commercial,book,request,payment,material,drop_key,review_raw,tag,review_key,now,explicit=True,offer_key=offer)
   if funded:
    from signature_funded_fixture import run
-   req=root/'signature-in';res=root/'signature-out';req.mkdir(mode=0o700);res.mkdir(mode=0o700);transport=CorrectedSignaturePrivateTransport(worker,req,res,key(164),explicit=True);return run(test,root,c,worker,pop,ing,owner,session,scope,req,res,transport,now,family=family)
+   req=root/'signature-in';res=root/'signature-out';req.mkdir(mode=0o700);res.mkdir(mode=0o700);transport=CorrectedSignaturePrivateTransport(worker,req,res,key(164),explicit=True);return run(test,root,c,worker,pop,ing,owner,session,scope,req,res,transport,now,family=family,variant=variant)
   test.assertEqual(book.ledger(owner)[0],{});test.assertEqual(budget.available(owner,'frostpine_timber',1),0);test.assertEqual(budget.available(owner,'frostiron_brace',1),1)
   observed=canonical(dict(scope=scope,owner=owner,session=session,observed=now,profileSha='d'*64,profileRevision=1,specimen='00000000-0000-0000-0000-00000000abc1',family='F028',species='cobblemon:swinub',role='HUNTER',level=3,realm='Articuno',visualProfile=worker.visual_profile));seal=mac(request,OBS+observed,'sha256')
   with test.assertRaises(Refused):worker.preview(observed,b'x'*32,now)
@@ -60,7 +62,7 @@ def exercise(test,tmp,c,workshop,budget,commercial,owner,session,catalog,now,*,f
    from corrected_ordinary_gear_worker import REQUEST as ORD_REQUEST,ACK as ORD_ACK
    from corrected_gear_admission import TITLE,SCHEMA
    from corrected_signature_binding import DOMAIN as BIND
-   mk,vk,bk=key(165),key(166),key(167);mr=canonical(dict(scope=scope,visualProfile=worker.visual_profile,visualKeySha=h(vk),bindingKeySha=h(bk),nativeRequestKeySha=h(request),issued=now-10,expires=now+10000,review='explicit-exact-signature-move-only'));mt=mac(mk,MOVE_REVIEW+mr,'sha256')
+   mk,vk,bk=key(165),key(166),key(167);mr=canonical(dict(scope=scope,visualProfile=worker.visual_profile,visualKeySha=h(vk),bindingKeySha=h(bk),nativeRequestKeySha=h(request),issued=now-10,expires=now+ttl,review='explicit-exact-signature-move-only'));mt=mac(mk,MOVE_REVIEW+mr,'sha256')
    with test.assertRaises(Refused):CorrectedSignatureMoveWorker(worker,mr,b'x'*32,mk,vk,bk,now,explicit=True)
    mover=CorrectedSignatureMoveWorker(worker,mr,mt,mk,vk,bk,now,explicit=True)
    # Explicit detached previously-issued title fixture only: actual Minecraft

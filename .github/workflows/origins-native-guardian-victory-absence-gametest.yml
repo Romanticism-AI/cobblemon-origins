@@ -1,0 +1,49 @@
+name: ORIGINS selected guardian native stock victory absence
+on:
+  workflow_dispatch:
+  push:
+    branches: [work/origins-world-zero]
+    paths:
+      - 'world-zero/qa/native/gametest/OriginsGuardianVictoryAbsenceGameTest.java'
+      - 'world-zero/qa/native/gametest/run_guardian_victory_absence_gametest.py'
+      - 'world-zero/wildlife/native/GuardianSelected*.java'
+      - 'world-zero/wildlife/native/GuardianUnreturned*.java'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedGuardianTerminalRetirementFactory.java'
+      - 'world-zero/encounters/selected_guardian_unreturned_transport.py'
+      - '.github/workflows/origins-native-guardian-victory-absence-gametest.yml'
+permissions:
+  contents: read
+concurrency:
+  group: origins-native-guardian-victory-absence-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  native-headless-victory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Exact terminal-only detached transport then actual stock victory saved absence
+        run: |
+          set -euo pipefail
+          PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair:world-zero/economy:world-zero/wildlife python3 -B -m unittest test_selected_guardian_unreturned_transport.Test.test_clocked_terminal_only_transport_no_reward -v
+          python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
+          python3 -B world-zero/qa/native/gametest/run_guardian_victory_absence_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-victory-absence"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ORIGINS-native-guardian-victory-absence
+          path: |
+            ${{ runner.temp }}/native-guardian-victory-absence/native-gametest.log
+            ${{ runner.temp }}/native-guardian-victory-absence/gametest.xml
+            ${{ runner.temp }}/native-guardian-victory-absence/receipt.json
+          retention-days: 7
+          if-no-files-found: warn

@@ -1,0 +1,153 @@
+{
+  "actualAddedPorchAndShelfShapeStates": [
+    [
+      -1696,
+      85,
+      -658,
+      "minecraft:spruce_slab[type=top,waterlogged=false]"
+    ],
+    [
+      -1696,
+      87,
+      -658,
+      "minecraft:spruce_slab[type=top,waterlogged=false]"
+    ],
+    [
+      -1687,
+      88,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1687,
+      88,
+      -661,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1687,
+      88,
+      -660,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1687,
+      88,
+      -659,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1687,
+      88,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1686,
+      88,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1686,
+      88,
+      -661,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1686,
+      88,
+      -660,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1686,
+      88,
+      -659,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1686,
+      88,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ]
+  ],
+  "actualChangedShelterApronOnlyFootStates": 11,
+  "actualCurrentReachableStances": 34952,
+  "actualHollowFlueCells": 10,
+  "actualLocalD8Probes": 3520,
+  "actualLocalD8UnsafeFalls": 0,
+  "actualNewRootedNativeVoxels": 88,
+  "actualOriginalInteriorAndEntranceDistances": [
+    49,
+    46,
+    50,
+    44
+  ],
+  "actualPriorCandidateOnlyMaterialChanges": 16,
+  "actualPriorCandidateOnlyRemovedBlocks": 3,
+  "actualPriorReachableStances": 34961,
+  "actualReplacedRoofAndBenchShapeStates": [
+    [
+      -1698,
+      88,
+      -663,
+      "minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1697,
+      88,
+      -663,
+      "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1698,
+      89,
+      -662,
+      "minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1697,
+      89,
+      -662,
+      "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1698,
+      90,
+      -661,
+      "minecraft:dark_oak_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1697,
+      90,
+      -661,
+      "minecraft:spruce_stairs[facing=south,half=bottom,shape=straight,waterlogged=false]"
+    ],
+    [
+      -1696,
+      84,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ]
+  ],
+  "archive": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+  "base": "4dbd6304ccec118524b04fc130ac9403b9c4de6f0255cdbd7ed646f4d2b512d5",
+  "nativeActivation": false,
+  "regions": {
+    "region/r.-4.-2.mca": {
+      "added": 88,
+      "changedPackets": [
+        725,
+        726
+      ],
+      "materials": 16,
+      "removed": 3,
+      "sourceRegion": "835694077196632d89b385e8b79491bf16916a01b680de055c1b851c00b9a1f3",
+      "targetRegion": "974f5182deee75b0ef00a5264db3546451d933717995782f3ebd019fd515bd5a"
+    }
+  },
+  "schema": "origins/frostpine-wayfarers-rest-portico-flue/1",
+  "visualApproval": false
+}

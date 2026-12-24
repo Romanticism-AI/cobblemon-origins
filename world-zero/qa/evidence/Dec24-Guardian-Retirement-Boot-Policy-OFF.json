@@ -1,0 +1,30 @@
+{
+  "activeFailureNoticeOldBootHeld": true,
+  "activeTerminalNoticeOldBootHeld": true,
+  "actualGuardianZeroRegionSaveObserved": false,
+  "actualSavedFailureRelayAndDetachedTerminalRegressionPassed": 3,
+  "detachedBootTestsPassed": 2,
+  "explicitZeroNativeRegionDetachedExportPass": true,
+  "legacySingletonPreserved": true,
+  "liveSingleHardLinkAndEmptyLevelDenied": true,
+  "missingPlaceholderFalseManifestOriginalPokemonAliasDenied": true,
+  "nativeRestartReadback": false,
+  "newAndHistoricalRegressionsPassed": 7,
+  "oldBootNativeRelease": false,
+  "oldNoticeCannotStarveCurrentActiveQueue": true,
+  "sameBootMutationDenied": true,
+  "schema": "origins/guardian-retirement-transport-boot-policy-review/1",
+  "separateIndependentlySignedBootPolicyRows": 2,
+  "sha256": {
+    "encounters/selected_guardian_failure_transport.py": "29640d6a402fd26ed10191322a7bb14fa79fbc9321b80c010b76a208d536421a",
+    "encounters/selected_guardian_online_retirement.py": "a3672aac20259ea6c0e06128913fb817adce5e23a356f03f02c4d6bc6cf7710e",
+    "encounters/selected_guardian_unreturned_transport.py": "87648da61e50c6fb0b73e9744688eb310b1adc679f89dba90f762dea30d112ea",
+    "encounters/test_guardian_exact_empty_region_export.py": "6be76b820ce1d533d3a5b159f6bd4c71dfaea3c6060ac29026e7afb9a8f300ee",
+    "encounters/test_guardian_transport_boot_recovery.py": "96f75d4a96e6b959be3f0980d23330753300d1af1f78bb964d45e1e757163566",
+    "wildlife/renewable_population/mode_capture_saved_absence.py": "92532f3d91ade9203b1674936a9c6a0f5fb9c3cbdb0bd29fdf70384fb68d808a"
+  },
+  "status": "OFF detached policy, no historical native rebind or production activation",
+  "unrelatedHistoricalNoticeRowsPerFixture": 4100,
+  "zeroRegionManifestSchema": "ORIGINS-CORRECTED-GUARDIAN-ONLINE-EXPORT-EXACT-EMPTY-REGIONS-V3",
+  "zeroSameClockAndLaterClockDetachedPass": true
+}

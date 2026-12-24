@@ -1,0 +1,770 @@
+{
+  "archive": "e5494ae5ba44dad4bafcf77a896cf494a04aa126cee4f57f11e6bd153e1b707c",
+  "castDistanceCap": 8,
+  "catalog": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+  "historicalLowerMeltwaterDistinctAndNotRepinned": true,
+  "paidAuthority": false,
+  "priorRegionalFourSiteEvidenceSha256": "2459dfdee288e8f8edf042d1d48232df5122753264b1eb3e1328af9edad48579",
+  "realmParityOfSixMacroProposals": {
+    "Articuno": 2,
+    "Moltres": 2,
+    "Zapdos": 2
+  },
+  "runtimeActivated": false,
+  "schema": "origins/independent-regional-fishing-articuno-review/1",
+  "sites": [
+    {
+      "actualCastTarget": [
+        -2320.5,
+        164.95,
+        -1460.5
+      ],
+      "actualDryBankCandidates": 13,
+      "actualObserver": [
+        -2318,
+        166,
+        -1466
+      ],
+      "actualWaterColumns": 194,
+      "actualWaterSourceCells": 324,
+      "canonicalRootApproval": "user_approved",
+      "canonicalTemperament": "defensive",
+      "district": "Hangingwater Cirque",
+      "family": "F009",
+      "level": 5,
+      "name": "Rimeglass Riffle",
+      "nativeFishingApproved": false,
+      "nativeGuardStates": [
+        [
+          [
+            -2322,
+            163,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2322,
+            163,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2322,
+            163,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2322,
+            164,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2322,
+            164,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2322,
+            164,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            163,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            163,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            163,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            164,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            164,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            164,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2321,
+            165,
+            -1461
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -2320,
+            163,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2320,
+            163,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2320,
+            163,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2320,
+            164,
+            -1462
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2320,
+            164,
+            -1461
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2320,
+            164,
+            -1460
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -2318,
+            165,
+            -1466
+          ],
+          {
+            "Name": "minecraft:andesite"
+          }
+        ],
+        [
+          [
+            -2318,
+            166,
+            -1466
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -2318,
+            167,
+            -1466
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -2317,
+            165,
+            -1466
+          ],
+          {
+            "Name": "minecraft:calcite"
+          }
+        ],
+        [
+          [
+            -2317,
+            166,
+            -1466
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -2317,
+            167,
+            -1466
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ]
+      ],
+      "nativeSpawnApproved": false,
+      "proposedOnly": {
+        "ordinaryFish": false,
+        "sharedOneActiveSpecimen": true,
+        "successfulNativeLandingXP": 8,
+        "terminalCooldownTicks": 600
+      },
+      "realm": "Articuno",
+      "regionPackets": {
+        "region/r.-5.-3.mca": {
+          "packets": {
+            "142": "6664255dd44958ba25eb34c487f994f8470fd475ce3ee6eb669072aadebba4bd",
+            "143": "9d812172c28be8edbc2849939c030acc27fcdf688977feff21a97f78c5d142a5"
+          },
+          "regionSha": "d85e69d18bcd3a748ccadb0186a75f6ee53f6cfa44833f4e2e0318680bf2ce1d"
+        }
+      },
+      "selectedBanks": [
+        {
+          "clearEyeDistance": 6.4132,
+          "exactRationalOcclusion": false,
+          "feet": [
+            -2318,
+            166,
+            -1466
+          ],
+          "observerDrySteps": 0
+        },
+        {
+          "clearEyeDistance": 6.9375,
+          "exactRationalOcclusion": false,
+          "feet": [
+            -2317,
+            166,
+            -1466
+          ],
+          "observerDrySteps": 1
+        }
+      ],
+      "species": "Buizel",
+      "speciesNativePath": "data/cobblemon/species/generation4/buizel.json",
+      "speciesNativeSha": "524e612d0a01065468dbe2cef37fbf1b35abc98008e96cdc62151ac90ab0decb",
+      "staticBodyFeet": [
+        -2320.5,
+        163.05,
+        -1460.5
+      ]
+    },
+    {
+      "actualCastTarget": [
+        -1551.5,
+        105.95,
+        -2611.5
+      ],
+      "actualDryBankCandidates": 12,
+      "actualObserver": [
+        -1555,
+        106,
+        -2618
+      ],
+      "actualWaterColumns": 250,
+      "actualWaterSourceCells": 493,
+      "canonicalRootApproval": "user_approved",
+      "canonicalTemperament": "defensive",
+      "district": "Whiteout Roost",
+      "family": "F012",
+      "level": 8,
+      "name": "Hollowice Tarn",
+      "nativeFishingApproved": false,
+      "nativeGuardStates": [
+        [
+          [
+            -1556,
+            105,
+            -2618
+          ],
+          {
+            "Name": "minecraft:packed_ice"
+          }
+        ],
+        [
+          [
+            -1556,
+            106,
+            -2618
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1556,
+            107,
+            -2618
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1555,
+            105,
+            -2618
+          ],
+          {
+            "Name": "minecraft:packed_ice"
+          }
+        ],
+        [
+          [
+            -1555,
+            106,
+            -2618
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1555,
+            107,
+            -2618
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1553,
+            104,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1553,
+            104,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1553,
+            104,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1553,
+            105,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1553,
+            105,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1553,
+            105,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            104,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            104,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            104,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            105,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            105,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            105,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1552,
+            106,
+            -2612
+          ],
+          {
+            "Name": "minecraft:air"
+          }
+        ],
+        [
+          [
+            -1551,
+            104,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1551,
+            104,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1551,
+            104,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1551,
+            105,
+            -2613
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1551,
+            105,
+            -2612
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ],
+        [
+          [
+            -1551,
+            105,
+            -2611
+          ],
+          {
+            "Name": "minecraft:water",
+            "Properties": {
+              "level": "0"
+            }
+          }
+        ]
+      ],
+      "nativeSpawnApproved": false,
+      "proposedOnly": {
+        "ordinaryFish": false,
+        "sharedOneActiveSpecimen": true,
+        "successfulNativeLandingXP": 8,
+        "terminalCooldownTicks": 600
+      },
+      "realm": "Articuno",
+      "regionPackets": {
+        "region/r.-4.-6.mca": {
+          "packets": {
+            "926": "d8a228e9d3c550ed86e00a05f6df610c187a8d56f20a45b77e56d11c7745368c",
+            "927": "de0b3cfd42234db9d55a8990aef2fef8da89ae1552a76b4465b456ede35eb813"
+          },
+          "regionSha": "f0035a4e43ecde3884a78df51a22717a10b0aa2a67c7733a0425c7b467f07cda"
+        }
+      },
+      "selectedBanks": [
+        {
+          "clearEyeDistance": 6.913,
+          "exactRationalOcclusion": false,
+          "feet": [
+            -1555,
+            106,
+            -2618
+          ],
+          "observerDrySteps": 0
+        },
+        {
+          "clearEyeDistance": 7.402,
+          "exactRationalOcclusion": false,
+          "feet": [
+            -1556,
+            106,
+            -2618
+          ],
+          "observerDrySteps": 1
+        }
+      ],
+      "species": "Frillish",
+      "speciesNativePath": "data/cobblemon/species/generation5/frillish.json",
+      "speciesNativeSha": "c1aa6dc86c1826cca632051841df49b46300103232ef1847f4b77b125b37f7ea",
+      "staticBodyFeet": [
+        -1551.5,
+        104.05,
+        -2611.5
+      ]
+    }
+  ],
+  "stage33AuthorityRepinned": false,
+  "visualApproval": false
+}

@@ -1,0 +1,447 @@
+{
+  "recipeIndexSha256": "a42ec6cd10ea0a1a8707e5c62734cae93219e494b44ef0bb7789616402e83147",
+  "baselineVerifiedCountsModel": {
+    "gathers": 62,
+    "paidWorkshop": 35,
+    "repairs": 15,
+    "gearTitles": 0,
+    "finalXp": 302,
+    "copperAfterSignatureFrame": 11,
+    "q1Reserve": 1,
+    "signatureQ3Fitting": 1,
+    "signatureQ3Rivet": 1,
+    "trace": [
+      {
+        "cycle": 1,
+        "grade": 2,
+        "xp": 50,
+        "copper": 1,
+        "wear": 12,
+        "paidWorkshop": 2,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 2,
+        "grade": 3,
+        "xp": 66,
+        "copper": 2,
+        "wear": 12,
+        "paidWorkshop": 4,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 3,
+        "grade": 3,
+        "xp": 94,
+        "copper": 0,
+        "wear": 12,
+        "paidWorkshop": 8,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 4,
+        "grade": 3,
+        "xp": 110,
+        "copper": 1,
+        "wear": 12,
+        "paidWorkshop": 10,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 5,
+        "grade": 3,
+        "xp": 126,
+        "copper": 2,
+        "wear": 12,
+        "paidWorkshop": 12,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 6,
+        "grade": 3,
+        "xp": 142,
+        "copper": 3,
+        "wear": 12,
+        "paidWorkshop": 14,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 7,
+        "grade": 3,
+        "xp": 158,
+        "copper": 4,
+        "wear": 12,
+        "paidWorkshop": 16,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 8,
+        "grade": 3,
+        "xp": 174,
+        "copper": 5,
+        "wear": 12,
+        "paidWorkshop": 18,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 9,
+        "grade": 3,
+        "xp": 190,
+        "copper": 6,
+        "wear": 12,
+        "paidWorkshop": 20,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 10,
+        "grade": 3,
+        "xp": 206,
+        "copper": 7,
+        "wear": 12,
+        "paidWorkshop": 22,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 11,
+        "grade": 3,
+        "xp": 222,
+        "copper": 8,
+        "wear": 12,
+        "paidWorkshop": 24,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 12,
+        "grade": 3,
+        "xp": 238,
+        "copper": 9,
+        "wear": 12,
+        "paidWorkshop": 26,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 13,
+        "grade": 3,
+        "xp": 254,
+        "copper": 10,
+        "wear": 12,
+        "paidWorkshop": 28,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 14,
+        "grade": 3,
+        "xp": 270,
+        "copper": 11,
+        "wear": 12,
+        "paidWorkshop": 30,
+        "gearTitles": 0
+      },
+      {
+        "cycle": 15,
+        "grade": 3,
+        "xp": 286,
+        "copper": 12,
+        "wear": 12,
+        "paidWorkshop": 32,
+        "gearTitles": 0
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "recipe": {
+        "common": "origins:drop_f006_rat_tail",
+        "commonCount": 2,
+        "frame": "cistern_fitting",
+        "frameCount": 1,
+        "identity": "origins_equipment:moltres/ashford_forge_helm",
+        "profession": "Artisan",
+        "realm": "Moltres",
+        "reserves": {
+          "blackglass_copper": 3,
+          "cistern_fitting_q1": 1
+        },
+        "tier": 1
+      },
+      "model": {
+        "gathers": 54,
+        "paidWorkshop": 33,
+        "repairs": 13,
+        "gearTitles": 1,
+        "finalXp": 292,
+        "copperAfterSignatureFrame": 6,
+        "q1Reserve": 1,
+        "signatureQ3Fitting": 1,
+        "signatureQ3Rivet": 1,
+        "trace": [
+          {
+            "cycle": 1,
+            "grade": 2,
+            "xp": 50,
+            "copper": 1,
+            "wear": 12,
+            "paidWorkshop": 2,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 2,
+            "grade": 3,
+            "xp": 66,
+            "copper": 2,
+            "wear": 12,
+            "paidWorkshop": 4,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 3,
+            "grade": 3,
+            "xp": 94,
+            "copper": 0,
+            "wear": 12,
+            "paidWorkshop": 8,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 4,
+            "grade": 3,
+            "xp": 110,
+            "copper": 1,
+            "wear": 12,
+            "paidWorkshop": 10,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 5,
+            "grade": 3,
+            "xp": 126,
+            "copper": 2,
+            "wear": 12,
+            "paidWorkshop": 12,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 6,
+            "grade": 3,
+            "xp": 142,
+            "copper": 3,
+            "wear": 12,
+            "paidWorkshop": 14,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 7,
+            "grade": 3,
+            "xp": 158,
+            "copper": 4,
+            "wear": 12,
+            "paidWorkshop": 16,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 8,
+            "grade": 3,
+            "xp": 174,
+            "copper": 5,
+            "wear": 12,
+            "paidWorkshop": 18,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 9,
+            "grade": 3,
+            "xp": 212,
+            "copper": 3,
+            "wear": 12,
+            "paidWorkshop": 22,
+            "gearTitles": 1
+          },
+          {
+            "cycle": 10,
+            "grade": 3,
+            "xp": 228,
+            "copper": 4,
+            "wear": 12,
+            "paidWorkshop": 24,
+            "gearTitles": 1
+          },
+          {
+            "cycle": 11,
+            "grade": 3,
+            "xp": 244,
+            "copper": 5,
+            "wear": 12,
+            "paidWorkshop": 26,
+            "gearTitles": 1
+          },
+          {
+            "cycle": 12,
+            "grade": 3,
+            "xp": 260,
+            "copper": 6,
+            "wear": 12,
+            "paidWorkshop": 28,
+            "gearTitles": 1
+          },
+          {
+            "cycle": 13,
+            "grade": 3,
+            "xp": 276,
+            "copper": 7,
+            "wear": 12,
+            "paidWorkshop": 30,
+            "gearTitles": 1
+          }
+        ]
+      }
+    },
+    {
+      "recipe": {
+        "common": "origins:drop_f073_warm_fur",
+        "commonCount": 3,
+        "frame": "cistern_fitting",
+        "frameCount": 2,
+        "identity": "origins_equipment:moltres/blackglass_trail_helm",
+        "profession": "Artisan",
+        "realm": "Moltres",
+        "reserves": {
+          "blackglass_copper": 3,
+          "cistern_fitting_q1": 1
+        },
+        "tier": 2
+      },
+      "model": {
+        "gathers": 54,
+        "paidWorkshop": 35,
+        "repairs": 13,
+        "gearTitles": 1,
+        "finalXp": 314,
+        "copperAfterSignatureFrame": 3,
+        "q1Reserve": 1,
+        "signatureQ3Fitting": 1,
+        "signatureQ3Rivet": 1,
+        "trace": [
+          {
+            "cycle": 1,
+            "grade": 2,
+            "xp": 50,
+            "copper": 1,
+            "wear": 12,
+            "paidWorkshop": 2,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 2,
+            "grade": 3,
+            "xp": 66,
+            "copper": 2,
+            "wear": 12,
+            "paidWorkshop": 4,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 3,
+            "grade": 3,
+            "xp": 94,
+            "copper": 0,
+            "wear": 12,
+            "paidWorkshop": 8,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 4,
+            "grade": 3,
+            "xp": 110,
+            "copper": 1,
+            "wear": 12,
+            "paidWorkshop": 10,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 5,
+            "grade": 3,
+            "xp": 126,
+            "copper": 2,
+            "wear": 12,
+            "paidWorkshop": 12,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 6,
+            "grade": 3,
+            "xp": 142,
+            "copper": 3,
+            "wear": 12,
+            "paidWorkshop": 14,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 7,
+            "grade": 3,
+            "xp": 158,
+            "copper": 4,
+            "wear": 12,
+            "paidWorkshop": 16,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 8,
+            "grade": 3,
+            "xp": 174,
+            "copper": 5,
+            "wear": 12,
+            "paidWorkshop": 18,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 9,
+            "grade": 3,
+            "xp": 190,
+            "copper": 6,
+            "wear": 12,
+            "paidWorkshop": 20,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 10,
+            "grade": 3,
+            "xp": 206,
+            "copper": 7,
+            "wear": 12,
+            "paidWorkshop": 22,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 11,
+            "grade": 3,
+            "xp": 222,
+            "copper": 8,
+            "wear": 12,
+            "paidWorkshop": 24,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 12,
+            "grade": 3,
+            "xp": 238,
+            "copper": 9,
+            "wear": 12,
+            "paidWorkshop": 26,
+            "gearTitles": 0
+          },
+          {
+            "cycle": 13,
+            "grade": 3,
+            "xp": 298,
+            "copper": 4,
+            "wear": 12,
+            "paidWorkshop": 32,
+            "gearTitles": 1
+          }
+        ]
+      }
+    }
+  ],
+  "nativeAlternativesTested": false,
+  "noActiveChanges": true
+}

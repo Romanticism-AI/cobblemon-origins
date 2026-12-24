@@ -43,15 +43,23 @@ class GuardianFailureTransport:
         need(p==dict(scope=j.scope,runtimeSha=config.runtime,boot=config.boot,reviewApprovalSha=digest(review.pin[0]),reviewsPathSha=digest(str(config.reviews).encode()),flushesPathSha=digest(str(config.flushes).encode()),exportsPathSha=digest(str(config.exports).encode()),livePathSha=digest(str(live).encode()),issued=p['issued'],expires=p['expires'],review='explicit-private-guardian-failure-transport-no-reward') and ticks(p['issued'])<=now<ticks(p['expires'])<=review.a['expires'],'wrong separately approved failure transport scope')
         self.review,self.config,self.j,self.a=review,config,j,p;self.pin=(approval,tag,digest(key));self.liveIdentity=(s.st_dev,s.st_ino,s.st_uid)
         j.db.executescript("""
-CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_policy(id INTEGER PRIMARY KEY CHECK(id=1),raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_boot_policy(boot TEXT PRIMARY KEY,raw BLOB NOT NULL,mac TEXT NOT NULL,pin TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_notice(run TEXT PRIMARY KEY,sha TEXT UNIQUE NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_review(sha TEXT PRIMARY KEY,run TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_flush(sha TEXT PRIMARY KEY,review_sha TEXT NOT NULL,raw BLOB NOT NULL,mac TEXT NOT NULL,retire BLOB NOT NULL,retire_mac TEXT NOT NULL,export_sha TEXT NOT NULL,export_mac TEXT NOT NULL);
 """)
-        with j.txn():j.db.execute('INSERT OR IGNORE INTO corrected_guardian_failure_transport_policy VALUES(1,?,?,?)',self.pin);self._gate(now)
+        with j.txn():
+            legacy=j.db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='corrected_guardian_failure_transport_policy'").fetchone()
+            if legacy:
+                retained=j.db.execute('SELECT raw,mac,pin FROM corrected_guardian_failure_transport_policy WHERE id=1').fetchone()
+                if retained:
+                    need(retained[2]==digest(key),'legacy transport boot policy needs the exact original independent signer')
+                    old=signed(retained[0],retained[1],key,APPROVAL);need(old['scope']==j.scope and hexid(old['boot']) not in (j.scope['world'],j.scope['deployment']),'damaged legacy guardian transport policy')
+                    if old['boot']==config.boot:need(retained==self.pin,'cannot replace exact historical same-boot transport policy')
+            j.db.execute('INSERT OR IGNORE INTO corrected_guardian_failure_transport_boot_policy VALUES(?,?,?,?)',(config.boot,*self.pin));self._gate(now)
     def _gate(self,now):
         self.review._gate(now)
-        need(self.a['issued']<=ticks(now)<self.a['expires'] and self.j.db.execute('SELECT raw,mac,pin FROM corrected_guardian_failure_transport_policy WHERE id=1').fetchone()==self.pin,'inactive exact native failure transport')
+        need(self.a['issued']<=ticks(now)<self.a['expires'] and self.j.db.execute('SELECT raw,mac,pin FROM corrected_guardian_failure_transport_boot_policy WHERE boot=?',(self.config.boot,)).fetchone()==self.pin,'inactive exact native failure transport')
     def _roots(self):
         for x in (self.reviews,self.flushes,self.exports):x._current()
         s=self.config.live.stat();need(self.config.live==self.config.live.resolve(strict=True) and (s.st_dev,s.st_ino,s.st_uid)==self.liveIdentity,'changed actual native save root')
@@ -80,19 +88,26 @@ CREATE TABLE IF NOT EXISTS corrected_guardian_failure_transport_flush(sha TEXT P
         need(type(limit)is int and 1<=limit<=9,'bounded native failure reviews')
         work=[]
         with self.j.txn():
-            self._gate(now);notices=self.j.db.execute('SELECT run,sha,raw,mac FROM corrected_guardian_failure_transport_notice ORDER BY run LIMIT 4097').fetchall();need(len(notices)<=4096,'native failure notice history bound')
+            self._gate(now);notices=self.j.db.execute("SELECT n.run,n.sha,n.raw,n.mac FROM corrected_guardian_failure_transport_notice n JOIN selected_run r ON r.run=n.run WHERE r.state IN ('bound','started') ORDER BY n.run LIMIT 10").fetchall();need(len(notices)<=9,'active guardian site roster bound')
             for run,sha,raw,tag in notices:
-                need(digest(raw)==sha,'changed retained native failure notice');f=signed(raw,tag,self.review.lane.authority.flush_key,NOTICE);p,row=self.j._row(run,now)
-                if row[4] not in ('bound','started'):continue
-                need(f['boot']==self.config.boot and f['run']==run and f['seats']==p['seats'] and f['permitSha']==digest(row[0]),'changed retained native failure run')
-                latest=[]
-                for rid,rr,rt in self.j.db.execute('SELECT sha,raw,mac FROM corrected_guardian_failure_transport_review WHERE run=?',(run,)):
-                    need(digest(rr)==rid,'changed retained native failure review');v=signed(rr,rt,self.review.key,DOMAIN)
-                    if v['boot']==self.config.boot and v['reason']==f['reason']:latest.append(v['expires'])
-                if latest and max(latest)>now:continue
-                work.append((run,f['reason']))
-                if len(work)>=limit:break
-        return tuple(self.publish_review(run,reason,now,min(now+100,self.a['expires'],self.review.a['expires'])) for run,reason in work)
+                try:
+                    need(digest(raw)==sha,'changed retained native failure notice');f=signed(raw,tag,self.review.lane.authority.flush_key,NOTICE);p,row=self.j._row(run,now)
+                    if row[4] not in ('bound','started'):continue
+                    if f['boot']!=self.config.boot:continue # held prior boot; no inferred recovery
+                    need(f['run']==run and f['seats']==p['seats'] and f['permitSha']==digest(row[0]),'changed retained native failure run')
+                    latest=[]
+                    for rid,rr,rt in self.j.db.execute('SELECT sha,raw,mac FROM corrected_guardian_failure_transport_review WHERE run=?',(run,)):
+                        need(digest(rr)==rid,'changed retained native failure review');v=signed(rr,rt,self.review.key,DOMAIN)
+                        if v['boot']==self.config.boot and v['reason']==f['reason']:latest.append(v['expires'])
+                    if latest and max(latest)>now:continue
+                    work.append((run,f['reason']))
+                    if len(work)>=limit:break
+                except (ValueError,TypeError,KeyError):continue # held damaged prior run cannot starve others
+        out=[]
+        for run,reason in work:
+            try:out.append(self.publish_review(run,reason,now,min(now+100,self.a['expires'],self.review.a['expires'])))
+            except (ValueError,TypeError,KeyError):continue
+        return tuple(out)
     def _clock_now(self,clock,now):
         from corrected_capture_runtime_loop import ClockSource
         w=self.review.lane.worker

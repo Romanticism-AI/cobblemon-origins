@@ -22,7 +22,7 @@ public final class OriginsStockFishingBiteGameTest implements FabricGameTest {
   // Deterministic actual open water geometry; stock fish timer/RNG untouched.
   for(int a=x-4;a<=x+4;a++)for(int b=z-3;b<=z+8;b++){
    w.method_8652(new class_2338(a,y-3,b),solid,3);
-   for(int h=y-2;h<=y+4;h++)w.method_8652(new class_2338(a,h,b),h<y&&(!discard||h==y-1)&&(b>=z+1&&b<=z+7&&a>x-4&&a<x+4)?wet:h==y-1?solid:air,3);
+   for(int h=y-2;h<=y+4;h++)w.method_8652(new class_2338(a,h,b),h<y&&(!discard||h==y-1)&&(b>=z+1&&b<=z+7&&a>x-4&&a<x+4)?wet:h==y-1||discard&&h==y-2?solid:air,3);
   }
   var callback=new Runnable[1];
   c.method_36003(8,()->{
@@ -31,6 +31,7 @@ public final class OriginsStockFishingBiteGameTest implements FabricGameTest {
    p.method_31548().field_7545=0;var rod=new class_1799(class_1802.field_8378);p.method_31548().method_5447(0,rod);var xp=p.field_7495;int damage=rod.method_7919();
    class_1802.field_8378.method_7836(w,p,class_1268.field_5808);
    var h=p.field_7513;c.method_46226(h!=null&&h.method_6947()==p&&h.method_37908()==w&&h instanceof FrostpineBiteAccessor,"Actual stock rod cast transformed bobber");
+   c.method_46226(w.method_8316(new class_2338(x,y-1,z+4)).method_15771()&&(discard?!w.method_8316(new class_2338(x,y-2,z+4)).method_15767(class_3486.field_15517):w.method_8316(new class_2338(x,y-2,z+4)).method_15771()),"Exact stock source-water depth fixture backing");
    h.method_5814(x+.5,y-.35,z+4.5);h.method_18799(new class_243(0,0,0));
    var box=new class_238(x-5,y-4,z-5,x+6,y+8,z+10);boolean[] ended={false};long begin=c.method_36045();boolean[] waiting={false};int[] transientDryFlag={0};
    Runnable poll=()->{

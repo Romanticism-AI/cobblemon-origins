@@ -93,14 +93,18 @@ class CorrectedIntegratedWorkerSupervisor:
    if self.fishing is not None:self._run(rows,'fishing-cue-read-only',lambda:self.fishing.publish_cue(now))
   else:
    self.active=True
+   # READY is an actual vanilla bite window: service its signed ingress before
+   # slower economy, reward or membership work, then promptly publish any
+   # durable owner transition. No wall-clock time can substitute for now.
+   if self.fishing is not None:
+    self._run(rows,'fishing',lambda:self.fishing.drain(now))
+    self._run(rows,'fishing-owner-cache',lambda:self.owner_cache(force=True))
+    self._run(rows,'fishing-cue',lambda:self.fishing.publish_cue(now))
    self._run(rows,'talent',lambda:self.talent.pump(self.talent_folder,now))
    self._run(rows,'membership',lambda:self.membership.poll(now,boot))
    self._run(rows,'faction',lambda:self.faction.poll(now,boot))
    self._run(rows,'guardian',lambda:self.guardian.poll(now,boot))
    self._run(rows,'profession',self.economy.step_clock)
-   if self.fishing is not None:
-    self._run(rows,'fishing',lambda:self.fishing.drain(now))
-    self._run(rows,'fishing-cue',lambda:self.fishing.publish_cue(now))
    self._run(rows,'gear-death',lambda:self.gear_death.poll(now))
    self._run(rows,'gear-read',lambda:self.gear_read.poll(now))
    self._run(rows,'gear-commands',lambda:self.gear_commands.poll(now))

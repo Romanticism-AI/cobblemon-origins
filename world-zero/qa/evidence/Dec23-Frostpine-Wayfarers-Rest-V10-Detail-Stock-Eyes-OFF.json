@@ -1,0 +1,129 @@
+{
+  "archive": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+  "geometry": "Exact full and113 independent native partial block states; official stock textures.",
+  "images": {
+    "Wayfarers Rest Hearth Detail": {
+      "actualFeet": [
+        -1691,
+        84,
+        -659
+      ],
+      "actualNativeFaces": 38959,
+      "aim": [
+        -1697,
+        86,
+        -661
+      ],
+      "archive": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+      "nativePlainsFoliagePreview": {
+        "allDecodedClipSectionsPlains": true,
+        "birchFixedRGB": [
+          128,
+          167,
+          85
+        ],
+        "oakAcaciaRGB": [
+          119,
+          171,
+          47
+        ],
+        "spruceFixedRGB": [
+          97,
+          153,
+          97
+        ]
+      },
+      "previewAnimatedStockTextureFrames": {
+        "sea_lantern": 0
+      },
+      "sha256": "66bba5c730a350b06970c536cf2ba0ffc4c2e828921a14074f1eb24e819cb5a9",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+        "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    },
+    "Wayfarers Rest Trailward Detail": {
+      "actualFeet": [
+        -1680,
+        85,
+        -655
+      ],
+      "actualNativeFaces": 38375,
+      "aim": [
+        -1693,
+        88,
+        -660
+      ],
+      "archive": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+      "nativePlainsFoliagePreview": {
+        "allDecodedClipSectionsPlains": true,
+        "birchFixedRGB": [
+          128,
+          167,
+          85
+        ],
+        "oakAcaciaRGB": [
+          119,
+          171,
+          47
+        ],
+        "spruceFixedRGB": [
+          97,
+          153,
+          97
+        ]
+      },
+      "previewAnimatedStockTextureFrames": {
+        "sea_lantern": 0
+      },
+      "sha256": "742acf8c898555041f55a7c5bf49f85c375ee4754355f4c79ce6464240f97e98",
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "sea_lantern": "e6c54c1ecf81210c94e95d629e4d61b8424075425bb574c635504d2e0b96f59c",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+        "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    }
+  },
+  "lighting": "Illustrative spread from two actual placed sea-lantern blocks using textured emission and two explicitly approximated room-facing point lights; not a Minecraft client or native lighting observation.",
+  "nativeClient": false,
+  "sampling": "64 Cycles samples; OpenImageDenoise unavailable.",
+  "schema": "origins/frostpine-wayfarer-portico-detailed-visual-review/1",
+  "visualApproval": false
+}

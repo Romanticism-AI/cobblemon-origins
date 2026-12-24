@@ -17,6 +17,13 @@ public final class CorrectedPlayerGuideTest{
     need(text.contains("Choose your realm")==realm.equals("Unknown"));
    }
   }
-  System.out.println("PASS "+count+" read-only field guide assertions, no native mutation");
+  var clicks=new HashSet<String>();
+  for(String line:CorrectedPlayerGuide.lines(CorrectedPlayerGuide.roots(),"Articuno")){
+   var text=CorrectedPlayerGuide.nativeLine(line);need(text.getString().startsWith(line));
+   for(var child:text.method_10855()){var click=child.method_10866().method_10970();need(click!=null);clicks.add(click.method_10844());}
+  }
+  need(clicks.equals(Set.of("/originscombat skills","/originstalents show","/originsgear show","/origins_profession help")));
+  need(CorrectedPlayerGuide.nativeLine("/originscombat bond_slot_1").method_10855().isEmpty());
+  System.out.println("PASS "+count+" read-only field guide assertions, exact native read-only click targets, no native mutation");
  }
 }

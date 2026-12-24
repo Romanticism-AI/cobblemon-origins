@@ -30,6 +30,7 @@ public final class CorrectedGuardianRetirementFactory {
     public static final class Prepared implements AutoCloseable{
         final Root reviews,flushes;final Thread game;final CorrectedOriginScope scope;final UUID boot;final String runtime;final Keys keys;boolean consumed;volatile boolean closed;
         private Prepared(Root r,Root f,Thread game,CorrectedOriginScope scope,UUID boot,String runtime,Keys k){reviews=r;flushes=f;this.game=game;this.scope=scope;this.boot=boot;this.runtime=runtime;keys=new Keys(k.review(),k.reviewPin(),k.flush(),k.flushPin());}
+        Path reviewPath(){return reviews.path();}Path flushPath(){return flushes.path();}
         boolean stagePathCompatible(Path path){return path!=null&&!path.equals(reviews.path())&&!path.equals(flushes.path())&&!path.startsWith(reviews.path())&&!path.startsWith(flushes.path())&&!reviews.path().startsWith(path)&&!flushes.path().startsWith(path);}
         public synchronized boolean exact(Thread thread,CorrectedOriginScope sc,UUID b,String rt,String rp,String fp){return !closed&&!consumed&&game==thread&&scope.equals(sc)&&boot.equals(b)&&runtime.equals(rt)&&keys.reviewPin().equals(rp)&&keys.flushPin().equals(fp);}
         @Override public synchronized void close(){closed=true;Arrays.fill(keys.review,(byte)0);Arrays.fill(keys.flush,(byte)0);}

@@ -1,0 +1,212 @@
+{
+  "actualBenches": 8,
+  "actualChangedInteriorOnlyFootStates": [
+    [
+      -1696,
+      84,
+      -662
+    ],
+    [
+      -1696,
+      84,
+      -660
+    ],
+    [
+      -1696,
+      85,
+      -662
+    ],
+    [
+      -1696,
+      86,
+      -660
+    ],
+    [
+      -1695,
+      84,
+      -662
+    ],
+    [
+      -1695,
+      85,
+      -662
+    ],
+    [
+      -1694,
+      84,
+      -662
+    ],
+    [
+      -1694,
+      85,
+      -662
+    ],
+    [
+      -1693,
+      84,
+      -662
+    ],
+    [
+      -1693,
+      84,
+      -658
+    ],
+    [
+      -1693,
+      85,
+      -662
+    ],
+    [
+      -1693,
+      85,
+      -658
+    ],
+    [
+      -1692,
+      84,
+      -658
+    ],
+    [
+      -1692,
+      85,
+      -658
+    ],
+    [
+      -1691,
+      84,
+      -658
+    ],
+    [
+      -1691,
+      85,
+      -658
+    ],
+    [
+      -1690,
+      84,
+      -658
+    ],
+    [
+      -1690,
+      85,
+      -658
+    ]
+  ],
+  "actualCrystals": 2,
+  "actualCurrentReachableStances": 34961,
+  "actualExteriorReachDistancesExact": 34952,
+  "actualFurnitureNativeStates": [
+    [
+      -1697,
+      86,
+      -661,
+      "minecraft:calcite"
+    ],
+    [
+      -1697,
+      86,
+      -660,
+      "minecraft:sea_lantern"
+    ],
+    [
+      -1697,
+      86,
+      -659,
+      "minecraft:calcite"
+    ],
+    [
+      -1697,
+      87,
+      -660,
+      "minecraft:copper_block"
+    ],
+    [
+      -1696,
+      84,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1696,
+      85,
+      -660,
+      "minecraft:spruce_slab[type=top,waterlogged=false]"
+    ],
+    [
+      -1695,
+      84,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1694,
+      84,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1693,
+      84,
+      -662,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1693,
+      84,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1692,
+      84,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1691,
+      84,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1690,
+      84,
+      -658,
+      "minecraft:dark_oak_slab[type=bottom,waterlogged=false]"
+    ],
+    [
+      -1689,
+      87,
+      -660,
+      "minecraft:sea_lantern"
+    ]
+  ],
+  "actualLocalD8UnsafeFalls": 0,
+  "actualMasonryInsetChanges": 5,
+  "actualPriorReachableStances": 34961,
+  "actualThreeOriginalInteriorAndEntranceDistances": [
+    49,
+    46,
+    50,
+    44
+  ],
+  "actualWallChartShelf": 1,
+  "archive": "4dbd6304ccec118524b04fc130ac9403b9c4de6f0255cdbd7ed646f4d2b512d5",
+  "base": "6b8149d0382586fbd392cab60fe0f0d648957a2cccdfb365f2f14da8bb8e528a",
+  "nativeActivation": false,
+  "nativeLightingVerified": false,
+  "regions": {
+    "region/r.-4.-2.mca": {
+      "added": 9,
+      "changedPackets": [
+        725,
+        726
+      ],
+      "materials": 5,
+      "sourceRegion": "decd818583ee73b0f36174ba9b15aa2c17d397582fb99ee0ba8e40aa2e19906f",
+      "targetRegion": "835694077196632d89b385e8b79491bf16916a01b680de055c1b851c00b9a1f3"
+    }
+  },
+  "schema": "origins/frostpine-wayfarers-rest-furnishing/1",
+  "visualApproval": false
+}

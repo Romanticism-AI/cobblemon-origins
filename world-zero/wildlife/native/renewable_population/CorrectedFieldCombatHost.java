@@ -64,7 +64,7 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   private Permit(CorrectedFieldCombatHost h,WriteFrame f){host=h;frame=f;}
  }
  private static final class Encounter{
-  final Pending pending;Phase phase=Phase.PREPARED;long inserted=-1,preparedAt;String boundSha,lastHitSha,terminal;int ordinal;Ticket ticket;Hp last;WriteFrame frame;boolean flushed,insertionAttempted,provoked;long lastFlushTick=-1;int lethalReceiptTick=-1;WriteFrame settledClassFrame;
+  final Pending pending;Phase phase=Phase.PREPARED;long inserted=-1,preparedAt;String boundSha,lastHitSha,terminal;int ordinal;Ticket ticket;Hp last;WriteFrame frame;boolean flushed,insertionAttempted,groundContactAttempted,provoked;long lastFlushTick=-1;int lethalReceiptTick=-1;WriteFrame settledClassFrame;
   Encounter(Pending p,long now){pending=p;preparedAt=now;}
  }
  private static final Map<MinecraftServer,CorrectedFieldCombatHost> ACTIVE=new IdentityHashMap<>();
@@ -96,7 +96,7 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   return review==null?null:candidate(explicit,true,s,w,catalog,p,code,jar,worker,keys,null,null,review);
  }
  private static CorrectedFieldCombatHost candidate(boolean explicit,boolean classMode,MinecraftServer s,class_3218 w,CorrectedOrdinarySiteCatalog catalog,Woodland43NativeDeploymentPrerequisite.Permit p,Full43RuntimeCodeWitness.Witness code,CorrectedNativeSpeciesJarWitness.Witness jar,Worker worker,Keys keys,CorrectedFieldRetaliation.Permit defensive,CorrectedClassFieldV3Catalog.SiteReview v3,CorrectedSupportFieldCatalog.SiteReview support){
-  if(!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||catalog.site(SLOT)==null||p==null||code==null||jar==null||worker==null||keys==null||!keys.valid()||!transformed()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedFieldCombatHost.class)||!code.matchesActualClassOrigin(CorrectedFieldLootFence.class)||!jar.matchesLoaded(catalog)||poisoned||ACTIVE.containsKey(s)||v3==null&&support==null&&MULTI.containsKey(s)||v3!=null&&(!v3.exact(catalog)||!code.matchesActualClassOrigin(CorrectedClassFieldV3Catalog.class)||MULTI.getOrDefault(s,Map.of()).containsKey(CorrectedClassFieldV3Catalog.MODE+"|"+v3.slot()))||support!=null&&(!support.exact(catalog)||!code.matchesActualClassOrigin(CorrectedSupportFieldCatalog.class)||MULTI.getOrDefault(s,Map.of()).containsKey(CorrectedSupportFieldCatalog.MODE+"|"+support.slot())))return null;
+  if(!explicit||s==null||w==null||catalog==null||catalog.slots().size()!=40||catalog.site(SLOT)==null||p==null||code==null||jar==null||worker==null||keys==null||!keys.valid()||!transformed()||!FiftyRegionalAdmission.runtime(s,w)||!FiftyRegionalAdmission.versions()||!code.matches(p)||!code.matchesActualClassOrigin(CorrectedFieldCombatHost.class)||!code.matchesActualClassOrigin(CorrectedFieldLootFence.class)||!code.matchesActualClassOrigin(CorrectedPopulationGroundContact.class)||!jar.matchesLoaded(catalog)||poisoned||ACTIVE.containsKey(s)||v3==null&&support==null&&MULTI.containsKey(s)||v3!=null&&(!v3.exact(catalog)||!code.matchesActualClassOrigin(CorrectedClassFieldV3Catalog.class)||MULTI.getOrDefault(s,Map.of()).containsKey(CorrectedClassFieldV3Catalog.MODE+"|"+v3.slot()))||support!=null&&(!support.exact(catalog)||!code.matchesActualClassOrigin(CorrectedSupportFieldCatalog.class)||MULTI.getOrDefault(s,Map.of()).containsKey(CorrectedSupportFieldCatalog.MODE+"|"+support.slot())))return null;
   try{var sc=CorrectedOriginScope.from(p.scope());if(defensive!=null&&(!classMode||!code.matchesActualClassOrigin(CorrectedFieldRetaliation.class)||!defensive.current(sc,p.boot(),p.candidateRuntimeSha(),w.method_8510())))return null;var site=support!=null?support.site():v3==null?catalog.site(SLOT):v3.site();if(sc==null||v3==null&&support==null&&(!site.species().equals("cobblemon:swinub")||site.level()!=3||!site.family().equals("F028")||!site.witness().equals("dcd02225da0dfc574cdfe58cb2594b5bae2cd6709c6f6bb0297a04889c9931b6"))||!worker.current(sc,support!=null?support.policy():v3!=null?v3.policy():classMode?CLASS_POLICY:POLICY,CURVE,w.method_8510()))return null;
    var f=class_8609.class.getDeclaredField("field_45013");if(f.getType()!=class_2535.class||!f.trySetAccessible())return null;
    if(!hooks){poisoned=true;ServerEntityEvents.ENTITY_LOAD.register((e,q)->{for(var x:all(q.method_8503()))if(q==x.world&&e==x.loading){if(x.saw)x.duplicate=true;else x.saw=true;}});ServerTickEvents.END_WORLD_TICK.register(q->{for(var x:all(q.method_8503()))if(q==x.world)x.tick();});ServerLifecycleEvents.SERVER_STOPPING.register(server->{for(var x:all(server))x.close();});hooks=true;poisoned=false;}
@@ -164,7 +164,20 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
    if(x.phase==Phase.PREPARED){var signed=worker.insertion(p.generation(),sha(p.prepared()),now);if(signed==null){if(now-x.preparedAt>40)quarantine(x);return;}var doc=json(signed,domain(INSERT),keys.insert());if(doc==null){quarantine(x);return;}long due=doc.get("due").getAsLong();var expected=base(x);expected.put("preparedSha",sha(p.prepared()));expected.put("due",due);if(!match(signed,domain(INSERT),expected,keys.insert())||due<=x.preparedAt||now>due){quarantine(x);return;}if(now<due)return;
     if(!actor(p,now,true)||!landing(p,false,false)){quarantine(x);return;}x.phase=Phase.QUARANTINED;x.insertionAttempted=true;loading=p.target();saw=false;duplicate=false;boolean added=world.method_18768(p.target());loading=null;
     if(!added||!saw||duplicate||!landing(p,true,false)){quarantine(x);return;}x.inserted=now;x.phase=Phase.INSERTED;return;}
-   if(x.phase==Phase.INSERTED){if(now<=x.inserted)return;if(now>x.inserted+40||!actor(p,now,true)||!landing(p,true,true)){quarantine(x);return;}
+   if(x.phase==Phase.INSERTED){
+    if(now<=x.inserted)return;
+    // NoAI originals do not establish the stock onGround flag merely by
+    // being inserted over a solid floor. Keep this exact inserted original
+    // dormant while the native association is pending (strict 40t budget).
+    // No bound receipt, ticket, movement activation or effect while unlinked.
+    if(now-x.inserted>40||!actor(p,now,true)||!landing(p,true,false)){quarantine(x);return;}
+    var originalAssociation=p.pokemon().getEntity();
+    if(originalAssociation==null)return;
+    if(originalAssociation!=p.target()||x.groundContactAttempted){quarantine(x);return;}
+    // Single exact legal downward stock collision after complete loaded
+    // geometry/identity/actor checks; never set the flag or teleport.
+    x.groundContactAttempted=true;
+    if(!CorrectedPopulationGroundContact.confirmField(p.target(),world,site.bx(),site.by(),site.bz())||!landing(p,true,true)){quarantine(x);return;}
     var state=hp(p);if(state==null||state.field()!=state.maximum()||state.absorption()!=0||state.pokemon()<=0||state.pokemon()!=state.pokemonMax()){quarantine(x);return;}
     var f=base(x);f.put("preparedSha",sha(p.prepared()));f.put("inserted",x.inserted);f.put("observed",now);f.put("fieldHpBits",bits(state.field()));f.put("fieldMaxHpBits",bits(state.maximum()));f.put("absorptionBits",bits(state.absorption()));f.put("pokemonHp",state.pokemon());f.put("pokemonMax",state.pokemonMax());f.put("actualNativeBound",true);f.put("actualEntityAssociation",true);f.put("uncatchable",true);f.put("stockBattleBlocked",true);
     var signed=sign(domain(BOUND),f,keys.bound());x.boundSha=sha(signed);x.last=state;x.phase=Phase.WAIT_TICKET;if(!worker.publish(domain(BOUND),signed))quarantine(x);return;}

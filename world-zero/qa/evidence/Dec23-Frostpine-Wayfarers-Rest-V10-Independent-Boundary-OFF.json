@@ -1,0 +1,30 @@
+{
+  "actualAnchoredHalfCells": 267,
+  "actualCurrentDryConservativeReachableStances": 34952,
+  "actualFinalPartialBlockStates": 113,
+  "actualFinalPartialHalfVoxelsRooted": 616,
+  "actualFlueAirCells": 10,
+  "actualFlueNotPlayerAccessible": true,
+  "actualHistoricalDryDistancesExact": 26447,
+  "actualHistoricalRawStatesExact": 764547,
+  "actualNativeLightBearingBlocks": [
+    [
+      -1689,
+      87,
+      -660
+    ],
+    [
+      -1697,
+      86,
+      -660
+    ]
+  ],
+  "actualNativeTrailReciprocalPositionsExact": 117,
+  "actualRoofFootpathAndHearthD8Probes": 3520,
+  "actualUnsafeFalls": 0,
+  "archive": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+  "nativeLightingVerified": false,
+  "runtimeActivated": false,
+  "schema": "origins/frostpine-wayfarer-portico-independent-native/1",
+  "visualApproval": false
+}

@@ -24,8 +24,11 @@ final class CorrectedGuardianLifecyclePortTest {
   need(port.roomSeat(boot,actor,session,t).absent());need(!port.roomSeat(boot,actor,session,t+12).known());need(!port.roomSeat(other,actor,session,t).known());
   frame(root,sc,runtime,boot,t+1,List.of(List.of(FiftyRegionalAdmission.hex(actor),FiftyRegionalAdmission.hex(session),FiftyRegionalAdmission.hex(run),"started")),worker);for(int i=0;i<60&&!port.roomSeat(boot,actor,session,t+1).started();i++){port.pumpRoom(boot);Thread.sleep(10);}
   var seat=port.roomSeat(boot,actor,session,t+1);need(seat.known()&&!seat.absent()&&seat.started()&&seat.run().equals(FiftyRegionalAdmission.hex(run)));need(!port.roomSeat(boot,actor,other,t+1).started());need(!port.roomSeat(boot,other,session,t+1).known());
-  frame(root,sc,runtime,boot,t+2,List.of(),k(7));for(int i=0;i<60&&port.roomSeat(boot,actor,session,t+2).known();i++){port.pumpRoom(boot);Thread.sleep(10);}
-  need(!port.roomSeat(boot,actor,session,t+2).known());port.close();
+  String exactRun=FiftyRegionalAdmission.hex(run);need(!port.terminalSeat(boot,actor,session,exactRun,t+1));
+  frame(root,sc,runtime,boot,t+2,List.of(List.of(FiftyRegionalAdmission.hex(actor),FiftyRegionalAdmission.hex(session),exactRun,"terminal")),worker);for(int i=0;i<60&&!port.terminalSeat(boot,actor,session,exactRun,t+2);i++){port.pumpRoom(boot);Thread.sleep(10);}
+  need(port.terminalSeat(boot,actor,session,exactRun,t+2));need(!port.roomSeat(boot,actor,session,t+2).started());need(!port.terminalSeat(boot,actor,other,exactRun,t+2));need(!port.terminalSeat(boot,other,session,exactRun,t+2));need(!port.terminalSeat(other,actor,session,exactRun,t+2));need(!port.terminalSeat(boot,actor,session,FiftyRegionalAdmission.hex(other),t+2));need(!port.terminalSeat(boot,actor,session,exactRun,t+14));
+  frame(root,sc,runtime,boot,t+3,List.of(),k(7));for(int i=0;i<60&&port.roomSeat(boot,actor,session,t+3).known();i++){port.pumpRoom(boot);Thread.sleep(10);}
+  need(!port.roomSeat(boot,actor,session,t+3).known());need(!port.terminalSeat(boot,actor,session,exactRun,t+3));port.close();
  }
  public static void main(String[] args)throws Exception{
   Path root=Files.createTempDirectory("origins-guardian-lifecycle-",PosixFilePermissions.asFileAttribute(PosixFilePermissions.fromString("rwx------"))).toRealPath();
@@ -42,6 +45,6 @@ final class CorrectedGuardianLifecyclePortTest {
   need(port.publish(raw,seal));need(port.publish(raw,seal));
   var v2=new TreeMap<>(v);v2.put("run",FiftyRegionalAdmission.hex(new UUID(0,101)));byte[] wrong=wire(List.of(CorrectedGuardianLifecyclePort.TERMINAL,v2));var bad=new TreeMap<>(body);bad.put("run",v2.get("run"));bad.put("sourceSha",ModeCaptureSpawnProof.serial(wrong));bad.put("runtimeSha","e".repeat(64));ack(root,wrong,worker,bad);need(!port.publish(wrong,GuardianMultiReviewReceipt.mac(terminal,wrong)));
   roomTest(root,sc,runtime,survey,spawn,terminal,completion,permit,worker);
-  try(var files=Files.list(root)){for(Path p:files.toList())Files.delete(p);}Files.delete(root);System.out.println("PASS bounded 180k exact guardian source transport, no ACK before worker, authenticated ACK/replay/wrong runtime refusal; boot-bound complete room cache, absence/held/wrong session/stale/tamper refusal (detached only)");
+  try(var files=Files.list(root)){for(Path p:files.toList())Files.delete(p);}Files.delete(root);System.out.println("PASS bounded 180k exact guardian source transport, no ACK before worker, authenticated ACK/replay/wrong runtime refusal; boot-bound complete room cache, absence/held/exact terminal-only/wrong session/stale/tamper refusal (detached only)");
  }
 }

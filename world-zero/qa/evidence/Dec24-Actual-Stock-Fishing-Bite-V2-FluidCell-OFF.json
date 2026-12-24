@@ -1,0 +1,44 @@
+{
+  "actualFrostpineBiteAccessorTransformed": true,
+  "actualGameTestServerExecuted": true,
+  "actualNativeDiscardNoLootObserved": true,
+  "actualNativeNaturalReadyObserved": true,
+  "actualReleasedMinecraftAndFabricStockOnly": true,
+  "alphaReady": false,
+  "cobblemonMounted": false,
+  "compileReferenceEntrypointMounted": false,
+  "compileReferenceManifestSha256": "a4d8c2741895cb4f43d97e10e7d4fd2a91ee305fbc6cc68e6717883cba142ef9",
+  "fixtureJarSha256": "617583241b7aa01091f40e4ee51ca1df9252f122ce70230055e810ae4a8ead04",
+  "gameTestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "264ebb4c32ee317c6fbf0e2e36a6227498c82364e64601e3d4497edf839b539e",
+  "nativeAuthenticationObserved": false,
+  "nativeObservations": [
+    "[21:34:58] [Server thread/INFO]: [STDOUT]: ORIGINS_STOCK_FISHING_BITE PASS STOCK countdown=26 waited=255 transientEntityDryFlag=124 waterDepth=2 actualRod=true originalBobber=true unmountedPass=true",
+    "[21:34:58] [Server thread/INFO]: [STDOUT]: ORIGINS_STOCK_FISHING_BITE PASS DISCARD countdown=20 waited=283 transientEntityDryFlag=141 waterDepth=1 actualRod=true originalBobber=true unmountedPass=true"
+  ],
+  "nativePaidFishingActivated": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "2ddc6fa44c6008bbde0fb87506c251213e78d1f0d3d47f58623282203b6104d1",
+  "schema": "origins/actual-stock-fishing-bite-gametest/1",
+  "sourceFiles": {
+    "fishing/native/FrostpineBiteAccessor.java": "021d4bfe587bda604c8fe1e3f234f1ac589fb0d339331e8d4818726e560326ac",
+    "fishing/native/FrostpineBiteState.java": "444825aa53a105d604c00f21a413fd899665dd81d28e5c5e9f5e97dff0ad757f",
+    "fishing/native/FrostpineNativeBite.java": "083fdbd4820b7357a7542d64402c490faff9ea8c4b813ac2bc1c8a439fbbb8f9",
+    "fishing/native/settlement/CorrectedFishingReelIngress.java": "91c66c45921f98476e9eedc0897d0fbb881e929820d35ec5fef5870dfc78f4a2",
+    "fishing/native/settlement/offline/origins.corrected-fishing-bite.offline-test.mixins.json": "7744c8376a6ddc0670257b39eb8d11c621190e72c11ebc76e4ff2c24afb96af3",
+    "qa/native/gametest/OriginsStockFishingBiteGameTest.java": "58df3f18268bbe4c48f34372ce642d4838b252fd69aea9eec9f28146611d8e4d",
+    "qa/native/gametest/run_stock_fishing_bite_gametest.py": "36a89a71b4367dc47ac0a174151e146b090eac5d2c08785a779372380783d64a"
+  },
+  "tests": [
+    "originsstockfishingbitegametest.nativebiteanddiscardnostockloot",
+    "originsstockfishingbitegametest.nativebiteandstockreel"
+  ],
+  "unmountedStockReelObserved": true
+}

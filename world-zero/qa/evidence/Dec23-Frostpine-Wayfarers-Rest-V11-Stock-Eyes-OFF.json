@@ -1,0 +1,139 @@
+{
+  "archive": "944bd76c4f520956e5246fb8c21e53da8689826f1ac806e0a5de1f296b1cf3a0",
+  "images": {
+    "Wayfarers Rest Soul Lantern Hearth": {
+      "actualFeet": [
+        -1691,
+        84,
+        -659
+      ],
+      "actualLanternNativeModelElementCount": 8,
+      "actualLanternNativeModelFaces": 32,
+      "actualNativeFaces": 38974,
+      "actualStockSoulLanternAssets": {
+        "blockstates/soul_lantern.json": "bbce291e25be77c1ff7cfcea4a545329e58087a8348f7dc5666b9fccc77e2c9b",
+        "models/block/soul_lantern_hanging.json": "11bb739808c76200f3d0d30aa08e3cc6083fa3355b236879facc9c9e8a869e28",
+        "models/block/template_hanging_lantern.json": "540b693043ff69acaa5b04b36dc0b887754f8e70bb85a44db95cb2f695c3e6f8",
+        "textures/block/soul_lantern.png": "180a213104e77bbfb1ae6f825dbd9ee7a3079050934112b09338e4417dd0b4d0"
+      },
+      "aim": [
+        -1695,
+        86,
+        -661
+      ],
+      "archive": "944bd76c4f520956e5246fb8c21e53da8689826f1ac806e0a5de1f296b1cf3a0",
+      "nativePlainsFoliagePreview": {
+        "allDecodedClipSectionsPlains": true,
+        "birchFixedRGB": [
+          128,
+          167,
+          85
+        ],
+        "oakAcaciaRGB": [
+          119,
+          171,
+          47
+        ],
+        "spruceFixedRGB": [
+          97,
+          153,
+          97
+        ]
+      },
+      "nativeTextureTimelineSha256": "ccc2eb7492b1179c1b6400b0c58a32171aa429c86ee2aefc6cdd912f53e5b438",
+      "sha256": "cf4c8184c8073a30e3ca4c0c6274386bcacd348ce7cccd67e4bab827410efed2",
+      "stockAnimatedFrame": 0,
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+        "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    },
+    "Wayfarers Rest Soul Lantern Porch": {
+      "actualFeet": [
+        -1684,
+        85,
+        -660
+      ],
+      "actualLanternNativeModelElementCount": 8,
+      "actualLanternNativeModelFaces": 32,
+      "actualNativeFaces": 39010,
+      "actualStockSoulLanternAssets": {
+        "blockstates/soul_lantern.json": "bbce291e25be77c1ff7cfcea4a545329e58087a8348f7dc5666b9fccc77e2c9b",
+        "models/block/soul_lantern_hanging.json": "11bb739808c76200f3d0d30aa08e3cc6083fa3355b236879facc9c9e8a869e28",
+        "models/block/template_hanging_lantern.json": "540b693043ff69acaa5b04b36dc0b887754f8e70bb85a44db95cb2f695c3e6f8",
+        "textures/block/soul_lantern.png": "180a213104e77bbfb1ae6f825dbd9ee7a3079050934112b09338e4417dd0b4d0"
+      },
+      "aim": [
+        -1689,
+        87,
+        -661
+      ],
+      "archive": "944bd76c4f520956e5246fb8c21e53da8689826f1ac806e0a5de1f296b1cf3a0",
+      "nativePlainsFoliagePreview": {
+        "allDecodedClipSectionsPlains": true,
+        "birchFixedRGB": [
+          128,
+          167,
+          85
+        ],
+        "oakAcaciaRGB": [
+          119,
+          171,
+          47
+        ],
+        "spruceFixedRGB": [
+          97,
+          153,
+          97
+        ]
+      },
+      "nativeTextureTimelineSha256": "ccc2eb7492b1179c1b6400b0c58a32171aa429c86ee2aefc6cdd912f53e5b438",
+      "sha256": "b81553a8fb65c5dbd02fa6b1be3679133133400b518cbfb4d78304bb9d7143fb",
+      "stockAnimatedFrame": 0,
+      "textures": {
+        "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+        "blackstone": "99233c7c54210c813163833158dd631b0bb495c03db5d90aa2cd76be195f3678",
+        "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+        "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+        "copper_block": "e5587b25d698a33eaa84b4f9faca00115cf91ff01e0340004c604913a1b2b22c",
+        "dark_oak_planks": "2bccdc1ef269b7ae6050d46b70071ead5c3ad4c3a16e3f6baf24fc629752b8bc",
+        "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+        "polished_andesite": "ffe83daad907f1240fa6f872c5a89aed1d17c5a5c65815e0cdc5cc896069ca16",
+        "polished_tuff": "e3f921460e17b5bf539a754798bcb56b037c98209dc0f594888f128a152bce5a",
+        "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+        "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+        "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+        "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+        "spruce_planks": "43ddc665352825876985faaed7e5f7b958f9b8fc3cad56d7bca1c2db7a54949a",
+        "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+        "stone_bricks": "33da66239c5586ee712ffa3fab45927cd7d4968cf111829d3049f84152d85953",
+        "stripped_spruce_log": "fa53e3b555ca3a17da2e0e9ffd46cff2d0bc3cd3a5cf10a65a864a16bc7bd509",
+        "stripped_spruce_log_top": "1d5d7e45d307f28348b652eb552c569bcc5c810dd91908b297c74904bd267cd3",
+        "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab",
+        "tuff_bricks": "986ec3abddf88ca29c56c59c7e078686c10447f402b4c4bbc6c0d25dda16688e"
+      }
+    }
+  },
+  "lighting": "Illustrative Cycles light only from two actual native lamp positions; no Minecraft lighting observed. Exact stock lantern element geometry and UV extents (frame zero).",
+  "nativeClient": false,
+  "schema": "origins/frostpine-native-soul-lantern-stock-model-review/1",
+  "visualApproval": false
+}

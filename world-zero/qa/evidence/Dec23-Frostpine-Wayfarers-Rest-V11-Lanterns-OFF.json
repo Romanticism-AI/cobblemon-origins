@@ -1,0 +1,50 @@
+{
+  "actualHangingLanternUpperFullBlocks": [
+    [
+      -1687,
+      88,
+      -661
+    ],
+    [
+      -1693,
+      87,
+      -660
+    ]
+  ],
+  "actualNativeLightEngineObserved": false,
+  "actualNewNativeBlocks": 6,
+  "actualOriginalFootStateDistancesAllExact": 34952,
+  "actualPriorCandidateOnlyReplacements": 4,
+  "archive": "944bd76c4f520956e5246fb8c21e53da8689826f1ac806e0a5de1f296b1cf3a0",
+  "base": "b2482e347ccbee2f95e45cd162cbd10f3ea1927d02f825196f29c47869e2bbbc",
+  "conservativeMinVerticalLanternCellClearance": 2,
+  "exactLanternStates": [
+    [
+      -1687,
+      87,
+      -661,
+      "minecraft:soul_lantern[hanging=true,waterlogged=false]"
+    ],
+    [
+      -1693,
+      86,
+      -660,
+      "minecraft:soul_lantern[hanging=true,waterlogged=false]"
+    ]
+  ],
+  "nativeActivation": false,
+  "regions": {
+    "region/r.-4.-2.mca": {
+      "added": 6,
+      "changedPackets": [
+        725,
+        726
+      ],
+      "materials": 4,
+      "sourceRegion": "974f5182deee75b0ef00a5264db3546451d933717995782f3ebd019fd515bd5a",
+      "targetRegion": "93d86bee650959e34a0d8758f488aa91914eb9eb421628cdb6e7199f40528dee"
+    }
+  },
+  "schema": "origins/frostpine-wayfarers-rest-native-hanging-lanterns/1",
+  "visualApproval": false
+}

@@ -21,8 +21,11 @@ not an assertion of equal gathering access or real native client completion.
 | Moltres | First Q1 Cistern Fitting (24), two Q2 (14 each), fourteen Q3 (16 each) | 276 | 17 paid Fittings **plus 17 Rivets** |
 
 The Articuno minimum assumes enough distinct paid recipe identities and
-materials at each unlocked tier. That particular first/repeat order consumes 64 Timber and 96
-common DROP units (not a universal minimum over alternate choices) (additional paid repair reserve).
+materials at each unlocked tier. That particular first/repeat order consumes 21 Timber, 43 independently paid
+Frostiron Braces and 96 common DROP units (not a universal minimum over
+alternate choices). These are consumed frame units; raw Frostiron and
+Timber needed to manufacture the Braces, plus paid repair reserve, are
+additional.
 Zapdos Wraps alone consume 46 Fiber across that first/repeat order. Moltres
 Fittings alone consume 51 Copper across their Rivet intermediates and direct
 Copper, plus a paid Q1 post-signature reserve and Q3 signature inputs.
@@ -124,3 +127,47 @@ actors, ephemeral roll and visual keys: no actual player hunt/dungeon clear,
 title grant, authenticated admission, final visual acceptance, or activation.
 
 Evidence: qa/evidence/Dec23-F075-Actual-Funded-Signature-OFF.log.
+
+Both fallback paths now pass the same actual detached native/worker fixture:
+F028 common-only needs 12 common Glacial Shard and zero rare credit
+(PASS 71.609s). F075 common-only needs 11 Dusk Soot and zero rare credit,
+same exact Q3 frame and Q1 recovery reserve (PASS 205.438s). Set
+ORIGINS_SIGNATURE_FUNDED_VARIANT=common for either test; default is rare.
+Exact test-only review validity increases from 10,000 to 30,000 ticks
+to accommodate the longer detached one-bed cadence. No runtime permit or
+policy duration changed. The F075 actual common-only funded primary also
+passed independent released-native equip/unequip projection with both
+same-file receipt markers and the same title serial (no authenticated
+actor or live GEAR worker move claim for this extra native-only test).
+
+### Mixed useful-title alternative (modeled, not tested in native client)
+
+The exact baseline after initial paid service/recurring repair is modeled
+as 36 Artisan XP, two Artisan and Blacksmith practices, two spare Q3 Copper,
+8 tool wear. The discrete simulator reproduces the observed 62 gathers,
+35 Workshop crafts, 15 repairs and 302 final XP. It retains the exact
+existing Q1 reserve and grade/repair rules and reproduces the reviewed
+frame costs from the pinned basic recipe index.
+
+- In modeled cycle 9, craft one extra paid Q3 Fitting, then a first
+  **Ashford Forge Helm** (Tier I, 1 Fitting + 2 earned Rat Tail, first
+  craft +6 Artisan XP). Preserve at least 3 Copper and 1 Q1 Fitting at
+  the actual basic craft. With the same remaining repair loop, finish
+  rank gate and signature Q3 frame after 54 additional gatherings,
+  33 paid Workshop crafts, 13 repairs, one useful basic title,
+  292 Artisan XP, and six spare Copper after signature frame.
+- In modeled cycle 13, craft two extra Q3 Fittings for a first
+  **Blackglass Trail Helm** (Tier II, 2 Fittings + 3 earned Warm Fur,
+  first craft +12 Artisan XP, rank 2 already earned; Q2 requested output
+  cap). Maintain the same reserve. Finish after 54 gathers, 35 Workshop
+  crafts, 13 repairs, one useful title and 314 Artisan XP, with three
+  spare Copper after signature frame.
+
+Rat Tail and Warm Fur source sites exist in the current static native
+candidate policy (splitweir-silt-verge F006 L1; blackglass-cinderwood-growlithe
+F073 L5 with its own regional milestone). Their actual DROP costs are
+additional; no assumed handout. The modeled comparisons count frame and
+repair actions, not hunt time, trips, contention, native authenticated
+playtime or actual paid mixed-title settlement. See
+qa/evidence/Dec23-Moltres-Mixed-Artisan-Model-OFF.json and
+model_moltres_mixed_artisan.py for exact modeled steps. No active changes.

@@ -1,0 +1,208 @@
+{
+  "actualRateOrXpApproval": false,
+  "atlasGeometry": "6b8149d0382586fbd392cab60fe0f0d648957a2cccdfb365f2f14da8bb8e528a",
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "existingPhysicalBeds": 72,
+  "levelWindowRule": "level \u00b11, completed guardian floor=3 for levels3\u20135,6 for levels6\u201310; no actual rate modeled",
+  "nativeActiveBeds": 0,
+  "nativeAdmissionAuthorityApproved": false,
+  "nativePopulationActivated": false,
+  "notes": [
+    "Minimum candidate density, not approved population or final multi-player capacity.",
+    "Existing static/held seats retain their original species and level, including legacy Bagon slot label.",
+    "Moltres supplemental Bagon remains held until independent native insertion review, movement, ordinary lifecycle and operator acceptance.",
+    "No simulated or actual play pacing estimate; real claim contention, route length between beds and eligible battle times remain untested."
+  ],
+  "perRealmAfter": [
+    6,
+    6,
+    6
+  ],
+  "perRealmBefore": [
+    6,
+    6,
+    5
+  ],
+  "postMilestoneWindowTargets": {
+    "3": 4,
+    "4": 4,
+    "5": 4,
+    "6": 4,
+    "7": 4,
+    "8": 4,
+    "9": 4,
+    "10": 3
+  },
+  "review": {
+    "articuno": {
+      "baselineEligibleCohorts": {
+        "3": 4,
+        "4": 7,
+        "5": 6,
+        "6": 7,
+        "7": 4,
+        "8": 4,
+        "9": 3,
+        "10": 2
+      },
+      "baselineReviewSeats": 17,
+      "eligibleAlternativeOriginalSlots": [
+        "needlewind-sneasel-2/bed-01"
+      ],
+      "minimalAdditionalSeats": 1,
+      "newReviewSeats": 18,
+      "proposal": {
+        "bed": [
+          -1466,
+          135,
+          -1982
+        ],
+        "candidatePhysicalStatus": "static",
+        "exactRetainedHomeDrySteps": 3782,
+        "family": "F022",
+        "feet": [
+          -1458,
+          137,
+          -1982
+        ],
+        "level": 10,
+        "milestone": 6,
+        "nativeAdmissionApproved": false,
+        "originalSlotLabelIsNotSpecies": true,
+        "realm": "articuno",
+        "requiredIndependentInsertionReview": false,
+        "role": "Rogue",
+        "slot": "needlewind-sneasel-2/bed-01",
+        "sourceDetail": "Lv 10 \u00b7 Aggressive \u00b7 Exposed broken ice shelters \u00b7 Ground geometry validated; native enrollment candidate only. No active spawn.",
+        "species": "Sneasel"
+      },
+      "revisedEligibleCohorts": {
+        "3": 4,
+        "4": 7,
+        "5": 6,
+        "6": 7,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 3
+      }
+    },
+    "moltres": {
+      "baselineEligibleCohorts": {
+        "3": 7,
+        "4": 8,
+        "5": 6,
+        "6": 6,
+        "7": 4,
+        "8": 4,
+        "9": 3,
+        "10": 2
+      },
+      "baselineReviewSeats": 17,
+      "eligibleAlternativeOriginalSlots": [
+        "ashen-crown-shoulders-rhyhorn/bed-01"
+      ],
+      "minimalAdditionalSeats": 1,
+      "newReviewSeats": 18,
+      "proposal": {
+        "bed": [
+          48,
+          158,
+          2139
+        ],
+        "candidatePhysicalStatus": "held",
+        "exactRetainedHomeDrySteps": 6160,
+        "family": "F064",
+        "feet": [
+          56,
+          158,
+          2139
+        ],
+        "level": 9,
+        "milestone": 6,
+        "nativeAdmissionApproved": false,
+        "originalSlotLabelIsNotSpecies": true,
+        "realm": "moltres",
+        "requiredIndependentInsertionReview": true,
+        "role": "Warrior",
+        "slot": "ashen-crown-shoulders-rhyhorn/bed-01",
+        "sourceDetail": "Lv 9 \u00b7 Defensive \u00b7 Rocky rise with dry retreat \u00b7 HELD: creative replacement ecology requires independent native insertion review. No active spawn.",
+        "species": "Bagon"
+      },
+      "revisedEligibleCohorts": {
+        "3": 7,
+        "4": 8,
+        "5": 6,
+        "6": 6,
+        "7": 4,
+        "8": 5,
+        "9": 4,
+        "10": 3
+      }
+    },
+    "zapdos": {
+      "baselineEligibleCohorts": {
+        "3": 8,
+        "4": 7,
+        "5": 6,
+        "6": 4,
+        "7": 3,
+        "8": 3,
+        "9": 4,
+        "10": 3
+      },
+      "baselineReviewSeats": 17,
+      "eligibleAlternativeOriginalSlots": [
+        "galespine-high-pasture-croagunk/bed-01",
+        "galespine-croagunk-2/bed-01",
+        "galespine-shinx-2/bed-01",
+        "galespine-shinx-3/bed-01",
+        "fulgar-leeward-basin-croagunk/bed-01",
+        "fulgar-leeward-basin-shinx/bed-01",
+        "fulgar-leeward-basin-mareep/bed-01"
+      ],
+      "minimalAdditionalSeats": 1,
+      "newReviewSeats": 18,
+      "proposal": {
+        "bed": [
+          2145,
+          72,
+          -636
+        ],
+        "candidatePhysicalStatus": "static",
+        "exactRetainedHomeDrySteps": 5511,
+        "family": "F039",
+        "feet": [
+          2153,
+          74,
+          -636
+        ],
+        "level": 7,
+        "milestone": 6,
+        "nativeAdmissionApproved": false,
+        "originalSlotLabelIsNotSpecies": true,
+        "realm": "zapdos",
+        "requiredIndependentInsertionReview": false,
+        "role": "Warrior",
+        "slot": "galespine-high-pasture-croagunk/bed-01",
+        "sourceDetail": "Lv 7 \u00b7 Aggressive \u00b7 Mud margin under cover \u00b7 Ground geometry validated; native enrollment candidate only. No active spawn.",
+        "species": "Croagunk"
+      },
+      "revisedEligibleCohorts": {
+        "3": 8,
+        "4": 7,
+        "5": 6,
+        "6": 5,
+        "7": 4,
+        "8": 4,
+        "9": 4,
+        "10": 3
+      }
+    }
+  },
+  "reviewSeatsAfter": 54,
+  "reviewSeatsBefore": 51,
+  "schema": "origins/late-hunt-density-minimum-successor-review/1",
+  "signedPopulationPolicyChanged": false,
+  "sourceAtlasSha256": "0338eac2d14a1dacdd525523431fc2cd704f103cf4d03c4125e91904c242ec72"
+}

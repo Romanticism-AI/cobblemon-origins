@@ -1,0 +1,38 @@
+{
+  "actualBodyFloorSha256": "778f6e503274d3754abe459e4753406045e0f11f7f3fdaadaff76247ad2138b8",
+  "actualFieldPolicySha256": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+  "actualGameTestServerExecuted": true,
+  "actualStageInstallation": false,
+  "actualStockInsertionSamples": [
+    "frostpine-hollow/bed-01 cobblemon:swinub level=3 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true",
+    "frostwillow-run-igglybuff/bed-01 cobblemon:igglybuff level=1 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true",
+    "reedlock-fen-floodgate/bed-01 cobblemon:weedle level=3 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true",
+    "reedwind-meadows-igglybuff/bed-01 cobblemon:igglybuff level=1 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true",
+    "cinderline-west-ash-fan-ekans/bed-01 cobblemon:ekans level=3 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true",
+    "emberthorn-wash-igglybuff/bed-01 cobblemon:igglybuff level=1 groundedBefore=false groundedAfter=true rawExact=true nativeIdentity=true unchangedPoseHp=true markerAliasDenied=true"
+  ],
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "3f424692dc2ce129e6edc13c23f95d7b311bd9a5f68d09349838bc29777786f0",
+  "nativeAuthenticationObserved": false,
+  "nativeFieldAbilityObserved": false,
+  "nativeRosterRepinned": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "0d7ab86ef0b1057f934e5c3fdb340603cefdfdf0d45041f12f0170db6971939b",
+  "schema": "origins/native-selected-field-ground-contact-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsSelectedFieldGroundContactGameTest.java": "98f0a6c103d2dc4e8601d8b01f10d38a85058b09c336be0379d790e39bc679b5",
+    "qa/native/gametest/run_selected_field_ground_contact_gametest.py": "c8e89918999bc4df4218f1cbfdd07be0d2fe7ec836edd3c7c935080ac002b49c",
+    "wildlife/native/renewable_population/CorrectedPopulationGroundContact.java": "4e48d1a7a500a74f803f57d8efd25f98d15688acc97fd750458ad92895baad2d"
+  },
+  "tests": [
+    "originsselectedfieldgroundcontactgametest.actualsixnoaifieldgroundcontacts"
+  ]
+}

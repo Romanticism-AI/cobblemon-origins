@@ -1,0 +1,77 @@
+{
+  "review": "independent hand-painted support-root native32 item previews, not activation",
+  "historicalResourceSha256": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+  "actualNativeClientApproved": false,
+  "changes": [
+    "preview PNG only"
+  ],
+  "resourcePackChanged": false,
+  "modelSelectorsChanged": false,
+  "mechanicsChanged": false,
+  "images": [
+    {
+      "name": "Dense Sinew",
+      "asset": "drop_f046_dense_sinew",
+      "priorPngSha256": "061ae29272c1ef523224bb93a7b15cbc78ed8fe1f2362f7743db92ba4d94574f",
+      "priorRgbaSha256": "7e15445269a6dc579041f31991786bb7e7535c53785375f4258038b5c3cc5046",
+      "candidatePngSha256": "ebe377b78281414aaa04f9363979e354751730af0bfdb492de3524158bf595f4",
+      "nativePixels": 314,
+      "bounds": [
+        6,
+        4,
+        29,
+        28
+      ],
+      "palette": 7,
+      "rgbaSha256": "f557c7b8c648399a641fc2ff1070376bf10f294d2b28a5d29daaf5e5b071ca48"
+    },
+    {
+      "name": "Tension Fiber",
+      "asset": "drop_f046_tension_fiber",
+      "priorPngSha256": "a57f2c93045159b2f77ad9df2c8dd4658368fe4104ea87e2369f25a18f3735b0",
+      "priorRgbaSha256": "d6928f8064256f7a061910ec62db4522b07cc29b38f3b3bc5a38708a9a581629",
+      "candidatePngSha256": "82b22654bd923da86ab591c4b39f9f1aa0c336940568a76b8123683742932918",
+      "nativePixels": 234,
+      "bounds": [
+        7,
+        3,
+        25,
+        29
+      ],
+      "palette": 5,
+      "rgbaSha256": "d4700a7265647aed19303ccbf9094794e7adbcee8ab58857d0339dc5e5bfad9c"
+    },
+    {
+      "name": "Scree Chip",
+      "asset": "drop_f069_scree_chip",
+      "priorPngSha256": "89390d3ef84dcf6ec1b1def7384a04425af0a8c16b67197674885e44061944da",
+      "priorRgbaSha256": "0c580896a64dea8f449561482376149784f8800c654e1ad3f74faf9082a731b4",
+      "candidatePngSha256": "f27aec2fef3fd7628053f68656cc60fe1202b4ad3f03a1a2126113aee3364f1a",
+      "nativePixels": 228,
+      "bounds": [
+        4,
+        4,
+        23,
+        27
+      ],
+      "palette": 6,
+      "rgbaSha256": "0f618eb36fef68a59756e5d42023ad017b3f0e22ed20d4bb260aec93db81976e"
+    },
+    {
+      "name": "Keystone Nodule",
+      "asset": "drop_f069_keystone_nodule",
+      "priorPngSha256": "e138f0b4b2b81d415e6577e6917e9b2d90ed1b0cc5a1f9fdda9fcc72699ceaf6",
+      "priorRgbaSha256": "93c7f87a47e04a21a496e39c99f448f081063d288a7fe41be8c0cbdcc17d8db6",
+      "candidatePngSha256": "00d9c44b416ab1b410da38506d2d830f6d9ff4d67945278b9bf44a448842005b",
+      "nativePixels": 355,
+      "bounds": [
+        3,
+        5,
+        23,
+        28
+      ],
+      "palette": 8,
+      "rgbaSha256": "55d278fa33fb9d62fb5dccbbe3838a7d78a71858f62651dd909de90cbf9f12d5"
+    }
+  ]
+}
