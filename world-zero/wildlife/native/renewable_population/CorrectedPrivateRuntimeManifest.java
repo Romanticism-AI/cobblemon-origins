@@ -19,6 +19,7 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 import origins.equipment.CorrectedEquipmentPrivateFactory;
 import origins.workshop.CorrectedProfessionEconomyFactory;
+import origins.fishing.CorrectedFishingFactory;
 
 /** Explicit, operator-signed data-only startup manifest. No callbacks or
  * caller-defined native effect implementations are decoded. All referenced
@@ -32,10 +33,11 @@ public final class CorrectedPrivateRuntimeManifest {
  public record Geometry(byte[] pair,byte[] solo,Map<String,byte[]> pairs,Map<String,byte[]> solos,Map<String,byte[]> lower,byte[] returns,byte[] egg,byte[] anchors,byte[] roots){
   CorrectedPartyDungeonFactory.Geometry actual(){return new CorrectedPartyDungeonFactory.Geometry(pair,solo,pairs,solos,lower,returns,egg,anchors,roots);}
  }
- public record Party(Path events,Geometry geometry,CorrectedPartyDungeonFactory.Keys keys){}
+ public record Party(Path events,Geometry geometry,CorrectedPartyDungeonFactory.Keys keys,CorrectedPrivateProvisioning.RetirementReview retirement){}
  public record Gear(byte[] basic,byte[] recipes,byte[] roles,CorrectedEquipmentPrivateFactory.Keys keys,Path profiles,Path controls,Path requests,Path responses,CorrectedIntegratedUnitFactory.SignatureReview signatureReview){}
  public record Reward(byte[] rewardProfile,byte[] xpProfile,byte[] freshOrigin,byte[] rewardReceipt,byte[] xpReceipt,byte[] factionKey,byte[] progressionIngress){}
- public record Profession(CorrectedProfessionEconomyFactory.Paths paths,CorrectedProfessionEconomyFactory.Keys keys,CorrectedPrivateProvisioning.Procurement procurement){}
+ public record Fishing(Path root,Map<String,byte[]> keys){}
+ public record Profession(CorrectedProfessionEconomyFactory.Paths paths,CorrectedProfessionEconomyFactory.Keys keys,CorrectedPrivateProvisioning.Procurement procurement,Fishing fishing){}
  public record Installer(Path signerRoot,Path ownerCache,String operatorReviewerPin,String fenceActivationPin,SecretKey ownerFrameKey,SecretKey coordinatorKey){}
  public record Document(String schema,UUID boot,Path world,String runtimeSha,byte[] permit,byte[] permitSignature,byte[] permitPublicKey,Path adapterReview,CorrectedCoreRuntimeAssembly.Config core,Party party,CorrectedPrivateProvisioning.Combat combat,CorrectedPrivateProvisioning.Drop drop,CorrectedPrivateProvisioning.Progression progression,Gear gear,Reward rewards,CorrectedPrivateProvisioning.Capture capture,CorrectedPrivateProvisioning.Population population,Profession profession,CorrectedPrivateProvisioning.Faction faction,Installer installer){}
  private static void need(boolean yes,String message){if(!yes)throw new IllegalArgumentException(message);}
@@ -84,17 +86,20 @@ public final class CorrectedPrivateRuntimeManifest {
   var json=JsonParser.parseString(new String(raw,StandardCharsets.UTF_8));need(Arrays.equals(raw,canonical(json)),"noncanonical or duplicate operator data");
   var d=codec().fromJson(json,Document.class);need(d!=null&&SCHEMA.equals(d.schema())&&d.boot()!=null&&!d.boot().equals(new UUID(0,0))&&d.runtimeSha()!=null&&FiftyRegionalAdmission.digest(d.runtimeSha())&&d.world()!=null&&d.permit()!=null&&d.permitSignature()!=null&&d.permitPublicKey()!=null&&d.adapterReview()!=null&&d.core()!=null&&d.party()!=null&&d.combat()!=null&&d.drop()!=null&&d.progression()!=null&&d.gear()!=null&&d.rewards()!=null&&d.capture()!=null&&d.population()!=null&&d.profession()!=null&&d.faction()!=null&&d.installer()!=null&&d.combat().parties()==null&&d.combat().fieldWrites()==null&&d.combat().defense()==null,"exact data-only private runtime document");return d;
  }
- public static CorrectedPrivateRuntimeInstaller prepare(Document d,Path actualJar,long now)throws Exception{
+ public static CorrectedPrivateRuntimeInstaller prepareVerified(Path manifest,Path signature,Path reviewerPublicKey,String independentPin,Path actualJar,long now)throws Exception{
+  return prepare(read(manifest,signature,reviewerPublicKey,independentPin),actualJar,now);
+ }
+ private static CorrectedPrivateRuntimeInstaller prepare(Document d,Path actualJar,long now)throws Exception{
   need(d!=null&&actualJar!=null&&ModeV2DeploymentPermit.matchesJar(actualJar,d.runtimeSha()),"actual reviewed runtime code hash");
   var permit=Woodland43NativeDeploymentPrerequisite.verify(d.world(),d.permit(),d.permitSignature(),d.permitPublicKey(),now);
   need(permit.boot().equals(d.boot())&&permit.candidateRuntimeSha().equals(d.runtimeSha()),"foreign operator boot or runtime");
   var code=Full43RuntimeCodeWitness.verify(permit,actualJar,d.adapterReview());
   need(code.matchesActualClassOrigin(CorrectedPrivateRuntimeManifest.class),"manifest loader from exact reviewed runtime code");
-  var p=CorrectedPrivateProvisioning.registerBeforeWorld(true,permit,code);need(p!=null,"native descriptor registration refused");
+  var p=CorrectedPrivateProvisioning.registerBeforeWorld(true,permit,code,d.profession().fishing()!=null);need(p!=null,"native descriptor registration refused");
   var g=d.gear();var r=d.rewards();var e=d.profession();
   var gear=new CorrectedIntegratedUnitFactory.GearConfig(p.equipment().virtual(),p.equipment().receipt(),p.equipment().signature(),g.basic(),g.recipes(),g.roles(),g.keys(),g.profiles(),g.controls(),g.requests(),g.responses(),g.signatureReview());
   var rewards=new CorrectedIntegratedUnitFactory.RewardConfig(p.core().character(),p.dropReceipt(),r.rewardProfile(),r.xpProfile(),r.freshOrigin(),r.rewardReceipt(),r.xpReceipt(),r.factionKey(),r.progressionIngress());
-  var config=new CorrectedPrivateProvisioning.Config(permit,code,p.core(),d.core(),new CorrectedPrivateProvisioning.Party(d.party().events(),d.party().geometry().actual(),d.party().keys()),d.combat(),d.drop(),d.progression(),gear,rewards,d.capture(),d.population(),new CorrectedPrivateProvisioning.Profession(e.paths(),p.profession(),e.keys(),e.procurement()),d.faction());
+  var config=new CorrectedPrivateProvisioning.Config(permit,code,p.core(),d.core(),new CorrectedPrivateProvisioning.Party(d.party().events(),d.party().geometry().actual(),d.party().keys(),d.party().retirement()),d.combat(),d.drop(),d.progression(),gear,rewards,d.capture(),d.population(),new CorrectedPrivateProvisioning.Profession(e.paths(),p.profession(),e.keys(),e.procurement(),e.fishing()==null?null:new CorrectedPrivateProvisioning.FishingReview(e.fishing().root(),new CorrectedFishingFactory.Keys(e.fishing().keys()),p.fishing())),d.faction());
   var i=d.installer();return CorrectedPrivateRuntimeInstaller.prepare(true,config,i.signerRoot(),i.ownerCache(),i.operatorReviewerPin(),i.fenceActivationPin(),i.ownerFrameKey(),i.coordinatorKey());
  }
 }

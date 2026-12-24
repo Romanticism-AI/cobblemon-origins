@@ -1,0 +1,12 @@
+{
+  "actualAllNativePackets": 53687,
+  "actualNewNativePackets": 29,
+  "actualWaterAuthorityUnchanged": 2283,
+  "archive": "423d7b084f73f071ce6298def284929e5c2fa026f7146e7314f85eb2a17dc3eb",
+  "nativePlayed": false,
+  "nativeReadback": "Mojang 1.21.1 RegionFile NBT and block-state codec decoded 53,687 chunks, 110,146 sections, 161,095,128 dry blocks, 2283 exact source-level water cells 19 exact horizontal logs and 127 exact partial roof states.",
+  "officialJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "runtimeActivated": false,
+  "schema": "origins/frostpine-kettle-full-native-codec/1",
+  "visualApproval": false
+}

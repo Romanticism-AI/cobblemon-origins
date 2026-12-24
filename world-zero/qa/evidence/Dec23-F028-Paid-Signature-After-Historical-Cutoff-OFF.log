@@ -1,0 +1,15 @@
+test_issue_three_harvests_kit_and_one_paid_native_service_join (test_corrected_starter_service_acquisition.Test.test_issue_three_harvests_kit_and_one_paid_native_service_join) ... [16:37:33] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+[16:37:37] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+[16:37:42] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+[16:37:47] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+[16:37:51] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+[16:37:56] [main/INFO]: [STDOUT]: PASS actual funded signature canonical native projection and real compressed primary fixture
+[16:38:05] [main/INFO]: [STDOUT]: PASS independently earned actual paid signature proof accepted by released native exact codec; detached only
+[16:38:08] [main/INFO]: [STDOUT]: PASS actual funded signature primary reconnect exact settled title, original serial and scope
+PASS F028 independently earned actual material/commercial/Workshop plus 5 exact selected ordinary native DROP receipts, actual signed native signature payment and primary receipt, conserved debit and no duplicate; detached actors/visual keys only
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 94.943s
+
+OK

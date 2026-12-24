@@ -1,0 +1,35 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "f9c5b7ae3555108aa02e80af2f0697b70ec47a159a1fd5e395a103bae1e34f5e",
+  "nativeAuthenticationObserved": false,
+  "nativeMovementObserved": false,
+  "nativeTerrainProof": {
+    "authenticated": false,
+    "changedSupport": true,
+    "dry": true,
+    "moved": false,
+    "refused": 7,
+    "shore": true,
+    "still": true
+  },
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "cf53a1c3a131b676489c046d31d89b972fd55e21e666337236437220523934c4",
+  "schema": "origins/native-buizel-wading-ground-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsBuizelWadingGroundGameTest.java": "8f29a7cb5d5287d8639bc7345bd053d9406a85730c131ba295164cf5b436b332",
+    "qa/native/gametest/run_buizel_wading_ground_gametest.py": "e3a94b1f8da0098f57f1d84a385358b0e10c0e62fcd80cc2d9a76e172e0e05c7",
+    "wildlife/bond/root_policy/NativeBuizelWadingGround.java": "f949a34c37c74b2c1f608e75686f6b9ac047c30396f68bbc6e4bcf25d66a69ef"
+  },
+  "tests": [
+    "originsbuizelwadinggroundgametest.actualwadingterrain"
+  ]
+}

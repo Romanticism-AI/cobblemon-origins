@@ -11,6 +11,43 @@ from hmac import digest
 import os,json,sqlite3
 from stage33_cook_paid import fingerprint
 from stage33_gather_continuity import part_digest
+def paid_workshop_scopes(workshop,shared,owner,before_tick=None):
+ """Read-only exact historical cutoff. Never trust mutable local observed tick.
+ Authenticate each independently settled common plan first; require complete
+ local committed roster. Unreleased local rows still receive original deep
+ verification, even if their asserted observation is in the future.
+ """
+ local=workshop.db.execute("SELECT nonce,scope FROM orders WHERE owner=? AND phase='COMMITTED' ORDER BY rowid",(owner,)).fetchall()
+ def parse(nonce,raw):
+  d=json.loads(raw);d.pop('schema');p=Plan(**d);need(p.valid() and p.owner==owner and p.lane=='WORKSHOP' and p.nonce==nonce and canonical(p.body())==raw,'exact canonical paid Workshop scope');return p
+ local_by={n:raw for n,raw in local};need(len(local_by)==len(local),'duplicate committed Workshop nonce')
+ def common_rows():
+  head=shared.db.execute("SELECT revision,tick FROM owner_head WHERE owner=?",(owner,)).fetchone()or(0,0)
+  revisions=[r for r, in shared.db.execute("SELECT revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,))]
+  need(type(head[0]) is int and head[0]>=0 and len(revisions)==head[0] and all(r==i+1 for i,r in enumerate(revisions)),'incomplete common settled owner revision history')
+  # Include signed plan/settlement identity even if a mutable index column
+  # was damaged, so changing an old Workshop row's indexed owner/lane
+  # cannot hide its debit behind the historical cutoff.
+  rows=shared.db.execute("""SELECT nonce,owner,lane,revision,plan FROM owner_operation WHERE state='settled' AND
+    ((owner=? AND lane='WORKSHOP') OR
+     (json_extract(CAST(plan AS TEXT),'$.owner')=? AND json_extract(CAST(plan AS TEXT),'$.lane')='WORKSHOP') OR
+     (json_extract(CAST(receipt AS TEXT),'$.plan.owner')=? AND json_extract(CAST(receipt AS TEXT),'$.plan.lane')='WORKSHOP')) ORDER BY revision""",(owner,owner,owner)).fetchall()
+  return head,tuple(revisions),rows
+ head,revisions,outer=common_rows();released={}
+ for n,index_owner,index_lane,index_revision,raw in outer:
+  p=parse(n,raw);need((index_owner,index_lane,index_revision)==(p.owner,p.lane,p.revision),'changed indexed common paid Workshop scope');permit=shared.release_permit(p)
+  # release_permit authenticates stored SETTLE HMAC and exact full Plan,
+  # including observed and owner scope. A missing/tampered local old row
+  # cannot disappear behind a forged future tick.
+  need(permit is not None and json.loads(permit.payload).get('phase')=='SETTLED' and local_by.get(n)==raw,'missing exact local/common settled Workshop scope');released[n]=p
+ need(len(released)==len(outer),'duplicate settled Workshop nonce')
+ result=[];prior_revision=0
+ for n,raw in local:
+  p=parse(n,raw);need(p.revision>prior_revision,"regressed local paid Workshop chronology");prior_revision=p.revision
+  if before_tick is not None and p.observed>before_tick and released.get(n)==p:continue
+  result.append(p)
+ need(local==workshop.db.execute("SELECT nonce,scope FROM orders WHERE owner=? AND phase='COMMITTED' ORDER BY rowid",(owner,)).fetchall() and (head,revisions,outer)==common_rows(),'changed historical Workshop scope roster')
+ return tuple(result)
 KIT_SOURCE='f4b00920093cefc3209b8f9cdb5760d4f7199b3b368df13f695a1e6b206600b8'
 KIT_TEXT='{components:{"minecraft:custom_data":{stillwing:{kit:1b}},"minecraft:custom_model_data":423212,"minecraft:custom_name":\'"Stillwing Repair Kit"\',"minecraft:max_stack_size":1},count:1,id:"minecraft:paper"}'
 KIT=fingerprint(KIT_TEXT);SCHEMA='origins/corrected-first-repair-kit/1';WIRE=SCHEMA+'/native'
@@ -81,8 +118,8 @@ class Journal:
   need(type(self.workshop) is WorkshopJournal,'actual corrected native Workshop receipt source required');stock=list(head.stock);rivet=[0]*3;parts=[]
   # Every prior relevant paid source must be released and conserve independently
   # harvested material grades, not merely match a custom item NBT.
-  for raw, in self.workshop.db.execute("SELECT scope FROM orders WHERE owner=? AND phase='COMMITTED' ORDER BY rowid",(owner,)):
-   d=json.loads(raw);d.pop('schema');s=Plan(**d);_,p,e,g=self.workshop._row(s);
+  for s in paid_workshop_scopes(self.workshop,self.shared,owner,before_tick):
+   _,p,e,g=self.workshop._row(s)
    if before_tick is not None and p.request.tick>before_tick:continue
    v=self.workshop.durable(s);permit=self.shared.release_permit(s);need(permit is not None and permit.payload==canonical(dict(plan=s.body(),phase='SETTLED',tick=v.settled_tick,receipt=v.receipt)),'unreleased Workshop craft cannot supply initial part')
    key=p.recipe.key

@@ -145,7 +145,14 @@ public final class CorrectedCombatRuntimeAssembly {
   public boolean live(class_3222 p,int t){return defense instanceof NativeFieldDefense&&guardHook!=null&&CorrectedClassDamageHook.installed(server,world,this)&&currentBinding(world,p,t)!=null;}
   public CorrectedClassDamageHook.Frame prepare(class_3222 actor,class_1282 src,int t){
    if(!live(actor,t)||!(src.method_5526() instanceof PokemonEntity attacker)||src.method_5529()!=attacker||!incomingManaged(actor,attacker,t))return null;
-   var c=guard.currentRecipient(actor,t);var g=guardianGuard.currentRecipient(actor,t);if((c==null)==(g==null))return null;
+   var currentClass=guard.currentRecipient(actor,t);var currentGuardian=guardianGuard.currentRecipient(actor,t);
+   var a=actor.method_19538();var b=attacker.method_19538();
+   boolean front=NativeStage33ClassGuardDebit.front(actor.method_36454(),new PidgeyKeenEye.V(a.field_1352,a.field_1351,a.field_1350),new PidgeyKeenEye.V(b.field_1352,b.field_1351,b.field_1350));
+   var choice=CorrectedClassGuardChoice.select(currentClass,currentGuardian,front,actor.method_24828(),actor.method_6039());
+   if(choice==CorrectedClassGuardChoice.Choice.NONE)return null;
+   // Only the exact highest eligible head can debit. A failure after selecting
+   // never falls through into another guard; unselected head is untouched.
+   var c=choice==CorrectedClassGuardChoice.Choice.CLASS?currentClass:null;var g=choice==CorrectedClassGuardChoice.Choice.GUARDIAN?currentGuardian:null;
    Object op=new Object();UUID id=UUID.randomUUID();
    NativeStage33ClassGuardDebit x=c==null?null:new NativeStage33ClassGuardDebit(server,world,actor,guard,new NativeStage33ClassGuardDebit.Authority(){
     public NativeStage33ClassGuardDebit.Evidence current(MinecraftServer s,class_3218 w,class_3222 p,class_1282 q,int tick){return s==server&&w==world&&p==actor&&q==src&&tick==t&&live(actor,t)&&incomingManaged(actor,attacker,t)?new NativeStage33ClassGuardDebit.Evidence(id,op,c.seat(),attacker,src,t,true,false):null;}

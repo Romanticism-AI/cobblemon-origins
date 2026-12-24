@@ -1,0 +1,45 @@
+{
+  "actualEligibleFloorAllConnected": 8514,
+  "actualFormerNativeStatesPreserved": 1056934,
+  "actualHistoricalLocalDryDistancesExact": 26447,
+  "actualHistoricalRawExact": 764547,
+  "actualIndependentRoofedClearStances": [
+    [
+      -1693,
+      84,
+      -660
+    ],
+    [
+      -1691,
+      84,
+      -659
+    ],
+    [
+      -1695,
+      84,
+      -659
+    ]
+  ],
+  "actualInteriorAndEntranceDistances": [
+    49,
+    46,
+    50,
+    44
+  ],
+  "actualNewConnectedStructuralVoxels": 223,
+  "actualNewOrOldNewOrKettleFacingUnsafeFalls": 0,
+  "actualNewReachableStances": 34961,
+  "actualNewlyReachableHighStances": 0,
+  "actualOldBoundaryStancesExact": 588,
+  "actualOldNewPhysicalGateContactsExact": [
+    15,
+    21
+  ],
+  "actualPriorReachableStances": 36781,
+  "actualTrailReciprocalPositionsExact": 117,
+  "actualWholeKettleFacingD8Probes": 70464,
+  "archive": "3a6233531c29778a57119169b3b6aaa2b14f95638524ac0ebdb48da7e8e31859",
+  "runtimeActivated": false,
+  "schema": "origins/frostpine-wayfarer-shelter-independent-native/1",
+  "visualApproval": false
+}

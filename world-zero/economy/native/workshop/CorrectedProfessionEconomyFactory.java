@@ -94,6 +94,7 @@ public final class CorrectedProfessionEconomyFactory{
   public boolean bindCapture(CorrectedCaptureFactory.Assembly c){return assembly!=null&&assembly.bindCapture(c);}
   public boolean bindCaptureProcurement(Procurement c){return assembly!=null&&assembly.bindCaptureProcurement(c);}
   public boolean bindNursery(CorrectedCaptureNurserySource c){return assembly!=null&&assembly.bindNursery(c);}
+  public boolean bindFishing(origins.fishing.CorrectedFishingFactory.Assembly f){return assembly!=null&&assembly.bindFishing(f);}
   @Override public void close(){closed=true;if(assembly!=null)assembly.close();else p.close();}
  }
  public static final class Assembly implements AutoCloseable{
@@ -103,6 +104,7 @@ public final class CorrectedProfessionEconomyFactory{
   public boolean bindCapture(CorrectedCaptureFactory.Assembly c){return !unit.preparedOnce()&&admission.capture(c);}
   public boolean bindCaptureProcurement(Procurement p){return !unit.preparedOnce()&&admission.procurement(p);}
   public boolean bindNursery(CorrectedCaptureNurserySource c){return !unit.preparedOnce()&&admission.nursery(c);}
+  public boolean bindFishing(origins.fishing.CorrectedFishingFactory.Assembly f){return !unit.preparedOnce()&&unit.bindFishingAssembly(f);}
   public Set<String> availableProfessionLanes(){return LANES;}
   public void close(){admission.closeProcurement();prepared.close();}
  }

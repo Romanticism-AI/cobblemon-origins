@@ -68,6 +68,7 @@ public final class CorrectedCoreRuntimeAssembly implements AutoCloseable{
  public CorrectedOriginPrivateAdmission originAdmission(){return origin.admission();}
  public CorrectedOriginCompositionUnit originUnit(){return origin.unit();}
  public CorrectedPartyDungeonCompositionUnit partyUnit(){return party.unit();}
+ CorrectedPartyDungeonFactory.Assembly partyAssembly(){return party;}
  public CorrectedCharacterTalentUnit character(){return character;}
  public CorrectedUnifiedProfileSource unified(){return unified;}
  public CorrectedPresentationCompositionUnit presentation(){return presentation;}

@@ -1,0 +1,682 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStockCaptureFixtureOnly": true,
+  "actualStockPopulationDefaults": {
+    "cobblemon:bagon": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "224644a09af7b11ab8dc00c69d7d4afa8c7ed06c7423df355af54d7c97903354",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 9,
+          "family": "F064",
+          "level": 9,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 6,
+          "slot": "kilnward-rise/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:bergmite": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:floats, cobblemon:wanders, cobblemon:wanders_water, cobblemon:panics]",
+      "nativeSpeciesSha256": "e0e92e7dc197243be1fa324b397ecb155cfabe2b2f6a2686fd75688e75ce7383",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 6,
+          "family": "F008",
+          "level": 6,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 3,
+          "slot": "split-ice-wash/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 6,
+          "family": "F008",
+          "level": 6,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 3,
+          "slot": "iceglass-bergmite-2/bed-01"
+        }
+      ],
+      "stockCatchRate": 190,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:charmander": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "612841dc856e4dce317ed5257f854808236ac3a50bf963935390e4b00c40bf97",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 4,
+          "family": "F065",
+          "level": 4,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "quarry-warm-lee/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 4,
+          "family": "F065",
+          "level": 4,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "warmlee-charmander-2/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 4,
+          "family": "F065",
+          "level": 4,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "warmlee-charmander-3/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 4,
+          "family": "F065",
+          "level": 4,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "cinderline-west-ash-fan-charmander/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:cleffa": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "b08d37db1a8f8d8d98b158144fd38e37e46b93d31191e0d270f4a0aca0743288",
+      "selectedSites": [
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 1,
+          "family": "F011",
+          "level": 1,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 0,
+          "slot": "east-hollow-calcite/bed-01"
+        }
+      ],
+      "stockCatchRate": 150,
+      "willDefendOwner": false,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:croagunk": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "b5ce2e18e19738ad9f7f09ec77abf905c87f0d919656980c1403877ef14f4760",
+      "selectedSites": [
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 7,
+          "family": "F039",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "galespine-high-pasture-croagunk/bed-01"
+        },
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 7,
+          "family": "F039",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "galespine-croagunk-2/bed-01"
+        },
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 7,
+          "family": "F039",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "fulgar-leeward-basin-croagunk/bed-01"
+        }
+      ],
+      "stockCatchRate": 140,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:cyndaquil": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "0093fd206264289e8cbed61c8db3d6ee78089631b7f6156570d7d1c0c287c4c1",
+      "selectedSites": [
+        {
+          "authoredTemperament": "skittish",
+          "characterLevelFloor": 5,
+          "family": "F067",
+          "level": 5,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "blackglass-cinderwood-cyndaquil/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:ekans": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "a2d923c929b01557f96fe0b6debb6fc2b924d3305269d1fc6406778b2fd88589",
+      "selectedSites": [
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 3,
+          "family": "F070",
+          "level": 3,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "cinderline-west-ash-fan-ekans/bed-01"
+        }
+      ],
+      "stockCatchRate": 255,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:gible": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "dc95b5aa876778461a678af3725fac995e69ee26fd8fb1c1dd83138cb28f8248",
+      "selectedSites": [
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 8,
+          "family": "F072",
+          "level": 8,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 6,
+          "slot": "embercrust-ravines-gible/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:growlithe": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "3b62651d1a9ab6333853da7d3eb6f8eb3ae6e36d161cdda6d40dca1c19abec83",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 5,
+          "family": "F073",
+          "level": 5,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 3,
+          "slot": "blackglass-cinderwood-growlithe/bed-01"
+        }
+      ],
+      "stockCatchRate": 190,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:houndour": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "123248923c46b1870d5465ec82fdd22026291cddf67263fc76ed7a38d98ed81c",
+      "selectedSites": [
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 7,
+          "family": "F075",
+          "level": 7,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 6,
+          "slot": "embercrust-ravines-houndour/bed-01"
+        }
+      ],
+      "stockCatchRate": 120,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:igglybuff": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "689759b71c8a26ba4fa41448d8c9db65949c7d9474a110fc94c9cdfdeb8da2b6",
+      "selectedSites": [
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 1,
+          "family": "F002",
+          "level": 1,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 0,
+          "slot": "frostwillow-run-igglybuff/bed-01"
+        },
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 1,
+          "family": "F002",
+          "level": 1,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "emberthorn-wash-igglybuff/bed-01"
+        },
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 1,
+          "family": "F002",
+          "level": 1,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 0,
+          "slot": "reedwind-meadows-igglybuff/bed-01"
+        }
+      ],
+      "stockCatchRate": 170,
+      "willDefendOwner": false,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:larvitar": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "27b6076b974af1b51c4235d9945e5bb1554325b380f1e554782e74a42f6bb339",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 7,
+          "family": "F076",
+          "level": 7,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 6,
+          "slot": "embercrust-ravines-larvitar/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:machop": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "794efcf6534bbea2405a4775ba0e838fb398e5f85dc86116c010090e3e4a471b",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 5,
+          "family": "F046",
+          "level": 5,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 3,
+          "slot": "fulgar-training-terrace/bed-01"
+        }
+      ],
+      "stockCatchRate": 180,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:numel": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders]",
+      "nativeSpeciesSha256": "bfe8f67c781a5ac766309aeed144964c9fab384e57882d75a48072d97f1723a6",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 2,
+          "family": "F078",
+          "level": 2,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "ember-scrape/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 2,
+          "family": "F078",
+          "level": 2,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "warmlee-numel-2/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 2,
+          "family": "F078",
+          "level": 2,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "cinderline-west-ash-fan-numel/bed-01"
+        }
+      ],
+      "stockCatchRate": 255,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": false
+    },
+    "cobblemon:oddish": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "19b1a3ec27be4c9d86ddd614151a2589aeb6c2fc0d4ae6e7f2a540171a5371d2",
+      "selectedSites": [
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 4,
+          "family": "F049",
+          "level": 4,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 3,
+          "slot": "gale-reed-commons-oddish/bed-01"
+        }
+      ],
+      "stockCatchRate": 255,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:ralts": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "c43e77191ce2cf7f9aa37152b431e060eb510b6fae55b439ba304eafa03850ce",
+      "selectedSites": [
+        {
+          "authoredTemperament": "skittish",
+          "characterLevelFloor": 7,
+          "family": "F018",
+          "level": 7,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 6,
+          "slot": "calcite-breach-ralts/bed-01"
+        }
+      ],
+      "stockCatchRate": 235,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:rattata": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "52ead839cf8060ec5a48b61a9dfa13320cf813946af7c0ca25e1071bd59b3c65",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 1,
+          "family": "F006",
+          "level": 1,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "splitweir-silt-verge/bed-01"
+        }
+      ],
+      "stockCatchRate": 255,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:shinx": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "ce46d496b6eb02e6589f2afb8b2b65dba384b9a3fac8c802abf0bae2683d660a",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 7,
+          "family": "F056",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "galespine-high-pasture-shinx/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 7,
+          "family": "F056",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "galespine-shinx-2/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 7,
+          "family": "F056",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "galespine-shinx-3/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 7,
+          "family": "F056",
+          "level": 7,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 6,
+          "slot": "fulgar-leeward-basin-shinx/bed-01"
+        }
+      ],
+      "stockCatchRate": 235,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:sneasel": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "8c03b824a4611d8a9337ae8d7a04cc16d836feda164512e61fc241ea65f75147",
+      "selectedSites": [
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 10,
+          "family": "F022",
+          "level": 10,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 6,
+          "slot": "needlewind-tarns-sneasel/bed-01"
+        },
+        {
+          "authoredTemperament": "aggressive",
+          "characterLevelFloor": 10,
+          "family": "F022",
+          "level": 10,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 6,
+          "slot": "needlewind-sneasel-2/bed-01"
+        }
+      ],
+      "stockCatchRate": 60,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    },
+    "cobblemon:snom": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "49947ebbe24b59d7b0f92462cdc649c4c0fc129c88f68be9d5dd8e0fc21204af",
+      "selectedSites": [
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 5,
+          "family": "F023",
+          "level": 5,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 3,
+          "slot": "hangingwater-rimewood-snom/bed-01"
+        }
+      ],
+      "stockCatchRate": 190,
+      "willDefendOwner": false,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:snorunt": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "ed44a0b3d3073d349a730e76f9eaa553c9f458b6ad4584e8424923816fbed464",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 8,
+          "family": "F024",
+          "level": 8,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 6,
+          "slot": "calcite-breach-snorunt/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 8,
+          "family": "F024",
+          "level": 8,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 6,
+          "slot": "whiteout-snorunt-2/bed-01"
+        }
+      ],
+      "stockCatchRate": 190,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:swinub": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "b8d3f024d3cc40b359687789262f76e749f18d3538180bca30031a57803d9bee",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 3,
+          "family": "F028",
+          "level": 3,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 0,
+          "slot": "frostpine-hollow/bed-01"
+        },
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 3,
+          "family": "F028",
+          "level": 3,
+          "realm": "Articuno",
+          "regionalMilestoneFloor": 0,
+          "slot": "moraine-snowmelt-fan-swinub/bed-01"
+        }
+      ],
+      "stockCatchRate": 225,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:torchic": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:panics]",
+      "nativeSpeciesSha256": "f70cd81d4bd47044290ae4707687767f6e035a549586bdbf5a0d4726aa714938",
+      "selectedSites": [
+        {
+          "authoredTemperament": "passive",
+          "characterLevelFloor": 2,
+          "family": "F084",
+          "level": 2,
+          "realm": "Moltres",
+          "regionalMilestoneFloor": 0,
+          "slot": "cinderline-west-ash-fan-torchic/bed-01"
+        }
+      ],
+      "stockCatchRate": 45,
+      "willDefendOwner": true,
+      "willDefendSelf": false,
+      "willFlee": true
+    },
+    "cobblemon:weedle": {
+      "fightsMelee": true,
+      "nativeBehaviours": "[cobblemon:fights_melee, cobblemon:core, cobblemon:pokemon_battles, cobblemon:looks_around, cobblemon:pokemon_sleeps, cobblemon:pokemon_herds, cobblemon:avoids_water, cobblemon:floats, cobblemon:wanders, cobblemon:retaliates]",
+      "nativeSpeciesSha256": "8ba3ae0287c549cf47b592707bdf840dec7b99c55e9c47a175d9832d02b73a95",
+      "selectedSites": [
+        {
+          "authoredTemperament": "defensive",
+          "characterLevelFloor": 3,
+          "family": "F062",
+          "level": 3,
+          "realm": "Zapdos",
+          "regionalMilestoneFloor": 0,
+          "slot": "reedlock-fen-floodgate/bed-01"
+        }
+      ],
+      "stockCatchRate": 255,
+      "willDefendOwner": true,
+      "willDefendSelf": true,
+      "willFlee": false
+    }
+  },
+  "alphaReady": false,
+  "dependencyClasses": 7285,
+  "dependencyClassesSha256": "701147f737faa803c8dabdd3c8459e1b738a2f564da6e91f2352291efd4397a8",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "7f0a09c469a86478a35a1b55ed3b231d86ea47fc70efc5ef9c7004949de30ee0",
+  "nativeAuthenticationObserved": false,
+  "nativeCaptureProof": "[16:36:12] [Server thread/INFO]: [STDOUT]: ORIGINS_STOCK_CAPTURE_SAVED 97dde347-b3f8-44f9-b269-87e6aa481ecb 267356be-e345-40c7-8c4e-919994a9e100 9aa4f8d6-5398-43b6-91f4-36d78ca35146 a3bffb83-890b-4b06-8c14-5ae1369c74d5 cobblemon:rattata 1",
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "b0b23d68af379eaf7913191c9473640d691f4d43fb6597ae2f0d652694c1acf0",
+  "resourceCreditsAuthorized": false,
+  "savedNativePrimaryProof": {
+    "actualPrimaryStorageSha256": {
+      "pokemon/pcstore/97/97dde347-b3f8-44f9-b269-87e6aa481ecb.dat": "4db3621bfccadfb8f509499591f75034414919cc18f53da2ca4ee8d720e55132",
+      "pokemon/playerpartystore/97/97dde347-b3f8-44f9-b269-87e6aa481ecb.dat": "b53ec3e0aad46dab236ef48d67a3415b7a7b64678b8692c02a14192cc0ba3172"
+    },
+    "emptyEntityRegionPlaceholders": 4,
+    "entity": "9aa4f8d6539843b691f436d78ca35146",
+    "entityChunks": 11,
+    "entityRegionSha256": {
+      "entities/r.-1.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entities/r.-1.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entities/r.0.-1.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entities/r.0.0.mca": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entities/r.20385.13536.mca": "e870387b5de5711d88de74d2052e0c1e064d97e67d426ee3620e5f14345e2d8e"
+    },
+    "level": 1,
+    "location": "PARTY",
+    "owner": "97dde347b3f844f9b26987e6aa481ecb",
+    "pokemon": "267356bee34540c78c4e919994a9e100",
+    "projectile": "a3bffb83890b4b068c145ae1369c74d5",
+    "species": "cobblemon:rattata"
+  },
+  "schema": "origins/native-stock-capture-gametest/1",
+  "sourceFiles": {
+    "qa/evidence/Dec22-Corrected-Woodland-Population-Relevel-V2-OFF.json": "bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",
+    "qa/native/gametest/OriginsNativeStockCaptureGameTest.java": "097bc8023298ee8c6f0123d3d7e57d9b3fc677009426b8f798d81acc1a7a2f60",
+    "qa/native/gametest/OriginsStockPopulationRegistryGameTest.java": "a8f8e093ad3a55f0a65712510485fd07fc5a5f6a2fc81b23a628f2d294b0e675",
+    "qa/native/gametest/run_native_stock_capture_gametest.py": "0378ba5ae8976d9e730e68e38c5b69b58c9379157e20142283b57f266ef7b28b",
+    "wildlife/renewable_population/mode_capture_saved_absence.py": "92532f3d91ade9203b1674936a9c6a0f5fb9c3cbdb0bd29fdf70384fb68d808a"
+  },
+  "tests": [
+    "originsnativestockcapturegametest.rattatastockcaptureandprimarysave",
+    "originsnativestockcapturegametest.stockuncatchabledeniesactualprojectile",
+    "originsstockpopulationregistrygametest.stockpopulationregistry"
+  ]
+}

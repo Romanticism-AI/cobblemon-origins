@@ -26,6 +26,22 @@ class CaptureSnapshot:
 class CaptureRetirement:
     outcome:object;snapshot:CaptureSnapshot
 
+def exact_entity_region(root,rel,aliases,expected):
+    """Stock shutdown legitimately creates stable zero-byte region placeholders.
+    Exact full manifest pin still required; an empty roster alone never suffices."""
+    path=root/rel
+    need(path.resolve(strict=True)==path,'unsafe capture entity region path')
+    fd=os.open(path,os.O_RDONLY|os.O_NOFOLLOW|os.O_NONBLOCK)
+    try:
+        before=os.fstat(fd)
+        need(stat.S_ISREG(before.st_mode) and before.st_uid==os.geteuid() and before.st_nlink==1 and 0<=before.st_size<=MAX_REGION,'unsafe capture entity region')
+        with os.fdopen(os.dup(fd),'rb') as stream:raw=stream.read(MAX_REGION+1)
+        pin=_finger(before)
+        need(len(raw)==before.st_size and pin==_finger(os.fstat(fd))==_finger(path.lstat()) and sha256(raw).hexdigest()==expected,'changed native entity region')
+        if not raw:return 0,0,pin
+        chunks,count=region_scan(raw,rel,aliases);return chunks,count,pin
+    finally:os.close(fd)
+
 def storage_roster(root):
     out={}
     for kind in ('playerpartystore','pcstore'):
@@ -97,8 +113,7 @@ class ModeCaptureSavedAbsenceAuthority:
         data=field(decode(lvl),'Data',10);need(field(data,'DataVersion',3)==3955 and field(data,'Time',4)==f['saved_tick'],'wrong exact world save clock/version')
         aliases={bytes.fromhex(f[k]) for k in ('entity','pokemon')};total=0;fingerprints={'level.dat':_finger((root/'level.dat').stat())}
         for n in sorted(files):
-            raw=read(root,n,MAX_REGION);need(sha256(raw).hexdigest()==regions[n],'changed native entity region')
-            chunks,_=region_scan(raw,n,aliases);total+=chunks;fingerprints[n]=_finger((root/n).stat())
+            chunks,_,finger=exact_entity_region(root,n,aliases,regions[n]);total+=chunks;fingerprints[n]=finger
         need(total>0,'empty world entity export')
         primaries=storage_roster(root);pins=m['storagePrimaries'];need(type(pins) is dict and set(pins)==set(primaries.values()) and all(hex64(v) for v in pins.values()),'wrong complete native primary storage roster')
         need(all((f['capture_actor'],k) in primaries for k in ('playerpartystore','pcstore')),'capturing owner primary pair missing')

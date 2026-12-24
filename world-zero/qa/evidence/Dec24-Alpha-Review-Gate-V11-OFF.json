@@ -1,0 +1,113 @@
+{
+  "exactPublishedEvidenceCommit": "87e67b860eed085feda1fc090bb1d46a00e9f381",
+  "exactSourceCommit": "4dec4eecddb101a0a81bb66ab192da94af283f58",
+  "nativeActivation": false,
+  "nativeAuthenticatedClientObserved": false,
+  "noAutomaticPromotion": true,
+  "ready": false,
+  "reviewFacts": {
+    "candidateRootFamilies": 76,
+    "candidateTypedRoutes": 224,
+    "detachedTalentMatrixAssertions": 1400397,
+    "detachedTalentMatrixBranches": 108,
+    "exactV90CompileReportFields": 793,
+    "exactV90NativeJointMarkers": 37,
+    "exactV90NativeJointTests": 3,
+    "exactV90NativeMixins": 61,
+    "explicitMissingManifestNativeRefusalPassed": true,
+    "guardianHistoricalSavedNbtRelays": 3,
+    "guardianLaterSaveActualNativeProof": false,
+    "heldRootFamilies": 14,
+    "separateAtlasNativeOccupiedColumns": 13422734,
+    "separateAtlasNativeVisualApproval": false,
+    "stockCaptureTests": 3,
+    "stockFishingTests": 2
+  },
+  "schema": "origins/dec24-alpha-review-gate/11",
+  "selectedNativeGeometry": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba",
+  "separateEvidence": {
+    "atlas": {
+      "file": "Dec24-Native-Wayfarers-Rest-Atlas-OFF.json",
+      "sha256": "7e3b8365bab706143d90fb37c0355d0757916515045496d9d8408bb3342d8c31"
+    },
+    "compile": {
+      "file": "Dec23-Native-Recovery-V90-Offline.json",
+      "sha256": "85a73a42afa296e4508d1bc4cc1d418d696574a144111977b5edac570957d602"
+    },
+    "explicitDenial": {
+      "file": "Dec24-Explicit-V90-Missing-Manifest-Native-Denial-OFF.json",
+      "sha256": "33c6605c259887ca68569ac93e8dbde0b5d8818ab8458470e50e50a542036da4"
+    },
+    "joint": {
+      "file": "Dec23-Integrated-Native-Transform-V90-Exact-OFF.json",
+      "sha256": "e286109bef5cfbc39640ab5c90b49fbc3b178628b5a6fbf550a828123abda3cf"
+    },
+    "package": {
+      "file": "Dec23-Corrected-Runtime-Readiness-V90-OFF.json",
+      "sha256": "7eda5a6f29e9ea01c5c24dad3b61dc032f43691bdddf5bf5f3d31592e6b5800d"
+    },
+    "retirement": {
+      "file": "Dec24-Corrected-Guardian-Saved-Stage-History-OFF.json",
+      "sha256": "a6f5d044e33c1417bbbe238dcb3703baad25b4c30f80a5e6384470d2d22675bc"
+    },
+    "stockCapture": {
+      "file": "Dec23-Actual-Stock-Capture-Save-Population-OFF.json",
+      "sha256": "9c3b4d5f855b0e5299bfffbf2761f7decb3522a2afa1be59e58f6cba26f80c09"
+    },
+    "stockFishing": {
+      "file": "Dec24-Actual-Stock-Fishing-Bite-OFF.json",
+      "sha256": "5009566cf8d8c894fbd5894d6b59080e1525902755ccdafef3084a66716ffbef"
+    },
+    "talents": {
+      "file": "Dec23-Corrected-Six-Class-Talent-Matrix-OFF.json",
+      "sha256": "be3ebe395d5de2d8a286ca9166e28e7dee0ed2cb18818b6b360944b13bb3e341"
+    }
+  },
+  "separateLatestReviewedAtlas": "6b8149d0382586fbd392cab60fe0f0d648957a2cccdfb365f2f14da8bb8e528a",
+  "unmet": {
+    "authenticated_class_bond_equipment": {
+      "nextNativeAcceptance": "All six class paths including Guardian, native owned bond, talents, equipped title and visible items.",
+      "status": "UNMET"
+    },
+    "authenticated_clients": {
+      "nextNativeAcceptance": "Actual licensed online Fabric client: realm selection, reconnect and death on an independently active reviewed deployment.",
+      "status": "UNMET"
+    },
+    "coherent_campaign_traversal": {
+      "nextNativeAcceptance": "Full sanctuary-to-capstone campaign in all three realms with meaningful hunts, resources, actual wildlife and progression.",
+      "status": "UNMET"
+    },
+    "common_and_rare_drop_delivery": {
+      "nextNativeAcceptance": "Approved rates and native reward delivery across full inventory, restart and competing eligible actors.",
+      "status": "UNMET"
+    },
+    "in_game_visual_review": {
+      "nextNativeAcceptance": "Native client/screenshots of all three realms, build scale, resource sprites and equipped/held models.",
+      "status": "UNMET"
+    },
+    "native_capture_persistence": {
+      "nextNativeAcceptance": "Native stock debit, genuine hit, success/failure/miss, owned Party/PC save, restart and no duplicate entitlement.",
+      "status": "UNMET"
+    },
+    "natural_wild_lifecycle": {
+      "nextNativeAcceptance": "Two enrolled native players, safe/aggressive species responses, claim and genuine online removal/regeneration.",
+      "status": "UNMET"
+    },
+    "party_egg_and_faction_settlement": {
+      "nextNativeAcceptance": "Original independent group and faction, real boss, egg and returns, reward once each and no rival grant.",
+      "status": "UNMET"
+    },
+    "professions_economy_multiplayer": {
+      "nextNativeAcceptance": "Native contested node, earned tools/rank, actual material conservation, paid craft and durable transfer.",
+      "status": "UNMET"
+    },
+    "rooted_dungeon_battles": {
+      "nextNativeAcceptance": "All nine exact guardian encounters from real authenticated play, selected puzzle, combat, return.",
+      "status": "UNMET"
+    },
+    "wild_native_battle": {
+      "nextNativeAcceptance": "Original actor and specimen, real accepted native PvW start and terminal.",
+      "status": "UNMET"
+    }
+  }
+}

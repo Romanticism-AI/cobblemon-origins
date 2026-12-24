@@ -37,5 +37,5 @@ class CorrectedIntegratedSupportFieldArtifactSupervisor:
   v=self.clock.read();now,cb,bootstrap=v['tick'],v['callbackTick'],v['bootstrap']
   need(now>=self.frontier and cb>=self.callback and (not self.active or not bootstrap),'field artifact clock regression')
   if now==self.frontier:return None
-  if not bootstrap:self.worker.pump_artifact(now);self.active=True
+  if not bootstrap:self.worker.pump_artifact(now,clock=self.clock);self.active=True
   self.frontier,self.callback=now,cb;return now

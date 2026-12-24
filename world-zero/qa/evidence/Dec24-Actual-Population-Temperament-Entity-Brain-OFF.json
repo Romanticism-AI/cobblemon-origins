@@ -1,0 +1,38 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStockEntityBrainFixtureOnly": true,
+  "alphaReady": false,
+  "dependencyClasses": 7350,
+  "dependencyClassesSha256": "4793c510755e67705e40dfd211ddbf8588fe1ff3316816052143de25ab058f21",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "b8a0180d6043cc80f7dea45983a314d7f08165ddfc65e430940ab3be755091a8",
+  "nativeAuthenticationObserved": false,
+  "nativeEntityBrainProofs": [
+    "[21:34:10] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT PASSIVE exactEntityBrain=true foreignGlobalUnchanged=true fightMemory=false orphanDenied=true",
+    "[21:34:10] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT SKITTISH exactEntityBrain=true foreignGlobalUnchanged=true fightMemory=false orphanDenied=true",
+    "[21:34:10] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT DEFENSIVE exactEntityBrain=true foreignGlobalUnchanged=true fightMemory=true orphanDenied=true",
+    "[21:34:10] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT AGGRESSIVE exactEntityBrain=true foreignGlobalUnchanged=true fightMemory=true orphanDenied=true"
+  ],
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "08366665354fc11fd428343c7ede9be76caf1e25600d48a9f2447a0ce847a4f9",
+  "resourceCreditsAuthorized": false,
+  "schema": "origins/native-population-temperament-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsPopulationTemperamentGameTest.java": "79b99541c90efa1a4a1098bfd0f0604c7d90e6ab1c3d5dd0cad8a717523a973d",
+    "qa/native/gametest/run_population_temperament_gametest.py": "bfe2ae46a448b349bfb907e4aff47950d909a2b7d0811e2aac88811c5e93506f",
+    "wildlife/native/renewable_population/CorrectedOrdinarySiteCatalog.java": "be1dfb453acfa6e0d2f08fc313fc1fe514a3f5c75d1839e0492e76750ae555fe",
+    "wildlife/native/renewable_population/CorrectedPopulationTemperament.java": "1b2a8e32e4e56318bfe813d16fc7d32c76db2bf55b6dfffb6b274e589d6179e4",
+    "wildlife/native/renewable_population/mixin/CorrectedPopulationTemperamentMixin.java": "fdc60d53286c64b08b230b3596c0a454927c758f0ce84c95783aa816d0899f32",
+    "wildlife/native/renewable_population/offline/origins.corrected-population-temperament.offline-test.mixins.json": "26117234b30afb24e8b244ec6702ef8e787da2601a9763f0840c7811f57e0e4f"
+  },
+  "tests": [
+    "originspopulationtemperamentgametest.populationentitybrainandorphanfence"
+  ]
+}

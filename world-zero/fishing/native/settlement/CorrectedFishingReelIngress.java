@@ -15,6 +15,8 @@ final class CorrectedFishingReelIngress implements UseItemCallback{
   boolean durableRetired(CorrectedFishingNativeProof.ReadyToken r);
   /** Independent current native owner, no lease/READY/preparation and no pending owner write. */
   default boolean exactUnleasedAbort(class_3218 w,class_3222 p,class_1536 h){return false;}
+  /** Request independent release of an exact unused pre-READY lease, no stock action. */
+  default boolean enqueueUnusedLeaseCancellation(class_3218 w,class_3222 p,class_1536 h){return false;}
  }
  private final CorrectedNativeOwnerFence fence;private final Host host;
  private final Map<UUID,CorrectedFishingNativeProof.ReadyToken> retained=new HashMap<>();
@@ -42,11 +44,14 @@ final class CorrectedFishingReelIngress implements UseItemCallback{
     // Abort an independently unleased cast without invoking native retrieve
     // (which would roll fish/treasure, wear the rod and award vanilla XP).
     // Do not discard an unknown, reserved or active READY cast.
-    if(!fence.frozen(p.method_5667())&&FrostpineNativeBite.readyFromNative(p,h)!=-1&&host.exactUnleasedAbort(w,p,h)&&p.field_7513==h&&h.method_6947()==p&&!h.method_31481())h.method_31472();
+    if(!fence.frozen(p.method_5667())&&p.field_7513==h&&h.method_6947()==p&&!h.method_31481()){
+     if(host.exactUnleasedAbort(w,p,h))h.method_31472();
+     else host.enqueueUnusedLeaseCancellation(w,p,h);
+    }
     return deny;
    }
    if(retained.size()>=128)return deny;
-   retained.put(h.method_5667(),r);host.enqueueOriginalReady(r);
+   if(host.enqueueOriginalReady(r))retained.put(h.method_5667(),r);
    return deny;
   }catch(RuntimeException|LinkageError refused){return deny;}
  }

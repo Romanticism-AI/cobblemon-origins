@@ -63,12 +63,12 @@ def run(inputs,out,java,gametest,detached_classes):
     cp=os.pathsep.join(map(str,(paths['loader'],paths['intermediary'],*selected)))
     report=out/'gametest.xml';log=out/'native-gametest.log'
     with log.open('xb') as stream:
-        result=subprocess.run([java,'-Xmx1600m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfabric-api.gametest','-Dfabric-api.gametest.report-file='+str(report),'-Dfabric.gameJarPath='+str(paths['mojang']),'-cp',cp,'net.fabricmc.loader.impl.launch.server.FabricServerLauncher','nogui'],cwd=out,stdout=stream,stderr=subprocess.STDOUT,timeout=260)
+        result=subprocess.run([java,'-Xmx1200m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfabric-api.gametest','-Dfabric-api.gametest.report-file='+str(report),'-Dfabric.gameJarPath='+str(paths['mojang']),'-cp',cp,'net.fabricmc.loader.impl.launch.server.FabricServerLauncher','nogui'],cwd=out,stdout=stream,stderr=subprocess.STDOUT,timeout=260)
     need(report.is_file(),'native GameTest did not produce XML')
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==1 and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'actual class guard transform GameTest refused')
     samples=[json.loads(x.split('ORIGINS_STURDY_NATIVE_FINAL_LOSS ',1)[1]) for x in log.read_text().splitlines() if 'ORIGINS_STURDY_NATIVE_FINAL_LOSS {' in x]
-    expected=dict(nativeStockHp=0,fixtureSturdyHp=2,nativeAbsorptionAfter=0,nativeNonlethalHp=3,nativeTotemHp=1,fixtureOnly=True,selectedBondAuthenticated=False)
+    expected=dict(nativeStockHp=0,fixtureSturdyHp=2,nativeAbsorptionBefore=3,nativeAbsorptionAfter=0,nativeAbsorbedNonlethalHp=1,nativeNonlethalHp=3,nativeTotemHp=1,fixtureOnly=True,selectedBondAuthenticated=False)
     need(samples==[expected] and any('ORIGINS_STURDY_REQUIRED_TRANSFORM' in x for x in log.read_text().splitlines()),'actual required transform and fixture missing')
     need(source_hashes=={p.relative_to(W).as_posix():h(p.read_bytes()) for p in [*sources,config,prod,Path(__file__).resolve()]},'source changed during GameTest')
     receipt={'schema':'origins/native-sturdy-production-seam-gametest/1','actualGameTestServerExecuted':True,'tests':sorted(names),'stockTransformProof':samples[0],'actualProductionMixinTransformed':True,'detachedRuntimeClassTreeSha256':class_tree,'reportSha256':h(report.read_bytes()),'logSha256':h(log.read_bytes()),'gametestJarSha256':GAME_TEST,'sourceFiles':source_hashes,'officialSourcePins':PINS,'nativeSelectedSturdyObserved':False,'nativeAuthenticationObserved':False,'productionRuntimeMounted':False,'alphaReady':False}

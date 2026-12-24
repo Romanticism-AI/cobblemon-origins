@@ -1,0 +1,38 @@
+{
+  "actualGoldenCompressedPlayerReceiptFixtureSha256": "5c3bd4aae75f3e59af400c18ed49e17eaa8be2018ffaa5d278a85316aa973ce9",
+  "actualSignedNativeWirePhases": 8,
+  "actualSignedUnusedLeaseCancellationWirePhases": 4,
+  "actualStrictJava21Compile": true,
+  "alphaReady": false,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "immutableDistinctNativeDigestPins": 12,
+  "javaLogSha256": "de63989da7f6ffa83c73dd79a8a18a4a1d7eef02cd2358d837820032659ad24a",
+  "nativeAuthenticatedPlayerObserved": false,
+  "nativePaidFishingLive": false,
+  "nextHolds": [
+    "reserve-before-native-preparation ordering: failed stock prepare after STARTED must not release or retry; improve protocol before private alpha",
+    "restart recovery of ACTIVE native specimen not yet mounted"
+  ],
+  "privateRuntimeMounted": false,
+  "providerContainerSha256": "6e35b63d2ee6d1446ea92e14656b177c52ad8575a5baac118d3b067053a543a8",
+  "pythonIndependentSqliteNativeXpGoldenTests": 5,
+  "pythonLogSha256": "d1ec115b463e8b316db6ac335368a98e6e999d966f460c4570c267805e552ced",
+  "readOnlyCueAndHistoricalAckNoMutation": true,
+  "schema": "origins/fishing-worker-native-transport-review/2",
+  "sourceFiles": {
+    "economy/corrected_fishing_runtime_worker.py": "9af2d979e67c1ddbb3c0d5523cbba372def032688d04e7a3cad6b3706a16d1d4",
+    "economy/native/workshop/CorrectedFishingFileBridge.java": "eeaa5b8e8bad3ead49b85f9e6881610450b343a9c235c14a39ada92b77d5e8f6",
+    "economy/native/workshop/CorrectedFishingPaidWireFixture.java": "e5f1b0d4cea56ca4af480bd31f4a364ea08bd1d8a6b286376854be244603a025",
+    "economy/native/workshop/CorrectedProfessionEconomyFactory.java": "9b5b5ebd217bad4d654bd3aff6e531565da115d1af17fa5123f90546539af20f",
+    "economy/native/workshop/CorrectedProfessionEconomyUnit.java": "7b4b51d07b42bb94fc92210cdc35f5c98481ca352f41e829987198d1046eba4e",
+    "economy/test_corrected_fishing_physical_fence.py": "6cf4199d11e444d2be747ef105f14d43dd154fa6e864a91b19f58c40ffad6376",
+    "fishing/native/FrostpineBiteAccessor.java": "021d4bfe587bda604c8fe1e3f234f1ac589fb0d339331e8d4818726e560326ac",
+    "fishing/native/FrostpineNativeBite.java": "a0dccb8c51b7985b33c2f99c0bfaeb72bf3bd5c95e45337397c8cce099eaadf9",
+    "fishing/native/settlement/CorrectedFishingFactory.java": "ea06c65fa62fffb5e70df15366031c0da9bc32f185a0d803a7f5b5e18051c335",
+    "fishing/native/settlement/CorrectedFishingReelIngress.java": "91c66c45921f98476e9eedc0897d0fbb881e929820d35ec5fef5870dfc78f4a2",
+    "fishing/native/settlement/CorrectedFishingRuntimeWireTest.java": "eef2bc33e0c2c2e78928e0f27e10144e66ad11bbed91b1dc6ef187f37bc6eda4",
+    "fishing/native/settlement/offline/origins.corrected-fishing-bite.offline-test.mixins.json": "7744c8376a6ddc0670257b39eb8d11c621190e72c11ebc76e4ff2c24afb96af3"
+  },
+  "staleNewReceiptDenied": true,
+  "worldGeometrySha256": "60f6fb65d47625e172bd1fa30ecf02b56b9fe2e152927be467a9bc515f01eeba"
+}

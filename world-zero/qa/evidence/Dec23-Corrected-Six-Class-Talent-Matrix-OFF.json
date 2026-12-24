@@ -1,0 +1,59 @@
+{
+  "alphaReady": false,
+  "assertions": 1400397,
+  "choiceVectorsPerLevel": 19683,
+  "legalVectorsByLevel": [
+    1,
+    3,
+    7,
+    21,
+    49,
+    105,
+    315,
+    735,
+    1575,
+    4725
+  ],
+  "levels": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "nativeAuthenticationObserved": false,
+  "nativeValueProjectionLevelPredecessorShapeValidated": true,
+  "nativeValueProjectionRetainedCaptureGearSignatureDenied": true,
+  "oldFiveTreesExactStructuralEquality": true,
+  "passed": true,
+  "regressionTests": [
+    "Stage33ClassTalentPlannerTest PASS exact90 talent branches and 80 active descriptors /10 historical",
+    "Stage33GuardianNativeTest PASS",
+    "Stage33NativeClassEffectsTest PASS actual native attribute class pace and guard",
+    "CorrectedClassGuardChoiceTest PASS 14",
+    "CorrectedCombatRuntimeAssemblyTest PASS 22 exact dual trees/preparation"
+  ],
+  "runtimeMounted": false,
+  "schema": "origins/corrected-six-class-talent-matrix/1",
+  "sourceFiles": {
+    "combat/corrected_woodland_nine_talent_tree.json": "7bdcce84fcd81486aadced97f711a2b1f472a6150ae1f6220e63968cb778e187",
+    "combat/stage33_nine_talent_native_tree.json": "af55bb839159ea4cc66d0de061491fdcad000e2c8e16257f2cba161dd5cd2cd4",
+    "wildlife/bond/root_policy/CorrectedClassGuardChoiceTest.java": "9d3d65faafcdbdb484a1eeedb7e6abe1f2c0cdd8db4fdc552e351dd65b5eb19d",
+    "wildlife/bond/root_policy/CorrectedCombatRuntimeAssemblyTest.java": "8216ae129e44546dbd6d768d3f05da0103cc6b5d87bb9f9c5498fbf36db14b9a",
+    "wildlife/bond/root_policy/CorrectedSixClassTalentMatrixTest.java": "143b96675320ae0f32dad0621c6cff9ce4fe018f1a83cfa1e8cb69d12ac53717",
+    "wildlife/bond/root_policy/Stage33ClassTalentPlanner.java": "b7c3f3a61389c2abcaddf3d1e70df5d608ff294d889c8d127a446dd08f6766e3",
+    "wildlife/bond/root_policy/Stage33ClassTalentPlannerTest.java": "e5c768ab983ae182d56e386aa4bc39bae8e506b21c0c6cb0d12b958ea890f623",
+    "wildlife/bond/root_policy/Stage33GuardianNativeTest.java": "9df903884c9ac85d2f859f121d80bd694294ed0aa4f66b6c708a3f65788c0c13",
+    "wildlife/bond/root_policy/Stage33GuardianTalentPlan.java": "4674080b2e6653e8b3991963d55e604a076740632ac1be772e7d2a7be3437614",
+    "wildlife/bond/root_policy/Stage33NativeClassEffectsTest.java": "413fdb2949d1e3955f8ac59fda3ed260c03f7ab1c9f4f0cbbbe9df4036d33a72"
+  },
+  "strongestSinglePerKind": true,
+  "totalBranches": 108,
+  "totalRoles": 6,
+  "typedJava21StrictCompile": true
+}

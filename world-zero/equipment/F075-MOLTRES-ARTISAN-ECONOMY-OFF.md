@@ -76,3 +76,51 @@ playtime. Actual counts and controlled saved-clock are distinct evidence.
 
 No rate, profession recipe, rank, signature requirement or merchant balance
 has been changed by this review.
+
+## Exact paid detached rank proof
+
+V91 completed the actual signed SQLite progression from the existing base.
+After initial service and the first recurring repair, Artisan had 36 XP and
+2 practices. The tested route needed 62 additional Q3 Copper harvests,
+35 additional paid Workshop crafts and 15 repair applications over 112
+shared paid revisions. Final profession XP was Artisan 302 (level 7,
+19 paid practices), Blacksmith 234 (level 6, 20 practices), other 0.
+Exactly one Q1 Cistern Fitting remained as recovery reserve, alongside the
+one Q3 Cistern Fitting and one Q3 Blackglass Rivet for the signature debit.
+
+All 39 committed Workshop rows, including the first four, were independently
+reconstructed in released 1.21.1 native inventory/attachment codecs; each
+actual compressed primary readback matched every canonical paid marker field
+except independently produced native-file SHA, and rejected altered inventory.
+The 67,000-tick conservative one-bed schedule is about 56 minutes ideal TPS
+for this segment, excluding first service and later boss/hunt activities.
+This is not measured authenticated playtime. Repeat harvest/repair signatures
+in this detached loop use fixture keys and states, not live native hits.
+
+The full funded F075 test is selected via
+ORIGINS_SIGNATURE_F075_FUNDED_FIXTURE (exact canonical catalog) with the
+standard corrected starter Workshop detached-native golden environment:
+ORIGINS_CORRECTED_WOODLAND, ORIGINS_CORRECTED_PITH,
+ORIGINS_CORRECTED_PROVIDER_CONTAINER, ORIGINS_CORRECTED_RESOURCE_MARKERS_GOLDEN,
+ORIGINS_CORRECTED_STARTER_TOOL_GOLDEN, ORIGINS_CORRECTED_STARTER_HARVEST_GOLDEN,
+ORIGINS_CORRECTED_STARTER_WORKSHOP_GOLDEN,
+ORIGINS_RECURRING_RUNTIME_NATIVE_GOLDEN. The native replay classpath must
+include actual released remapped Minecraft and its independent codec fixtures.
+ORIGINS_SIGNATURE_MOVE_NATIVE_ARGS is a JSON array of exact signature-native
+carrier index, basic visual stack index, historical Complete376 resource ZIP,
+Complete11 trim data ZIP, pilot ZIP, and actual vanilla 1.21.1 client JAR.
+ORIGINS_SIGNATURE_MOVE_NATIVE_CP is its classpath. Run
+python -B -m unittest -v test_corrected_starter_workshop_service
+with the exact economy/equipment/runtime/encounters module paths.
+
+Final F075 funded rare-title fixture PASS. After detached signed Cinderline
+and Blackglass milestone authority, four exact selected Houndour native
+DROP compressed receipts supplied four Dusk Soot and one Hollow Hornstone.
+The real native signature projection and compressed player file, independently
+signed paid worker offer, common owner revision, exact consumed Q3 material
+credits and retained Q1 reserve were accepted; corrupt primary was refused,
+and reconnect recovered the same original serial. These are detached fixture
+actors, ephemeral roll and visual keys: no actual player hunt/dungeon clear,
+title grant, authenticated admission, final visual acceptance, or activation.
+
+Evidence: qa/evidence/Dec23-F075-Actual-Funded-Signature-OFF.log.

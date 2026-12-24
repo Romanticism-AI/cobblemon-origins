@@ -9,6 +9,7 @@ from selected_guardian_retirement import FLUSH
 from selected_ordinary_saved_absence import entity_roster,read,region_scan,MAX_NBT,MAX_REGION,_finger,_copy_stable,_fsync_dir,decode,field
 STAGE='ORIGINS-CORRECTED-GUARDIAN-ACTUAL-LIVE-STAGE-V1'
 EXPORT='ORIGINS-CORRECTED-GUARDIAN-ONLINE-EXPORT-V1'
+EXPORT_LATER='ORIGINS-CORRECTED-GUARDIAN-ONLINE-EXPORT-LATER-NATIVE-SAVE-V2'
 @dataclass(frozen=True)
 class Snapshot:
     root:Path;flush:bytes;flush_tag:str;stage:bytes;stage_tag:str;manifest:bytes;manifest_tag:str
@@ -27,11 +28,7 @@ class OnlineRetirement:
             prepared=self.j._part(p,row[5],row[6],'prepared',now);need(prepared['specimens']==v['specimens'] and self.j._burns(v['run'],prepared),'wrong exact native guardian specimens')
             if abandon:
                 need(row[4]=='terminal' and v['terminalSha']==row[13]==digest(row[11]),'wrong actual unreturned terminal')
-                t=self.j._terminal(p,row,row[11],row[12],now);deadline=t['observed']+13200
-                if p['site'] in CONTACTS:
-                    e=self.j.db.execute('SELECT raw,mac,sha FROM selected_egg WHERE run=?',(p['run'],)).fetchone()
-                    if e is None:deadline=t['observed']+2400
-                    else:need(digest(e[0])==e[2],'damaged exact egg history');deadline=self.j._egg(p,row,e[0],e[1],now)['observed']+13200
+                t,deadline=self.j._unreturned_context(p,row,now)
                 need(v['terminalTick']==t['observed'] and v['deadline']==deadline and deadline<=v['removed'],'unreturned original seat windows remain open')
             else:need(row[4] not in ('terminal','complete','retired','abandoned-unreturned'),'cannot failure-retire successful terminal')
         return v
@@ -56,20 +53,33 @@ class OnlineRetirement:
             for p in sorted(paths,key=lambda d:len(d.parts),reverse=True):_fsync_dir(p)
         _fsync_dir(output.parent)
         m=dict(scope=self.j.scope,boot=f['boot'],flushSha=digest(flush),stageSha=digest(stage+stage_tag.encode()),levelSha256=hashes['level.dat'],entityRegions={n:hashes[n] for n in files},entityDirectories=sorted(dirs),observed=now,durability='FSYNC_FILE_AND_DIRECTORY_STABLE_READBACK')
-        raw=canonical([EXPORT,m]);return Snapshot(output,flush,flush_tag,stage,stage_tag,raw,hmac.digest(self.export_key,raw,'sha256').hex())
+        level=read(output,'level.dat',MAX_NBT);need(digest(level)==m['levelSha256'],'changed exact copied native level')
+        data=field(decode(level),'Data',10);native_save=ticks(field(data,'Time',4))
+        need(field(data,'DataVersion',3)==3955 and f['saved']<=native_save<=now,'actual native saved guardian world clock outside original flush/current clock')
+        # Keep historical V1 bytes unchanged when the exact original flush
+        # still owns the saved world. A later native save uses a distinct
+        # signed schema with the actual decoded disk clock.
+        domain=EXPORT if native_save==f['saved'] else EXPORT_LATER
+        if domain==EXPORT_LATER:m['nativeSavedTick']=native_save
+        raw=canonical([domain,m]);return Snapshot(output,flush,flush_tag,stage,stage_tag,raw,hmac.digest(self.export_key,raw,'sha256').hex())
     def issue(self,x,now):
         need(type(x)is Snapshot,'exact independently exported guardian snapshot')
         f=self._flush(x.flush,x.flush_tag,now);s=self._stage(x.stage,x.stage_tag,f,now)
         need(type(x.manifest)is bytes and 0<len(x.manifest)<2_000_000 and isinstance(x.manifest_tag,str) and hmac.compare_digest(hmac.digest(self.export_key,x.manifest,'sha256').hex(),x.manifest_tag),'invalid guardian export signature')
-        domain,m=json.loads(x.manifest);need(domain==EXPORT and canonical([domain,m])==x.manifest and set(m)=={'scope','boot','flushSha','stageSha','levelSha256','entityRegions','entityDirectories','observed','durability'} and m['scope']==self.j.scope and m['boot']==f['boot'] and m['flushSha']==digest(x.flush) and m['stageSha']==digest(x.stage+x.stage_tag.encode()) and f['saved']<=ticks(m['observed'])<=now<=s['expiresTick'] and m['durability']=='FSYNC_FILE_AND_DIRECTORY_STABLE_READBACK','wrong exact guardian online manifest')
+        domain,m=json.loads(x.manifest);base={'scope','boot','flushSha','stageSha','levelSha256','entityRegions','entityDirectories','observed','durability'}
+        need(domain in (EXPORT,EXPORT_LATER) and canonical([domain,m])==x.manifest and set(m)==base|({'nativeSavedTick'} if domain==EXPORT_LATER else set()) and m['scope']==self.j.scope and m['boot']==f['boot'] and m['flushSha']==digest(x.flush) and m['stageSha']==digest(x.stage+x.stage_tag.encode()) and f['saved']<=ticks(m['observed'])<=now<=s['expiresTick'] and m['durability']=='FSYNC_FILE_AND_DIRECTORY_STABLE_READBACK','wrong exact guardian online manifest')
+        expected_saved=f['saved'] if domain==EXPORT else ticks(m['nativeSavedTick'])
+        need(domain==EXPORT or f['saved']<expected_saved<=m['observed'],'later native save is not inside exact independently observed clock')
         root=x.root;need(isinstance(root,Path) and root==root.resolve(strict=True),'exact private immutable guardian export');before=root.stat();need(stat.S_ISDIR(before.st_mode) and stat.S_IMODE(before.st_mode)==0o700 and before.st_uid==os.geteuid(),'private guardian export directory')
         files,dirs=entity_roster(root);need(set(m['entityRegions'])==files and m['entityDirectories']==sorted(dirs),'incomplete guardian entity roster')
-        level=read(root,'level.dat',MAX_NBT);need(digest(level)==hashid(m['levelSha256']),'wrong exact native level save');data=field(decode(level),'Data',10);need(field(data,'DataVersion',3)==3955 and field(data,'Time',4)==f['saved'],'actual saved guardian world clock mismatch')
+        level=read(root,'level.dat',MAX_NBT);need(digest(level)==hashid(m['levelSha256']),'wrong exact native level save');data=field(decode(level),'Data',10);need(field(data,'DataVersion',3)==3955 and field(data,'Time',4)==expected_saved,'actual saved guardian world clock mismatch')
         ids={bytes.fromhex(hexid(i)) for r in f['specimens'] for i in r};scan=[]
         for n in sorted(files):
             raw=read(root,n,MAX_REGION);need(digest(raw)==hashid(m['entityRegions'][n]),'wrong actual native guardian region bytes');chunks,count=region_scan(raw,n,ids);scan.append([n,chunks,count,m['entityRegions'][n]])
         need(entity_roster(root)==(files,dirs) and _finger(before)==_finger(root.stat()),'guardian export changed during native region scan')
-        absence=digest(canonical([EXPORT,digest(x.flush+x.flush_tag.encode()),digest(x.manifest+x.manifest_tag.encode()),scan,sorted(i.hex() for i in ids),f['saved']]))
+        proof=[domain,digest(x.flush+x.flush_tag.encode()),digest(x.manifest+x.manifest_tag.encode()),scan,sorted(i.hex() for i in ids),f['saved']]
+        if domain==EXPORT_LATER:proof.append(expected_saved)
+        absence=digest(canonical(proof))
         v={k:f[k] for k in ('scope','run','nonce','seats','permitSha','reason','safeOriginalSeatsSha')};v.update(observed=now,nativeAbsenceSha=absence)
         domain=RETIRE
         if f['reason']=='return-window-expired':domain=ABANDON;v.update({k:f[k] for k in ('terminalSha','terminalTick','deadline')})

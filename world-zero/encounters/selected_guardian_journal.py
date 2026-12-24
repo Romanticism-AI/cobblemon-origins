@@ -313,6 +313,21 @@ class SelectedJournal:
             need(row[4] not in ('terminal','complete','retired','abandoned-unreturned') and set(self.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(p['run'],)))=={tuple(a) for a in p['seats']},'successful selected clear or damaged original seats must not retire')
             self.db.execute('INSERT INTO selected_retire VALUES(?,?,?,?)',(p['run'],raw,tag,digest(raw)))
             self.db.execute('UPDATE selected_run SET state=\'retired\' WHERE run=?',(p['run'],));self.db.execute('DELETE FROM selected_active_seat WHERE run=?',(p['run'],));return 'retired'
+    def _unreturned_context(self,p,row,now):
+        # A terminal-only reviewer must derive this from the exact durable
+        # journal, never from caller/native completion observation expiry.
+        need(row[4]=='terminal' and row[11] is not None and digest(row[11])==row[13],'exact retained successful terminal required')
+        terminal=self._terminal(p,row,row[11],row[12],now)
+        deadline=terminal['observed']+13200
+        if p['site'] in CONTACTS:
+            egg=self.db.execute('SELECT raw,mac,sha FROM selected_egg WHERE run=?',(p['run'],)).fetchone()
+            if egg is None:deadline=terminal['observed']+2400
+            else:
+                need(digest(egg[0])==egg[2],'damaged capstone contact history')
+                deadline=self._egg(p,row,egg[0],egg[1],now)['observed']+13200
+        returns=self.db.execute('SELECT role,raw,mac,sha FROM selected_return WHERE run=? ORDER BY role',(p['run'],)).fetchall()
+        need(len(returns)<len(p['seats']) and all(digest(r)==d and self._return(p,row,r,m,now)['role']==role for role,r,m,d in returns) and set(self.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(p['run'],)))=={tuple(a) for a in p['seats']},'complete, damaged returns or changed active seats')
+        return terminal,deadline
     def abandon_unreturned(self,raw,tag,now):
         # A genuine successful native terminal stays in history but never gains
         # a milestone/reward without all original returns. Release seats only
@@ -326,16 +341,8 @@ class SelectedJournal:
             if row[4]=='abandoned-unreturned':
                 need(prior==(raw,tag,digest(raw)) and not self.db.execute('SELECT 1 FROM selected_active_seat WHERE run=?',(p['run'],)).fetchone(),'changed unreturned retirement replay');return 'replay'
             need(prior is None,'unexpected retained abandonment')
-            deadline=terminal['observed']+13200
-            if p['site'] in CONTACTS:
-                egg=self.db.execute('SELECT raw,mac,sha FROM selected_egg WHERE run=?',(p['run'],)).fetchone()
-                if egg is None:deadline=terminal['observed']+2400
-                else:
-                    need(digest(egg[0])==egg[2],'damaged capstone contact history')
-                    deadline=self._egg(p,row,egg[0],egg[1],now)['observed']+13200
+            _,deadline=self._unreturned_context(p,row,now)
             need(v['deadline']==deadline and deadline<=ticks(v['observed'])<=now<=v['observed']+40,'all exact native return/receipt windows must elapse')
-            returns=self.db.execute('SELECT role,raw,mac,sha FROM selected_return WHERE run=? ORDER BY role',(p['run'],)).fetchall()
-            need(len(returns)<len(p['seats']) and all(digest(r)==d and self._return(p,row,r,m,now)['role']==role for role,r,m,d in returns) and set(self.db.execute('SELECT actor,session,lead FROM selected_active_seat WHERE run=?',(p['run'],)))=={tuple(a) for a in p['seats']},'complete, damaged returns or changed active seats')
             self.db.execute('INSERT INTO selected_abandoned_unreturned VALUES(?,?,?,?)',(p['run'],raw,tag,digest(raw)));self.db.execute("UPDATE selected_run SET state='abandoned-unreturned' WHERE run=?",(p['run'],));self.db.execute('DELETE FROM selected_active_seat WHERE run=?',(p['run'],));return 'abandoned-unreturned'
     def retained_terminal(self,run,now):
         with self.txn():

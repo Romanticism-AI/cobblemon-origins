@@ -7,8 +7,9 @@ import numpy as np
 from scipy.ndimage import label,binary_fill_holes
 from derive_native_realm_biome_quart_plan import (h,need,records,payload,NBT,unpack,palette_values,SURFACE,X0,Z0,SIZE)
 from verify_kilnfall_native_boundary import V4,V7
+KETTLE_V5="883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3"
 def audit(archive,surface):
-    scope=h(archive.read_bytes());need(scope in(V4,V7)and h(surface.read_bytes())==SURFACE,'wrong exact current world or signed realm owner')
+    scope=h(archive.read_bytes());need(scope in(V4,V7,KETTLE_V5)and h(surface.read_bytes())==SURFACE,'wrong exact current world or signed realm owner')
     own=np.load(surface)['owner'];need(own.shape==(SIZE,SIZE),'signed owner raster differs')
     occ=np.zeros((SIZE,SIZE),bool);nc=ns=cols=0
     with ZipFile(archive)as a:
@@ -26,9 +27,10 @@ def audit(archive,surface):
                 need(np.array_equal(seen,valid),'not every native occupied column resolved')
                 X,Z=cx*16-X0,cz*16-Z0;need(0<=X<=SIZE-16 and 0<=Z<=SIZE-16,'native chunk outside signed owner grid')
                 occ[Z:Z+16,X:X+16]|=valid;nc+=1;cols+=int(valid.sum())
-    need(nc==53658 and cols==int(occ.sum())==13411021,'native total occupied column census differs')
+    expected_chunks,expected_cols,expected_articuno=(53687,13422734,4189215)if scope==KETTLE_V5 else(53658,13411021,4177502)
+    need(nc==expected_chunks and cols==int(occ.sum())==expected_cols,'native total occupied column census differs')
     counts={name:int((occ&(own==k)).sum())for k,name in [(0,'Neutral'),(1,'Articuno'),(2,'Zapdos'),(3,'Moltres')]}
-    need(counts=={'Neutral':452678,'Articuno':4177502,'Zapdos':4547987,'Moltres':4232854},'actual signed realm owner count differs')
+    need(counts=={'Neutral':452678,'Articuno':expected_articuno,'Zapdos':4547987,'Moltres':4232854},'actual signed realm owner count differs')
     holes=binary_fill_holes(occ)&~occ;L,_=label(holes);c=np.bincount(L.ravel());c[0]=0;sizes=sorted((int(v)for v in c if v),reverse=True)
     hole_details=[]
     for k in np.argsort(c)[-8:][::-1]:

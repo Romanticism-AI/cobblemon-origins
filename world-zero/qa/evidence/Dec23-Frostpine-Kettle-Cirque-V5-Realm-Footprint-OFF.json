@@ -1,0 +1,169 @@
+{
+  "actualAllEnclosedVoidCount": 175,
+  "actualBoundingRectangleArea": 28852632,
+  "actualEnclosedVoidCountsLargestFirst": [
+    20356,
+    7304,
+    7078,
+    6160,
+    3726,
+    2893,
+    1879,
+    1676,
+    1094,
+    1056,
+    1018,
+    858,
+    796,
+    726,
+    683,
+    670,
+    558,
+    512,
+    500,
+    459
+  ],
+  "actualLargestEnclosedVoidLocations": [
+    {
+      "boundsXZ": [
+        -1352,
+        550,
+        -1045,
+        695
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 0,
+        "Moltres": 20356,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 20356
+    },
+    {
+      "boundsXZ": [
+        -664,
+        2126,
+        -255,
+        2355
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 0,
+        "Moltres": 7304,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 7304
+    },
+    {
+      "boundsXZ": [
+        -1186,
+        2306,
+        -973,
+        2473
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 0,
+        "Moltres": 7078,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 7078
+    },
+    {
+      "boundsXZ": [
+        -1373,
+        -2483,
+        -1014,
+        -2367
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 6160,
+        "Moltres": 0,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 6160
+    },
+    {
+      "boundsXZ": [
+        -1538,
+        -2306,
+        -1475,
+        -1996
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 3726,
+        "Moltres": 0,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 3726
+    },
+    {
+      "boundsXZ": [
+        -1507,
+        -2230,
+        -1471,
+        -2007
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 2893,
+        "Moltres": 0,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 2893
+    },
+    {
+      "boundsXZ": [
+        -1606,
+        -1924,
+        -1481,
+        -1855
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 1879,
+        "Moltres": 0,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 1879
+    },
+    {
+      "boundsXZ": [
+        -1474,
+        -1907,
+        -1407,
+        -1855
+      ],
+      "signedRealmOwnerCounts": {
+        "Articuno": 1676,
+        "Moltres": 0,
+        "Neutral": 0,
+        "Zapdos": 0
+      },
+      "unmaterializedColumns": 1676
+    }
+  ],
+  "actualMainRealmLargestToSmallest": 1.0856418207229754,
+  "actualNativeChunks": 53687,
+  "actualNativeOccupiedBoundingRectangle": [
+    -2477,
+    -2749,
+    2874,
+    2641
+  ],
+  "actualNativeSections": 110143,
+  "actualOccupiedFractionOfBoundingRectangle": 0.4652169687673554,
+  "actualOccupiedNativeColumns": 13422734,
+  "actualRealmOccupiedColumns": {
+    "Articuno": 4189215,
+    "Moltres": 4232854,
+    "Neutral": 452678,
+    "Zapdos": 4547987
+  },
+  "archive": "883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3",
+  "nativeActivation": false,
+  "schema": "origins/native-combined-basin-realm-footprint/1",
+  "visualApproval": false
+}

@@ -1,0 +1,293 @@
+{
+  "archive": "883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3",
+  "before": "b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90",
+  "images": {
+    "Frostpine Kettle Grove": {
+      "after": {
+        "actualFeet": [
+          -1680,
+          88,
+          -690
+        ],
+        "actualNativeFaces": 102100,
+        "aim": [
+          -1682,
+          94,
+          -706
+        ],
+        "archive": "883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "646f95a199b5e6625c21d2b05d18a17ce8db4cc00aad265b695394f983a2e715",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1680,
+          88,
+          -690
+        ],
+        "actualNativeFaces": 101952,
+        "aim": [
+          -1682,
+          94,
+          -706
+        ],
+        "archive": "b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "c829c8f7ef8ae52c8a5d269b69bbd388b8d84aaed2ef5d42f6d7ccb51376089f",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "Frostpine Kettle South Entry": {
+      "after": {
+        "actualFeet": [
+          -1671,
+          97,
+          -633
+        ],
+        "actualNativeFaces": 118720,
+        "aim": [
+          -1680,
+          92,
+          -671
+        ],
+        "archive": "883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "138e341bba2aab2edd77f911942ad748d960e67120497d2ea5166e5033e17283",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1671,
+          97,
+          -633
+        ],
+        "actualNativeFaces": 118572,
+        "aim": [
+          -1680,
+          92,
+          -671
+        ],
+        "archive": "b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "1872c47b751accdede6f9ff4cac6327549b6c8ca7a31483cbf7755b0a0d4d649",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    },
+    "Frostpine Kettle Upper View": {
+      "after": {
+        "actualFeet": [
+          -1671,
+          97,
+          -633
+        ],
+        "actualNativeFaces": 179795,
+        "aim": [
+          -1690,
+          102,
+          -708
+        ],
+        "archive": "883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "fd522a2f7e48c8e86527c284cf13ad71114d756328540301b89c273ea2bfad70",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      },
+      "before": {
+        "actualFeet": [
+          -1671,
+          97,
+          -633
+        ],
+        "actualNativeFaces": 179647,
+        "aim": [
+          -1690,
+          102,
+          -708
+        ],
+        "archive": "b0ced0244dd19a85f66596243e2ded90bb7ccc403643b0e14695ed257830bf90",
+        "nativePlainsFoliagePreview": {
+          "allDecodedClipSectionsPlains": true,
+          "birchFixedRGB": [
+            128,
+            167,
+            85
+          ],
+          "oakAcaciaRGB": [
+            119,
+            171,
+            47
+          ],
+          "spruceFixedRGB": [
+            97,
+            153,
+            97
+          ]
+        },
+        "sha256": "a077252c2f508b45cc26e688d2af954bae5ffdfb6e9c2b0c021c421c1dd47afe",
+        "textures": {
+          "andesite": "bc1fec2c9136bfe15f10dcc8fbd447d82c876c01342fedb5c7092291e89f50f0",
+          "blue_ice": "7170dfc70083df07ee61cd65aeaeb7add46c9d11397e401babc2a36d82599b07",
+          "calcite": "e86f627a56d98168784b4f630c502f4490450072d763057a0bea3660ed84cf8f",
+          "clay": "9684ba263ef0878ecdb5447cefc518c3f2509ab361b93f9851e9dbe3b8fcf855",
+          "moss_block": "ff2be8de2198aa42ce405734b69e69a2c220cd6996e2e170f29e4f5a8f649eb1",
+          "packed_ice": "69bbfa529e480c86fac5ba3c8607b8d263e140d0f4d0f1c915fac20b5aa2b691",
+          "snow": "05201107fc2c60db4dc59f778a9ca7cb6101b2a332da696b33ce4b0cd2a02019",
+          "spruce_leaves": "1f6c193f73cdd1399e94809c0bd7dce0b1b76dcdae1da2088e481dbba714edb2",
+          "spruce_log": "f28e8ce2783a0d14cc6f23904faf6858fba1295290a732735db82b54392574fd",
+          "spruce_log_top": "b153bde175085ba46e5badacf9d7dd4dc909a75f02118b73b9338685f06c5b42",
+          "stone": "33ac70ba8cb701087642a12c5fd29c1ba3006dc4730e9b014ed3a19ce7cdda7b",
+          "tuff": "f418841b6de0de42ea5c31c65ddad368c8d721ef172f59cf3b975923413a66ab"
+        }
+      }
+    }
+  },
+  "nativeClient": false,
+  "schema": "origins/frostpine-kettle-native-stock-eyes/1",
+  "visualApproval": false
+}

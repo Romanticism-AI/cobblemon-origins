@@ -1,0 +1,44 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "2e8a84ebfda2198d8785b12a887dbe55f85e7bc81c4f47365c57adf7b5f306db",
+  "nativeAuthenticationObserved": false,
+  "nativeGuardDebitObserved": false,
+  "nativeTorrentChargeObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "a6501a5002f949d5eec76b00c8611d821b6622ad554293a15a397ab9ff58f547",
+  "schema": "origins/native-squirtle-shell-brace-mock-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsSquirtleShellBraceFixtureMixin.java": "7bd39ec6d1d0bafeea04618f569e88e52f1cff8fedb9ec274458a15d3e5bd4ae",
+    "qa/native/gametest/OriginsSquirtleShellBraceGameTest.java": "b25bc77f194ce31411af55a7989aff7ec8a08f656a8114895e74a2bef6f79294",
+    "qa/native/gametest/origins.squirtle-shell-brace.fixture.mixins.json": "d74d51b91456a1dbc46aa411a6a7cd3187cd85536cf6d2d8a86b1a246bce38e8",
+    "qa/native/gametest/run_squirtle_shell_brace_gametest.py": "0554d42726cb9152aad194765477d9bf871c558af131c2778d04a4c00c5bbd12",
+    "wildlife/bond/root_policy/CorrectedClassDamageHook.java": "a3f432b8e8d7503447f7eb7caac2c14c3be669673c53dc0b833b15b408973dfe",
+    "wildlife/bond/root_policy/SquirtleShellBrace.java": "ec0cbcd09818da5cc3c7e64073ef5fa2fccfcf06a72778c4718fd7faac6621b7",
+    "wildlife/bond/root_policy/mixin/CorrectedClassGuardDamageMixin.java": "62e4bca9bd129205a1f370c56695e33a52bbc96fd2e4c72387312cdd82f6003f",
+    "wildlife/bond/root_policy/staging/guard/origins.corrected-class-guard.offline-test.mixins.json": "482f7adb6a5c39b1273461e073b9208300d2f7d759a7ac59f080cf3d37bc11b1"
+  },
+  "stockTransformProof": {
+    "authenticated": false,
+    "fixtureOnly": true,
+    "fullyAbsorbedHp": 20,
+    "fullyAbsorbedRemaining": 13.5,
+    "guardHp": 16.5,
+    "rearHp": 13,
+    "secondHp": 6.5,
+    "sideHp": 13,
+    "stockHp": 13,
+    "torrentBlocked": true
+  },
+  "tests": [
+    "originssquirtleshellbracegametest.actualsquirtlemock"
+  ]
+}

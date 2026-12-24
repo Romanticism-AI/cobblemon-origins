@@ -17,6 +17,13 @@ on:
       - 'world-zero/encounters/selected_guardian_journal.py'
       - 'world-zero/encounters/selected_guardian_worker.py'
       - 'world-zero/encounters/selected_guardian_retirement_lane.py'
+      - 'world-zero/encounters/selected_guardian_failure_review.py'
+      - 'world-zero/encounters/selected_guardian_failure_transport.py'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedGuardianRetirementFactory.java'
+      - 'world-zero/wildlife/native/renewable_population/CorrectedGuardianRetirementStageSpool.java'
+      - 'world-zero/encounters/selected_guardian_unreturned_review.py'
+      - 'world-zero/encounters/test_selected_guardian_unreturned_review.py'
+      - 'world-zero/encounters/test_selected_guardian_retirement.py'
       - 'world-zero/encounters/selected_guardian_online_retirement.py'
       - 'world-zero/encounters/test_native_guardian_disconnect_retirement_relay.py'
       - 'world-zero/wildlife/native/renewable_population/CorrectedPartyDungeonCompositionUnit.java'
@@ -44,10 +51,11 @@ jobs:
       - name: Execute actual Fabric and Cobblemon actual Guardian stock saved absence GameTest
         run: |
           set -euo pipefail
-          PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair python3 -B -m unittest discover -s world-zero/encounters -p test_selected_guardian_journal.py -v
+          PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair:world-zero/economy:world-zero/wildlife python3 -B -m unittest discover -s world-zero/encounters -p test_selected_guardian_journal.py -v
+          PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair:world-zero/economy:world-zero/wildlife python3 -B -m unittest test_selected_guardian_retirement.Test.test_later_native_save_manifest_clock_and_aliases_detached test_selected_guardian_unreturned_review.Test.test_terminal_only_review_no_release test_selected_guardian_unreturned_review.Test.test_capstone_without_egg_receipt_deadline test_selected_guardian_unreturned_review.Test.test_capstone_with_egg_receipt_deadline -v
           python3 -B world-zero/fishing/native/settlement/stage_rebuilt_reference.py "$RUNNER_TEMP/native-inputs"
           python3 -B world-zero/qa/native/gametest/run_guardian_disconnect_absence_gametest.py "$RUNNER_TEMP/native-inputs" "$RUNNER_TEMP/native-guardian-disconnect-absence"
-          ORIGINS_GUARDIAN_DISCONNECT_ABSENCE_FIXTURE="$RUNNER_TEMP/native-guardian-disconnect-absence" PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair python3 -B -m unittest test_native_guardian_disconnect_retirement_relay.Relay.test_actual_native_saved_absence_detached_release -v
+          ORIGINS_GUARDIAN_DISCONNECT_ABSENCE_FIXTURE="$RUNNER_TEMP/native-guardian-disconnect-absence" PYTHONPATH=world-zero/encounters:world-zero/runtime:world-zero/encounters/native_pair:world-zero/economy:world-zero/wildlife python3 -B -m unittest test_native_guardian_disconnect_retirement_relay.Relay.test_actual_native_saved_absence_detached_release test_native_guardian_disconnect_retirement_relay.Relay.test_typed_failure_transport_actual_saved_absence test_native_guardian_disconnect_retirement_relay.Relay.test_separate_clocked_supervisor_actual_saved_absence -v
       - uses: actions/upload-artifact@v4
         if: always()
         with:

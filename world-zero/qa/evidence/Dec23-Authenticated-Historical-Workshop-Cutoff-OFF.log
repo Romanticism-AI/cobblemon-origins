@@ -1,0 +1,7 @@
+test_two_other_realms_earned_repair_receipts (test_corrected_starter_workshop_service.Test.test_two_other_realms_earned_repair_receipts) ... ok
+test_exact_signed_cutoff_and_tamper (test_corrected_starter_historical_scope.Test.test_exact_signed_cutoff_and_tamper) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 21.940s
+
+OK

@@ -101,9 +101,9 @@ public final class CorrectedOriginPrivateAdmission implements CorrectedOriginCom
  }
  /** Exact native common RESERVED/STARTED (unclaimed) or claimed token read-only
   * profile joins a specific retained released origin receipt, not an arbitrary frozen actor. */
- private static boolean ordinaryRetainedLane(String lane){return Set.of("TOOL_ISSUE","WORKSHOP","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FOOD_HARVEST","COOK","ALCHEMY","ALCHEMY_USE","FROSTIRON_BRACE").contains(lane);}
+ private static boolean ordinaryRetainedLane(String lane){return Set.of("TOOL_ISSUE","WORKSHOP","STARTER_REPAIR_CRAFT","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","FOOD_HARVEST","COOK","ALCHEMY","ALCHEMY_USE","FROSTIRON_BRACE","FISHING").contains(lane);}
  private static boolean ordinaryRetainedPhase(String lane,Object phase){
-  return switch(lane){case "WORKSHOP","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","COOK","ALCHEMY","ALCHEMY_USE","FROSTIRON_BRACE"->"PAID".equals(phase);case "STARTER_REPAIR_CRAFT"->"FIELD".equals(phase);case "FOOD_HARVEST"->Set.of("CLASS","FIELD","PAID").contains(phase);case "TOOL_ISSUE"->true;default->false;};
+  return switch(lane){case "WORKSHOP","TOOL_REPAIR_CRAFT","TOOL_REPAIR_USE","COOK","ALCHEMY","ALCHEMY_USE","FROSTIRON_BRACE","FISHING"->"PAID".equals(phase);case "STARTER_REPAIR_CRAFT"->"FIELD".equals(phase);case "FOOD_HARVEST"->Set.of("CLASS","FIELD","PAID").contains(phase);case "TOOL_ISSUE"->true;default->false;};
  }
  public ReleasedProfile retainedProfile(class_3222 actor,String receiptSha,CorrectedOwnerPermit.Plan plan){
   if(!server.method_18854()||!ack.noLegacy(actor)||plan==null||!ordinaryRetainedLane(plan.lane())||!actor.method_5667().equals(plan.owner())||!Objects.equals(actor.method_45163().comp_1085(),plan.session())||!fence.reservedExact(actor,plan)&&!fence.startedExactUnclaimed(actor,plan))return null;

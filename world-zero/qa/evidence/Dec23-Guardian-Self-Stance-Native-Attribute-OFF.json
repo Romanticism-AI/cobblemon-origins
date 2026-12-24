@@ -1,0 +1,39 @@
+{
+  "actualNativeClass1324Test": true,
+  "alphaReady": false,
+  "assertions": 33,
+  "catalogSha256": "4c547803542a6755e661988d5627c7a778b4af85e32e0339c338b653432484b2",
+  "families": {
+    "F081": {
+      "castTicks": 6,
+      "cooldownTicks": 300,
+      "durationTicks": 80,
+      "halfAngle": 55,
+      "mitigationPercent": 23,
+      "selfPenaltyPercent": 25,
+      "skill": "Hold the Line"
+    },
+    "F083": {
+      "castTicks": 6,
+      "cooldownTicks": 200,
+      "durationTicks": 40,
+      "halfAngle": 180,
+      "mitigationPercent": 32,
+      "selfPenaltyPercent": 35,
+      "skill": "Defense Curl"
+    }
+  },
+  "independentEnemySlowPreserved": true,
+  "nativeAuthenticationObserved": false,
+  "nativeNbtUnchanged": true,
+  "noActorOrDamageObserved": true,
+  "runtimeMounted": false,
+  "sameIdForeignModifierUntouched": true,
+  "schema": "origins/corrected-guardian-self-stance-native-attribute/1",
+  "sourceFiles": {
+    "wildlife/bond/root_policy/NativeExactMovementSlow.java": "474c49f76a973f6e92b81028cc40f3390e4d1fd790ecbbb17c48003bd6e6380a",
+    "wildlife/bond/root_policy/NativeGuardianSelfStance.java": "410aa27148dabacfa058c0deddf9a8e66b40453e989b5ff0b629777a10b1621f",
+    "wildlife/bond/root_policy/NativeGuardianSelfStanceTest.java": "7b97d6860cc13429fdb806c80fc79fbac2bc193cd62b29fee2db7ff20cc1fbfa"
+  },
+  "strictJava21Compile": true
+}

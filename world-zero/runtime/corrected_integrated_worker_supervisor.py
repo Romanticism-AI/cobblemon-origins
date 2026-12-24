@@ -31,7 +31,7 @@ class Step:
     result:str
 
 class CorrectedIntegratedWorkerSupervisor:
- def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop,publisher=None,signature=None,explicit=False):
+ def __init__(self,shared,mux,boot,runtime,owner_cache_path,owner_cache_key,*,origin,talent,talent_folder,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop,publisher=None,signature=None,fishing=None,explicit=False):
   need(explicit is True and type(shared)is CorrectedOwnerFenceJournal and type(mux)is CorrectedOwnerRuntimeMux and shared.host is mux and mux.shared is shared and mux.sealed and uid(boot) and mux.boot==boot and sh(runtime),'exact actual single native worker boot')
   expected=(OriginWorkerLoop,CorrectedTalentWorker,OrdinaryWorker,CaptureLoop,GuardianFileWorker,FactionFileWorker,MembershipFileWorker,RuntimeViews,ProgressionMailbox,CorrectedGearReadSpoolWorker,CorrectedOrdinaryGearTransport,CorrectedGearDeathTransport,CorrectedDropNativeWorkerClock)
   actual=(origin,talent,ordinary,capture,guardian,faction,membership,economy,progression,gear_read,gear_commands,gear_death,drop)
@@ -54,6 +54,12 @@ class CorrectedIntegratedWorkerSupervisor:
    move=gear_commands.b.signature_move
    need(type(signature)is CorrectedSignaturePrivateTransport and signature.b.c is shared and signature.b.ordinary is gear_commands.b and mux.sources.get('SIGNATURE_CRAFT') is signature.b and type(move)is CorrectedSignatureMoveWorker and move.s is signature.b and move.b is gear_commands.b and move.c is shared and gear_read.control.signature_visual_profile==signature.b.visual_profile,'exact actual signature source, move worker, signed native profile and shared journal')
   self.signature=signature
+  if fishing is None:need('FISHING' not in mux.sources,'cannot seal unserved Fishing lane')
+  else:
+   from corrected_fishing_runtime_worker import Spool,CorrectedFishingRuntimeWorker
+   need(type(fishing)is Spool and type(fishing.worker)is CorrectedFishingRuntimeWorker and fishing.worker.shared is shared and fishing.worker.boot==boot and fishing.worker.runtime==runtime and mux.sources.get('FISHING') is fishing.worker,'exact independent Fishing source and shared native owner journal')
+   fishing.exact()
+  self.fishing=fishing
 
   core={*shared.keys.values(),shared._coordinator}
   need(type(owner_cache_key)is bytes and len(owner_cache_key)==32 and any(owner_cache_key) and owner_cache_key not in core and isinstance(owner_cache_path,Path) and owner_cache_path.is_absolute() and owner_cache_path.parent.resolve()==owner_cache_path.parent,'independent owner cache source')
@@ -84,6 +90,7 @@ class CorrectedIntegratedWorkerSupervisor:
    self._run(rows,'faction-effect-read-only',lambda:self.faction.publish(now,boot))
    self._run(rows,'faction-issuer-read-only',lambda:self.membership.publish(now,boot))
    self._run(rows,'profession-read-only',lambda:self.economy.step_clock(read_only=True))
+   if self.fishing is not None:self._run(rows,'fishing-cue-read-only',lambda:self.fishing.publish_cue(now))
   else:
    self.active=True
    self._run(rows,'talent',lambda:self.talent.pump(self.talent_folder,now))
@@ -91,6 +98,9 @@ class CorrectedIntegratedWorkerSupervisor:
    self._run(rows,'faction',lambda:self.faction.poll(now,boot))
    self._run(rows,'guardian',lambda:self.guardian.poll(now,boot))
    self._run(rows,'profession',self.economy.step_clock)
+   if self.fishing is not None:
+    self._run(rows,'fishing',lambda:self.fishing.drain(now))
+    self._run(rows,'fishing-cue',lambda:self.fishing.publish_cue(now))
    self._run(rows,'gear-death',lambda:self.gear_death.poll(now))
    self._run(rows,'gear-read',lambda:self.gear_read.poll(now))
    self._run(rows,'gear-commands',lambda:self.gear_commands.poll(now))

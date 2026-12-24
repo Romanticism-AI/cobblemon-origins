@@ -21,7 +21,8 @@ SOLO='cdb955c8a9795a2ffd6d2b4ad89c040b34deb0c2667c0a81c058992cd80e4b09'
 def h(raw):return sha256(raw).hexdigest()
 def need(v,message):
     if not v:raise ValueError(message)
-def run(inputs,out,java,gametest=None):
+def run(inputs,out,java,gametest=None,heap_mib=950):
+    need(type(heap_mib)is int and 600<=heap_mib<=950,'bounded isolated native fixture heap')
     inputs=inputs.resolve(strict=True);out=out.resolve()
     need(not out.exists() and 'mods' not in out.parts,'new isolated test output required')
     out.mkdir(mode=0o700);paths={k:inputs/(k+'.jar') for k in PINS}
@@ -70,8 +71,8 @@ def run(inputs,out,java,gametest=None):
     cp=os.pathsep.join(map(str,(paths['loader'],paths['intermediary'],*selected)))
     report=out/'gametest.xml';log=out/'native-gametest.log'
     with log.open('xb') as stream:
-        result=subprocess.run([java,'-Xmx950m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfabric-api.gametest','-Dfabric-api.gametest.report-file='+str(report),'-Dfabric.gameJarPath='+str(paths['mojang']),'-cp',cp,'net.fabricmc.loader.impl.launch.server.FabricServerLauncher','nogui'],cwd=out,stdout=stream,stderr=subprocess.STDOUT,timeout=450)
-    need(report.is_file(),'native GameTest did not produce XML')
+        result=subprocess.run([java,f'-Xmx{heap_mib}m','-XX:+UseSerialGC','-XX:ActiveProcessorCount=2','-Dfabric-api.gametest','-Dfabric-api.gametest.report-file='+str(report),'-Dfabric.gameJarPath='+str(paths['mojang']),'-cp',cp,'net.fabricmc.loader.impl.launch.server.FabricServerLauncher','nogui'],cwd=out,stdout=stream,stderr=subprocess.STDOUT,timeout=450)
+    need(report.is_file(),'native GameTest did not produce XML (exit '+str(result.returncode)+')')
     cases=ET.parse(report).getroot().findall('.//testcase');names={c.get('name') for c in cases}
     need(result.returncode==0 and len(cases)==len(EXPECTED) and names==EXPECTED and all(c.find('failure') is None and c.find('error') is None and c.find('skipped') is None for c in cases),'native guardian GameTest or clean shutdown failed (exit '+str(result.returncode)+'); inspect XML/log')
     lines=[line.split('ORIGINS_GUARDIAN_DISCONNECT_ABSENCE ',1)[1] for line in log.read_text().splitlines() if 'ORIGINS_GUARDIAN_DISCONNECT_ABSENCE ' in line]
@@ -84,7 +85,9 @@ def run(inputs,out,java,gametest=None):
     at=int(saved[0].split()[1].split('=')[1]);ids={bytes.fromhex(x.replace('-','')) for x in saved[0].split('ids=[',1)[1].split(']',1)[0].split(', ')}
     need(len(ids)==4,'exact four native entity/Pokémon IDs')
     live=out/'world';paths,dirs=entity_roster(live);level=read(live,'level.dat',MAX_NBT);data=field(decode(level),'Data',10);saved_time=field(data,'Time',4)
-    need(field(data,'DataVersion',3)==3955 and saved_time>=at,'native final saved clock not retained')
+    later=[x for x in lines if x.startswith('LATER_SAVED ')]
+    need(len(later)==1 and (m:=re.fullmatch(r'LATER_SAVED tick=([0-9]+) originalFlush=([0-9]+) exact=true',later[0])) is not None and int(m.group(2))==at and int(m.group(1))>at,'missing actual later native save witness')
+    need(field(data,'DataVersion',3)==3955 and saved_time>=int(m.group(1))>at,'native final later saved clock not retained')
     scan=[]
     for n in sorted(paths):
         raw=read(live,n,MAX_REGION);chunks,count=region_scan(raw,n,ids);scan.append([n,chunks,count,h(raw)])
@@ -94,4 +97,4 @@ def run(inputs,out,java,gametest=None):
     (out/'receipt.json').write_text(json.dumps(receipt,indent=2,sort_keys=True)+'\n')
     return receipt
 if __name__=='__main__':
-    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--java',default='java');p.add_argument('--gametest',type=Path);a=p.parse_args();print(json.dumps(run(**vars(a)),indent=2,sort_keys=True))
+    p=ArgumentParser(description=__doc__);p.add_argument('inputs',type=Path);p.add_argument('out',type=Path);p.add_argument('--java',default='java');p.add_argument('--gametest',type=Path);p.add_argument('--heap-mib',type=int,default=950);a=p.parse_args();print(json.dumps(run(**vars(a)),indent=2,sort_keys=True))

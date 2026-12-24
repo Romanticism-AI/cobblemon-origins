@@ -1,0 +1,3162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adapterReview": {
+      "description": "Absolute normalized actual operator path",
+      "pattern": "^/",
+      "type": "string"
+    },
+    "boot": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "capture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "independentlyProvisionedPins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "independentlyProvisionedPins"
+          ]
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "actualWorld": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "clock": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "control": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "events": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "profiles": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "returnExpiry": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "snapshots": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "stockProofs": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "actualWorld",
+            "control",
+            "events",
+            "snapshots",
+            "profiles",
+            "stockProofs",
+            "clock",
+            "returnExpiry"
+          ]
+        },
+        "policy": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "registry": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "stage": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "paths",
+        "stage",
+        "registry",
+        "policy",
+        "catalog",
+        "keys"
+      ]
+    },
+    "combat": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "abra": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "abilityReview": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "initialize": {
+                  "type": "boolean"
+                },
+                "key": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "ledger": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "movementReview": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "pin": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "movementReview",
+                "abilityReview",
+                "ledger",
+                "key",
+                "pin",
+                "initialize"
+              ]
+            }
+          ]
+        },
+        "capabilityKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "capabilityPin": {
+          "type": "string"
+        },
+        "classField": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keys": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                    "additionalProperties": false,
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                },
+                "mailbox": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "modeReview": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "nativeBody": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "pins": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "populationPolicy": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "mailbox",
+                "modeReview",
+                "populationPolicy",
+                "nativeBody",
+                "keys",
+                "pins"
+              ]
+            }
+          ]
+        },
+        "classFieldV3": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "nativeBody": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "populationPolicy": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "reviews": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "description": "Independently pinned private mode0600 data bytes",
+                    "additionalProperties": false,
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                },
+                "siteIndex": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "sites": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "keys": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "required": [
+                            "path",
+                            "sha256"
+                          ],
+                          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                          "additionalProperties": false,
+                          "type": "object",
+                          "properties": {
+                            "path": {
+                              "type": "string",
+                              "pattern": "^/"
+                            },
+                            "sha256": {
+                              "type": "string",
+                              "pattern": "^[0-9a-f]{64}$"
+                            }
+                          }
+                        }
+                      },
+                      "mailbox": {
+                        "description": "Absolute normalized actual operator path",
+                        "pattern": "^/",
+                        "type": "string"
+                      },
+                      "pins": {
+                        "type": "object",
+                        "additionalProperties": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "required": [
+                      "mailbox",
+                      "keys",
+                      "pins"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "siteIndex",
+                "reviews",
+                "populationPolicy",
+                "nativeBody",
+                "sites"
+              ]
+            }
+          ]
+        },
+        "cooldown": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "curve": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "defense": {
+          "type": "null"
+        },
+        "design": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "fieldCooldown": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            }
+          ]
+        },
+        "fieldRetaliation": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "approvalKey": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "approvalPin": {
+                  "type": "string"
+                },
+                "observedSavedTick": {
+                  "type": "integer"
+                },
+                "review": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "signedApproval": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "tag": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "review",
+                "approvalKey",
+                "approvalPin",
+                "signedApproval",
+                "tag",
+                "observedSavedTick"
+              ]
+            }
+          ]
+        },
+        "fieldWrites": {
+          "type": "null"
+        },
+        "floor": {
+          "type": "integer"
+        },
+        "guardianTree": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "initializeNew": {
+          "type": "boolean"
+        },
+        "parties": {
+          "type": "null"
+        },
+        "resourceKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "resourcePin": {
+          "type": "string"
+        },
+        "resources": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "roots": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "support": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "cooldowns": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "initialize": {
+                        "type": "boolean"
+                      },
+                      "key": {
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                        "additionalProperties": false,
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "pattern": "^/"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      },
+                      "path": {
+                        "description": "Absolute normalized actual operator path",
+                        "pattern": "^/",
+                        "type": "string"
+                      },
+                      "pin": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "path",
+                      "key",
+                      "pin",
+                      "initialize"
+                    ]
+                  }
+                },
+                "fields": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "nativeBody": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Independently pinned private mode0600 data bytes",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "populationPolicy": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Independently pinned private mode0600 data bytes",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "reviews": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "required": [
+                          "path",
+                          "sha256"
+                        ],
+                        "description": "Independently pinned private mode0600 data bytes",
+                        "additionalProperties": false,
+                        "type": "object",
+                        "properties": {
+                          "path": {
+                            "type": "string",
+                            "pattern": "^/"
+                          },
+                          "sha256": {
+                            "type": "string",
+                            "pattern": "^[0-9a-f]{64}$"
+                          }
+                        }
+                      }
+                    },
+                    "siteIndex": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Independently pinned private mode0600 data bytes",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "sites": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "properties": {
+                          "keys": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "required": [
+                                "path",
+                                "sha256"
+                              ],
+                              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                              "additionalProperties": false,
+                              "type": "object",
+                              "properties": {
+                                "path": {
+                                  "type": "string",
+                                  "pattern": "^/"
+                                },
+                                "sha256": {
+                                  "type": "string",
+                                  "pattern": "^[0-9a-f]{64}$"
+                                }
+                              }
+                            }
+                          },
+                          "mailbox": {
+                            "description": "Absolute normalized actual operator path",
+                            "pattern": "^/",
+                            "type": "string"
+                          },
+                          "pins": {
+                            "type": "object",
+                            "additionalProperties": {
+                              "type": "string"
+                            }
+                          }
+                        },
+                        "required": [
+                          "mailbox",
+                          "keys",
+                          "pins"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "siteIndex",
+                    "reviews",
+                    "populationPolicy",
+                    "nativeBody",
+                    "sites"
+                  ]
+                },
+                "index": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "fields",
+                "index",
+                "cooldowns"
+              ]
+            }
+          ]
+        },
+        "tree": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "roots",
+        "curve",
+        "tree",
+        "guardianTree",
+        "cooldown",
+        "resources",
+        "capabilityKey",
+        "capabilityPin",
+        "floor",
+        "resourceKey",
+        "resourcePin",
+        "initializeNew",
+        "fieldCooldown",
+        "design",
+        "parties",
+        "fieldWrites",
+        "defense",
+        "classField",
+        "fieldRetaliation",
+        "classFieldV3",
+        "support",
+        "abra"
+      ]
+    },
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "characterKeys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coordinator": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "currentProfile": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "currentTalent": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "ingress": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "nativeReceipt": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "workerFrame": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "required": [
+            "coordinator",
+            "currentProfile",
+            "nativeReceipt",
+            "ingress",
+            "workerFrame",
+            "currentTalent"
+          ]
+        },
+        "hudKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "originControl": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "originKeys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "coordinator": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "durable": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "nativeAck": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "noEffect": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "observation": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "paid": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "resume": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "starterCustody": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "starterPreview": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "workerFrame": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          },
+          "required": [
+            "coordinator",
+            "observation",
+            "durable",
+            "noEffect",
+            "starterPreview",
+            "starterCustody",
+            "paid",
+            "resume",
+            "nativeAck",
+            "workerFrame"
+          ]
+        },
+        "originReceipts": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "talentRoot": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "talentTree": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      },
+      "required": [
+        "originReceipts",
+        "originControl",
+        "talentRoot",
+        "talentTree",
+        "hudKey",
+        "originKeys",
+        "characterKeys"
+      ]
+    },
+    "drop": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "book": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "control": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "controlKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "controlPin": {
+          "type": "string"
+        },
+        "ingress": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "ingressPin": {
+          "type": "string"
+        },
+        "pins": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "projection": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "proof": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "quote": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "receipt": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      },
+      "required": [
+        "control",
+        "proof",
+        "book",
+        "quote",
+        "projection",
+        "receipt",
+        "pins",
+        "ingress",
+        "controlKey",
+        "ingressPin",
+        "controlPin"
+      ]
+    },
+    "faction": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "effectKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "effectPin": {
+          "type": "string"
+        },
+        "effectRoot": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "frameKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "framePin": {
+          "type": "string"
+        },
+        "issuerRoot": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "nativeKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "nativePin": {
+          "type": "string"
+        },
+        "replyKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "replyPin": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "effectRoot",
+        "frameKey",
+        "framePin",
+        "effectKey",
+        "effectPin",
+        "issuerRoot",
+        "nativeKey",
+        "nativePin",
+        "replyKey",
+        "replyPin"
+      ]
+    },
+    "gear": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basic": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "controls": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "independentlyReviewedPins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "independentlyReviewedPins"
+          ]
+        },
+        "profiles": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "recipes": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "requests": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "responses": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "roles": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "signatureReview": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "basicVisualIndex": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "data": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "moveReviewKey": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "moveReviewRaw": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "moveReviewTag": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "moveVisualKey": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "offer": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "pilot": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "publicKeys": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "registry": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Pinned private file containing Ed25519 public DER",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "resource": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Pinned private file containing Ed25519 public DER",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "title": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Pinned private file containing Ed25519 public DER",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "resource",
+                    "registry",
+                    "title"
+                  ]
+                },
+                "request": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "resource": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "reviewKey": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "reviewRaw": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "reviewTag": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "signatureIndex": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Independently pinned private mode0600 data bytes",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "reviewRaw",
+                "reviewTag",
+                "reviewKey",
+                "request",
+                "offer",
+                "moveReviewKey",
+                "moveVisualKey",
+                "moveReviewRaw",
+                "moveReviewTag",
+                "signatureIndex",
+                "basicVisualIndex",
+                "resource",
+                "data",
+                "pilot",
+                "publicKeys"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "basic",
+        "recipes",
+        "roles",
+        "keys",
+        "profiles",
+        "controls",
+        "requests",
+        "responses",
+        "signatureReview"
+      ]
+    },
+    "installer": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "coordinatorKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "fenceActivationPin": {
+          "type": "string"
+        },
+        "operatorReviewerPin": {
+          "type": "string"
+        },
+        "ownerCache": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "ownerFrameKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "signerRoot": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "signerRoot",
+        "ownerCache",
+        "operatorReviewerPin",
+        "fenceActivationPin",
+        "ownerFrameKey",
+        "coordinatorKey"
+      ]
+    },
+    "party": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "events": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "anchors": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "egg": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "lower": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Independently pinned private mode0600 data bytes",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            },
+            "pair": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "pairs": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Independently pinned private mode0600 data bytes",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            },
+            "returns": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "roots": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "solo": {
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "description": "Independently pinned private mode0600 data bytes",
+              "additionalProperties": false,
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "pattern": "^/"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            },
+            "solos": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Independently pinned private mode0600 data bytes",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "pair",
+            "solo",
+            "pairs",
+            "solos",
+            "lower",
+            "returns",
+            "egg",
+            "anchors",
+            "roots"
+          ]
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Independently pinned private mode0600 data bytes",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "pins"
+          ]
+        },
+        "retirement": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "flushes": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "keys": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "flush": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Independently pinned private mode0600 data bytes",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "flushPin": {
+                      "type": "string"
+                    },
+                    "review": {
+                      "required": [
+                        "path",
+                        "sha256"
+                      ],
+                      "description": "Independently pinned private mode0600 data bytes",
+                      "additionalProperties": false,
+                      "type": "object",
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "pattern": "^/"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[0-9a-f]{64}$"
+                        }
+                      }
+                    },
+                    "reviewPin": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "review",
+                    "reviewPin",
+                    "flush",
+                    "flushPin"
+                  ]
+                },
+                "reviews": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "stage": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                },
+                "stageKey": {
+                  "required": [
+                    "path",
+                    "sha256"
+                  ],
+                  "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                  "additionalProperties": false,
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^/"
+                    },
+                    "sha256": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{64}$"
+                    }
+                  }
+                },
+                "stagePin": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "reviews",
+                "flushes",
+                "keys",
+                "stage",
+                "stageKey",
+                "stagePin"
+              ]
+            }
+          ]
+        }
+      },
+      "required": [
+        "events",
+        "geometry",
+        "keys",
+        "retirement"
+      ]
+    },
+    "permit": {
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "description": "Independently pinned private mode0600 data bytes",
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "permitPublicKey": {
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "description": "Independently pinned private mode0600 data bytes",
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "permitSignature": {
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "description": "Independently pinned private mode0600 data bytes",
+      "additionalProperties": false,
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^/"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "catalog": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "pins"
+          ]
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "clock": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "flush": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "frame": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "lifecycle": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "profiles": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "stage": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "terminal": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "world": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "world",
+            "frame",
+            "lifecycle",
+            "terminal",
+            "profiles",
+            "stage",
+            "flush",
+            "clock"
+          ]
+        },
+        "policy": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "slots": {
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true,
+          "type": "array"
+        }
+      },
+      "required": [
+        "paths",
+        "policy",
+        "catalog",
+        "slots",
+        "keys"
+      ]
+    },
+    "profession": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "fishing": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "keys": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "required": [
+                      "path",
+                      "sha256"
+                    ],
+                    "description": "Independently pinned private mode0600 data bytes",
+                    "additionalProperties": false,
+                    "type": "object",
+                    "properties": {
+                      "path": {
+                        "type": "string",
+                        "pattern": "^/"
+                      },
+                      "sha256": {
+                        "type": "string",
+                        "pattern": "^[0-9a-f]{64}$"
+                      }
+                    }
+                  }
+                },
+                "root": {
+                  "description": "Absolute normalized actual operator path",
+                  "pattern": "^/",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "root",
+                "keys"
+              ]
+            }
+          ]
+        },
+        "keys": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "values",
+            "pins"
+          ]
+        },
+        "paths": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "spool": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "world": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "world",
+            "spool"
+          ]
+        },
+        "procurement": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "keys": {
+              "type": "object",
+              "additionalProperties": {
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "description": "Private mode0600 exact nonzero 32-byte HMAC key",
+                "additionalProperties": false,
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^/"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  }
+                }
+              }
+            },
+            "nurseryControl": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "nurseryEvents": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "pins": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            "procurementControl": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            },
+            "procurementEvents": {
+              "description": "Absolute normalized actual operator path",
+              "pattern": "^/",
+              "type": "string"
+            }
+          },
+          "required": [
+            "nurseryControl",
+            "nurseryEvents",
+            "procurementControl",
+            "procurementEvents",
+            "keys",
+            "pins"
+          ]
+        }
+      },
+      "required": [
+        "paths",
+        "keys",
+        "procurement",
+        "fishing"
+      ]
+    },
+    "progression": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "control": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "ingress": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "mailbox": {
+          "description": "Absolute normalized actual operator path",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "mailbox",
+        "ingress",
+        "control"
+      ]
+    },
+    "rewards": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "factionKey": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "freshOrigin": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "progressionIngress": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "rewardProfile": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "rewardReceipt": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "xpProfile": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        },
+        "xpReceipt": {
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "description": "Independently pinned private mode0600 data bytes",
+          "additionalProperties": false,
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      },
+      "required": [
+        "rewardProfile",
+        "xpProfile",
+        "freshOrigin",
+        "rewardReceipt",
+        "xpReceipt",
+        "factionKey",
+        "progressionIngress"
+      ]
+    },
+    "runtimeSha": {
+      "type": "string"
+    },
+    "schema": {
+      "type": "string"
+    },
+    "world": {
+      "description": "Absolute normalized actual operator path",
+      "pattern": "^/",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "boot",
+    "world",
+    "runtimeSha",
+    "permit",
+    "permitSignature",
+    "permitPublicKey",
+    "adapterReview",
+    "core",
+    "party",
+    "combat",
+    "drop",
+    "progression",
+    "gear",
+    "rewards",
+    "capture",
+    "population",
+    "profession",
+    "faction",
+    "installer"
+  ],
+  "title": "ORIGINS exact private operator data (no activation)",
+  "type": "object"
+}

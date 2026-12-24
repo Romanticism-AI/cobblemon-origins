@@ -1,0 +1,12 @@
+{
+  "actualAllNativePackets": 53687,
+  "actualNewNativePackets": 29,
+  "actualWaterAuthorityUnchanged": 2283,
+  "archive": "3a6233531c29778a57119169b3b6aaa2b14f95638524ac0ebdb48da7e8e31859",
+  "nativePlayed": false,
+  "nativeReadback": "Mojang 1.21.1 RegionFile NBT and block-state codec decoded 53,687 chunks, 110,146 sections, 161,095,351 dry blocks, 2283 exact source-level water cells 19 exact horizontal logs and 127 exact partial roof states.",
+  "officialJar": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb",
+  "runtimeActivated": false,
+  "schema": "origins/frostpine-wayfarers-rest-full-native-codec/1",
+  "visualApproval": false
+}

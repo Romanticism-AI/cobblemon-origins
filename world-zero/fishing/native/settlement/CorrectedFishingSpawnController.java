@@ -57,7 +57,7 @@ final class CorrectedFishingSpawnController{
    var w=r.world();var player=r.player();if(!fence.accepts(w.method_8503(),fence.scope())||!CorrectedFishingNativeProof.exactPlan(r,p)||ingress.original(w,r.seat().bobber())!=r||!CorrectedFishingNativeProof.currentBeforeDiscard(host,r)||!(fence.reservedExact(player,p)||fence.startedExactUnclaimed(player,p))||!host.exactIndependentPacedLease(r,p)||!clear(r,true))return null;
    var e=PokemonProperties.Companion.parse("cobblemon:psyduck level=3 uncatchable").createEntity(w);e.method_5814(X,Y,Z);var ready=new Prepared(r,p,e);
    var s=r.seat();var ep=e.getPokemon();if(!CorrectedFishingNativeProof.uuid(ready.entity)||!CorrectedFishingNativeProof.uuid(ready.pokemon)||new HashSet<>(List.of(s.owner(),s.world(),s.deployment(),s.session(),s.nonce(),s.bobber(),ready.entity,ready.pokemon)).size()!=8||w.method_14190(ready.entity)!=null||ep.getSpecies()==null||!ID.equals(ep.getSpecies().getResourceIdentifier())||e.getForm()!=ep.getSpecies().getStandardForm()||ep.getLevel()!=3||!e.isUncatchable()||e.isBattleClone()||e.getBattleId()!=null||ep.isNPCOwned()||ep.isPlayerOwned()||ep.getOwnerUUID()!=null||ep.getOriginalTrainer()!=null||ep.getStoreCoordinates().get()!=null||!MeltwaterF005Spawn.contained(e.method_5829()))return null;
-   pending=ready;host.enqueuePrepared(ready);return ready;
+   if(!host.enqueuePrepared(ready))return null;pending=ready;return ready;
   }catch(RuntimeException|LinkageError refused){return null;}
  }
  boolean dispatch(Prepared p,long due){

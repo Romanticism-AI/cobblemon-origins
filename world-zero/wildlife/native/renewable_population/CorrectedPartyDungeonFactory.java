@@ -58,6 +58,7 @@ public final class CorrectedPartyDungeonFactory {
   /** Internal exact retained native failure read only. The independently
    * reviewed retirement host must still authorize safe seats and flush. */
   Failure retainedFailure(String run){return source.retainedFailure(run);}
+  List<Failure> retainedFailures(){return source.server.method_18854()?List.copyOf(source.failures.values()):List.of();}
   UUID failureBoot(){return source.p.boot;}
   CorrectedOriginScope failureScope(){return source.p.scope;}
   String failureRuntime(){return source.p.runtime;}
@@ -65,6 +66,10 @@ public final class CorrectedPartyDungeonFactory {
   /** Character factory consumes the room interface first. Bind exact concrete
    * identity-only profile unit once before the aggregate prepare pass. */
   public boolean bindCharacter(CorrectedCharacterTalentUnit c){return source.bind(c);}
+  /** Explicit typed optional retirement, before aggregate prepare only. */
+  boolean configureRetirement(CorrectedGuardianRetirementFactory.Prepared p,CorrectedGuardianRetirementStageSpool stage){return unit.configureRetirement(this,p,stage);}
+  /** Incomplete explicit legacy config cannot silently mount without stage. */
+  boolean configureRetirement(CorrectedGuardianRetirementFactory.Prepared p){return false;}
   @Override public void close(){unit.retire();}
  }
  public static Assembly candidate(boolean requested,MinecraftServer s,class_3218 w,CorrectedNativeOwnerFence fence,Woodland43NativeDeploymentPrerequisite.Permit permit,Full43NativeInventory.Witness files,Full43RuntimeCodeWitness.Witness code,CorrectedOriginPrivateAdmission origin,Prepared p){

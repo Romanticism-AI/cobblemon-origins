@@ -306,8 +306,14 @@ public final class CorrectedFieldCombatHost implements AutoCloseable {
   * attack a foreign player, mob, pet or NPC. Independent worker ack is
   * required before the first native defensive melee. */
  public static boolean allowMelee(PokemonEntity original,class_1297 target){
-  if(original==null||!original.method_5752().contains(MARKER))return true;if(!(original.method_37908() instanceof class_3218 w)||!(target instanceof class_3222 actor)||!CorrectedFieldRetaliation.originalStockMelee())return false;
-  var s=w.method_8503();var h=byTarget(s,original);if(h==null||!h.classMode||h.defensive==null||h.encounter==null||!s.method_18854())return false;var x=h.encounter;int t=s.method_3780();long now=w.method_8510();
+  if(original==null||!original.method_5752().contains(MARKER))return true;if(!(target instanceof class_3222 actor)||!CorrectedFieldRetaliation.originalStockMelee())return false;
+  return exactRetaliation(original,actor);
+ }
+ /** Same original signed defensive entity's actual native stock melee damage
+  * call stack; read-only proof, no activation or permission. */
+ public static boolean retaliationDamageWitness(PokemonEntity original,class_3222 actor){return original!=null&&original.method_5752().contains(MARKER)&&actor!=null&&CorrectedFieldRetaliation.originalStockMeleeDamage()&&exactRetaliation(original,actor);}
+ private static boolean exactRetaliation(PokemonEntity original,class_3222 actor){
+  if(!(original.method_37908() instanceof class_3218 w)||actor.method_37908()!=w)return false;var s=w.method_8503();var h=byTarget(s,original);if(h==null||!h.classMode||h.defensive==null||h.encounter==null||!s.method_18854())return false;var x=h.encounter;int t=s.method_3780();long now=w.method_8510();
   return x.provoked&&x.lastHitSha!=null&&x.pending.actor()==actor&&x.pending.target()==original&&CorrectedFieldRetaliation.current(original)&&classEffectTarget(s,actor,original,t)&&h.worker.durableHit(x.pending.generation(),x.boundSha,x.lastHitSha,now)&&original.method_18868().method_18904(class_4140.field_22355).orElse(null)==actor;
  }
  public static boolean blockBattle(BattleChallengePacket packet,MinecraftServer s,class_3222 a){if(packet==null||s==null||a==null||!s.method_18854())return false;var e=a.method_37908().method_8469(packet.getTargetedEntityId());return e instanceof PokemonEntity p&&p.method_5752().contains(MARKER);}

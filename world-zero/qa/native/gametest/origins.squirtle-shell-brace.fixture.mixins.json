@@ -1,0 +1,1 @@
+{"required":true,"package":"origins.partybond.root.fixture","compatibilityLevel":"JAVA_21","mixins":["OriginsSquirtleShellBraceFixtureMixin"],"injectors":{"defaultRequire":1}}

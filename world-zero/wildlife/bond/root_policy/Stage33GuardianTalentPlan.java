@@ -18,7 +18,7 @@ final class Stage33GuardianTalentPlan{
  record Plan(int first,int guard,int recovery,int lease){boolean valid(){return first>=0&&first<=500&&first%100==0&&guard>=0&&guard<=8&&recovery>=0&&recovery<=3&&lease>=0&&lease<=8;}}
  static Plan base(){return new Plan(0,0,0,0);}
  static void requireTree(byte[] exact)throws IOException{try{if(exact==null||!PIN.equals(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(exact))))throw new IOException("wrong corrected Woodland Guardian talent tree");}catch(java.security.NoSuchAlgorithmException ex){throw new IOException(ex);}}
- static Plan plan(Stage33ClassProfileView p,NativeStage33GuardianAction.Skill skill){return p!=null&&p.correctedSelected()&&p.role()==6?project(p.level(),p.choices(),skill):null;}
+ static Plan plan(Stage33ClassProfileView p,NativeStage33GuardianAction.Skill skill){return p!=null&&p.correctedSelected()&&!p.retainedOnly()&&p.role()==6?project(p.level(),p.choices(),skill):null;}
  static Plan project(int level,List<Integer> choices,NativeStage33GuardianAction.Skill skill){
   if(level<1||level>10||choices==null||choices.size()!=9||skill==null)return null;
   var out=new EnumMap<Effect,Integer>(Effect.class);for(int i=0;i<9;i++){Integer b=choices.get(i);if(b==null||b<0||b>2||i+2>level&&b!=0)return null;if(b==0)continue;int lv=i+2;

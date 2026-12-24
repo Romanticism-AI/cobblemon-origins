@@ -1,0 +1,12 @@
+{
+  "geometry": "6b8149d0382586fbd392cab60fe0f0d648957a2cccdfb365f2f14da8bb8e528a",
+  "previousGeometry": "77760d5b5e7d943138bd4c8fbf4ce0c09d345f0e2f881beabc297555ccc5189e",
+  "exactTopDelta": 4814,
+  "reshadedColumns": 6081,
+  "physicalTopCount": 13422734,
+  "changedRegions": 1,
+  "changedPackets": 60,
+  "visualApproval": false,
+  "runtimeActivated": false,
+  "htmlSha256": "0338eac2d14a1dacdd525523431fc2cd704f103cf4d03c4125e91904c242ec72"
+}

@@ -36,4 +36,32 @@ public final class CorrectedFishingFileBridge{
    var q=new JsonObject();q.addProperty("owner",p.method_5667().toString());q.addProperty("world",f.scope().world().toString());q.addProperty("session",p.method_45163().comp_1085().toString());q.addProperty("revision",m==null?0:m.identity().revision());q.addProperty("last_nonce",m==null?null:m.identity().nonce());q.addProperty("selected",selected);q.add("cells",new GsonBuilder().serializeNulls().create().toJsonTree(inv));q.add("progress",(m==null?CorrectedFishingPaidReceipt.FRESH:m.after()).json());return q;
   }catch(RuntimeException|LinkageError refused){return null;}
  }
+ public static final class Live {
+  private final CorrectedFishingPaidWriter writer;private final Descriptor descriptor;private final origins.fishing.CorrectedFishingFactory.Runtime source;private final CorrectedNativeOwnerFence fence;
+  private Live(CorrectedFishingPaidWriter writer,Descriptor descriptor,origins.fishing.CorrectedFishingFactory.Runtime source,CorrectedNativeOwnerFence fence){this.writer=writer;this.descriptor=descriptor;this.source=source;this.fence=fence;}
+  public static final class Pending{
+   private final CorrectedFishingPaidWriter.Ticket ticket;private Pending(CorrectedFishingPaidWriter.Ticket t){ticket=t;}
+  }
+  public Pending commit(class_3218 w,class_3222 p,JsonObject marker,JsonArray cells){
+   try{if(!exactActor(fence,w,p)||marker==null||cells==null||cells.size()!=41||!source.exactNativePaidMarker(w,p,marker))return null;var i=new CorrectedFishingPaidReceipt.Identity(s(marker,"owner"),s(marker,"world"),s(marker,"deployment"),s(marker,"session"),s(marker,"nonce"),s(marker,"bobber"),n(marker,"tick"),n(marker,"readyWorldTick"),(int)n(marker,"readyCallbackTick"),n(marker,"revision"),n(marker,"sharedRevision"),s(marker,"fencePlanSha"),s(marker,"intent"),s(marker,"priorNonce"));var o=new CorrectedFishingPaidReceipt.Outcome(s(marker,"outcome"),s(marker,"entity"),s(marker,"pokemon"),s(marker,"spawnSha"),s(marker,"entityProofSha"),s(marker,"entityFileSha"),s(marker,"emptySha"));var m=new CorrectedFishingPaidReceipt.Mark(i,o,s(marker,"readySha"),s(marker,"leaseSha"),s(marker,"rodDigest"),(int)n(marker,"selected"),s(marker,"inventorySha"),progress(marker.getAsJsonObject("beforeProgress")),progress(marker.getAsJsonObject("afterProgress")),(int)n(marker,"award"));
+    var exact=JsonParser.parseString(new String(CorrectedFishingPaidReceipt.wire(m,"1".repeat(64)),java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();exact.remove("nativeFileSha");if(!exact.equals(marker))return null;
+    var expected=new ArrayList<WorkshopNativeProjection.Cell>();for(var v:cells){if(v.isJsonNull()){expected.add(null);continue;}var q=v.getAsJsonObject();if(!q.keySet().equals(Set.of("digest","count","key","grade")))return null;expected.add(new WorkshopNativeProjection.Cell(s(q,"digest"),(int)n(q,"count"),q.get("key").isJsonNull()?null:s(q,"key"),q.get("grade").isJsonNull()?null:(int)n(q,"grade")));}
+    if(!(p instanceof AttachmentTarget at)||!expected.equals(WorkshopNativeProjection.read(inventory(p),w.method_30349())))return null;var prior=at.getAttached(descriptor.type);Path dir=w.method_8503().method_27050(class_5218.field_24182).toAbsolutePath().normalize();var t=new CorrectedFishingPaidWriter.Ticket(m,expected,prior,dir,w.method_30349(),Thread.currentThread());return writer.commit(w,p,t)!=null?new Pending(t):null;
+   }catch(RuntimeException|LinkageError denied){return null;}
+  }
+  public byte[] readback(Pending t){if(t==null)return null;var p=writer.verifyOffThread(t.ticket);return p==null?null:p.canonical();}
+  public boolean retire(Pending t){return t!=null&&writer.retireCommon(t.ticket);}
+ }
+ static Live compose(CorrectedProfessionEconomyUnit.Seat seat,CorrectedNativeOwnerFence f,Descriptor d,origins.fishing.CorrectedFishingFactory.Runtime source)throws Exception{
+  if(seat==null||!seat.current()||d==null||!d.exact()||source==null)return null;var h=CorrectedFishingCommonHost.explicitReview(true,f,new CorrectedFishingCommonHost.Independent(){
+   @Override public String exactApprovedRuntime(class_3218 w,class_3222 p){return source.exactNativePaidRuntime(w,p);}
+   @Override public CorrectedNativeOwnerFence.WriteToken originalFishingToken(class_3218 w,class_3222 p,CorrectedFishingPaidWriter.Ticket t){return source.originalNativeWrite(w,p);}
+   @Override public boolean exactSettledNativeOutcome(class_3218 w,class_3222 p,CorrectedFishingPaidWriter.Ticket t,CorrectedNativeOwnerFence.WriteToken token){var j=JsonParser.parseString(new String(CorrectedFishingPaidReceipt.wire(t.mark(),"1".repeat(64)),java.nio.charset.StandardCharsets.US_ASCII)).getAsJsonObject();j.remove("nativeFileSha");return token==source.originalNativeWrite(w,p)&&source.exactNativePaidMarker(w,p,j);}
+   @Override public Path directory(class_3218 w){return w==null?null:w.method_8503().method_27050(class_5218.field_24182).toAbsolutePath().normalize();}
+  });var writer=CorrectedFishingPaidWriter.composed(seat,h,d.type);return writer==null?null:new Live(writer,d,source,f);
+ }
+ private static String s(JsonObject q,String k){return q.get(k).getAsString();}
+ private static long n(JsonObject q,String k){var v=q.get(k);if(!v.isJsonPrimitive()||!v.getAsJsonPrimitive().isNumber()||!v.toString().matches("0|[1-9][0-9]{0,18}"))throw new IllegalArgumentException("exact native integer");return v.getAsLong();}
+ private static CorrectedFishingPaidReceipt.Progress progress(JsonObject q){return new CorrectedFishingPaidReceipt.Progress((int)n(q,"xp"),n(q,"landings"));}
+
 }

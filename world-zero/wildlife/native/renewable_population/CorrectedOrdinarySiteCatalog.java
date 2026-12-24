@@ -8,9 +8,12 @@ import java.util.*;
 public final class CorrectedOrdinarySiteCatalog {
  public static final String POLICY="bd48999fcb94d4facdf429224ebeffe89bc9424d9ddebf72443a43496d9c8e74",BODY="778f6e503274d3754abe459e4753406045e0f11f7f3fdaadaff76247ad2138b8";
  public static final String STATIC="STATIC_GROUND_NATIVE_ADMISSION_CANDIDATE";
+ public enum Temperament { PASSIVE,SKITTISH,DEFENSIVE,AGGRESSIVE }
  public record Cell(int x,int y,int z,String material){}
- public record Site(String slot,String family,String species,String realm,int level,String region,String witness,String nativeSpeciesSha,String retention,int bx,int by,int bz,int ox,int oy,int oz,double width,double height,int cooldownMin,int cooldownMax,String dayWindow,int regionalFloor,List<Cell> floor,List<Cell> air){
+ public record Site(String slot,String family,String species,String realm,int level,String region,String witness,String nativeSpeciesSha,String retention,int bx,int by,int bz,int ox,int oy,int oz,double width,double height,int cooldownMin,int cooldownMax,String dayWindow,int regionalFloor,List<Cell> floor,List<Cell> air,Temperament temperament){
      public Site{floor=List.copyOf(floor);air=List.copyOf(air);}
+     /** Detached historical fixture only; production catalogue always verifies exact authored enum. */
+     Site(String slot,String family,String species,String realm,int level,String region,String witness,String nativeSpeciesSha,String retention,int bx,int by,int bz,int ox,int oy,int oz,double width,double height,int cooldownMin,int cooldownMax,String dayWindow,int regionalFloor,List<Cell> floor,List<Cell> air){this(slot,family,species,realm,level,region,witness,nativeSpeciesSha,retention,bx,by,bz,ox,oy,oz,width,height,cooldownMin,cooldownMax,dayWindow,regionalFloor,floor,air,null);}
      public boolean day(long t){return t>=0&&t<24000&&(dayWindow.equals("any")||dayWindow.equals("night")&&t>=13000&&t<23000||dayWindow.equals("dusk-night")&&t>=12000&&t<23000);}
  }
  private final Map<String,Site> sites;
@@ -46,7 +49,8 @@ public final class CorrectedOrdinarySiteCatalog {
         if(flag(r,"nativeActivation")||!flag(r,"actualBodySupportExact")||!flag(r,"sampledEyeRayClear")||!flag(r,"declaredGroundLocomotion")||flag(r,"declaredFlying")||!r.getAsJsonArray("holds").isEmpty()||!str(r,"nativeGuardProof").equals(str(p,"nativeGuardProof"))||!id.equals(str(r,"site")+"/bed-01"))return null;
         var place=r.getAsJsonObject("canonicalPlacement");int lv=n(r,"level");String family=str(r,"family"),realm=str(r,"realm");if(!family.equals(str(place,"family"))||!realm.equals(str(place,"realm"))||lv!=Integer.parseInt(str(place,"level"))||lv<1||lv>10||n(r,"characterLevelFloor")!=lv||n(r,"regionalMilestoneFloor")!=(lv>=7?6:lv>=4?3:0))return null;
         var g=guards.get(id);if(g==null)return null;var v=pos(r,"bed");var o=pos(r,"observer");
-        var s=new Site(id,family,str(r,"species"),realm,lv,str(r,"regionSha"),str(r,"cellWitness"),str(r,"nativeSpeciesSha256"),str(r,"nativeGuardProof"),v[0],v[1],v[2],o[0],o[1],o[2],r.get("conservativeWidth").getAsDouble(),r.get("conservativeHeight").getAsDouble(),n(r,"cooldownMinTicks"),n(r,"cooldownMaxTicks"),str(r,"dayWindow"),n(r,"regionalMilestoneFloor"),cells(g.getAsJsonArray("floor"),true),cells(g.getAsJsonArray("air"),false));
+        var s=new Site(id,family,str(r,"species"),realm,lv,str(r,"regionSha"),str(r,"cellWitness"),str(r,"nativeSpeciesSha256"),str(r,"nativeGuardProof"),v[0],v[1],v[2],o[0],o[1],o[2],r.get("conservativeWidth").getAsDouble(),r.get("conservativeHeight").getAsDouble(),n(r,"cooldownMinTicks"),n(r,"cooldownMaxTicks"),str(r,"dayWindow"),n(r,"regionalMilestoneFloor"),cells(g.getAsJsonArray("floor"),true),cells(g.getAsJsonArray("air"),false),Temperament.valueOf(str(place,"temperament").toUpperCase(Locale.ROOT)));
+        if(!s.temperament().name().toLowerCase(Locale.ROOT).equals(str(place,"temperament")))return null;
         if(!Double.isFinite(s.width())||!Double.isFinite(s.height())||s.width()<=0||s.width()>4||s.height()<=0||s.height()>4||s.cooldownMin()<1||s.cooldownMax()<s.cooldownMin()||!Set.of("any","night","dusk-night").contains(s.dayWindow())||!exactBody(s)||selected.put(id,s)!=null)return null;
         count+=s.floor().size()+s.air().size();
       }

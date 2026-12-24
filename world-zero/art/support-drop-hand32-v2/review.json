@@ -1,0 +1,77 @@
+{
+  "review": "independent hand-painted support-root native32 item previews, not activation",
+  "historicalResourceSha256": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+  "actualNativeClientApproved": false,
+  "changes": [
+    "preview PNG only"
+  ],
+  "resourcePackChanged": false,
+  "modelSelectorsChanged": false,
+  "mechanicsChanged": false,
+  "images": [
+    {
+      "name": "Loam Plate",
+      "asset": "drop_f061_loam_plate",
+      "priorPngSha256": "b3d5412d0404a35b1e5bd1b6b8d93176e477b17b389a9d0d47a8828c4653e440",
+      "priorRgbaSha256": "2b1ca0802b77e0096eee30f63a9a2bab9838b08f40a77afd21b3e0d7bb05f6b0",
+      "candidatePngSha256": "d9a31e0d5c7be568d48a0e3c04f54134468133512d3731136bf2a60f7895f8ed",
+      "nativePixels": 384,
+      "bounds": [
+        4,
+        5,
+        27,
+        26
+      ],
+      "palette": 12,
+      "rgbaSha256": "66c69bdb606f32f6f560d09d41d19579ec27d82ec10f071a1762c9ce0d9bb930"
+    },
+    {
+      "name": "Sprout Amber",
+      "asset": "drop_f061_sprout_amber",
+      "priorPngSha256": "f878acb1c289410eaf9a6ec301ce3f4cd57662f6c1599fd0f92783069585b93a",
+      "priorRgbaSha256": "528ef6f96b3647d88f30ccc0c4a73d966febc2946204bbbe3e64986848510e26",
+      "candidatePngSha256": "54b92091cfd4ae1cd09821dbb995174d09b32a537be4c4d4c64a58443c750668",
+      "nativePixels": 336,
+      "bounds": [
+        5,
+        3,
+        23,
+        29
+      ],
+      "palette": 11,
+      "rgbaSha256": "64a65ef186802a29e6f215256a32e4e8a5ab723915764aab7ee4620d198c103f"
+    },
+    {
+      "name": "Softfelt Tuft",
+      "asset": "drop_f074_softfelt_tuft",
+      "priorPngSha256": "96f12c162689157a9b9a036f4db0862df5d89b72daed6ad9fb24f0d27cef3bad",
+      "priorRgbaSha256": "2003d45f0bb370f9c7c6d011c55ae423e0026e9e15e4f94287cc1305776cf279",
+      "candidatePngSha256": "c4cb2f9c90762fad4cc460b51aa356ce316e4052065e9e170c0a3ed893ed60c8",
+      "nativePixels": 341,
+      "bounds": [
+        3,
+        5,
+        26,
+        28
+      ],
+      "palette": 6,
+      "rgbaSha256": "7fb08a805c99fc04def3eaf50618755f2a73bb30da30d123b109b02e1d65ead7"
+    },
+    {
+      "name": "Worry Pebble",
+      "asset": "drop_f074_worry_pebble",
+      "priorPngSha256": "9b168e2cc5029e8b0a90443c666bbf30b2067c8aeb7d74a8b25fbb3f7146ccf3",
+      "priorRgbaSha256": "b3596b75b9e87bfc1720df78dab044cb98d4c32d2ac5514c2b635c29f2491a76",
+      "candidatePngSha256": "c1db9b7f4a1c83ccf743d86324c7b95471eec3cd6746c2eb385c47c590d298dc",
+      "nativePixels": 374,
+      "bounds": [
+        4,
+        6,
+        28,
+        26
+      ],
+      "palette": 6,
+      "rgbaSha256": "1e8a7b143412063fce65bc2a1702f97de4d2d13948c5360b8df00dd5c4d9ec16"
+    }
+  ]
+}

@@ -148,3 +148,68 @@ All nine historical dungeon raw/ray witnesses retained.
 Matched stock eye evidence shows actual native rooted rock supports,
 not an invisible movement barrier; no visual approval or production
 activation.
+
+## V5 — wind-scoured track and rooted spruce lee (OFF)
+
+Archive SHA256 `883395167d3746e479e57cdcf62d7f0c9b5aba1f83b7987591615e3e6f19b3b3`.
+Added715 rooted native blocks, removed317 former candidate spruce
+cells and changed678 materials including398 wind-snow-drift columns.
+The dark andesite/tuff track has117 successive reciprocal dry
+positions and115 distinct centers. All11 spruce structures are
+individually six-face connected to their own trunk and grounded
+support; two formerly separate rear silhouettes are moved into
+the lee grove. The historical native voxels and V4 safety-eave
+states remain exact. Independent native proof counts270,149
+added rooted voxels against Kilnfall V7, touching6,853 historic
+solid faces,264k contiguous terrain (263,694 exact floor/surface
+material states and6,455 extras),764,547 exact historical raw
+cells and764,747 exact old-side raw cells including V4 eaves.
+All26,447 old historical distances,588 boundary stances and
+15 cardinal/21 diagonal physical gate contacts remain identical.
+36,781 reachable dry stances include10,334 eligible basin floor
+positions (all connected);21,336 affected D8 safety probes and
+85,024 strict full H-facing moves contain no unsafe facing move.
+No new high-ground reach, water, spawn or objective is inferred.
+
+Official Mojang 1.21.1 codec:53,687 packets,110,143 sections,
+161,072,810 dry blocks,2,283 exact unchanged source-water cells.
+Nine dungeon retention independently PASS (3,116 block witnesses,
+162 rays). Matched stock renderer shows recognizable path through
+a rooted grove, broad exposed rock and snow patches; however the
+surrounding uniform high rock walls still dominate the eye views.
+The lower-right slope and upper background retain parallel stepped
+bands. Native stock-client visual approval remains HOLD; geometry
+and traversal tests are not release authorization.
+
+## V6 — asymmetrical moraine flanks and rock ribs (OFF)
+
+Exact archive SHA256 `423d7b084f73f071ce6298def284929e5c2fa026f7146e7314f85eb2a17dc3eb`.
+Six irregular overlapping broad glacial flanks extend the visible ridge
+foot into the enclosed kettle on 1,870 actual columns. A first proposal
+left 143 inaccessible dry pockets; the final candidate closes precisely
+those pockets using further rooted native stones. Total 22,318 rooted
+new blocks, no removed or substituted V5 raw state. The separate
+whole-region raw verifier independently retains 1,034,696 previous V5
+states, of which 764,547 are historical; all 1,746 V5 grove voxels
+and 764,747 old-side states including eaves are unchanged. In total
+292,467 additions are connected to 6,853 historical raw root cells.
+
+The same 117 continuous trail positions, all 26,447 old reachable
+distances, 588 old boundary stances and 15 cardinal/21 diagonal old/new
+gate contacts are retained. 8,539 remaining basin dry floor positions
+are all connected (rather than 10,334 in V5; greater rooted rock volume
+replaces interior empty air). 70,664 actual H-facing strict D8 probes
+produce zero unsafe falls; no newly reachable high stance. Nine native
+dungeon geometry witnesses preserved independently. No new water or
+newly active wildlife/resource/objective is inferred.
+
+Visual HOLD. First stock eye displays a broader slanting apron and
+varied glacial skyline, with the existing rooted grove and continuous
+trailing footpath. The right higher background in particular still
+reads as repetitive and steep; the world is not visually accepted as a
+Minecraft client or playable alpha.
+
+Rerun of official Mojang 1.21.1 codec readback independently PASS:
+53,687 native chunks, 110,146 sections, 161,095,128 dry blocks,
+2,283 exact source-level water cells, 19 exact horizontal logs and
+127 exact partial roof states; no client or live authority enabled.

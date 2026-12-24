@@ -15,9 +15,8 @@ public final class CorrectedPrivateRuntimeEntrypoint implements DedicatedServerM
    var sig=Path.of(required("origins.privateRuntime.manifestSignature"));
    var key=Path.of(required("origins.privateRuntime.configPublicKey"));
    var pin=required("origins.privateRuntime.configPublicKeySha");
-   var d=CorrectedPrivateRuntimeManifest.read(path,sig,key,pin);
    var jar=Path.of(getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).toAbsolutePath().normalize();
-   var installer=CorrectedPrivateRuntimeManifest.prepare(d,jar,Instant.now().getEpochSecond());
+   var installer=CorrectedPrivateRuntimeManifest.prepareVerified(path,sig,key,pin,jar,Instant.now().getEpochSecond());
    if(installer==null)throw new IllegalStateException("independent private runtime provisioning denied");
    if(!installer.registerBeforeServerStart()){installer.close();throw new IllegalStateException("explicit native registration refused");}
    active=installer;

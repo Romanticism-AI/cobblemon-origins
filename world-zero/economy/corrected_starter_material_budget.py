@@ -37,6 +37,8 @@ class MaterialBudget:
   need(type(issuer)is Journal and issuer.material is self and issuer.shared is self.shared and issuer.quotes.issuer is self.lockbank_issuer and (self.lockbank_grade_issuer is None or self.lockbank_grade_issuer is issuer),'separate actual v2 grade-choice paid issuer budget')
   self.lockbank_grade_issuer=issuer
  def ledger(self,owner,*,before_revision=None):
+  with self.h.verified_edge_read(owner):return self._ledger(owner,before_revision=before_revision)
+ def _ledger(self,owner,*,before_revision=None):
   need(before_revision is None or type(before_revision)is int and before_revision>0,'exact optional historical material revision')
   def outer():return self.shared.db.execute("SELECT nonce,lane,revision FROM owner_operation WHERE owner=? AND state='settled' ORDER BY revision",(owner,)).fetchall()
   before=outer();source={};stock=Counter();trace=[];prefix_stock=Counter();prefix_trace=[]

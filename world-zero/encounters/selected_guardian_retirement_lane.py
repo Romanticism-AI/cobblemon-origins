@@ -15,7 +15,7 @@ class GuardianSavedRetirementLane:
     def __init__(self,worker,authority,raw,tag,key,now,*,explicit=False):
         need(explicit is True and type(worker) is SelectedGuardianWorker and type(authority) is OnlineRetirement and authority.j is worker.j,'exact shared Guardian worker and independent saved absence')
         keys=[key,worker.key,worker.j.deploy_key,*worker.j.keys.values(),worker.physical._key,authority.flush_key,authority.stage_key,authority.export_key]
-        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==len(keys),'independent saved guardian retirement lane')
+        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==len(keys) and all(digest(k)!=worker.approval[2] for k in keys),'independent saved guardian retirement lane')
         a=signed(raw,tag,key,APPROVAL)
         need(a==dict(scope=worker.j.scope,runtimeSha=worker.runtime,workerApprovalSha=digest(worker.approval[0]),flushKey=digest(authority.flush_key),stageKey=digest(authority.stage_key),exportKey=digest(authority.export_key),issued=a['issued'],expires=a['expires'],review='explicit-native-guardian-saved-retirement-no-reward') and ticks(a['issued'])<=now<ticks(a['expires']) and a['expires']<=worker.a['expires'],'wrong exact saved guardian retirement review')
         self.worker,self.authority,self.j,self.a=worker,authority,worker.j,a

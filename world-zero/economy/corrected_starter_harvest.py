@@ -70,7 +70,7 @@ def order_doc(book,raw):
 class Journal:
  def __init__(self,path,book,issue,shared,hit_key,native_key,*,marker_journal,create=False):
   need(type(book) is Book and type(issue) is IssueJournal and issue.shared is shared and issue.book.identity==book.issue.identity and type(shared) is CorrectedOwnerFenceJournal and all(type(k) is bytes and len(k)==32 and any(k) for k in (hit_key,native_key)) and type(marker_journal) is MarkerJournal and marker_journal.book.books["STARTER"].identity==book.identity and (marker_journal.scope[0],marker_journal.scope[1])==(shared.world,shared.deployment) and len({hit_key,native_key,issue.key,marker_journal.key,marker_journal.native,*shared.keys.values(),shared._coordinator})==len(shared.keys)+6,'exact corrected tool issuer + native harvest keys')
-  self.service_parts=None;self.recurring=None;self.book=book;self.marker_journal=marker_journal;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
+  self.service_parts=None;self.recurring=None;self._edge_read=None;self.book=book;self.marker_journal=marker_journal;self.issue=issue;self.shared=shared;self.hit_key=hit_key;self.native_key=native_key;p=Path(path).absolute();need(not p.is_symlink(),'no symlink')
   if create:fd=os.open(p,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600);os.close(fd)
   need(p.is_file() and p.stat().st_nlink==1 and p.stat().st_mode&0o077==0,'private corrected stock');self.db=sqlite3.connect(p.as_uri()+'?mode=rw',uri=True,isolation_level=None,timeout=5);self.db.execute('PRAGMA journal_mode=DELETE');self.db.execute('PRAGMA synchronous=EXTRA')
   if create:
@@ -102,7 +102,44 @@ class Journal:
  def attach_recurring(self,routine):
   from corrected_recurring_tool_repair import Journal as Routine
   need(type(routine) is Routine and routine.harvest is self and routine.shared is self.shared,'exact corrected recurring source');self.recurring=routine
+ def _edge_read_stamp(self):
+  # No cache across operations. Detect both same-connection changes and
+  # independently committed writes/replaced files in every dependency used
+  # by the exact signed repair-edge reconstruction.
+  sources=(self,self.issue,self.shared,self.marker_journal,self.service_parts,self.recurring,
+           self.service_parts.workshop if self.service_parts is not None else None)
+  stamp=[]
+  for source in sources:
+   if source is None:stamp.append(None);continue
+   db=source.db;files=[]
+   for index,name,path in db.execute('PRAGMA database_list'):
+    if not path:continue
+    st=os.stat(path,follow_symlinks=False)
+    files.append((index,name,path,st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns,st.st_ctime_ns))
+   stamp.append((id(source),id(db),db.total_changes,db.execute('PRAGMA data_version').fetchone()[0],tuple(files)))
+  return tuple(stamp)
+ @contextmanager
+ def verified_edge_read(self,owner):
+  if self._edge_read is not None:
+   expected,stamp,_=self._edge_read
+   need(expected==owner and stamp==self._edge_read_stamp(),'changed nested repair edge read source')
+   yield
+   need(stamp==self._edge_read_stamp(),'changed nested repair edge read source')
+   return
+  stamp=self._edge_read_stamp();edges=self._actual_edges(owner)
+  need(stamp==self._edge_read_stamp(),'changed repair edge verification source')
+  self._edge_read=(owner,stamp,edges)
+  try:
+   yield
+   need(stamp==self._edge_read_stamp(),'changed scoped repair edge verification source')
+  finally:self._edge_read=None
  def _edges(self,owner):
+  if self._edge_read is not None:
+   expected,stamp,edges=self._edge_read
+   need(expected==owner and stamp==self._edge_read_stamp(),'changed scoped repair edge source')
+   return edges
+  return self._actual_edges(owner)
+ def _actual_edges(self,owner):
   if self.service_parts is None:
    need(not self.shared.db.execute("SELECT 1 FROM owner_operation WHERE owner=? AND lane='FIELD_USE' AND state='settled'",(owner,)).fetchone(),'first service source unavailable')
    return ()
@@ -187,4 +224,5 @@ class Journal:
  def custody_before(self,owner,tick):
   need(type(tick) is int and tick>=0,'actual service saved tick')
   return self._custody(owner,tick)
- def custody(self,owner):return self._custody(owner)
+ def custody(self,owner):
+  with self.verified_edge_read(owner):return self._custody(owner)

@@ -39,4 +39,15 @@ public final class CorrectedFieldRetaliation{
  }
  static boolean current(PokemonEntity e){return e!=null&&e.getBehavioursAreCustom()&&List.copyOf(e.getBehaviours()).equals(DEFENSIVE)&&!e.getBehaviour().getCombat().getWillDefendSelf()&&e.getBehaviour().getCombat().getWillFlee();}
  static boolean originalStockMelee(){return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(s->{var frames=s.limit(8).toList();for(int i=0;i+1<frames.size();i++){var f=frames.get(i);var after=frames.get(i+1);if(f.getDeclaringClass()==PokemonEntity.class&&f.getMethodName().equals("method_6121")&&f.getDescriptor().equals("(Lnet/minecraft/class_1297;)Z"))return after.getDeclaringClass()==MeleeAttackTask.class&&after.getMethodName().equals("create$lambda$0$0$0");}return false;});}
+ /** Read-only proof from deeper native PlayerEntity damage callback, not
+  * a replacement of original stock tryAttack admission. */
+ static boolean originalStockMeleeDamage(){return StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE).walk(s->{
+  var frames=s.limit(32).toList();int playerDamage=-1;
+  for(int i=0;i+1<frames.size();i++){
+   var f=frames.get(i);var after=frames.get(i+1);
+   if(f.getDeclaringClass()==net.minecraft.class_1657.class&&f.getMethodName().equals("method_6074")&&f.getDescriptor().equals("(Lnet/minecraft/class_1282;F)V")){if(playerDamage>=0)return false;playerDamage=i;}
+   if(f.getDeclaringClass()==PokemonEntity.class&&f.getMethodName().equals("method_6121")&&f.getDescriptor().equals("(Lnet/minecraft/class_1297;)Z"))
+    return playerDamage>=0&&playerDamage<i&&after.getDeclaringClass()==MeleeAttackTask.class&&after.getMethodName().equals("create$lambda$0$0$0");
+  }return false;
+ });}
 }

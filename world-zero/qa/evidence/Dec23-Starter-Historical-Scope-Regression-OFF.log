@@ -1,0 +1,8 @@
+test_exact_signed_cutoff_and_tamper (test_corrected_starter_historical_scope.Test.test_exact_signed_cutoff_and_tamper) ... ok
+test_native_paid_harvest_and_released_wear (test_corrected_starter_harvest.Test.test_native_paid_harvest_and_released_wear) ... ok
+test_actual_starter_workshop_native_output (test_corrected_starter_workshop_java.Test.test_actual_starter_workshop_native_output) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 2.691s
+
+OK

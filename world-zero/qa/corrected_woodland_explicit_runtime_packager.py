@@ -13,6 +13,8 @@ CONFIGS=(
  'qa/native/private_lifecycle/staging/plain-executor/origins.plain-executor.private.mixins.json',
  'wildlife/native/renewable_population/offline/origins.corrected-origin.offline-test.mixins.json',
  'wildlife/native/renewable_population/offline/origins.corrected-mode-coexistence.offline-test.mixins.json',
+ 'wildlife/native/renewable_population/offline/origins.corrected-population-temperament.offline-test.mixins.json',
+ 'fishing/native/settlement/offline/origins.corrected-fishing-bite.offline-test.mixins.json',
  'wildlife/native/renewable_population/staging/corrected_guardian_class/origins.corrected-guardian-class.private.mixins.json',
  'wildlife/native/renewable_population/staging/corrected_selected_guardian/origins.corrected-selected-guardian.private.mixins.json',
  'wildlife/native/renewable_population/staging/field/origins.corrected-field.offline-test.mixins.json',

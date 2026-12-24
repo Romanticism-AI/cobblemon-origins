@@ -1,0 +1,45 @@
+{
+  "review": "independent hand-painted F075 native32 item previews, not activation",
+  "historicalResourceSha256": "6fae181869f66c2297e415d234a1daa55531c0671a1d715b50e48469d3b6fd30",
+  "actualNativeClientApproved": false,
+  "changes": [
+    "preview PNG only"
+  ],
+  "resourcePackChanged": false,
+  "modelSelectorsChanged": false,
+  "mechanicsChanged": false,
+  "images": [
+    {
+      "name": "Dusk Soot",
+      "asset": "drop_f075_dusk_soot",
+      "priorPngSha256": "e0a5fa7e154488311859ee39bc3240badfdcb879197c3d66062bd424f2dc92eb",
+      "priorRgbaSha256": "fdcee970e359fe09dae3c9a06c02ac8b201d5f5a90d2473c19346aaca8fc2709",
+      "candidatePngSha256": "e2a1b454bd9e548481cc96d51fe8884bf676cf200e31d88bc00ebac45e98b193",
+      "nativePixels": 294,
+      "bounds": [
+        2,
+        11,
+        29,
+        27
+      ],
+      "palette": 5,
+      "rgbaSha256": "21aa22572ca1187e76d9d99601de78a25deae93f8072df73d212f505d5d0db2e"
+    },
+    {
+      "name": "Hollow Hornstone",
+      "asset": "drop_f075_hollow_hornstone",
+      "priorPngSha256": "c9465fa91c04cf02a64cbc621b5232cd5fa156559a26f0eb9b487559b226a192",
+      "priorRgbaSha256": "4ec4d6c9bc2528724cca7eeb91206f71500a920c5aeb1893564305789f4f8b34",
+      "candidatePngSha256": "294d9eef4b7f92a4325dd0ccabf3511b7635e3ce418442d3a7a2b3870f670e87",
+      "nativePixels": 367,
+      "bounds": [
+        3,
+        3,
+        29,
+        29
+      ],
+      "palette": 18,
+      "rgbaSha256": "e5f920434e9eab74b064b9f4547c6b8efc1d24566841e1c578835af0468ef1eb"
+    }
+  ]
+}

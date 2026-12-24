@@ -1692,7 +1692,7 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['stage33BasicVisualSelectorOffline']=basic_visual.strip()
 
             basic_index=HERE.parents[2]/'equipment'/'stage33_basic_native_index.json';basic_craft_index=HERE.parents[2]/'equipment'/'stage33_basic_craft_native_index.json'
-            for cls,label,args in [('CorrectedGearReconnectProjectionTest','correctedGearReconnectOffline',[str(basic_index)]),('CorrectedPresentationCompositionUnitTest','correctedPresentationOffline',[]),('CorrectedGearCraftCommandTest','correctedGearCraftCommandOffline',[str(basic_craft_index)]),('CorrectedGearDeathProjectionTest','correctedGearDeathProjectionOffline',[str(basic_index)])]:
+            for cls,label,args in [('CorrectedGearReconnectProjectionTest','correctedGearReconnectOffline',[str(basic_index)]),('CorrectedPresentationCompositionUnitTest','correctedPresentationOffline',[]),('CorrectedPlayerGuideTest','correctedPlayerGuideOffline',[]),('CorrectedGearCraftCommandTest','correctedGearCraftCommandOffline',[str(basic_craft_index)]),('CorrectedGearDeathProjectionTest','correctedGearDeathProjectionOffline',[str(basic_index)])]:
                 result=subprocess.check_output([java,'-ea','-cp',test_cp,'origins.equipment.'+cls,*args],cwd=root,text=True,timeout=50)
                 if 'PASS' not in result:raise ValueError('corrected native equipment or presentation evidence missing '+cls)
                 warrior_transform[label]=result.strip()
@@ -1964,6 +1964,13 @@ def verify(mojang,loader,intermediary,fabric,cobblemon,loader_libs,java,include_
             warrior_transform['correctedClassFieldFactoryOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedClassFieldFactoryTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedSupportFieldCooldownOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedSupportFieldCooldownLedgerTest'],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedManifestPreflightOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedPrivateRuntimeManifestTest'],cwd=root,text=True,timeout=25).strip()
+            warrior_transform['correctedSixClassTalentMatrixOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.CorrectedSixClassTalentMatrixTest',str(HERE.parents[2]/'combat'/'stage33_nine_talent_native_tree.json'),str(HERE.parents[2]/'combat'/'corrected_woodland_nine_talent_tree.json')],cwd=root,text=True,timeout=60).strip()
+            if 'PASS all six role talent trees, exact 108 branches' not in warrior_transform['correctedSixClassTalentMatrixOffline']:raise ValueError('exact six-role talent matrix missing')
+            for label,klass,marker in [('correctedGuardArbitrationOffline','CorrectedClassGuardChoiceTest','checks=14'),('correctedSphealCooldownOffline','CorrectedSphealInstantCooldownLedgerTest','checks=12'),('correctedSphealBraceOffline','SphealBreakwaterBraceTest','checks=16'),('correctedSquirtleBraceOffline','SquirtleShellBraceTest','checks=36'),('correctedGuardianSelfStanceOffline','NativeGuardianSelfStanceTest','checks=33')]:
+                value=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.partybond.root.'+klass],cwd=root,text=True,timeout=25).strip()
+                if marker not in value:raise ValueError('missing exact guard policy fixture '+klass)
+                warrior_transform[label]=value
+
 
             warrior_transform['correctedFieldRetaliationReviewOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.nativeproof.CorrectedFieldRetaliationTest',str(HERE.parents[2]/'wildlife'/'corrected-class-field-defensive-swinub-review.json')],cwd=root,text=True,timeout=20).strip()
             warrior_transform['correctedProfessionDirectCommandOffline']=subprocess.check_output([java,'-ea','-cp',frostpine_cp,'origins.workshop.CorrectedProfessionCommandIngressTest'],cwd=root,text=True,timeout=20).strip()

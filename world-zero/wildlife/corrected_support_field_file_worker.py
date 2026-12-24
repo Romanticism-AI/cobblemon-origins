@@ -71,7 +71,7 @@ class FileWorker:
             with self.field.j.txn():
                 self.field._gate(now);v=self.field._latest();a=self.field._execute('SELECT ticket,ticketMac FROM corrected_support_field_action WHERE id=?',(v['activeAction'],)).fetchone();need(a is not None,'exact current field ticket');raw,mac=a;ordinal=v['ticketCount']
         self._out(TICKET,raw,mac,name('field-ticket/',f'{v["generation"]}/{ordinal}'))
-    def process(self,path,now):
+    def process(self,path,now,*,artifact_clock=None):
         self._gate(now);domain,raw,mac,a=self._input(path);g=a['generation'];need(a.get('encounterBoot')==self.boot,'foreign native field encounter boot')
         with self.field.j.txn():
             self.field._gate(now);row=self.field._row(g);latest=self.field._latest()
@@ -103,7 +103,10 @@ class FileWorker:
             need(not output.exists(),'fresh field snapshot path')
             try:
                 snap=self.absence.export(self.live_root,output,raw,mac,stage,stage_tag,now)
+                if artifact_clock is not None:now=self._artifact_now(artifact_clock,now)
                 ar,at=self.absence.issue(snap,now)
+                if artifact_clock is not None:
+                    now=self._artifact_now(artifact_clock,now);self.absence._stage(stage,stage_tag,a,now)
             except (OSError,ValueError):
                 # Only remove this worker's newly allocated failed private
                 # snapshot; preserve the original native receipt for retry.
@@ -127,7 +130,7 @@ class FileWorker:
         # invoke only their dedicated lanes in independent processes.
         self.pump_control(now,limit)
         if self.absence is not None:self.pump_artifact(now)
-    def _lane(self,now,limit,artifact):
+    def _lane(self,now,limit,artifact,artifact_clock=None):
         self._gate(now);need(type(limit)is int and 1<=limit<=64,'bounded independent field mailbox lane')
         # Original signed receipts are immutable. A control process must never
         # follow a terminal FLUSH into a full live save export.
@@ -140,7 +143,7 @@ class FileWorker:
                 domain,_,_,_=self._input(path)
                 if (domain in (FLUSH,UNSTARTED_FLUSH))!=artifact:continue
                 count+=1
-                if self.process(path,now):
+                if self.process(path,now,artifact_clock=artifact_clock):
                     os.unlink(path);fd=os.open(self.root,os.O_RDONLY|os.O_DIRECTORY|os.O_NOFOLLOW)
                     try:os.fsync(fd)
                     finally:os.close(fd)
@@ -149,7 +152,11 @@ class FileWorker:
         return count
     def pump_control(self,now,limit=8):
         self._lane(now,limit,False);self.status(now)
-    def pump_artifact(self,now,limit=1):
+    def _artifact_now(self,clock,now):
+        from corrected_capture_runtime_loop import ClockSource
+        need(type(clock)is ClockSource and clock.host.boot==self.boot and clock.host.pop.j is self.field.j and clock.host.pop.physical is self.field.p,'exact artifact native saved clock')
+        v=clock.read();fresh=ticks(v['tick']);need(not v['bootstrap'] and fresh>=now,'artifact native clock regressed or bootstrap');return fresh
+    def pump_artifact(self,now,limit=1,*,clock=None):
         # A separately constructed process-local journal and a single exact
         # artifact worker. Nonblocking per-site lock across cooperative processes.
         self._gate(now);need(self.absence is not None and limit==1,'explicit independent saved absence lane')
@@ -160,5 +167,5 @@ class FileWorker:
             try:fcntl.flock(fd,fcntl.LOCK_EX|fcntl.LOCK_NB)
             except BlockingIOError:return 0
             self._current();other=lock.lstat();need((st.st_dev,st.st_ino)==(other.st_dev,other.st_ino),'changed field artifact lock')
-            return self._lane(now,1,True)
+            return self._lane(self._artifact_now(clock,now) if clock is not None else now,1,True,clock)
         finally:os.close(fd)

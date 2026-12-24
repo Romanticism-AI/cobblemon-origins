@@ -56,7 +56,7 @@ class Cases(unittest.TestCase):
         sc=self.s.fields();ctx=_digest(['NATIVE_SAVE_FLUSH',sc,fields]);fl=sha256((DOMAIN+'\x00'+ctx).encode()).hexdigest()
         body='\t'.join((DOMAIN,fl,ctx,'120')).encode();flush=body+b'\t'+hmac.digest(SAVED[0],body,'sha256').hex().encode()+b'\n'
         pins={n:sha256((self.root/n).read_bytes()).hexdigest() for n in storage_roster(self.root).values()}
-        m=canonical(dict(schema=MANIFEST,scope=sc,flush=fl,fields=fields,levelSha256=sha256(self.level).hexdigest(),entityRegions={'entities/r.0.0.mca':sha256(ep.read_bytes()).hexdigest()},storagePrimaries=pins))
+        m=canonical(dict(schema=MANIFEST,scope=sc,flush=fl,fields=fields,levelSha256=sha256(self.level).hexdigest(),entityRegions={n:sha256((self.root/n).read_bytes()).hexdigest() for n in roster(self.root)},storagePrimaries=pins))
         mt=hmac.digest(SAVED[1],m,'sha256');where='PARTY' if success else 'ABSENT'
         if success and 'Slot0' not in decode(p):where='PC'
         storage_proof=sha256(canonical([MANIFEST,sc,{k:fields[k] for k in ids},pins,where])).hexdigest()
@@ -91,6 +91,14 @@ class Cases(unittest.TestCase):
         self.assertEqual(a.tag,hmac.digest(b'd'*32,a.payload,'sha256'))
         with self.assertRaises(LedgerRefused):signed_capture_retirement(self.x,self.slot.slot,1,uid(99),uid(11),b,121,130,b'd'*32)
         self.assertEqual(self.x.snapshot(self.slot.slot)['state'],'COOLDOWN')
+    def test_actual_stock_empty_placeholder_requires_complete_signed_stable_roster(self):
+        serial=self.terminal(True)
+        placeholder=self.root/'entities/r.0.1.mca';placeholder.write_bytes(b'')
+        e,p=self.build(serial,True)
+        placeholder.write_bytes(b'not a native region')
+        with self.assertRaises(LedgerRefused):self.apply(True,e,p)
+        placeholder.write_bytes(b'')
+        self.assertGreater(self.apply(True,e,p),121)
     def test_failure_requires_actual_native_removal_and_absent_all_owners(self):
         serial=self.terminal(False)
         from mode_capture_spawn_ack import signed_failed_removal

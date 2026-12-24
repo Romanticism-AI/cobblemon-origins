@@ -10,9 +10,10 @@ public final class OriginsIntegratedDormantGameTest implements FabricGameTest{
  private static boolean marker(String mark,String target){try{return Class.forName(mark).isAssignableFrom(Class.forName(target));}catch(Exception|LinkageError e){throw new IllegalStateException(mark,e);}}
  @class_6302(method_35936=FabricGameTest.EMPTY_STRUCTURE,method_35932=200)
  public void allRequiredNativeSeams(class_4516 c){
-  String[] sources={"origins.nativeproof.CorrectedOriginNativeObserver","origins.nativeproof.ModeCaptureSpawnHost","origins.nativeproof.CorrectedCaptureOnlineStoreWitness","origins.nativeproof.CorrectedOrdinaryFirstEngagementHost","origins.nativeproof.GuardianMultiHpBoundary","origins.nativeproof.GuardianSelectedNativeGuard","origins.nativeproof.CorrectedFieldCombatHost","origins.nativeproof.CorrectedFieldRetaliation","origins.equipment.CorrectedEquipmentInteractionGate","origins.equipment.CorrectedPhysicalGearCustodyGate","origins.equipment.CorrectedGearDeathRetention","origins.equipment.CorrectedSignatureVisualControl","origins.partybond.root.CorrectedClassDamageHook","origins.partybond.root.CorrectedSturdyDamageHook"};
+  String[] sources={"origins.nativeproof.CorrectedOriginNativeObserver","origins.nativeproof.ModeCaptureSpawnHost","origins.nativeproof.CorrectedCaptureOnlineStoreWitness","origins.nativeproof.CorrectedOrdinaryFirstEngagementHost","origins.nativeproof.GuardianMultiHpBoundary","origins.nativeproof.GuardianSelectedNativeGuard","origins.nativeproof.CorrectedFieldCombatHost","origins.nativeproof.CorrectedFieldRetaliation","origins.equipment.CorrectedEquipmentInteractionGate","origins.equipment.CorrectedPhysicalGearCustodyGate","origins.equipment.CorrectedGearDeathRetention","origins.equipment.CorrectedSignatureVisualControl","origins.partybond.root.CorrectedClassDamageHook","origins.partybond.root.CorrectedSturdyDamageHook","origins.nativeproof.CorrectedPopulationTemperament"};
   int checks=0;for(String v:sources){c.method_46226(transformed(v),"required actual transform "+v);checks++;}
   String[][] markers={
+   {"origins.fishing.mixin.FrostpineBiteAccessor","net.minecraft.class_1536"},
    {"origins.qa.lifecycle.Stage33OwnerFreezeHooks$PacketsMounted","net.minecraft.class_3244"},
    {"origins.qa.lifecycle.Stage33OwnerFreezeHooks$PickupMounted","net.minecraft.class_1542"},
    {"origins.qa.lifecycle.Stage33OwnerFreezeHooks$DamageMounted","net.minecraft.class_3222"},
@@ -44,6 +45,7 @@ public final class OriginsIntegratedDormantGameTest implements FabricGameTest{
   var w=c.method_35943();var pos=c.method_36052(new class_2338(1,2,1));var old=w.method_8320(pos);
   c.method_46226(w.method_8652(pos,class_2246.field_10340.method_9564(),3)&&w.method_8320(pos).method_26204()==class_2246.field_10340,"Unmounted terrain unexpectedly fenced");
   c.method_46226(w.method_8652(pos,old,3),"Unmounted stock terrain restore");
+  c.method_46226(w.method_8503().method_3734().method_9235().getRoot().getChild("originshelp")==null,"Unmounted player guide unexpectedly registered");
   var a=c.method_36021(class_1934.field_9215);c.method_46226(a!=null&&!origins.equipment.CorrectedGearDeathRetention.frozen(a),"Unmounted stock mock actor unexpectedly frozen");
   float hp=a.method_6032();boolean accepted=a.method_5643(w.method_48963().method_48820(),2.0f);c.method_46226(accepted&&a.method_6032()<hp,"Unmounted stock native damage suppressed");
   System.out.println("ORIGINS_INTEGRATED_DORMANT_STOCK PASS");c.method_36036();

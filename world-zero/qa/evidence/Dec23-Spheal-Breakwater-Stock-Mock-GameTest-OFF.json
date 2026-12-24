@@ -1,0 +1,39 @@
+{
+  "actualGameTestServerExecuted": true,
+  "alphaReady": false,
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "e271cc18b78112fd6a8d303d032397e61e14d64f0dca9ebd79b80b0162bf9d91",
+  "nativeAuthenticationObserved": false,
+  "nativeGuardDebitObserved": false,
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "d85482fe12fd7b75317b672288a701aa2f55409de46faa8f0167d3184c341d49",
+  "schema": "origins/native-spheal-breakwater-mock-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsSphealBreakwaterFixtureMixin.java": "0a1c701781b763badc2555b9dc399e74b56e28d323d485372367ef7ba51e2f74",
+    "qa/native/gametest/OriginsSphealBreakwaterGameTest.java": "21c03c54e6bb65ead54c07d08ecbd7542904e35a8aaad641a450a1b2743e72cc",
+    "qa/native/gametest/origins.spheal-breakwater.fixture.mixins.json": "ff7298afc1a70fd9aa9a12b69e60af453623a298eabe3f74bb6cbf6e0c122a5f",
+    "qa/native/gametest/run_spheal_breakwater_gametest.py": "fb1c8a68c6b7c0520eda0f06fa41e59b4b3317a8731993f3a1ddcfb55bce8862",
+    "wildlife/bond/root_policy/CorrectedClassDamageHook.java": "a3f432b8e8d7503447f7eb7caac2c14c3be669673c53dc0b833b15b408973dfe",
+    "wildlife/bond/root_policy/SphealBreakwaterBrace.java": "ecc74f98ec4ceb7cd4e15c8f6adfe71820608c65a207455dcb8dcc6bfa3b97b0",
+    "wildlife/bond/root_policy/mixin/CorrectedClassGuardDamageMixin.java": "62e4bca9bd129205a1f370c56695e33a52bbc96fd2e4c72387312cdd82f6003f",
+    "wildlife/bond/root_policy/staging/guard/origins.corrected-class-guard.offline-test.mixins.json": "482f7adb6a5c39b1273461e073b9208300d2f7d759a7ac59f080cf3d37bc11b1"
+  },
+  "stockTransformProof": {
+    "authenticated": false,
+    "fixtureOnly": true,
+    "guardHp": 16,
+    "rearHp": 13,
+    "secondHp": 6,
+    "stockHp": 13
+  },
+  "tests": [
+    "originssphealbreakwatergametest.actualsphealmock"
+  ]
+}

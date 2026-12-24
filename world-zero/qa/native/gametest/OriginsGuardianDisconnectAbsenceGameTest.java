@@ -88,8 +88,17 @@ public final class OriginsGuardianDisconnectAbsenceGameTest implements FabricGam
        ctx.method_46226(sentinels.stream().allMatch(e->w.method_14190(e.method_5667())==e),"unrelated actual native witness retained");
        System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE WITNESSES "+sentinels.stream().map(e->e.method_5667().toString()).sorted().toList());
        System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE SAVED tick="+w.method_8510()+" ids="+ids.stream().map(UUID::toString).sorted().toList()+" exact=true");
-       System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE COMPLETE "+phase+" exactOriginalRemoved=true stockStopCalled="+stopCalled[0]+" terminalVictory=false noFaint=true irreversible=true");
-       poll[0]=null;cleanup();ctx.method_36036();return;
+       // Deliberately allow another real full native save before the
+       // independent worker sees the earlier flush. Production must use the
+       // later exact disk bytes, not pretend they were the first save.
+       long flushTick=w.method_8510();int later=(int)ctx.method_36045()+12;
+       poll[0]=null;
+       ctx.method_35951(later,()->{
+        ctx.method_46226(w.method_8510()>flushTick&&GuardianSelectedIdleAbsence.absent(w,ids)&&w.method_8503().method_3723(false,true,true),"later actual native save retained absence");
+        System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE LATER_SAVED tick="+w.method_8510()+" originalFlush="+flushTick+" exact=true");
+        System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE COMPLETE "+phase+" exactOriginalRemoved=true stockStopCalled="+stopCalled[0]+" terminalVictory=false noFaint=true irreversible=true");
+        cleanup();ctx.method_36036();
+       });return;
       }
       if(!disconnected[0]&&battle.getEnded())throw new IllegalStateException("stock battle ended before disconnect");
       if(++loops[0]%400==0)System.out.println("ORIGINS_GUARDIAN_DISCONNECT_ABSENCE POLL nativeTime="+battle.getTime()+" turn="+battle.getTurn()+" queued="+battle.getDispatches().size());

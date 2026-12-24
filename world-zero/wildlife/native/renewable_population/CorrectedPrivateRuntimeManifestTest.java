@@ -22,7 +22,10 @@ public final class CorrectedPrivateRuntimeManifestTest{
    write(raw,a);write(sig,new byte[64]);denied(()->CorrectedPrivateRuntimeManifest.read(raw,sig,pub,pin));
    Files.setPosixFilePermissions(raw,PosixFilePermissions.fromString("rw-r--r--"));denied(()->CorrectedPrivateRuntimeManifest.read(raw,sig,pub,pin));
    Files.delete(raw);Files.createSymbolicLink(raw,pub);denied(()->CorrectedPrivateRuntimeManifest.read(raw,sig,pub,pin));
-   System.out.println("PASS six exact data-only manifest bounds; no assumed permit, no activation");
+   String prop="origins.privateRuntime.manifest";String old=System.getProperty(prop);
+   try{System.clearProperty(prop);denied(()->new CorrectedPrivateRuntimeEntrypoint().onInitializeServer());}
+   finally{if(old!=null)System.setProperty(prop,old);else System.clearProperty(prop);}
+   System.out.println("PASS six exact data-only manifest bounds and explicit missing-config entrypoint; no assumed permit, no activation");
   }finally{for(Path p:List.of(raw,sig,pub))Files.deleteIfExists(p);Files.deleteIfExists(root);}
  }
 }

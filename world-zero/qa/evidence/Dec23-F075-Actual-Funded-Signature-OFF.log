@@ -1,0 +1,38 @@
+test_two_other_realms_earned_repair_receipts (test_corrected_starter_workshop_service.Test.test_two_other_realms_earned_repair_receipts) ... F075_PAID_LOOP cycle=1 artisanXp=50 gather=2 workshop=2 repair=1
+F075_PAID_LOOP cycle=2 artisanXp=66 gather=6 workshop=4 repair=2
+F075_PAID_LOOP cycle=3 artisanXp=94 gather=10 workshop=8 repair=3
+F075_PAID_LOOP cycle=4 artisanXp=110 gather=14 workshop=10 repair=4
+F075_PAID_LOOP cycle=5 artisanXp=126 gather=18 workshop=12 repair=5
+F075_PAID_LOOP cycle=6 artisanXp=142 gather=22 workshop=14 repair=6
+F075_PAID_LOOP cycle=7 artisanXp=158 gather=26 workshop=16 repair=7
+F075_PAID_LOOP cycle=8 artisanXp=174 gather=30 workshop=18 repair=8
+F075_PAID_LOOP cycle=9 artisanXp=190 gather=34 workshop=20 repair=9
+F075_PAID_LOOP cycle=10 artisanXp=206 gather=38 workshop=22 repair=10
+F075_PAID_LOOP cycle=11 artisanXp=222 gather=42 workshop=24 repair=11
+F075_PAID_LOOP cycle=12 artisanXp=238 gather=46 workshop=26 repair=12
+F075_PAID_LOOP cycle=13 artisanXp=254 gather=50 workshop=28 repair=13
+F075_PAID_LOOP cycle=14 artisanXp=270 gather=54 workshop=30 repair=14
+F075_PAID_LOOP cycle=15 artisanXp=286 gather=58 workshop=32 repair=15
+F075_EARNED_ECONOMY {"initialXp": [36, 24, 0], "initialPractice": [0, 0, 0, 0, 0, 0, 2, 2, 0], "finalXp": [302, 234, 0], "finalPractice": [0, 0, 0, 0, 0, 0, 19, 20, 0], "levels": [7, 6, 1], "gathers": 62, "workshopCrafts": 35, "repairs": 15, "savedClock": 67000, "sharedRevisions": 112, "exactQ1Reserve": 1, "exactQ3Fitting": 1, "exactQ3Rivet": 1}
+PASS 39 actual released native Moltres compressed Workshop progression + exact grade/input/output and all paid marker fields; final native XP [302, 234, 0] (detached)
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:09] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:12] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:16] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:19] [main/INFO]: [STDOUT]: PASS exact claim -> native inventory -> compressed player file -> canonical wire, detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:26] [main/INFO]: [STDOUT]: PASS actual funded signature canonical native projection and real compressed primary fixture
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:37] [main/INFO]: [STDOUT]: PASS independently earned actual paid signature proof accepted by released native exact codec; detached only
+Picked up JAVA_TOOL_OPTIONS: -XX:+UseSerialGC -XX:ActiveProcessorCount=2
+[21:32:41] [main/INFO]: [STDOUT]: PASS actual funded signature primary reconnect exact settled title, original serial and scope
+PASS F075 independently earned actual material/commercial/Workshop plus 4 exact selected ordinary native DROP receipts, actual signed native signature payment and primary receipt, conserved debit and no duplicate; detached actors/visual keys only
+ok
+
+----------------------------------------------------------------------
+Ran 1 test in 189.592s
+
+OK

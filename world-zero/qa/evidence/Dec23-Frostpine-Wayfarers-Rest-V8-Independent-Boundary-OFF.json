@@ -1,0 +1,14 @@
+{
+  "activation": false,
+  "actualExactRoofStateCount": 99,
+  "actualHalfVoxelsConnectedToFullStructure": 572,
+  "actualHistoricalOrTerrainChanges": 0,
+  "actualIndependentRootHalfVoxels": 208,
+  "actualMinimumClearanceToExistingStand": 2,
+  "actualRetainedDryDistances": 34961,
+  "actualRoofHalfVoxels": 572,
+  "actualUnrelatedRawStatesExact": 1057124,
+  "archive": "6b8149d0382586fbd392cab60fe0f0d648957a2cccdfb365f2f14da8bb8e528a",
+  "schema": "origins/frostpine-wayfarer-shaped-roof-independent-native/1",
+  "visualApproval": false
+}

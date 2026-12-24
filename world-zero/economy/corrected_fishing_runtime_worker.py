@@ -74,16 +74,20 @@ class CorrectedFishingRuntimeWorker:
   if now!=t or q['phase']!=ph or (q['owner'],q['session'],q['nonce'])!=(p.owner,p.session,p.nonce) or p.lane!='FISHING':return False
   if ph=='READY':return p.observed==q['observed'] and p.observed<=now<=p.expires
   return q['payload']['plan']==p.body() and (ph=='EXPIRE' and now>p.expires or ph!='EXPIRE' and p.observed<=q['observed']<=p.expires+40)
- def current_authenticated(self,p,now):return self._exact(p,'READY',now) or self._exact(p,'RESERVED_FROZEN',now)
- def exclusive_native_freeze(self,p,now):return self._exact(p,'RESERVED_FROZEN',now)
+ def current_authenticated(self,p,now):return self._exact(p,'READY',now) or self._exact(p,'PREPARED_FROZEN',now)
+ def exclusive_native_freeze(self,p,now):return self._exact(p,'PREPARED_FROZEN',now)
  def no_native_dispatch(self,p):return self.context is not None and self._exact(p,'EXPIRE',self.context[1])
  def independently_durable_lane_commit(self,s):
   try:return type(s)is Settlement and self.context is not None and self._exact(s.plan,'SAVED',self.context[1]) and self.paid.durable(s.plan)==s
   except (ValueError,TypeError,KeyError,AttributeError):return False
  def ingest(self,raw,tag,now):
-  q=parse(REQUEST,raw,tag,self.req);need(set(q)=={'scope','boot','phase','owner','session','nonce','bobber','observed','payload'} and q['scope']==self.scope and q['boot']==self.boot and all(uid(q[k]) for k in ('owner','session','nonce','bobber')) and len({q[k] for k in ('owner','session','nonce','bobber')}|{self.shared.world,self.shared.deployment})==6 and type(now)is int and type(q['observed'])is int and 0<=q['observed']<=now<=q['observed']+12 and type(q['payload'])is dict,'exact authenticated native Fishing event')
+  q=parse(REQUEST,raw,tag,self.req);need(set(q)=={'scope','boot','phase','owner','session','nonce','bobber','observed','payload'} and q['scope']==self.scope and q['boot']==self.boot and all(uid(q[k]) for k in ('owner','session','nonce','bobber')) and len({q[k] for k in ('owner','session','nonce','bobber')}|{self.shared.world,self.shared.deployment})==6 and type(now)is int and type(q['observed'])is int and 0<=q['observed']<=now and type(q['payload'])is dict,'exact authenticated native Fishing event')
   serial=h(raw);old=self.db.execute('SELECT raw,tag,ack,ackTag FROM transport WHERE serial=?',(serial,)).fetchone()
-  if old is not None:need(old[:2]==(raw,tag),'changed exact native Fishing replay');return old[2:]
+  if old is not None:
+   need(old[:2]==(raw,tag),'changed exact native Fishing replay');a=parse(ACK,*old[2:],self.ack)
+   need(a.get('serial')==serial and a.get('scope')==self.scope and a.get('boot')==self.boot and all(a.get(k)==q[k] for k in ('owner','session','nonce','bobber')) and type(a.get('observed'))is int and q['observed']<=a['observed']<=min(now,q['observed']+12),'changed durable signed Fishing ACK')
+   return old[2:]
+  need(now<=q['observed']+12,'fresh native Fishing authority expired; no retry mutation')
   need(self.context is None,'no concurrent Fishing worker context');self.context=(q,now)
   try:
    phase,payload=self._event(q,raw,tag,now)
@@ -93,6 +97,15 @@ class CorrectedFishingRuntimeWorker:
   phase=q['phase'];d=q['payload'];nonce=q['nonce']
   if phase=='LEASE':return 'LEASED',self._lease_cast(q,raw,tag,now)
   row,lease=self._lease(nonce);need(all(lease[k]==q[k] for k in ('owner','session','nonce','bobber')),'changed original leased Fishing bobber')
+  if phase=='ABANDON':
+   need(set(d)=={'leaseSha'} and d['leaseSha']==lease['leaseSha'] and row[0] in ('LIVE','EXPIRED','ABANDONED') and self.shared.outstanding(q['owner']) is None,'only exact unused pre-READY cast may be cancelled')
+   # A partially committed READY must remain held, rather than freeing a
+   # native site using a stale nonce. This branch creates no physical/paid row.
+   need(self.paid.db.execute("SELECT 1 FROM orders WHERE nonce=?",(nonce,)).fetchone() is None,'paid Fishing nonce still retained')
+   with self.physical.j.txn():
+    self.physical._gate(now);need(self.physical.j.db.execute('SELECT 1 FROM corrected_fishing_generation WHERE nonce=?',(tohex(nonce),)).fetchone() is None,'physical Fishing generation still retained')
+   if row[0]!='ABANDONED':self.db.execute("UPDATE leases SET phase='ABANDONED' WHERE nonce=? AND phase IN ('LIVE','EXPIRED')",(nonce,))
+   return 'ABANDONED',dict(leaseSha=d['leaseSha'])
   if phase=='READY':
    need(row[0] in ('LIVE','PAID') and now<=lease['expires'] and set(d)=={'ready','actor','snapshot'},'fresh exact native original READY')
    rw,aw=wire(d['ready']),wire(d['actor']);rv=parse_native(READY,rw,self.paid.keys[0]);r=Ready(**{k:rv[k] for k in Ready.__dataclass_fields__});b=snapshot(d['snapshot']);o=order(self.paid.book,r,b,rw,self.paid.keys[0]);host=_Source(self,b,lease)
@@ -112,18 +125,25 @@ class CorrectedFishingRuntimeWorker:
    self.db.execute("UPDATE leases SET phase='PAID' WHERE nonce=?",(nonce,));return 'RESERVED',dict(permit=permit_doc(permit),generation=v['generation'],plan=p.body(),order=asdict(o))
   need(set(d)>={'plan','generation'},'exact retained Fishing plan and generation');p=plan_doc(canonical(d['plan']));g=d['generation'];need(p.nonce==nonce and p.owner==q['owner'] and p.session==q['session'] and p.lane=='FISHING' and row[0]=='PAID','exact original paid Fishing lease');pr,o,t=self.paid.row(p)
   if phase=='RESERVED_FROZEN':
-   need(set(d)=={'plan','generation'} and self.physical.retained(g,p,now)['phase']=='RESERVED','exact original native freeze')
-   seal=hmac.digest(self.shared.keys['FISHING'],FENCE+b'PLAN\0'+canonical(p.body()),'sha256');held=self.shared.outstanding(p.owner)
-   permit=self.shared.start(p,seal,now) if held is not None and held[1]=='reserved' else self.shared.recovery_permit(p)
-   host=_Source(self,o.before,lease,frozen=True)
-   if pr[0]=='PREPARED':self.paid.start(host,p)
-   return 'STARTED',dict(permit=permit_doc(permit),generation=g,plan=p.body())
+   held=self.shared.outstanding(p.owner)
+   need(set(d)=={'plan','generation'} and self.physical.retained(g,p,now)['phase']=='RESERVED' and held is not None and held[:2]==(p,'reserved') and pr[0]=='PREPARED' and t is None,'exact original native freeze before specimen preparation')
+   permit=self.shared.recovery_permit(p)
+   return 'FROZEN',dict(permit=permit_doc(permit),generation=g,plan=p.body())
   if phase=='PREPARED':
-   need(set(d)=={'plan','generation','proof'} and self.physical.retained(g,p,now)['phase']=='RESERVED','exact native prepared specimen once')
+   held=self.shared.outstanding(p.owner)
+   need(set(d)=={'plan','generation','proof'} and self.physical.retained(g,p,now)['phase']=='RESERVED' and held is not None and held[:2]==(p,'reserved') and pr[0]=='PREPARED' and t is None,'exact native prepared specimen once, before any STARTED')
    v=self.physical.prepared(g,p,wire(d['proof']),now);return 'PREPARED',dict(generation=g,plan=p.body(),preparedSha=v['preparedSha'],entity=v['entity'],pokemon=v['pokemon'])
-  if phase=='STARTED_FROZEN':
-   need(set(d)=={'plan','generation'} and self.physical.retained(g,p,now)['phase']=='PREPARED','exact future native Fishing dispatch')
-   due=now+5;dispatch,seal=self.physical.schedule(g,p,now,due);return 'DISPATCH',dict(generation=g,plan=p.body(),due=due,dispatch=dispatch.hex(),dispatchTag=seal)
+  if phase=='PREPARED_FROZEN':
+   v=self.physical.retained(g,p,now);due=now+5;held=self.shared.outstanding(p.owner)
+   # A missed native bite window before STARTED is safely expirable. Validate
+   # every native schedule constraint before crossing the common paid boundary.
+   need(set(d)=={'plan','generation'} and v['phase']=='PREPARED' and v['observed']<=now and due<=min(v['deadline'],v['expires']) and held is not None and held[:2]==(p,'reserved') and pr[0]=='PREPARED' and t is None,'exact future native Fishing dispatch before STARTED')
+   previous=self.db.execute("SELECT ack,ackTag FROM transport WHERE json_extract(CAST(ack AS TEXT),'$.phase')='PREPARED' AND json_extract(CAST(ack AS TEXT),'$.nonce')=?",(nonce,)).fetchall()
+   need(len(previous)==1,'exact original prepared ACK required before STARTED')
+   prepared=parse(ACK,*previous[0],self.ack);need(prepared['payload']==dict(generation=g,plan=p.body(),preparedSha=v['preparedSha'],entity=v['entity'],pokemon=v['pokemon']),'changed prepared Fishing authority')
+   seal=hmac.digest(self.shared.keys['FISHING'],FENCE+b'PLAN\0'+canonical(p.body()),'sha256');permit=self.shared.start(p,seal,now)
+   self.paid.start(_Source(self,o.before,lease,frozen=True),p)
+   dispatch,seal=self.physical.schedule(g,p,now,due);return 'DISPATCH',dict(generation=g,plan=p.body(),permit=permit_doc(permit),due=due,dispatch=dispatch.hex(),dispatchTag=seal)
   if phase=='OUTCOME':
    need(self.physical.retained(g,p,now)['phase']=='SCHEDULED','actual scheduled native Fishing outcome required')
    if set(d)=={'plan','generation','spawn','entity'}:

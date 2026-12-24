@@ -1,0 +1,38 @@
+{
+  "actualGameTestServerExecuted": true,
+  "actualStockMockPlayerFixtureOnly": true,
+  "alphaReady": false,
+  "dependencyClasses": 7350,
+  "dependencyClassesSha256": "4793c510755e67705e40dfd211ddbf8588fe1ff3316816052143de25ab058f21",
+  "gametestJarSha256": "e1f490b31ee11026be2d3922b28edd0e2bc83af49b458c90619edeaf1b4532fb",
+  "logSha256": "fdc9da1158c868cc90648903a256b58c331bdc8daf4a23e8eca80faad6fa891f",
+  "nativeAuthenticationObserved": false,
+  "nativeEntityBrainProofs": [
+    "[21:33:08] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT_LIFECYCLE AGGRESSIVE nativeTargetObserved=true mockHpBefore=20.0 mockHpAfter=19.0 firstLossTick=22 directDenied=true gateLossDenied=true",
+    "[21:33:08] [Server thread/INFO]: [STDOUT]: ORIGINS_POPULATION_TEMPERAMENT_LIFECYCLE DEFENSIVE nativeTargetObserved=true mockHpBefore=20.0 mockHpAfter=19.0 firstLossTick=13 directDenied=true gateLossDenied=true"
+  ],
+  "officialSourcePins": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "productionRuntimeMounted": false,
+  "reportSha256": "060805b8b63ddc3d30253e37ddc0405d4b80a67e3561f5d770a5d20f1ca21b8c",
+  "resourceCreditsAuthorized": false,
+  "schema": "origins/native-population-temperament-lifecycle-gametest/1",
+  "sourceFiles": {
+    "qa/native/gametest/OriginsPopulationTemperamentLifecycleGameTest.java": "a35100fdec7358c6a0bacb42a25074a5c3008c06eaec0ce29c752daed5098c45",
+    "qa/native/gametest/OriginsPopulationTemperamentLifecycleMixin.java": "e236668e5f859a8bf3964bf25e77bab78683fdd05ddb1104b2d27c5e5e10c20c",
+    "qa/native/gametest/run_population_temperament_lifecycle_gametest.py": "60b28ea921699369319a4c34bbff4f1f98d5bfff0734ff791ad6b30fa1ba49b6",
+    "wildlife/native/renewable_population/CorrectedOrdinarySiteCatalog.java": "be1dfb453acfa6e0d2f08fc313fc1fe514a3f5c75d1839e0492e76750ae555fe",
+    "wildlife/native/renewable_population/CorrectedPopulationTemperament.java": "1b2a8e32e4e56318bfe813d16fc7d32c76db2bf55b6dfffb6b274e589d6179e4",
+    "wildlife/native/renewable_population/mixin/CorrectedPopulationTemperamentMixin.java": "fdc60d53286c64b08b230b3596c0a454927c758f0ce84c95783aa816d0899f32",
+    "wildlife/native/renewable_population/offline/origins.corrected-population-temperament.offline-test.mixins.json": "26117234b30afb24e8b244ec6702ef8e787da2601a9763f0840c7811f57e0e4f"
+  },
+  "tests": [
+    "originspopulationtemperamentlifecyclegametest.aggressivewarningandgateloss",
+    "originspopulationtemperamentlifecyclegametest.defensiveactualhitandgateloss"
+  ]
+}

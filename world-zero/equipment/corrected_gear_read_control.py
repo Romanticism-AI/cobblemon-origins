@@ -67,7 +67,7 @@ class CorrectedGearReadControl:
     else:
      from corrected_signature_journal import APPEARANCE,RULES
      rule=RULES.get(genesis.plan.body['craft']['recipe']);need(self.signature_visual_profile is not None and appearance==APPEARANCE and rule is not None and (rule.item,rule.grade,rule.slot)==(item,grade,kind)and mask==4 and genesis.plan.body['loadedVisualProfile']==self.signature_visual_profile and (last is None or last.plan.body['loadedVisualProfile']==self.signature_visual_profile),'exact reviewed pilot signature title')
-
+   
     physical_proofs=[];role_proofs=[]
     for t in range(now,end+1):
      physical_proofs.append(wire(self.phk,PHYSICAL_DOMAIN,dict(owner=owner,session=session,serial=serial,epoch=epoch,fingerprint=fp,stage=self.scope['stage'],geometry=self.scope['geometry'],packset=self.scope['packset'],world=self.scope['world'],deployment=self.scope['deployment'],tick=t,binding=binding,titleReceipt=genesis.receipt_sha,equipReceipt=equip)))

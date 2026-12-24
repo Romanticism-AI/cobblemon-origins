@@ -1,0 +1,21 @@
+{
+  "actualPythonReviewWires": 3,
+  "authenticatedActors": false,
+  "capstoneNoEggDeadline": 2400,
+  "capstoneWithEggDeadline": 13200,
+  "durableRetirement": false,
+  "earlyStaleTamperedForeignDomainDenied": true,
+  "nativeRemoval": false,
+  "ordinaryDeadline": 13200,
+  "reward": false,
+  "schema": "origins/guardian-unreturned-review-native-wire-off/1",
+  "sha256": {
+    "encounters/selected_guardian_unreturned_review.py": "14c537f2ae41626041f7d164372d3db9797b036bfc3343f0fa9a4e667d251dbc",
+    "encounters/test_selected_guardian_unreturned_review.py": "7aaf70d9ffc56ae1744d45e2eaed965d0e227fea6f1cd430e672ea02c1f77f04",
+    "encounters/verify_guardian_unreturned_review_wire.py": "9455be862985fb03811af8ecc88021b89bbb4536f6dc300dcc336abb29293173",
+    "wildlife/native/GuardianUnreturnedReviewWire.java": "1b0268be0bc5c7d76265347dae79214e70842084b86c8f4aa3dc43cb05f28286",
+    "wildlife/native/GuardianUnreturnedReviewWireTest.java": "d75230097738db2b87d23d40948e50ca90bbbe8db89968204f12018d307ad95d"
+  },
+  "status": "detached actual Python-to-Java review bytes; no native retained-terminal/runtime integration",
+  "strictJdk21Compile": true
+}

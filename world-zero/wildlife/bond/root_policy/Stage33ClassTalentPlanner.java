@@ -117,7 +117,15 @@ final class Stage33ClassTalentPlanner{
     for(var n:NODES){if(n.role!=role||n.skill!=skill||n.kind==Kind.HISTORICAL||choices.get(n.level-2)!=n.branch||!facts.containsAll(n.needs))continue;
         var old=strongest.get(n.kind);if(old==null||n.amount>old.amount||n.amount==old.amount&&n.level>old.level)strongest.put(n.kind,n);}
     return List.copyOf(strongest.values());}
- List<Node> selected(Stage33ClassProfileView view,Skill skill,Set<Fact> facts){return view==null?List.of():evaluate(view.role(),view.choices(),skill,facts);}
+ /** Independently enforce the earned-point/level/predecessor shape again
+  * at the native value projection, never accept retained stock/gear custody. */
+ static boolean validChoices(int level,List<Integer> choices){
+    if(level<1||level>10||choices==null||choices.size()!=9)return false;
+    for(int i=0;i<9;i++){Integer b=choices.get(i);if(b==null||b<0||b>2)return false;if(b==0)continue;
+       int lv=i+2;if(lv>level||((lv==3||lv==5||lv==6||lv==8||lv==9)&&choices.get(i-1)==0))return false;}
+    return true;
+ }
+ List<Node> selected(Stage33ClassProfileView view,Skill skill,Set<Fact> facts){return view==null||view.retainedOnly()||!validChoices(view.level(),view.choices())?List.of():evaluate(view.role(),view.choices(),skill,facts);}
  static int magnitude(List<Node> plan,Kind kind){return plan.stream().filter(n->n.kind==kind).mapToInt(Node::amount).findFirst().orElse(0);}
  /** Conservative exact caps, no extra heal call or second native damage invocation. */
  static int healMilli(int basePct,int bonusPct,int milliH,int missing){return healMilli(basePct,bonusPct,milliH,missing,0);}

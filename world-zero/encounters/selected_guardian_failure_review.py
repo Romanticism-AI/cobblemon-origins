@@ -15,7 +15,7 @@ class GuardianFailureReview:
         need(explicit is True and type(lane) is GuardianSavedRetirementLane,'exact separately reviewed saved retirement lane')
         j=lane.j;w=lane.worker;a=lane.authority
         keys=[approval_key,review_key,w.key,j.deploy_key,*j.keys.values(),w.physical._key,a.flush_key,a.stage_key,a.export_key]
-        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==len(keys),'independent native failure review signing keys')
+        need(all(type(k)is bytes and len(k)==32 and any(k) for k in keys) and len(set(keys))==len(keys) and all(digest(k) not in (lane.pin[2],w.approval[2]) for k in keys),'independent native failure review signing keys')
         p=signed(approval,tag,approval_key,APPROVAL)
         need(p==dict(scope=j.scope,runtimeSha=w.runtime,retirementLaneSha=digest(lane.pin[0]),reviewKey=digest(review_key),issued=p['issued'],expires=p['expires'],review='explicit-native-guardian-failure-review-no-removal-or-release') and ticks(p['issued'])<=now<ticks(p['expires'])<=lane.a['expires'],'wrong native failure review approval')
         self.lane,self.j,self.key,self.a=lane,j,review_key,p;self.pin=(approval,tag,digest(approval_key))

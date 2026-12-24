@@ -1,0 +1,21 @@
+{
+  "actualNativeInputs": {
+    "cobblemon": "77c4866b2e4c38afb488ed09b62ffd2729ce291dc793fca9c055c087f0b03978",
+    "fabric": "45eaea339da225d036151f1781566fd57359679f565e4677e040e448617db86d",
+    "intermediary": "e8bd6a4c39e235ee2dc73063558610775c72a2572fa0c6b32915b149074012a6",
+    "loader": "d0c5a082e07410aaff9de7ab196aa6b4236002870f9ba3ad5c1260fcce5110ad",
+    "mojang": "e3bc55693e93cda0188f2e60aea28113fc647c5e85a15fa3d1b347349231b4bb"
+  },
+  "actualNativeLauncherExecuted": true,
+  "alphaReady": false,
+  "artifactSha256": "1d2b84d069d2fc48780c722da345f95dc2cf79d4f4a26333bb83f61088ae701a",
+  "logSha256": "f7909d120ea19c0cde1f672402de76143cf4fe2263db622ad0a65eccf67e5ebc",
+  "nativeAuthenticatedClientObserved": false,
+  "nativeEntrypointRefusedMissingIndependentAuthorization": true,
+  "nativePrivateRuntimeActivated": false,
+  "readinessSha256": "a49275307ee0f3e4fc53b9314caf3a9a91f1049ab65a957dd458263c0492fc6d",
+  "returnCode": 255,
+  "runnerSourceSha256": "1bd288a0eb4815a8bc5d08e866c13804650788c1e1f13d33e1a8271bf3a2e3cb",
+  "schema": "origins/native-explicit-missing-manifest-denial/1",
+  "worldReadinessObserved": false
+}

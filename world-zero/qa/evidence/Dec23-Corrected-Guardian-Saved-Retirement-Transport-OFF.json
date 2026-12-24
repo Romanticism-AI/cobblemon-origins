@@ -1,0 +1,30 @@
+{
+  "actualIndependentTypedDetachedWorkerReleaseObserved": true,
+  "actualNativeAuthenticationObserved": false,
+  "actualNativeSavedAbsenceProofSha256": "cb8aff825f42ee2acef34d6634b2116f4edfd69f7e11659982f6cce0cd769261",
+  "actualNativeSavedEntityRosterSha256": "00fe7ae58c90fc5a30be1baa66e4b645c40f5e98e4978c88f3c39eb4af42f3f8",
+  "detachedClockSourceActiveAutomaticNoticeReviewObserved": true,
+  "detachedClockSourceBootstrapNoMutationObserved": true,
+  "detachedClockSourceReentryBootstrapRejected": true,
+  "detachedNewSessionReentryObserved": true,
+  "exactPythonToJavaFileCacheChecks": 7,
+  "nativeRewardObserved": false,
+  "productionNativeFlushSignerMounted": false,
+  "productionRetirementTransportMounted": false,
+  "replayAcrossRestartObserved": true,
+  "schema": "origins/corrected-guardian-saved-retirement-transport/1",
+  "sourceSha256": {
+    "world-zero/encounters/selected_guardian_failure_review.py": "f1a49d9fab1b12cc935a13362fa6dc1f3e020094ae2b95e38c26c73114517ab7",
+    "world-zero/encounters/selected_guardian_failure_transport.py": "b9f04102a3efa18ea52bc069b8108969036934c28a36787ae7f4c8503786a04f",
+    "world-zero/encounters/selected_guardian_online_retirement.py": "54c716caf7bc12013be19a1ab4a15638c9e0e7172ec934aa6e69c1e8bca72372",
+    "world-zero/encounters/selected_guardian_retirement_lane.py": "885f362ee0b3580113dd0e2e1a4b403cc5568cb0af299125e8015adbd6821f82",
+    "world-zero/encounters/test_native_guardian_disconnect_retirement_relay.py": "86275d4a164893a582de27df793ce331c2261ce97f454849937b7b718d276acd",
+    "world-zero/wildlife/native/GuardianFailedRetirementAuthority.java": "53a661fb5f1eca592d46077f77a7a752b3ab752a3c8debb71171680383a24c98",
+    "world-zero/wildlife/native/renewable_population/CorrectedGuardianRetirementFactory.java": "c21ad99d9daedab573a5514efaa3ba19f16140e590036523f72f1b4e43227fbe",
+    "world-zero/wildlife/native/renewable_population/CorrectedGuardianRetirementFileTest.java": "9ffe7929baa9476149065b30e69b800384d4649eb6ccb9e92c3278370c0474cb",
+    "world-zero/wildlife/native/renewable_population/CorrectedPartyDungeonCompositionUnit.java": "eb33d1f346f7366e2c4a2c3b71c9781faf34be82347b9542d304bf9af71cf9a5",
+    "world-zero/wildlife/native/renewable_population/CorrectedPartyDungeonFactory.java": "ddf3a3b759a90412dd4940f444534b58e51afe3537d9de16e37088f25970d290"
+  },
+  "strictJava21CompileObserved": true,
+  "wrongFlushSignatureHeldBothSeats": true
+}
